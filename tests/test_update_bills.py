@@ -100,6 +100,22 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(ub.vote_phrase("passed by Unanimous Consent."), " by unanimous consent")
         self.assertEqual(ub.vote_phrase("Placed on the calendar."), "")
 
+    def test_second_chamber_passing_unchanged_clears_the_bill(self):
+        bill = {"originChamber": "Senate", "introducedDate": "2026-01-01"}
+        actions = [
+            {"actionDate": "2026-02-01", "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Unanimous Consent."},
+            {"actionDate": "2026-12-09", "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill Agreed to by voice vote."},
+        ]
+        self.assertEqual(ub.analyze(bill, actions, "Senate")[0], "cleared")
+
+    def test_second_chamber_amending_does_not_clear_the_bill(self):
+        bill = {"originChamber": "Senate", "introducedDate": "2026-01-01"}
+        actions = [
+            {"actionDate": "2026-02-01", "text": "Passed/agreed to in Senate: Passed Senate by Unanimous Consent."},
+            {"actionDate": "2026-12-09", "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote."},
+        ]
+        self.assertEqual(ub.analyze(bill, actions, "Senate")[0], "second")
+
     def test_disagreement_is_not_clearing(self):
         bill = {"originChamber": "House", "introducedDate": "2026-01-01"}
         actions = [

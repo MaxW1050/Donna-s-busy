@@ -189,7 +189,9 @@ def analyze(bill, actions, default_origin):
                 add("passed-" + chamber, day, text, "first")
             else:
                 add("passed-" + chamber, day, text, "second")
-                if "without amendment" in amend:
+                # The second chamber passing a bill without changing it ends the back and forth,
+                # whether or not the action text says "without amendment".
+                if "with an amendment" not in amend:
                     stage_info.setdefault("cleared", (day, f"{chamber} passed it without changes"))
             continue
 
