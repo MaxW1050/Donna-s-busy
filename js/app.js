@@ -122,7 +122,7 @@
     const labels = { law: "signed into law", cleared: "cleared for the President", second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };
     const parts = STAGES.slice().reverse().filter((s) => counts[s.key]).map((s) =>
       '<span class="' + (s.key === "law" ? "law" : "") + '"><b>' + counts[s.key] + "</b> " + labels[s.key] + "</span>");
-    $("tally").innerHTML = '<span class="total"><b>' + BILLS.length + "</b> bills tracked</span>" + parts.join("");
+    $("tally").innerHTML = '<span class="total"><b>' + BILLS.length + "</b> bills tracked</span>" + '<span class="parts">' + parts.join("") + "</span>";
   }
 
   function key() {

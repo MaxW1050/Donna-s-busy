@@ -48,11 +48,9 @@ h1, h2, h3 { text-wrap: balance; margin: 0; }
 .wrap { max-width: 960px; margin: 0 auto; padding: 56px 20px 0; }
 h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: -.02em; max-width: 12ch; }
 .asof { margin: 20px 0 0; color: var(--muted); font-size: 16px; max-width: 58ch; }
-.tally { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 28px; font-size: 14px; color: var(--muted); }
-.tally span { display: inline-flex; align-items: center; gap: 6px; }
-.tally span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-.tally span.law::before { background: var(--law); }
-.tally span.total::before { display: none; }
+.tally { display: grid; gap: 6px; margin-top: 28px; font-size: 15px; color: var(--muted); }
+.tally .total { font-size: 17px; color: var(--ink); }
+.tally .parts { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .tally b { font: 800 18px var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 8px; }
 .tools input, .tools select { font: 400 15px var(--font-ui); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; min-height: 42px; }
