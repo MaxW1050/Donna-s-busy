@@ -33,3 +33,49 @@ class BuzzTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RetryTests(unittest.TestCase):
+    def setUp(self):
+        import urllib.error, urllib.request
+        self.ue, self.ur = urllib.error, urllib.request
+        self.real_open, self.real_sleep = self.ur.urlopen, pb.time.sleep
+        self.sleeps = []
+        pb.time.sleep = self.sleeps.append
+
+    def tearDown(self):
+        self.ur.urlopen = self.real_open
+        pb.time.sleep = self.real_sleep
+
+    def fake(self, outcomes):
+        outcomes = list(outcomes)
+        ue = self.ue
+
+        class Resp:
+            def __enter__(s): return s
+            def __exit__(s, *a): return False
+            def read(s): return b"ok"
+
+        def opener(req, timeout=0):
+            o = outcomes.pop(0)
+            if o == "ok":
+                return Resp()
+            raise ue.HTTPError("u", o, "x", {}, None)
+        self.ur.urlopen = opener
+
+    def test_retries_a_429_then_succeeds(self):
+        self.fake([429, 429, "ok"])
+        self.assertEqual(pb.request(object()), b"ok")
+        self.assertEqual(self.sleeps, [15, 30])
+
+    def test_gives_up_after_the_last_retry(self):
+        self.fake([429] * 4)
+        with self.assertRaises(pb.Blocked):
+            pb.request(object())
+        self.assertEqual(self.sleeps, [15, 30, 45])
+
+    def test_other_errors_are_not_retried(self):
+        self.fake([403])
+        with self.assertRaises(pb.Blocked):
+            pb.request(object())
+        self.assertEqual(self.sleeps, [])
