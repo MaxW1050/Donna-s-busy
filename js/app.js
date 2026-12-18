@@ -1,13 +1,12 @@
 (function () {
   "use strict";
 
-  /* Six equal steps. The fill reaches step n / 6 of the bar once that step is done. */
+  /* Five equal steps. The line fills up to the station a bill has reached. */
   const STAGES = [
     { key: "introduced", name: "Introduced",     desc: "A member files the bill." },
     { key: "committee",  name: "Committee",      desc: "A committee votes to send it to the full chamber." },
     { key: "first",      name: "First chamber",  desc: "The chamber where it started passes it, House or Senate." },
-    { key: "second",     name: "Second chamber", desc: "The other chamber passes it." },
-    { key: "cleared",    name: "Cleared",        desc: "Both chambers agree on identical text, resolving any differences." },
+    { key: "second",     name: "Second chamber", desc: "The other chamber passes it. If it changes the text, the first chamber has to agree." },
     { key: "law",        name: "President",      desc: "The President signs it into law." }
   ];
 
@@ -43,15 +42,14 @@
   const pctOf = (b) => b._pct;
   const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
-  function stageLabel(key, origin) {
+  function stageLabel(key, origin, cleared) {
     const first = origin === "house" ? "House" : "Senate";
     const second = origin === "house" ? "Senate" : "House";
     return {
       introduced: "Introduced",
       committee: "Reported by committee",
       first: "Passed the " + first,
-      second: "Passed the " + second,
-      cleared: "Cleared for the President",
+      second: cleared ? "Cleared for the President" : "Passed the " + second,
       law: "Signed into law"
     }[key];
   }
@@ -64,11 +62,11 @@
   }
 
   /* Introduced, committee and first chamber sit in the chamber where the bill started; second chamber
-     and cleared sit in the other one; the last step is the President. Returns a CSS class. */
+     sits in the other one; the last step is the President. Returns a CSS class. */
   function partyClass(key, origin) {
     const other = origin === "house" ? "senate" : "house";
     const who = key === "law" ? CONTROL.president
-      : key === "second" || key === "cleared" ? CONTROL[other]
+      : key === "second" ? CONTROL[other]
       : CONTROL[origin];
     return "p-" + who.toLowerCase();
   }
@@ -78,7 +76,7 @@
   }
 
   /* What the tooltip says. Introduced reads "By Sen. Name (P-ST), date." and a skipped committee reads
-     "No committee vote." Both are plain text: no colored first word. */
+     "No committee vote." Only a tip that opens with a chamber or the President gets a colored first word. */
   function tipView(b, i) {
     let t = tipText(b, i);
     if (STAGES[i].key === "introduced") {
@@ -87,7 +85,9 @@
       return { text: t, plain: true };
     }
     if (/^Skipped\.\s*/.test(t)) return { text: t.replace(/^Skipped\.\s*/, ""), plain: true };
-    return { text: t, plain: false };
+    t = t.replace(/^Committee voted/, "Voted");
+    /* Party color is only for people and chambers. "Not reached yet", "Committee", "Cleared" stay plain. */
+    return { text: t, plain: !/^(House|Senate|President)\b/.test(t) };
   }
 
   function card(b) {
@@ -95,10 +95,15 @@
     const isLaw = b.stage === "law";
     const N = STAGES.length;
     const step = stepOf(b);
-    const stageName = stageLabel(b.stage, b.origin);
-    /* One station per step, centred over its label. The line fills from station 1 up to the current one. */
-    const segs = STAGES.slice(1, step).map(() => '<i class="seg"></i>').join("");
-    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step - 1 ? " cur" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
+    const stageName = b.vetoed ? "Vetoed by the President" : stageLabel(b.stage, b.origin, b.cleared);
+    /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
+       where the bill is waiting to be passed, has a green ring, a hollow center, and radiates. */
+    const waiting = step < N && !b.vetoed;  // a bill that is waiting on its next station
+    /* The line runs to the waiting station, or to the last one reached. A vetoed bill got as far as the
+       President's desk, so its line stops halfway between the last station and the President. */
+    const reach = waiting ? step : b.vetoed ? step - 0.5 : step - 1;
+    const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
+    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
@@ -116,7 +121,7 @@
       '<div class="stagehead"><span class="stagename">' + esc(stageName) + '</span><span class="stepof">Step ' + step + " of " + N + "</span></div>" +
       '<div class="meter">' +
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
-          '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + ((step - 1) / N * 100) + '%">' + segs + "</div>" + nodes + "</div>" +
+          '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
       '<p class="now">' + (b.status ? "<b>" + esc(b.status) + "</b> &middot; " + fmt(b.updated) : "Updated " + fmt(b.updated)) + "</p>" +
       (b.next ? '<p class="next">' + esc(b.next) + "</p>" : "") +
@@ -158,10 +163,11 @@
 
   function tally() {
     const counts = {};
-    BILLS.forEach((b) => { counts[b.stage] = (counts[b.stage] || 0) + 1; });
-    const labels = { law: "signed into law", cleared: "cleared for the President", second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };
-    const parts = STAGES.slice().reverse().filter((s) => counts[s.key]).map((s) =>
-      '<span class="' + (s.key === "law" ? "law" : "") + '"><b>' + counts[s.key] + "</b> " + labels[s.key] + "</span>");
+    BILLS.forEach((b) => { const k = b.vetoed ? "vetoed" : b.cleared ? "cleared" : b.stage; counts[k] = (counts[k] || 0) + 1; });
+    const labels = { vetoed: "vetoed by the President", law: "signed into law", cleared: "cleared for the President", second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };
+    const order = ["law", "cleared", "vetoed", "second", "first", "committee", "introduced"];
+    const parts = order.filter((k) => counts[k]).map((k) =>
+      '<span class="' + (k === "law" ? "law" : "") + '"><b>' + counts[k] + "</b> " + labels[k] + "</span>");
     $("tally").innerHTML = '<span class="total"><b>' + BILLS.length + "</b> bills tracked</span>" + '<span class="parts">' + parts.join("") + "</span>";
   }
 

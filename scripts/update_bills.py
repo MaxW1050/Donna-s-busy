@@ -16,6 +16,7 @@ Usage:
   python3 scripts/update_bills.py                 # live, needs CONGRESS_API_KEY
   python3 scripts/update_bills.py --offline DIR   # read saved responses from DIR
 """
+import html
 import json
 import os
 import re
@@ -34,7 +35,9 @@ OUT = ROOT / "data" / "bills.js"
 API = "https://api.congress.gov/v3"
 PREFIX = "window.TRACKER = "
 
-STAGES = ["introduced", "committee", "first", "second", "cleared", "law"]
+# Five stations. "Cleared" (both chambers agree on identical text) is tracked on the side: when the second
+# chamber passes a bill without changing it, it clears at the same moment, so it is not a station of its own.
+STAGES = ["introduced", "committee", "first", "second", "law"]
 
 # type -> (display prefix, congress.gov URL slug, default origin chamber)
 TYPES = {
@@ -129,11 +132,25 @@ def summary_from_api(congress, btype, number):
     if not items:
         return ""
     text = re.sub(r"<[^>]+>", " ", items[-1].get("text", ""))
-    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", html.unescape(text).replace("\xa0", " ")).strip()
+    # Congress.gov summaries open with the bill's title. The page already shows it, so start at "This bill".
+    m = re.search(r"\bThis (?:bill|resolution|joint resolution|concurrent resolution)\b", text)
+    if m and 0 < m.start() < 200:
+        text = text[m.start():]
     if len(text) > 300:
         cut = text[:300]
         text = cut[: cut.rfind(". ") + 1] if ". " in cut else cut.rsplit(" ", 1)[0] + "..."
     return text
+
+
+def with_sponsor(summary, who):
+    """Brief description first, then who sponsored it. Skips bills that already say so."""
+    summary = summary.strip()
+    if not who or "Sponsored by" in summary:
+        return summary
+    if summary and not summary.endswith((".", "!", "?")):
+        summary += "."
+    return f"{summary} Sponsored by {who}.".strip()
 
 
 # ----------------------------------------------------- stage and event logic
@@ -145,7 +162,8 @@ def analyze(bill, actions, default_origin):
     origin = (bill.get("originChamber") or default_origin).title()
     other = "Senate" if origin == "House" else "House"
     events, seen = [], set()
-    stage_info = {}  # stage -> (date, text) for the first action reaching that stage
+    stage_info = {}  # stage -> (date, text) for the first action reaching that stage ("cleared" is not a station)
+    resolved = None  # (date, text) when the chambers had to reconcile and one agreed to the other's changes
     presented = False
 
     def add(kind, day, text, stage=None, show=True):
@@ -174,7 +192,9 @@ def analyze(bill, actions, default_origin):
                 add("passed-" + chamber, day, text, "first")
             else:
                 add("passed-" + chamber, day, text, "second")
-                if "without amendment" in amend:
+                # The second chamber passing a bill without changing it ends the back and forth,
+                # whether or not the action text says "without amendment".
+                if "with an amendment" not in amend:
                     stage_info.setdefault("cleared", (day, f"{chamber} passed it without changes"))
             continue
 
@@ -192,6 +212,7 @@ def analyze(bill, actions, default_origin):
             m = re.search(r"(House|Senate) actions", t) or re.search(r"(House|Senate) (?:agreed|concurred)", t)
             chamber = m.group(1) if m else other
             opposite = "Senate" if chamber == "House" else "House"
+            resolved = resolved or (day, f"{chamber} agreed to the {opposite} amendment{vote_phrase(t)}")
             add("resolved", day, f"{chamber} agreed to the {opposite} amendment{vote_phrase(t)}.", "cleared")
             continue
 
@@ -213,26 +234,36 @@ def analyze(bill, actions, default_origin):
         day = (bill.get("latestAction") or {}).get("actionDate", date.today().isoformat())
         add("law", day, "Became law.", "law")
 
-    reached = [STAGES.index(s) for s in stage_info]
+    cleared = "cleared" in stage_info
+    if cleared:
+        stage_info.setdefault("second", stage_info["cleared"])  # cleared implies the second chamber acted
+    reached = [STAGES.index(s) for s in stage_info if s in STAGES]
     stage = STAGES[max(reached)] if reached else "introduced"
     idx = STAGES.index(stage)
 
     tips = {}
     for s, (day, text) in stage_info.items():
+        if s not in STAGES:
+            continue
         tips[s] = f"{text.rstrip('.')}, {nice_date(day)}."
     if idx > STAGES.index("committee") and "committee" not in tips:
         tips["committee"] = "Skipped. No committee vote."
-    return stage, events, tips, presented, origin, other
+    if resolved and "second" in tips:
+        tips["second"] += f" {resolved[1]}, {nice_date(resolved[0])}."
+    return stage, events, tips, presented, origin, other, cleared
 
 
-def next_step(stage, presented, origin, other):
+def next_step(stage, presented, origin, other, cleared):
+    if stage == "second":
+        if presented:
+            return "Presented to the President. Awaiting a signature."
+        if cleared:
+            return "Next step is presentment to the President for signature."
+        return "The two chambers must now agree on identical text."
     return {
         "introduced": "Waiting on committee action.",
         "committee": f"Next is a vote in the full {origin}.",
         "first": f"Next is a vote in the {other}.",
-        "second": "The two chambers must now agree on identical text.",
-        "cleared": "Presented to the President. Awaiting a signature." if presented
-        else "Next step is presentment to the President for signature.",
         "law": "",
     }[stage]
 
@@ -243,7 +274,7 @@ def build_bill(entry, old=None):
     label, slug, default_origin = TYPES[btype]
     bill = fetch(f"bill/{congress}/{btype}/{number}")["bill"]
     actions = fetch_actions(congress, btype, number)
-    stage, events, tips, presented, origin, other = analyze(bill, actions, default_origin)
+    stage, events, tips, presented, origin, other, cleared = analyze(bill, actions, default_origin)
 
     actions_url = f"https://www.congress.gov/bill/{congress}th-congress/{slug}/{number}/all-actions"
     for e in events:
@@ -253,21 +284,32 @@ def build_bill(entry, old=None):
     tips.update(entry.get("tipOverrides", {}))
 
     latest = bill.get("latestAction") or {}
+    veto = next((e for e in events if e["text"].startswith("President vetoed")), None)
     out = {
         "id": entry.get("id") or f"{btype}{number}",
         "number": f"{label} {number}",
         "origin": origin.lower(),
         "title": entry.get("title") or bill.get("title", f"{label} {number}"),
-        "summary": entry.get("summary") or (old or {}).get("summary") or summary_from_api(congress, btype, number),
+        "summary": with_sponsor(
+            entry.get("summary") or (old or {}).get("summary") or summary_from_api(congress, btype, number),
+            sponsor_name(bill)),
         "stage": stage,
         "updated": latest.get("actionDate") or (events[-1]["date"] if events else ""),
-        "next": next_step(stage, presented, origin, other),
+        "next": next_step(stage, presented, origin, other, cleared),
         "tips": tips,
         "congressUrl": f"https://www.congress.gov/bill/{congress}th-congress/{slug}/{number}",
         "events": events,
     }
-    if stage in ("introduced", "committee", "first", "second") and latest.get("text"):
+    if cleared and stage == "second":
+        out["cleared"] = True  # both chambers agree on identical text
+    if (stage in ("introduced", "committee", "first") or (stage == "second" and not cleared)) and latest.get("text"):
         out["status"] = "Latest action: " + clean(latest["text"])[:140]
+    if veto and stage != "law":
+        # Vetoed and not (yet) overridden: it is not waiting on a signature any more
+        out["vetoed"] = True
+        out["status"] = "Vetoed by the President"
+        out["next"] = "Congress can override a veto with a two-thirds vote in both chambers."
+        out["tips"]["law"] = f"President vetoed the bill, {nice_date(veto['date'])}."
     return out
 
 

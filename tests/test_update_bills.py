@@ -27,14 +27,16 @@ class StageTests(unittest.TestCase):
         self.assertIn("Public Law 119-155", b["events"][-1]["text"])
         self.assertIn("41-0", b["tips"]["committee"])
         self.assertIn("62-33", b["tips"]["second"])
-        self.assertIn("249-176", b["tips"]["cleared"])
+        self.assertIn("249-176", b["tips"]["second"])  # the House agreeing to the Senate amendment
+        self.assertNotIn("cleared", b["tips"])
 
     def test_cleared_senate_bill_skipped_committee(self):
         b = build("s", 4631)
-        self.assertEqual(b["stage"], "cleared")
+        self.assertEqual(b["stage"], "second")
+        self.assertTrue(b["cleared"])
         self.assertEqual(b["origin"], "senate")
         self.assertEqual(b["tips"]["committee"], "Skipped. No committee vote.")
-        self.assertIn("Senate agreed to the House amendment", b["tips"]["cleared"])
+        self.assertIn("Senate agreed to the House amendment", b["tips"]["second"])
         self.assertIn("President", b["next"])
 
     def test_passed_one_chamber(self):
@@ -57,12 +59,68 @@ class StageTests(unittest.TestCase):
             self.assertEqual(dates, sorted(dates))
 
 
+class VetoTests(unittest.TestCase):
+    def test_vetoed_bill_is_not_awaiting_a_signature(self):
+        b = build("hr", 185)
+        self.assertEqual(b["stage"], "second")
+        self.assertTrue(b["vetoed"])
+        self.assertEqual(b["status"], "Vetoed by the President")
+        self.assertNotIn("signature", b["next"])
+        self.assertIn("two-thirds", b["next"])
+        self.assertTrue(b["tips"]["law"].startswith("President vetoed the bill"))
+        self.assertIn("419-4", b["tips"]["first"])
+
+    def test_signed_bill_is_not_marked_vetoed(self):
+        self.assertNotIn("vetoed", build("hr", 2347))
+
+
+class SummaryTests(unittest.TestCase):
+    def test_summary_drops_the_repeated_title(self):
+        text = ub.summary_from_api(119, "hr", 185)
+        self.assertTrue(text.startswith("This bill strengthens"))
+        self.assertNotIn("&nbsp;", text)
+
+
+class SponsorTests(unittest.TestCase):
+    def test_every_summary_names_its_sponsor(self):
+        b = build("hr", 11270, summary="A farm bill.")
+        self.assertEqual(b["summary"], "A farm bill. Sponsored by Rep. Glenn Thompson (R-PA).")
+
+    def test_sponsor_not_added_twice(self):
+        b = build("hr", 11270, summary="A farm bill. Sponsored by Rep. Glenn Thompson (R-PA).")
+        self.assertEqual(b["summary"].count("Sponsored by"), 1)
+
+    def test_hand_written_sponsor_line_is_kept(self):
+        b = build("s", 4631, summary="Protects whistleblowers. Sponsored by Sen. Gary Peters (D-MI) with Sen. Chuck Grassley (R-IA).")
+        self.assertTrue(b["summary"].endswith("with Sen. Chuck Grassley (R-IA)."))
+
+
 class HelperTests(unittest.TestCase):
     def test_vote_phrase(self):
         self.assertEqual(ub.vote_phrase("Passed by the Yeas and Nays: 376 - 43 (Roll no. 355)."), ", 376-43")
         self.assertEqual(ub.vote_phrase("Agreed to by voice vote."), " by voice vote")
         self.assertEqual(ub.vote_phrase("passed by Unanimous Consent."), " by unanimous consent")
         self.assertEqual(ub.vote_phrase("Placed on the calendar."), "")
+
+    def test_second_chamber_passing_unchanged_clears_the_bill(self):
+        bill = {"originChamber": "Senate", "introducedDate": "2026-01-01"}
+        actions = [
+            {"actionDate": "2026-02-01", "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Unanimous Consent."},
+            {"actionDate": "2026-12-09", "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill Agreed to by voice vote."},
+        ]
+        result = ub.analyze(bill, actions, "Senate")
+        self.assertEqual(result[0], "second")
+        self.assertTrue(result[6])  # cleared: Congress is done, only the President is left
+
+    def test_second_chamber_amending_does_not_clear_the_bill(self):
+        bill = {"originChamber": "Senate", "introducedDate": "2026-01-01"}
+        actions = [
+            {"actionDate": "2026-02-01", "text": "Passed/agreed to in Senate: Passed Senate by Unanimous Consent."},
+            {"actionDate": "2026-12-09", "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote."},
+        ]
+        result = ub.analyze(bill, actions, "Senate")
+        self.assertEqual(result[0], "second")
+        self.assertFalse(result[6])  # still has to be reconciled
 
     def test_disagreement_is_not_clearing(self):
         bill = {"originChamber": "House", "introducedDate": "2026-01-01"}
