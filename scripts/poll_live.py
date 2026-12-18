@@ -111,11 +111,26 @@ def parse_house(xml_bytes, ids):
             if label_re(label).search(desc) and not NOISE.search(desc):
                 at = stamp[:4] + "-" + stamp[4:6] + "-" + stamp[6:8] + "T" + stamp[9:11] + ":" + stamp[12:14] if len(stamp) >= 15 else ""
                 if bid not in out or at > out[bid]["at"]:
-                    out[bid] = {"chamber": "House", "note": short(desc), "at": at}
+                    out[bid] = {"chamber": "House", "note": short(desc, 56).rstrip(".") + ", " + day_label(at), "at": at}
     return out
 
 
 # ---------------------------------------------------------------- Senate
+def day_label(iso):
+    """'2026-12-17...' -> 'Dec 17'"""
+    return datetime.fromisoformat(iso[:10]).strftime("%b ") + str(int(iso[8:10])) if iso else ""
+
+
+def senate_note(question, result, yeas, nays, iso_day):
+    """One short line, like 'Senate passed 62-33, Dec 17' or 'Senate cloture agreed 92-7, Dec 17'."""
+    q = re.sub(r"^on (the )?|^motion to |\s*motion$", "", (question or "").strip().lower()).strip()
+    res = (result or "").strip().lower().replace("agreed to", "agreed")
+    if "passage" in q or res.startswith("veto"):
+        q = ""  # the result already says it ("passed", "veto overridden")
+    parts = ["Senate", q, res, ("%s-%s" % (yeas, nays)) if yeas and nays else ""]
+    return " ".join(x for x in parts if x) + ", " + day_label(iso_day) if iso_day else " ".join(x for x in parts if x)
+
+
 def parse_senate_votes(xml_bytes, ids, year):
     """Latest Senate roll call per bill: {id: {chamber, note, at}}. Newest vote is listed first."""
     out = {}
@@ -124,16 +139,12 @@ def parse_senate_votes(xml_bytes, ids, year):
         issue = (v.findtext("issue") or "").strip()
         for bid, label in ids:
             if issue == label and bid not in out:
-                q = re.sub(r"^On (the |Passage of the )?", "", (v.findtext("question") or "").strip()).strip()
-                res = (v.findtext("result") or "").strip()
-                yeas, nays = v.findtext("vote_tally/yeas"), v.findtext("vote_tally/nays")
-                tally = ", %s-%s" % (yeas, nays) if yeas and nays else ""
                 try:
                     d = datetime.strptime((v.findtext("vote_date") or "") + " " + str(year), "%d-%b %Y").date().isoformat()
                 except ValueError:
                     d = ""
-                day = datetime.fromisoformat(d).strftime("%b %-d") if d else ""
-                out[bid] = {"chamber": "Senate", "note": "Senate %s: %s%s, %s" % (q.lower(), res.lower(), tally, day), "at": d + "T00:00"}
+                note = senate_note(v.findtext("question"), v.findtext("result"), v.findtext("vote_tally/yeas"), v.findtext("vote_tally/nays"), d)
+                out[bid] = {"chamber": "Senate", "note": note, "at": d + "T00:00"}
     return out
 
 

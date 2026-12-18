@@ -90,24 +90,29 @@
     return { text: t, plain: !/^(House|Senate|President)\b/.test(t) };
   }
 
-  /* The popup over the station a bill is waiting on. In order of priority:
-       1. Polling saw floor action on the bill: "In progress", with the latest note under it.
-       2. The bill has a "voteAt" time: "Vote scheduled ...".
-       3. The chamber that votes next has a session coming up: "Next session" and its date.
+  /* The popup over the station a bill is waiting on: one short line. In order of priority:
+       1. Polling saw recent floor action on the bill, e.g. "Senate cloture agreed 92-7, Dec 17".
+       2. The bill has a "voteAt" time: "Vote scheduled Dec 18, 2 PM ET".
+       3. The chamber that votes next has a session coming up: "Next session Dec 21, 9 AM ET".
      Otherwise there is no popup. Times are Eastern. */
-  const etText = (iso, opts) => new Date(iso).toLocaleString("en-US", Object.assign({ month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York", timeZoneName: "short" }, opts)).replace(/ /g, "\u00a0");  // no-break spaces keep the time on one line
+  function etText(iso) {
+    const d = new Date(iso), f = (o) => d.toLocaleString("en-US", Object.assign({ timeZone: "America/New_York" }, o));
+    const min = f({ minute: "numeric" });
+    const time = f(min === "0" ? { hour: "numeric" } : { hour: "numeric", minute: "2-digit" });
+    return (f({ month: "short", day: "numeric" }) + ", " + time + " ET").replace(/ /g, "\u00a0");  // no-break spaces keep it on one line
+  }
   function nextSession(b, i) {
     const L = window.LIVE || {};
     const chamber = i === 2 ? b.origin : i === 3 ? (b.origin === "house" ? "senate" : "house") : null;  // stations 3 and 4 are chamber votes
     const iso = chamber === "house" ? L.houseNext : chamber === "senate" ? L.senateNext : null;
     return iso && new Date(iso) > new Date() ? iso : null;
   }
-  function popView(b, i) {
+  function popText(b, i) {
     const live = window.LIVE && window.LIVE.bills && window.LIVE.bills[b.id];
-    if (live && live.note) return { head: "In progress", sub: live.note.charAt(0).toUpperCase() + live.note.slice(1) };
-    if (b.voteAt && !isNaN(new Date(b.voteAt))) return { head: "Vote scheduled", sub: etText(b.voteAt) };
+    if (live && live.note) return live.note.charAt(0).toUpperCase() + live.note.slice(1);
+    if (b.voteAt && !isNaN(new Date(b.voteAt))) return "Vote scheduled " + etText(b.voteAt);
     const next = nextSession(b, i);
-    return next ? { head: "Next session", sub: etText(next, { weekday: "short" }) } : null;
+    return next ? "Next session " + etText(next) : "";
   }
 
   function card(b) {
@@ -125,8 +130,8 @@
     const reach = waiting || stopped ? step : step - 1;
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
-    const view = waiting && popView(b, step);
-    const pop = view ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + esc(view.head) + (view.sub ? "<small>" + esc(view.sub) + "</small>" : "") + "</span>" : "";
+    const text = waiting && popText(b, step);
+    const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + esc(text) + "</span>" : "";
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +

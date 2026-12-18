@@ -29,7 +29,7 @@ Every 30 minutes a GitHub Action runs `scripts/update_bills.py`. For each bill i
 
 ### Live floor notes
 
-A second Action, `.github/workflows/poll-live.yml`, runs `scripts/poll_live.py` every 5 minutes on weekdays (8 a.m. to midnight Eastern). It reads the House Clerk floor XML and the Senate roll call and floor schedule feeds, and writes `data/live.js`. The popup over a bill's next station says "In progress" (with the latest floor note) when polling has seen recent action on the bill. Otherwise it says "Next session" and its date, in Eastern time. Bills waiting on a committee or the President get no popup, since the feeds have no times for those. These feeds say what happened, not what is scheduled, so a "Vote scheduled" time still needs a `voteAt` on the bill. The feeds publish no rate limits, so the poller makes 4 small requests per run, pauses between them, and stops quietly on any error.
+A second Action, `.github/workflows/poll-live.yml`, runs `scripts/poll_live.py` every 5 minutes on weekdays (8 a.m. to midnight Eastern). It reads the House Clerk floor XML and the Senate roll call and floor schedule feeds, and writes `data/live.js`. The popup over a bill's next station gives one short line, like "Senate cloture agreed 92-7, Dec 17", when polling has seen recent action on the bill. Otherwise it says "Next session Dec 21, 9 AM ET" for the chamber that votes next. Bills waiting on a committee or the President get no popup, since the feeds have no times for those. These feeds say what happened, not what is scheduled, so a "Vote scheduled" time still needs a `voteAt` on the bill. The feeds publish no rate limits, so the poller makes 4 small requests per run, pauses between them, and stops quietly on any error.
 
 ### One-time setup: the API key
 
