@@ -11,8 +11,9 @@ Headlines that pass neither stage are dropped. (A later stage could send ambiguo
 model; this version does not.)
 
 Writes data/buzz.js (window.BUZZ = {...}) with a count per bill id. Rewritten only when counts change.
-Cautious: one request per bill, 6 seconds apart (GDELT asks for one every 5), no retries, and any error
-stops the run without changes.
+Cautious: one request per bill, 6 seconds apart (GDELT asks for one every 5). A 429 or 5xx is retried
+after 15, 30 and 45 seconds; if it still fails the run stops without changes and exits with an error,
+so GitHub shows it as failed instead of passing quietly.
 
 Usage:
   python3 scripts/poll_buzz.py                 # live
@@ -39,6 +40,7 @@ PREFIX = "window.BUZZ = "
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
 UA = "bill-tracker-buzz-poller"
 PAUSE = 6
+RETRY_WAITS = (15, 30, 45)  # seconds to wait before each retry after a 429 or a 5xx; GDELT throttles unpredictably per IP
 WINDOW = "7d"
 MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title or alias match
 
@@ -94,6 +96,23 @@ def query(b):
     return "(" + " OR ".join(terms) + ")" if len(terms) > 1 else terms[0]
 
 
+def request(req):
+    """Open req, retrying after the RETRY_WAITS when GDELT says 429 (too fast) or 5xx. Any other failure, or running out of retries, raises Blocked."""
+    for wait in RETRY_WAITS + (None,):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            retry = e.code == 429 or e.code >= 500
+            err = "GDELT returned HTTP %s" % e.code
+        except (urllib.error.URLError, TimeoutError) as e:
+            retry, err = True, "GDELT failed: %s" % e
+        if wait is None or not retry:
+            raise Blocked(err)
+        print("%s, retrying in %ss" % (err, wait))
+        time.sleep(wait)
+
+
 def fetch(b, offline_dir):
     if offline_dir:
         p = Path(offline_dir) / ("gdelt_%s.json" % bill_id(b))
@@ -101,13 +120,7 @@ def fetch(b, offline_dir):
     qs = urllib.parse.urlencode({"query": query(b), "mode": "artlist", "maxrecords": 250,
                                  "format": "json", "timespan": WINDOW, "sourcelang": "english"})
     req = urllib.request.Request(API + "?" + qs, headers={"User-Agent": UA})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            body = r.read()
-    except urllib.error.HTTPError as e:
-        raise Blocked("GDELT returned HTTP %s" % e.code)
-    except (urllib.error.URLError, TimeoutError) as e:
-        raise Blocked("GDELT failed: %s" % e)
+    body = request(req)
     time.sleep(PAUSE)
     try:
         return json.loads(body).get("articles", [])
@@ -124,7 +137,7 @@ def main(argv):
             counts[bill_id(b)] = count(fetch(b, offline), b)
     except Blocked as e:
         print("GDELT unavailable, no changes made:", e)
-        return 0
+        return 1  # a failed run shows red in GitHub instead of passing quietly
     data = {"window": WINDOW, "counts": counts}
     old = {}
     if OUT.exists():
