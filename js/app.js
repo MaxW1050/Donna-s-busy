@@ -311,7 +311,7 @@
     const q = $("q"), cs = getComputedStyle(q), ctx = document.createElement("canvas").getContext("2d");
     ctx.font = cs.font;
     const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
-    q.style.width = Math.ceil(ctx.measureText(q.placeholder).width + pad + 4) + "px";
+    q.style.width = Math.ceil(ctx.measureText(q.placeholder).width + pad + 24) + "px";
   };
   fitSearch();
   const refit = () => document.querySelectorAll(".pop").forEach(fit);  // text widths change once the web font loads
