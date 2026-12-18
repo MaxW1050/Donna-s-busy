@@ -168,7 +168,7 @@
     const stopped = b.vetoed || b.rejected;  // vetoed, or voted down in a chamber (set "rejected": true on the bill)
     const stageName = b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared);
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
-       where the bill is waiting to be passed, has a green ring, a hollow center, and radiates. */
+       where the bill is waiting to be passed, has a purple ring, a hollow center, and radiates. */
     const waiting = step < N && !stopped;  // a bill that is waiting on its next station
     /* The line runs to the waiting station, or to the orange ring where a vetoed or rejected bill was stopped,
        or to the last station reached. */

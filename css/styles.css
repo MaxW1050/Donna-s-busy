@@ -9,9 +9,9 @@
   --accent-soft: #272c47;
   --rep: #f2575c;
   --dem: #2f8dff;  /* a true blue, no purple */
-  --law: #3dd6a0;
-  --stop: #ff4526;  /* vetoed or rejected: red-orange, apart from the Republican red and clear against green */
-  --law-soft: #1c3a30;
+  --law: #a78bfa;  /* purple: links, highlights, progress line, law stage */
+  --stop: #ff4526;  /* vetoed or rejected: red-orange, apart from the Republican red and clear against purple */
+  --law-soft: #2b2447;
   --track: #35373c;
   --session: #ff9a2e;  /* "In session" popup: orange */
   --mark: #ffb84d;
@@ -79,7 +79,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 @keyframes grow { from { clip-path: inset(0 100% 0 0); } }
 .node { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--surface); border: 3px solid var(--track); }
 .node.done { background: var(--law); border-color: var(--law); }
-/* The station a bill is waiting on: the line reaches it and rings it in green, but its center stays hollow.
+/* The station a bill is waiting on: the line reaches it and rings it in purple, but its center stays hollow.
    A thin ring also leaves it, grows and fades, then repeats. A vetoed or rejected bill gets the same
    hollow ring and halo in red-orange, at the station where it was stopped. */
 .node.wait, .node.stop { --ring: var(--law); background: var(--bg); border-color: var(--ring); }
