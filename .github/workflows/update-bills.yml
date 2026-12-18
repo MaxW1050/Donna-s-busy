@@ -1,0 +1,53 @@
+name: Update bills
+
+on:
+  schedule:
+    # Every 30 minutes. GitHub may start a run a few minutes late when it is busy.
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}   # lets you run it by hand from the Actions tab
+
+# The job only needs to write to this repository's contents.
+permissions:
+  contents: write
+
+# Never run two updates at once.
+concurrency:
+  group: update-bills
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tests still pass
+        run: python3 -m unittest discover -s tests
+
+      - name: Fetch the latest bill status from Congress.gov
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: python3 scripts/update_bills.py
+
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain data/bills.js)" ]; then
+            git add data/bills.js
+            git commit -m "Update bill data"
+            git push
+          else
+            echo "No bill changes to commit."
+          fi
+
+      # GitHub switches off scheduled runs in a public repo after 60 days with no
+      # commits. If bills stay quiet that long, make a tiny commit to keep it alive.
+      - name: Keep the schedule alive
+        run: |
+          age=$(( $(date +%s) - $(git log -1 --format=%ct) ))
+          if [ "$age" -gt $(( 45 * 86400 )) ]; then
+            git commit --allow-empty -m "Keep scheduled updates active"
+            git push
+          fi
