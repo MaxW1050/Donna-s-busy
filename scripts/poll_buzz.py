@@ -11,9 +11,12 @@ Headlines that pass neither stage are dropped. (A later stage could send ambiguo
 model; this version does not.)
 
 Writes data/buzz.js (window.BUZZ = {...}) with a count per bill id. Rewritten only when counts change.
-Cautious: one request per bill, 6 seconds apart (GDELT asks for one every 5). A 429 or 5xx is retried
-after 15, 30 and 45 seconds; if it still fails the run stops without changes and exits with an error,
-so GitHub shows it as failed instead of passing quietly.
+Cautious: GDELT throttles shared IPs, so we ask as little as we can.
+  * Bills that became law more than 7 days ago are skipped (they count 0). The rest are polled newest activity first.
+  * One request per polled bill, 20 seconds apart (GDELT asks for one every 5).
+  * A 429 or 5xx is retried after 15, 30 and 45 seconds. If a bill still fails, we stop asking GDELT for this run:
+    bills already fetched get fresh counts and the others keep their previous counts.
+  * The run exits with an error (so GitHub shows it as failed) only if no bill got fresh data.
 
 Usage:
   python3 scripts/poll_buzz.py                 # live
@@ -40,7 +43,7 @@ STATE = ROOT / "data" / "bills.js"  # written by update_bills.py; tells us each 
 PREFIX = "window.BUZZ = "
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
 UA = "bill-tracker-buzz-poller"
-PAUSE = 6
+PAUSE = 20  # seconds between requests; GDELT asks for 5 but throttles shared runner IPs, so be generous
 MAX_RETRY_WAIT = 120  # never sit longer than this on one Retry-After
 RETRY_WAITS = (15, 30, 45)  # seconds to wait before each retry after a 429 or a 5xx; GDELT throttles unpredictably per IP
 WINDOW = "7d"
@@ -163,25 +166,44 @@ def fetch(b, offline_dir):
         return []  # GDELT answers plain text when nothing matches
 
 
-def main(argv):
-    offline = argv[argv.index("--offline") + 1] if "--offline" in argv else None
-    bills = json.loads(WATCHLIST.read_text())["bills"]
-    counts = {}
+def read_buzz():
+    """The payload currently in data/buzz.js, or {} if it is missing or unreadable."""
     try:
-        for i, b in enumerate(bills):
+        return json.loads(OUT.read_text()[len(PREFIX):].rsplit(";", 1)[0])
+    except (OSError, ValueError):
+        return {}
+
+
+def collect(bills, active, previous, offline):
+    """(counts, stale ids). counts covers every watchlist bill: fresh for the active bills fetched, the previous count
+    for active bills we could not fetch (GDELT said no, so we stop asking), and 0 for skipped bills."""
+    counts = {bill_id(b): 0 for b in bills}
+    stale = []
+    try:
+        for i, b in enumerate(active):
             if i and not offline:
                 time.sleep(PAUSE)  # space the requests, but not before the first or after the last
             counts[bill_id(b)] = count(fetch(b, offline), b)
     except Blocked as e:
-        print("GDELT unavailable, no changes made:", e)
-        return 1  # a failed run shows red in GitHub instead of passing quietly
+        print("GDELT unavailable:", e)
+        stale = [bill_id(b) for b in active[i:]]  # the bill that failed and every one after it
+        for bid in stale:
+            counts[bid] = previous.get(bid, 0)
+    return counts, stale
+
+
+def main(argv):
+    offline = argv[argv.index("--offline") + 1] if "--offline" in argv else None
+    bills = json.loads(WATCHLIST.read_text())["bills"]
+    active = active_bills(bills, read_stages(), date.today())
+    old = read_buzz()
+    counts, stale = collect(bills, active, old.get("counts", {}), offline)
+    if active and len(stale) == len(active):
+        print("No fresh buzz data, no changes made.")
+        return 1  # a run that learned nothing shows red in GitHub instead of passing quietly
+    if stale:
+        print("Stale (kept previous count):", ", ".join(stale))
     data = {"window": WINDOW, "counts": counts}
-    old = {}
-    if OUT.exists():
-        try:
-            old = json.loads(OUT.read_text()[len(PREFIX):].rsplit(";", 1)[0])
-        except ValueError:
-            pass
     old.pop("checkedAt", None)
     if old == data:
         print("No buzz changes.")

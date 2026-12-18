@@ -146,3 +146,113 @@ class ReadStagesTests(unittest.TestCase):
     def test_garbage_is_empty(self):
         pb.STATE.write_text("window.TRACKER = {not json};")
         self.assertEqual(pb.read_stages(), {})
+
+
+def make_bill(n):
+    return {"congress": 119, "type": "hr", "number": n, "title": "Bill Number %d Act of 2026" % n}
+
+
+class CollectTests(unittest.TestCase):
+    """collect() with fetch replaced: bill n gets n fresh headlines unless it is listed in `blocked`."""
+
+    def setUp(self):
+        self.real_fetch, self.real_sleep = pb.fetch, pb.time.sleep
+        self.sleeps, self.fetched, self.blocked = [], [], set()
+        pb.time.sleep = self.sleeps.append
+
+        def fake(b, offline):
+            self.fetched.append(b["number"])
+            if b["number"] in self.blocked:
+                raise pb.Blocked("GDELT returned HTTP 429")
+            return [{"title": "Bill Number %d Act: story %d" % (b["number"], i)} for i in range(b["number"])]
+        pb.fetch = fake
+
+    def tearDown(self):
+        pb.fetch, pb.time.sleep = self.real_fetch, self.real_sleep
+
+    def test_fresh_counts_for_active_zero_for_skipped(self):
+        bills = [make_bill(n) for n in (1, 2, 3)]
+        counts, stale = pb.collect(bills, [bills[0], bills[2]], {"hr2": 99}, None)
+        self.assertEqual(counts, {"hr1": 1, "hr2": 0, "hr3": 3})
+        self.assertEqual(stale, [])
+
+    def test_blocked_midway_keeps_previous_counts(self):
+        bills = [make_bill(n) for n in (1, 2, 3)]
+        self.blocked = {2}
+        counts, stale = pb.collect(bills, bills, {"hr2": 7, "hr3": 5}, None)
+        self.assertEqual(counts, {"hr1": 1, "hr2": 7, "hr3": 5})
+        self.assertEqual(stale, ["hr2", "hr3"])
+        self.assertEqual(self.fetched, [1, 2])  # no third request after GDELT said no
+
+    def test_blocked_first_request_everything_stale(self):
+        bills = [make_bill(n) for n in (1, 2)]
+        self.blocked = {1}
+        counts, stale = pb.collect(bills, bills, {"hr1": 4, "hr2": 6}, None)
+        self.assertEqual(counts, {"hr1": 4, "hr2": 6})
+        self.assertEqual(stale, ["hr1", "hr2"])
+
+    def test_missing_previous_defaults_to_zero(self):
+        bills = [make_bill(n) for n in (1, 2)]
+        self.blocked = {2}
+        counts, stale = pb.collect(bills, bills, {}, None)
+        self.assertEqual(counts, {"hr1": 1, "hr2": 0})
+
+    def test_ignores_previous_counts_for_bills_not_in_watchlist(self):
+        bills = [make_bill(1)]
+        counts, _ = pb.collect(bills, bills, {"hr1": 1, "hr77": 50}, None)
+        self.assertEqual(counts, {"hr1": 1})
+
+    def test_pauses_between_live_requests_only(self):
+        bills = [make_bill(1), make_bill(2)]
+        pb.collect(bills, bills, {}, None)
+        self.assertEqual(self.sleeps, [pb.PAUSE])
+        self.sleeps.clear()
+        pb.collect(bills, bills, {}, "some/dir")
+        self.assertEqual(self.sleeps, [])
+
+    def test_pause_is_twenty_seconds(self):
+        self.assertEqual(pb.PAUSE, 20)
+
+
+class MainTests(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.tmp = Path(tempfile.mkdtemp())
+        self.saved = (pb.WATCHLIST, pb.STATE, pb.OUT, pb.fetch, pb.time.sleep)
+        pb.WATCHLIST, pb.STATE, pb.OUT = self.tmp / "watchlist.json", self.tmp / "bills.js", self.tmp / "buzz.js"  # no bills.js: all active
+        pb.WATCHLIST.write_text(json.dumps({"bills": [make_bill(n) for n in (1, 2, 3)]}))
+        pb.time.sleep = lambda s: None
+        self.blocked = set()
+
+        def fake(b, offline):
+            if b["number"] in self.blocked:
+                raise pb.Blocked("GDELT returned HTTP 429")
+            return [{"title": "Bill Number %d Act: story %d" % (b["number"], i)} for i in range(b["number"])]
+        pb.fetch = fake
+
+    def tearDown(self):
+        pb.WATCHLIST, pb.STATE, pb.OUT, pb.fetch, pb.time.sleep = self.saved
+
+    def written(self):
+        return json.loads(pb.OUT.read_text()[len(pb.PREFIX):].rsplit(";", 1)[0])
+
+    def test_partial_run_exits_0_and_writes_merged_counts(self):
+        pb.OUT.write_text(pb.PREFIX + json.dumps({"window": "7d", "counts": {"hr1": 0, "hr2": 8, "hr3": 9}}) + ";\n")
+        self.blocked = {2}
+        self.assertEqual(pb.main([]), 0)
+        self.assertEqual(self.written()["counts"], {"hr1": 1, "hr2": 8, "hr3": 9})
+
+    def test_no_fresh_data_exits_1_and_leaves_file_untouched(self):
+        self.blocked = {1}
+        self.assertEqual(pb.main([]), 1)
+        self.assertFalse(pb.OUT.exists())
+        old = pb.PREFIX + json.dumps({"window": "7d", "counts": {"hr1": 5}}) + ";\n"
+        pb.OUT.write_text(old)
+        self.assertEqual(pb.main([]), 1)
+        self.assertEqual(pb.OUT.read_text(), old)
+
+    def test_unchanged_counts_do_not_rewrite(self):
+        self.assertEqual(pb.main([]), 0)
+        first = pb.OUT.read_text()
+        self.assertEqual(pb.main([]), 0)
+        self.assertEqual(pb.OUT.read_text(), first)
