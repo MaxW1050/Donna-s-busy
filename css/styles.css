@@ -7,6 +7,8 @@
   --line: #2a2b2e;
   --accent: #8097ff;
   --accent-soft: #272c47;
+  --rep: #f2575c;
+  --dem: #5f8cff;
   --law: #3dd6a0;
   --law-soft: #1c3a30;
   --track: #35373c;
@@ -59,23 +61,22 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .card h2 { font: 700 clamp(22px, 3.4vw, 28px)/1.18 var(--font-display); letter-spacing: -.01em; }
 .sum { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; }
 .stagehead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-top: 28px; }
-.stagename { font: 800 22px/1.2 var(--font-display); letter-spacing: -.015em; color: var(--accent); }
-.stagename.law { color: var(--law); }
+.stagename { font: 800 22px/1.2 var(--font-display); letter-spacing: -.015em; color: var(--ink); }
 .stepof { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* The route: a line, six stations, one marked as where the bill is now */
 .meter { position: relative; margin-top: 12px; }
 .track { position: relative; height: 32px; }
 .track::before { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--track); }
-.fill { position: absolute; left: calc(100% / 12); top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--accent); }
+.p-r { --p: var(--rep); }
+.p-d { --p: var(--dem); }
+.fill { position: absolute; left: calc(100% / 12); top: 50%; height: 4px; margin-top: -2px; display: flex; border-radius: 2px; overflow: hidden; }
+.seg { flex: 1; background: var(--p); }
 .fill.go { animation: grow .9s cubic-bezier(.2,.7,.2,1) both; }
-.fill.law { background: var(--law); }
-@keyframes grow { from { width: 0; } }
+@keyframes grow { from { clip-path: inset(0 100% 0 0); } }
 .node { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--surface); border: 3px solid var(--track); }
-.node.done { background: var(--accent); border-color: var(--accent); }
-.law .node.done, .fill.law ~ .node.done { background: var(--law); border-color: var(--law); }
-.node.cur { width: 28px; height: 28px; margin: -14px 0 0 -14px; box-shadow: 0 0 0 5px var(--accent-soft); }
-.fill.law ~ .node.cur { box-shadow: 0 0 0 5px var(--law-soft); }
+.node.done { background: var(--p); border-color: var(--p); }
+.node.cur { width: 28px; height: 28px; margin: -14px 0 0 -14px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--p) 28%, transparent); }
 .node.cur::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--mark); }
 .scale { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 6px; }
 .scale span { text-align: center; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--muted); }
@@ -87,7 +88,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .hit:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 #tip { position: fixed; z-index: 30; max-width: min(240px, calc(100vw - 16px)); padding: 9px 12px; border-radius: 8px; background: #2c2d31; border: 1px solid #3d3f45; color: #fff; font-size: 13px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); pointer-events: none; }
 #tip[hidden] { display: none; }
-#tip b { font-weight: 700; color: var(--mark); }
+#tip b { font-weight: 700; color: var(--p); }
 
 .now { margin: 20px 0 0; font-size: 15px; }
 .now b { font-weight: 600; }
