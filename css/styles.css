@@ -79,7 +79,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .node.done { background: var(--law); border-color: var(--law); }
 .node.cur { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
 /* The halo is only the radiation: a thin ring leaves the circle, grows and fades, then repeats */
-.node.cur::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--law); opacity: 0; animation: radiate 4.4s ease-out infinite; }
+.node.cur::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--law); opacity: 0; animation: radiate 3.4s ease-out infinite; }
 @keyframes radiate { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(1.75); opacity: 0; } }
 .node.cur::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--mark); }
 .scale { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 6px; }
