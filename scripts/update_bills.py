@@ -136,6 +136,16 @@ def summary_from_api(congress, btype, number):
     return text
 
 
+def with_sponsor(summary, who):
+    """Brief description first, then who sponsored it. Skips bills that already say so."""
+    summary = summary.strip()
+    if not who or "Sponsored by" in summary:
+        return summary
+    if summary and not summary.endswith((".", "!", "?")):
+        summary += "."
+    return f"{summary} Sponsored by {who}.".strip()
+
+
 # ----------------------------------------------------- stage and event logic
 def analyze(bill, actions, default_origin):
     """Return (stage, events, tips, has_presented) worked out from the action history.
@@ -258,7 +268,9 @@ def build_bill(entry, old=None):
         "number": f"{label} {number}",
         "origin": origin.lower(),
         "title": entry.get("title") or bill.get("title", f"{label} {number}"),
-        "summary": entry.get("summary") or (old or {}).get("summary") or summary_from_api(congress, btype, number),
+        "summary": with_sponsor(
+            entry.get("summary") or (old or {}).get("summary") or summary_from_api(congress, btype, number),
+            sponsor_name(bill)),
         "stage": stage,
         "updated": latest.get("actionDate") or (events[-1]["date"] if events else ""),
         "next": next_step(stage, presented, origin, other),

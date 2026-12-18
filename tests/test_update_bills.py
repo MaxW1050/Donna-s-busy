@@ -57,6 +57,20 @@ class StageTests(unittest.TestCase):
             self.assertEqual(dates, sorted(dates))
 
 
+class SponsorTests(unittest.TestCase):
+    def test_every_summary_names_its_sponsor(self):
+        b = build("hr", 11270, summary="A farm bill.")
+        self.assertEqual(b["summary"], "A farm bill. Sponsored by Rep. Glenn Thompson (R-PA).")
+
+    def test_sponsor_not_added_twice(self):
+        b = build("hr", 11270, summary="A farm bill. Sponsored by Rep. Glenn Thompson (R-PA).")
+        self.assertEqual(b["summary"].count("Sponsored by"), 1)
+
+    def test_hand_written_sponsor_line_is_kept(self):
+        b = build("s", 4631, summary="Protects whistleblowers. Sponsored by Sen. Gary Peters (D-MI) with Sen. Chuck Grassley (R-IA).")
+        self.assertTrue(b["summary"].endswith("with Sen. Chuck Grassley (R-IA)."))
+
+
 class HelperTests(unittest.TestCase):
     def test_vote_phrase(self):
         self.assertEqual(ub.vote_phrase("Passed by the Yeas and Nays: 376 - 43 (Roll no. 355)."), ", 376-43")
