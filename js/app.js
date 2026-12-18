@@ -309,25 +309,22 @@
     const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
     $("asof").textContent = "Last update: " + when + ".";
   }
-  /* Size the search bubble to its placeholder in whatever font the browser really uses */
-  const fitSearch = () => {
-    const q = $("q"), cs = getComputedStyle(q), ctx = document.createElement("canvas").getContext("2d");
-    ctx.font = cs.font;
+  /* Size a bubble to the text it shows (plus slack), using the font the browser really loaded */
+  const measure = document.createElement("canvas").getContext("2d");
+  const fitPill = (el, text, slack) => {
+    const cs = getComputedStyle(el);
+    measure.font = cs.font;
     const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
-    q.style.width = Math.ceil(ctx.measureText(q.placeholder).width + pad + 24) + "px";
+    el.style.width = Math.ceil(measure.measureText(text).width + pad + slack) + "px";
   };
-  fitSearch();
-  /* Size the sort bubble to the option it shows, not to its longest option */
-  const fitSort = () => {
-    const el = $("sort"), cs = getComputedStyle(el), ctx = document.createElement("canvas").getContext("2d");
-    ctx.font = cs.font;
-    const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
-    el.style.width = Math.ceil(ctx.measureText(el.options[el.selectedIndex].text).width + pad + 8) + "px";
+  const fitPills = () => {
+    fitPill($("q"), $("q").placeholder, 24);
+    fitPill($("sort"), $("sort").selectedOptions[0].text, 8);  // the option shown, not the longest one
   };
-  fitSort();
-  $("sort").addEventListener("change", fitSort);
-  const refit = () => document.querySelectorAll(".pop").forEach(fit);  // text widths change once the web font loads
-  if (document.fonts) { document.fonts.ready.then(() => { refit(); fitSearch(); fitSort(); }); document.fonts.addEventListener("loadingdone", () => { refit(); fitSearch(); fitSort(); }); }
+  const refit = () => { document.querySelectorAll(".pop").forEach(fit); fitPills(); };  // text widths change once the web font loads
+  fitPills();
+  $("sort").addEventListener("change", fitPills);
+  if (document.fonts) { document.fonts.ready.then(refit); document.fonts.addEventListener("loadingdone", refit); }
   readParams();
   tally();
   key();
