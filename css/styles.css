@@ -13,6 +13,7 @@
   --stop: #ff4526;  /* vetoed or rejected: red-orange, apart from the Republican red and clear against green */
   --law-soft: #1c3a30;
   --track: #35373c;
+  --session: #ff9a2e;  /* "In session" popup: orange */
   --mark: #ffb84d;
   --total: #ffb84d;
   --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -104,6 +105,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .card.tipping .pop { display: none; }
 #tip[hidden] { display: none; }
 #tip b, .pop b { font-weight: 700; color: var(--p); }
+.pop b.live { color: var(--session); }
 
 .now { margin: 20px 0 0; }
 .nowhead { margin: 0; display: flex; gap: 10px; align-items: baseline; font-size: 13px; color: var(--muted); }
