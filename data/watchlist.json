@@ -1,0 +1,36 @@
+{
+  "_help": "Bills to track. Only congress, type and number are required: the updater fills in everything else from Congress.gov. Add title or summary to write your own. tipOverrides pins the tooltip text for a step. extraEvents adds history items the API does not have. type is one of hr, s, hjres, sjres, hconres, sconres, hres, sres.",
+  "bills": [
+    {
+      "congress": 119,
+      "type": "hr",
+      "number": 2347,
+      "title": "Bipartisan American Affordability and Jobs Act of 2026",
+      "summary": "Overhauls federal permitting by streamlining requirements under the National Environmental Policy Act, the Clean Water Act, the Endangered Species Act and related laws.",
+      "tipOverrides": {
+        "introduced": "Rep. Lloyd Smucker (R-PA), Mar 25, 2025. Senate later swapped in the permitting text."
+      }
+    },
+    {
+      "congress": 119,
+      "type": "s",
+      "number": 4631,
+      "title": "Expanding Whistleblower Protections for Contractors Act of 2026",
+      "summary": "Protects whistleblowers, including federal contractors, from retaliation when a federal employee orders a reprisal. Sponsored by Sen. Gary Peters with Sen. Chuck Grassley.",
+      "extraEvents": [
+        {
+          "date": "2026-07-20",
+          "text": "House passed the companion bill, H.R. 5578, by a unanimous vote.",
+          "source": { "label": "Congressional Record", "url": "https://www.govinfo.gov/link/crec/172/h/4664" }
+        }
+      ]
+    },
+    {
+      "congress": 119,
+      "type": "hr",
+      "number": 11270,
+      "title": "Farm, Food, and National Security Act of 2026",
+      "summary": "A five-year farm bill funding USDA programs through fiscal 2031. The compromise text delays state cost-sharing for SNAP by two years and makes year-round E15 permanent."
+    }
+  ]
+}

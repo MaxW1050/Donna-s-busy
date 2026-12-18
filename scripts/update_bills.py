@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""Refresh data/bills.js from the Congress.gov API.
+
+Reads the bills to track from data/watchlist.json, asks the Congress.gov API for
+each bill's details and full action history, works out which of the six tracker
+steps the bill has reached, and writes data/bills.js (which the website loads).
+
+Needs only the Python standard library. The API key comes from the
+CONGRESS_API_KEY environment variable (free: https://api.congress.gov/sign-up/).
+
+Safe by design:
+  * A bill that fails to load keeps its previous data instead of being dropped.
+  * The file is only rewritten when something actually changed.
+
+Usage:
+  python3 scripts/update_bills.py                 # live, needs CONGRESS_API_KEY
+  python3 scripts/update_bills.py --offline DIR   # read saved responses from DIR
+"""
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+WATCHLIST = ROOT / "data" / "watchlist.json"
+OUT = ROOT / "data" / "bills.js"
+API = "https://api.congress.gov/v3"
+PREFIX = "window.TRACKER = "
+
+STAGES = ["introduced", "committee", "first", "second", "cleared", "law"]
+
+# type -> (display prefix, congress.gov URL slug, default origin chamber)
+TYPES = {
+    "hr": ("H.R.", "house-bill", "House"),
+    "s": ("S.", "senate-bill", "Senate"),
+    "hjres": ("H.J.Res.", "house-joint-resolution", "House"),
+    "sjres": ("S.J.Res.", "senate-joint-resolution", "Senate"),
+    "hconres": ("H.Con.Res.", "house-concurrent-resolution", "House"),
+    "sconres": ("S.Con.Res.", "senate-concurrent-resolution", "Senate"),
+    "hres": ("H.Res.", "house-resolution", "House"),
+    "sres": ("S.Res.", "senate-resolution", "Senate"),
+}
+
+OFFLINE_DIR = None
+
+
+# ---------------------------------------------------------------- API access
+def fetch(path, **params):
+    """GET one Congress.gov API path and return parsed JSON."""
+    if OFFLINE_DIR:
+        # bill/119/hr/2347 -> hr_2347.json, bill/119/hr/2347/actions -> hr_2347_actions.json
+        parts = path.split("/")
+        name = "_".join([parts[2], parts[3]] + parts[4:]) + ".json"
+        return json.loads((Path(OFFLINE_DIR) / name).read_text())
+    key = os.environ.get("CONGRESS_API_KEY", "").strip()
+    url = f"{API}/{path}?" + urllib.parse.urlencode({"format": "json", **params})
+    req = urllib.request.Request(url, headers={"X-Api-Key": key, "User-Agent": "bill-tracker-updater"})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.load(resp)
+        except urllib.error.HTTPError as err:
+            if err.code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(3 * 2 ** attempt)
+                continue
+            raise
+        except urllib.error.URLError:
+            if attempt < 3:
+                time.sleep(3 * 2 ** attempt)
+                continue
+            raise
+
+
+def fetch_actions(congress, btype, number):
+    actions, offset = [], 0
+    while True:
+        data = fetch(f"bill/{congress}/{btype}/{number}/actions", limit=250, offset=offset)
+        actions += data.get("actions", [])
+        if not data.get("pagination", {}).get("next"):
+            break
+        offset += 250
+    # The API lists newest first. Work oldest to newest, keeping the API order within a day.
+    return sorted(reversed(actions), key=lambda a: a["actionDate"])
+
+
+# ------------------------------------------------------------------ helpers
+def clean(text):
+    """Drop Congressional Record references like (CR S6539) and tidy spaces."""
+    text = re.sub(r"\s*\((?:CR|consideration|text)[^)]*\)", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def nice_date(iso):
+    d = date.fromisoformat(iso)
+    return f"{d.strftime('%b')} {d.day}, {d.year}"
+
+
+def vote_phrase(text):
+    m = re.search(r"\b(\d+)\s*-\s*(\d+)\b", text)
+    if m:
+        return f", {m.group(1)}-{m.group(2)}"
+    if re.search(r"voice vote", text, re.I):
+        return " by voice vote"
+    if re.search(r"unanimous consent", text, re.I):
+        return " by unanimous consent"
+    return ""
+
+
+def sponsor_name(bill):
+    try:
+        s = bill["sponsors"][0]
+        return f"{s['fullName'].split()[0]} {s['firstName']} {s['lastName']} ({s['party']}-{s['state']})"
+    except (KeyError, IndexError, AttributeError):
+        return None
+
+
+def summary_from_api(congress, btype, number):
+    try:
+        items = fetch(f"bill/{congress}/{btype}/{number}/summaries").get("summaries", [])
+    except Exception:
+        return ""
+    if not items:
+        return ""
+    text = re.sub(r"<[^>]+>", " ", items[-1].get("text", ""))
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) > 300:
+        cut = text[:300]
+        text = cut[: cut.rfind(". ") + 1] if ". " in cut else cut.rsplit(" ", 1)[0] + "..."
+    return text
+
+
+# ----------------------------------------------------- stage and event logic
+def analyze(bill, actions, default_origin):
+    """Return (stage, events, tips, has_presented) worked out from the action history.
+
+    events are dicts {date, text}; tips map stage -> short text.
+    """
+    origin = (bill.get("originChamber") or default_origin).title()
+    other = "Senate" if origin == "House" else "House"
+    events, seen = [], set()
+    stage_info = {}  # stage -> (date, text) for the first action reaching that stage
+    presented = False
+
+    def add(kind, day, text, stage=None, show=True):
+        if (kind, day) in seen:
+            return
+        seen.add((kind, day))
+        if show:
+            events.append({"date": day, "text": text})
+        if stage and stage not in stage_info:
+            stage_info[stage] = (day, text)
+
+    who = sponsor_name(bill)
+    if bill.get("introducedDate"):
+        add("intro", bill["introducedDate"], f"Introduced in the {origin}" + (f" by {who}." if who else "."), "introduced")
+
+    for a in actions:
+        t, day = a["text"], a["actionDate"]
+
+        m = re.match(r"Passed/agreed to in (House|Senate)", t)
+        if m:
+            chamber = m.group(1)
+            amend = " with an amendment" if re.search(r"with an amendment|as amended", t, re.I) else (
+                " without amendment" if re.search(r"without amendment", t, re.I) else "")
+            text = f"{chamber} passed the bill{amend}{vote_phrase(t)}."
+            if chamber == origin:
+                add("passed-" + chamber, day, text, "first")
+            else:
+                add("passed-" + chamber, day, text, "second")
+                if "without amendment" in amend:
+                    stage_info.setdefault("cleared", (day, f"{chamber} passed it without changes"))
+            continue
+
+        if re.search(r"ordered to be reported", t, re.I):
+            add("ordered", day, f"Committee voted to report the bill{vote_phrase(t)}.", "committee")
+            continue
+        if re.match(r"Reported\b", t) or re.search(r"discharged (by|from)", t, re.I):
+            c = re.search(r"Committee on ([A-Z][^.,(]*)", t)
+            text = f"Reported by the Committee on {c.group(1).strip()}." if c else "Reported by committee."
+            add("reported", day, text, "committee")
+            continue
+
+        if re.match(r"Resolving differences", t) and re.search(r"agree|concur", t, re.I) \
+                and not re.search(r"disagree|failed|not agreed", t, re.I):
+            m = re.search(r"(House|Senate) actions", t) or re.search(r"(House|Senate) (?:agreed|concurred)", t)
+            chamber = m.group(1) if m else other
+            opposite = "Senate" if chamber == "House" else "House"
+            add("resolved", day, f"{chamber} agreed to the {opposite} amendment{vote_phrase(t)}.", "cleared")
+            continue
+
+        if re.match(r"Cleared for White House", t):
+            stage_info.setdefault("cleared", (day, "Cleared for the White House"))
+            continue
+        if re.match(r"Presented to President", t):
+            presented = True
+            add("presented", day, "Presented to the President.", "cleared")
+            continue
+        m = re.match(r"Became (Public|Private) Law No: ?([\w-]+)", t)
+        if m:
+            add("law", day, f"President signed the bill. It became {m.group(1)} Law {m.group(2).rstrip('.')}.", "law")
+            continue
+        if re.match(r"Vetoed by President", t):
+            add("veto", day, "President vetoed the bill.")
+
+    if bill.get("laws") and "law" not in stage_info:
+        day = (bill.get("latestAction") or {}).get("actionDate", date.today().isoformat())
+        add("law", day, "Became law.", "law")
+
+    reached = [STAGES.index(s) for s in stage_info]
+    stage = STAGES[max(reached)] if reached else "introduced"
+    idx = STAGES.index(stage)
+
+    tips = {}
+    for s, (day, text) in stage_info.items():
+        tips[s] = f"{text.rstrip('.')}, {nice_date(day)}."
+    if idx > STAGES.index("committee") and "committee" not in tips:
+        tips["committee"] = "Skipped. No committee vote."
+    return stage, events, tips, presented, origin, other
+
+
+def next_step(stage, presented, origin, other):
+    return {
+        "introduced": "Waiting on committee action.",
+        "committee": f"Next is a vote in the full {origin}.",
+        "first": f"Next is a vote in the {other}.",
+        "second": "The two chambers must now agree on identical text.",
+        "cleared": "Presented to the President. Awaiting a signature." if presented
+        else "Next step is presentment to the President for signature.",
+        "law": "",
+    }[stage]
+
+
+# -------------------------------------------------------------- build a bill
+def build_bill(entry):
+    congress, btype, number = entry["congress"], entry["type"].lower(), entry["number"]
+    label, slug, default_origin = TYPES[btype]
+    bill = fetch(f"bill/{congress}/{btype}/{number}")["bill"]
+    actions = fetch_actions(congress, btype, number)
+    stage, events, tips, presented, origin, other = analyze(bill, actions, default_origin)
+
+    actions_url = f"https://www.congress.gov/bill/{congress}th-congress/{slug}/{number}/all-actions"
+    for e in events:
+        e["source"] = {"label": "Congress.gov", "url": actions_url}
+    events += entry.get("extraEvents", [])
+    events.sort(key=lambda e: e["date"])
+    tips.update(entry.get("tipOverrides", {}))
+
+    latest = bill.get("latestAction") or {}
+    out = {
+        "id": entry.get("id") or f"{btype}{number}",
+        "number": f"{label} {number}",
+        "origin": origin.lower(),
+        "title": entry.get("title") or bill.get("title", f"{label} {number}"),
+        "summary": entry.get("summary") or summary_from_api(congress, btype, number),
+        "stage": stage,
+        "updated": latest.get("actionDate") or (events[-1]["date"] if events else ""),
+        "next": next_step(stage, presented, origin, other),
+        "tips": tips,
+        "congressUrl": f"https://www.congress.gov/bill/{congress}th-congress/{slug}/{number}",
+        "events": events,
+    }
+    if stage in ("introduced", "committee", "first", "second") and latest.get("text"):
+        out["status"] = "Latest action: " + clean(latest["text"])[:140]
+    return out
+
+
+# --------------------------------------------------------------------- main
+def load_previous():
+    try:
+        text = OUT.read_text()
+        return json.loads(text[text.index(PREFIX) + len(PREFIX):].rstrip().rstrip(";"))
+    except (OSError, ValueError):
+        return {"bills": []}
+
+
+def main(argv):
+    global OFFLINE_DIR
+    if "--offline" in argv:
+        OFFLINE_DIR = argv[argv.index("--offline") + 1]
+    elif not os.environ.get("CONGRESS_API_KEY", "").strip():
+        print("CONGRESS_API_KEY is not set. Get a free key at https://api.congress.gov/sign-up/", file=sys.stderr)
+        return 1
+
+    watch = json.loads(WATCHLIST.read_text())["bills"]
+    previous = load_previous()
+    old_by_id = {b["id"]: b for b in previous.get("bills", [])}
+
+    bills, failures = [], 0
+    for entry in watch:
+        name = f"{entry['type']}{entry['number']}"
+        try:
+            bill = build_bill(entry)
+            print(f"ok     {name}: {bill['stage']}")
+        except Exception as err:  # keep the old data rather than drop the bill
+            failures += 1
+            print(f"::warning::{name} failed ({type(err).__name__}: {err}); keeping previous data", file=sys.stderr)
+            bill = old_by_id.get(entry.get("id") or name)
+            if not bill:
+                continue
+        bills.append(bill)
+
+    if watch and failures == len(watch):
+        print("Every bill failed to update, so nothing was written.", file=sys.stderr)
+        return 1
+
+    if bills == previous.get("bills"):
+        print("No changes.")
+        return 0
+
+    data = {
+        "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": "Congress.gov API",
+        "bills": bills,
+    }
+    header = ("/* AUTO-GENERATED by scripts/update_bills.py. Do not edit by hand:\n"
+              "   change data/watchlist.json instead. */\n")
+    OUT.write_text(header + PREFIX + json.dumps(data, indent=2, ensure_ascii=True) + ";\n")
+    print(f"Wrote {OUT.relative_to(ROOT)} with {len(bills)} bills.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

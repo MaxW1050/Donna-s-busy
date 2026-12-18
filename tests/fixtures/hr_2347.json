@@ -1,0 +1,105 @@
+{
+    "bill": {
+        "actions": {
+            "count": 50,
+            "url": "https://api.congress.gov/v3/bill/119/hr/2347/actions?format=json"
+        },
+        "amendments": {
+            "count": 178,
+            "url": "https://api.congress.gov/v3/bill/119/hr/2347/amendments?format=json"
+        },
+        "cboCostEstimates": [
+            {
+                "description": "As reported by the House Committee on Ways and Means on April 9, 2026",
+                "pubDate": "2026-04-24T19:11:00Z",
+                "title": "H.R. 2347, Survivor Justice Tax Prevention Act",
+                "url": "https://www.cbo.gov/publication/62383"
+            },
+            {
+                "description": "Letter to the Honorable Ron Johnson and the Honorable Jeff Merkley",
+                "pubDate": "2026-11-13T14:40:00Z",
+                "title": "Preliminary Estimate of the Budgetary Effects of the Bipartisan American Affordability and Jobs Act of 2026, an Amendment in the Nature of a Substitute to H.R. 2347, the Survivor Justice Tax Prevention Act",
+                "url": "https://www.cbo.gov/publication/62908"
+            }
+        ],
+        "committeeReports": [
+            {
+                "citation": "H. Rept. 119-599",
+                "url": "https://api.congress.gov/v3/committee-report/119/HRPT/599?format=json"
+            }
+        ],
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/119/hr/2347/committees?format=json"
+        },
+        "congress": 119,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 171, Number 54 (Tuesday, March 25, 2025)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. SMUCKER:\nH.R. 2347.\nCongress has the power to enact this legislation pursuant\nto the following:\nClause I of Section 8 of the Constitution\n[Page H1275]\n</pre>",
+        "cosponsors": {
+            "count": 3,
+            "countIncludingWithdrawnCosponsors": 3,
+            "url": "https://api.congress.gov/v3/bill/119/hr/2347/cosponsors?format=json"
+        },
+        "introducedDate": "2025-03-25",
+        "latestAction": {
+            "actionDate": "2026-12-03",
+            "text": "Became Public Law No: 119-155."
+        },
+        "laws": [
+            {
+                "number": "119-155",
+                "type": "Public Law"
+            }
+        ],
+        "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347",
+        "number": "2347",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Environmental Protection"
+        },
+        "relatedBills": {
+            "count": 13,
+            "url": "https://api.congress.gov/v3/bill/119/hr/2347/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "S001199",
+                "district": 11,
+                "firstName": "Lloyd",
+                "fullName": "Rep. Smucker, Lloyd [R-PA-11]",
+                "isByRequest": "N",
+                "lastName": "Smucker",
+                "party": "R",
+                "state": "PA",
+                "url": "https://api.congress.gov/v3/member/S001199?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 53,
+            "url": "https://api.congress.gov/v3/bill/119/hr/2347/subjects?format=json"
+        },
+        "summaries": {
+            "count": 2,
+            "url": "https://api.congress.gov/v3/bill/119/hr/2347/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 7,
+            "url": "https://api.congress.gov/v3/bill/119/hr/2347/text?format=json"
+        },
+        "title": "Bipartisan American Affordability and Jobs Act of 2026",
+        "titles": {
+            "count": 10,
+            "url": "https://api.congress.gov/v3/bill/119/hr/2347/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-12-09T17:27:47Z",
+        "updateDateIncludingText": "2026-12-09T17:27:47Z"
+    },
+    "request": {
+        "billNumber": "2347",
+        "billType": "hr",
+        "congress": "119",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

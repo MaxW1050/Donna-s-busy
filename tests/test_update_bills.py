@@ -1,0 +1,79 @@
+"""Checks the stage logic against saved Congress.gov responses (no network needed).
+
+Run: python3 -m unittest discover -s tests
+"""
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "scripts"))
+import update_bills as ub  # noqa: E402
+
+ub.OFFLINE_DIR = str(HERE / "fixtures")
+
+
+def build(btype, number, **extra):
+    return ub.build_bill({"congress": 119, "type": btype, "number": number, **extra})
+
+
+class StageTests(unittest.TestCase):
+    def test_signed_law(self):
+        b = build("hr", 2347)
+        self.assertEqual(b["stage"], "law")
+        self.assertEqual(b["origin"], "house")
+        self.assertEqual(b["next"], "")
+        self.assertNotIn("status", b)
+        self.assertIn("Public Law 119-155", b["events"][-1]["text"])
+        self.assertIn("41-0", b["tips"]["committee"])
+        self.assertIn("62-33", b["tips"]["second"])
+        self.assertIn("249-176", b["tips"]["cleared"])
+
+    def test_cleared_senate_bill_skipped_committee(self):
+        b = build("s", 4631)
+        self.assertEqual(b["stage"], "cleared")
+        self.assertEqual(b["origin"], "senate")
+        self.assertEqual(b["tips"]["committee"], "Skipped. No committee vote.")
+        self.assertIn("Senate agreed to the House amendment", b["tips"]["cleared"])
+        self.assertIn("President", b["next"])
+
+    def test_passed_one_chamber(self):
+        b = build("hr", 11270)
+        self.assertEqual(b["stage"], "first")
+        self.assertIn("376-43", b["tips"]["first"])
+        self.assertTrue(b["status"].startswith("Latest action:"))
+        self.assertNotIn("(CR", b["status"])
+        self.assertEqual(b["next"], "Next is a vote in the Senate.")
+
+    def test_manual_overrides_win(self):
+        b = build("hr", 2347, tipOverrides={"first": "Pinned text."},
+                  extraEvents=[{"date": "2025-01-01", "text": "Note.", "source": {"label": "x", "url": "https://x"}}])
+        self.assertEqual(b["tips"]["first"], "Pinned text.")
+        self.assertEqual(b["events"][0]["text"], "Note.")
+
+    def test_events_are_in_date_order(self):
+        for args in (("hr", 2347), ("s", 4631), ("hr", 11270)):
+            dates = [e["date"] for e in build(*args)["events"]]
+            self.assertEqual(dates, sorted(dates))
+
+
+class HelperTests(unittest.TestCase):
+    def test_vote_phrase(self):
+        self.assertEqual(ub.vote_phrase("Passed by the Yeas and Nays: 376 - 43 (Roll no. 355)."), ", 376-43")
+        self.assertEqual(ub.vote_phrase("Agreed to by voice vote."), " by voice vote")
+        self.assertEqual(ub.vote_phrase("passed by Unanimous Consent."), " by unanimous consent")
+        self.assertEqual(ub.vote_phrase("Placed on the calendar."), "")
+
+    def test_disagreement_is_not_clearing(self):
+        bill = {"originChamber": "House", "introducedDate": "2026-01-01"}
+        actions = [
+            {"actionDate": "2026-02-01", "text": "Passed/agreed to in House: On passage Passed by the Yeas and Nays: 300 - 100."},
+            {"actionDate": "2026-03-01", "text": "Passed/agreed to in Senate: Passed Senate with an amendment by voice vote."},
+            {"actionDate": "2026-04-01", "text": "Resolving differences -- House actions: On motion that the House disagree to the Senate amendment Agreed to by voice vote."},
+        ]
+        stage = ub.analyze(bill, actions, "House")[0]
+        self.assertEqual(stage, "second")
+
+
+if __name__ == "__main__":
+    unittest.main()

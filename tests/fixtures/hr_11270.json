@@ -1,0 +1,79 @@
+{
+    "bill": {
+        "actions": {
+            "count": 23,
+            "url": "https://api.congress.gov/v3/bill/119/hr/11270/actions?format=json"
+        },
+        "amendments": {
+            "count": 26,
+            "url": "https://api.congress.gov/v3/bill/119/hr/11270/amendments?format=json"
+        },
+        "committees": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/119/hr/11270/committees?format=json"
+        },
+        "congress": 119,
+        "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 172, Number 187 (Wednesday, December 9, 2026)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. THOMPSON of Pennsylvania:\nH.R. 11270.\nCongress has the power to enact this legislation pursuant\nto the following:\nThe ability to regulate interstate commerce and with\nforeign Nations pursuant to Article 1, Section 8, Clause 3\nincludes the power to regulate commodity prices, practices\naffecting them and the trading or donation of the commodities\nto impoverished nations. In addition, the Congress has the\npower to provide for the general Welfare of the United States\nunder Article 1, Section 8, Clause 1 which includes the power\nto promote the development of Rural America through research\nand extension of credit.\n[Page H6812]\n</pre>",
+        "cosponsors": {
+            "count": 1,
+            "countIncludingWithdrawnCosponsors": 1,
+            "url": "https://api.congress.gov/v3/bill/119/hr/11270/cosponsors?format=json"
+        },
+        "introducedDate": "2026-12-09",
+        "latestAction": {
+            "actionDate": "2026-12-15",
+            "text": "Cloture motion on the measure presented in Senate. (CR S6539)"
+        },
+        "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+        "number": "11270",
+        "originChamber": "House",
+        "originChamberCode": "H",
+        "policyArea": {
+            "name": "Agriculture and Food"
+        },
+        "relatedBills": {
+            "count": 84,
+            "url": "https://api.congress.gov/v3/bill/119/hr/11270/relatedbills?format=json"
+        },
+        "sponsors": [
+            {
+                "bioguideId": "T000467",
+                "district": 15,
+                "firstName": "Glenn",
+                "fullName": "Rep. Thompson, Glenn [R-PA-15]",
+                "isByRequest": "N",
+                "lastName": "Thompson",
+                "party": "R",
+                "state": "PA",
+                "url": "https://api.congress.gov/v3/member/T000467?format=json"
+            }
+        ],
+        "subjects": {
+            "count": 121,
+            "url": "https://api.congress.gov/v3/bill/119/hr/11270/subjects?format=json"
+        },
+        "summaries": {
+            "count": 1,
+            "url": "https://api.congress.gov/v3/bill/119/hr/11270/summaries?format=json"
+        },
+        "textVersions": {
+            "count": 3,
+            "url": "https://api.congress.gov/v3/bill/119/hr/11270/text?format=json"
+        },
+        "title": "Farm, Food, and National Security Act of 2026",
+        "titles": {
+            "count": 5,
+            "url": "https://api.congress.gov/v3/bill/119/hr/11270/titles?format=json"
+        },
+        "type": "HR",
+        "updateDate": "2026-12-17T22:12:01Z",
+        "updateDateIncludingText": "2026-12-17T22:12:01Z"
+    },
+    "request": {
+        "billNumber": "11270",
+        "billType": "hr",
+        "congress": "119",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

@@ -11,7 +11,8 @@
     { key: "law",        name: "President",      desc: "The President signs it into law." }
   ];
 
-  const BILLS = window.BILLS || [];
+  const TRACKER = window.TRACKER || { bills: [] };
+  const BILLS = TRACKER.bills;
   const $ = (id) => document.getElementById(id);
   let firstPaint = true;
 
@@ -19,7 +20,6 @@
   const stepOf = (b) => STAGES.findIndex((s) => s.key === b.stage) + 1;
   const pctOf = (b) => stepOf(b) / STAGES.length * 100;
   const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-  const fmtLong = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 
   function stageLabel(key, origin) {
     const first = origin === "house" ? "House" : "Senate";
@@ -48,7 +48,6 @@
   function card(b) {
     const pct = pctOf(b);
     const isLaw = b.stage === "law";
-    const latest = b.events[b.events.length - 1];
     const N = STAGES.length;
     const step = stepOf(b);
     const stageName = stageLabel(b.stage, b.origin);
@@ -72,7 +71,7 @@
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
           '<div class="fill' + (isLaw ? " law" : "") + (firstPaint ? " go" : "") + '" style="width:' + pct + '%"></div>' + ticks + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
-      '<p class="now">' + (b.status ? "<b>" + esc(b.status) + "</b> &middot; " + fmt(latest.date) : "Updated " + fmt(latest.date)) + "</p>" +
+      '<p class="now">' + (b.status ? "<b>" + esc(b.status) + "</b> &middot; " + fmt(b.updated) : "Updated " + fmt(b.updated)) + "</p>" +
       (b.next ? '<p class="next">' + esc(b.next) + "</p>" : "") +
       "<details><summary>History (" + b.events.length + ')</summary><ol class="hist">' + hist + "</ol>" +
       '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details></li>';
@@ -164,7 +163,12 @@
 
   ["q", "chamber", "sort"].forEach((id) => $(id).addEventListener(id === "q" ? "input" : "change", () => { writeParams(); render(); }));
 
-  $("asof").textContent = "Status as of " + fmtLong(window.AS_OF || new Date().toISOString().slice(0, 10)) + ". " + (window.SOURCES_NOTE || "");
+  if (TRACKER.generatedAt) {
+    const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+    $("asof").textContent = "Checked against Congress.gov every 30 minutes. Last change picked up " + when + ".";
+  } else {
+    $("asof").textContent = "Status taken from Congress.gov.";
+  }
   readParams();
   tally();
   key();
