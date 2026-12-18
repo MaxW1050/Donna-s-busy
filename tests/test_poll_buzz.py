@@ -210,6 +210,26 @@ class CollectTests(unittest.TestCase):
         pb.collect(bills, bills, {}, "some/dir")
         self.assertEqual(self.sleeps, [])
 
+    def test_stops_when_time_budget_is_spent(self):
+        clock = [0]
+        real = pb.time.monotonic
+        pb.time.monotonic = lambda: clock[0]
+        self.addCleanup(setattr, pb.time, "monotonic", real)
+        inner = pb.fetch
+
+        def slow(b, offline):  # each request "takes" just over half the budget
+            clock[0] += pb.BUDGET_SECONDS // 2 + 1
+            return inner(b, offline)
+        pb.fetch = slow
+        bills = [make_bill(n) for n in (1, 2, 3, 4)]
+        counts, stale = pb.collect(bills, bills, {"hr3": 5, "hr4": 6}, None)
+        self.assertEqual(counts, {"hr1": 1, "hr2": 2, "hr3": 5, "hr4": 6})
+        self.assertEqual(stale, ["hr3", "hr4"])
+        self.assertEqual(self.fetched, [1, 2])  # hr3 was never requested
+
+    def test_budget_leaves_room_before_the_job_timeout(self):
+        self.assertLessEqual(pb.BUDGET_SECONDS, 15 * 60)  # poll-buzz.yml allows 25 min; one bill's retries can take ~8 more
+
     def test_pause_is_twenty_seconds(self):
         self.assertEqual(pb.PAUSE, 20)
 

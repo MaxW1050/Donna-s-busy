@@ -16,6 +16,7 @@ Cautious: GDELT throttles shared IPs, so we ask as little as we can.
   * One request per polled bill, 20 seconds apart (GDELT asks for one every 5).
   * A 429 or 5xx is retried after 15, 30 and 45 seconds. If a bill still fails, we stop asking GDELT for this run:
     bills already fetched get fresh counts and the others keep their previous counts.
+  * A run stops starting new requests after 15 minutes (the job is killed at 25), keeping what it has.
   * The run exits with an error (so GitHub shows it as failed) only if no bill got fresh data.
 
 Usage:
@@ -47,6 +48,7 @@ PAUSE = 20  # seconds between requests; GDELT asks for 5 but throttles shared ru
 MAX_RETRY_WAIT = 120  # never sit longer than this on one Retry-After
 RETRY_WAITS = (15, 30, 45)  # seconds to wait before each retry after a 429 or a 5xx; GDELT throttles unpredictably per IP
 WINDOW = "7d"
+BUDGET_SECONDS = 15 * 60  # stop starting new requests after this; one bill's retries can add ~8 min, and the job is killed at 25
 ACTIVE_DAYS = 7  # a bill that became law longer ago than this is no longer polled
 MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title or alias match
 
@@ -179,10 +181,13 @@ def collect(bills, active, previous, offline):
     for active bills we could not fetch (GDELT said no, so we stop asking), and 0 for skipped bills."""
     counts = {bill_id(b): 0 for b in bills}
     stale = []
+    deadline = time.monotonic() + BUDGET_SECONDS
     try:
         for i, b in enumerate(active):
             if i and not offline:
                 time.sleep(PAUSE)  # space the requests, but not before the first or after the last
+            if time.monotonic() > deadline:
+                raise Blocked("time budget of %d seconds spent" % BUDGET_SECONDS)  # keep what we have before the job is killed
             counts[bill_id(b)] = count(fetch(b, offline), b)
     except Blocked as e:
         print("GDELT unavailable:", e)
