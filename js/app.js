@@ -106,15 +106,16 @@
     const isLaw = b.stage === "law";
     const N = STAGES.length;
     const step = stepOf(b);
-    const stageName = b.vetoed ? "Vetoed by the President" : stageLabel(b.stage, b.origin, b.cleared);
+    const stopped = b.vetoed || b.rejected;  // vetoed, or voted down in a chamber (set "rejected": true on the bill)
+    const stageName = b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared);
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
        where the bill is waiting to be passed, has a green ring, a hollow center, and radiates. */
-    const waiting = step < N && !b.vetoed;  // a bill that is waiting on its next station
+    const waiting = step < N && !stopped;  // a bill that is waiting on its next station
     /* The line runs to the waiting station, or to the last one reached. A vetoed bill got as far as the
        President's desk, so its line stops halfway between the last station and the President. */
-    const reach = waiting ? step : b.vetoed ? step - 0.5 : step - 1;
+    const reach = waiting ? step : stopped ? step - 0.5 : step - 1;
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
-    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
+    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
     const pop = waiting ? '<span class="pop' + (b.voteAt ? " sched" : "") + '" style="left:' + ((step + 0.5) / N * 100) + '%">' + esc(popText(b)) + "</span>" : "";
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
