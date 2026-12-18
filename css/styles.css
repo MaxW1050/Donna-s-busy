@@ -107,7 +107,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 #tip b, .pop b { font-weight: 700; color: var(--p); }
 .pop b.live { color: var(--session); }
 
-.now { margin: 18px 0 0; }
+.now { margin: 20px 0 0; }
 .nowhead { margin: 0; display: flex; gap: 10px; align-items: baseline; font-size: 13px; color: var(--muted); }
 .act { margin: 2px 0 0; font-size: 15px; font-weight: 600; max-width: 60%; }  /* stops before the 4th station's column */
 @media (max-width: 640px) { .act { max-width: none; } }

@@ -185,10 +185,11 @@
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
           '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
+      '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
+        (b.status ? '<p class="act">' + esc(b.status) + "</p>" : "") + "</div>" +
       "<details><summary>History</summary><ol class=\"hist\">" + hist + "</ol>" +
       '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details>' +
-      '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
-        (b.status ? '<p class="act">' + esc(b.status) + "</p>" : "") + "</div></div></li>";
+      "</div></li>";
   }
 
   /* Keep search, filter and sort in the URL so a filtered view can be shared */
