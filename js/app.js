@@ -119,7 +119,11 @@
   }
   const IN_SESSION = "In session";
   const SESSION_MS = 12 * 3600e3;  // a chamber that convened within this long ago, with no later session listed, is still in session
+  /* Both chambers agree on the text but the bill has not been sent to the President yet. It is being "enrolled":
+     the originating chamber prepares the final copy and its leaders sign it. */
+  const preparing = (b) => b.cleared && !b.presented;
   function popText(b, i) {
+    if (preparing(b)) return "Being prepared for the President";
     const live = window.LIVE && window.LIVE.bills && window.LIVE.bills[b.id];
     if (live && live.note) return glue(live.note.charAt(0).toUpperCase() + live.note.slice(1));
     const iso = convene(b, i);
@@ -160,11 +164,10 @@
     const stageName = b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared);
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
        where the bill is waiting to be passed, has a green ring, a hollow center, and radiates. */
-    const transit = b.cleared && !b.presented && !stopped && step < N;  // both chambers agree, but it has not reached the President yet
-    const waiting = step < N && !stopped && !transit;  // a bill that is waiting on its next station
+    const waiting = step < N && !stopped;  // a bill that is waiting on its next station
     /* The line runs to the waiting station, or to the orange ring where a vetoed or rejected bill was stopped,
        or to the last station reached. */
-    const reach = transit ? step - 0.5 : waiting || stopped ? step : step - 1;
+    const reach = preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
     const text = waiting && popText(b, step);
