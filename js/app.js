@@ -78,7 +78,7 @@
   }
 
   /* What the tooltip says. Introduced reads "By Sen. Name (P-ST), date." and a skipped committee reads
-     "No committee vote." Both are plain text: no colored first word. */
+     "No committee vote." Only a tip that opens with a chamber or the President gets a colored first word. */
   function tipView(b, i) {
     let t = tipText(b, i);
     if (STAGES[i].key === "introduced") {
@@ -87,7 +87,8 @@
       return { text: t, plain: true };
     }
     if (/^Skipped\.\s*/.test(t)) return { text: t.replace(/^Skipped\.\s*/, ""), plain: true };
-    return { text: t, plain: false };
+    /* Party color is only for people and chambers. "Not reached yet", "Committee", "Cleared" stay plain. */
+    return { text: t, plain: !/^(House|Senate|President)\b/.test(t) };
   }
 
   function card(b) {
