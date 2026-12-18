@@ -115,6 +115,12 @@
     return next ? "Next session " + etText(next) : "";
   }
 
+  /* A popup that opens with "House" or "Senate" colors that word by the party in control of the chamber */
+  function popHtml(text) {
+    const m = text.match(/^(House|Senate)\b([\s\S]*)$/);
+    return m ? '<b class="p-' + CONTROL[m[1].toLowerCase()].toLowerCase() + '">' + m[1] + "</b>" + esc(m[2]) : esc(text);
+  }
+
   function card(b) {
     const pct = pctOf(b);
     const isLaw = b.stage === "law";
@@ -131,7 +137,7 @@
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
     const text = waiting && popText(b, step);
-    const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + esc(text) + "</span>" : "";
+    const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
