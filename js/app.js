@@ -118,12 +118,12 @@
       '<a class="permalink" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">Link</a></div>' +
       '<div class="main"><h2>' + esc(b.title) + "</h2>" +
       '<p class="sum">' + rich(b.summary) + "</p>" +
-      '<div class="stagehead"><span class="stagename">' + esc(stageName) + '</span><span class="stepof">Step ' + step + " of " + N + "</span></div>" +
       '<div class="meter">' +
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
           '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
-      '<p class="now">' + (b.status ? "<b>" + esc(b.status) + "</b> &middot; " + fmt(b.updated) : "Updated " + fmt(b.updated)) + "</p>" +
+      '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
+        (b.status ? '<p class="act">' + esc(b.status) + "</p>" : "") + "</div>" +
       (b.next ? '<p class="next">' + esc(b.next) + "</p>" : "") +
       "<details><summary>History (" + b.events.length + ')</summary><ol class="hist">' + hist + "</ol>" +
       '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details></div></li>';
