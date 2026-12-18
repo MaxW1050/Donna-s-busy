@@ -40,6 +40,7 @@ WATCHLIST = ROOT / "data" / "watchlist.json"
 OUT = ROOT / "data" / "live.js"
 PREFIX = "window.LIVE = "
 
+EASTERN_TZ = ZoneInfo("America/New_York")
 UA = "bill-tracker-live-poller"
 PAUSE = 2  # seconds between requests
 OFFLINE_DIR = None
@@ -135,6 +136,17 @@ def parse_senate_votes(xml_bytes, ids, year):
     return out
 
 
+def parse_house_next(xml_bytes):
+    """When the House next convenes, as local ISO time, or ''."""
+    m = re.search(r'next-legislative-day-convenes="(\d{4})(\d{2})(\d{2})T(\d{2}):(\d{2})"', xml_bytes.decode("utf-8", "replace"))
+    return "%s-%s-%sT%s:%s" % m.groups() if m else ""
+
+
+def eastern(local_iso):
+    """'2026-12-21T09:00' -> '2026-12-21T09:00:00-05:00' (Eastern, with the right daylight-saving offset)."""
+    return datetime.fromisoformat(local_iso).replace(tzinfo=EASTERN_TZ).isoformat() if local_iso else ""
+
+
 def parse_senate_schedule(json_bytes):
     """Next Senate convene time as ISO local time, or ''."""
     try:
@@ -151,10 +163,12 @@ def collect(now):
     notes = {}
     congress, session = bills[0].get("congress", 119), (2 if now.year % 2 == 0 else 1)
 
-    for day in house_days(now):
+    house_next = ""
+    for day in house_days(now):  # newest first
         data = get("https://clerk.house.gov/floor/%s.xml" % day, "house_%s.xml" % day)
         if data:
             merge(notes, parse_house(data, ids))
+            house_next = house_next or parse_house_next(data)
 
     data = get("https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_%d_%d.xml" % (congress, session), "senate_votes.xml")
     if data:
@@ -165,12 +179,12 @@ def collect(now):
 
     cutoff = (now - timedelta(days=STALE_DAYS)).strftime("%Y-%m-%dT%H:%M")
     return {"bills": {k: v for k, v in sorted(notes.items()) if v["at"] >= cutoff},
-            "senateConvenes": convene}
+            "houseNext": eastern(house_next), "senateNext": eastern(convene)}
 
 
 def main(argv):
     global OFFLINE_DIR
-    now = datetime.now(ZoneInfo("America/New_York"))  # House and Senate days follow Eastern time
+    now = datetime.now(EASTERN_TZ)  # House and Senate days follow Eastern time
     if "--offline" in argv:
         OFFLINE_DIR = argv[argv.index("--offline") + 1]
         now = datetime(2026, 12, 18, 9, 0)

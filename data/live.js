@@ -11,6 +11,7 @@ window.LIVE = {
       "note": "Senate vote on overriding the veto: veto overridden, 98-1"
     }
   },
-  "checkedAt": "2026-12-18T14:08:48Z",
-  "senateConvenes": "2026-12-18T10:00"
+  "checkedAt": "2026-12-18T14:23:03Z",
+  "houseNext": "2026-12-21T09:00:00-05:00",
+  "senateNext": "2026-12-18T10:00:00-05:00"
 };

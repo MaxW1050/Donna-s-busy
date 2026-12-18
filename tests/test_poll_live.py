@@ -34,5 +34,13 @@ class LiveTests(unittest.TestCase):
         self.assertEqual(pl.parse_senate_schedule(b"junk"), "")
 
 
+    def test_house_next_session(self):
+        got = pl.parse_house_next((FIX / "house_20261217.xml").read_bytes())
+        self.assertEqual(got, "2026-12-21T09:00")
+        self.assertEqual(pl.eastern(got), "2026-12-21T09:00:00-05:00")
+        self.assertEqual(pl.eastern("2026-07-06T09:00"), "2026-07-06T09:00:00-04:00")
+        self.assertEqual(pl.parse_house_next(b"<x/>"), "")
+
+
 if __name__ == "__main__":
     unittest.main()
