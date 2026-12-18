@@ -160,10 +160,11 @@
     const stageName = b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared);
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
        where the bill is waiting to be passed, has a green ring, a hollow center, and radiates. */
-    const waiting = step < N && !stopped;  // a bill that is waiting on its next station
+    const transit = b.cleared && !b.presented && !stopped && step < N;  // both chambers agree, but it has not reached the President yet
+    const waiting = step < N && !stopped && !transit;  // a bill that is waiting on its next station
     /* The line runs to the waiting station, or to the orange ring where a vetoed or rejected bill was stopped,
        or to the last station reached. */
-    const reach = waiting || stopped ? step : step - 1;
+    const reach = transit ? step - 0.5 : waiting || stopped ? step : step - 1;
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
     const text = waiting && popText(b, step);
