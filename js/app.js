@@ -159,6 +159,8 @@
     el.style.width = hi + "px";
   }
 
+  const srcLink = (e) => e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "";
+
   function card(b) {
     const pct = pctOf(b);
     const N = STAGES.length;
@@ -181,25 +183,23 @@
       esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
     /* The newest event is already shown as the latest update (with its link), so History leaves it out */
     const latest = b.status ? b.events.filter((e) => e.text === b.status && e.date === b.updated).pop() : null;
-    const srcLink = (e) => e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "";
     const hist = b.events.filter((e) => e !== latest).reverse().map((e) =>
       '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + rich(e.text) +
       srcLink(e) + "</li>"
     ).join("");
 
     return '<li class="card" id="' + esc(b.id) + '">' +
-      '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
+      '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(b.number) + ' on Congress.gov">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
       '<div class="main"><h2>' + esc(b.title) + "</h2>" +
       '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" +
       '<div class="meter">' +
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
           '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
-      '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' +
+      (hist ? '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' : "") +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + rich(b.status) + (latest ? srcLink(latest) : "") + "</p>" : "") + "</div>" +
-      '<div class="histwrap" id="h-' + esc(b.id) + '" hidden><ol class="hist">' + hist + "</ol>" +
-      '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></div>' +
+      (hist ? '<div class="histwrap" id="h-' + esc(b.id) + '" hidden><ol class="hist">' + hist + "</ol></div>" : "") +
       "</div></li>";
   }
 

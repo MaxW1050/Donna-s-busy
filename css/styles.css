@@ -26,7 +26,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { min-width: 320px; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--font-ui); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
 h1, h2, h3, .num, .brand { font-variant-ligatures: none; }
 a { color: var(--law); }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--law); outline-offset: 2px; border-radius: 4px; }
 h1, h2, h3 { text-wrap: balance; margin: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 
@@ -61,7 +61,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .num { font: 700 24px/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
 .origin { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
-.origin:hover { color: var(--accent); border-color: var(--accent); }
+.origin:hover { color: var(--law); border-color: var(--law); }
 .card h2 { font: 700 clamp(22px, 3.4vw, 28px)/1.18 var(--font-display); letter-spacing: -.01em; }
 .sum { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 
@@ -96,7 +96,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .hit.none { cursor: default; }
 .hit.none:hover { background: none; }
 .hit:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
-.hit:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.hit:focus-visible { outline: 2px solid var(--law); outline-offset: -2px; }
 /* The hover tooltip (#tip) and the default popup (.pop) over the station a bill is waiting on share one look.
    The default popup hides while a tooltip shows for another station on the same card. */
 #tip, .pop { box-sizing: border-box; max-width: min(180px, calc(100vw - 16px)); padding: 6px 10px; border-radius: 8px; background: #2c2d31; border: 1px solid #3d3f45; color: #fff; font-size: 13px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); pointer-events: none; }
@@ -115,7 +115,6 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .hist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .hist li { font-size: 14px; }
 .now time, .hist time { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
-.links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 14px; }
 .empty { text-align: center; color: var(--muted); padding: 40px 0; border-top: 2px solid var(--ink); }
 
 /* Footer */
