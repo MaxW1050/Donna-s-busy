@@ -172,7 +172,7 @@
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
       esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
-    const hist = b.events.map((e) =>
+    const hist = b.events.slice().reverse().map((e) =>
       '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + rich(e.text) +
       (e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "") + "</li>"
     ).join("");
