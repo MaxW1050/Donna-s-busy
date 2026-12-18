@@ -64,7 +64,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .origin { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
 .origin:hover { color: var(--accent); border-color: var(--accent); }
 .card h2 { font: 700 clamp(22px, 3.4vw, 28px)/1.18 var(--font-display); letter-spacing: -.01em; }
-.sum { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; }
+.sum { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 
 /* The route: a line with five stations. Reached ones are filled; the one the bill is waiting on is hollow and radiates */
 .meter { position: relative; margin-top: 22px; }

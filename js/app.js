@@ -187,7 +187,7 @@
     return '<li class="card" id="' + esc(b.id) + '">' +
       '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
       '<div class="main"><h2>' + esc(b.title) + "</h2>" +
-      '<p class="sum">' + rich(b.summary) + "</p>" +
+      '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" +
       '<div class="meter">' +
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
           '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
