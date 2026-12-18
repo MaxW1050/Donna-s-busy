@@ -1,31 +1,19 @@
 /* Layout: one ruled row per bill. Its number sits in a left column; the route (a line with six stations) is the centrepiece. */
 :root {
-  --bg: #f4f5f7;
-  --surface: #ffffff;
-  --ink: #0e1626;
-  --muted: #556072;
-  --line: #d5dae2;
-  --accent: #2a3fe0;
-  --accent-soft: #dfe3fc;
-  --law: #0e7c59;
-  --law-soft: #d9f1e7;
-  --track: #cdd3dd;
-  --mark: #f0506e;
-  --total: #d63a58;
+  --bg: #1a1b1d;
+  --surface: #232426;
+  --ink: #ececed;
+  --muted: #9c9fa6;
+  --line: #333437;
+  --accent: #8097ff;
+  --accent-soft: #272c47;
+  --law: #3dd6a0;
+  --law-soft: #1c3a30;
+  --track: #3a3d43;
+  --mark: #ff7a93;
+  --total: #ff7a93;
   --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-ui);
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b1020; --surface: #121a2e; --ink: #eaeef7; --muted: #9aa6bd; --line: #26324d;
-    --accent: #8097ff; --accent-soft: #1c2750; --law: #3dd6a0; --law-soft: #11342a; --track: #2f3b58; --mark: #ff7a93; --total: #ff7a93;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b1020; --surface: #121a2e; --ink: #eaeef7; --muted: #9aa6bd; --line: #26324d;
-  --accent: #8097ff; --accent-soft: #1c2750; --law: #3dd6a0; --law-soft: #11342a; --track: #2f3b58; --mark: #ff7a93; --total: #ff7a93;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -42,8 +30,6 @@ h1, h2, h3 { text-wrap: balance; margin: 0; }
 .site { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .site-inner { max-width: 960px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; }
 .brand { font: 800 16px var(--font-display); letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
-.theme { font-size: 18px; line-height: 1; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-.theme:hover { border-color: var(--accent); }
 
 /* Intro */
 .wrap { max-width: 960px; margin: 0 auto; padding: 56px 20px 0; }
