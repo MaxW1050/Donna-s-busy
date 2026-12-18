@@ -180,7 +180,7 @@ def analyze(bill, actions, default_origin):
     other = "Senate" if origin == "House" else "House"
     events, seen = [], set()
     stage_info = {}  # stage -> (date, text) for the first action reaching that stage ("cleared" is not a station)
-    latest = {}  # chamber -> (date, text) for the most recent thing that chamber did: pass, agree to an amendment, override
+    latest = {}  # chamber (or "President") -> (date, text) for the most recent thing it did: pass, agree to an amendment, override, sign, veto
     presented = False
     overrides = {}  # chamber -> (date, text) for a vote to pass the bill over the President's veto
 
@@ -249,9 +249,12 @@ def analyze(bill, actions, default_origin):
             continue
         m = re.match(r"Became (Public|Private) Law No: ?([\w-]+)", t)
         if m:
-            add("law", day, f"President signed the bill. It became {m.group(1)} Law {m.group(2).rstrip('.')}.", "law")
+            text = f"President signed the bill. It became {m.group(1)} Law {m.group(2).rstrip('.')}."
+            note("President", day, text)
+            add("law", day, text, "law")
             continue
         if re.match(r"Vetoed by President", t):
+            note("President", day, "President vetoed the bill.")
             add("veto", day, "President vetoed the bill.")
 
         m = re.match(r"Passed (House|Senate) over veto", t)
@@ -286,7 +289,8 @@ def analyze(bill, actions, default_origin):
         tips["committee"] = "Skipped. No committee vote."
     # A chamber's station shows the latest thing that chamber did, e.g. the House agreeing to a Senate amendment
     # rather than its earlier vote to pass the bill.
-    for s, chamber in (("first", origin), ("second", other)):
+    # The President station likewise shows the President's own action, so an overridden veto reads "vetoed".
+    for s, chamber in (("first", origin), ("second", other), ("law", "President")):
         if s in tips and chamber in latest:
             day, text = latest[chamber]
             tips[s] = f"{text.rstrip('.')}, {nice_date(day)}."

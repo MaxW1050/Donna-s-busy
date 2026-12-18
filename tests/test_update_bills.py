@@ -159,8 +159,7 @@ class VetoOverrideTests(unittest.TestCase):
         self.assertEqual(b["stage"], "law")
         self.assertNotIn("vetoed", b)
         self.assertEqual(b["next"], "")
-        self.assertIn("overrode the veto", b["tips"]["law"])
-        self.assertIn("98-1", b["tips"]["law"])
+        self.assertEqual(b["tips"]["law"], "President vetoed the bill, Dec 16, 2026.")  # the President's own action
         self.assertTrue(any("over the veto" in e["text"] for e in b["events"]))
 
 
