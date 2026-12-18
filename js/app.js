@@ -185,10 +185,11 @@
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
           '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
+      '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + esc(b.status) + "</p>" : "") + "</div>" +
-      "<details><summary>History</summary><ol class=\"hist\">" + hist + "</ol>" +
-      '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details>' +
+      '<div class="histwrap" id="h-' + esc(b.id) + '" hidden><ol class="hist">' + hist + "</ol>" +
+      '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></div>' +
       "</div></li>";
   }
 
@@ -279,6 +280,14 @@
   });
   $("list").addEventListener("focusin", (e) => { const h = e.target.closest(".hit"); if (h) showTip(h); });
   $("list").addEventListener("focusout", hideTip);
+  /* History sits above the latest update; opening it fills in below, so the latest update never moves */
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest(".histtoggle");
+    if (!t) return;
+    const open = t.getAttribute("aria-expanded") !== "true";
+    t.setAttribute("aria-expanded", open);
+    $(t.getAttribute("aria-controls")).hidden = !open;
+  });
   document.addEventListener("click", (e) => { const h = e.target.closest && e.target.closest(".hit"); if (h) showTip(h); else hideTip(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
   window.addEventListener("scroll", hideTip, { passive: true });
