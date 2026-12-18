@@ -61,70 +61,127 @@
     return STAGES.find((s) => s.key === key).name;
   }
 
-  /* Introduced, committee and first chamber sit in the chamber where the bill started; second chamber
-     sits in the other one; the last step is the President. Returns a CSS class. */
-  function partyClass(key, origin) {
-    const other = origin === "house" ? "senate" : "house";
-    const who = key === "law" ? CONTROL.president
-      : key === "second" ? CONTROL[other]
-      : CONTROL[origin];
-    return "p-" + who.toLowerCase();
+  function tipText(b, i) {
+    return (b.tips && b.tips[STAGES[i].key]) || (i < stepOf(b) ? "Completed" : "");  // nothing to say about a step not reached
   }
 
-  function tipText(b, i) {
-    return (b.tips && b.tips[STAGES[i].key]) || (i < stepOf(b) ? "Completed" : "Not reached yet");
+  /* Shorten a recorded action for display: "House passed the bill with an amendment, 376-43, Dec 11, 2026."
+     becomes "House passed 376-43, Dec 11". One line per sentence. The current year is dropped from dates. */
+  const glue = (s) => s.replace(/\b([A-Z][a-z]{2}) (\d{1,2})\b/g, "$1\u00a0$2");  // keep "Dec 11" from splitting across lines
+  const THIS_YEAR_END = new RegExp(", " + new Date().getFullYear() + "$");
+  const THIS_YEAR_BEFORE_DOT = new RegExp(", " + new Date().getFullYear() + "(?=\\.)");
+  function concise(text) {
+    return glue(text.replace(/signed the bill\. It became /, "signed, became ")
+      .split(/(?<=\.)\s+(?=[A-Z])/)
+      .map((s) => s.replace(/\.$/, "")
+        .replace(/^Committee voted to report the bill/, "Committee reported")
+        .replace(/ the bill/, "")
+        .replace(/ with(?:out)? (?:an? )?amendment/, "")
+        .replace(/ the (Senate|House) amendment/, " $1 amendment")
+        .replace(/(passed|reported), (\d+-\d+)/, "$1 $2")
+        .replace(THIS_YEAR_END, ""))
+      .join("\n"));
   }
 
   /* What the tooltip says. Introduced reads "By Sen. Name (P-ST), date." and a skipped committee reads
-     "No committee vote." Only a tip that opens with a chamber or the President gets a colored first word. */
+     "No committee vote." Everything else is shortened, one line per sentence. */
   function tipView(b, i) {
     let t = tipText(b, i);
     if (STAGES[i].key === "introduced") {
       t = t.replace(/^Introduced in the (?:House|Senate) by /, "By ");
       if (/^(Rep|Sen|Del)\./.test(t)) t = "By " + t;
-      return { text: t, plain: true };
+      return { text: t.replace(THIS_YEAR_BEFORE_DOT, ""), plain: true };
     }
     if (/^Skipped\.\s*/.test(t)) return { text: t.replace(/^Skipped\.\s*/, ""), plain: true };
-    t = t.replace(/^Committee voted/, "Voted");
-    /* Party color is only for people and chambers. "Not reached yet", "Committee", "Cleared" stay plain. */
-    return { text: t, plain: !/^(House|Senate|President)\b/.test(t) };
+    return { text: concise(t), plain: false };
+  }
+
+  /* The popup over the station a bill is waiting on: one short line. In order of priority:
+       1. Polling saw recent floor action on the bill, e.g. "Senate cloture agreed 92-7, Dec 17".
+       2. The bill has a "voteAt" time: "Vote scheduled Dec 18, 2 PM ET".
+       3. The chamber that votes next has a session coming up: "Next session Dec 21, 9 AM ET".
+     Otherwise there is no popup. Times are Eastern. */
+  /* Formatters are built once: creating an Intl formatter is far slower than using one. */
+  const ET_DAY = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
+  const ET_HOUR = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric" });
+  const ET_HOUR_MIN = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
+  const ET_MIN = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", minute: "numeric" });
+  function etText(iso) {
+    const d = new Date(iso);
+    const time = (ET_MIN.format(d) === "0" ? ET_HOUR : ET_HOUR_MIN).format(d);
+    return (ET_DAY.format(d) + ", " + time + " ET").replace(/ /g, "\u00a0");  // no-break spaces keep it on one line
+  }
+  function nextSession(b, i) {
+    const L = window.LIVE || {};
+    const chamber = i === 2 ? b.origin : i === 3 ? (b.origin === "house" ? "senate" : "house") : null;  // stations 3 and 4 are chamber votes
+    const iso = chamber === "house" ? L.houseNext : chamber === "senate" ? L.senateNext : null;
+    return iso && new Date(iso) > new Date() ? iso : null;
+  }
+  function popText(b, i) {
+    const live = window.LIVE && window.LIVE.bills && window.LIVE.bills[b.id];
+    if (live && live.note) return glue(live.note.charAt(0).toUpperCase() + live.note.slice(1));
+    if (b.voteAt && !isNaN(new Date(b.voteAt))) return "Vote scheduled " + etText(b.voteAt);
+    const next = nextSession(b, i);
+    return next ? "Next session " + etText(next) : "";
+  }
+
+  /* A popup that opens with "House" or "Senate" colors that word by the party in control of the chamber */
+  function popHtml(text) {
+    const m = text.match(/^(House|Senate)\b([\s\S]*)$/);
+    return m ? '<b class="p-' + CONTROL[m[1].toLowerCase()].toLowerCase() + '">' + m[1] + "</b>" + esc(m[2]) : esc(text);
+  }
+
+  /* A box that wraps gets the full max-width even when its lines are short. Narrow it as far as it can go
+     without adding a line, and never below its longest unbreakable chunk (a date, say), padding included. */
+  function fit(el) {
+    el.style.width = "";
+    const height = el.offsetHeight;
+    let hi = el.offsetWidth;
+    el.style.width = "min-content";
+    let lo = Math.min(el.offsetWidth, hi) - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      el.style.width = mid + "px";
+      if (el.offsetHeight > height) lo = mid; else hi = mid;
+    }
+    el.style.width = hi + "px";
   }
 
   function card(b) {
     const pct = pctOf(b);
-    const isLaw = b.stage === "law";
     const N = STAGES.length;
     const step = stepOf(b);
-    const stageName = b.vetoed ? "Vetoed by the President" : stageLabel(b.stage, b.origin, b.cleared);
+    const stopped = b.vetoed || b.rejected;  // vetoed, or voted down in a chamber (set "rejected": true on the bill)
+    const stageName = b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared);
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
        where the bill is waiting to be passed, has a green ring, a hollow center, and radiates. */
-    const waiting = step < N && !b.vetoed;  // a bill that is waiting on its next station
-    /* The line runs to the waiting station, or to the last one reached. A vetoed bill got as far as the
-       President's desk, so its line stops halfway between the last station and the President. */
-    const reach = waiting ? step : b.vetoed ? step - 0.5 : step - 1;
+    const waiting = step < N && !stopped;  // a bill that is waiting on its next station
+    /* The line runs to the waiting station, or to the orange ring where a vetoed or rejected bill was stopped,
+       or to the last station reached. */
+    const reach = waiting || stopped ? step : step - 1;
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
-    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
+    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
+    const text = waiting && popText(b, step);
+    const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
-      '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
-      esc(tickLabel(s.key, b.origin) + ": " + tipView(b, i).text) + '"></span>').join("") + "</div>";
+      '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
+      esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
     const hist = b.events.map((e) =>
       '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + rich(e.text) +
       (e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "") + "</li>"
     ).join("");
 
     return '<li class="card" id="' + esc(b.id) + '">' +
-      '<div class="top"><span class="num">' + esc(b.number) + '</span><span class="origin">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</span>" +
-      '<a class="permalink" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">Link</a></div>' +
+      '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
       '<div class="main"><h2>' + esc(b.title) + "</h2>" +
       '<p class="sum">' + rich(b.summary) + "</p>" +
       '<div class="meter">' +
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
-          '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + "</div>" +
+          '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + esc(b.status) + "</p>" : "") + "</div>" +
-      (b.next ? '<p class="next">' + esc(b.next) + "</p>" : "") +
       "<details><summary>History (" + b.events.length + ')</summary><ol class="hist">' + hist + "</ol>" +
       '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details></div></li>';
   }
@@ -158,6 +215,7 @@
       sort === "updated" ? b.updated.localeCompare(a.updated) :
       pctOf(b) - pctOf(a));
     $("list").innerHTML = rows.length ? rows.map(card).join("") : '<li class="empty">No bills match that search.</li>';
+    document.querySelectorAll(".pop").forEach(fit);
     firstPaint = false;
   }
 
@@ -186,17 +244,28 @@
   function showTip(el) {
     const b = BY_ID.get(el.dataset.bill);
     const i = Number(el.dataset.i);
+    if (!tipText(b, i)) { hideTip(); return; }  // a step not reached has no tooltip
     const v = tipView(b, i);
-    const m = v.text.match(/^(\S+)([\s\S]*)$/);
-    /* A tip that starts with a title ("Rep. Name") keeps the title plain; the name is colored by party instead */
-    tip.innerHTML = v.plain || /^(Rep|Sen|Del)\.$/.test(m[1]) ? rich(v.text)
-      : '<b class="' + partyClass(STAGES[i].key, b.origin) + '">' + esc(m[1]) + "</b>" + rich(m[2]);
+    /* A line that opens with House, Senate or the President colors that word by who controls it.
+       Other lines stay plain. */
+    const line = (l) => {
+      const m = l.match(/^(House|Senate|President)\b([\s\S]*)$/);
+      return m ? '<b class="p-' + CONTROL[m[1] === "President" ? "president" : m[1].toLowerCase()].toLowerCase() + '">' + m[1] + "</b>" + rich(m[2]) : rich(l);
+    };
+    tip.innerHTML = v.plain ? rich(v.text) : v.text.split("\n").map(line).join("<br>");
     tip.hidden = false;
+    fit(tip);
+    tippingCard = el.closest(".card");
+    tippingCard.classList.add("tipping");  // hides that card's default popup while this tooltip shows
     const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8)) + "px";
     tip.style.top = (r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8) + "px";
   }
-  function hideTip() { if (!tip.hidden) tip.hidden = true; }
+  let tippingCard = null;
+  function hideTip() {
+    if (!tip.hidden) tip.hidden = true;
+    if (tippingCard) { tippingCard.classList.remove("tipping"); tippingCard = null; }
+  }
 
   $("list").addEventListener("mouseover", (e) => { const h = e.target.closest(".hit"); if (h) showTip(h); });
   $("list").addEventListener("mouseout", (e) => {
@@ -214,6 +283,8 @@
     const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
     $("asof").textContent = "Last update: " + when + ".";
   }
+  const refit = () => document.querySelectorAll(".pop").forEach(fit);  // text widths change once the web font loads
+  if (document.fonts) { document.fonts.ready.then(refit); document.fonts.addEventListener("loadingdone", refit); }
   readParams();
   tally();
   key();

@@ -10,6 +10,7 @@
   --rep: #f2575c;
   --dem: #5f8cff;
   --law: #3dd6a0;
+  --stop: #ff4526;  /* vetoed or rejected: red-orange, apart from the Republican red and clear against green */
   --law-soft: #1c3a30;
   --track: #35373c;
   --mark: #ffb84d;
@@ -58,14 +59,14 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .card:target { background: linear-gradient(var(--accent-soft), var(--accent-soft)) no-repeat left top / 100% 100%; box-shadow: 0 0 0 12px var(--accent-soft); border-radius: 2px; }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .num { font: 700 24px/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
-.origin { font-size: 13px; font-weight: 600; color: var(--muted); }
-.permalink { margin-left: auto; font-size: 13px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
-.permalink:hover { color: var(--accent); border-color: var(--accent); }
+.origin { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+.origin:hover { color: var(--accent); border-color: var(--accent); }
 .card h2 { font: 700 clamp(22px, 3.4vw, 28px)/1.18 var(--font-display); letter-spacing: -.01em; }
 .sum { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; }
 
 /* The route: a line with five stations. Reached ones are filled; the one the bill is waiting on is hollow and radiates */
 .meter { position: relative; margin-top: 22px; }
+.meter:has(.pop) { margin-top: 56px; }
 .track { position: relative; height: 32px; }
 .track::before { content: ""; position: absolute; left: calc(100% / 10); right: calc(100% / 10); top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--track); }
 .p-r { --p: var(--rep); }
@@ -78,9 +79,12 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .node { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--surface); border: 3px solid var(--track); }
 .node.done { background: var(--law); border-color: var(--law); }
 /* The station a bill is waiting on: the line reaches it and rings it in green, but its center stays hollow.
-   A thin ring also leaves it, grows and fades, then repeats. */
-.node.wait { background: var(--bg); border-color: var(--law); }
-.node.wait::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--law); opacity: 0; animation: radiate 3.4s ease-out infinite; }
+   A thin ring also leaves it, grows and fades, then repeats. A vetoed or rejected bill gets the same
+   hollow ring and halo in red-orange, at the station where it was stopped. */
+.node.wait, .node.stop { --ring: var(--law); background: var(--bg); border-color: var(--ring); }
+.node.stop { --ring: var(--stop); }
+.node.wait::before, .node.stop::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0; animation: radiate 3.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .node.wait::before, .node.stop::before { animation: none; opacity: .35; transform: scale(1.7); } }
 @keyframes radiate { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(2.4); opacity: 0; } }
 .scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 6px; }
 .scale span { text-align: center; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--muted); }
@@ -88,17 +92,23 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .scale span.cur { font-weight: 700; }
 .hits { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .hit { display: block; border-radius: 8px; cursor: help; }
+.hit.none { cursor: default; }
+.hit.none:hover { background: none; }
 .hit:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .hit:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-#tip { position: fixed; z-index: 30; max-width: min(240px, calc(100vw - 16px)); padding: 9px 12px; border-radius: 8px; background: #2c2d31; border: 1px solid #3d3f45; color: #fff; font-size: 13px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); pointer-events: none; }
+/* The hover tooltip (#tip) and the default popup (.pop) over the station a bill is waiting on share one look.
+   The default popup hides while a tooltip shows for another station on the same card. */
+#tip, .pop { box-sizing: border-box; max-width: min(180px, calc(100vw - 16px)); padding: 6px 10px; border-radius: 8px; background: #2c2d31; border: 1px solid #3d3f45; color: #fff; font-size: 13px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); pointer-events: none; }
+#tip { position: fixed; z-index: 30; }
+.pop { position: absolute; bottom: calc(100% + 8px); transform: translateX(-50%); width: max-content; z-index: 2; }  /* fit() in app.js then trims the width to the text */
+.card.tipping .pop { display: none; }
 #tip[hidden] { display: none; }
-#tip b { font-weight: 700; color: var(--p); }
+#tip b, .pop b { font-weight: 700; color: var(--p); }
 
 .now { margin: 20px 0 0; }
 .nowhead { margin: 0; display: flex; gap: 10px; align-items: baseline; font-size: 13px; color: var(--muted); }
 .act { margin: 2px 0 0; font-size: 15px; font-weight: 600; max-width: 60%; }  /* stops before the 4th station's column */
 @media (max-width: 640px) { .act { max-width: none; } }
-.next { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
 details { margin-top: 18px; }
 summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); width: fit-content; }
 .hist { list-style: none; margin: 14px 0 0; padding: 0 0 0 18px; border-left: 2px solid var(--line); display: grid; gap: 14px; }

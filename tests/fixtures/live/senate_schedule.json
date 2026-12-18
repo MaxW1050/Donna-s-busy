@@ -1,0 +1,20 @@
+
+        { 
+		    "floorProceedings": [
+                            { "coveneOffsetMinutes": "15",
+                              "conveneYear": "2026",
+            				  "conveneMonth": "12",
+            				  "conveneDay": "18",
+            				  "conveneHour": "10",
+            				  "conveneMinutes": "00",
+            				  "convenedSessionLink": "/legislative/floor_activity_pail.htm",
+            				  "convenedSessionDescription": "WATCH LIVE SENATE FLOOR PROCEEDINGS",
+                              "convenedSessionStream": "https://www.senate.gov/isvp/stv.html?type=live&comm=stv&filename=stv121826",  
+            				  "outSessionLink": "/legislative/LIS/floor_activity/all-floor-activity-files.htm",
+            				  "outSessionDescription": "VIEW RECENT SENATE FLOOR ACTIVITY",
+            				  "outSessionImage": "/floor/graphics/640_360_out.jpg",
+                              "lastUpdated": "2026-12-17T23:02-05:00"  
+    				} 
+    			  ] 
+    		} 
+    

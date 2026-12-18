@@ -37,7 +37,8 @@ jobs:
           if [ -n "$(git status --porcelain data/bills.js)" ]; then
             git add data/bills.js
             git commit -m "Update bill data"
-            git push
+            # The live-notes job also pushes to this branch, so rebase and retry.
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
           else
             echo "No bill changes to commit."
           fi

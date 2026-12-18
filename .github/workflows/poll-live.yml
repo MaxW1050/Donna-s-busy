@@ -1,0 +1,40 @@
+name: Poll live floor feeds
+
+on:
+  schedule:
+    # Every 5 minutes (GitHub's minimum), weekdays only, 8 a.m. to midnight Eastern.
+    - cron: "*/5 13-23,0-4 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: poll-live
+  cancel-in-progress: false  # never cut a run off mid-push
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tests still pass
+        run: python3 -m unittest discover -s tests
+
+      - name: Poll House and Senate floor feeds
+        run: python3 scripts/poll_live.py
+
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain data/live.js)" ]; then
+            git add data/live.js
+            git commit -m "Update live floor notes"
+            # The 30-minute bill job may have pushed since we checked out, so rebase and retry.
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          else
+            echo "No live changes to commit."
+          fi

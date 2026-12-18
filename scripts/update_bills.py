@@ -63,7 +63,10 @@ def fetch(path, **params):
         name = "_".join([parts[2], parts[3]] + parts[4:]) + ".json"
         return json.loads((Path(OFFLINE_DIR) / name).read_text())
     key = os.environ.get("CONGRESS_API_KEY", "").strip()
-    url = f"{API}/{path}?" + urllib.parse.urlencode({"format": "json", **params})
+    # Congress.gov caches each exact URL, and a repeated URL can keep serving an old copy for hours (seen:
+    # 50 actions while a differently spelled request returned 55). An unused "cb" value that changes every
+    # 15 minutes makes each run ask for a fresh copy.
+    url = f"{API}/{path}?" + urllib.parse.urlencode({"format": "json", **params, "cb": int(time.time() // 900)})
     req = urllib.request.Request(url, headers={"X-Api-Key": key, "User-Agent": "bill-tracker-updater"})
     for attempt in range(4):
         try:
@@ -179,6 +182,7 @@ def analyze(bill, actions, default_origin):
     stage_info = {}  # stage -> (date, text) for the first action reaching that stage ("cleared" is not a station)
     resolved = None  # (date, text) when the chambers had to reconcile and one agreed to the other's changes
     presented = False
+    overrides = {}  # chamber -> (date, text) for a vote to pass the bill over the President's veto
 
     def add(kind, day, text, stage=None, show=True):
         if (kind, day) in seen:
@@ -243,6 +247,17 @@ def analyze(bill, actions, default_origin):
             continue
         if re.match(r"Vetoed by President", t):
             add("veto", day, "President vetoed the bill.")
+
+        m = re.match(r"Passed (House|Senate) over veto", t)
+        if m and m.group(1) not in overrides:
+            overrides[m.group(1)] = (day, f"{m.group(1)} passed the bill over the veto{vote_phrase(t)}.")
+            add("override-" + m.group(1), day, overrides[m.group(1)][1])
+
+    if len(overrides) == 2:
+        # Two-thirds of both chambers: the veto is overridden and the bill becomes law without a signature.
+        day = max(d for d, _ in overrides.values())
+        tally = re.search(r", (\d+-\d+)", overrides["Senate"][1])
+        stage_info.setdefault("law", (day, "Congress overrode the veto" + (f", Senate {tally.group(1)}" if tally else "")))
 
     if bill.get("laws") and "law" not in stage_info:
         day = (bill.get("latestAction") or {}).get("actionDate", date.today().isoformat())
