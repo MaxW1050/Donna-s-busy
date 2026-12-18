@@ -61,16 +61,6 @@
     return STAGES.find((s) => s.key === key).name;
   }
 
-  /* Introduced, committee and first chamber sit in the chamber where the bill started; second chamber
-     sits in the other one; the last step is the President. Returns a CSS class. */
-  function partyClass(key, origin) {
-    const other = origin === "house" ? "senate" : "house";
-    const who = key === "law" ? CONTROL.president
-      : key === "second" ? CONTROL[other]
-      : CONTROL[origin];
-    return "p-" + who.toLowerCase();
-  }
-
   function tipText(b, i) {
     return (b.tips && b.tips[STAGES[i].key]) || (i < stepOf(b) ? "Completed" : "");  // nothing to say about a step not reached
   }
@@ -78,8 +68,9 @@
   /* Shorten a recorded action for display: "House passed the bill with an amendment, 376-43, Dec 11, 2026."
      becomes "House passed 376-43, Dec 11". One line per sentence. The current year is dropped from dates. */
   const glue = (s) => s.replace(/\b([A-Z][a-z]{2}) (\d{1,2})\b/g, "$1\u00a0$2");  // keep "Dec 11" from splitting across lines
+  const THIS_YEAR_END = new RegExp(", " + new Date().getFullYear() + "$");
+  const THIS_YEAR_BEFORE_DOT = new RegExp(", " + new Date().getFullYear() + "(?=\\.)");
   function concise(text) {
-    const year = String(new Date().getFullYear());
     return glue(text.replace(/signed the bill\. It became /, "signed, became ")
       .split(/(?<=\.)\s+(?=[A-Z])/)
       .map((s) => s.replace(/\.$/, "")
@@ -88,7 +79,7 @@
         .replace(/ with(?:out)? (?:an? )?amendment/, "")
         .replace(/ the (Senate|House) amendment/, " $1 amendment")
         .replace(/(passed|reported), (\d+-\d+)/, "$1 $2")
-        .replace(new RegExp(", " + year + "$"), ""))
+        .replace(THIS_YEAR_END, ""))
       .join("\n"));
   }
 
@@ -99,7 +90,7 @@
     if (STAGES[i].key === "introduced") {
       t = t.replace(/^Introduced in the (?:House|Senate) by /, "By ");
       if (/^(Rep|Sen|Del)\./.test(t)) t = "By " + t;
-      return { text: t.replace(new RegExp(", " + new Date().getFullYear() + "(?=\\.)"), ""), plain: true };
+      return { text: t.replace(THIS_YEAR_BEFORE_DOT, ""), plain: true };
     }
     if (/^Skipped\.\s*/.test(t)) return { text: t.replace(/^Skipped\.\s*/, ""), plain: true };
     return { text: concise(t), plain: false };
@@ -110,11 +101,15 @@
        2. The bill has a "voteAt" time: "Vote scheduled Dec 18, 2 PM ET".
        3. The chamber that votes next has a session coming up: "Next session Dec 21, 9 AM ET".
      Otherwise there is no popup. Times are Eastern. */
+  /* Formatters are built once: creating an Intl formatter is far slower than using one. */
+  const ET_DAY = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
+  const ET_HOUR = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric" });
+  const ET_HOUR_MIN = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
+  const ET_MIN = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", minute: "numeric" });
   function etText(iso) {
-    const d = new Date(iso), f = (o) => d.toLocaleString("en-US", Object.assign({ timeZone: "America/New_York" }, o));
-    const min = f({ minute: "numeric" });
-    const time = f(min === "0" ? { hour: "numeric" } : { hour: "numeric", minute: "2-digit" });
-    return (f({ month: "short", day: "numeric" }) + ", " + time + " ET").replace(/ /g, "\u00a0");  // no-break spaces keep it on one line
+    const d = new Date(iso);
+    const time = (ET_MIN.format(d) === "0" ? ET_HOUR : ET_HOUR_MIN).format(d);
+    return (ET_DAY.format(d) + ", " + time + " ET").replace(/ /g, "\u00a0");  // no-break spaces keep it on one line
   }
   function nextSession(b, i) {
     const L = window.LIVE || {};
@@ -154,7 +149,6 @@
 
   function card(b) {
     const pct = pctOf(b);
-    const isLaw = b.stage === "law";
     const N = STAGES.length;
     const step = stepOf(b);
     const stopped = b.vetoed || b.rejected;  // vetoed, or voted down in a chamber (set "rejected": true on the bill)
