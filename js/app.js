@@ -314,8 +314,17 @@
     q.style.width = Math.ceil(ctx.measureText(q.placeholder).width + pad + 24) + "px";
   };
   fitSearch();
+  /* Size the sort bubble to the option it shows, not to its longest option */
+  const fitSort = () => {
+    const el = $("sort"), cs = getComputedStyle(el), ctx = document.createElement("canvas").getContext("2d");
+    ctx.font = cs.font;
+    const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+    el.style.width = Math.ceil(ctx.measureText(el.options[el.selectedIndex].text).width + pad + 8) + "px";
+  };
+  fitSort();
+  $("sort").addEventListener("change", fitSort);
   const refit = () => document.querySelectorAll(".pop").forEach(fit);  // text widths change once the web font loads
-  if (document.fonts) { document.fonts.ready.then(() => { refit(); fitSearch(); }); document.fonts.addEventListener("loadingdone", () => { refit(); fitSearch(); }); }
+  if (document.fonts) { document.fonts.ready.then(() => { refit(); fitSearch(); fitSort(); }); document.fonts.addEventListener("loadingdone", () => { refit(); fitSearch(); fitSort(); }); }
   readParams();
   tally();
   key();
