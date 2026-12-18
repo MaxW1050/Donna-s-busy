@@ -78,7 +78,7 @@
         .replace(/ the bill/, "")
         .replace(/ with(?:out)? (?:an? )?amendment/, "")
         .replace(/ the (Senate|House) amendment/, " $1 amendment")
-        .replace(/(passed|reported), (\d+-\d+)/, "$1 $2")
+        .replace(/, (\d+-\d+)/, " $1")  // no comma before a vote tally: the only comma left is before the date
         .replace(THIS_YEAR_END, ""))
       .join("\n"));
   }
