@@ -212,9 +212,7 @@
 
   if (TRACKER.generatedAt) {
     const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
-    $("asof").textContent = "Checked against Congress.gov every 30 minutes. Last change picked up " + when + ".";
-  } else {
-    $("asof").textContent = "Status taken from Congress.gov.";
+    $("asof").textContent = "Last update: " + when + ".";
   }
   readParams();
   tally();
