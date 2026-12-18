@@ -76,8 +76,8 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .fill.go { animation: grow .9s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes grow { from { clip-path: inset(0 100% 0 0); } }
 .node { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--surface); border: 3px solid var(--track); }
-.node.done { background: var(--p); border-color: var(--p); }
-.node.cur { width: 28px; height: 28px; margin: -14px 0 0 -14px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--p) 28%, transparent); }
+.node.done { background: var(--law); border-color: var(--law); }
+.node.cur { width: 28px; height: 28px; margin: -14px 0 0 -14px; box-shadow: 0 0 0 5px var(--law-soft); }
 .node.cur::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--mark); }
 .scale { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 6px; }
 .scale span { text-align: center; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--muted); }
