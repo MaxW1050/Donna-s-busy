@@ -172,7 +172,6 @@
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + esc(b.status) + "</p>" : "") + "</div>" +
-      (b.next ? '<p class="next">' + esc(b.next) + "</p>" : "") +
       "<details><summary>History (" + b.events.length + ')</summary><ol class="hist">' + hist + "</ol>" +
       '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details></div></li>';
   }
