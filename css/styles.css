@@ -26,7 +26,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--font-ui); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
 h1, h2, h3, .num, .brand { font-variant-ligatures: none; }
 a { color: var(--accent); }
-a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 h1, h2, h3 { text-wrap: balance; margin: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 
@@ -107,16 +107,14 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 #tip b, .pop b { font-weight: 700; color: var(--p); }
 .pop b.live { color: var(--session); }
 
-.now { margin: 18px 0 0; }
-.nowhead { margin: 0; display: flex; gap: 10px; align-items: baseline; font-size: 13px; color: var(--muted); }
-.act { margin: 2px 0 0; font-size: 15px; font-weight: 600; max-width: 60%; }  /* stops before the 4th station's column */
-@media (max-width: 640px) { .act { max-width: none; } }
-details { margin-top: 18px; }
-summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--law); width: fit-content; }
-.hist { list-style: none; margin: 14px 0 0; padding: 0 0 0 18px; border-left: 2px solid var(--law); display: grid; gap: 14px; }
-.hist li { position: relative; font-size: 14px; }
-.hist li::before { content: ""; position: absolute; left: -26px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--law); }
-.hist time { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
+.now { margin: 10px 0 0; font-size: 14px; }  /* same look as a History entry */
+.nowhead, .act { margin: 0; }
+.histtoggle { display: flex; align-items: center; gap: 6px; margin: 18px 0 0; padding: 0; background: none; border: 0; cursor: pointer; font: 600 14px var(--font-ui); color: var(--law); }
+.histtoggle::before { content: ""; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; transition: transform .15s; }
+.histtoggle[aria-expanded="true"]::before { transform: rotate(90deg); }
+.hist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.hist li { font-size: 14px; }
+.now time, .hist time { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 14px; }
 .empty { text-align: center; color: var(--muted); padding: 40px 0; border-top: 2px solid var(--ink); }
 
