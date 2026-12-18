@@ -117,28 +117,21 @@
     const chamber = i === 2 ? b.origin : i === 3 ? (b.origin === "house" ? "senate" : "house") : null;  // stations 3 and 4 are chamber votes
     return chamber === "house" ? L.houseNext : chamber === "senate" ? L.senateNext : null;
   }
-  function nextSession(b, i) {
-    const iso = convene(b, i);
-    return iso && new Date(iso) > new Date() ? iso : null;
-  }
-  /* The chamber that votes next convened within the last 12 hours and no later session is listed yet */
-  function inSession(b, i) {
-    const iso = convene(b, i);
-    const age = iso ? Date.now() - new Date(iso) : -1;
-    return age >= 0 && age < 12 * 3600e3;
-  }
+  const IN_SESSION = "In session";
+  const SESSION_MS = 12 * 3600e3;  // a chamber that convened within this long ago, with no later session listed, is still in session
   function popText(b, i) {
     const live = window.LIVE && window.LIVE.bills && window.LIVE.bills[b.id];
     if (live && live.note) return glue(live.note.charAt(0).toUpperCase() + live.note.slice(1));
-    if (inSession(b, i)) return "In session";
+    const iso = convene(b, i);
+    const age = iso ? Date.now() - new Date(iso) : NaN;  // negative: the session is still to come
+    if (age >= 0 && age < SESSION_MS) return IN_SESSION;
     if (b.voteAt && !isNaN(new Date(b.voteAt))) return "Vote scheduled " + etText(b.voteAt);
-    const next = nextSession(b, i);
-    return next ? "Next session " + etText(next) : "";
+    return age < 0 ? "Next session " + etText(iso) : "";
   }
 
   /* A popup that opens with "House" or "Senate" colors that word by the party in control of the chamber */
   function popHtml(text) {
-    if (text === "In session") return '<b class="live">' + text + "</b>";  // orange
+    if (text === IN_SESSION) return '<b class="live">' + text + "</b>";  // orange
     const m = text.match(/^(House|Senate)\b([\s\S]*)$/);
     return m ? '<b class="p-' + CONTROL[m[1].toLowerCase()].toLowerCase() + '">' + m[1] + "</b>" + esc(m[2]) : esc(text);
   }
