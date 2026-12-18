@@ -87,6 +87,7 @@
       return { text: t, plain: true };
     }
     if (/^Skipped\.\s*/.test(t)) return { text: t.replace(/^Skipped\.\s*/, ""), plain: true };
+    t = t.replace(/^Committee voted/, "Voted");
     /* Party color is only for people and chambers. "Not reached yet", "Committee", "Cleared" stay plain. */
     return { text: t, plain: !/^(House|Senate|President)\b/.test(t) };
   }
