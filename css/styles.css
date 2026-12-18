@@ -52,9 +52,8 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .tally { display: grid; gap: 6px; margin-top: 28px; font-size: 15px; color: var(--muted); }
 .tally .total { font-size: 17px; color: var(--ink); }
 .tally .parts { display: flex; flex-wrap: wrap; gap: 4px 22px; }
-.tally .parts span { color: var(--accent); font-weight: 600; }
-.tally .parts span.law { color: var(--law); }
-.tally .parts b { color: inherit; }
+.tally .parts b { color: var(--accent); }
+.tally .parts .law b { color: var(--law); }
 .tally .total b { color: var(--total); }
 .tally b { font: 800 18px var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 8px; }
