@@ -69,18 +69,20 @@ def label(b):
     return "%s %d" % (TYPES[b["type"]][0], b["number"])
 
 
-def matches(headline, b):
+def matches(headline, b, lowered=None):
+    """lowered: the bill's names already lower-cased (count() passes it so they are built once per bill)."""
     h = headline.lower()
-    if any(n.lower() in h for n in names(b)):
+    if any(n in h for n in (lowered if lowered is not None else [n.lower() for n in names(b)])):
         return True
     return b["number"] >= MIN_NUMBER and bool(label_re(label(b)).search(headline))
 
 
 def count(articles, b):
     seen = set()
+    lowered = [n.lower() for n in names(b)]
     for a in articles:
         t = re.sub(r"\s+", " ", a.get("title", "")).strip()
-        if t and matches(t, b):
+        if t and matches(t, b, lowered):
             seen.add(re.sub(r"\W+", "", t.lower()))
     return len(seen)
 
