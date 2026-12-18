@@ -122,7 +122,7 @@
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
           '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
-      '<div class="now"><p class="nowhead"><span>Latest action</span><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
+      '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + esc(b.status) + "</p>" : "") + "</div>" +
       (b.next ? '<p class="next">' + esc(b.next) + "</p>" : "") +
       "<details><summary>History (" + b.events.length + ')</summary><ol class="hist">' + hist + "</ol>" +
