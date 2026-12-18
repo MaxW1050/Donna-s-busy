@@ -77,6 +77,19 @@
     return (b.tips && b.tips[STAGES[i].key]) || (i < stepOf(b) ? "Completed" : "Not reached yet");
   }
 
+  /* What the tooltip says. Introduced reads "By Sen. Name (P-ST), date." and a skipped committee reads
+     "No committee vote." Both are plain text: no colored first word. */
+  function tipView(b, i) {
+    let t = tipText(b, i);
+    if (STAGES[i].key === "introduced") {
+      t = t.replace(/^Introduced in the (?:House|Senate) by /, "By ");
+      if (/^(Rep|Sen|Del)\./.test(t)) t = "By " + t;
+      return { text: t, plain: true };
+    }
+    if (/^Skipped\.\s*/.test(t)) return { text: t.replace(/^Skipped\.\s*/, ""), plain: true };
+    return { text: t, plain: false };
+  }
+
   function card(b) {
     const pct = pctOf(b);
     const isLaw = b.stage === "law";
@@ -89,7 +102,7 @@
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
-      esc(tickLabel(s.key, b.origin) + ": " + tipText(b, i)) + '"></span>').join("") + "</div>";
+      esc(tickLabel(s.key, b.origin) + ": " + tipView(b, i).text) + '"></span>').join("") + "</div>";
     const hist = b.events.map((e) =>
       '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + rich(e.text) +
       (e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "") + "</li>"
@@ -167,9 +180,10 @@
   function showTip(el) {
     const b = BY_ID.get(el.dataset.bill);
     const i = Number(el.dataset.i);
-    const m = tipText(b, i).match(/^(\S+)([\s\S]*)$/);
+    const v = tipView(b, i);
+    const m = v.text.match(/^(\S+)([\s\S]*)$/);
     /* A tip that starts with a title ("Rep. Name") keeps the title plain; the name is colored by party instead */
-    tip.innerHTML = /^(Rep|Sen|Del)\.$/.test(m[1]) ? rich(m[0])
+    tip.innerHTML = v.plain || /^(Rep|Sen|Del)\.$/.test(m[1]) ? rich(v.text)
       : '<b class="' + partyClass(STAGES[i].key, b.origin) + '">' + esc(m[1]) + "</b>" + rich(m[2]);
     tip.hidden = false;
     const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
