@@ -77,9 +77,10 @@
 
   /* Shorten a recorded action for display: "House passed the bill with an amendment, 376-43, Dec 11, 2026."
      becomes "House passed 376-43, Dec 11". One line per sentence. The current year is dropped from dates. */
+  const glue = (s) => s.replace(/\b([A-Z][a-z]{2}) (\d{1,2})\b/g, "$1\u00a0$2");  // keep "Dec 11" from splitting across lines
   function concise(text) {
     const year = String(new Date().getFullYear());
-    return text.replace(/signed the bill\. It became /, "signed, became ")
+    return glue(text.replace(/signed the bill\. It became /, "signed, became ")
       .split(/(?<=\.)\s+(?=[A-Z])/)
       .map((s) => s.replace(/\.$/, "")
         .replace(/^Committee voted to report the bill/, "Committee reported")
@@ -88,7 +89,7 @@
         .replace(/ the (Senate|House) amendment/, " $1 amendment")
         .replace(/(passed|reported), (\d+-\d+)/, "$1 $2")
         .replace(new RegExp(", " + year + "$"), ""))
-      .join("\n");
+      .join("\n"));
   }
 
   /* What the tooltip says. Introduced reads "By Sen. Name (P-ST), date." and a skipped committee reads
@@ -123,7 +124,7 @@
   }
   function popText(b, i) {
     const live = window.LIVE && window.LIVE.bills && window.LIVE.bills[b.id];
-    if (live && live.note) return live.note.charAt(0).toUpperCase() + live.note.slice(1);
+    if (live && live.note) return glue(live.note.charAt(0).toUpperCase() + live.note.slice(1));
     if (b.voteAt && !isNaN(new Date(b.voteAt))) return "Vote scheduled " + etText(b.voteAt);
     const next = nextSession(b, i);
     return next ? "Next session " + etText(next) : "";
@@ -243,11 +244,17 @@
     };
     tip.innerHTML = v.plain ? rich(v.text) : v.text.split("\n").map(line).join("<br>");
     tip.hidden = false;
+    tippingCard = el.closest(".card");
+    tippingCard.classList.add("tipping");  // hides that card's default popup while this tooltip shows
     const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8)) + "px";
     tip.style.top = (r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8) + "px";
   }
-  function hideTip() { if (!tip.hidden) tip.hidden = true; }
+  let tippingCard = null;
+  function hideTip() {
+    if (!tip.hidden) tip.hidden = true;
+    if (tippingCard) { tippingCard.classList.remove("tipping"); tippingCard = null; }
+  }
 
   $("list").addEventListener("mouseover", (e) => { const h = e.target.closest(".hit"); if (h) showTip(h); });
   $("list").addEventListener("mouseout", (e) => {
