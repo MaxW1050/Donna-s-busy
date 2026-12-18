@@ -66,6 +66,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 
 /* The route: a line with five stations. Reached ones are filled; the one the bill is waiting on is hollow and radiates */
 .meter { position: relative; margin-top: 22px; }
+.meter:has(.pop) { margin-top: 56px; }
 .track { position: relative; height: 32px; }
 .track::before { content: ""; position: absolute; left: calc(100% / 10); right: calc(100% / 10); top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--track); }
 .p-r { --p: var(--rep); }
@@ -90,6 +91,12 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .hit { display: block; border-radius: 8px; cursor: help; }
 .hit:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .hit:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* Default popup over the station a bill is waiting on */
+.pop { position: absolute; bottom: calc(100% + 2px); transform: translateX(-50%); white-space: nowrap; padding: 5px 10px; border-radius: 8px; background: #2c2d31; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.3; pointer-events: none; }
+.pop::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: #2c2d31; }
+.pop.sched { background: var(--accent); }
+.pop.sched::after { border-top-color: var(--accent); }
+@media (max-width: 460px) { .pop { font-size: 11px; padding: 4px 7px; } }
 #tip { position: fixed; z-index: 30; max-width: min(240px, calc(100vw - 16px)); padding: 9px 12px; border-radius: 8px; background: #2c2d31; border: 1px solid #3d3f45; color: #fff; font-size: 13px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); pointer-events: none; }
 #tip[hidden] { display: none; }
 #tip b { font-weight: 700; color: var(--p); }

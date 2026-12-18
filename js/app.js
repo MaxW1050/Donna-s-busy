@@ -90,6 +90,15 @@
     return { text: t, plain: !/^(House|Senate|President)\b/.test(t) };
   }
 
+  /* The note shown by default over the station a bill is waiting on. A bill with a "voteAt" ISO time reads
+     "Vote scheduled 2:00 PM EST"; otherwise "In progress". */
+  function popText(b) {
+    if (!b.voteAt) return "In progress";
+    const d = new Date(b.voteAt);
+    if (isNaN(d)) return "In progress";
+    return "Vote scheduled " + d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York", timeZoneName: "short" });
+  }
+
   function card(b) {
     const pct = pctOf(b);
     const isLaw = b.stage === "law";
@@ -104,6 +113,7 @@
     const reach = waiting ? step : b.vetoed ? step - 0.5 : step - 1;
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
+    const pop = waiting ? '<span class="pop' + (b.voteAt ? " sched" : "") + '" style="left:' + ((step + 0.5) / N * 100) + '%">' + esc(popText(b)) + "</span>" : "";
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
@@ -120,7 +130,7 @@
       '<p class="sum">' + rich(b.summary) + "</p>" +
       '<div class="meter">' +
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
-          '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + "</div>" +
+          '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + esc(b.status) + "</p>" : "") + "</div>" +
