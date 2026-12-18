@@ -97,7 +97,7 @@
     const isLaw = b.stage === "law";
     const N = STAGES.length;
     const step = stepOf(b);
-    const stageName = stageLabel(b.stage, b.origin);
+    const stageName = b.vetoed ? "Vetoed by the President" : stageLabel(b.stage, b.origin);
     /* One station per step, centred over its label. The line fills from station 1 up to the current one. */
     const segs = STAGES.slice(1, step).map(() => '<i class="seg"></i>').join("");
     const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step - 1 ? " cur" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
@@ -160,10 +160,11 @@
 
   function tally() {
     const counts = {};
-    BILLS.forEach((b) => { counts[b.stage] = (counts[b.stage] || 0) + 1; });
-    const labels = { law: "signed into law", cleared: "cleared for the President", second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };
-    const parts = STAGES.slice().reverse().filter((s) => counts[s.key]).map((s) =>
-      '<span class="' + (s.key === "law" ? "law" : "") + '"><b>' + counts[s.key] + "</b> " + labels[s.key] + "</span>");
+    BILLS.forEach((b) => { const k = b.vetoed ? "vetoed" : b.stage; counts[k] = (counts[k] || 0) + 1; });
+    const labels = { vetoed: "vetoed by the President", law: "signed into law", cleared: "cleared for the President", second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };
+    const order = ["law", "cleared", "vetoed", "second", "first", "committee", "introduced"];
+    const parts = order.filter((k) => counts[k]).map((k) =>
+      '<span class="' + (k === "law" ? "law" : "") + '"><b>' + counts[k] + "</b> " + labels[k] + "</span>");
     $("tally").innerHTML = '<span class="total"><b>' + BILLS.length + "</b> bills tracked</span>" + '<span class="parts">' + parts.join("") + "</span>";
   }
 

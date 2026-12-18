@@ -16,6 +16,7 @@ Usage:
   python3 scripts/update_bills.py                 # live, needs CONGRESS_API_KEY
   python3 scripts/update_bills.py --offline DIR   # read saved responses from DIR
 """
+import html
 import json
 import os
 import re
@@ -129,7 +130,11 @@ def summary_from_api(congress, btype, number):
     if not items:
         return ""
     text = re.sub(r"<[^>]+>", " ", items[-1].get("text", ""))
-    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", html.unescape(text).replace("\xa0", " ")).strip()
+    # Congress.gov summaries open with the bill's title. The page already shows it, so start at "This bill".
+    m = re.search(r"\bThis (?:bill|resolution|joint resolution|concurrent resolution)\b", text)
+    if m and 0 < m.start() < 200:
+        text = text[m.start():]
     if len(text) > 300:
         cut = text[:300]
         text = cut[: cut.rfind(". ") + 1] if ". " in cut else cut.rsplit(" ", 1)[0] + "..."
@@ -263,6 +268,7 @@ def build_bill(entry, old=None):
     tips.update(entry.get("tipOverrides", {}))
 
     latest = bill.get("latestAction") or {}
+    veto = next((e for e in events if e["text"].startswith("President vetoed")), None)
     out = {
         "id": entry.get("id") or f"{btype}{number}",
         "number": f"{label} {number}",
@@ -280,6 +286,12 @@ def build_bill(entry, old=None):
     }
     if stage in ("introduced", "committee", "first", "second") and latest.get("text"):
         out["status"] = "Latest action: " + clean(latest["text"])[:140]
+    if veto and stage != "law":
+        # Vetoed and not (yet) overridden: it is not waiting on a signature any more
+        out["vetoed"] = True
+        out["status"] = "Vetoed by the President"
+        out["next"] = "Congress can override a veto with a two-thirds vote in both chambers."
+        out["tips"]["law"] = f"President vetoed the bill, {nice_date(veto['date'])}."
     return out
 
 

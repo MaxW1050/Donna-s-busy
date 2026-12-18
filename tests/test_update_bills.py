@@ -57,6 +57,28 @@ class StageTests(unittest.TestCase):
             self.assertEqual(dates, sorted(dates))
 
 
+class VetoTests(unittest.TestCase):
+    def test_vetoed_bill_is_not_awaiting_a_signature(self):
+        b = build("hr", 185)
+        self.assertEqual(b["stage"], "cleared")
+        self.assertTrue(b["vetoed"])
+        self.assertEqual(b["status"], "Vetoed by the President")
+        self.assertNotIn("signature", b["next"])
+        self.assertIn("two-thirds", b["next"])
+        self.assertTrue(b["tips"]["law"].startswith("President vetoed the bill"))
+        self.assertIn("419-4", b["tips"]["first"])
+
+    def test_signed_bill_is_not_marked_vetoed(self):
+        self.assertNotIn("vetoed", build("hr", 2347))
+
+
+class SummaryTests(unittest.TestCase):
+    def test_summary_drops_the_repeated_title(self):
+        text = ub.summary_from_api(119, "hr", 185)
+        self.assertTrue(text.startswith("This bill strengthens"))
+        self.assertNotIn("&nbsp;", text)
+
+
 class SponsorTests(unittest.TestCase):
     def test_every_summary_names_its_sponsor(self):
         b = build("hr", 11270, summary="A farm bill.")
