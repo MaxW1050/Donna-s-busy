@@ -180,9 +180,13 @@ def analyze(bill, actions, default_origin):
     other = "Senate" if origin == "House" else "House"
     events, seen = [], set()
     stage_info = {}  # stage -> (date, text) for the first action reaching that stage ("cleared" is not a station)
-    resolved = None  # (date, text) when the chambers had to reconcile and one agreed to the other's changes
+    latest = {}  # chamber (or "President") -> (date, text) for the most recent thing it did: pass, agree to an amendment, override, sign, veto
     presented = False
     overrides = {}  # chamber -> (date, text) for a vote to pass the bill over the President's veto
+
+    def note(chamber, day, text):
+        if chamber not in latest or day >= latest[chamber][0]:
+            latest[chamber] = (day, text)
 
     def add(kind, day, text, stage=None, show=True):
         if (kind, day) in seen:
@@ -206,6 +210,7 @@ def analyze(bill, actions, default_origin):
             amend = " with an amendment" if re.search(r"with an amendment|as amended", t, re.I) else (
                 " without amendment" if re.search(r"without amendment", t, re.I) else "")
             text = f"{chamber} passed the bill{amend}{vote_phrase(t)}."
+            note(chamber, day, text)
             if chamber == origin:
                 add("passed-" + chamber, day, text, "first")
             else:
@@ -230,8 +235,9 @@ def analyze(bill, actions, default_origin):
             m = re.search(r"(House|Senate) actions", t) or re.search(r"(House|Senate) (?:agreed|concurred)", t)
             chamber = m.group(1) if m else other
             opposite = "Senate" if chamber == "House" else "House"
-            resolved = resolved or (day, f"{chamber} agreed to the {opposite} amendment{vote_phrase(t)}")
-            add("resolved", day, f"{chamber} agreed to the {opposite} amendment{vote_phrase(t)}.", "cleared")
+            text = f"{chamber} agreed to the {opposite} amendment{vote_phrase(t)}."
+            note(chamber, day, text)
+            add("resolved", day, text, "cleared")
             continue
 
         if re.match(r"Cleared for White House", t):
@@ -243,14 +249,18 @@ def analyze(bill, actions, default_origin):
             continue
         m = re.match(r"Became (Public|Private) Law No: ?([\w-]+)", t)
         if m:
-            add("law", day, f"President signed the bill. It became {m.group(1)} Law {m.group(2).rstrip('.')}.", "law")
+            text = f"President signed the bill. It became {m.group(1)} Law {m.group(2).rstrip('.')}."
+            note("President", day, text)
+            add("law", day, text, "law")
             continue
         if re.match(r"Vetoed by President", t):
+            note("President", day, "President vetoed the bill.")
             add("veto", day, "President vetoed the bill.")
 
         m = re.match(r"Passed (House|Senate) over veto", t)
         if m and m.group(1) not in overrides:
             overrides[m.group(1)] = (day, f"{m.group(1)} passed the bill over the veto{vote_phrase(t)}.")
+            note(m.group(1), day, overrides[m.group(1)][1])
             add("override-" + m.group(1), day, overrides[m.group(1)][1])
 
     if len(overrides) == 2:
@@ -277,8 +287,13 @@ def analyze(bill, actions, default_origin):
         tips[s] = f"{text.rstrip('.')}, {nice_date(day)}."
     if idx > STAGES.index("committee") and "committee" not in tips:
         tips["committee"] = "Skipped. No committee vote."
-    if resolved and "second" in tips:
-        tips["second"] += f" {resolved[1]}, {nice_date(resolved[0])}."
+    # A chamber's station shows the latest thing that chamber did, e.g. the House agreeing to a Senate amendment
+    # rather than its earlier vote to pass the bill.
+    # The President station likewise shows the President's own action, so an overridden veto reads "vetoed".
+    for s, chamber in (("first", origin), ("second", other), ("law", "President")):
+        if s in tips and chamber in latest:
+            day, text = latest[chamber]
+            tips[s] = f"{text.rstrip('.')}, {nice_date(day)}."
     return stage, events, tips, presented, origin, other, cleared
 
 

@@ -26,8 +26,9 @@ class StageTests(unittest.TestCase):
         self.assertEqual(b["status"], "Became Public Law No: 119-155.")
         self.assertIn("Public Law 119-155", b["events"][-1]["text"])
         self.assertIn("41-0", b["tips"]["committee"])
-        self.assertIn("62-33", b["tips"]["second"])
-        self.assertIn("249-176", b["tips"]["second"])  # the House agreeing to the Senate amendment
+        # Each chamber's station shows the latest thing that chamber did
+        self.assertEqual(b["tips"]["first"], "House agreed to the Senate amendment, 249-176, Dec 1, 2026.")
+        self.assertEqual(b["tips"]["second"], "Senate passed the bill with an amendment, 62-33, Nov 19, 2026.")
         self.assertNotIn("cleared", b["tips"])
 
     def test_cleared_senate_bill_skipped_committee(self):
@@ -36,7 +37,7 @@ class StageTests(unittest.TestCase):
         self.assertTrue(b["cleared"])
         self.assertEqual(b["origin"], "senate")
         self.assertEqual(b["tips"]["committee"], "Skipped. No committee vote.")
-        self.assertIn("Senate agreed to the House amendment", b["tips"]["second"])
+        self.assertIn("Senate agreed to the House amendment", b["tips"]["first"])  # the Senate's latest action
         self.assertIn("President", b["next"])
 
     def test_passed_one_chamber(self):
@@ -158,8 +159,7 @@ class VetoOverrideTests(unittest.TestCase):
         self.assertEqual(b["stage"], "law")
         self.assertNotIn("vetoed", b)
         self.assertEqual(b["next"], "")
-        self.assertIn("overrode the veto", b["tips"]["law"])
-        self.assertIn("98-1", b["tips"]["law"])
+        self.assertEqual(b["tips"]["law"], "President vetoed the bill, Dec 16, 2026.")  # the President's own action
         self.assertTrue(any("over the veto" in e["text"] for e in b["events"]))
 
 

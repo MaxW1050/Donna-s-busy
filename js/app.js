@@ -71,14 +71,14 @@
   const THIS_YEAR_END = new RegExp(", " + new Date().getFullYear() + "$");
   const THIS_YEAR_BEFORE_DOT = new RegExp(", " + new Date().getFullYear() + "(?=\\.)");
   function concise(text) {
-    return glue(text.replace(/signed the bill\. It became /, "signed, became ")
+    return glue(text.replace(/signed the bill\. It became /, "signed ")
       .split(/(?<=\.)\s+(?=[A-Z])/)
       .map((s) => s.replace(/\.$/, "")
         .replace(/^Committee voted to report the bill/, "Committee reported")
         .replace(/ the bill/, "")
         .replace(/ with(?:out)? (?:an? )?amendment/, "")
         .replace(/ the (Senate|House) amendment/, " $1 amendment")
-        .replace(/(passed|reported), (\d+-\d+)/, "$1 $2")
+        .replace(/, (\d+-\d+)/, " $1")  // no comma before a vote tally: the only comma left is before the date
         .replace(THIS_YEAR_END, ""))
       .join("\n"));
   }
