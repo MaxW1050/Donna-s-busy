@@ -97,9 +97,11 @@
     const step = stepOf(b);
     const stageName = b.vetoed ? "Vetoed by the President" : stageLabel(b.stage, b.origin, b.cleared);
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
-       where the bill is waiting to be passed, is hollow and radiates. */
-    const segs = STAGES.slice(1, step).map(() => '<i class="seg"></i>').join("");
-    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && !b.vetoed ? " wait" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
+       where the bill is waiting to be passed, has a green ring, a hollow center, and radiates. */
+    const waiting = step < N && !b.vetoed;  // a bill that is waiting on its next station
+    const reach = waiting ? step : step - 1;  // the line runs to the waiting station, or to the last one reached
+    const segs = STAGES.slice(0, reach).map(() => '<i class="seg"></i>').join("");
+    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
@@ -117,7 +119,7 @@
       '<div class="stagehead"><span class="stagename">' + esc(stageName) + '</span><span class="stepof">Step ' + step + " of " + N + "</span></div>" +
       '<div class="meter">' +
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
-          '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + ((step - 1) / N * 100) + '%">' + segs + "</div>" + nodes + "</div>" +
+          '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
       '<p class="now">' + (b.status ? "<b>" + esc(b.status) + "</b> &middot; " + fmt(b.updated) : "Updated " + fmt(b.updated)) + "</p>" +
       (b.next ? '<p class="next">' + esc(b.next) + "</p>" : "") +
