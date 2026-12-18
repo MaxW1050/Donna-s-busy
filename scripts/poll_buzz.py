@@ -40,6 +40,7 @@ PREFIX = "window.BUZZ = "
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
 UA = "bill-tracker-buzz-poller"
 PAUSE = 6
+MAX_RETRY_WAIT = 120  # never sit longer than this on one Retry-After
 RETRY_WAITS = (15, 30, 45)  # seconds to wait before each retry after a 429 or a 5xx; GDELT throttles unpredictably per IP
 WINDOW = "7d"
 MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title or alias match
@@ -97,7 +98,8 @@ def query(b):
 
 
 def request(req):
-    """Open req, retrying after the RETRY_WAITS when GDELT says 429 (too fast) or 5xx. Any other failure, or running out of retries, raises Blocked."""
+    """Open req, retrying after the RETRY_WAITS (or GDELT's own Retry-After, if it sends one) on a 429, a 5xx or a dropped
+    connection. Any other failure, or running out of retries, raises Blocked."""
     for wait in RETRY_WAITS + (None,):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -105,6 +107,9 @@ def request(req):
         except urllib.error.HTTPError as e:
             retry = e.code == 429 or e.code >= 500
             err = "GDELT returned HTTP %s" % e.code
+            asked = (e.headers.get("Retry-After") or "") if e.headers else ""
+            if asked.isdigit() and wait is not None:
+                wait = min(int(asked), MAX_RETRY_WAIT)  # wait as long as GDELT asks, no longer and no shorter
         except (urllib.error.URLError, TimeoutError) as e:
             retry, err = True, "GDELT failed: %s" % e
         if wait is None or not retry:
@@ -121,7 +126,6 @@ def fetch(b, offline_dir):
                                  "format": "json", "timespan": WINDOW, "sourcelang": "english"})
     req = urllib.request.Request(API + "?" + qs, headers={"User-Agent": UA})
     body = request(req)
-    time.sleep(PAUSE)
     try:
         return json.loads(body).get("articles", [])
     except ValueError:
@@ -133,7 +137,9 @@ def main(argv):
     bills = json.loads(WATCHLIST.read_text())["bills"]
     counts = {}
     try:
-        for b in bills:
+        for i, b in enumerate(bills):
+            if i and not offline:
+                time.sleep(PAUSE)  # space the requests, but not before the first or after the last
             counts[bill_id(b)] = count(fetch(b, offline), b)
     except Blocked as e:
         print("GDELT unavailable, no changes made:", e)
