@@ -137,11 +137,13 @@
   }
 
   /* A box that wraps gets the full max-width even when its lines are short. Narrow it as far as it can go
-     without adding a line. */
+     without adding a line, and never below its longest unbreakable chunk (a date, say), padding included. */
   function fit(el) {
     el.style.width = "";
     const height = el.offsetHeight;
-    let lo = 0, hi = el.offsetWidth;
+    let hi = el.offsetWidth;
+    el.style.width = "min-content";
+    let lo = Math.min(el.offsetWidth, hi) - 1;
     while (hi - lo > 1) {
       const mid = (lo + hi) >> 1;
       el.style.width = mid + "px";
@@ -287,7 +289,8 @@
     const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
     $("asof").textContent = "Last update: " + when + ".";
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => document.querySelectorAll(".pop").forEach(fit));  // widths change once the web font loads
+  const refit = () => document.querySelectorAll(".pop").forEach(fit);  // text widths change once the web font loads
+  if (document.fonts) { document.fonts.ready.then(refit); document.fonts.addEventListener("loadingdone", refit); }
   readParams();
   tally();
   key();
