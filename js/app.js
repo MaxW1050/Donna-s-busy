@@ -179,9 +179,12 @@
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
       esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
-    const hist = b.events.slice().reverse().map((e) =>
+    /* The newest event is already shown as the latest update (with its link), so History leaves it out */
+    const latest = b.status ? b.events.filter((e) => e.text === b.status && e.date === b.updated).pop() : null;
+    const srcLink = (e) => e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "";
+    const hist = b.events.filter((e) => e !== latest).reverse().map((e) =>
       '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + rich(e.text) +
-      (e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "") + "</li>"
+      srcLink(e) + "</li>"
     ).join("");
 
     return '<li class="card" id="' + esc(b.id) + '">' +
@@ -194,7 +197,7 @@
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
       '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
-        (b.status ? '<p class="act">' + rich(b.status) + "</p>" : "") + "</div>" +
+        (b.status ? '<p class="act">' + rich(b.status) + (latest ? srcLink(latest) : "") + "</p>" : "") + "</div>" +
       '<div class="histwrap" id="h-' + esc(b.id) + '" hidden><ol class="hist">' + hist + "</ol>" +
       '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></div>' +
       "</div></li>";
