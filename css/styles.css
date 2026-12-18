@@ -51,16 +51,16 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 
 /* One row per bill */
 .list { max-width: 960px; margin: 0 auto; padding: 0 20px; list-style: none; }
-.card { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 0 32px; padding: 32px 0 36px; border-top: 2px solid var(--ink); }
+.card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 0; padding: 24px 0 28px; border-top: 2px solid var(--ink); }
 .card:target { background: linear-gradient(var(--accent-soft), var(--accent-soft)) no-repeat left top / 100% 100%; box-shadow: 0 0 0 12px var(--accent-soft); border-radius: 2px; }
-.top { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.num { font: 700 28px/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.num { font: 700 24px/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
 .origin { font-size: 13px; font-weight: 600; color: var(--muted); }
-.permalink { font-size: 13px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+.permalink { margin-left: auto; font-size: 13px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
 .permalink:hover { color: var(--accent); border-color: var(--accent); }
 .card h2 { font: 700 clamp(22px, 3.4vw, 28px)/1.18 var(--font-display); letter-spacing: -.01em; }
 .sum { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; }
-.stagehead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-top: 28px; }
+.stagehead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-top: 20px; }
 .stagename { font: 800 22px/1.2 var(--font-display); letter-spacing: -.015em; color: var(--ink); }
 .stepof { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 
@@ -118,11 +118,6 @@ footer .fine { margin-top: 16px; font-size: 13px; }
 
 @media (max-width: 720px) {
   .wrap { padding-top: 40px; }
-  .card { grid-template-columns: minmax(0, 1fr); gap: 14px 0; padding: 24px 0 28px; }
-  .top { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-  .permalink { margin-left: auto; }
-  .num { font-size: 24px; }
-  .stagehead { margin-top: 20px; }
 }
 @media (max-width: 460px) { .stagename { font-size: 19px; } .scale span { font-size: 10px; letter-spacing: -.02em; } .tools select { flex: 1 1 140px; } }
 @media (max-width: 380px) { .scale span { font-size: 9px; } }
