@@ -60,13 +60,19 @@ class RetryTests(unittest.TestCase):
             o = outcomes.pop(0)
             if o == "ok":
                 return Resp()
-            raise ue.HTTPError("u", o, "x", {}, None)
+            code, hdrs = o if isinstance(o, tuple) else (o, {})
+            raise ue.HTTPError("u", code, "x", hdrs, None)
         self.ur.urlopen = opener
 
     def test_retries_a_429_then_succeeds(self):
         self.fake([429, 429, "ok"])
         self.assertEqual(pb.request(object()), b"ok")
         self.assertEqual(self.sleeps, [15, 30])
+
+    def test_honours_retry_after_but_caps_it(self):
+        self.fake([(429, {"Retry-After": "7"}), (429, {"Retry-After": "9999"}), "ok"])
+        pb.request(object())
+        self.assertEqual(self.sleeps, [7, pb.MAX_RETRY_WAIT])
 
     def test_gives_up_after_the_last_retry(self):
         self.fake([429] * 4)
