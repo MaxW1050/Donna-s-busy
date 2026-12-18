@@ -31,13 +31,14 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from update_bills import TYPES  # noqa: E402  (bill type -> "H.R." etc., shared with the main updater)
+
 ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
 OUT = ROOT / "data" / "live.js"
 PREFIX = "window.LIVE = "
 
-PREFIXES = {"hr": "H.R.", "s": "S.", "hjres": "H.J.Res.", "sjres": "S.J.Res.",
-            "hconres": "H.Con.Res.", "sconres": "S.Con.Res.", "hres": "H.Res.", "sres": "S.Res."}
 UA = "bill-tracker-live-poller"
 PAUSE = 2  # seconds between requests
 OFFLINE_DIR = None
@@ -67,12 +68,16 @@ def get(url, offline_name=None):
     return data
 
 
-def tracked():
-    """[(bill id, label like 'H.R. 11270')] from the watchlist."""
-    out = []
-    for b in json.loads(WATCHLIST.read_text())["bills"]:
-        out.append((b["type"] + str(b["number"]), PREFIXES[b["type"]] + " " + str(b["number"])))
-    return out
+def tracked(bills):
+    """[(bill id, label like 'H.R. 11270')] from the watchlist entries."""
+    return [(b["type"] + str(b["number"]), TYPES[b["type"]][0] + " " + str(b["number"])) for b in bills]
+
+
+def merge(notes, new):
+    """Keep the newest note per bill."""
+    for bid, n in new.items():
+        if bid not in notes or n["at"] > notes[bid]["at"]:
+            notes[bid] = n
 
 
 def label_re(label):
@@ -140,23 +145,19 @@ def parse_senate_schedule(json_bytes):
 
 # ---------------------------------------------------------------- main
 def collect(now):
-    ids = tracked()
+    bills = json.loads(WATCHLIST.read_text())["bills"]
+    ids = tracked(bills)
     notes = {}
-    cfg = json.loads(WATCHLIST.read_text())["bills"][0]
-    congress, session = cfg.get("congress", 119), (2 if now.year % 2 == 0 else 1)
+    congress, session = bills[0].get("congress", 119), (2 if now.year % 2 == 0 else 1)
 
     for day in house_days(now):
         data = get("https://clerk.house.gov/floor/%s.xml" % day, "house_%s.xml" % day)
         if data:
-            for bid, n in parse_house(data, ids).items():
-                if bid not in notes or n["at"] > notes[bid]["at"]:
-                    notes[bid] = n
+            merge(notes, parse_house(data, ids))
 
     data = get("https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_%d_%d.xml" % (congress, session), "senate_votes.xml")
     if data:
-        for bid, n in parse_senate_votes(data, ids, now.year).items():
-            if bid not in notes or n["at"] > notes[bid]["at"]:
-                notes[bid] = n
+        merge(notes, parse_senate_votes(data, ids, now.year))
 
     data = get("https://www.senate.gov/legislative/schedule/floor_schedule.json", "senate_schedule.json")
     convene = parse_senate_schedule(data) if data else ""
