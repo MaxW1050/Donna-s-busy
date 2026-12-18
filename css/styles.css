@@ -117,6 +117,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .hist li { font-size: 14px; }
 .now time, .hist time { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 14px; }
+.links a, .hist a[href*="congress.gov"] { color: var(--law); }
 .empty { text-align: center; color: var(--muted); padding: 40px 0; border-top: 2px solid var(--ink); }
 
 /* Footer */
