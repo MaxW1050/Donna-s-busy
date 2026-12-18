@@ -94,7 +94,7 @@ window.TRACKER = {
       "number": "S. 4631",
       "origin": "senate",
       "title": "Expanding Whistleblower Protections for Contractors Act of 2026",
-      "summary": "Protects whistleblowers, including federal contractors, from retaliation when a federal employee orders a reprisal. Sponsored by Sen. Gary Peters with Sen. Chuck Grassley.",
+      "summary": "Protects whistleblowers, including federal contractors, from retaliation when a federal employee orders a reprisal. Sponsored by Sen. Gary Peters (D-MI) with Sen. Chuck Grassley (R-IA).",
       "stage": "cleared",
       "updated": "2026-12-15",
       "next": "Next step is presentment to the President for signature.",
