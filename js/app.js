@@ -118,7 +118,6 @@
       '<a class="permalink" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">Link</a></div>' +
       '<div class="main"><h2>' + esc(b.title) + "</h2>" +
       '<p class="sum">' + rich(b.summary) + "</p>" +
-      '<div class="stagehead"><span class="stagename">' + esc(stageName) + '</span><span class="stepof">Step ' + step + " of " + N + "</span></div>" +
       '<div class="meter">' +
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
           '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + "</div>" +
