@@ -75,19 +75,33 @@
     return (b.tips && b.tips[STAGES[i].key]) || (i < stepOf(b) ? "Completed" : "Not reached yet");
   }
 
+  /* Shorten a recorded action for display: "House passed the bill with an amendment, 376-43, Dec 11, 2026."
+     becomes "House passed 376-43, Dec 11". One line per sentence. The current year is dropped from dates. */
+  function concise(text) {
+    const year = String(new Date().getFullYear());
+    return text.replace(/signed the bill\. It became /, "signed, became ")
+      .split(/(?<=\.)\s+(?=[A-Z])/)
+      .map((s) => s.replace(/\.$/, "")
+        .replace(/^Committee voted to report the bill/, "Committee reported")
+        .replace(/ the bill/, "")
+        .replace(/ with(?:out)? (?:an? )?amendment/, "")
+        .replace(/ the (Senate|House) amendment/, " $1 amendment")
+        .replace(/(passed|reported), (\d+-\d+)/, "$1 $2")
+        .replace(new RegExp(", " + year + "$"), ""))
+      .join("\n");
+  }
+
   /* What the tooltip says. Introduced reads "By Sen. Name (P-ST), date." and a skipped committee reads
-     "No committee vote." Only a tip that opens with a chamber or the President gets a colored first word. */
+     "No committee vote." Everything else is shortened, one line per sentence. */
   function tipView(b, i) {
     let t = tipText(b, i);
     if (STAGES[i].key === "introduced") {
       t = t.replace(/^Introduced in the (?:House|Senate) by /, "By ");
       if (/^(Rep|Sen|Del)\./.test(t)) t = "By " + t;
-      return { text: t, plain: true };
+      return { text: t.replace(new RegExp(", " + new Date().getFullYear() + "(?=\\.)"), ""), plain: true };
     }
     if (/^Skipped\.\s*/.test(t)) return { text: t.replace(/^Skipped\.\s*/, ""), plain: true };
-    t = t.replace(/^Committee voted/, "Voted");
-    /* Party color is only for people and chambers. "Not reached yet", "Committee", "Cleared" stay plain. */
-    return { text: t, plain: !/^(House|Senate|President)\b/.test(t) };
+    return { text: concise(t), plain: false };
   }
 
   /* The popup over the station a bill is waiting on: one short line. In order of priority:
@@ -220,10 +234,13 @@
     const b = BY_ID.get(el.dataset.bill);
     const i = Number(el.dataset.i);
     const v = tipView(b, i);
-    const m = v.text.match(/^(\S+)([\s\S]*)$/);
-    /* A tip that starts with a title ("Rep. Name") keeps the title plain; the name is colored by party instead */
-    tip.innerHTML = v.plain || /^(Rep|Sen|Del)\.$/.test(m[1]) ? rich(v.text)
-      : '<b class="' + partyClass(STAGES[i].key, b.origin) + '">' + esc(m[1]) + "</b>" + rich(m[2]);
+    /* A line that opens with House, Senate or the President colors that word by who controls it.
+       "Not reached yet", "Committee" and the like stay plain. */
+    const line = (l) => {
+      const m = l.match(/^(House|Senate|President)\b([\s\S]*)$/);
+      return m ? '<b class="p-' + CONTROL[m[1] === "President" ? "president" : m[1].toLowerCase()].toLowerCase() + '">' + m[1] + "</b>" + rich(m[2]) : rich(l);
+    };
+    tip.innerHTML = v.plain ? rich(v.text) : v.text.split("\n").map(line).join("<br>");
     tip.hidden = false;
     const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8)) + "px";
