@@ -22,6 +22,9 @@
     b._pct = (STAGES.findIndex((s) => s.key === b.stage) + 1) / STAGES.length * 100;
     b._hay = (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + b.summary).toLowerCase();
   });
+  /* News buzz: headlines about each bill in the past 7 days (data/buzz.js, from scripts/poll_buzz.py) */
+  const BUZZ = (window.BUZZ && window.BUZZ.counts) || {};
+  const buzzOf = (b) => BUZZ[b.id] || 0;
   const BY_ID = new Map(BILLS.map((b) => [b.id, b]));
 
   /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
@@ -208,7 +211,7 @@
     const p = new URLSearchParams();
     if ($("q").value.trim()) p.set("q", $("q").value.trim());
     if ($("chamber").value !== "all") p.set("chamber", $("chamber").value);
-    if ($("sort").value !== "progress-desc") p.set("sort", $("sort").value);
+    if ($("sort").value !== "buzz") p.set("sort", $("sort").value);
     const qs = p.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
   }
@@ -222,6 +225,7 @@
       .filter((b) => chamber === "all" || b.origin === chamber)
       .filter((b) => !q || b._hay.includes(q));
     rows.sort((a, b) =>
+      sort === "buzz" ? (buzzOf(b) - buzzOf(a)) || (pctOf(b) - pctOf(a)) :
       sort === "progress-asc" ? pctOf(a) - pctOf(b) :
       sort === "updated" ? b.updated.localeCompare(a.updated) :
       pctOf(b) - pctOf(a));

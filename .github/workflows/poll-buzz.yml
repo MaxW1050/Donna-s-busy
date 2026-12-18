@@ -1,0 +1,38 @@
+name: Poll news buzz
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: poll-buzz
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tests still pass
+        run: python3 -m unittest discover -s tests
+
+      - name: Count news headlines per bill
+        run: python3 scripts/poll_buzz.py
+
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain data/buzz.js)" ]; then
+            git add data/buzz.js
+            git commit -m "Update news buzz"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          else
+            echo "No buzz changes to commit."
+          fi

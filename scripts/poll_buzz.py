@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Refresh data/buzz.js: how much news coverage each tracked bill got in the past 7 days.
+
+For each bill in data/watchlist.json, asks GDELT (free, no key, https://api.gdeltproject.org/api/v2/doc/doc)
+for news headlines matching the bill's names. Then, in stages:
+  1. Keyword match: a headline only counts if it contains the bill's short title, an alias from the
+     watchlist ("aliases": ["Epstein files bill"]), or its bill number. Numbers below 100
+     (like "H.R. 1") are too ambiguous and never count on their own.
+  2. De-duplicate: syndicated copies of one headline count once.
+Headlines that pass neither stage are dropped. (A later stage could send ambiguous headlines to a small
+model; this version does not.)
+
+Writes data/buzz.js (window.BUZZ = {...}) with a count per bill id. Rewritten only when counts change.
+Cautious: one request per bill, 6 seconds apart (GDELT asks for one every 5), no retries, and any error
+stops the run without changes.
+
+Usage:
+  python3 scripts/poll_buzz.py                 # live
+  python3 scripts/poll_buzz.py --offline DIR   # read DIR/gdelt_<billid>.json instead of calling GDELT
+"""
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from update_bills import TYPES  # noqa: E402
+from poll_live import label_re  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+WATCHLIST = ROOT / "data" / "watchlist.json"
+OUT = ROOT / "data" / "buzz.js"
+PREFIX = "window.BUZZ = "
+API = "https://api.gdeltproject.org/api/v2/doc/doc"
+UA = "bill-tracker-buzz-poller"
+PAUSE = 6
+WINDOW = "7d"
+MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title or alias match
+
+
+class Blocked(Exception):
+    """GDELT refused us or is down. Stop politely and change nothing."""
+
+
+def bill_id(b):
+    return "%s%d" % (b["type"], b["number"])
+
+
+def short_title(title):
+    """'Save Our Sequoias Act of 2026' -> 'Save Our Sequoias Act'."""
+    return re.sub(r"\s+of\s+(?:fiscal year\s+)?\d{4}$", "", title or "", flags=re.I).strip()
+
+
+def names(b):
+    """Phrases that identify the bill in a headline (not the number)."""
+    out = []
+    for n in [short_title(b.get("title"))] + list(b.get("aliases", [])):
+        if n and len(n) >= 8 and n.lower() not in [o.lower() for o in out]:
+            out.append(n)
+    return out
+
+
+def label(b):
+    return "%s %d" % (TYPES[b["type"]][0], b["number"])
+
+
+def matches(headline, b):
+    h = headline.lower()
+    if any(n.lower() in h for n in names(b)):
+        return True
+    return b["number"] >= MIN_NUMBER and bool(label_re(label(b)).search(headline))
+
+
+def count(articles, b):
+    seen = set()
+    for a in articles:
+        t = re.sub(r"\s+", " ", a.get("title", "")).strip()
+        if t and matches(t, b):
+            seen.add(re.sub(r"\W+", "", t.lower()))
+    return len(seen)
+
+
+def query(b):
+    terms = ['"%s"' % n for n in names(b)]
+    if b["number"] >= MIN_NUMBER:
+        terms.append('"%s"' % label(b))
+    return "(" + " OR ".join(terms) + ")" if len(terms) > 1 else terms[0]
+
+
+def fetch(b, offline_dir):
+    if offline_dir:
+        p = Path(offline_dir) / ("gdelt_%s.json" % bill_id(b))
+        return json.loads(p.read_text()).get("articles", []) if p.exists() else []
+    qs = urllib.parse.urlencode({"query": query(b), "mode": "artlist", "maxrecords": 250,
+                                 "format": "json", "timespan": WINDOW, "sourcelang": "english"})
+    req = urllib.request.Request(API + "?" + qs, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            body = r.read()
+    except urllib.error.HTTPError as e:
+        raise Blocked("GDELT returned HTTP %s" % e.code)
+    except (urllib.error.URLError, TimeoutError) as e:
+        raise Blocked("GDELT failed: %s" % e)
+    time.sleep(PAUSE)
+    try:
+        return json.loads(body).get("articles", [])
+    except ValueError:
+        return []  # GDELT answers plain text when nothing matches
+
+
+def main(argv):
+    offline = argv[argv.index("--offline") + 1] if "--offline" in argv else None
+    bills = json.loads(WATCHLIST.read_text())["bills"]
+    counts = {}
+    try:
+        for b in bills:
+            counts[bill_id(b)] = count(fetch(b, offline), b)
+    except Blocked as e:
+        print("GDELT unavailable, no changes made:", e)
+        return 0
+    data = {"window": WINDOW, "counts": counts}
+    old = {}
+    if OUT.exists():
+        try:
+            old = json.loads(OUT.read_text()[len(PREFIX):].rsplit(";", 1)[0])
+        except ValueError:
+            pass
+    old.pop("checkedAt", None)
+    if old == data:
+        print("No buzz changes.")
+        return 0
+    data["checkedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    OUT.write_text(PREFIX + json.dumps(data, indent=2, sort_keys=True) + ";\n")
+    print("Wrote", OUT, "for", len(counts), "bill(s).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
