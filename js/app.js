@@ -71,7 +71,7 @@
   const THIS_YEAR_END = new RegExp(", " + new Date().getFullYear() + "$");
   const THIS_YEAR_BEFORE_DOT = new RegExp(", " + new Date().getFullYear() + "(?=\\.)");
   function concise(text) {
-    return glue(text.replace(/signed the bill\. It became /, "signed, became ")
+    return glue(text.replace(/signed the bill\. It became /, "signed ")
       .split(/(?<=\.)\s+(?=[A-Z])/)
       .map((s) => s.replace(/\.$/, "")
         .replace(/^Committee voted to report the bill/, "Committee reported")
