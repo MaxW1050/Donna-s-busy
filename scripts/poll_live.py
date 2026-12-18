@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Refresh data/live.js from the official House and Senate floor feeds.
+
+Reads data/watchlist.json, then checks three free public feeds for each tracked bill:
+  * House Clerk floor XML        https://clerk.house.gov/floor/YYYYMMDD.xml
+  * Senate roll call vote list   https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.xml
+  * Senate floor schedule JSON   https://www.senate.gov/legislative/schedule/floor_schedule.json
+
+Writes data/live.js (window.LIVE = {...}). The page shows the latest floor note on the
+station a bill is waiting on. The feeds say what happened, not what is scheduled, so this
+never invents a vote time.
+
+Cautious by design (no published rate limits exist for these feeds):
+  * 3 to 4 small requests per run, one at a time, with a pause between them.
+  * Plain User-Agent. No retries. Any 403, 429 or 5xx stops the run without changes.
+  * The file is only rewritten when the content changed.
+
+Needs only the Python standard library.
+
+Usage:
+  python3 scripts/poll_live.py                 # live
+  python3 scripts/poll_live.py --offline DIR   # read house_YYYYMMDD.xml, senate_votes.xml, senate_schedule.json from DIR
+"""
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+WATCHLIST = ROOT / "data" / "watchlist.json"
+OUT = ROOT / "data" / "live.js"
+PREFIX = "window.LIVE = "
+
+PREFIXES = {"hr": "H.R.", "s": "S.", "hjres": "H.J.Res.", "sjres": "S.J.Res.",
+            "hconres": "H.Con.Res.", "sconres": "S.Con.Res.", "hres": "H.Res.", "sres": "S.Res."}
+UA = "bill-tracker-live-poller"
+PAUSE = 2  # seconds between requests
+OFFLINE_DIR = None
+NOISE = re.compile(r"received a message|referred to|laid on the table", re.I)  # routine lines that say little
+STALE_DAYS = 3  # a floor note older than this is not shown
+
+
+class Blocked(Exception):
+    """A feed refused us or is down. Stop politely and change nothing."""
+
+
+def get(url, offline_name=None):
+    if OFFLINE_DIR:
+        p = Path(OFFLINE_DIR) / offline_name
+        return p.read_bytes() if p.exists() else None
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            data = r.read()
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None  # e.g. the House did not sit that day
+        raise Blocked("%s returned HTTP %s" % (url, e.code))
+    except (urllib.error.URLError, TimeoutError) as e:
+        raise Blocked("%s failed: %s" % (url, e))
+    time.sleep(PAUSE)
+    return data
+
+
+def tracked():
+    """[(bill id, label like 'H.R. 11270')] from the watchlist."""
+    out = []
+    for b in json.loads(WATCHLIST.read_text())["bills"]:
+        out.append((b["type"] + str(b["number"]), PREFIXES[b["type"]] + " " + str(b["number"])))
+    return out
+
+
+def label_re(label):
+    # "H.R. 11270" must not match "H.R. 112700"
+    return re.compile(r"(?<![\w.])" + re.escape(label) + r"(?!\d)")
+
+
+def short(text, limit=70):
+    text = re.sub(r"\s+", " ", text).strip()
+    first = re.split(r"(?<=[.;])\s", text)[0]
+    first = first if len(first) <= limit else text
+    return first if len(first) <= limit else first[: limit - 1].rstrip() + "\u2026"
+
+
+# ---------------------------------------------------------------- House
+def house_days(now):
+    d = now.date()
+    return [(d - timedelta(days=i)).strftime("%Y%m%d") for i in range(STALE_DAYS)]
+
+
+def parse_house(xml_bytes, ids):
+    """Latest floor action mentioning each bill: {id: {chamber, note, at}}."""
+    out = {}
+    root = ET.fromstring(xml_bytes)
+    for act in root.iter("floor_action"):
+        desc = (act.findtext("action_description") or "").strip()
+        stamp = (act.find("action_time").get("for-search") if act.find("action_time") is not None else "") or ""
+        for bid, label in ids:
+            if label_re(label).search(desc) and not NOISE.search(desc):
+                at = stamp[:4] + "-" + stamp[4:6] + "-" + stamp[6:8] + "T" + stamp[9:11] + ":" + stamp[12:14] if len(stamp) >= 15 else ""
+                if bid not in out or at > out[bid]["at"]:
+                    out[bid] = {"chamber": "House", "note": short(desc), "at": at}
+    return out
+
+
+# ---------------------------------------------------------------- Senate
+def parse_senate_votes(xml_bytes, ids, year):
+    """Latest Senate roll call per bill: {id: {chamber, note, at}}. Newest vote is listed first."""
+    out = {}
+    root = ET.fromstring(xml_bytes)
+    for v in root.iter("vote"):
+        issue = (v.findtext("issue") or "").strip()
+        for bid, label in ids:
+            if issue == label and bid not in out:
+                q = re.sub(r"^On (the |Passage of the )?", "", (v.findtext("question") or "").strip()).strip()
+                res = (v.findtext("result") or "").strip()
+                yeas, nays = v.findtext("vote_tally/yeas"), v.findtext("vote_tally/nays")
+                tally = ", %s-%s" % (yeas, nays) if yeas and nays else ""
+                try:
+                    d = datetime.strptime((v.findtext("vote_date") or "") + " " + str(year), "%d-%b %Y").date().isoformat()
+                except ValueError:
+                    d = ""
+                out[bid] = {"chamber": "Senate", "note": "Senate vote on %s: %s%s" % (q.lower(), res.lower(), tally), "at": d + "T00:00"}
+    return out
+
+
+def parse_senate_schedule(json_bytes):
+    """Next Senate convene time as ISO local time, or ''."""
+    try:
+        p = json.loads(json_bytes)["floorProceedings"][0]
+        return "%04d-%02d-%02dT%02d:%02d" % tuple(int(p[k]) for k in ("conveneYear", "conveneMonth", "conveneDay", "conveneHour", "conveneMinutes"))
+    except (ValueError, KeyError, IndexError, TypeError):
+        return ""
+
+
+# ---------------------------------------------------------------- main
+def collect(now):
+    ids = tracked()
+    notes = {}
+    cfg = json.loads(WATCHLIST.read_text())["bills"][0]
+    congress, session = cfg.get("congress", 119), (2 if now.year % 2 == 0 else 1)
+
+    for day in house_days(now):
+        data = get("https://clerk.house.gov/floor/%s.xml" % day, "house_%s.xml" % day)
+        if data:
+            for bid, n in parse_house(data, ids).items():
+                if bid not in notes or n["at"] > notes[bid]["at"]:
+                    notes[bid] = n
+
+    data = get("https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_%d_%d.xml" % (congress, session), "senate_votes.xml")
+    if data:
+        for bid, n in parse_senate_votes(data, ids, now.year).items():
+            if bid not in notes or n["at"] > notes[bid]["at"]:
+                notes[bid] = n
+
+    data = get("https://www.senate.gov/legislative/schedule/floor_schedule.json", "senate_schedule.json")
+    convene = parse_senate_schedule(data) if data else ""
+
+    cutoff = (now - timedelta(days=STALE_DAYS)).strftime("%Y-%m-%dT%H:%M")
+    return {"bills": {k: v for k, v in sorted(notes.items()) if v["at"] >= cutoff},
+            "senateConvenes": convene}
+
+
+def main(argv):
+    global OFFLINE_DIR
+    now = datetime.now(timezone.utc) - timedelta(hours=5)  # Eastern, close enough for date math
+    if "--offline" in argv:
+        OFFLINE_DIR = argv[argv.index("--offline") + 1]
+        now = datetime(2026, 12, 18, 9, 0)
+    try:
+        live = collect(now)
+    except Blocked as e:
+        print("Feed unavailable, no changes made:", e)
+        return 0
+    old = {}
+    if OUT.exists():
+        try:
+            old = json.loads(OUT.read_text()[len(PREFIX):].rsplit(";", 1)[0])
+        except ValueError:
+            pass
+    old.pop("checkedAt", None)
+    if old == live:
+        print("No live changes.")
+        return 0
+    live["checkedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    OUT.write_text(PREFIX + json.dumps(live, indent=2, sort_keys=True) + ";\n")
+    print("Wrote", OUT, "with", len(live["bills"]), "bill note(s).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -27,6 +27,10 @@ Every 30 minutes a GitHub Action runs `scripts/update_bills.py`. For each bill i
 - GitHub sometimes starts scheduled runs several minutes late.
 - Run it on demand: repository → Actions → "Update bills" → Run workflow.
 
+### Live floor notes
+
+A second Action, `.github/workflows/poll-live.yml`, runs `scripts/poll_live.py` every 5 minutes on weekdays (8 a.m. to midnight Eastern). It reads the House Clerk floor XML and the Senate roll call and floor schedule feeds, and writes `data/live.js`. The popup over a bill's next station shows the latest floor note, or "In progress". These feeds say what happened, not what is scheduled, so a "Vote scheduled" time still needs a `voteAt` on the bill. The feeds publish no rate limits, so the poller makes 4 small requests per run, pauses between them, and stops quietly on any error.
+
 ### One-time setup: the API key
 
 1. Get a free key at <https://api.congress.gov/sign-up/>. It is emailed to you.

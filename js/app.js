@@ -93,6 +93,8 @@
   /* The note shown by default over the station a bill is waiting on. A bill with a "voteAt" ISO time reads
      "Vote scheduled 2:00 PM EST"; otherwise "In progress". */
   function popText(b) {
+    const live = window.LIVE && window.LIVE.bills && window.LIVE.bills[b.id];
+    if (live && live.note) return live.note.charAt(0).toUpperCase() + live.note.slice(1);
     if (!b.voteAt) return "In progress";
     const d = new Date(b.voteAt);
     if (isNaN(d)) return "In progress";
