@@ -140,7 +140,8 @@
   function showTip(el) {
     const b = BY_ID.get(el.dataset.bill);
     const i = Number(el.dataset.i);
-    tip.innerHTML = "<b>" + esc(tickLabel(STAGES[i].key, b.origin)) + (i < stepOf(b) ? "" : " · pending") + "</b>" + esc(tipText(b, i));
+    const m = tipText(b, i).match(/^(\S+)([\s\S]*)$/);
+    tip.innerHTML = "<b>" + esc(m[1]) + "</b>" + esc(m[2]);
     tip.hidden = false;
     const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8)) + "px";
