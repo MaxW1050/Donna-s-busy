@@ -210,6 +210,10 @@
 
   ["q", "chamber", "sort"].forEach((id) => $(id).addEventListener(id === "q" ? "input" : "change", () => { writeParams(); render(); }));
 
+  if (TRACKER.generatedAt) {
+    const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+    $("asof").textContent = "Last update: " + when + ".";
+  }
   readParams();
   tally();
   key();
