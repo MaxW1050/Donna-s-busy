@@ -132,7 +132,8 @@ def parse_senate_votes(xml_bytes, ids, year):
                     d = datetime.strptime((v.findtext("vote_date") or "") + " " + str(year), "%d-%b %Y").date().isoformat()
                 except ValueError:
                     d = ""
-                out[bid] = {"chamber": "Senate", "note": "Senate vote on %s: %s%s" % (q.lower(), res.lower(), tally), "at": d + "T00:00"}
+                day = datetime.fromisoformat(d).strftime("%b %-d") if d else ""
+                out[bid] = {"chamber": "Senate", "note": "Senate %s: %s%s, %s" % (q.lower(), res.lower(), tally, day), "at": d + "T00:00"}
     return out
 
 
