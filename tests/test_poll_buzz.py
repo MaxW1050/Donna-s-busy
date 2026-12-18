@@ -85,3 +85,64 @@ class RetryTests(unittest.TestCase):
         with self.assertRaises(pb.Blocked):
             pb.request(object())
         self.assertEqual(self.sleeps, [])
+
+
+class ActiveBillsTests(unittest.TestCase):
+    TODAY = __import__("datetime").date(2026, 12, 18)
+
+    def bill(self, n):
+        return {"type": "hr", "number": n}
+
+    def stages(self, **by_id):
+        return {k: {"stage": s, "updated": u} for k, (s, u) in by_id.items()}
+
+    def ids(self, bills):
+        return [pb.bill_id(b) for b in bills]
+
+    def test_skips_law_older_than_seven_days(self):
+        st = self.stages(hr1=("law", "2026-12-10"))  # 8 days ago
+        self.assertEqual(pb.active_bills([self.bill(1)], st, self.TODAY), [])
+
+    def test_keeps_law_at_exactly_seven_days(self):
+        st = self.stages(hr1=("law", "2026-12-11"))  # exactly 7 days ago
+        self.assertEqual(self.ids(pb.active_bills([self.bill(1)], st, self.TODAY)), ["hr1"])
+
+    def test_keeps_non_law_whatever_the_age(self):
+        st = self.stages(hr1=("committee", "2025-01-03"))
+        self.assertEqual(self.ids(pb.active_bills([self.bill(1)], st, self.TODAY)), ["hr1"])
+
+    def test_orders_newest_first_unknown_last(self):
+        st = self.stages(hr1=("first", "2026-12-01"), hr2=("first", "2026-12-17"), hr4=("first", "2026-12-17"))
+        bills = [self.bill(n) for n in (1, 3, 2, 4)]  # hr3 has no stage entry
+        self.assertEqual(self.ids(pb.active_bills(bills, st, self.TODAY)), ["hr2", "hr4", "hr1", "hr3"])
+
+    def test_unknown_or_malformed_updated_is_active(self):
+        st = self.stages(hr1=("law", "garbage"))
+        got = pb.active_bills([self.bill(1), self.bill(2)], st, self.TODAY)  # hr2 is not in stages at all
+        self.assertEqual(self.ids(got), ["hr1", "hr2"])
+
+    def test_empty_stages_keeps_everything(self):
+        bills = [self.bill(n) for n in (5, 3, 9)]
+        self.assertEqual(self.ids(pb.active_bills(bills, {}, self.TODAY)), ["hr5", "hr3", "hr9"])
+
+
+class ReadStagesTests(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.tmp = Path(tempfile.mkdtemp())
+        self.real = pb.STATE
+        pb.STATE = self.tmp / "bills.js"
+
+    def tearDown(self):
+        pb.STATE = self.real
+
+    def test_reads_stage_and_updated_by_id(self):
+        pb.STATE.write_text('/* AUTO-GENERATED header */\nwindow.TRACKER = {"bills": [{"id": "hr1", "stage": "law", "updated": "2026-12-03", "title": "x"}]};\n')
+        self.assertEqual(pb.read_stages(), {"hr1": {"stage": "law", "updated": "2026-12-03"}})
+
+    def test_missing_file_is_empty(self):
+        self.assertEqual(pb.read_stages(), {})
+
+    def test_garbage_is_empty(self):
+        pb.STATE.write_text("window.TRACKER = {not json};")
+        self.assertEqual(pb.read_stages(), {})

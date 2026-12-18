@@ -26,7 +26,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -36,6 +36,7 @@ from poll_live import label_re  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
 OUT = ROOT / "data" / "buzz.js"
+STATE = ROOT / "data" / "bills.js"  # written by update_bills.py; tells us each bill's stage and last-action date
 PREFIX = "window.BUZZ = "
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
 UA = "bill-tracker-buzz-poller"
@@ -43,6 +44,7 @@ PAUSE = 6
 MAX_RETRY_WAIT = 120  # never sit longer than this on one Retry-After
 RETRY_WAITS = (15, 30, 45)  # seconds to wait before each retry after a 429 or a 5xx; GDELT throttles unpredictably per IP
 WINDOW = "7d"
+ACTIVE_DAYS = 7  # a bill that became law longer ago than this is no longer polled
 MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title or alias match
 
 
@@ -66,6 +68,35 @@ def names(b):
         if n and len(n) >= 8 and n.lower() not in [o.lower() for o in out]:
             out.append(n)
     return out
+
+
+def read_stages():
+    """{bill id: {"stage", "updated"}} from data/bills.js, or {} if it is missing or unreadable (then every bill is polled)."""
+    try:
+        text = STATE.read_text()
+        bills = json.loads(text[text.index("{"):text.rindex("}") + 1])["bills"]
+        return {b["id"]: {"stage": b.get("stage"), "updated": b.get("updated")} for b in bills}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def active_bills(bills, stages, today):
+    """Watchlist bills worth asking GDELT about, newest activity first.
+
+    Skips bills that became law more than ACTIVE_DAYS ago. A bill with no known or readable date stays in, after the dated ones."""
+    dated, undated = [], []
+    for b in bills:
+        info = stages.get(bill_id(b)) or {}
+        try:
+            updated = date.fromisoformat(info.get("updated") or "")
+        except ValueError:
+            undated.append(b)
+            continue
+        if info.get("stage") == "law" and today - updated > timedelta(days=ACTIVE_DAYS):
+            continue
+        dated.append((updated, b))
+    dated.sort(key=lambda x: x[0], reverse=True)  # stable: ties keep watchlist order
+    return [b for _, b in dated] + undated
 
 
 def label(b):
