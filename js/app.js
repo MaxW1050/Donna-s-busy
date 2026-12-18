@@ -96,9 +96,10 @@
     const N = STAGES.length;
     const step = stepOf(b);
     const stageName = b.vetoed ? "Vetoed by the President" : stageLabel(b.stage, b.origin, b.cleared);
-    /* One station per step, centred over its label. The line fills from station 1 up to the current one. */
+    /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
+       where the bill is waiting to be passed, is hollow and radiates. */
     const segs = STAGES.slice(1, step).map(() => '<i class="seg"></i>').join("");
-    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step - 1 ? " cur" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
+    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && !b.vetoed ? " wait" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +

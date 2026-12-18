@@ -64,7 +64,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .stagename { font: 800 22px/1.2 var(--font-display); letter-spacing: -.015em; color: var(--ink); }
 .stepof { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-/* The route: a line, five stations, one marked as where the bill is now */
+/* The route: a line with five stations. Reached ones are filled; the one the bill is waiting on is hollow and radiates */
 .meter { position: relative; margin-top: 12px; }
 .track { position: relative; height: 32px; }
 .track::before { content: ""; position: absolute; left: calc(100% / 10); right: calc(100% / 10); top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: var(--track); }
@@ -77,11 +77,9 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 @keyframes grow { from { clip-path: inset(0 100% 0 0); } }
 .node { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--surface); border: 3px solid var(--track); }
 .node.done { background: var(--law); border-color: var(--law); }
-.node.cur { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
-/* The halo is only the radiation: a thin ring leaves the circle, grows and fades, then repeats */
-.node.cur::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--law); opacity: 0; animation: radiate 3.4s ease-out infinite; }
-@keyframes radiate { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(1.75); opacity: 0; } }
-.node.cur::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--mark); }
+/* The station a bill is waiting on stays hollow; a thin ring leaves it, grows and fades, then repeats */
+.node.wait::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--law); opacity: 0; animation: radiate 3.4s ease-out infinite; }
+@keyframes radiate { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(2.4); opacity: 0; } }
 .scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 6px; }
 .scale span { text-align: center; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--muted); }
 .scale span.done { color: var(--ink); }
