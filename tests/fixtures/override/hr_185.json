@@ -1,0 +1,71 @@
+{
+  "bill": {
+    "actions": {
+      "count": 44,
+      "url": "https://api.congress.gov/v3/bill/119/hr/185/actions?format=json"
+    },
+    "committees": {
+      "count": 21,
+      "url": "https://api.congress.gov/v3/bill/119/hr/185/committees?format=json"
+    },
+    "congress": 119,
+    "constitutionalAuthorityStatementText": "<pre>\n[Congressional Record Volume 171, Number 1 (Friday, January 3, 2025)]\n[House]\nFrom the Congressional Record Online through the Government Publishing Office [<a href=\"https://www.gpo.gov\">www.gpo.gov</a>]\nBy Mr. McGOVERN:\nH.R. 185.\nCongress has the power to enact this legislation pursuant\nto the following:\nArticle 1, Section 8\nThe single subject of this legislation is:\n[Page H42]\n</pre>",
+    "introducedDate": "2025-01-03",
+    "latestAction": {
+      "actionDate": "2026-12-16",
+      "text": "Vetoed by President."
+    },
+    "legislationUrl": "https://www.congress.gov/bill/119th-congress/house-bill/185",
+    "number": "185",
+    "originChamber": "House",
+    "originChamberCode": "H",
+    "policyArea": {
+      "name": "Law"
+    },
+    "relatedBills": {
+      "count": 7,
+      "url": "https://api.congress.gov/v3/bill/119/hr/185/relatedbills?format=json"
+    },
+    "sponsors": [
+      {
+        "bioguideId": "M000312",
+        "district": 2,
+        "firstName": "James",
+        "fullName": "Rep. McGovern, James P. [D-MA-2]",
+        "isByRequest": "N",
+        "lastName": "McGovern",
+        "middleName": "P.",
+        "party": "D",
+        "state": "MA",
+        "url": "https://api.congress.gov/v3/member/M000312?format=json"
+      }
+    ],
+    "subjects": {
+      "count": 66,
+      "url": "https://api.congress.gov/v3/bill/119/hr/185/subjects?format=json"
+    },
+    "summaries": {
+      "count": 2,
+      "url": "https://api.congress.gov/v3/bill/119/hr/185/summaries?format=json"
+    },
+    "textVersions": {
+      "count": 4,
+      "url": "https://api.congress.gov/v3/bill/119/hr/185/text?format=json"
+    },
+    "title": "Epstein Files Transparency Act II",
+    "titles": {
+      "count": 7,
+      "url": "https://api.congress.gov/v3/bill/119/hr/185/titles?format=json"
+    },
+    "type": "HR",
+    "updateDate": "2026-12-17T16:34:08Z",
+    "updateDateIncludingText": "2026-12-17T16:34:08Z"
+  },
+  "request": {
+    "billNumber": "185",
+    "billType": "hr",
+    "congress": "119",
+    "contentType": "application/json",
+    "format": "json"
+  }
+}

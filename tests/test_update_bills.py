@@ -143,5 +143,25 @@ class HelperTests(unittest.TestCase):
         self.assertEqual(stage, "second")
 
 
+class VetoOverrideTests(unittest.TestCase):
+    """Both chambers passing a bill over a veto makes it law, even before Congress.gov records a Public Law number."""
+
+    def setUp(self):
+        self._old = ub.OFFLINE_DIR
+        ub.OFFLINE_DIR = str(HERE / "fixtures" / "override")
+
+    def tearDown(self):
+        ub.OFFLINE_DIR = self._old
+
+    def test_override_by_both_chambers_becomes_law(self):
+        b = build("hr", 185)
+        self.assertEqual(b["stage"], "law")
+        self.assertNotIn("vetoed", b)
+        self.assertEqual(b["next"], "")
+        self.assertIn("overrode the veto", b["tips"]["law"])
+        self.assertIn("98-1", b["tips"]["law"])
+        self.assertTrue(any("over the veto" in e["text"] for e in b["events"]))
+
+
 if __name__ == "__main__":
     unittest.main()
