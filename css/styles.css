@@ -47,7 +47,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .tally .parts .law b { color: var(--law); }
 .tally .total b { color: var(--total); }
 .tally b { font: 800 18px var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
-.tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 8px; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 26px; }
 .tools input, .tools select { font: 400 15px var(--font-ui); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; min-height: 42px; }
 .tools { align-items: flex-start; }
 .tools input { flex: none; width: 15.5em; max-width: 100%; }  /* just wide enough for its placeholder; never stretches */
