@@ -349,6 +349,8 @@ def build_bill(entry, old=None):
     }
     if cleared and stage == "second":
         out["cleared"] = True  # both chambers agree on identical text
+    if presented:
+        out["presented"] = True  # the enrolled bill has reached the President's desk
     if last:
         out["status"] = last["text"]
     elif latest.get("text"):

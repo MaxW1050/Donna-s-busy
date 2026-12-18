@@ -30,12 +30,14 @@ class StageTests(unittest.TestCase):
         self.assertEqual(b["tips"]["first"], "House agreed to the Senate amendment, 249-176, Dec 1, 2026.")
         self.assertEqual(b["tips"]["second"], "Senate passed the bill with an amendment, 62-33, Nov 19, 2026.")
         self.assertNotIn("cleared", b["tips"])
+        self.assertTrue(b["presented"])
 
     def test_cleared_senate_bill_skipped_committee(self):
         b = build("s", 4631)
         self.assertEqual(b["stage"], "second")
         self.assertTrue(b["cleared"])
         self.assertEqual(b["origin"], "senate")
+        self.assertNotIn("presented", b)  # cleared, but not yet sent to the President
         self.assertEqual(b["tips"]["committee"], "Skipped. No committee vote.")
         self.assertIn("Senate agreed to the House amendment", b["tips"]["first"])  # the Senate's latest action
         self.assertIn("President", b["next"])
