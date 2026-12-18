@@ -31,6 +31,10 @@ Every 30 minutes a GitHub Action runs `scripts/update_bills.py`. For each bill i
 
 A second Action, `.github/workflows/poll-live.yml`, runs `scripts/poll_live.py` every 5 minutes on weekdays (8 a.m. to midnight Eastern). It reads the House Clerk floor XML and the Senate roll call and floor schedule feeds, and writes `data/live.js`. The popup over a bill's next station gives one short line, like "Senate cloture agreed 92-7, Dec 17", when polling has seen recent action on the bill. Otherwise it says "Next session Dec 21, 9 AM ET" for the chamber that votes next. Bills waiting on a committee or the President get no popup, since the feeds have no times for those. These feeds say what happened, not what is scheduled, so a "Vote scheduled" time still needs a `voteAt` on the bill. The feeds publish no rate limits, so the poller makes 4 small requests per run, pauses between them, and stops quietly on any error.
 
+### News buzz
+
+The page opens sorted by "Media buzz". A third Action, `.github/workflows/poll-buzz.yml`, runs `scripts/poll_buzz.py` every 3 hours. For each bill it asks [GDELT](https://www.gdeltproject.org/) (free, no key) for English news headlines from the past 7 days, keeps only headlines that contain the bill's short title, an alias, or its bill number (numbers under 100 are never matched alone), counts each distinct headline once, and writes `data/buzz.js`. Add `"aliases": ["Epstein files bill"]` to a bill in `data/watchlist.json` to catch the nicknames the press uses. Bills with equal buzz fall back to most progress first. A later step could send ambiguous headlines to a small model.
+
 ### One-time setup: the API key
 
 1. Get a free key at <https://api.congress.gov/sign-up/>. It is emailed to you.

@@ -22,6 +22,9 @@
     b._pct = (STAGES.findIndex((s) => s.key === b.stage) + 1) / STAGES.length * 100;
     b._hay = (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + b.summary).toLowerCase();
   });
+  /* News buzz: headlines about each bill in the past 7 days (data/buzz.js, from scripts/poll_buzz.py) */
+  const BUZZ = (window.BUZZ && window.BUZZ.counts) || {};
+  const buzzOf = (b) => BUZZ[b.id] || 0;
   const BY_ID = new Map(BILLS.map((b) => [b.id, b]));
 
   /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
@@ -176,22 +179,25 @@
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
       esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
-    const hist = b.events.slice().reverse().map((e) =>
+    /* The newest event is already shown as the latest update (with its link), so History leaves it out */
+    const latest = b.status ? b.events.filter((e) => e.text === b.status && e.date === b.updated).pop() : null;
+    const srcLink = (e) => e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "";
+    const hist = b.events.filter((e) => e !== latest).reverse().map((e) =>
       '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + rich(e.text) +
-      (e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "") + "</li>"
+      srcLink(e) + "</li>"
     ).join("");
 
     return '<li class="card" id="' + esc(b.id) + '">' +
       '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
       '<div class="main"><h2>' + esc(b.title) + "</h2>" +
-      '<p class="sum">' + rich(b.summary) + "</p>" +
+      '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" +
       '<div class="meter">' +
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
           '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
       '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
-        (b.status ? '<p class="act">' + rich(b.status) + "</p>" : "") + "</div>" +
+        (b.status ? '<p class="act">' + rich(b.status) + (latest ? srcLink(latest) : "") + "</p>" : "") + "</div>" +
       '<div class="histwrap" id="h-' + esc(b.id) + '" hidden><ol class="hist">' + hist + "</ol>" +
       '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></div>' +
       "</div></li>";
@@ -208,7 +214,7 @@
     const p = new URLSearchParams();
     if ($("q").value.trim()) p.set("q", $("q").value.trim());
     if ($("chamber").value !== "all") p.set("chamber", $("chamber").value);
-    if ($("sort").value !== "progress-desc") p.set("sort", $("sort").value);
+    if ($("sort").value !== "buzz") p.set("sort", $("sort").value);
     const qs = p.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
   }
@@ -222,6 +228,7 @@
       .filter((b) => chamber === "all" || b.origin === chamber)
       .filter((b) => !q || b._hay.includes(q));
     rows.sort((a, b) =>
+      sort === "buzz" ? (buzzOf(b) - buzzOf(a)) || (pctOf(b) - pctOf(a)) :
       sort === "progress-asc" ? pctOf(a) - pctOf(b) :
       sort === "updated" ? b.updated.localeCompare(a.updated) :
       pctOf(b) - pctOf(a));
@@ -302,7 +309,21 @@
     const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
     $("asof").textContent = "Last update: " + when + ".";
   }
-  const refit = () => document.querySelectorAll(".pop").forEach(fit);  // text widths change once the web font loads
+  /* Size a bubble to the text it shows (plus slack), using the font the browser really loaded */
+  const measure = document.createElement("canvas").getContext("2d");
+  const fitPill = (el, text, slack) => {
+    const cs = getComputedStyle(el);
+    measure.font = cs.font;
+    const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+    el.style.width = Math.ceil(measure.measureText(text).width + pad + slack) + "px";
+  };
+  const fitPills = () => {
+    fitPill($("q"), $("q").placeholder, 24);
+    fitPill($("sort"), $("sort").selectedOptions[0].text, 8);  // the option shown, not the longest one
+  };
+  const refit = () => { document.querySelectorAll(".pop").forEach(fit); fitPills(); };  // text widths change once the web font loads
+  fitPills();
+  $("sort").addEventListener("change", fitPills);
   if (document.fonts) { document.fonts.ready.then(refit); document.fonts.addEventListener("loadingdone", refit); }
   readParams();
   tally();
