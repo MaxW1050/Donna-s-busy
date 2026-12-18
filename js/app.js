@@ -1,0 +1,178 @@
+(function () {
+  "use strict";
+
+  /* Six equal steps. The fill reaches step n / 6 of the bar once that step is done. */
+  const STAGES = [
+    { key: "introduced", name: "Introduced",     desc: "A member files the bill." },
+    { key: "committee",  name: "Committee",      desc: "A committee votes to send it to the full chamber." },
+    { key: "first",      name: "First chamber",  desc: "The chamber where it started passes it, House or Senate." },
+    { key: "second",     name: "Second chamber", desc: "The other chamber passes it." },
+    { key: "cleared",    name: "Cleared",        desc: "Both chambers agree on identical text, resolving any differences." },
+    { key: "law",        name: "President",      desc: "The President signs it into law." }
+  ];
+
+  const BILLS = window.BILLS || [];
+  const $ = (id) => document.getElementById(id);
+  let firstPaint = true;
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const stepOf = (b) => STAGES.findIndex((s) => s.key === b.stage) + 1;
+  const pctOf = (b) => stepOf(b) / STAGES.length * 100;
+  const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const fmtLong = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+
+  function stageLabel(key, origin) {
+    const first = origin === "house" ? "House" : "Senate";
+    const second = origin === "house" ? "Senate" : "House";
+    return {
+      introduced: "Introduced",
+      committee: "Reported by committee",
+      first: "Passed the " + first,
+      second: "Passed the " + second,
+      cleared: "Cleared for the President",
+      law: "Signed into law"
+    }[key];
+  }
+
+  /* Short label under each segment. House and Senate order depends on where the bill started. */
+  function tickLabel(key, origin) {
+    if (key === "first") return origin === "house" ? "House" : "Senate";
+    if (key === "second") return origin === "house" ? "Senate" : "House";
+    return STAGES.find((s) => s.key === key).name;
+  }
+
+  function tipText(b, i) {
+    return (b.tips && b.tips[STAGES[i].key]) || (i < stepOf(b) ? "Completed" : "Not reached yet");
+  }
+
+  function card(b) {
+    const pct = pctOf(b);
+    const isLaw = b.stage === "law";
+    const latest = b.events[b.events.length - 1];
+    const N = STAGES.length;
+    const step = stepOf(b);
+    const stageName = stageLabel(b.stage, b.origin);
+    const ticks = STAGES.slice(0, -1).map((s, i) => '<i class="tick" style="left:' + ((i + 1) / N * 100) + '%"></i>').join("");
+    const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
+    const hits = '<div class="hits">' + STAGES.map((s, i) =>
+      '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
+      esc(tickLabel(s.key, b.origin) + ": " + tipText(b, i)) + '"></span>').join("") + "</div>";
+    const hist = b.events.map((e) =>
+      '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + esc(e.text) +
+      (e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "") + "</li>"
+    ).join("");
+
+    return '<li class="card" id="' + esc(b.id) + '">' +
+      '<div class="top"><span class="num">' + esc(b.number) + '</span><span class="origin">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</span>" +
+      '<a class="permalink" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">#</a></div>' +
+      "<h2>" + esc(b.title) + "</h2>" +
+      '<p class="sum">' + esc(b.summary) + "</p>" +
+      '<div class="stagehead"><span class="stagename' + (isLaw ? " law" : "") + '">' + esc(stageName) + '</span><span class="stepof">Step ' + step + " of " + N + "</span></div>" +
+      '<div class="meter">' +
+        '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
+          '<div class="fill' + (isLaw ? " law" : "") + (firstPaint ? " go" : "") + '" style="width:' + pct + '%"></div>' + ticks + "</div>" +
+        '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
+      '<p class="now">' + (b.status ? "<b>" + esc(b.status) + "</b> &middot; " + fmt(latest.date) : "Updated " + fmt(latest.date)) + "</p>" +
+      (b.next ? '<p class="next">' + esc(b.next) + "</p>" : "") +
+      "<details><summary>History (" + b.events.length + ')</summary><ol class="hist">' + hist + "</ol>" +
+      '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details></li>';
+  }
+
+  /* Keep search, filter and sort in the URL so a filtered view can be shared */
+  function readParams() {
+    const p = new URLSearchParams(location.search);
+    if (p.has("q")) $("q").value = p.get("q");
+    if (p.has("chamber")) $("chamber").value = p.get("chamber");
+    if (p.has("sort")) $("sort").value = p.get("sort");
+  }
+  function writeParams() {
+    const p = new URLSearchParams();
+    if ($("q").value.trim()) p.set("q", $("q").value.trim());
+    if ($("chamber").value !== "all") p.set("chamber", $("chamber").value);
+    if ($("sort").value !== "progress-desc") p.set("sort", $("sort").value);
+    const qs = p.toString();
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+  }
+
+  function render() {
+    hideTip();
+    const q = $("q").value.trim().toLowerCase();
+    const chamber = $("chamber").value;
+    const sort = $("sort").value;
+    const rows = BILLS
+      .filter((b) => chamber === "all" || b.origin === chamber)
+      .filter((b) => !q || (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + b.summary).toLowerCase().includes(q));
+    rows.sort((a, b) =>
+      sort === "progress-asc" ? pctOf(a) - pctOf(b) :
+      sort === "updated" ? b.updated.localeCompare(a.updated) :
+      pctOf(b) - pctOf(a));
+    $("list").innerHTML = rows.length ? rows.map(card).join("") : '<li class="empty">No bills match that search.</li>';
+    firstPaint = false;
+  }
+
+  function tally() {
+    const counts = {};
+    BILLS.forEach((b) => { counts[b.stage] = (counts[b.stage] || 0) + 1; });
+    const labels = { law: "signed into law", cleared: "cleared for the President", second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };
+    const parts = STAGES.slice().reverse().filter((s) => counts[s.key]).map((s) =>
+      '<span class="' + (s.key === "law" ? "law" : "") + '">' + counts[s.key] + " " + labels[s.key] + "</span>");
+    $("tally").innerHTML = '<span class="total">' + BILLS.length + " bills tracked</span>" + parts.join("");
+  }
+
+  function key() {
+    $("key").innerHTML = STAGES.map((s, i) =>
+      "<li><b>" + (i + 1) + "</b><span><strong>" + esc(s.name) + ".</strong> " + esc(s.desc) + "</span></li>").join("");
+  }
+
+  /* Tooltip: hover, focus or tap a segment to see what happened at that step */
+  const tip = document.createElement("div");
+  tip.id = "tip";
+  tip.hidden = true;
+  tip.setAttribute("aria-hidden", "true");
+  document.body.appendChild(tip);
+
+  function showTip(el) {
+    const b = BILLS.find((x) => x.id === el.dataset.bill);
+    const i = Number(el.dataset.i);
+    tip.innerHTML = "<b>" + esc(tickLabel(STAGES[i].key, b.origin)) + (i < stepOf(b) ? "" : " · pending") + "</b>" + esc(tipText(b, i));
+    tip.hidden = false;
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8)) + "px";
+    tip.style.top = (r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8) + "px";
+  }
+  function hideTip() { tip.hidden = true; }
+
+  $("list").addEventListener("mouseover", (e) => { const h = e.target.closest(".hit"); if (h) showTip(h); });
+  $("list").addEventListener("mouseout", (e) => {
+    if (e.target.closest(".hit") && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(".hit"))) hideTip();
+  });
+  $("list").addEventListener("focusin", (e) => { const h = e.target.closest(".hit"); if (h) showTip(h); });
+  $("list").addEventListener("focusout", hideTip);
+  document.addEventListener("click", (e) => { const h = e.target.closest && e.target.closest(".hit"); if (h) showTip(h); else hideTip(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
+  window.addEventListener("scroll", hideTip, { passive: true });
+
+  /* Theme toggle, remembered between visits */
+  const root = document.documentElement;
+  const saved = localStorage.getItem("theme");
+  if (saved) root.dataset.theme = saved;
+  $("theme").addEventListener("click", () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    localStorage.setItem("theme", root.dataset.theme);
+  });
+
+  ["q", "chamber", "sort"].forEach((id) => $(id).addEventListener(id === "q" ? "input" : "change", () => { writeParams(); render(); }));
+
+  $("asof").textContent = "Status as of " + fmtLong(window.AS_OF || new Date().toISOString().slice(0, 10)) + ". " + (window.SOURCES_NOTE || "");
+  readParams();
+  tally();
+  key();
+  render();
+
+  /* Jump to a bill when the page opens with #billid */
+  if (location.hash) {
+    const el = document.getElementById(location.hash.slice(1));
+    if (el) requestAnimationFrame(() => el.scrollIntoView());
+  }
+})();
