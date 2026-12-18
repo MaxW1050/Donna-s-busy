@@ -13,6 +13,7 @@
   --stop: #ff4526;  /* vetoed or rejected: red-orange, apart from the Republican red and clear against green */
   --law-soft: #1c3a30;
   --track: #35373c;
+  --session: #ff9a2e;  /* "In session" popup: orange */
   --mark: #ffb84d;
   --total: #ffb84d;
   --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -104,16 +105,17 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .card.tipping .pop { display: none; }
 #tip[hidden] { display: none; }
 #tip b, .pop b { font-weight: 700; color: var(--p); }
+.pop b.live { color: var(--session); }
 
-.now { margin: 20px 0 0; }
+.now { margin: 18px 0 0; }
 .nowhead { margin: 0; display: flex; gap: 10px; align-items: baseline; font-size: 13px; color: var(--muted); }
 .act { margin: 2px 0 0; font-size: 15px; font-weight: 600; max-width: 60%; }  /* stops before the 4th station's column */
 @media (max-width: 640px) { .act { max-width: none; } }
 details { margin-top: 18px; }
-summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); width: fit-content; }
-.hist { list-style: none; margin: 14px 0 0; padding: 0 0 0 18px; border-left: 2px solid var(--line); display: grid; gap: 14px; }
+summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--law); width: fit-content; }
+.hist { list-style: none; margin: 14px 0 0; padding: 0 0 0 18px; border-left: 2px solid var(--law); display: grid; gap: 14px; }
 .hist li { position: relative; font-size: 14px; }
-.hist li::before { content: ""; position: absolute; left: -24px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.hist li::before { content: ""; position: absolute; left: -26px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--law); }
 .hist time { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 14px; }
 .empty { text-align: center; color: var(--muted); padding: 40px 0; border-top: 2px solid var(--ink); }

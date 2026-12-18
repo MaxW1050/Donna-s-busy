@@ -100,6 +100,7 @@
        1. Polling saw recent floor action on the bill, e.g. "Senate cloture agreed 92-7, Dec 17".
        2. The bill has a "voteAt" time: "Vote scheduled Dec 18, 2 PM ET".
        3. The chamber that votes next has a session coming up: "Next session Dec 21, 9 AM ET".
+     Between 1 and 2, a chamber that convened in the last 12 hours reads "In session" (in orange).
      Otherwise there is no popup. Times are Eastern. */
   /* Formatters are built once: creating an Intl formatter is far slower than using one. */
   const ET_DAY = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
@@ -111,22 +112,26 @@
     const time = (ET_MIN.format(d) === "0" ? ET_HOUR : ET_HOUR_MIN).format(d);
     return (ET_DAY.format(d) + ", " + time + " ET").replace(/ /g, "\u00a0");  // no-break spaces keep it on one line
   }
-  function nextSession(b, i) {
+  function convene(b, i) {
     const L = window.LIVE || {};
     const chamber = i === 2 ? b.origin : i === 3 ? (b.origin === "house" ? "senate" : "house") : null;  // stations 3 and 4 are chamber votes
-    const iso = chamber === "house" ? L.houseNext : chamber === "senate" ? L.senateNext : null;
-    return iso && new Date(iso) > new Date() ? iso : null;
+    return chamber === "house" ? L.houseNext : chamber === "senate" ? L.senateNext : null;
   }
+  const IN_SESSION = "In session";
+  const SESSION_MS = 12 * 3600e3;  // a chamber that convened within this long ago, with no later session listed, is still in session
   function popText(b, i) {
     const live = window.LIVE && window.LIVE.bills && window.LIVE.bills[b.id];
     if (live && live.note) return glue(live.note.charAt(0).toUpperCase() + live.note.slice(1));
+    const iso = convene(b, i);
+    const age = iso ? Date.now() - new Date(iso) : NaN;  // negative: the session is still to come
+    if (age >= 0 && age < SESSION_MS) return IN_SESSION;
     if (b.voteAt && !isNaN(new Date(b.voteAt))) return "Vote scheduled " + etText(b.voteAt);
-    const next = nextSession(b, i);
-    return next ? "Next session " + etText(next) : "";
+    return age < 0 ? "Next session " + etText(iso) : "";
   }
 
   /* A popup that opens with "House" or "Senate" colors that word by the party in control of the chamber */
   function popHtml(text) {
+    if (text === IN_SESSION) return '<b class="live">' + text + "</b>";  // orange
     const m = text.match(/^(House|Senate)\b([\s\S]*)$/);
     return m ? '<b class="p-' + CONTROL[m[1].toLowerCase()].toLowerCase() + '">' + m[1] + "</b>" + esc(m[2]) : esc(text);
   }
@@ -180,10 +185,10 @@
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
           '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
-      '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
-        (b.status ? '<p class="act">' + esc(b.status) + "</p>" : "") + "</div>" +
       "<details><summary>History (" + b.events.length + ')</summary><ol class="hist">' + hist + "</ol>" +
-      '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details></div></li>';
+      '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details>' +
+      '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
+        (b.status ? '<p class="act">' + esc(b.status) + "</p>" : "") + "</div></div></li>";
   }
 
   /* Keep search, filter and sort in the URL so a filtered view can be shared */
