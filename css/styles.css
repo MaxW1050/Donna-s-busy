@@ -11,6 +11,7 @@
   --law-soft: #d9f1e7;
   --track: #cdd3dd;
   --mark: #ffc93c;
+  --total: #b4530a;
   --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-ui);
   color-scheme: light;
@@ -18,13 +19,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0b1020; --surface: #121a2e; --ink: #eaeef7; --muted: #9aa6bd; --line: #26324d;
-    --accent: #8097ff; --accent-soft: #1c2750; --law: #3dd6a0; --law-soft: #11342a; --track: #2f3b58; --mark: #ffd25a;
+    --accent: #8097ff; --accent-soft: #1c2750; --law: #3dd6a0; --law-soft: #11342a; --track: #2f3b58; --mark: #ffd25a; --total: #ffb454;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0b1020; --surface: #121a2e; --ink: #eaeef7; --muted: #9aa6bd; --line: #26324d;
-  --accent: #8097ff; --accent-soft: #1c2750; --law: #3dd6a0; --law-soft: #11342a; --track: #2f3b58; --mark: #ffd25a;
+  --accent: #8097ff; --accent-soft: #1c2750; --law: #3dd6a0; --law-soft: #11342a; --track: #2f3b58; --mark: #ffd25a; --total: #ffb454;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -51,6 +52,10 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .tally { display: grid; gap: 6px; margin-top: 28px; font-size: 15px; color: var(--muted); }
 .tally .total { font-size: 17px; color: var(--ink); }
 .tally .parts { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.tally .parts span { color: var(--accent); font-weight: 600; }
+.tally .parts span.law { color: var(--law); }
+.tally .parts b { color: inherit; }
+.tally .total b { color: var(--total); }
 .tally b { font: 800 18px var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 36px 0 8px; }
 .tools input, .tools select { font: 400 15px var(--font-ui); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; min-height: 42px; }
