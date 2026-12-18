@@ -33,7 +33,7 @@ A second Action, `.github/workflows/poll-live.yml`, runs `scripts/poll_live.py` 
 
 ### News buzz
 
-The page opens sorted by "Most in the news first". A third Action, `.github/workflows/poll-buzz.yml`, runs `scripts/poll_buzz.py` every 3 hours. For each bill it asks [GDELT](https://www.gdeltproject.org/) (free, no key) for English news headlines from the past 7 days, keeps only headlines that contain the bill's short title, an alias, or its bill number (numbers under 100 are never matched alone), counts each distinct headline once, and writes `data/buzz.js`. Add `"aliases": ["Epstein files bill"]` to a bill in `data/watchlist.json` to catch the nicknames the press uses. Bills with equal buzz fall back to most progress first. A later step could send ambiguous headlines to a small model.
+The page opens sorted by "Media buzz". A third Action, `.github/workflows/poll-buzz.yml`, runs `scripts/poll_buzz.py` every 3 hours. For each bill it asks [GDELT](https://www.gdeltproject.org/) (free, no key) for English news headlines from the past 7 days, keeps only headlines that contain the bill's short title, an alias, or its bill number (numbers under 100 are never matched alone), counts each distinct headline once, and writes `data/buzz.js`. Add `"aliases": ["Epstein files bill"]` to a bill in `data/watchlist.json` to catch the nicknames the press uses. Bills with equal buzz fall back to most progress first. A later step could send ambiguous headlines to a small model.
 
 ### One-time setup: the API key
 
