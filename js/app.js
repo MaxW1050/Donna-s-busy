@@ -11,18 +11,34 @@
     { key: "law",        name: "President",      desc: "The President signs it into law." }
   ];
 
+  /* Which party holds the majority in each chamber, and the presidency. "R" or "D".
+     A station takes the color of whoever controls that chamber or office. Edit this line when control changes. */
+  const CONTROL = { house: "R", senate: "R", president: "R" };
+
   const TRACKER = window.TRACKER || { bills: [] };
   const BILLS = TRACKER.bills;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   /* Work out progress and search text once, not on every keystroke */
   BILLS.forEach((b) => {
     b._pct = (STAGES.findIndex((s) => s.key === b.stage) + 1) / STAGES.length * 100;
     b._hay = (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + b.summary).toLowerCase();
   });
   const BY_ID = new Map(BILLS.map((b) => [b.id, b]));
+
+  /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
+     appears. Only the name is colored, never the "Rep." or "Sen." title. */
+  const PARTY = {};
+  const WHO = /\b(?:Rep|Sen|Del)\.\s+([A-Z][A-Za-z.'\u2019 -]*?)\s+\(([RD])-[A-Z]{2}\)/g;
+  JSON.stringify(BILLS).replace(WHO, (m, name, party) => { PARTY[name] = party; return m; });
+  const NAME_RES = Object.keys(PARTY).sort((a, b) => b.length - a.length).map((name) => ({
+    re: new RegExp("\\b(Rep\\.|Sen\\.|Del\\.) " + esc(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"),
+    cls: "p-" + PARTY[name].toLowerCase(), html: esc(name)
+  }));
+  /* Escape text for HTML and color any known member name in it */
+  const rich = (raw) => NAME_RES.reduce((t, n) => t.replace(n.re, (m, title) => title + ' <span class="who ' + n.cls + '">' + n.html + "</span>"), esc(raw));
   const $ = (id) => document.getElementById(id);
   let firstPaint = true;
 
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const stepOf = (b) => STAGES.findIndex((s) => s.key === b.stage) + 1;
   const pctOf = (b) => b._pct;
   const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -47,8 +63,31 @@
     return STAGES.find((s) => s.key === key).name;
   }
 
+  /* Introduced, committee and first chamber sit in the chamber where the bill started; second chamber
+     and cleared sit in the other one; the last step is the President. Returns a CSS class. */
+  function partyClass(key, origin) {
+    const other = origin === "house" ? "senate" : "house";
+    const who = key === "law" ? CONTROL.president
+      : key === "second" || key === "cleared" ? CONTROL[other]
+      : CONTROL[origin];
+    return "p-" + who.toLowerCase();
+  }
+
   function tipText(b, i) {
     return (b.tips && b.tips[STAGES[i].key]) || (i < stepOf(b) ? "Completed" : "Not reached yet");
+  }
+
+  /* What the tooltip says. Introduced reads "By Sen. Name (P-ST), date." and a skipped committee reads
+     "No committee vote." Both are plain text: no colored first word. */
+  function tipView(b, i) {
+    let t = tipText(b, i);
+    if (STAGES[i].key === "introduced") {
+      t = t.replace(/^Introduced in the (?:House|Senate) by /, "By ");
+      if (/^(Rep|Sen|Del)\./.test(t)) t = "By " + t;
+      return { text: t, plain: true };
+    }
+    if (/^Skipped\.\s*/.test(t)) return { text: t.replace(/^Skipped\.\s*/, ""), plain: true };
+    return { text: t, plain: false };
   }
 
   function card(b) {
@@ -57,30 +96,32 @@
     const N = STAGES.length;
     const step = stepOf(b);
     const stageName = stageLabel(b.stage, b.origin);
-    const ticks = STAGES.slice(0, -1).map((s, i) => '<i class="tick" style="left:' + ((i + 1) / N * 100) + '%"></i>').join("");
-    const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
+    /* One station per step, centred over its label. The line fills from station 1 up to the current one. */
+    const segs = STAGES.slice(1, step).map(() => '<i class="seg"></i>').join("");
+    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step - 1 ? " cur" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
+    const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
-      esc(tickLabel(s.key, b.origin) + ": " + tipText(b, i)) + '"></span>').join("") + "</div>";
+      esc(tickLabel(s.key, b.origin) + ": " + tipView(b, i).text) + '"></span>').join("") + "</div>";
     const hist = b.events.map((e) =>
-      '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + esc(e.text) +
+      '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + rich(e.text) +
       (e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "") + "</li>"
     ).join("");
 
     return '<li class="card" id="' + esc(b.id) + '">' +
       '<div class="top"><span class="num">' + esc(b.number) + '</span><span class="origin">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</span>" +
-      '<a class="permalink" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">#</a></div>' +
-      "<h2>" + esc(b.title) + "</h2>" +
-      '<p class="sum">' + esc(b.summary) + "</p>" +
-      '<div class="stagehead"><span class="stagename' + (isLaw ? " law" : "") + '">' + esc(stageName) + '</span><span class="stepof">Step ' + step + " of " + N + "</span></div>" +
+      '<a class="permalink" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">Link</a></div>' +
+      '<div class="main"><h2>' + esc(b.title) + "</h2>" +
+      '<p class="sum">' + rich(b.summary) + "</p>" +
+      '<div class="stagehead"><span class="stagename">' + esc(stageName) + '</span><span class="stepof">Step ' + step + " of " + N + "</span></div>" +
       '<div class="meter">' +
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
-          '<div class="fill' + (isLaw ? " law" : "") + (firstPaint ? " go" : "") + '" style="width:' + pct + '%"></div>' + ticks + "</div>" +
+          '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + ((step - 1) / N * 100) + '%">' + segs + "</div>" + nodes + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
       '<p class="now">' + (b.status ? "<b>" + esc(b.status) + "</b> &middot; " + fmt(b.updated) : "Updated " + fmt(b.updated)) + "</p>" +
       (b.next ? '<p class="next">' + esc(b.next) + "</p>" : "") +
       "<details><summary>History (" + b.events.length + ')</summary><ol class="hist">' + hist + "</ol>" +
-      '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details></li>';
+      '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details></div></li>';
   }
 
   /* Keep search, filter and sort in the URL so a filtered view can be shared */
@@ -120,8 +161,8 @@
     BILLS.forEach((b) => { counts[b.stage] = (counts[b.stage] || 0) + 1; });
     const labels = { law: "signed into law", cleared: "cleared for the President", second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };
     const parts = STAGES.slice().reverse().filter((s) => counts[s.key]).map((s) =>
-      '<span class="' + (s.key === "law" ? "law" : "") + '">' + counts[s.key] + " " + labels[s.key] + "</span>");
-    $("tally").innerHTML = '<span class="total">' + BILLS.length + " bills tracked</span>" + parts.join("");
+      '<span class="' + (s.key === "law" ? "law" : "") + '"><b>' + counts[s.key] + "</b> " + labels[s.key] + "</span>");
+    $("tally").innerHTML = '<span class="total"><b>' + BILLS.length + "</b> bills tracked</span>" + '<span class="parts">' + parts.join("") + "</span>";
   }
 
   function key() {
@@ -139,7 +180,11 @@
   function showTip(el) {
     const b = BY_ID.get(el.dataset.bill);
     const i = Number(el.dataset.i);
-    tip.innerHTML = "<b>" + esc(tickLabel(STAGES[i].key, b.origin)) + (i < stepOf(b) ? "" : " · pending") + "</b>" + esc(tipText(b, i));
+    const v = tipView(b, i);
+    const m = v.text.match(/^(\S+)([\s\S]*)$/);
+    /* A tip that starts with a title ("Rep. Name") keeps the title plain; the name is colored by party instead */
+    tip.innerHTML = v.plain || /^(Rep|Sen|Del)\.$/.test(m[1]) ? rich(v.text)
+      : '<b class="' + partyClass(STAGES[i].key, b.origin) + '">' + esc(m[1]) + "</b>" + rich(m[2]);
     tip.hidden = false;
     const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8)) + "px";
@@ -156,16 +201,6 @@
   document.addEventListener("click", (e) => { const h = e.target.closest && e.target.closest(".hit"); if (h) showTip(h); else hideTip(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
   window.addEventListener("scroll", hideTip, { passive: true });
-
-  /* Theme toggle, remembered between visits */
-  const root = document.documentElement;
-  const saved = localStorage.getItem("theme");
-  if (saved) root.dataset.theme = saved;
-  $("theme").addEventListener("click", () => {
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
-    localStorage.setItem("theme", root.dataset.theme);
-  });
 
   ["q", "chamber", "sort"].forEach((id) => $(id).addEventListener(id === "q" ? "input" : "change", () => { writeParams(); render(); }));
 
