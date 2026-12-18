@@ -126,8 +126,7 @@
     ).join("");
 
     return '<li class="card" id="' + esc(b.id) + '">' +
-      '<div class="top"><span class="num">' + esc(b.number) + '</span><span class="origin">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</span>" +
-      '<a class="permalink" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">Link</a></div>' +
+      '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
       '<div class="main"><h2>' + esc(b.title) + "</h2>" +
       '<p class="sum">' + rich(b.summary) + "</p>" +
       '<div class="meter">' +

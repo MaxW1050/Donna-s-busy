@@ -58,9 +58,8 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .card:target { background: linear-gradient(var(--accent-soft), var(--accent-soft)) no-repeat left top / 100% 100%; box-shadow: 0 0 0 12px var(--accent-soft); border-radius: 2px; }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .num { font: 700 24px/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
-.origin { font-size: 13px; font-weight: 600; color: var(--muted); }
-.permalink { margin-left: auto; font-size: 13px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
-.permalink:hover { color: var(--accent); border-color: var(--accent); }
+.origin { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+.origin:hover { color: var(--accent); border-color: var(--accent); }
 .card h2 { font: 700 clamp(22px, 3.4vw, 28px)/1.18 var(--font-display); letter-spacing: -.01em; }
 .sum { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; }
 
