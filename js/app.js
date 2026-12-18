@@ -13,12 +13,18 @@
 
   const TRACKER = window.TRACKER || { bills: [] };
   const BILLS = TRACKER.bills;
+  /* Work out progress and search text once, not on every keystroke */
+  BILLS.forEach((b) => {
+    b._pct = (STAGES.findIndex((s) => s.key === b.stage) + 1) / STAGES.length * 100;
+    b._hay = (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + b.summary).toLowerCase();
+  });
+  const BY_ID = new Map(BILLS.map((b) => [b.id, b]));
   const $ = (id) => document.getElementById(id);
   let firstPaint = true;
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const stepOf = (b) => STAGES.findIndex((s) => s.key === b.stage) + 1;
-  const pctOf = (b) => stepOf(b) / STAGES.length * 100;
+  const pctOf = (b) => b._pct;
   const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
   function stageLabel(key, origin) {
@@ -100,7 +106,7 @@
     const sort = $("sort").value;
     const rows = BILLS
       .filter((b) => chamber === "all" || b.origin === chamber)
-      .filter((b) => !q || (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + b.summary).toLowerCase().includes(q));
+      .filter((b) => !q || b._hay.includes(q));
     rows.sort((a, b) =>
       sort === "progress-asc" ? pctOf(a) - pctOf(b) :
       sort === "updated" ? b.updated.localeCompare(a.updated) :
@@ -131,7 +137,7 @@
   document.body.appendChild(tip);
 
   function showTip(el) {
-    const b = BILLS.find((x) => x.id === el.dataset.bill);
+    const b = BY_ID.get(el.dataset.bill);
     const i = Number(el.dataset.i);
     tip.innerHTML = "<b>" + esc(tickLabel(STAGES[i].key, b.origin)) + (i < stepOf(b) ? "" : " · pending") + "</b>" + esc(tipText(b, i));
     tip.hidden = false;
@@ -139,7 +145,7 @@
     tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8)) + "px";
     tip.style.top = (r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8) + "px";
   }
-  function hideTip() { tip.hidden = true; }
+  function hideTip() { if (!tip.hidden) tip.hidden = true; }
 
   $("list").addEventListener("mouseover", (e) => { const h = e.target.closest(".hit"); if (h) showTip(h); });
   $("list").addEventListener("mouseout", (e) => {

@@ -24,6 +24,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -237,7 +238,7 @@ def next_step(stage, presented, origin, other):
 
 
 # -------------------------------------------------------------- build a bill
-def build_bill(entry):
+def build_bill(entry, old=None):
     congress, btype, number = entry["congress"], entry["type"].lower(), entry["number"]
     label, slug, default_origin = TYPES[btype]
     bill = fetch(f"bill/{congress}/{btype}/{number}")["bill"]
@@ -257,7 +258,7 @@ def build_bill(entry):
         "number": f"{label} {number}",
         "origin": origin.lower(),
         "title": entry.get("title") or bill.get("title", f"{label} {number}"),
-        "summary": entry.get("summary") or summary_from_api(congress, btype, number),
+        "summary": entry.get("summary") or (old or {}).get("summary") or summary_from_api(congress, btype, number),
         "stage": stage,
         "updated": latest.get("actionDate") or (events[-1]["date"] if events else ""),
         "next": next_step(stage, presented, origin, other),
@@ -291,19 +292,22 @@ def main(argv):
     previous = load_previous()
     old_by_id = {b["id"]: b for b in previous.get("bills", [])}
 
-    bills, failures = [], 0
-    for entry in watch:
+    def load(entry):
         name = f"{entry['type']}{entry['number']}"
+        old = old_by_id.get(entry.get("id") or name)
         try:
-            bill = build_bill(entry)
+            bill = build_bill(entry, old)
             print(f"ok     {name}: {bill['stage']}")
+            return bill, False
         except Exception as err:  # keep the old data rather than drop the bill
-            failures += 1
             print(f"::warning::{name} failed ({type(err).__name__}: {err}); keeping previous data", file=sys.stderr)
-            bill = old_by_id.get(entry.get("id") or name)
-            if not bill:
-                continue
-        bills.append(bill)
+            return old, True
+
+    # Bills are independent, so fetch them side by side. map() keeps watchlist order.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(load, watch))
+    bills = [b for b, _ in results if b]
+    failures = sum(1 for _, failed in results if failed)
 
     if watch and failures == len(watch):
         print("Every bill failed to update, so nothing was written.", file=sys.stderr)
