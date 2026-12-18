@@ -157,7 +157,7 @@ window.TRACKER = {
       "summary": "A five-year farm bill funding USDA programs through fiscal 2031. The compromise text delays state cost-sharing for SNAP by two years and makes year-round E15 permanent.",
       "stage": "first",
       "updated": "2026-12-15",
-      "next": "Next is a vote in the Senate.",
+      "next": "STALE TEST TEXT",
       "tips": {
         "introduced": "Introduced in the House by Rep. Glenn Thompson (R-PA), Dec 9, 2026.",
         "first": "House passed the bill, 376-43, Dec 11, 2026.",
