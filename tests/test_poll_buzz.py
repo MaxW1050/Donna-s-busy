@@ -7,6 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 import poll_buzz as pb  # noqa: E402
+import update_bills as ub  # noqa: E402  (its OUT is the data/bills.js that pb.read_stages reads)
 
 BILL = {"congress": 119, "type": "s", "number": 4103, "title": "Save Our Sequoias Act"}
 ARTICLES = json.loads((HERE / "fixtures" / "buzz" / "gdelt_sequoias.json").read_text())["articles"]
@@ -130,21 +131,21 @@ class ReadStagesTests(unittest.TestCase):
     def setUp(self):
         import tempfile
         self.tmp = Path(tempfile.mkdtemp())
-        self.real = pb.STATE
-        pb.STATE = self.tmp / "bills.js"
+        self.real = ub.OUT
+        ub.OUT = self.tmp / "bills.js"
 
     def tearDown(self):
-        pb.STATE = self.real
+        ub.OUT = self.real
 
     def test_reads_stage_and_updated_by_id(self):
-        pb.STATE.write_text('/* AUTO-GENERATED header */\nwindow.TRACKER = {"bills": [{"id": "hr1", "stage": "law", "updated": "2026-12-03", "title": "x"}]};\n')
+        ub.OUT.write_text('/* AUTO-GENERATED header */\nwindow.TRACKER = {"bills": [{"id": "hr1", "stage": "law", "updated": "2026-12-03", "title": "x"}]};\n')
         self.assertEqual(pb.read_stages(), {"hr1": {"stage": "law", "updated": "2026-12-03"}})
 
     def test_missing_file_is_empty(self):
         self.assertEqual(pb.read_stages(), {})
 
     def test_garbage_is_empty(self):
-        pb.STATE.write_text("window.TRACKER = {not json};")
+        ub.OUT.write_text("window.TRACKER = {not json};")
         self.assertEqual(pb.read_stages(), {})
 
 
@@ -238,8 +239,8 @@ class MainTests(unittest.TestCase):
     def setUp(self):
         import tempfile
         self.tmp = Path(tempfile.mkdtemp())
-        self.saved = (pb.WATCHLIST, pb.STATE, pb.OUT, pb.fetch, pb.time.sleep)
-        pb.WATCHLIST, pb.STATE, pb.OUT = self.tmp / "watchlist.json", self.tmp / "bills.js", self.tmp / "buzz.js"  # no bills.js: all active
+        self.saved = (pb.WATCHLIST, ub.OUT, pb.OUT, pb.fetch, pb.time.sleep)
+        pb.WATCHLIST, ub.OUT, pb.OUT = self.tmp / "watchlist.json", self.tmp / "bills.js", self.tmp / "buzz.js"  # no bills.js: all active
         pb.WATCHLIST.write_text(json.dumps({"bills": [make_bill(n) for n in (1, 2, 3)]}))
         pb.time.sleep = lambda s: None
         self.blocked = set()
@@ -251,7 +252,7 @@ class MainTests(unittest.TestCase):
         pb.fetch = fake
 
     def tearDown(self):
-        pb.WATCHLIST, pb.STATE, pb.OUT, pb.fetch, pb.time.sleep = self.saved
+        pb.WATCHLIST, ub.OUT, pb.OUT, pb.fetch, pb.time.sleep = self.saved
 
     def written(self):
         return json.loads(pb.OUT.read_text()[len(pb.PREFIX):].rsplit(";", 1)[0])

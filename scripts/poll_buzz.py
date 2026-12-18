@@ -34,13 +34,12 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from update_bills import TYPES  # noqa: E402
+from update_bills import TYPES, load_previous  # noqa: E402  (load_previous reads data/bills.js)
 from poll_live import label_re  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
 OUT = ROOT / "data" / "buzz.js"
-STATE = ROOT / "data" / "bills.js"  # written by update_bills.py; tells us each bill's stage and last-action date
 PREFIX = "window.BUZZ = "
 API = "https://api.gdeltproject.org/api/v2/doc/doc"
 UA = "bill-tracker-buzz-poller"
@@ -77,12 +76,7 @@ def names(b):
 
 def read_stages():
     """{bill id: {"stage", "updated"}} from data/bills.js, or {} if it is missing or unreadable (then every bill is polled)."""
-    try:
-        text = STATE.read_text()
-        bills = json.loads(text[text.index("{"):text.rindex("}") + 1])["bills"]
-        return {b["id"]: {"stage": b.get("stage"), "updated": b.get("updated")} for b in bills}
-    except (OSError, ValueError, KeyError, TypeError):
-        return {}
+    return {b["id"]: {"stage": b.get("stage"), "updated": b.get("updated")} for b in load_previous().get("bills", [])}
 
 
 def active_bills(bills, stages, today):
@@ -184,10 +178,10 @@ def collect(bills, active, previous, offline):
     deadline = time.monotonic() + BUDGET_SECONDS
     try:
         for i, b in enumerate(active):
-            if i and not offline:
-                time.sleep(PAUSE)  # space the requests, but not before the first or after the last
             if time.monotonic() > deadline:
                 raise Blocked("time budget of %d seconds spent" % BUDGET_SECONDS)  # keep what we have before the job is killed
+            if i and not offline:
+                time.sleep(PAUSE)  # space the requests, but not before the first or after the last
             counts[bill_id(b)] = count(fetch(b, offline), b)
     except Blocked as e:
         print("GDELT unavailable:", e)
