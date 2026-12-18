@@ -306,8 +306,16 @@
     const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
     $("asof").textContent = "Last update: " + when + ".";
   }
+  /* Size the search bubble to its placeholder in whatever font the browser really uses */
+  const fitSearch = () => {
+    const q = $("q"), cs = getComputedStyle(q), ctx = document.createElement("canvas").getContext("2d");
+    ctx.font = cs.font;
+    const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+    q.style.width = Math.ceil(ctx.measureText(q.placeholder).width + pad + 4) + "px";
+  };
+  fitSearch();
   const refit = () => document.querySelectorAll(".pop").forEach(fit);  // text widths change once the web font loads
-  if (document.fonts) { document.fonts.ready.then(refit); document.fonts.addEventListener("loadingdone", refit); }
+  if (document.fonts) { document.fonts.ready.then(() => { refit(); fitSearch(); }); document.fonts.addEventListener("loadingdone", () => { refit(); fitSearch(); }); }
   readParams();
   tally();
   key();
