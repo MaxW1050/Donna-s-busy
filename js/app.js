@@ -72,7 +72,7 @@
   }
 
   function tipText(b, i) {
-    return (b.tips && b.tips[STAGES[i].key]) || (i < stepOf(b) ? "Completed" : "Not reached yet");
+    return (b.tips && b.tips[STAGES[i].key]) || (i < stepOf(b) ? "Completed" : "");  // nothing to say about a step not reached
   }
 
   /* Shorten a recorded action for display: "House passed the bill with an amendment, 376-43, Dec 11, 2026."
@@ -154,8 +154,8 @@
     const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
-      '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
-      esc(tickLabel(s.key, b.origin) + ": " + tipView(b, i).text) + '"></span>').join("") + "</div>";
+      '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
+      esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
     const hist = b.events.map((e) =>
       '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + rich(e.text) +
       (e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "") + "</li>"
@@ -233,9 +233,10 @@
   function showTip(el) {
     const b = BY_ID.get(el.dataset.bill);
     const i = Number(el.dataset.i);
+    if (!tipText(b, i)) { hideTip(); return; }  // a step not reached has no tooltip
     const v = tipView(b, i);
     /* A line that opens with House, Senate or the President colors that word by who controls it.
-       "Not reached yet", "Committee" and the like stay plain. */
+       Other lines stay plain. */
     const line = (l) => {
       const m = l.match(/^(House|Senate|President)\b([\s\S]*)$/);
       return m ? '<b class="p-' + CONTROL[m[1] === "President" ? "president" : m[1].toLowerCase()].toLowerCase() + '">' + m[1] + "</b>" + rich(m[2]) : rich(l);
