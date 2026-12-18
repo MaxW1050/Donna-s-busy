@@ -21,7 +21,7 @@ Double-click `index.html`. It works straight from disk.
 
 ## How updates work
 
-Every 30 minutes a GitHub Action runs `scripts/update_bills.py`. For each bill in `data/watchlist.json` it asks the [Congress.gov API](https://api.congress.gov/) for the bill's details and full action history, works out which of the six steps the bill has reached, and rewrites `data/bills.js`. If anything changed it commits the file, and GitHub Pages republishes the site within a minute or two. If nothing changed, nothing is committed.
+Every 30 minutes a GitHub Action runs `scripts/update_bills.py`. For each bill in `data/watchlist.json` it asks the [Congress.gov API](https://api.congress.gov/) for the bill's details and full action history, works out which of the five steps the bill has reached, and rewrites `data/bills.js`. If anything changed it commits the file, and GitHub Pages republishes the site within a minute or two. If nothing changed, nothing is committed.
 
 - A bill that fails to load keeps its previous data. If every bill fails, the run fails and GitHub emails you.
 - GitHub sometimes starts scheduled runs several minutes late.
@@ -63,7 +63,7 @@ python3 -m unittest discover -s tests
 
 ## How a bill's step is decided
 
-From the bill's recorded actions: *Introduced* by default; *Committee* once it is reported or discharged; *First chamber* when the chamber it started in passes it; *Second chamber* when the other one does; *Cleared* when the chambers agree on identical text or it is presented to the President; *President* once it becomes law. This is a reading of the action log, so unusual procedures can occasionally be misread. Check Congress.gov for the official record.
+From the bill's recorded actions: *Introduced* by default; *Committee* once it is reported or discharged; *First chamber* when the chamber it started in passes it; *Second chamber* when the other one does; *President* once it becomes law. When the second chamber passes a bill without changing it, or the first chamber agrees to its changes, the bill is *cleared for the President*: the page says so in the bill's heading, but it is not a station of its own. A vetoed bill that Congress has not overridden shows as *Vetoed by the President*. This is a reading of the action log, so unusual procedures can occasionally be misread. Check Congress.gov for the official record.
 
 ## Put it online
 

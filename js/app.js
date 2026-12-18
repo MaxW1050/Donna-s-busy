@@ -1,13 +1,12 @@
 (function () {
   "use strict";
 
-  /* Six equal steps. The fill reaches step n / 6 of the bar once that step is done. */
+  /* Five equal steps. The line fills up to the station a bill has reached. */
   const STAGES = [
     { key: "introduced", name: "Introduced",     desc: "A member files the bill." },
     { key: "committee",  name: "Committee",      desc: "A committee votes to send it to the full chamber." },
     { key: "first",      name: "First chamber",  desc: "The chamber where it started passes it, House or Senate." },
-    { key: "second",     name: "Second chamber", desc: "The other chamber passes it." },
-    { key: "cleared",    name: "Cleared",        desc: "Both chambers agree on identical text, resolving any differences." },
+    { key: "second",     name: "Second chamber", desc: "The other chamber passes it. If it changes the text, the first chamber has to agree." },
     { key: "law",        name: "President",      desc: "The President signs it into law." }
   ];
 
@@ -43,15 +42,14 @@
   const pctOf = (b) => b._pct;
   const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
-  function stageLabel(key, origin) {
+  function stageLabel(key, origin, cleared) {
     const first = origin === "house" ? "House" : "Senate";
     const second = origin === "house" ? "Senate" : "House";
     return {
       introduced: "Introduced",
       committee: "Reported by committee",
       first: "Passed the " + first,
-      second: "Passed the " + second,
-      cleared: "Cleared for the President",
+      second: cleared ? "Cleared for the President" : "Passed the " + second,
       law: "Signed into law"
     }[key];
   }
@@ -64,11 +62,11 @@
   }
 
   /* Introduced, committee and first chamber sit in the chamber where the bill started; second chamber
-     and cleared sit in the other one; the last step is the President. Returns a CSS class. */
+     sits in the other one; the last step is the President. Returns a CSS class. */
   function partyClass(key, origin) {
     const other = origin === "house" ? "senate" : "house";
     const who = key === "law" ? CONTROL.president
-      : key === "second" || key === "cleared" ? CONTROL[other]
+      : key === "second" ? CONTROL[other]
       : CONTROL[origin];
     return "p-" + who.toLowerCase();
   }
@@ -97,7 +95,7 @@
     const isLaw = b.stage === "law";
     const N = STAGES.length;
     const step = stepOf(b);
-    const stageName = b.vetoed ? "Vetoed by the President" : stageLabel(b.stage, b.origin);
+    const stageName = b.vetoed ? "Vetoed by the President" : stageLabel(b.stage, b.origin, b.cleared);
     /* One station per step, centred over its label. The line fills from station 1 up to the current one. */
     const segs = STAGES.slice(1, step).map(() => '<i class="seg"></i>').join("");
     const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step - 1 ? " cur" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
@@ -160,7 +158,7 @@
 
   function tally() {
     const counts = {};
-    BILLS.forEach((b) => { const k = b.vetoed ? "vetoed" : b.stage; counts[k] = (counts[k] || 0) + 1; });
+    BILLS.forEach((b) => { const k = b.vetoed ? "vetoed" : b.cleared ? "cleared" : b.stage; counts[k] = (counts[k] || 0) + 1; });
     const labels = { vetoed: "vetoed by the President", law: "signed into law", cleared: "cleared for the President", second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };
     const order = ["law", "cleared", "vetoed", "second", "first", "committee", "introduced"];
     const parts = order.filter((k) => counts[k]).map((k) =>

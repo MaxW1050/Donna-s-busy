@@ -27,14 +27,16 @@ class StageTests(unittest.TestCase):
         self.assertIn("Public Law 119-155", b["events"][-1]["text"])
         self.assertIn("41-0", b["tips"]["committee"])
         self.assertIn("62-33", b["tips"]["second"])
-        self.assertIn("249-176", b["tips"]["cleared"])
+        self.assertIn("249-176", b["tips"]["second"])  # the House agreeing to the Senate amendment
+        self.assertNotIn("cleared", b["tips"])
 
     def test_cleared_senate_bill_skipped_committee(self):
         b = build("s", 4631)
-        self.assertEqual(b["stage"], "cleared")
+        self.assertEqual(b["stage"], "second")
+        self.assertTrue(b["cleared"])
         self.assertEqual(b["origin"], "senate")
         self.assertEqual(b["tips"]["committee"], "Skipped. No committee vote.")
-        self.assertIn("Senate agreed to the House amendment", b["tips"]["cleared"])
+        self.assertIn("Senate agreed to the House amendment", b["tips"]["second"])
         self.assertIn("President", b["next"])
 
     def test_passed_one_chamber(self):
@@ -60,7 +62,7 @@ class StageTests(unittest.TestCase):
 class VetoTests(unittest.TestCase):
     def test_vetoed_bill_is_not_awaiting_a_signature(self):
         b = build("hr", 185)
-        self.assertEqual(b["stage"], "cleared")
+        self.assertEqual(b["stage"], "second")
         self.assertTrue(b["vetoed"])
         self.assertEqual(b["status"], "Vetoed by the President")
         self.assertNotIn("signature", b["next"])
@@ -106,7 +108,9 @@ class HelperTests(unittest.TestCase):
             {"actionDate": "2026-02-01", "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Unanimous Consent."},
             {"actionDate": "2026-12-09", "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill Agreed to by voice vote."},
         ]
-        self.assertEqual(ub.analyze(bill, actions, "Senate")[0], "cleared")
+        result = ub.analyze(bill, actions, "Senate")
+        self.assertEqual(result[0], "second")
+        self.assertTrue(result[6])  # cleared: Congress is done, only the President is left
 
     def test_second_chamber_amending_does_not_clear_the_bill(self):
         bill = {"originChamber": "Senate", "introducedDate": "2026-01-01"}
@@ -114,7 +118,9 @@ class HelperTests(unittest.TestCase):
             {"actionDate": "2026-02-01", "text": "Passed/agreed to in Senate: Passed Senate by Unanimous Consent."},
             {"actionDate": "2026-12-09", "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill, as amended Agreed to by voice vote."},
         ]
-        self.assertEqual(ub.analyze(bill, actions, "Senate")[0], "second")
+        result = ub.analyze(bill, actions, "Senate")
+        self.assertEqual(result[0], "second")
+        self.assertFalse(result[6])  # still has to be reconciled
 
     def test_disagreement_is_not_clearing(self):
         bill = {"originChamber": "House", "introducedDate": "2026-01-01"}
