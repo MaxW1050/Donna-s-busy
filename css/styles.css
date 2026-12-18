@@ -1,15 +1,15 @@
 /* Layout: one ruled row per bill. Its number sits in a left column; the route (a line with six stations) is the centrepiece. */
 :root {
-  --bg: #1a1b1d;
-  --surface: #232426;
+  --bg: #111112;
+  --surface: #1a1a1c;
   --ink: #ececed;
   --muted: #9c9fa6;
-  --line: #333437;
+  --line: #2a2b2e;
   --accent: #8097ff;
   --accent-soft: #272c47;
   --law: #3dd6a0;
   --law-soft: #1c3a30;
-  --track: #3a3d43;
+  --track: #35373c;
   --mark: #ff7a93;
   --total: #ff7a93;
   --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -85,7 +85,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .hit { display: block; border-radius: 8px; cursor: help; }
 .hit:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .hit:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-#tip { position: fixed; z-index: 30; max-width: min(240px, calc(100vw - 16px)); padding: 9px 12px; border-radius: 8px; background: #151b2b; color: #fff; font-size: 13px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); pointer-events: none; }
+#tip { position: fixed; z-index: 30; max-width: min(240px, calc(100vw - 16px)); padding: 9px 12px; border-radius: 8px; background: #2c2d31; border: 1px solid #3d3f45; color: #fff; font-size: 13px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); pointer-events: none; }
 #tip[hidden] { display: none; }
 #tip b { display: block; margin-bottom: 2px; font-size: 12px; font-weight: 700; color: var(--mark); }
 
