@@ -84,9 +84,10 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
    hollow ring and halo in red-orange, at the station where it was stopped. */
 .node.wait, .node.stop { --ring: var(--law); background: var(--bg); border-color: var(--ring); }
 .node.stop { --ring: var(--stop); }
-.node.wait::before, .node.stop::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0; animation: radiate 3.4s ease-out infinite; }
+.node.wait::before, .node.wait::after, .node.stop::before, .node.stop::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0; animation: radiate 4.8s ease-out infinite; }
+.node.wait::after, .node.stop::after { animation-delay: -2.4s; }  /* a second ring half a cycle behind: a pulse every 2.4s, each growing at the original speed (the grow is the first 50% of 4.8s) */
 @media (prefers-reduced-motion: reduce) { .node.wait::before, .node.stop::before { animation: none; opacity: .35; transform: scale(1.7); } }
-@keyframes radiate { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes radiate { 0% { transform: scale(1); opacity: .6; } 50%, 100% { transform: scale(2.4); opacity: 0; } }
 .scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 6px; }
 .scale span { text-align: center; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--muted); }
 .scale span.done { color: var(--ink); }
