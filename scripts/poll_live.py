@@ -29,6 +29,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -169,7 +170,7 @@ def collect(now):
 
 def main(argv):
     global OFFLINE_DIR
-    now = datetime.now(timezone.utc) - timedelta(hours=5)  # Eastern, close enough for date math
+    now = datetime.now(ZoneInfo("America/New_York"))  # House and Senate days follow Eastern time
     if "--offline" in argv:
         OFFLINE_DIR = argv[argv.index("--offline") + 1]
         now = datetime(2026, 12, 18, 9, 0)
