@@ -100,6 +100,20 @@ def clean(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+def brief(text, limit=56):
+    """Shorten a Congress.gov action to one short line: drop filler sentences and calendar numbers."""
+    text = clean(text)
+    text = re.sub(r",? Calendar No\. ?\d+\.?", "", text)
+    parts = [p.strip() for p in re.split(r"(?<=\.)\s+", text) if p.strip()]
+    keep = [p for p in parts if not re.match(r"(Received in the|Read (twice|the second time))", p)] or parts
+    out = re.sub(r" under General Orders| Agreed to without objection", "", " ".join(keep)).strip()
+    if not out.endswith("."):
+        out += "."
+    if len(out) > limit:
+        out = out[:limit].rsplit(" ", 1)[0].rstrip(",;:.") + "\u2026"
+    return out
+
+
 def nice_date(iso):
     d = date.fromisoformat(iso)
     return f"{d.strftime('%b')} {d.day}, {d.year}"
@@ -302,12 +316,11 @@ def build_bill(entry, old=None):
     }
     if cleared and stage == "second":
         out["cleared"] = True  # both chambers agree on identical text
-    if (stage in ("introduced", "committee", "first") or (stage == "second" and not cleared)) and latest.get("text"):
-        out["status"] = "Latest action: " + clean(latest["text"])[:140]
+    if latest.get("text"):
+        out["status"] = brief(latest["text"])
     if veto and stage != "law":
         # Vetoed and not (yet) overridden: it is not waiting on a signature any more
         out["vetoed"] = True
-        out["status"] = "Vetoed by the President"
         out["next"] = "Congress can override a veto with a two-thirds vote in both chambers."
         out["tips"]["law"] = f"President vetoed the bill, {nice_date(veto['date'])}."
     return out

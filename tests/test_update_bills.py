@@ -23,7 +23,7 @@ class StageTests(unittest.TestCase):
         self.assertEqual(b["stage"], "law")
         self.assertEqual(b["origin"], "house")
         self.assertEqual(b["next"], "")
-        self.assertNotIn("status", b)
+        self.assertEqual(b["status"], "Became Public Law No: 119-155.")
         self.assertIn("Public Law 119-155", b["events"][-1]["text"])
         self.assertIn("41-0", b["tips"]["committee"])
         self.assertIn("62-33", b["tips"]["second"])
@@ -43,8 +43,7 @@ class StageTests(unittest.TestCase):
         b = build("hr", 11270)
         self.assertEqual(b["stage"], "first")
         self.assertIn("376-43", b["tips"]["first"])
-        self.assertTrue(b["status"].startswith("Latest action:"))
-        self.assertNotIn("(CR", b["status"])
+        self.assertEqual(b["status"], "Cloture motion on the measure presented in Senate.")
         self.assertEqual(b["next"], "Next is a vote in the Senate.")
 
     def test_manual_overrides_win(self):
@@ -59,12 +58,23 @@ class StageTests(unittest.TestCase):
             self.assertEqual(dates, sorted(dates))
 
 
+class BriefTests(unittest.TestCase):
+    def test_drops_filler_and_calendar_numbers(self):
+        self.assertEqual(
+            ub.brief("Received in the Senate. Read twice. Placed on Senate Legislative Calendar under General Orders. Calendar No. 721."),
+            "Placed on Senate Legislative Calendar.")
+        self.assertEqual(ub.brief("Placed on the Union Calendar, Calendar No. 781."), "Placed on the Union Calendar.")
+
+    def test_long_action_is_cut_at_a_word(self):
+        self.assertLessEqual(len(ub.brief("Motion to proceed to consideration of the measure agreed to by Yea-Nay vote")), 53)
+
+
 class VetoTests(unittest.TestCase):
     def test_vetoed_bill_is_not_awaiting_a_signature(self):
         b = build("hr", 185)
         self.assertEqual(b["stage"], "second")
         self.assertTrue(b["vetoed"])
-        self.assertEqual(b["status"], "Vetoed by the President")
+        self.assertEqual(b["status"], "Vetoed by President.")
         self.assertNotIn("signature", b["next"])
         self.assertIn("two-thirds", b["next"])
         self.assertTrue(b["tips"]["law"].startswith("President vetoed the bill"))
