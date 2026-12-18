@@ -328,6 +328,9 @@ def build_bill(entry, old=None):
     tips.update(entry.get("tipOverrides", {}))
 
     latest = bill.get("latestAction") or {}
+    # The "latest update" is the last step in plain language, not Congress.gov's raw last entry, which is often
+    # paperwork such as "Message on Senate action sent to the House" or "Motion to reconsider laid on the table".
+    last = events[-1] if events else None
     veto = next((e for e in events if e["text"].startswith("President vetoed")), None)
     out = {
         "id": entry.get("id") or f"{btype}{number}",
@@ -338,7 +341,7 @@ def build_bill(entry, old=None):
             entry.get("summary") or (old or {}).get("summary") or summary_from_api(congress, btype, number),
             sponsor_name(bill)),
         "stage": stage,
-        "updated": latest.get("actionDate") or (events[-1]["date"] if events else ""),
+        "updated": last["date"] if last else latest.get("actionDate", ""),
         "next": next_step(stage, presented, origin, other, cleared),
         "tips": tips,
         "congressUrl": f"https://www.congress.gov/bill/{congress}th-congress/{slug}/{number}",
@@ -346,7 +349,9 @@ def build_bill(entry, old=None):
     }
     if cleared and stage == "second":
         out["cleared"] = True  # both chambers agree on identical text
-    if latest.get("text"):
+    if last:
+        out["status"] = last["text"]
+    elif latest.get("text"):
         out["status"] = brief(latest["text"])
     if veto and stage != "law":
         # Vetoed and not (yet) overridden: it is not waiting on a signature any more
