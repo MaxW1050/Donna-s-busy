@@ -17,16 +17,28 @@
 
   const TRACKER = window.TRACKER || { bills: [] };
   const BILLS = TRACKER.bills;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   /* Work out progress and search text once, not on every keystroke */
   BILLS.forEach((b) => {
     b._pct = (STAGES.findIndex((s) => s.key === b.stage) + 1) / STAGES.length * 100;
     b._hay = (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + b.summary).toLowerCase();
   });
   const BY_ID = new Map(BILLS.map((b) => [b.id, b]));
+
+  /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
+     appears. Only the name is colored, never the "Rep." or "Sen." title. */
+  const PARTY = {};
+  const WHO = /\b(?:Rep|Sen|Del)\.\s+([A-Z][A-Za-z.'\u2019 -]*?)\s+\(([RD])-[A-Z]{2}\)/g;
+  JSON.stringify(BILLS).replace(WHO, (m, name, party) => { PARTY[name] = party; return m; });
+  const NAME_RES = Object.keys(PARTY).sort((a, b) => b.length - a.length).map((name) => ({
+    re: new RegExp("\\b(Rep\\.|Sen\\.|Del\\.) " + esc(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"),
+    cls: "p-" + PARTY[name].toLowerCase(), html: esc(name)
+  }));
+  /* Escape text for HTML and color any known member name in it */
+  const rich = (raw) => NAME_RES.reduce((t, n) => t.replace(n.re, (m, title) => title + ' <span class="who ' + n.cls + '">' + n.html + "</span>"), esc(raw));
   const $ = (id) => document.getElementById(id);
   let firstPaint = true;
 
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const stepOf = (b) => STAGES.findIndex((s) => s.key === b.stage) + 1;
   const pctOf = (b) => b._pct;
   const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -72,14 +84,14 @@
     const step = stepOf(b);
     const stageName = stageLabel(b.stage, b.origin);
     /* One station per step, centred over its label. The line fills from station 1 up to the current one. */
-    const segs = STAGES.slice(1, step).map((s) => '<i class="seg ' + partyClass(s.key, b.origin) + '"></i>').join("");
+    const segs = STAGES.slice(1, step).map(() => '<i class="seg"></i>').join("");
     const nodes = STAGES.map((s, i) => '<i class="node ' + partyClass(s.key, b.origin) + (i < step ? " done" : "") + (i === step - 1 ? " cur" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
       esc(tickLabel(s.key, b.origin) + ": " + tipText(b, i)) + '"></span>').join("") + "</div>";
     const hist = b.events.map((e) =>
-      '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + esc(e.text) +
+      '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + rich(e.text) +
       (e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "") + "</li>"
     ).join("");
 
@@ -87,7 +99,7 @@
       '<div class="top"><span class="num">' + esc(b.number) + '</span><span class="origin">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</span>" +
       '<a class="permalink" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">Link</a></div>' +
       '<div class="main"><h2>' + esc(b.title) + "</h2>" +
-      '<p class="sum">' + esc(b.summary) + "</p>" +
+      '<p class="sum">' + rich(b.summary) + "</p>" +
       '<div class="stagehead"><span class="stagename">' + esc(stageName) + '</span><span class="stepof">Step ' + step + " of " + N + "</span></div>" +
       '<div class="meter">' +
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
@@ -156,7 +168,9 @@
     const b = BY_ID.get(el.dataset.bill);
     const i = Number(el.dataset.i);
     const m = tipText(b, i).match(/^(\S+)([\s\S]*)$/);
-    tip.innerHTML = '<b class="' + partyClass(STAGES[i].key, b.origin) + '">' + esc(m[1]) + "</b>" + esc(m[2]);
+    /* A tip that starts with a title ("Rep. Name") keeps the title plain; the name is colored by party instead */
+    tip.innerHTML = /^(Rep|Sen|Del)\.$/.test(m[1]) ? rich(m[0])
+      : '<b class="' + partyClass(STAGES[i].key, b.origin) + '">' + esc(m[1]) + "</b>" + rich(m[2]);
     tip.hidden = false;
     const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 8)) + "px";

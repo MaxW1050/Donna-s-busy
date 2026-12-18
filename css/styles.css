@@ -71,7 +71,8 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .p-r { --p: var(--rep); }
 .p-d { --p: var(--dem); }
 .fill { position: absolute; left: calc(100% / 12); top: 50%; height: 4px; margin-top: -2px; display: flex; border-radius: 2px; overflow: hidden; }
-.seg { flex: 1; background: var(--p); }
+.seg { flex: 1; background: var(--law); }
+.who { font-weight: 600; color: var(--p); }
 .fill.go { animation: grow .9s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes grow { from { clip-path: inset(0 100% 0 0); } }
 .node { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--surface); border: 3px solid var(--track); }
