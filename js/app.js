@@ -136,6 +136,20 @@
     return m ? '<b class="p-' + CONTROL[m[1].toLowerCase()].toLowerCase() + '">' + m[1] + "</b>" + esc(m[2]) : esc(text);
   }
 
+  /* A box that wraps gets the full max-width even when its lines are short. Narrow it as far as it can go
+     without adding a line. */
+  function fit(el) {
+    el.style.width = "";
+    const height = el.offsetHeight;
+    let lo = 0, hi = el.offsetWidth;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      el.style.width = mid + "px";
+      if (el.offsetHeight > height) lo = mid; else hi = mid;
+    }
+    el.style.width = hi + "px";
+  }
+
   function card(b) {
     const pct = pctOf(b);
     const isLaw = b.stage === "law";
@@ -205,6 +219,7 @@
       sort === "updated" ? b.updated.localeCompare(a.updated) :
       pctOf(b) - pctOf(a));
     $("list").innerHTML = rows.length ? rows.map(card).join("") : '<li class="empty">No bills match that search.</li>';
+    document.querySelectorAll(".pop").forEach(fit);
     firstPaint = false;
   }
 
@@ -243,6 +258,7 @@
     };
     tip.innerHTML = v.plain ? rich(v.text) : v.text.split("\n").map(line).join("<br>");
     tip.hidden = false;
+    fit(tip);
     tippingCard = el.closest(".card");
     tippingCard.classList.add("tipping");  // hides that card's default popup while this tooltip shows
     const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
@@ -271,6 +287,7 @@
     const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
     $("asof").textContent = "Last update: " + when + ".";
   }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => document.querySelectorAll(".pop").forEach(fit));  // widths change once the web font loads
   readParams();
   tally();
   key();
