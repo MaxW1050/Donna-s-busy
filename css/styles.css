@@ -26,7 +26,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { min-width: 320px; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--font-ui); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
 h1, h2, h3, .num, .brand { font-variant-ligatures: none; }
 a { color: var(--law); }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--law); outline-offset: 2px; border-radius: 4px; }
 h1, h2, h3 { text-wrap: balance; margin: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 
@@ -96,7 +96,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .hit.none { cursor: default; }
 .hit.none:hover { background: none; }
 .hit:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
-.hit:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.hit:focus-visible { outline: 2px solid var(--law); outline-offset: -2px; }
 /* The hover tooltip (#tip) and the default popup (.pop) over the station a bill is waiting on share one look.
    The default popup hides while a tooltip shows for another station on the same card. */
 #tip, .pop { box-sizing: border-box; max-width: min(180px, calc(100vw - 16px)); padding: 6px 10px; border-radius: 8px; background: #2c2d31; border: 1px solid #3d3f45; color: #fff; font-size: 13px; line-height: 1.4; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); pointer-events: none; }
