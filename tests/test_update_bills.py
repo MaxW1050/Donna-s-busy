@@ -23,7 +23,7 @@ class StageTests(unittest.TestCase):
         self.assertEqual(b["stage"], "law")
         self.assertEqual(b["origin"], "house")
         self.assertEqual(b["next"], "")
-        self.assertEqual(b["status"], "Became Public Law No: 119-155.")
+        self.assertEqual(b["status"], "President signed the bill. It became Public Law 119-155.")
         self.assertIn("Public Law 119-155", b["events"][-1]["text"])
         self.assertIn("41-0", b["tips"]["committee"])
         # Each chamber's station shows the latest thing that chamber did
@@ -44,8 +44,14 @@ class StageTests(unittest.TestCase):
         b = build("hr", 11270)
         self.assertEqual(b["stage"], "first")
         self.assertIn("376-43", b["tips"]["first"])
-        self.assertEqual(b["status"], "Cloture motion on the measure presented in Senate.")
+        self.assertEqual(b["status"], "House passed the bill, 376-43.")  # not the raw last entry, which is Senate paperwork
         self.assertEqual(b["next"], "Next is a vote in the Senate.")
+
+    def test_latest_update_is_plain_language_not_paperwork(self):
+        # Congress.gov's raw last entry for this bill is "Message on Senate action sent to the House."
+        b = build("s", 4631)
+        self.assertEqual(b["status"], "Senate agreed to the House amendment by unanimous consent.")
+        self.assertEqual(b["updated"], "2026-12-15")
 
     def test_manual_overrides_win(self):
         b = build("hr", 2347, tipOverrides={"first": "Pinned text."},
@@ -75,7 +81,7 @@ class VetoTests(unittest.TestCase):
         b = build("hr", 185)
         self.assertEqual(b["stage"], "second")
         self.assertTrue(b["vetoed"])
-        self.assertEqual(b["status"], "Vetoed by President.")
+        self.assertEqual(b["status"], "President vetoed the bill.")
         self.assertNotIn("signature", b["next"])
         self.assertIn("two-thirds", b["next"])
         self.assertTrue(b["tips"]["law"].startswith("President vetoed the bill"))

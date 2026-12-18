@@ -187,7 +187,7 @@
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
       '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
-        (b.status ? '<p class="act">' + esc(b.status) + "</p>" : "") + "</div>" +
+        (b.status ? '<p class="act">' + rich(b.status) + "</p>" : "") + "</div>" +
       '<div class="histwrap" id="h-' + esc(b.id) + '" hidden><ol class="hist">' + hist + "</ol>" +
       '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></div>' +
       "</div></li>";
