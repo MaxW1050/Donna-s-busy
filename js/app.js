@@ -57,8 +57,9 @@
     const N = STAGES.length;
     const step = stepOf(b);
     const stageName = stageLabel(b.stage, b.origin);
-    const ticks = STAGES.slice(0, -1).map((s, i) => '<i class="tick" style="left:' + ((i + 1) / N * 100) + '%"></i>').join("");
-    const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
+    /* One station per step, centred over its label. The line fills from station 1 up to the current one. */
+    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step - 1 ? " cur" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
+    const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
       esc(tickLabel(s.key, b.origin) + ": " + tipText(b, i)) + '"></span>').join("") + "</div>";
@@ -69,18 +70,18 @@
 
     return '<li class="card" id="' + esc(b.id) + '">' +
       '<div class="top"><span class="num">' + esc(b.number) + '</span><span class="origin">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</span>" +
-      '<a class="permalink" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">#</a></div>' +
-      "<h2>" + esc(b.title) + "</h2>" +
+      '<a class="permalink" href="#' + esc(b.id) + '" aria-label="Link to ' + esc(b.number) + '">Link</a></div>' +
+      '<div class="main"><h2>' + esc(b.title) + "</h2>" +
       '<p class="sum">' + esc(b.summary) + "</p>" +
       '<div class="stagehead"><span class="stagename' + (isLaw ? " law" : "") + '">' + esc(stageName) + '</span><span class="stepof">Step ' + step + " of " + N + "</span></div>" +
       '<div class="meter">' +
         '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
-          '<div class="fill' + (isLaw ? " law" : "") + (firstPaint ? " go" : "") + '" style="width:' + pct + '%"></div>' + ticks + "</div>" +
+          '<div class="fill' + (isLaw ? " law" : "") + (firstPaint ? " go" : "") + '" style="width:' + ((step - 1) / N * 100) + '%"></div>' + nodes + "</div>" +
         '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
       '<p class="now">' + (b.status ? "<b>" + esc(b.status) + "</b> &middot; " + fmt(b.updated) : "Updated " + fmt(b.updated)) + "</p>" +
       (b.next ? '<p class="next">' + esc(b.next) + "</p>" : "") +
       "<details><summary>History (" + b.events.length + ')</summary><ol class="hist">' + hist + "</ol>" +
-      '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details></li>';
+      '<div class="links"><a href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener">Open on Congress.gov</a></div></details></div></li>';
   }
 
   /* Keep search, filter and sort in the URL so a filtered view can be shared */
@@ -120,8 +121,8 @@
     BILLS.forEach((b) => { counts[b.stage] = (counts[b.stage] || 0) + 1; });
     const labels = { law: "signed into law", cleared: "cleared for the President", second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };
     const parts = STAGES.slice().reverse().filter((s) => counts[s.key]).map((s) =>
-      '<span class="' + (s.key === "law" ? "law" : "") + '">' + counts[s.key] + " " + labels[s.key] + "</span>");
-    $("tally").innerHTML = '<span class="total">' + BILLS.length + " bills tracked</span>" + parts.join("");
+      '<span class="' + (s.key === "law" ? "law" : "") + '"><b>' + counts[s.key] + "</b> " + labels[s.key] + "</span>");
+    $("tally").innerHTML = '<span class="total"><b>' + BILLS.length + "</b> bills tracked</span>" + parts.join("");
   }
 
   function key() {
