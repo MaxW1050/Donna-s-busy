@@ -18,14 +18,18 @@
   const BILLS = TRACKER.bills;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   /* Work out progress and search text once, not on every keystroke */
-  BILLS.forEach((b) => {
+  function prep(b) {
     b._pct = (STAGES.findIndex((s) => s.key === b.stage) + 1) / STAGES.length * 100;
-    b._hay = (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + b.summary).toLowerCase();
-  });
+    b._hay = (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + (b.summary || "")).toLowerCase();
+  }
+  BILLS.forEach(prep);
   /* News buzz: headlines about each bill in the past 7 days (data/buzz.js, from scripts/poll_buzz.py) */
   const BUZZ = (window.BUZZ && window.BUZZ.counts) || {};
   const buzzOf = (b) => BUZZ[b.id] || 0;
   const BY_ID = new Map(BILLS.map((b) => [b.id, b]));
+  /* A bill's identical twin is drawn like a bill, so its tooltips need to find it by id. A twin that is also
+     tracked keeps its own, fuller record. */
+  BILLS.forEach((b) => { if (b.twin && !BY_ID.has(b.twin.id)) { prep(b.twin); BY_ID.set(b.twin.id, b.twin); } });
 
   /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
      appears. Only the name is colored, never the "Rep." or "Sen." title. */
@@ -168,7 +172,8 @@
 
   const srcLink = (e) => e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "";
 
-  function card(b) {
+  /* The progress line for one bill: stations, labels and hover areas. A bill's twin is drawn with the same function. */
+  function meter(b, withPop) {
     const pct = pctOf(b);
     const N = STAGES.length;
     const step = stepOf(b);
@@ -182,12 +187,42 @@
     const reach = preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
-    const text = waiting && popText(b, step);
+    const text = withPop && waiting && popText(b, step);
     const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
       esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
+    return '<div class="meter">' +
+      '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
+        '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
+      '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>";
+  }
+
+  /* The button that opens a bill's identical twin, and the twin's line under the bill's own. Both lines run to the
+     card's President station: the twin's line turns up there and ends in an arrow tip (see joinTwin). */
+  function twinBlock(b) {
+    const t = b.twin;
+    if (!t) return "";
+    const id = "tw-" + b.id;
+    const label = "View identical bill (" + t.number + ": " + stageLabel(t.stage, t.origin, t.cleared) + ")";
+    return '<button type="button" class="twintoggle" aria-expanded="false" aria-controls="' + esc(id) + '" data-label="' + esc(label) + '">' + esc(label) + "</button>" +
+      '<div class="twin" id="' + esc(id) + '" hidden>' +
+        '<div class="twinline">' + meter(t, false) + '<i class="join' + (t.stage === "law" ? " done" : "") + '"></i></div>' +
+        '<p class="twincap"><a href="' + esc(t.congressUrl) + '" target="_blank" rel="noopener">' + esc(t.number) + "</a> \u00b7 " + (t.origin === "house" ? "House bill" : "Senate bill") + "</p>" +
+      "</div>";
+  }
+
+  /* Size the join: from the twin's line up to just under the card's President station. Needs the twin on screen. */
+  function joinTwin(box) {
+    const mid = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+    const twinY = mid(box.querySelector(".track")), billY = mid(box.closest(".card").querySelector(".main > .meter .track"));
+    const join = box.querySelector(".join");
+    join.style.top = (twinY + 2 - box.querySelector(".twinline").getBoundingClientRect().top) + "px";
+    join.style.height = Math.max(0, twinY - billY - 14) + "px";  // stops short of the station's edge, leaving room for the arrow tip
+  }
+
+  function card(b) {
     /* The newest event is already shown as the latest update (with its link), so History leaves it out */
     const latest = b.status ? b.events.filter((e) => e.text === b.status && e.date === b.updated).pop() : null;
     const hist = b.events.filter((e) => e !== latest).reverse().map((e) =>
@@ -199,10 +234,7 @@
       '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(b.number) + ' on Congress.gov">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
       '<div class="main"><h2>' + esc(b.title) + "</h2>" +
       '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" +
-      '<div class="meter">' +
-        '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
-          '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
-        '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
+      meter(b, true) + twinBlock(b) +
       (hist ? '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' : "") +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + rich(b.status) + (latest ? srcLink(latest) : "") + "</p>" : "") + "</div>" +
@@ -306,6 +338,18 @@
     t.setAttribute("aria-expanded", open);
     $(t.getAttribute("aria-controls")).hidden = !open;
   });
+  /* "View identical bill" opens the twin's line under the bill's own; it is not remembered across searches */
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest(".twintoggle");
+    if (!t) return;
+    const open = t.getAttribute("aria-expanded") !== "true";
+    const box = $(t.getAttribute("aria-controls"));
+    t.setAttribute("aria-expanded", open);
+    t.textContent = open ? "Hide identical bill" : t.dataset.label;
+    t.closest(".card").classList.toggle("twinopen", open);
+    box.hidden = !open;
+    if (open) joinTwin(box);
+  });
   document.addEventListener("click", (e) => { const h = e.target.closest && e.target.closest(".hit"); if (h) showTip(h); else hideTip(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
   window.addEventListener("scroll", hideTip, { passive: true });
@@ -328,8 +372,9 @@
     fitPill($("q"), $("q").placeholder, 24);
     fitPill($("sort"), $("sort").selectedOptions[0].text, 8);  // the option shown, not the longest one
   };
-  const refit = () => { document.querySelectorAll(".pop").forEach(fit); fitPills(); };  // text widths change once the web font loads
+  const refit = () => { document.querySelectorAll(".pop").forEach(fit); document.querySelectorAll(".twin:not([hidden])").forEach(joinTwin); fitPills(); };  // text widths change once the web font loads
   fitPills();
+  window.addEventListener("resize", refit);
   $("sort").addEventListener("change", fitPills);
   if (document.fonts) { document.fonts.ready.then(refit); document.fonts.addEventListener("loadingdone", refit); }
   readParams();

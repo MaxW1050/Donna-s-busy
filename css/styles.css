@@ -110,9 +110,24 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 
 .now { margin: 10px 0 0; font-size: 14px; }  /* same look as a History entry */
 .nowhead, .act { margin: 0; }
-.histtoggle { display: flex; align-items: center; gap: 6px; margin: 18px 0 0; padding: 0; background: none; border: 0; cursor: pointer; font: 600 14px var(--font-ui); color: var(--law); }
-.histtoggle::before { content: ""; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; transition: transform .15s; }
-.histtoggle[aria-expanded="true"]::before { transform: rotate(90deg); }
+.histtoggle, .twintoggle { display: flex; align-items: center; gap: 6px; margin: 18px 0 0; padding: 0; background: none; border: 0; cursor: pointer; font: 600 14px var(--font-ui); color: var(--law); }
+.histtoggle::before, .twintoggle::before { content: ""; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; transition: transform .15s; }
+.histtoggle[aria-expanded="true"]::before, .twintoggle[aria-expanded="true"]::before { transform: rotate(90deg); }
+/* An identical bill's line, opened under the card's own. Its line runs to the card's President station, then a join
+   rises (sized by joinTwin in app.js) and ends in an arrow tip under that station. The shared station is labeled once,
+   under the twin's line. */
+.twintoggle { margin-top: 14px; }
+.twinline { position: relative; }
+.twin .meter { margin-top: 6px; }
+.twin .track > .node:last-of-type { display: none; }
+.twinopen .main > .meter .scale span:last-child { visibility: hidden; }
+.join { position: absolute; left: 90%; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--track); transform: translateY(-100%); }
+.join::before { content: ""; position: absolute; left: 50%; bottom: 100%; margin-left: -7px; border: 7px solid transparent; border-top: 0; border-bottom: 9px solid var(--track); }
+.join.done { background: var(--law); }
+.join.done::before { border-bottom-color: var(--law); }
+.twincap { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.twincap a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+.twincap a:hover { color: var(--law); border-color: var(--law); }
 .hist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .hist li { font-size: 14px; }
 .now time, .hist time { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
