@@ -46,17 +46,35 @@ class ScheduleTests(unittest.TestCase):
         names = "Sun Mon Tue Wed Thu Fri Sat".split()
         self.assertEqual(gaps, [], "not polled at: " + ", ".join("%s %d:00 ET" % (names[d], h) for d, h in gaps))
 
-    def test_weekdays_every_5_minutes_weekends_every_15(self):
+    def test_backup_schedule_is_every_15_minutes_on_every_day(self):
+        # GitHub stretches frequent schedules (a "*/5" ran about every 26 minutes), so ask for a modest rate
         for d in range(7):
-            expected = 4 if d in (0, 6) else 12
             for h in range(8, 24):
-                self.assertEqual(minutes_per_hour(d, h), expected, "day %d hour %d" % (d, h))
+                self.assertEqual(minutes_per_hour(d, h), 4, "day %d hour %d" % (d, h))
 
     def test_no_polling_overnight(self):
         # 1 a.m. to 7 a.m. Eastern: nothing sits, and each run costs Actions minutes
         for d in range(7):
             for h in range(1, 8):
                 self.assertEqual(minutes_per_hour(d, h), 0, "day %d hour %d" % (d, h))
+
+
+class ChainTests(unittest.TestCase):
+    """GitHub starts a job that another job triggers far more reliably than a schedule, so the pollers also run
+    whenever the bill updater finishes."""
+
+    def test_update_bills_workflow_has_the_name_the_others_wait_for(self):
+        text = (WORKFLOW.parent / "update-bills.yml").read_text()
+        self.assertRegex(text, r"(?m)^name: Update bills$")
+
+    def test_live_and_buzz_pollers_run_after_the_bill_updater(self):
+        for name in ("poll-live.yml", "poll-buzz.yml"):
+            text = (WORKFLOW.parent / name).read_text()
+            self.assertRegex(text, r"(?m)^  workflow_run:\n    workflows: \[\"Update bills\"\]\n    types: \[completed\]", name)
+
+    def test_the_schedules_stay_as_a_backup(self):
+        for name in ("poll-live.yml", "poll-buzz.yml"):
+            self.assertRegex((WORKFLOW.parent / name).read_text(), r"(?m)^    - cron:", name)
 
 
 if __name__ == "__main__":

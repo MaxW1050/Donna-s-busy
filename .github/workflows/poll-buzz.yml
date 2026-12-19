@@ -2,7 +2,13 @@ name: Poll news buzz
 
 on:
   schedule:
+    # Backup schedule, every hour.
     - cron: "17 * * * *"
+  # Also run whenever the bill updater finishes. GitHub starts a job that another job triggers far more reliably
+  # than a schedule, so this is the main trigger and the schedule above is the backup.
+  workflow_run:
+    workflows: ["Update bills"]
+    types: [completed]
   workflow_dispatch: {}
 
 permissions:
