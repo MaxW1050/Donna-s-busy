@@ -200,3 +200,27 @@ class PresentedWithoutSenateRecordTests(unittest.TestCase):
         actions = [{"actionDate": "2026-12-19", "text": "Became Public Law No: 119-200."}] + self.ACTIONS
         tips = ub.analyze(self.BILL, actions, "House")[2]
         self.assertTrue(tips["law"].startswith("President signed the bill"))
+
+
+class SecondStationOwnActionsTests(unittest.TestCase):
+    """A station only shows what its own chamber did. When Congress.gov has not listed that chamber's vote, the
+    station is still marked reached, but it gets no text borrowed from the other chamber or the President."""
+
+    def test_clearing_by_the_origin_chamber_is_not_the_second_chambers_tip(self):
+        bill = {"originChamber": "Senate", "introducedDate": "2026-01-01"}
+        actions = [
+            {"actionDate": "2026-12-15", "text": "Resolving differences -- Senate actions: Senate agreed to House amendment by Unanimous Consent."},
+        ]
+        stage, events, tips, presented, origin, other, cleared = ub.analyze(bill, actions, "Senate")
+        self.assertEqual(stage, "second")
+        self.assertTrue(cleared)
+        self.assertNotIn("second", tips)  # the House station must not say "Senate agreed to the House amendment"
+
+    def test_the_second_chambers_own_vote_still_shows(self):
+        bill = {"originChamber": "Senate", "introducedDate": "2026-01-01"}
+        actions = [
+            {"actionDate": "2026-12-09", "text": "Passed/agreed to in House: On motion to suspend the rules and pass the bill Agreed to by voice vote."},
+            {"actionDate": "2026-02-01", "text": "Passed/agreed to in Senate: Passed Senate with an amendment by Unanimous Consent."},
+        ]
+        tips = ub.analyze(bill, actions, "Senate")[2]
+        self.assertIn("House passed the bill", tips["second"])

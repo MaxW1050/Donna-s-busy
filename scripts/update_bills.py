@@ -275,12 +275,11 @@ def analyze(bill, actions, default_origin):
 
     cleared = "cleared" in stage_info or presented
     tipless = set()  # stations known to be reached, but with nothing true to say about them yet
-    if "cleared" in stage_info:
-        stage_info.setdefault("second", stage_info["cleared"])  # cleared implies the second chamber acted
-    elif presented and "second" not in stage_info:
-        # Congress.gov can list the presentment before the second chamber's own vote. The second chamber acted,
-        # but "Presented to the President" is not what it did, so its station gets no text of its own.
-        stage_info["second"] = stage_info["presented"]
+    if cleared and "second" not in stage_info:
+        # Both chambers have acted (or the bill is on the President's desk), so the second chamber's station is reached.
+        # Congress.gov can list the clearing step or the presentment before the second chamber's own vote, and neither
+        # is what that chamber did, so the station gets no text of its own until its vote is listed.
+        stage_info["second"] = stage_info.get("cleared") or stage_info["presented"]
         tipless.add("second")
     reached = [STAGES.index(s) for s in stage_info if s in STAGES]
     stage = STAGES[max(reached)] if reached else "introduced"
