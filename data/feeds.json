@@ -1,0 +1,73 @@
+{
+ "_help": "News feeds the buzz poller reads (scripts/poll_buzz.py). Add or remove entries freely; the run log shows which ones work. Addresses were written from memory and are unverified until the first live run.",
+ "feeds": [
+  {
+   "name": "Associated Press",
+   "url": "https://news.google.com/rss/search?q=site:apnews.com+(Congress+OR+Senate+OR+House+OR+bill)+when:2d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "name": "Reuters",
+   "url": "https://news.google.com/rss/search?q=site:reuters.com+(Congress+OR+Senate+OR+House+OR+bill)+when:2d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+   "name": "UPI",
+   "url": "https://rss.upi.com/news/top_news.rss"
+  },
+  {
+   "name": "Roll Call",
+   "url": "https://rollcall.com/feed/"
+  },
+  {
+   "name": "The Hill",
+   "url": "https://thehill.com/feed/"
+  },
+  {
+   "name": "Politico Congress",
+   "url": "https://rss.politico.com/congress.xml"
+  },
+  {
+   "name": "NPR Politics",
+   "url": "https://feeds.npr.org/1014/rss.xml"
+  },
+  {
+   "name": "CBS News Politics",
+   "url": "https://www.cbsnews.com/latest/rss/politics"
+  },
+  {
+   "name": "ABC News Politics",
+   "url": "https://abcnews.go.com/abcnews/politicsheadlines"
+  },
+  {
+   "name": "NBC News Politics",
+   "url": "https://feeds.nbcnews.com/nbcnews/public/politics"
+  },
+  {
+   "name": "The Guardian US Politics",
+   "url": "https://www.theguardian.com/us-news/us-politics/rss"
+  },
+  {
+   "name": "Washington Post Politics",
+   "url": "https://feeds.washingtonpost.com/rss/politics"
+  },
+  {
+   "name": "NYT Politics",
+   "url": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml"
+  },
+  {
+   "name": "Fox News Politics",
+   "url": "https://moxie.foxnews.com/google-publisher/politics.xml"
+  },
+  {
+   "name": "Washington Examiner",
+   "url": "https://www.washingtonexaminer.com/section/news/feed"
+  },
+  {
+   "name": "CNN Politics",
+   "url": "https://rss.cnn.com/rss/cnn_allpolitics.rss"
+  },
+  {
+   "name": "Federal News Network",
+   "url": "https://federalnewsnetwork.com/category/congress/feed/"
+  }
+ ]
+}
