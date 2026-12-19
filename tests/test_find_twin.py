@@ -118,6 +118,21 @@ class FindTwinTests(unittest.TestCase):
             self.assertEqual(ub.find_twin(S4631, cache, TODAY, budget)["how"], "text")
             self.assertEqual(budget, [0])
 
+    def test_own_text_is_downloaded_once_however_many_candidates(self):
+        # two same-title House candidates: the first does not match, the second does
+        amended_only = json.loads((FIXTURES / "hr_5578_text.json").read_text())
+        amended_only["textVersions"] = amended_only["textVersions"][:1]
+        related = json.loads((FIXTURES / "s_4631_relatedbills.json").read_text())
+        extra = next(r for r in related["relatedBills"] if r["number"] in (5578, "5578"))
+        related["relatedBills"].append({**extra, "number": 9999})
+        self.use_fixture_copy(**{"hr_5578_text.json": amended_only, "s_4631_relatedbills.json": related,
+                                 "hr_9999_text.json": json.loads((FIXTURES / "hr_5578_text.json").read_text())})
+        urls, patched = recording_fetch_text()
+        with patched:
+            twin = ub.find_twin(S4631, fresh(), TODAY, [5])
+        self.assertEqual(twin["number"], 9999)
+        self.assertEqual([u for u in urls if u.endswith("s4631es.xml")].__len__(), 1)  # not once per candidate
+
     def test_no_text_versions_means_no_twin(self):
         self.use_fixture_copy(**{"hr_5578_text.json": {"textVersions": [], "pagination": {"count": 0}}})
         self.assertIsNone(ub.find_twin(S4631, fresh(), TODAY, [5]))

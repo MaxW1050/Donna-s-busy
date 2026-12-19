@@ -25,29 +25,31 @@ def body_words(xml):
 
 
 def _prepare(words):
-    """The words plus a set of fingerprints of every RUN-word stretch in them."""
-    return words, {hash(tuple(words[i:i + RUN])) for i in range(len(words) - RUN + 1)}
+    """A text ready to compare: its words, and a fingerprint of every RUN-word window (hashed once, however many
+    comparisons it takes part in)."""
+    windows = [hash(tuple(words[i:i + RUN])) for i in range(len(words) - RUN + 1)]
+    return words, windows, set(windows)
 
 
-def _shared(words, other_runs):
-    """Share of `words` that sit inside a RUN-word stretch the other text also contains."""
+def _shared(windows, word_count, other_windows):
+    """Share of a text's words that sit inside a RUN-word stretch the other text also contains."""
     covered = end = 0  # end: where the shared words found so far stop
-    for i in range(len(words) - RUN + 1):
-        if hash(tuple(words[i:i + RUN])) in other_runs:
+    for i, window in enumerate(windows):
+        if window in other_windows:
             covered += i + RUN - max(end, i)  # only the words this stretch adds
             end = i + RUN
-    return covered / len(words)
+    return covered / word_count
 
 
 def _score(a, b, floor):
-    (a_words, a_runs), (b_words, b_runs) = a, b
+    (a_words, a_windows, a_set), (b_words, b_windows, b_set) = a, b
     if not a_words or not b_words:
         return 0.0
     if len(a_words) < RUN or len(b_words) < RUN:
         return 1.0 if a_words == b_words else 0.0
     if min(len(a_words), len(b_words)) / max(len(a_words), len(b_words)) < floor:
         return 0.0  # texts whose lengths differ by more than the floor allows are not companions
-    return min(_shared(a_words, b_runs), _shared(b_words, a_runs))
+    return min(_shared(a_windows, len(a_words), b_set), _shared(b_windows, len(b_words), a_set))
 
 
 def similarity(a, b, floor=0.0):

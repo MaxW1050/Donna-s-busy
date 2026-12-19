@@ -121,6 +121,20 @@ class AttachTests(unittest.TestCase):
         ub.prune_cache(cache, [S4631], [bill])
         self.assertIn("hr5578|s4631", cache["pairs"])
 
+    def test_the_bills_title_is_not_fetched_again_when_it_has_no_custom_title(self):
+        bill = build(S4631)
+        asked = []
+        real_fetch = ub.fetch
+        with mock.patch.object(ub, "fetch", lambda path, **kw: asked.append(path) or real_fetch(path, **kw)):
+            self.attach([S4631], [bill])
+        self.assertIn("twin", bill)
+        self.assertNotIn("bill/119/s/4631", asked)  # build_bill already has the API title
+
+    def test_a_custom_title_is_not_used_to_match_candidates(self):
+        bill = build({**S4631, "title": "My own name for it"})
+        self.attach([{**S4631, "title": "My own name for it"}], [bill])
+        self.assertEqual(bill["twin"]["number"], "H.R. 5578")  # still matched on the official title
+
     def test_bill_without_twin_has_no_twin_key(self):
         bill = build(S4631)
         with mock.patch.object(ub, "find_twin", return_value=None):
@@ -129,10 +143,10 @@ class AttachTests(unittest.TestCase):
 
     def test_one_budget_is_shared_across_the_whole_run(self):
         watch = [{"congress": 119, "type": "s", "number": n} for n in range(1, 8)]
-        bills = [{"id": f"s{n}", "stage": "introduced"} for n in range(1, 8)]
+        bills = [{"id": f"s{n}", "stage": "introduced", "title": f"Bill {n}"} for n in range(1, 8)]
         seen = []
 
-        def fake(entry, cache, today, budget):
+        def fake(entry, cache, today, budget, title=None):
             seen.append(budget[0])
             budget[0] -= 1
             return None

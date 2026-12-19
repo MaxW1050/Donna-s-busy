@@ -214,18 +214,20 @@
         /* named like the bill's own header (number in bold). The number links to the companion's own card when it has one. */
         '<div class="top twintop">' + (TRACKED.has(t.id) ? '<a class="num twinlink" href="#' + esc(t.id) + '">' + esc(t.number) + "</a>" : '<span class="num">' + esc(t.number) + "</span>") + "</div>" +
       "</div>" +
-      '<div class="twin" id="' + esc(id) + '" hidden><div class="merge"></div>' + meter(t, false) + "</div>";
+      '<div class="twin" id="' + esc(id) + '" hidden><div class="merge"></div></div>';  // its line is added the first time it opens
   }
 
   /* The companion row lines up with the "Introduced" label of the bill's own line above it, which is centred under
      the first station, so how far in it sits depends on the font and the width. Measured, like layoutTwin. */
   function alignTwinHeads() {
-    document.querySelectorAll(".twinhead").forEach((row) => {
+    const rows = [...document.querySelectorAll(".twinhead")];
+    rows.forEach((row) => row.style.setProperty("--align", "0px"));  // measure from the card's edge
+    const inset = rows.map((row) => {
       const text = document.createRange();
       text.selectNodeContents(row.closest(".card").querySelector(".main > .meter .scale span:first-child"));
-      row.style.setProperty("--align", "0px");
-      row.style.setProperty("--align", Math.max(0, text.getBoundingClientRect().left - row.getBoundingClientRect().left) + "px");
+      return text.getBoundingClientRect().left - row.getBoundingClientRect().left;
     });
+    rows.forEach((row, i) => row.style.setProperty("--align", Math.max(0, inset[i]) + "px"));
   }
 
   /* Draw the perpendicular line from the companion's line up to the bill's President station, leaving a gap around
@@ -239,7 +241,7 @@
     const text = document.createRange();
     text.selectNodeContents(card.querySelector(".main > .meter .scale span:last-child"));
     const label = text.getBoundingClientRect();
-    const x = w * 0.9, gap = 6, station = 9;  // the line's x, the space left around the label, and the station's edge
+    const x = w * (STAGES.length - 0.5) / STAGES.length, gap = 6, station = 9;  // the President station's column, the space left around the label, and the station's edge
     const above = label.top - top - gap, below = label.bottom - top + gap;
     /* Colored once the companion has reached the President: signed, or waiting there and no longer being prepared */
     const reached = t.stage === "law" || (t.stage === "second" && !preparing(t) && !t.vetoed && !t.rejected);
@@ -375,6 +377,7 @@
     const box = $(t.getAttribute("aria-controls"));
     t.setAttribute("aria-expanded", open);
     t.textContent = open ? "Hide companion" : "View companion";
+    if (open && !box.querySelector(".meter")) box.insertAdjacentHTML("beforeend", meter(BY_ID.get(box.closest(".card").id).twin, false));
     box.hidden = !open;
     if (open) layoutTwin(box);
   });
@@ -410,9 +413,11 @@
     fitPill($("q"), $("q").placeholder, 24);
     fitPill($("sort"), $("sort").selectedOptions[0].text, 8);  // the option shown, not the longest one
   };
-  const refit = () => { document.querySelectorAll(".pop").forEach(fit); alignTwinHeads(); document.querySelectorAll(".twin:not([hidden])").forEach(layoutTwin); fitPills(); };  // text widths change once the web font loads
+  const relayout = () => { alignTwinHeads(); document.querySelectorAll(".twin:not([hidden])").forEach(layoutTwin); };
+  const refit = () => { document.querySelectorAll(".pop").forEach(fit); relayout(); fitPills(); };  // text widths change once the web font loads
   fitPills();
-  window.addEventListener("resize", refit);
+  let frame = 0;
+  window.addEventListener("resize", () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(relayout); });  // once per frame
   $("sort").addEventListener("change", fitPills);
   if (document.fonts) { document.fonts.ready.then(refit); document.fonts.addEventListener("loadingdone", refit); }
   readParams();
