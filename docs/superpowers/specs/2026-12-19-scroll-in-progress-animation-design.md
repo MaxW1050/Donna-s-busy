@@ -42,3 +42,6 @@ purple up to the bill's stage, and a halo marks where it lands. After that, ever
   A veto is final when the Congress has ended or the watchlist sets `vetoFinal`; `rejected` (voted down) is final.
 - A signed bill has no waiting station, so its President station gets the halo, in green.
 - The shift runs on a registered `--tone` color so it blends. The finished state keeps the outcome color.
+- Timing: the halo is purple and grows at full strength to its largest size (about 0.8s after it fires). From that peak it
+  fades, and at the same moment the halo ring, the line, the reached stations and a final-no station's ring all blend to the
+  outcome color together, while the line swells.
