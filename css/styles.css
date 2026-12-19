@@ -6,7 +6,6 @@
   --muted: #9c9fa6;
   --line: #2a2b2e;
   --accent: #8097ff;
-  --accent-soft: #272c47;
   --rep: #f2575c;
   --dem: #2f8dff;  /* a true blue, no purple */
   --law: #9575dc;  /* purple: links, highlights, progress line, law stage */
@@ -25,8 +24,8 @@ html, body { margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { min-width: 320px; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--font-ui); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
 h1, h2, h3, .num, .brand { font-variant-ligatures: none; }
-/* Every hyperlink looks like the "House bill" one: grey with a dashed line below, purple on hover */
-a { color: var(--muted); text-decoration: none; border-bottom: 1px dashed color-mix(in srgb, var(--muted) 40%, transparent); }  /* the line is fainter than the text */
+/* Every hyperlink looks like the "House bill" one: grey text, a fainter dashed line below, purple on hover */
+a { color: var(--muted); text-decoration: none; border-bottom: 1px dashed color-mix(in srgb, var(--muted) 40%, transparent); }
 a:hover { color: var(--law); border-color: var(--law); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--law); outline-offset: 2px; border-radius: 4px; }
 h1, h2, h3 { text-wrap: balance; margin: 0; }
