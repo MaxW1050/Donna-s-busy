@@ -33,7 +33,10 @@
       "type": "hr",
       "number": 11270,
       "title": "Farm, Food, and National Security Act of 2026",
-      "summary": "A five-year farm bill funding USDA programs through fiscal 2031. The compromise text delays state cost-sharing for SNAP by two years and makes year-round E15 permanent."
+      "summary": "A five-year farm bill funding USDA programs through fiscal 2031. The compromise text delays state cost-sharing for SNAP by two years and makes year-round E15 permanent.",
+      "aliases": [
+        "farm bill"
+      ]
     },
     {
       "congress": 119,
@@ -47,21 +50,30 @@
       "type": "hr",
       "number": 9624,
       "title": "Intelligence Authorization Act for Fiscal Year 2027",
-      "summary": "Sets funding and policy for U.S. intelligence agencies for fiscal year 2027."
+      "summary": "Sets funding and policy for U.S. intelligence agencies for fiscal year 2027.",
+      "aliases": [
+        "intelligence authorization"
+      ]
     },
     {
       "congress": 119,
       "type": "hr",
       "number": 9640,
       "title": "Earth MRI Reauthorization Act of 2026",
-      "summary": "Renews through fiscal 2031 the USGS program that maps U.S. natural resources, focused on critical minerals such as lithium and titanium."
+      "summary": "Renews through fiscal 2031 the USGS program that maps U.S. natural resources, focused on critical minerals such as lithium and titanium.",
+      "aliases": [
+        "Earth MRI"
+      ]
     },
     {
       "congress": 119,
       "type": "hr",
       "number": 681,
       "title": "99-Year Land Leases for Two Massachusetts Wampanoag Tribes",
-      "summary": "Lets the Mashpee Wampanoag Tribe and the Wampanoag Tribe of Gay Head (Aquinnah) lease their trust land for up to 99 years."
+      "summary": "Lets the Mashpee Wampanoag Tribe and the Wampanoag Tribe of Gay Head (Aquinnah) lease their trust land for up to 99 years.",
+      "aliases": [
+        "Wampanoag"
+      ]
     },
     {
       "congress": 119,
@@ -82,12 +94,19 @@
       "type": "hr",
       "number": 8552,
       "title": "Veterans' Compensation Cost-of-Living Adjustment Act of 2026",
-      "summary": "Requires the VA to raise veterans' disability compensation, dependent compensation and the clothing allowance."
+      "summary": "Requires the VA to raise veterans' disability compensation, dependent compensation and the clothing allowance.",
+      "aliases": [
+        "veterans COLA"
+      ]
     },
     {
       "congress": 119,
       "type": "hr",
-      "number": 185
+      "number": 185,
+      "aliases": [
+        "Epstein files",
+        "Epstein Files Transparency Act"
+      ]
     }
   ]
 }
