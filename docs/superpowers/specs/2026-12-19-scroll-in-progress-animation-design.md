@@ -10,9 +10,12 @@ purple up to the bill's stage, and a halo marks where it lands. After that, ever
 - When the line reaches the waiting station (or the red-orange station of a vetoed or rejected bill), a halo about
   three times as strong as the idle pulse fires once (bigger, near-full opacity, glow, two rings). The popup fades in after.
 - Then the normal idle pulse resumes. Nothing replays while the bill stays in view.
+- It plays only when a bill comes into view from the bottom, i.e. when scrolling down. A bill that comes into view from
+  the top (scrolling up) is drawn finished, with no animation. Once a bill has left the screen it is armed again, so
+  scrolling down to it a second time plays it again.
 
 ## Non-goals
-- No replay when a bill scrolls out and back, or when search or filters re-render the list.
+- No replay while a bill stays on screen, including when search or filters re-render the list.
 - No change to the progress data, stages or the idle pulse itself.
 
 ## Constraints
@@ -22,10 +25,11 @@ purple up to the bill's stage, and a halo marks where it lands. After that, ever
 ## Approaches considered
 1. Scroll-linked (line follows scroll position): playful but hard to read at speed, and fights the "quickly" ask.
 2. Time-based one-shot, triggered when the card enters view (chosen): simple, predictable, easy to keep calm.
-3. Replay on every re-entry: more motion than asked for, and tiring on a long list.
+3. Replay on every re-entry from either side: tiring when scrolling back up through a long list.
 
 ## Design (my calls where the request was silent)
-- A meter is "armed" (shown empty) until it is about a third visible, then plays; the class swap runs the animation.
+- A meter below the screen is "armed" (shown empty) and plays once it is about a third visible. One above the screen is
+  drawn finished. Leaving the screen re-sorts it into one or the other, by which side it left from.
 - Timing per meter: duration = 0.35s + 0.15s per segment, linear, so each station's delay is its share of that duration.
-- Seen bills are remembered for the page visit, so re-renders draw them finished. A companion line animates when opened.
+- Bills on screen when search or filters re-render the list are drawn finished in place (no replay). A companion line animates the first time it is opened.
 - The old page-load fill (all bills at once, mostly off-screen) is replaced.

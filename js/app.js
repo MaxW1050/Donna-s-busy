@@ -44,7 +44,25 @@
   /* Escape text for HTML and color any known member name in it */
   const rich = (raw) => NAME_RES.reduce((t, n) => t.replace(n.re, (m, title) => title + ' <span class="who ' + n.cls + '">' + n.html + "</span>"), esc(raw));
   const $ = (id) => document.getElementById(id);
-  let firstPaint = true;
+  /* Progress lines animate in as they scroll into view from below. Lines still below the screen wait "armed" (drawn
+     empty); lines that left through the top are drawn finished. Keys of lines now on screen are kept so a re-render
+     (search, filter) does not replay them. */
+  const canAnimate = "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const onScreen = new Set();
+  let scrollDir = 1, lastY = scrollY;  // which way the page last moved: a line that arrives while scrolling up is drawn finished
+  addEventListener("scroll", () => { if (scrollY !== lastY) { scrollDir = scrollY > lastY ? 1 : -1; lastY = scrollY; } }, { passive: true });
+  const lineObserver = canAnimate && new IntersectionObserver((entries) => {
+    entries.forEach(({ target: m, isIntersecting }) => {
+      const cl = m.classList;
+      if (isIntersecting) { onScreen.add(m.dataset.key); if (cl.contains("arm")) { cl.remove("arm"); if (scrollDir > 0) cl.add("play"); } return; }
+      onScreen.delete(m.dataset.key);
+      const r = m.getBoundingClientRect();
+      const below = r.top + r.height / 2 > innerHeight / 2;
+      cl.remove("play");
+      cl.toggle("arm", below);
+    });
+  }, { threshold: 0.35, rootMargin: "0px 0px -12% 0px" });
+  const watchLines = (root) => { if (lineObserver) root.querySelectorAll(".meter[data-key]").forEach((m) => lineObserver.observe(m)); };
 
   const stepOf = (b) => STAGES.findIndex((s) => s.key === b.stage) + 1;
   const pctOf = (b) => b._pct;
@@ -187,16 +205,22 @@
        or to the last station reached. */
     const reach = preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
-    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
+    /* Timing of the scroll-in: the line takes longer the further it goes, and a station lights up when the line reaches it */
+    const key = (withPop ? "" : "t:") + b.id;
+    const arm = canAnimate && !onScreen.has(key);
+    const dur = 0.35 + 0.15 * reach;
+    const at = (i) => "--at:" + (i / Math.max(reach, 1)).toFixed(3);
+    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
+    const spark = reach > 0 ? '<i class="spark" style="--end:' + (10 + reach / N * 100).toFixed(2) + '%"></i>' : "";
     const text = withPop && waiting && popText(b, step);
     const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
-    const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
+    const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '" style="' + at(i) + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
       esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
-    return '<div class="meter">' +
+    return '<div class="meter' + (arm ? " arm" : "") + '" data-key="' + esc(key) + '" style="--dur:' + dur.toFixed(2) + 's">' +
       '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
-        '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
+        '<div class="fill" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + spark + nodes + pop + "</div>" +
       '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>";
   }
 
@@ -301,10 +325,11 @@
       sort === "progress-asc" ? pctOf(a) - pctOf(b) :
       sort === "updated" ? b.updated.localeCompare(a.updated) :
       pctOf(b) - pctOf(a));
+    if (lineObserver) lineObserver.disconnect();
     $("list").innerHTML = rows.length ? rows.map(card).join("") : '<li class="empty">No bills match that search.</li>';
     document.querySelectorAll(".pop").forEach(fit);
     alignTwinHeads();
-    firstPaint = false;
+    watchLines($("list"));
   }
 
   function tally() {
@@ -377,7 +402,7 @@
     const box = $(t.getAttribute("aria-controls"));
     t.setAttribute("aria-expanded", open);
     t.textContent = open ? "Hide companion" : "View companion";
-    if (open && !box.querySelector(".meter")) box.insertAdjacentHTML("beforeend", meter(BY_ID.get(box.closest(".card").id).twin, false));
+    if (open && !box.querySelector(".meter")) { box.insertAdjacentHTML("beforeend", meter(BY_ID.get(box.closest(".card").id).twin, false)); watchLines(box); }
     box.hidden = !open;
     if (open) layoutTwin(box);
   });
