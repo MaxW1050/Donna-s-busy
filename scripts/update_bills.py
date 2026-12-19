@@ -113,7 +113,7 @@ def fetch_actions(congress, btype, number):
     return sorted(reversed(actions), key=lambda a: a["actionDate"])
 
 
-# -------------------------------------------------------------- identical twins
+# ------------------------------------------------------------ companion bills
 def related_bills(congress, btype, number):
     """Every bill Congress.gov links to this one: {congress, type, number, title, kinds}, where kinds are the
     relationship names ("Identical bill", "Related bill", ...)."""
@@ -139,15 +139,15 @@ class Deferred(Exception):
 
 
 def find_twin(entry, cache, today, budget):
-    """The bill's identical twin in the other chamber, as {type, number, how}, or None.
+    """The bill's companion (its twin with the same text) in the other chamber, as {type, number, how}, or None.
 
-    In order: the watchlist's "identical" field; Congress.gov's "Identical bill" link; a text match of at least
+    In order: the watchlist's "companion" field; Congress.gov's "Identical bill" link; a text match of at least
     twins.THRESHOLD against a same-title bill in the other chamber that Congress.gov lists as related.
     cache["pairs"] remembers text scores (a match is final; a miss is trusted for the rest of the day).
     budget[0] is how many new text comparisons this run may still make; raises Deferred when it ran out before
     every candidate was checked."""
     congress, btype, number = entry["congress"], entry["type"].lower(), entry["number"]
-    forced = re.fullmatch(r"([a-z]+)(\d+)", str(entry.get("identical", "")))
+    forced = re.fullmatch(r"([a-z]+)(\d+)", str(entry.get("companion", "")))
     if forced:
         return {"type": forced[1], "number": int(forced[2]), "how": "watchlist"}
     # Only bills of this Congress in the other chamber can be a twin. Parallel lines need two chambers.
@@ -490,7 +490,7 @@ def attach_twins(watch, bills, cache, old_by_id, today):
                 bill["twin"] = old
             continue
         try:
-            known = old and old.get("how") != "watchlist" and "identical" not in entry and re.fullmatch(r"([a-z]+)(\d+)", old["id"])
+            known = old and old.get("how") != "watchlist" and "companion" not in entry and re.fullmatch(r"([a-z]+)(\d+)", old["id"])
             ref = {"type": known[1], "number": int(known[2]), "how": old["how"]} if known else find_twin(entry, cache, today, budget)
             if ref:
                 tid = f"{ref['type']}{ref['number']}"

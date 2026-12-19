@@ -27,7 +27,7 @@
   const BUZZ = (window.BUZZ && window.BUZZ.counts) || {};
   const buzzOf = (b) => BUZZ[b.id] || 0;
   const BY_ID = new Map(BILLS.map((b) => [b.id, b]));
-  /* A bill's identical twin is drawn like a bill, so its tooltips need to find it by id. A twin that is also
+  /* A bill's companion is drawn like a bill, so its tooltips need to find it by id. A twin that is also
      tracked keeps its own, fuller record. */
   BILLS.forEach((b) => { if (b.twin && !BY_ID.has(b.twin.id)) { prep(b.twin); BY_ID.set(b.twin.id, b.twin); } });
 
@@ -188,7 +188,7 @@
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
     const text = withPop && waiting && popText(b, step);
-    const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
+    const pop = text ? '<span class="pop' + (step === N - 1 ? " toprez" : "") + '" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
@@ -199,27 +199,43 @@
       '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>";
   }
 
-  /* The button that opens a bill's identical twin, and the twin's line under the bill's own. Both lines run to the
-     card's President station: the twin's line turns up there and ends in an arrow tip (see joinTwin). */
+  /* The button that opens a bill's companion, and the companion's line under the bill's own. Both lines run to one
+     shared President station between them: each curves in from its last chamber station, like two routes joining
+     at an interchange (see layoutTwin). */
   function twinBlock(b) {
     const t = b.twin;
     if (!t) return "";
     const id = "tw-" + b.id;
-    const label = "View identical bill (" + t.number + ": " + stageLabel(t.stage, t.origin, t.cleared) + ")";
+    const label = "View companion bill (" + t.number + ": " + stageLabel(t.stage, t.origin, t.cleared) + ")";
     return '<button type="button" class="twintoggle" aria-expanded="false" aria-controls="' + esc(id) + '" data-label="' + esc(label) + '">' + esc(label) + "</button>" +
       '<div class="twin" id="' + esc(id) + '" hidden>' +
-        '<div class="twinline">' + meter(t, false) + '<i class="join' + (t.stage === "law" ? " done" : "") + '"></i></div>' +
-        '<p class="twincap"><a href="' + esc(t.congressUrl) + '" target="_blank" rel="noopener">' + esc(t.number) + "</a> \u00b7 " + (t.origin === "house" ? "House bill" : "Senate bill") + "</p>" +
+        '<div class="merge"></div>' + meter(t, false) +
+        '<p class="twincap"><a href="' + esc(t.congressUrl) + '" target="_blank" rel="noopener">' + esc(t.number) + "</a> \u00b7 " + (t.origin === "house" ? "House bill" : "Senate bill") + " \u00b7 companion</p>" +
       "</div>";
   }
 
-  /* Size the join: from the twin's line up to just under the card's President station. Needs the twin on screen. */
-  function joinTwin(box) {
+  /* Draw the shared President station between the two lines. Needs the companion on screen, so it runs when the
+     companion opens and again when the window or fonts change the layout. Positions are measured, not assumed. */
+  function layoutTwin(box) {
+    const card = box.closest(".card"), b = BY_ID.get(card.id), t = b.twin;
     const mid = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
-    const twinY = mid(box.querySelector(".track")), billY = mid(box.closest(".card").querySelector(".main > .meter .track"));
-    const join = box.querySelector(".join");
-    join.style.top = (twinY + 2 - box.querySelector(".twinline").getBoundingClientRect().top) + "px";
-    join.style.height = Math.max(0, twinY - billY - 14) + "px";  // stops short of the station's edge, leaving room for the arrow tip
+    const mainTrack = card.querySelector(".main > .meter .track");
+    const w = mainTrack.getBoundingClientRect().width, top = mid(mainTrack), h = mid(box.querySelector(".track")) - top;
+    const x4 = w * 0.7, x5 = w * 0.9, bend = (x5 - x4) * 0.3;  // from the 4th station to the shared one at the 5th's place
+    const curve = (y) => "M" + x4 + " " + y + " C" + (x4 + bend) + " " + y + " " + (x4 + bend) + " " + h / 2 + " " + x5 + " " + h / 2;
+    /* A line is colored where its bill has reached the President: signed, or waiting there and no longer being prepared */
+    const reaches = (x) => x.stage === "law" || (x.stage === "second" && !preparing(x) && !x.vetoed && !x.rejected);
+    const signed = b.stage === "law" || t.stage === "law";
+    const waiting = !signed && [b, t].some((x) => x.stage === "second" && !x.vetoed && !x.rejected);
+    const src = [t, b].find((x) => x.stage === "law") || [b, t].find((x) => x.tips && x.tips.law);  // whose President tooltip to show
+    const hit = src ? '<span class="hit sharedhit" role="img" tabindex="0" data-bill="' + esc(src.id) + '" data-i="4" aria-label="President: ' + esc(tipView(src, 4).text.replace(/\n/g, " ")) + '"></span>' : "";
+    const merge = box.querySelector(".merge");
+    merge.style.top = (top - box.getBoundingClientRect().top) + "px";
+    merge.style.height = h + "px";
+    merge.innerHTML = '<svg class="mergesvg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' +
+        '<path class="' + (reaches(b) ? "on" : "") + '" d="' + curve(0) + '"/><path class="' + (reaches(t) ? "on" : "") + '" d="' + curve(h) + '"/></svg>' +
+      '<i class="node shared' + (signed ? " done" : waiting ? " wait" : "") + '"></i>' +
+      '<span class="mergelabel' + (signed ? " done" : "") + '">President</span>' + hit;
   }
 
   function card(b) {
@@ -338,17 +354,17 @@
     t.setAttribute("aria-expanded", open);
     $(t.getAttribute("aria-controls")).hidden = !open;
   });
-  /* "View identical bill" opens the twin's line under the bill's own; it is not remembered across searches */
+  /* "View companion bill" opens the companion's line under the bill's own; it is not remembered across searches */
   document.addEventListener("click", (e) => {
     const t = e.target.closest && e.target.closest(".twintoggle");
     if (!t) return;
     const open = t.getAttribute("aria-expanded") !== "true";
     const box = $(t.getAttribute("aria-controls"));
     t.setAttribute("aria-expanded", open);
-    t.textContent = open ? "Hide identical bill" : t.dataset.label;
+    t.textContent = open ? "Hide companion bill" : t.dataset.label;
     t.closest(".card").classList.toggle("twinopen", open);
     box.hidden = !open;
-    if (open) joinTwin(box);
+    if (open) layoutTwin(box);
   });
   document.addEventListener("click", (e) => { const h = e.target.closest && e.target.closest(".hit"); if (h) showTip(h); else hideTip(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
@@ -372,7 +388,7 @@
     fitPill($("q"), $("q").placeholder, 24);
     fitPill($("sort"), $("sort").selectedOptions[0].text, 8);  // the option shown, not the longest one
   };
-  const refit = () => { document.querySelectorAll(".pop").forEach(fit); document.querySelectorAll(".twin:not([hidden])").forEach(joinTwin); fitPills(); };  // text widths change once the web font loads
+  const refit = () => { document.querySelectorAll(".pop").forEach(fit); document.querySelectorAll(".twin:not([hidden])").forEach(layoutTwin); fitPills(); };  // text widths change once the web font loads
   fitPills();
   window.addEventListener("resize", refit);
   $("sort").addEventListener("change", fitPills);

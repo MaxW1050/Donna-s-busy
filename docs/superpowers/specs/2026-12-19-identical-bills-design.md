@@ -8,21 +8,23 @@ When the House and Senate each hold a bill with the same text (an "identical bil
 
 ## What the reader sees
 
-A card for a bill that has an identical twin gets a button, "View identical bill (H.R. 2709, passed House)". The label names the twin and where it stands, so the news is visible before opening it. Pressing it opens the twin's progress line directly under the bill's own line. The two lines run in parallel, then angle in and meet at a single arrow tip at "President".
+*Terminology: readers see "companion bill". The code and this document say "twin" internally, and Congress.gov's own label, "Identical bill", is used only where it is matched.*
+
+A card for a bill that has a companion gets a button, "View companion bill (H.R. 2709: Cleared for the President)". The label names the companion and where it stands, so the news is visible before opening it. Pressing it opens the companion's progress line directly under the bill's own. Both lines run through their first four stations side by side, then curve into one shared President station drawn between them, like two routes joining at an interchange. There is no arrow: the join says "one of these two gets signed". The shared station and its label replace each row's own President station.
 
 ```
-S. 4103  Senate bill                       [ View identical bill ▾ ]
+S. 4103  Senate bill                       
 Save Our Sequoias Act
 
- ●━━━━●━━━━●━━━━◎╌╌╌╌╌╌╌╌╲
- Intro Cmte Senate House   ╲
-                            ▶ ○ President
- ●━━━━●━━━━●━━━━◎╌╌╌╌╌╌╌╌╱
+ ●━━━━●━━━━●━━━━◎╌╌╌╌╌╌╌╌╮
+ Intro Cmte Senate House   ╰──◯
+ [ Hide companion bill ]      ╭──   President
+ ●━━━━●━━━━●━━━━●━━━━━━━━╯
  Intro Cmte House Senate
- H.R. 2709 · House bill
+ H.R. 2709 · House bill · companion
 ```
 
-The twin's labels follow its own chamber. Pressing the button again closes it. Cards with no twin get no button.
+Each curve is purple once its bill has reached the President, gray before. The shared station is filled once either bill is signed into law. Hovering it shows the President tooltip of the bill that was signed. The companion's labels follow its own chamber. Pressing the button again closes it. Cards with no companion get no button.
 
 ## Goals
 

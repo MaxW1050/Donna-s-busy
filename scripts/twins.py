@@ -1,11 +1,11 @@
-"""Helpers for deciding whether two bills have the same text (identical twins).
+"""Helpers for deciding whether two bills have the same text (companion bills).
 
 Pure functions, standard library only. The Congress.gov calls live in update_bills.py.
 """
 import html
 import re
 
-THRESHOLD = 0.95  # share of matching words at or above which two bills count as identical (BillMap's line)
+THRESHOLD = 0.95  # share of matching words at or above which two bills count as companions (BillMap's line for identical)
 
 RUN = 4  # words in a stretch that counts as shared text (calibrated on real bill pairs: twins score 0.977 or more, near-misses 0.88 or less)
 
@@ -46,7 +46,7 @@ def _score(a, b, floor):
     if len(a_words) < RUN or len(b_words) < RUN:
         return 1.0 if a_words == b_words else 0.0
     if min(len(a_words), len(b_words)) / max(len(a_words), len(b_words)) < floor:
-        return 0.0  # texts whose lengths differ by more than the floor allows are not identical
+        return 0.0  # texts whose lengths differ by more than the floor allows are not companions
     return min(_shared(a_words, b_runs), _shared(b_words, a_runs))
 
 
