@@ -27,6 +27,7 @@
   const BUZZ = (window.BUZZ && window.BUZZ.counts) || {};
   const buzzOf = (b) => BUZZ[b.id] || 0;
   const BY_ID = new Map(BILLS.map((b) => [b.id, b]));
+  const TRACKED = new Set(BILLS.map((b) => b.id));  // bills that have a card of their own
   /* A bill's companion is drawn like a bill, so its tooltips need to find it by id. A twin that is also
      tracked keeps its own, fuller record. */
   BILLS.forEach((b) => { if (b.twin && !BY_ID.has(b.twin.id)) { prep(b.twin); BY_ID.set(b.twin.id, b.twin); } });
@@ -200,7 +201,7 @@
   }
 
   /* A bill's companion: one row under the bill's line with the toggle and the companion's name, written the way the
-     bill's own header is (number in bold, link to Congress.gov beside it, smaller). The toggle opens the companion's line
+     bill's own header is (number in bold, smaller). The toggle opens the companion's line
      under that row. The bill's own line stays as it is. The companion's line runs right to the same column as the
      President station, then a perpendicular line rises to that station, broken where the label "President" sits
      (see layoutTwin). */
@@ -210,7 +211,8 @@
     const id = "tw-" + b.id;
     return '<div class="twinhead">' +
         '<button type="button" class="twintoggle" aria-expanded="false" aria-controls="' + esc(id) + '">View companion</button>' +
-        '<div class="top twintop"><span class="num">' + esc(t.number) + '</span><a class="origin" href="' + esc(t.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(t.number) + ' on Congress.gov">' + (t.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
+        /* named like the bill's own header (number in bold). The number links to the companion's own card when it has one. */
+        '<div class="top twintop">' + (TRACKED.has(t.id) ? '<a class="num twinlink" href="#' + esc(t.id) + '">' + esc(t.number) + "</a>" : '<span class="num">' + esc(t.number) + "</span>") + "</div>" +
       "</div>" +
       '<div class="twin" id="' + esc(id) + '" hidden><div class="merge"></div>' + meter(t, false) + "</div>";
   }
@@ -363,6 +365,16 @@
     t.textContent = open ? "Hide companion" : "View companion";
     box.hidden = !open;
     if (open) layoutTwin(box);
+  });
+  /* The companion's number goes to its own card. If the current search or filter hides that card, clear them first. */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest(".twinlink");
+    const id = a && a.getAttribute("href").slice(1);
+    if (!a || document.getElementById(id)) return;
+    e.preventDefault();
+    $("q").value = ""; $("chamber").value = "all";
+    writeParams(); render();
+    location.hash = id;
   });
   document.addEventListener("click", (e) => { const h = e.target.closest && e.target.closest(".hit"); if (h) showTip(h); else hideTip(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });

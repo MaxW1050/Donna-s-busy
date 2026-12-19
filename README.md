@@ -78,7 +78,7 @@ From the bill's recorded actions: *Introduced* by default; *Committee* once it i
 
 ## Companions
 
-When the House and Senate each hold a bill with the same text, either one can be the one the President signs. These are companions. A card for such a bill gets a "View companion" button. It opens the companion's progress line under the bill's own, headed by its number and a link to Congress.gov like the bill itself. Both lines curve into one shared President station drawn between them, so it is clear that only one of them will be signed.
+When the House and Senate each hold a bill with the same text, either one can be the one the President signs. These are companions. A card for such a bill gets a "View companion" button. It opens the companion's progress line under the bill's own, headed by its number in bold, like the bill itself. When the companion is also on the watchlist, the number links to its own card on the page. Otherwise it is plain text, since Donna only has cards for the bills on the watchlist. Both lines curve into one shared President station drawn between them, so it is clear that only one of them will be signed.
 
 The updater finds a bill's companion in this order:
 
