@@ -105,11 +105,15 @@ class FindTwinTests(unittest.TestCase):
 
     def test_budget_limits_new_comparisons(self):
         urls, patched = recording_fetch_text()
-        with patched:
+        asked = []
+        real_fetch = ub.fetch
+        with patched, mock.patch.object(ub, "fetch", lambda path, **kw: asked.append(path) or real_fetch(path, **kw)):
             cache = fresh()
-            self.assertIsNone(ub.find_twin(S4631, cache, TODAY, [0]))
+            with self.assertRaises(ub.Deferred):  # not "no twin": the search was cut short and must be repeated
+                ub.find_twin(S4631, cache, TODAY, [0])
             self.assertEqual(urls, [])
             self.assertEqual(cache["pairs"], {})
+            self.assertFalse([p for p in asked if p.endswith("/text")])  # no spending a request on a pair it cannot compare
             budget = [1]
             self.assertEqual(ub.find_twin(S4631, cache, TODAY, budget)["how"], "text")
             self.assertEqual(budget, [0])

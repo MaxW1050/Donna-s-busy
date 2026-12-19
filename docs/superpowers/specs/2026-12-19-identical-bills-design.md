@@ -43,25 +43,29 @@ The twin's labels follow its own chamber. Pressing the button again closes it. C
 1. **Congress.gov's identical-bill link.** The related-bills list marks pairs "Identical bill" (a human call by the Congressional Research Service). This is trusted as is. Example: S. 4103 and H.R. 2709.
 2. **Text comparison for pairs the API tags only "Related"** (example: S. 4631 and H.R. 5578).
    - Candidates: bills in the *other chamber* from the bill's related list, and only those whose normalized title equals the bill's title. This keeps the farm bill's ~50 related bills from triggering ~50 downloads. Identical bills with different titles are caught by rule 3.
-   - Compare the body text (inside `<legis-body>`) word by word. A twin if the similarity is 95% or more.
+   - Score the body text (inside `<legis-body>`): the share of each text's words that sit inside a 4-word stretch the other text also contains, taking the lower of the two directions. A twin if the score is 95% or more. The work is linear in length. (A first version used difflib's ratio, which took 73 seconds for one comparison of the 204,000-word farm bill and could have run a job past its 10-minute limit.)
    - The candidate's versions are compared by their best match, not only as introduced (see "Evidence").
 3. **Watchlist override**: an optional `"identical": "hr5578"` on a bill forces the link, with no check.
 
-## Evidence from a trial run (2026-12-19)
+## Evidence from trial runs (2026-12-19)
 
-Word-level similarity of the bill body, fetched from Congress.gov:
+Scores of the bill body, fetched from Congress.gov. "Old ratio" is the first version's difflib ratio; "Score" is the 4-word-stretch measure now used.
 
-| Pair | Versions compared | Similarity |
-|---|---|---|
-| S. 4103 vs H.R. 2709 (CRS: identical) | as introduced vs as introduced | 80% |
-| S. 4103 vs H.R. 2709 | S. 4103 as introduced vs H.R. 2709 as passed by the House | 99.8% |
-| S. 4631 vs H.R. 5578 (CRS: only "Related") | S. 4631 as passed by the Senate vs H.R. 5578 as introduced | 99.8% |
-| S. 4631 vs H.R. 5578 | S. 4631 as passed by the Senate vs H.R. 5578 as passed by the House | 93% |
+| Pair | Versions compared | Old ratio | Score |
+|---|---|---|---|
+| S. 4103 vs H.R. 2709 (CRS: identical) | as introduced vs as introduced | 80% | 82% |
+| S. 4103 vs H.R. 2709 | S. 4103 as introduced vs H.R. 2709 as passed by the House | 99.8% | 100% |
+| S. 4631 vs H.R. 5578 (CRS: only "Related") | S. 4631 as passed by the Senate vs H.R. 5578 as introduced | 99.8% | 99.8% |
+| S. 4631 vs H.R. 5578 | S. 4631 as passed by the Senate vs H.R. 5578 as passed by the House | 93% | 88% |
+| S. 2754 vs H.R. 5911 (found by text in the live run) | best over all versions | 100% | 100% |
+| H.R. 185 vs S. 5005 (found by text in the live run) | best over all versions | 100% | 98% |
 
-- Comparing only introduced text would have missed a CRS-confirmed pair. The Senate bill was introduced a year after the House bill and copied its amended text. So take the best match across the candidate's versions.
-- Matching whole sentences (a first try) scored the same pair at 52%, because of markup and layout. Compare words in the body only.
+- Comparing only introduced text would have missed a CRS-confirmed pair. The Senate bill was introduced a year after the House bill and copied its amended text. So take the best match across the versions, in both directions.
+- Matching whole sentences scored the same pair at 52%, because of markup and layout. Compare words in the body only.
 - S. 4631's version list has no "Introduced" entry, so use the earliest version available.
-- 95% is borrowed from BillMap's cut-off for "identical". Only two pairs have been tried, so re-check as more twins appear.
+- The stretch length was chosen on these pairs. At 8 words a real twin with a few stray edits scored 95.5%, too close to the line; at 4 words real twins score 97.7% or more and the known near-misses 88% or less.
+- 95% is borrowed from BillMap's cut-off for "identical". Only a handful of pairs have been tried, so re-check as more twins appear.
+- On the farm bill (about 204,000 words per version, four versions), scoring a pair takes about 1.6 seconds.
 
 ## Data and efficiency (constraints)
 
@@ -80,6 +84,7 @@ Everything below keeps the stored data and the work per run bounded by the numbe
 - **A twin that is itself settled** is no longer refreshed; its stored record is kept.
 - **Known twins are not searched for again**, only refreshed (the tracked bill's own record, as today). Bills with no twin are searched again every run (one request), since the other chamber can introduce a twin at any time.
 - **Scores expire.** A score below 95% is trusted for one day, then re-checked (a bill can gain a new text version). A score of 95% or more is final until pruned.
+- **A search the cap cut short is not a result.** It is repeated next run, and a bill that became law is not frozen on the strength of it.
 - **A cap on new text comparisons per run** (`MAX_COMPARISONS_PER_RUN = 5`). Extra pairs wait for the next 30-minute run, so a first run with dozens of candidate pairs is spread out and never nears the 10-minute job limit.
 - **The twin build skips the summary request.** A twin's summary is never shown, so building one costs two requests (bill, actions), not three.
 

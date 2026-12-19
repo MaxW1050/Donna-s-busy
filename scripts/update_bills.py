@@ -134,13 +134,18 @@ def text_urls(congress, btype, number):
     return urls[::-1]
 
 
+class Deferred(Exception):
+    """A twin search was cut short because the run's comparison budget ran out. Search again next run."""
+
+
 def find_twin(entry, cache, today, budget):
     """The bill's identical twin in the other chamber, as {type, number, how}, or None.
 
     In order: the watchlist's "identical" field; Congress.gov's "Identical bill" link; a text match of at least
     twins.THRESHOLD against a same-title bill in the other chamber that Congress.gov lists as related.
     cache["pairs"] remembers text scores (a match is final; a miss is trusted for the rest of the day).
-    budget[0] is how many new text comparisons this run may still make."""
+    budget[0] is how many new text comparisons this run may still make; raises Deferred when it ran out before
+    every candidate was checked."""
     congress, btype, number = entry["congress"], entry["type"].lower(), entry["number"]
     forced = re.fullmatch(r"([a-z]+)(\d+)", str(entry.get("identical", "")))
     if forced:
@@ -155,15 +160,19 @@ def find_twin(entry, cache, today, budget):
         return None
     title = twins.normalize_title(fetch(f"bill/{congress}/{btype}/{number}")["bill"]["title"])
     mine = None  # this bill's text versions, loaded once and only if a comparison is needed
+    cut_short = False
     for r in others:
         if twins.normalize_title(r["title"]) != title:
             continue
         key = "|".join(sorted([f"{btype}{number}", f"{r['type']}{r['number']}"]))
         seen = cache["pairs"].get(key)
         if seen is None or (seen["sim"] < twins.THRESHOLD and seen.get("day") != today):
-            theirs = text_urls(r["congress"], r["type"], r["number"])
-            if not theirs or budget[0] <= 0:
+            if budget[0] <= 0:
+                cut_short = True
                 continue
+            theirs = text_urls(r["congress"], r["type"], r["number"])
+            if not theirs:
+                continue  # no text published yet: nothing to compare
             budget[0] -= 1
             mine = text_urls(congress, btype, number) if mine is None else mine
             sim = round(twins.best_similarity([twins.body_words(fetch_text(u)) for u in mine],
@@ -171,6 +180,8 @@ def find_twin(entry, cache, today, budget):
             seen = cache["pairs"][key] = {"sim": sim} if sim >= twins.THRESHOLD else {"sim": sim, "day": today}
         if seen["sim"] >= twins.THRESHOLD:
             return {"type": r["type"], "number": r["number"], "how": "text"}
+    if cut_short:
+        raise Deferred()
     return None
 
 
@@ -490,6 +501,9 @@ def attach_twins(watch, bills, cache, old_by_id, today):
                     bill["twin"] = slim_twin(twin, ref["how"])
             if is_settled(bill):
                 cache["done"].append(bid)
+        except Deferred:  # not a failure: keep what the bill had and look again next run
+            if old:
+                bill["twin"] = old
         except Exception as err:  # keep what the bill had rather than lose its twin
             print(f"::warning::{bid} twin lookup failed ({type(err).__name__}: {err}); keeping previous twin", file=sys.stderr)
             if old:

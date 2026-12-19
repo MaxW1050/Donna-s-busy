@@ -93,6 +93,15 @@ class AttachTests(unittest.TestCase):
             self.attach([law], [again], {"hr2347": bill}, cache)
         self.assertEqual(again["twin"], kept)
 
+    def test_a_cut_short_search_does_not_freeze_a_settled_bill(self):
+        law = {"congress": 119, "type": "hr", "number": 2347}
+        bill = build(law)
+        before_override_was_removed = {**STALE_TWIN, "how": "watchlist"}  # so the bill is searched again, not just refreshed
+        with mock.patch.object(ub, "find_twin", side_effect=ub.Deferred()):
+            cache = self.attach([law], [bill], {"hr2347": {"twin": before_override_was_removed}})
+        self.assertNotIn("hr2347", cache["done"])  # the budget ran out: look again next run
+        self.assertEqual(bill["twin"], before_override_was_removed)
+
     def test_settled_twin_is_not_refreshed(self):
         bill = build(S4631)
         signed = {**STALE_TWIN, "stage": "law"}

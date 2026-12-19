@@ -4,9 +4,10 @@ Pure functions, standard library only. The Congress.gov calls live in update_bil
 """
 import html
 import re
-from difflib import SequenceMatcher
 
 THRESHOLD = 0.95  # share of matching words at or above which two bills count as identical (BillMap's line)
+
+RUN = 4  # words in a stretch that counts as shared text (calibrated on real bill pairs: twins score 0.977 or more, near-misses 0.88 or less)
 
 _BODY = re.compile(r"<(legis-body|resolution-body)\b.*?</\1>", re.S)
 
@@ -23,15 +24,37 @@ def body_words(xml):
     return re.findall(r"[a-z0-9]+", html.unescape(text).lower())
 
 
+def _prepare(words):
+    """The words plus a set of fingerprints of every RUN-word stretch in them."""
+    return words, {hash(tuple(words[i:i + RUN])) for i in range(len(words) - RUN + 1)}
+
+
+def _shared(words, other_runs):
+    """Share of `words` that sit inside a RUN-word stretch the other text also contains."""
+    covered = end = 0  # end: where the shared words found so far stop
+    for i in range(len(words) - RUN + 1):
+        if hash(tuple(words[i:i + RUN])) in other_runs:
+            covered += i + RUN - max(end, i)  # only the words this stretch adds
+            end = i + RUN
+    return covered / len(words)
+
+
+def _score(a, b, floor):
+    (a_words, a_runs), (b_words, b_runs) = a, b
+    if not a_words or not b_words:
+        return 0.0
+    if len(a_words) < RUN or len(b_words) < RUN:
+        return 1.0 if a_words == b_words else 0.0
+    if min(len(a_words), len(b_words)) / max(len(a_words), len(b_words)) < floor:
+        return 0.0  # texts whose lengths differ by more than the floor allows are not identical
+    return min(_shared(a_words, b_runs), _shared(b_words, a_runs))
+
+
 def similarity(a, b, floor=0.0):
-    """Share of words two lists have in common, in order. Gives 0.0 without the slow comparison when the
-    cheap upper bounds already fall below `floor`."""
-    if not a or not b:
-        return 0.0
-    sm = SequenceMatcher(None, a, b, autojunk=False)
-    if sm.real_quick_ratio() < floor or sm.quick_ratio() < floor:
-        return 0.0
-    return sm.ratio()
+    """How much of two texts they share: the lower of the two directions' share of words inside a RUN-word stretch
+    the other text contains. A scattered edit costs a few words, a rewritten paragraph costs its own words, and the
+    work is linear in length (a farm bill is about 200,000 words). 0.0 when lengths already rule out `floor`."""
+    return _score(_prepare(a), _prepare(b), floor)
 
 
 def best_similarity(versions_a, versions_b):
@@ -39,6 +62,5 @@ def best_similarity(versions_a, versions_b):
     A bill is often introduced with the text its twin was amended to, so introduced-vs-introduced alone misses twins."""
     if not versions_a or not versions_b:
         return 0.0
-    return max(
-        [similarity(versions_a[0], b, THRESHOLD) for b in versions_b]
-        + [similarity(versions_b[0], a, THRESHOLD) for a in versions_a])
+    a, b = [_prepare(v) for v in versions_a], [_prepare(v) for v in versions_b]
+    return max([_score(a[0], other, THRESHOLD) for other in b] + [_score(b[0], other, THRESHOLD) for other in a])

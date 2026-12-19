@@ -2,7 +2,9 @@
 
 Run: python3 -m unittest discover -s tests
 """
+import random
 import sys
+import time
 import unittest
 from pathlib import Path
 
@@ -42,6 +44,24 @@ class SimilarityTests(unittest.TestCase):
         self.assertAlmostEqual(twins.similarity(BASE, one_off), 0.99)
         self.assertEqual(twins.similarity(["w"] * 100, ["w"] * 50, floor=0.95), 0.0)  # too different in length to reach the floor
         self.assertEqual(twins.similarity([], ["a"]), 0.0)
+
+    def test_large_texts_compare_quickly(self):
+        # A big bill (the farm bill is about 200,000 words) must not take minutes: scoring is linear in length
+        rng = random.Random(1)
+        words = rng.choices([f"w{i}" for i in range(4000)], [1 / (i + 1) for i in range(4000)], k=60000)
+        edited = [w if rng.random() > 0.01 else "edit" + w for w in words]  # 1% of the words changed
+        start = time.monotonic()
+        score = twins.similarity(words, edited)
+        self.assertLess(time.monotonic() - start, 3)
+        self.assertGreaterEqual(score, twins.THRESHOLD)
+
+    def test_a_rewritten_tenth_of_the_text_is_not_identical(self):
+        rng = random.Random(2)
+        words = [f"w{rng.randrange(5000)}" for _ in range(2000)]
+        rewritten = words[:900] + [f"new{i}" for i in range(200)] + words[1100:]
+        score = twins.similarity(words, rewritten)
+        self.assertLess(score, twins.THRESHOLD)
+        self.assertGreater(score, 0.85)  # the words outside the rewritten part still count as shared
 
     def test_best_similarity_uses_every_version_in_both_directions(self):
         x, y = changed(BASE, "x"), changed(BASE, "y")

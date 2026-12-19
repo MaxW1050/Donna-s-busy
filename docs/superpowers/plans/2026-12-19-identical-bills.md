@@ -51,8 +51,9 @@ Situations a real reader or the updater could hit that the design never spells o
   - `THRESHOLD = 0.95`
   - `normalize_title(title: str) -> str`: lowercase, runs of non-alphanumerics become one space, stripped.
   - `body_words(xml: str) -> list[str]`: lowercase tokens (`[a-z0-9]+`) of the first `<legis-body>` or `<resolution-body>` element with tags removed and entities unescaped; whole document if neither exists; `[]` for empty input.
-  - `similarity(a: list[str], b: list[str], floor: float = 0.0) -> float`: `difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()`; returns `0.0` without computing when `real_quick_ratio()` or `quick_ratio()` is below `floor`; `0.0` if either list is empty.
-  - `best_similarity(versions_a: list[list[str]], versions_b: list[list[str]]) -> float`: versions are oldest first; the max of `similarity(a[0], each b)` and `similarity(b[0], each a)`, using `floor=THRESHOLD`; `0.0` if either list is empty.
+  - `RUN = 4`: words in a stretch that counts as shared text.
+  - `similarity(a: list[str], b: list[str], floor: float = 0.0) -> float`: the lower of two shares, each the fraction of one text's words that sit inside a `RUN`-word stretch the other text contains (linear time); `0.0` if either list is empty; `1.0`/`0.0` by equality when a text is shorter than `RUN`; `0.0` without scoring when the shorter text is under `floor` times the longer's length. *(Changed in the final review from difflib's ratio, which was quadratic: see the ledger ruling.)*
+  - `best_similarity(versions_a: list[list[str]], versions_b: list[list[str]]) -> float`: versions are oldest first; the max of the score of `a[0]` against each `b` and of `b[0]` against each `a`, using `floor=THRESHOLD`, each version fingerprinted once; `0.0` if either list is empty.
 
 - [ ] **Step 1: Write the failing tests** in `tests/test_twins.py` (import `twins` after putting `scripts/` on `sys.path`, as `tests/test_update_bills.py` does):
   - `test_normalize_title`: `normalize_title("Save Our Sequoias Act") == normalize_title("  SAVE our sequoias act. ")`; and `normalize_title("A Bill, of 2026") == "a bill of 2026"`.
