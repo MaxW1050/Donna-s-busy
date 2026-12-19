@@ -107,6 +107,16 @@
         "Epstein files",
         "Epstein Files Transparency Act"
       ]
+    },
+    {
+      "congress": 119,
+      "type": "s",
+      "number": 2437
+    },
+    {
+      "congress": 119,
+      "type": "hr",
+      "number": 3857
     }
   ]
 }
