@@ -10,7 +10,7 @@ When the House and Senate each hold a bill with the same text (an "identical bil
 
 *Terminology: readers see "companion bill". The code and this document say "twin" internally, and Congress.gov's own label, "Identical bill", is used only where it is matched.*
 
-A card for a bill that has a companion gets a button, "View companion bill (H.R. 2709: Cleared for the President)". The label names the companion and where it stands, so the news is visible before opening it. Pressing it opens the companion's progress line directly under the bill's own. **The bill's own line is left exactly as it is.** The companion's line runs right to the same column as the President station, then turns up in a perpendicular line that rises to that station. The perpendicular line is broken where the bill's own "President" label sits, so the label reads as part of the line. The companion's own President station and label are not drawn: the bill's are the ones both lines lead to.
+A card for a bill that has a companion gets a button, "View companion (H.R. 2709: Cleared for the President)". The label names the companion and where it stands, so the news is visible before opening it. Pressing it opens the companion's progress line directly under the bill's own, headed the way the bill is: its number in bold with a link to Congress.gov beside it ("H.R. 2709  House bill"), in a smaller size. **The bill's own line is left exactly as it is.** The companion's line runs right to the same column as the President station, then turns up in a perpendicular line that rises to that station. The perpendicular line is broken where the bill's own "President" label sits, so the label reads as part of the line. The companion's own President station and label are not drawn: the bill's are the ones both lines lead to.
 
 ```
 S. 4103  Senate bill                       
@@ -18,11 +18,10 @@ Save Our Sequoias Act
 
  ●━━━━●━━━━●━━━━◎╌╌╌╌╌╌╌╌○
  Intro Cmte Senate House  ┆
- [ Hide companion bill ]   President
-                           ┆
+ [ Hide companion ]        President
+ H.R. 2709  House bill     ┆
  ●━━━━●━━━━●━━━━●━━━━━━━━━┘
  Intro Cmte House Senate
- H.R. 2709 · House bill · companion
 ```
 
 The perpendicular line is purple once the companion has reached the President, gray before. The companion's labels follow its own chamber. Pressing the button again closes it and leaves the card exactly as it was. Cards with no companion get no button.

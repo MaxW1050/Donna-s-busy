@@ -10,9 +10,9 @@ css/styles.css                   All styling (light and dark themes)
 js/app.js                        Rendering, search, filter, sort, tooltips
 data/watchlist.json              Which bills to track. This is the file you edit.
 data/bills.js                    Generated status data. Do not edit by hand.
-data/twins.json                  Remembered text-match scores for companion bills (written by the updater)
+data/twins.json                  Remembered text-match scores for companions (written by the updater)
 scripts/update_bills.py          Pulls status from Congress.gov and writes data/bills.js
-scripts/twins.py                 Compares the text of two bills (used to find companion bills)
+scripts/twins.py                 Compares the text of two bills (used to find companions)
 tests/                           Checks for the stage logic, using saved API responses
 .github/workflows/update-bills.yml   Runs the updater every 30 minutes
 ```
@@ -76,9 +76,9 @@ python3 -m unittest discover -s tests
 
 From the bill's recorded actions: *Introduced* by default; *Committee* once it is reported or discharged; *First chamber* when the chamber it started in passes it; *Second chamber* when the other one does; *President* once it becomes law. When the second chamber passes a bill without changing it, or the first chamber agrees to its changes, the bill is *cleared for the President*: the page says so in the bill's heading, but it is not a station of its own. A vetoed bill that Congress has not overridden shows as *Vetoed by the President*. This is a reading of the action log, so unusual procedures can occasionally be misread. Check Congress.gov for the official record.
 
-## Companion bills
+## Companions
 
-When the House and Senate each hold a bill with the same text, either one can be the one the President signs. These are companion bills. A card for such a bill gets a "View companion bill" button. It opens the companion's progress line under the bill's own. Both lines curve into one shared President station drawn between them, so it is clear that only one of them will be signed.
+When the House and Senate each hold a bill with the same text, either one can be the one the President signs. These are companions. A card for such a bill gets a "View companion" button. It opens the companion's progress line under the bill's own, headed by its number and a link to Congress.gov like the bill itself. Both lines curve into one shared President station drawn between them, so it is clear that only one of them will be signed.
 
 The updater finds a bill's companion in this order:
 

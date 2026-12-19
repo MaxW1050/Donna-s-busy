@@ -206,11 +206,13 @@
     const t = b.twin;
     if (!t) return "";
     const id = "tw-" + b.id;
-    const label = "View companion bill (" + t.number + ": " + stageLabel(t.stage, t.origin, t.cleared) + ")";
+    const label = "View companion (" + t.number + ": " + stageLabel(t.stage, t.origin, t.cleared) + ")";
     return '<button type="button" class="twintoggle" aria-expanded="false" aria-controls="' + esc(id) + '" data-label="' + esc(label) + '">' + esc(label) + "</button>" +
       '<div class="twin" id="' + esc(id) + '" hidden>' +
-        '<div class="merge"></div>' + meter(t, false) +
-        '<p class="twincap"><a href="' + esc(t.congressUrl) + '" target="_blank" rel="noopener">' + esc(t.number) + "</a> \u00b7 " + (t.origin === "house" ? "House bill" : "Senate bill") + " \u00b7 companion</p>" +
+        '<div class="merge"></div>' +
+        /* the companion is named the way the bill is: its number in bold with a link to Congress.gov beside it, smaller */
+        '<div class="top twintop"><span class="num">' + esc(t.number) + '</span><a class="origin" href="' + esc(t.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(t.number) + ' on Congress.gov">' + (t.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
+        meter(t, false) +
       "</div>";
   }
 
@@ -352,14 +354,14 @@
     t.setAttribute("aria-expanded", open);
     $(t.getAttribute("aria-controls")).hidden = !open;
   });
-  /* "View companion bill" opens the companion's line under the bill's own; it is not remembered across searches */
+  /* "View companion" opens the companion's line under the bill's own; it is not remembered across searches */
   document.addEventListener("click", (e) => {
     const t = e.target.closest && e.target.closest(".twintoggle");
     if (!t) return;
     const open = t.getAttribute("aria-expanded") !== "true";
     const box = $(t.getAttribute("aria-controls"));
     t.setAttribute("aria-expanded", open);
-    t.textContent = open ? "Hide companion bill" : t.dataset.label;
+    t.textContent = open ? "Hide companion" : t.dataset.label;
     box.hidden = !open;
     if (open) layoutTwin(box);
   });

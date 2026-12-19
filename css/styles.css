@@ -113,7 +113,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .histtoggle, .twintoggle { display: flex; align-items: center; gap: 6px; margin: 18px 0 0; padding: 0; background: none; border: 0; cursor: pointer; font: 600 14px var(--font-ui); color: var(--law); }
 .histtoggle::before, .twintoggle::before { content: ""; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; transition: transform .15s; }
 .histtoggle[aria-expanded="true"]::before, .twintoggle[aria-expanded="true"]::before { transform: rotate(90deg); }
-/* A companion bill's line, opened under the card's own. The card's own line is left as it is. The companion's line runs
+/* A companion's line, opened under the card's own. The card's own line is left as it is. The companion's line runs
    to the same column as the President station, then a perpendicular line (drawn by layoutTwin in app.js) rises to that
    station, broken where the label "President" sits. The companion's own President station, label and hover area step
    aside: the card's are the ones both lines lead to. */
@@ -126,9 +126,10 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .mergesvg { position: absolute; left: 0; top: 0; overflow: visible; }
 .mergesvg path { fill: none; stroke: var(--track); stroke-width: 4; stroke-linecap: round; }
 .mergesvg path.on { stroke: var(--law); }
-.twincap { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-.twincap a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
-.twincap a:hover { color: var(--law); border-color: var(--law); }
+/* The companion's header mirrors the card's own (.top), set smaller */
+.twintop { margin-top: 12px; }
+.twintop .num { font-size: 16px; }
+.twintop .origin { font-size: 12px; }
 .hist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .hist li { font-size: 14px; }
 .now time, .hist time { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
