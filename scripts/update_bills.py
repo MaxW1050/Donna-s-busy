@@ -34,6 +34,8 @@ import twins
 ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
 OUT = ROOT / "data" / "bills.js"
+TWINS = ROOT / "data" / "twins.json"
+MAX_COMPARISONS_PER_RUN = 5  # new text comparisons per run; any more wait for the next run
 API = "https://api.congress.gov/v3"
 PREFIX = "window.TRACKER = "
 
@@ -396,7 +398,7 @@ def next_step(stage, presented, origin, other, cleared):
 
 
 # -------------------------------------------------------------- build a bill
-def build_bill(entry, old=None):
+def build_bill(entry, old=None, with_summary=True):
     congress, btype, number = entry["congress"], entry["type"].lower(), entry["number"]
     label, slug, default_origin = TYPES[btype]
     bill = fetch(f"bill/{congress}/{btype}/{number}")["bill"]
@@ -421,7 +423,7 @@ def build_bill(entry, old=None):
         "origin": origin.lower(),
         "title": entry.get("title") or bill.get("title", f"{label} {number}"),
         "summary": with_sponsor(
-            entry.get("summary") or (old or {}).get("summary") or summary_from_api(congress, btype, number),
+            entry.get("summary") or (old or {}).get("summary") or (summary_from_api(congress, btype, number) if with_summary else ""),
             sponsor_name(bill)),
         "stage": stage,
         "updated": last["date"] if last else latest.get("actionDate", ""),
@@ -444,6 +446,75 @@ def build_bill(entry, old=None):
         out["next"] = "Congress can override a veto with a two-thirds vote in both chambers."
         out["tips"]["law"] = f"President vetoed the bill, {nice_date(veto['date'])}."
     return out
+
+
+# ------------------------------------------------------------------ twin records
+def is_settled(b):
+    """Nothing more can change for a bill that has become law. A vetoed bill is not settled: Congress can override."""
+    return b["stage"] == "law"
+
+
+def slim_twin(b, how):
+    """The part of a built bill the page needs to draw its twin's progress line."""
+    keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "vetoed")
+    return {**{k: b[k] for k in keys if k in b}, "how": how}
+
+
+def attach_twins(watch, bills, cache, old_by_id, today):
+    """Give each bill its twin (bill["twin"]), searching for one only when none is known yet.
+
+    A bill that has become law is frozen: it keeps the twin it had and its id goes in cache["done"]. A failed
+    lookup keeps the previous twin."""
+    budget = [MAX_COMPARISONS_PER_RUN]
+    by_id = {b["id"]: b for b in bills}
+    for entry in watch:
+        bid = entry.get("id") or f"{entry['type']}{entry['number']}"
+        bill = by_id.get(bid)
+        if not bill:
+            continue
+        old = (old_by_id.get(bid) or {}).get("twin")
+        bill.pop("twin", None)
+        if bid in cache["done"]:
+            if old:
+                bill["twin"] = old
+            continue
+        try:
+            known = old and old.get("how") != "watchlist" and "identical" not in entry and re.fullmatch(r"([a-z]+)(\d+)", old["id"])
+            ref = {"type": known[1], "number": int(known[2]), "how": old["how"]} if known else find_twin(entry, cache, today, budget)
+            if ref:
+                tid = f"{ref['type']}{ref['number']}"
+                if old and old["id"] == tid and is_settled(old):
+                    bill["twin"] = old
+                else:
+                    twin = by_id.get(tid) or build_bill({"congress": entry["congress"], "type": ref["type"], "number": ref["number"]}, None, False)
+                    bill["twin"] = slim_twin(twin, ref["how"])
+            if is_settled(bill):
+                cache["done"].append(bid)
+        except Exception as err:  # keep what the bill had rather than lose its twin
+            print(f"::warning::{bid} twin lookup failed ({type(err).__name__}: {err}); keeping previous twin", file=sys.stderr)
+            if old:
+                bill["twin"] = old
+
+
+def prune_cache(cache, watch, bills):
+    """Forget scores for pairs where no tracked bill is still in play, and frozen ids that left the watchlist."""
+    ids = {e.get("id") or f"{e['type']}{e['number']}": f"{e['type']}{e['number']}" for e in watch}
+    live = {ids[b["id"]] for b in bills if b["id"] in ids and not is_settled(b)}
+    cache["pairs"] = {k: v for k, v in cache["pairs"].items() if live & set(k.split("|"))}
+    cache["done"] = sorted(set(cache["done"]) & set(ids))
+
+
+def load_twins():
+    try:
+        return json.loads(TWINS.read_text())
+    except (OSError, ValueError):
+        return {"pairs": {}, "done": []}
+
+
+def save_twins(cache):
+    text = json.dumps(cache, indent=2, sort_keys=True) + "\n"
+    if not TWINS.exists() or TWINS.read_text() != text:
+        TWINS.write_text(text)
 
 
 # --------------------------------------------------------------------- main
@@ -476,7 +547,7 @@ def main(argv):
             return bill, False
         except Exception as err:  # keep the old data rather than drop the bill
             print(f"::warning::{name} failed ({type(err).__name__}: {err}); keeping previous data", file=sys.stderr)
-            return old, True
+            return (dict(old) if old else None), True  # a copy, so attaching twins cannot hide a change from the comparison below
 
     # Bills are independent, so fetch them side by side. map() keeps watchlist order.
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -487,6 +558,11 @@ def main(argv):
     if watch and failures == len(watch):
         print("Every bill failed to update, so nothing was written.", file=sys.stderr)
         return 1
+
+    cache = load_twins()
+    attach_twins(watch, bills, cache, old_by_id, date.today().isoformat())
+    prune_cache(cache, watch, bills)
+    save_twins(cache)
 
     if bills == previous.get("bills"):
         print("No changes.")

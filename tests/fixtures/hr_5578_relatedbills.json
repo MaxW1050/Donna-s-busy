@@ -1,0 +1,19 @@
+{
+  "relatedBills": [
+    {
+      "congress": 119,
+      "type": "S",
+      "number": "4631",
+      "title": "Expanding Whistleblower Protections for Contractors Act of 2026",
+      "relationshipDetails": [
+        {
+          "identifiedBy": "CRS",
+          "type": "Related bill"
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "count": 1
+  }
+}
