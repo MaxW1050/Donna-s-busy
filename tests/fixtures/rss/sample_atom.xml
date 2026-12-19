@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Sample Atom</title>
+<entry><title>Committee advances Save Our Sequoias Act</title><updated>2026-12-18T09:30:00Z</updated></entry>
+<entry><title>Atom entry with a published date</title><published>2026-12-15T08:00:00-05:00</published></entry>
+</feed>

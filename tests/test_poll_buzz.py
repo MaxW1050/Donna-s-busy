@@ -1,7 +1,12 @@
 """Checks buzz matching against a saved GDELT response (no network needed)."""
+import contextlib
+import email.utils
+import io
 import json
 import sys
+import tempfile
 import unittest
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -32,248 +37,234 @@ class BuzzTests(unittest.TestCase):
         self.assertEqual(pb.short_title("Farm, Food, and National Security Act of 2026"), "Farm, Food, and National Security Act")
 
 
-if __name__ == "__main__":
-    unittest.main()
+FIX = HERE / "fixtures" / "rss"
 
 
-class RetryTests(unittest.TestCase):
-    def setUp(self):
-        import urllib.error, urllib.request
-        self.ue, self.ur = urllib.error, urllib.request
-        self.real_open, self.real_sleep = self.ur.urlopen, pb.time.sleep
-        self.sleeps = []
-        pb.time.sleep = self.sleeps.append
+class ParseFeedTests(unittest.TestCase):
+    TODAY = __import__("datetime").date(2026, 12, 19)
 
-    def tearDown(self):
-        self.ur.urlopen = self.real_open
-        pb.time.sleep = self.real_sleep
+    def parse(self, name):
+        return pb.parse_feed((FIX / name).read_bytes(), self.TODAY)
 
-    def fake(self, outcomes):
-        outcomes = list(outcomes)
-        ue = self.ue
+    def test_rss_items_titles_and_dates(self):
+        items = self.parse("sample_rss.xml")
+        self.assertEqual(items[0], {"title": "Senate passes Save Our Sequoias Act", "source": None, "date": "2026-12-18"})
+        self.assertEqual(items[1]["title"], "House votes on H.R. 4103 again")  # whitespace collapsed
+        self.assertEqual(items[1]["date"], "2026-12-17")
 
-        class Resp:
-            def __enter__(s): return s
-            def __exit__(s, *a): return False
-            def read(s): return b"ok"
+    def test_old_items_are_skipped(self):
+        titles = [i["title"] for i in self.parse("sample_rss.xml")]
+        self.assertNotIn("Old story about nothing", titles)
+        self.assertEqual(len(titles), 3)  # old and blank-title items are gone
 
-        def opener(req, timeout=0):
-            o = outcomes.pop(0)
-            if o == "ok":
-                return Resp()
-            code, hdrs = o if isinstance(o, tuple) else (o, {})
-            raise ue.HTTPError("u", code, "x", hdrs, None)
-        self.ur.urlopen = opener
+    def test_missing_or_garbage_date_is_today(self):
+        items = self.parse("sample_rss.xml")
+        self.assertEqual([i for i in items if i["title"] == "Undated story"][0]["date"], "2026-12-19")
+        garbage = b"<rss><channel><item><title>X story</title><pubDate>not a date</pubDate></item></channel></rss>"
+        self.assertEqual(pb.parse_feed(garbage, self.TODAY)[0]["date"], "2026-12-19")
 
-    def test_retries_a_429_then_succeeds(self):
-        self.fake([429, 429, "ok"])
-        self.assertEqual(pb.request(object()), b"ok")
-        self.assertEqual(self.sleeps, [15, 30])
+    def test_atom_entries(self):
+        items = self.parse("sample_atom.xml")
+        self.assertEqual([(i["title"], i["date"]) for i in items],
+                         [("Committee advances Save Our Sequoias Act", "2026-12-18"), ("Atom entry with a published date", "2026-12-15")])
 
-    def test_honours_retry_after_but_caps_it(self):
-        self.fake([(429, {"Retry-After": "7"}), (429, {"Retry-After": "9999"}), "ok"])
-        pb.request(object())
-        self.assertEqual(self.sleeps, [7, pb.MAX_RETRY_WAIT])
+    def test_google_news_source_is_stripped_from_title(self):
+        items = self.parse("sample_google_news.xml")
+        self.assertEqual(items[0], {"title": "Senate passes farm bill", "source": "Reuters", "date": "2026-12-18"})
+        self.assertEqual(items[1]["source"], None)
 
-    def test_gives_up_after_the_last_retry(self):
-        self.fake([429] * 4)
-        with self.assertRaises(pb.Blocked):
-            pb.request(object())
-        self.assertEqual(self.sleeps, [15, 30, 45])
+    def test_bad_xml_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            pb.parse_feed(b"<rss><channel>", self.TODAY)
 
-    def test_other_errors_are_not_retried(self):
-        self.fake([403])
-        with self.assertRaises(pb.Blocked):
-            pb.request(object())
-        self.assertEqual(self.sleeps, [])
+    def test_norm_ignores_case_and_punctuation(self):
+        self.assertEqual(pb.norm("Senate Passes Farm Bill!"), "senatepassesfarmbill")
 
 
-class ActiveBillsTests(unittest.TestCase):
-    TODAY = __import__("datetime").date(2026, 12, 18)
-
-    def bill(self, n):
-        return {"type": "hr", "number": n}
-
-    def stages(self, **by_id):
-        return {k: {"stage": s, "updated": u} for k, (s, u) in by_id.items()}
-
-    def ids(self, bills):
-        return [pb.bill_id(b) for b in bills]
-
-    def test_skips_law_older_than_seven_days(self):
-        st = self.stages(hr1=("law", "2026-12-10"))  # 8 days ago
-        self.assertEqual(pb.active_bills([self.bill(1)], st, self.TODAY), [])
-
-    def test_keeps_law_at_exactly_seven_days(self):
-        st = self.stages(hr1=("law", "2026-12-11"))  # exactly 7 days ago
-        self.assertEqual(self.ids(pb.active_bills([self.bill(1)], st, self.TODAY)), ["hr1"])
-
-    def test_keeps_non_law_whatever_the_age(self):
-        st = self.stages(hr1=("committee", "2025-01-03"))
-        self.assertEqual(self.ids(pb.active_bills([self.bill(1)], st, self.TODAY)), ["hr1"])
-
-    def test_orders_newest_first_unknown_last(self):
-        st = self.stages(hr1=("first", "2026-12-01"), hr2=("first", "2026-12-17"), hr4=("first", "2026-12-17"))
-        bills = [self.bill(n) for n in (1, 3, 2, 4)]  # hr3 has no stage entry
-        self.assertEqual(self.ids(pb.active_bills(bills, st, self.TODAY)), ["hr2", "hr4", "hr1", "hr3"])
-
-    def test_unknown_or_malformed_updated_is_active(self):
-        st = self.stages(hr1=("law", "garbage"))
-        got = pb.active_bills([self.bill(1), self.bill(2)], st, self.TODAY)  # hr2 is not in stages at all
-        self.assertEqual(self.ids(got), ["hr1", "hr2"])
-
-    def test_empty_stages_keeps_everything(self):
-        bills = [self.bill(n) for n in (5, 3, 9)]
-        self.assertEqual(self.ids(pb.active_bills(bills, {}, self.TODAY)), ["hr5", "hr3", "hr9"])
+SEQ = {"congress": 119, "type": "hr", "number": 4103, "title": "Save Our Sequoias Act of 2026", "aliases": ["Sequoia Bill"]}
+FARM = {"congress": 119, "type": "s", "number": 777, "title": "Bipartisan Farm Act of 2026"}
+ONE = {"congress": 119, "type": "hr", "number": 1, "title": "One Big Beautiful Bill Act"}
+TODAY = date(2026, 12, 19)
 
 
-class ReadStagesTests(unittest.TestCase):
-    def setUp(self):
-        import tempfile
-        self.tmp = Path(tempfile.mkdtemp())
-        self.real = ub.OUT
-        ub.OUT = self.tmp / "bills.js"
-
-    def tearDown(self):
-        ub.OUT = self.real
-
-    def test_reads_stage_and_updated_by_id(self):
-        ub.OUT.write_text('/* AUTO-GENERATED header */\nwindow.TRACKER = {"bills": [{"id": "hr1", "stage": "law", "updated": "2026-12-03", "title": "x"}]};\n')
-        self.assertEqual(pb.read_stages(), {"hr1": {"stage": "law", "updated": "2026-12-03"}})
-
-    def test_missing_file_is_empty(self):
-        self.assertEqual(pb.read_stages(), {})
-
-    def test_garbage_is_empty(self):
-        ub.OUT.write_text("window.TRACKER = {not json};")
-        self.assertEqual(pb.read_stages(), {})
+def item(title, source=None, day="2026-12-18"):
+    return {"title": title, "source": source, "date": day}
 
 
-def make_bill(n):
-    return {"congress": 119, "type": "hr", "number": n, "title": "Bill Number %d Act of 2026" % n}
+class HitsTests(unittest.TestCase):
+    def test_title_alias_and_number_match(self):
+        items = [item("Senate passes Save Our Sequoias Act"), item("Fans love the Sequoia Bill"), item("H.R. 4103 explained"), item("Unrelated story")]
+        hits = pb.hits_from(items, "Roll Call", [SEQ])
+        self.assertEqual([h["title"] for h in hits], ["Senate passes Save Our Sequoias Act", "Fans love the Sequoia Bill", "H.R. 4103 explained"])
+        self.assertEqual(hits[0], {"bill": "hr4103", "title": "Senate passes Save Our Sequoias Act", "source": "Roll Call", "date": "2026-12-18"})
+
+    def test_low_number_alone_does_not_match(self):
+        self.assertEqual(pb.hits_from([item("H.R. 1 vote today")], "Roll Call", [ONE]), [])
+
+    def test_item_source_overrides_feed_name(self):
+        hits = pb.hits_from([item("Senate passes Save Our Sequoias Act", source="Reuters")], "Google News", [SEQ])
+        self.assertEqual(hits[0]["source"], "Reuters")
+
+    def test_one_item_can_hit_two_bills(self):
+        hits = pb.hits_from([item("Save Our Sequoias Act and Bipartisan Farm Act head to the floor")], "The Hill", [SEQ, FARM])
+        self.assertEqual(sorted(h["bill"] for h in hits), ["hr4103", "s777"])
 
 
-class CollectTests(unittest.TestCase):
-    """collect() with fetch replaced: bill n gets n fresh headlines unless it is listed in `blocked`."""
+def hit(bill, title, source="Roll Call", day="2026-12-18"):
+    return {"bill": bill, "title": title, "source": source, "date": day}
 
-    def setUp(self):
-        self.real_fetch, self.real_sleep = pb.fetch, pb.time.sleep
-        self.sleeps, self.fetched, self.blocked = [], [], set()
-        pb.time.sleep = self.sleeps.append
 
-        def fake(b, offline):
-            self.fetched.append(b["number"])
-            if b["number"] in self.blocked:
-                raise pb.Blocked("GDELT returned HTTP 429")
-            return [{"title": "Bill Number %d Act: story %d" % (b["number"], i)} for i in range(b["number"])]
-        pb.fetch = fake
+class LibraryTests(unittest.TestCase):
+    def test_adds_new_hits(self):
+        lib = pb.update_library([], [hit("hr4103", "Story A")], [SEQ], TODAY)
+        self.assertEqual(lib, [hit("hr4103", "Story A")])
 
-    def tearDown(self):
-        pb.fetch, pb.time.sleep = self.real_fetch, self.real_sleep
+    def test_same_title_from_two_sources_counts_once(self):
+        lib = pb.update_library([hit("hr4103", "Senate passes it!")], [hit("hr4103", "senate passes it", source="Reuters")], [SEQ], TODAY)
+        self.assertEqual(len(lib), 1)
+        self.assertEqual(lib[0]["source"], "Roll Call")  # the first one stays
 
-    def test_fresh_counts_for_active_zero_for_skipped(self):
-        bills = [make_bill(n) for n in (1, 2, 3)]
-        counts, stale = pb.collect(bills, [bills[0], bills[2]], {"hr2": 99}, None)
-        self.assertEqual(counts, {"hr1": 1, "hr2": 0, "hr3": 3})
-        self.assertEqual(stale, [])
+    def test_same_title_for_two_bills_is_two_hits(self):
+        lib = pb.update_library([], [hit("hr4103", "Both bills"), hit("s777", "Both bills")], [SEQ, FARM], TODAY)
+        self.assertEqual(len(lib), 2)
 
-    def test_blocked_midway_keeps_previous_counts(self):
-        bills = [make_bill(n) for n in (1, 2, 3)]
-        self.blocked = {2}
-        counts, stale = pb.collect(bills, bills, {"hr2": 7, "hr3": 5}, None)
-        self.assertEqual(counts, {"hr1": 1, "hr2": 7, "hr3": 5})
-        self.assertEqual(stale, ["hr2", "hr3"])
-        self.assertEqual(self.fetched, [1, 2])  # no third request after GDELT said no
+    def test_drops_hits_older_than_seven_days(self):
+        old = hit("hr4103", "Eight days", day="2026-12-11")
+        edge = hit("hr4103", "Seven days", day="2026-12-12")
+        self.assertEqual(pb.update_library([old, edge], [], [SEQ], TODAY), [edge])
 
-    def test_blocked_first_request_everything_stale(self):
-        bills = [make_bill(n) for n in (1, 2)]
-        self.blocked = {1}
-        counts, stale = pb.collect(bills, bills, {"hr1": 4, "hr2": 6}, None)
-        self.assertEqual(counts, {"hr1": 4, "hr2": 6})
-        self.assertEqual(stale, ["hr1", "hr2"])
+    def test_drops_hits_for_bills_not_on_watchlist(self):
+        lib = pb.update_library([hit("hr999", "Gone bill"), hit("hr4103", "Kept")], [], [SEQ], TODAY)
+        self.assertEqual([h["bill"] for h in lib], ["hr4103"])
 
-    def test_missing_previous_defaults_to_zero(self):
-        bills = [make_bill(n) for n in (1, 2)]
-        self.blocked = {2}
-        counts, stale = pb.collect(bills, bills, {}, None)
-        self.assertEqual(counts, {"hr1": 1, "hr2": 0})
+    def test_counts_from_zero_for_quiet_bills(self):
+        lib = [hit("hr4103", "A"), hit("hr4103", "B")]
+        self.assertEqual(pb.counts_from(lib, [SEQ, FARM]), {"hr4103": 2, "s777": 0})
 
-    def test_ignores_previous_counts_for_bills_not_in_watchlist(self):
-        bills = [make_bill(1)]
-        counts, _ = pb.collect(bills, bills, {"hr1": 1, "hr77": 50}, None)
-        self.assertEqual(counts, {"hr1": 1})
 
-    def test_pauses_between_live_requests_only(self):
-        bills = [make_bill(1), make_bill(2)]
-        pb.collect(bills, bills, {}, None)
-        self.assertEqual(self.sleeps, [pb.PAUSE])
-        self.sleeps.clear()
-        pb.collect(bills, bills, {}, "some/dir")
-        self.assertEqual(self.sleeps, [])
-
-    def test_stops_when_time_budget_is_spent(self):
-        clock = [0]
-        real = pb.time.monotonic
-        pb.time.monotonic = lambda: clock[0]
-        self.addCleanup(setattr, pb.time, "monotonic", real)
-        inner = pb.fetch
-
-        def slow(b, offline):  # each request "takes" just over half the budget
-            clock[0] += pb.BUDGET_SECONDS // 2 + 1
-            return inner(b, offline)
-        pb.fetch = slow
-        bills = [make_bill(n) for n in (1, 2, 3, 4)]
-        counts, stale = pb.collect(bills, bills, {"hr3": 5, "hr4": 6}, None)
-        self.assertEqual(counts, {"hr1": 1, "hr2": 2, "hr3": 5, "hr4": 6})
-        self.assertEqual(stale, ["hr3", "hr4"])
-        self.assertEqual(self.fetched, [1, 2])  # hr3 was never requested
-
-    def test_budget_leaves_room_before_the_job_timeout(self):
-        self.assertLessEqual(pb.BUDGET_SECONDS, 15 * 60)  # poll-buzz.yml allows 25 min; one bill's retries can take ~8 more
-
-    def test_pause_is_twenty_seconds(self):
-        self.assertEqual(pb.PAUSE, 20)
+def rss(*titles, source=None, when=None):
+    when = when or datetime.now(timezone.utc)
+    stamp = email.utils.format_datetime(when)
+    src = '<source url="https://x.example">%s</source>' % source if source else ""
+    body = "".join("<item><title>%s</title><pubDate>%s</pubDate>%s</item>" % (t, stamp, src) for t in titles)
+    return ("<rss><channel>%s</channel></rss>" % body).encode()
 
 
 class MainTests(unittest.TestCase):
     def setUp(self):
-        import tempfile
         self.tmp = Path(tempfile.mkdtemp())
-        self.saved = (pb.WATCHLIST, ub.OUT, pb.OUT, pb.fetch, pb.time.sleep)
-        pb.WATCHLIST, ub.OUT, pb.OUT = self.tmp / "watchlist.json", self.tmp / "bills.js", self.tmp / "buzz.js"  # no bills.js: all active
-        pb.WATCHLIST.write_text(json.dumps({"bills": [make_bill(n) for n in (1, 2, 3)]}))
+        self.saved = (pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS, pb.time.sleep)
+        pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS = (self.tmp / n for n in ("watchlist.json", "buzz.js", "headlines.json", "feeds.json"))
+        pb.WATCHLIST.write_text(json.dumps({"bills": [SEQ, FARM]}))
+        pb.FEEDS.write_text(json.dumps({"feeds": [{"name": "Roll Call", "url": "https://a.example/rss"},
+                                                  {"name": "Reuters", "url": "https://b.example/rss"},
+                                                  {"name": "The Hill", "url": "https://c.example/rss"}]}))
+        self.feeds = self.tmp / "xml"
+        self.feeds.mkdir()
         pb.time.sleep = lambda s: None
-        self.blocked = set()
-
-        def fake(b, offline):
-            if b["number"] in self.blocked:
-                raise pb.Blocked("GDELT returned HTTP 429")
-            return [{"title": "Bill Number %d Act: story %d" % (b["number"], i)} for i in range(b["number"])]
-        pb.fetch = fake
 
     def tearDown(self):
-        pb.WATCHLIST, ub.OUT, pb.OUT, pb.fetch, pb.time.sleep = self.saved
+        pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS, pb.time.sleep = self.saved
 
-    def written(self):
-        return json.loads(pb.OUT.read_text()[len(pb.PREFIX):].rsplit(";", 1)[0])
+    def put(self, name, data):
+        (self.feeds / (name + ".xml")).write_bytes(data)
 
-    def test_partial_run_exits_0_and_writes_merged_counts(self):
-        pb.OUT.write_text(pb.PREFIX + json.dumps({"window": "7d", "counts": {"hr1": 0, "hr2": 8, "hr3": 9}}) + ";\n")
-        self.blocked = {2}
-        self.assertEqual(pb.main([]), 0)
-        self.assertEqual(self.written()["counts"], {"hr1": 1, "hr2": 8, "hr3": 9})
+    def run_main(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = pb.main(["--offline", str(self.feeds)])
+        return code, out.getvalue()
 
-    def test_no_fresh_data_exits_1_and_leaves_file_untouched(self):
-        self.blocked = {1}
-        self.assertEqual(pb.main([]), 1)
+    def counts(self):
+        return json.loads(pb.OUT.read_text()[len(pb.PREFIX):].rsplit(";", 1)[0])["counts"]
+
+    def test_counts_written_from_feeds(self):
+        self.put("roll_call", rss("Senate passes Save Our Sequoias Act", "Fans love the Sequoia Bill"))
+        self.put("the_hill", rss("Bipartisan Farm Act stalls"))
+        self.put("reuters", rss("Nothing relevant here"))
+        code, log = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertEqual(self.counts(), {"hr4103": 2, "s777": 1})
+        self.assertEqual(len(json.loads(pb.LIBRARY.read_text())["hits"]), 3)
+        self.assertIn("Roll Call: ok, 2 item(s), 2 match(es)", log)
+
+    def test_one_feed_missing_others_stand_exit_0(self):
+        self.put("roll_call", rss("Senate passes Save Our Sequoias Act"))
+        code, log = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertIn("Reuters: FAILED", log)
+        self.assertEqual(self.counts(), {"hr4103": 1, "s777": 0})
+
+    def test_all_feeds_missing_exit_1_and_nothing_written(self):
+        code, log = self.run_main()
+        self.assertEqual(code, 1)
         self.assertFalse(pb.OUT.exists())
-        old = pb.PREFIX + json.dumps({"window": "7d", "counts": {"hr1": 5}}) + ";\n"
-        pb.OUT.write_text(old)
-        self.assertEqual(pb.main([]), 1)
-        self.assertEqual(pb.OUT.read_text(), old)
+        self.assertFalse(pb.LIBRARY.exists())
 
-    def test_unchanged_counts_do_not_rewrite(self):
-        self.assertEqual(pb.main([]), 0)
-        first = pb.OUT.read_text()
-        self.assertEqual(pb.main([]), 0)
-        self.assertEqual(pb.OUT.read_text(), first)
+    def test_later_run_keeps_earlier_hits_and_unchanged_run_rewrites_nothing(self):
+        self.put("roll_call", rss("Senate passes Save Our Sequoias Act"))
+        self.run_main()
+        self.put("roll_call", rss("Save Our Sequoias Act hearing set"))
+        self.run_main()
+        self.assertEqual(self.counts(), {"hr4103": 2, "s777": 0})
+        before = (pb.OUT.read_text(), pb.LIBRARY.read_text())
+        code, log = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertEqual((pb.OUT.read_text(), pb.LIBRARY.read_text()), before)
+
+    def test_corrupt_library_starts_empty(self):
+        pb.LIBRARY.write_text("{nope")
+        self.put("roll_call", rss("Senate passes Save Our Sequoias Act"))
+        code, _ = self.run_main()
+        self.assertEqual(code, 0)
+        self.assertEqual(len(json.loads(pb.LIBRARY.read_text())["hits"]), 1)
+
+    def test_missing_feeds_file_exit_1_with_message(self):
+        pb.FEEDS.unlink()
+        code, log = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn("feeds", log.lower())
+
+    def test_syndicated_copy_counts_once(self):
+        self.put("reuters", rss("Senate passes Save Our Sequoias Act - Reuters", source="Reuters"))
+        self.put("roll_call", rss("Senate passes Save Our Sequoias Act"))
+        self.run_main()
+        self.assertEqual(self.counts()["hr4103"], 1)
+
+
+
+class FeedsFileTests(unittest.TestCase):
+    def test_real_feeds_file_is_valid(self):
+        feeds = json.loads((HERE.parent / "data" / "feeds.json").read_text())["feeds"]
+        names = [f["name"] for f in feeds]
+        self.assertGreaterEqual(len(feeds), 8)
+        self.assertEqual(len(names), len(set(names)))
+        self.assertTrue(all(f["name"] and f["url"].startswith("https://") for f in feeds))
+        self.assertIn("Associated Press", names)
+        self.assertIn("Reuters", names)
+
+
+class FixPassTests(unittest.TestCase):
+    def test_dropped_connection_mid_download_is_a_feed_error_not_a_crash(self):
+        import http.client
+        import urllib.request
+
+        class Resp:
+            def __enter__(s): return s
+            def __exit__(s, *a): return False
+            def read(s): raise http.client.IncompleteRead(b"partial")
+        real = urllib.request.urlopen
+        urllib.request.urlopen = lambda req, timeout=0: Resp()
+        self.addCleanup(setattr, urllib.request, "urlopen", real)
+        with self.assertRaises(pb.FeedError):
+            pb.fetch_feed({"name": "X", "url": "https://x.example/rss"}, None)
+
+    def test_media_title_does_not_replace_the_headline(self):
+        xml = (b'<rss xmlns:media="http://search.yahoo.com/mrss/"><channel><item><title>Real headline</title>'
+               b'<media:title>Photo caption</media:title><pubDate>Fri, 18 Dec 2026 14:00:00 GMT</pubDate></item></channel></rss>')
+        self.assertEqual(pb.parse_feed(xml, date(2026, 12, 19))[0]["title"], "Real headline")
+
+    def test_first_title_wins_and_rdf_items_still_parse(self):
+        xml = (b'<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/">'
+               b'<item><title>First</title><title>Second</title></item></rdf:RDF>')
+        self.assertEqual([i["title"] for i in pb.parse_feed(xml, date(2026, 12, 19))], ["First"])
