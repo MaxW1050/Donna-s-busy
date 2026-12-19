@@ -117,19 +117,19 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
    to the same column as the President station, then a perpendicular line (drawn by layoutTwin in app.js) rises to that
    station, broken where the label "President" sits. The companion's own President station, label and hover area step
    aside: the card's are the ones both lines lead to. */
-.twintoggle { margin-top: 14px; }
+/* One row: the toggle, then the companion's name set like the card's own header (.top), smaller */
+.twinhead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 14px; max-width: calc(90% - 12px); }  /* wraps before it reaches the line that rises to the President station */
+.twinhead .twintoggle { margin: 0; }
+.twintop .num { font-size: 16px; }
+.twintop .origin { font-size: 12px; }
 .twin { position: relative; }
-.twin .meter { margin-top: 6px; }
+.twin .meter { margin-top: 8px; }
 .twin .track > .node:last-of-type { display: none; }
 .twin .scale span:last-child, .twin .hit:nth-child(5) { visibility: hidden; }
 .merge { position: absolute; left: 0; right: 0; pointer-events: none; }
 .mergesvg { position: absolute; left: 0; top: 0; overflow: visible; }
 .mergesvg path { fill: none; stroke: var(--track); stroke-width: 4; stroke-linecap: round; }
 .mergesvg path.on { stroke: var(--law); }
-/* The companion's header mirrors the card's own (.top), set smaller */
-.twintop { margin-top: 12px; }
-.twintop .num { font-size: 16px; }
-.twintop .origin { font-size: 12px; }
 .hist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .hist li { font-size: 14px; }
 .now time, .hist time { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }

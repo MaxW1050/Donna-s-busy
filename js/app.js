@@ -199,21 +199,20 @@
       '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>";
   }
 
-  /* The button that opens a bill's companion, and the companion's line under the bill's own. The bill's own line stays
-     as it is. The companion's line runs right to the same column as the President station, then a perpendicular line
-     rises to that station, broken where the label "President" sits (see layoutTwin). */
+  /* A bill's companion: one row under the bill's line with the toggle and the companion's name, written the way the
+     bill's own header is (number in bold, link to Congress.gov beside it, smaller). The toggle opens the companion's line
+     under that row. The bill's own line stays as it is. The companion's line runs right to the same column as the
+     President station, then a perpendicular line rises to that station, broken where the label "President" sits
+     (see layoutTwin). */
   function twinBlock(b) {
     const t = b.twin;
     if (!t) return "";
     const id = "tw-" + b.id;
-    const label = "View companion (" + t.number + ": " + stageLabel(t.stage, t.origin, t.cleared) + ")";
-    return '<button type="button" class="twintoggle" aria-expanded="false" aria-controls="' + esc(id) + '" data-label="' + esc(label) + '">' + esc(label) + "</button>" +
-      '<div class="twin" id="' + esc(id) + '" hidden>' +
-        '<div class="merge"></div>' +
-        /* the companion is named the way the bill is: its number in bold with a link to Congress.gov beside it, smaller */
+    return '<div class="twinhead">' +
+        '<button type="button" class="twintoggle" aria-expanded="false" aria-controls="' + esc(id) + '">View companion</button>' +
         '<div class="top twintop"><span class="num">' + esc(t.number) + '</span><a class="origin" href="' + esc(t.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(t.number) + ' on Congress.gov">' + (t.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
-        meter(t, false) +
-      "</div>";
+      "</div>" +
+      '<div class="twin" id="' + esc(id) + '" hidden><div class="merge"></div>' + meter(t, false) + "</div>";
   }
 
   /* Draw the perpendicular line from the companion's line up to the bill's President station, leaving a gap around
@@ -361,7 +360,7 @@
     const open = t.getAttribute("aria-expanded") !== "true";
     const box = $(t.getAttribute("aria-controls"));
     t.setAttribute("aria-expanded", open);
-    t.textContent = open ? "Hide companion" : t.dataset.label;
+    t.textContent = open ? "Hide companion" : "View companion";
     box.hidden = !open;
     if (open) layoutTwin(box);
   });
