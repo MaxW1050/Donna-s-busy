@@ -23,6 +23,7 @@ Usage:
   python3 scripts/poll_buzz.py                 # live
   python3 scripts/poll_buzz.py --offline DIR   # read DIR/gdelt_<billid>.json instead of calling GDELT
 """
+import email.utils
 import json
 import re
 import sys
@@ -30,6 +31,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -47,6 +49,7 @@ PAUSE = 20  # seconds between requests; GDELT asks for 5 but throttles shared ru
 MAX_RETRY_WAIT = 120  # never sit longer than this on one Retry-After
 RETRY_WAITS = (15, 30, 45)  # seconds to wait before each retry after a 429 or a 5xx; GDELT throttles unpredictably per IP
 WINDOW = "7d"
+FEED_DAYS = 7  # headlines older than this are ignored
 BUDGET_SECONDS = 15 * 60  # stop starting new requests after this; one bill's retries can add ~8 min, and the job is killed at 25
 ACTIVE_DAYS = 7  # a bill that became law longer ago than this is no longer polled
 MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title or alias match
@@ -96,6 +99,53 @@ def active_bills(bills, stages, today):
         dated.append((updated, b))
     dated.sort(key=lambda x: x[0], reverse=True)  # stable: ties keep watchlist order
     return [b for _, b in dated] + undated
+
+
+def norm(title):
+    """A headline reduced to lower-case letters and digits, so copies that differ in punctuation or case compare equal."""
+    return re.sub(r"\W+", "", title.lower())
+
+
+def _feed_date(text, today):
+    """'YYYY-MM-DD' for an RSS (RFC 822) or Atom (ISO 8601) timestamp; today if it is missing or unreadable."""
+    text = (text or "").strip()
+    try:
+        when = email.utils.parsedate_to_datetime(text)
+    except (TypeError, ValueError, IndexError):
+        try:
+            when = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        except ValueError:
+            return today.isoformat()
+    if when.tzinfo:
+        when = when.astimezone(timezone.utc)
+    return when.date().isoformat()
+
+
+def parse_feed(xml, today):
+    """[{"title", "source", "date"}] for the items of an RSS 2.0 or Atom feed from the last FEED_DAYS days.
+
+    A Google News style <source> element names the outlet, and a trailing " - <outlet>" is stripped from the title.
+    Raises ValueError if the XML does not parse."""
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError as e:
+        raise ValueError("not valid XML: %s" % e)
+    items = []
+    for node in root.iter():
+        if node.tag.rsplit("}", 1)[-1] not in ("item", "entry"):
+            continue
+        field = {c.tag.rsplit("}", 1)[-1]: (c.text or "") for c in node}
+        title = re.sub(r"\s+", " ", field.get("title", "")).strip()
+        source = field.get("source", "").strip() or None
+        if source and title.endswith(" - " + source):
+            title = title[: -len(" - " + source)].rstrip()
+        if not title:
+            continue
+        day = _feed_date(field.get("pubDate") or field.get("updated") or field.get("published"), today)
+        if (today - date.fromisoformat(day)).days > FEED_DAYS:
+            continue
+        items.append({"title": title, "source": source, "date": day})
+    return items
 
 
 def label(b):

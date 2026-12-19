@@ -277,3 +277,47 @@ class MainTests(unittest.TestCase):
         first = pb.OUT.read_text()
         self.assertEqual(pb.main([]), 0)
         self.assertEqual(pb.OUT.read_text(), first)
+
+
+FIX = HERE / "fixtures" / "rss"
+
+
+class ParseFeedTests(unittest.TestCase):
+    TODAY = __import__("datetime").date(2026, 12, 19)
+
+    def parse(self, name):
+        return pb.parse_feed((FIX / name).read_bytes(), self.TODAY)
+
+    def test_rss_items_titles_and_dates(self):
+        items = self.parse("sample_rss.xml")
+        self.assertEqual(items[0], {"title": "Senate passes Save Our Sequoias Act", "source": None, "date": "2026-12-18"})
+        self.assertEqual(items[1]["title"], "House votes on H.R. 4103 again")  # whitespace collapsed
+        self.assertEqual(items[1]["date"], "2026-12-17")
+
+    def test_old_items_are_skipped(self):
+        titles = [i["title"] for i in self.parse("sample_rss.xml")]
+        self.assertNotIn("Old story about nothing", titles)
+        self.assertEqual(len(titles), 3)  # old and blank-title items are gone
+
+    def test_missing_or_garbage_date_is_today(self):
+        items = self.parse("sample_rss.xml")
+        self.assertEqual([i for i in items if i["title"] == "Undated story"][0]["date"], "2026-12-19")
+        garbage = b"<rss><channel><item><title>X story</title><pubDate>not a date</pubDate></item></channel></rss>"
+        self.assertEqual(pb.parse_feed(garbage, self.TODAY)[0]["date"], "2026-12-19")
+
+    def test_atom_entries(self):
+        items = self.parse("sample_atom.xml")
+        self.assertEqual([(i["title"], i["date"]) for i in items],
+                         [("Committee advances Save Our Sequoias Act", "2026-12-18"), ("Atom entry with a published date", "2026-12-15")])
+
+    def test_google_news_source_is_stripped_from_title(self):
+        items = self.parse("sample_google_news.xml")
+        self.assertEqual(items[0], {"title": "Senate passes farm bill", "source": "Reuters", "date": "2026-12-18"})
+        self.assertEqual(items[1]["source"], None)
+
+    def test_bad_xml_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            pb.parse_feed(b"<rss><channel>", self.TODAY)
+
+    def test_norm_ignores_case_and_punctuation(self):
+        self.assertEqual(pb.norm("Senate Passes Farm Bill!"), "senatepassesfarmbill")
