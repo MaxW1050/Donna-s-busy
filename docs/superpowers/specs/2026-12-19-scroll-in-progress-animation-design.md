@@ -45,3 +45,5 @@ purple up to the bill's stage, and a halo marks where it lands. After that, ever
 - Timing: the halo is purple and grows at full strength to its largest size (about 0.8s after it fires). From that peak it
   fades, and at the same moment the halo ring, the line, the reached stations and a final-no station's ring all blend to the
   outcome color together, while the line swells.
+- Halo size: the big halo's rings grow to about 2.95x and 2.14x the station (a third smaller than the first pass: 4.4x and 3.2x).
+- Smoothness: no pause at the halo's peak. The halo is one 1.5s motion that keeps growing and fading; the color blend and the line's swell run 0.9s (eased) from the peak, so the ring is still visible, mid-fade, while it changes color.

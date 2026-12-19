@@ -104,21 +104,21 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .meter.play .spark { display: block; animation: spark var(--dur) linear backwards; }
 .meter.play .node.done { animation: light .5s cubic-bezier(.2,.7,.2,1) calc(var(--dur) * var(--at)) backwards; }
 .meter.play .node.wait, .meter.play .node.stop { animation: land .7s cubic-bezier(.2,.7,.2,1) calc(var(--dur) * var(--at)) backwards; }
-.meter.play .node.wait::before, .meter.play .node.stop::before { animation: burst 1.3s linear calc(var(--dur) * var(--at)), radiate 4.8s ease-out calc(var(--dur) * var(--at) + 1.6s) infinite; }
-.meter.play .node.wait::after, .meter.play .node.stop::after { animation: burst2 1.3s linear calc(var(--dur) * var(--at) + .12s), radiate 4.8s ease-out calc(var(--dur) * var(--at) + 4s) infinite; }  /* the idle rings stay half a cycle apart */
+.meter.play .node.wait::before, .meter.play .node.stop::before { animation: burst 1.5s linear calc(var(--dur) * var(--at)), radiate 4.8s ease-out calc(var(--dur) * var(--at) + 1.6s) infinite; }
+.meter.play .node.wait::after, .meter.play .node.stop::after { animation: burst2 1.5s linear calc(var(--dur) * var(--at) + .12s), radiate 4.8s ease-out calc(var(--dur) * var(--at) + 4s) infinite; }  /* the idle rings stay half a cycle apart */
 .meter.play .pop { transition: opacity .4s ease, transform .4s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--dur) + .3s); }
 .meter.play .scale span.done { transition: color .3s; transition-delay: calc(var(--dur) * var(--at)); }
 @keyframes spark { 0% { left: calc(100% / 10); opacity: 1; } 80% { opacity: 1; } 100% { left: var(--end); opacity: 0; } }
 @keyframes light { from { background: var(--surface); border-color: var(--track); transform: scale(1); } 40% { background: var(--tone); border-color: #d4c5ff; transform: scale(1.55); } }
 @keyframes land { from { background: var(--surface); border-color: var(--track); transform: scale(1); } 35% { background: var(--bg); border-color: var(--ring); transform: scale(1.7); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ring) 35%, transparent), 0 0 18px var(--ring); } to { box-shadow: 0 0 0 0 transparent; } }
-/* The big halo: it grows to full size at full strength (the first 62%, about 0.8s), and from that peak it fades. The line's
-   color shift (--shift) starts at the peak, so the ring and the line change color together. */
+/* The big halo: one continuous motion over 1.5s. It grows quickly to nearly full size by 0.8s (the line's color shift starts
+   there) and keeps drifting out while it fades, so there is no pause at the peak. Ring and line change color together. */
 @keyframes burst { 0% { transform: scale(1); opacity: .85; box-shadow: 0 0 14px var(--ring); animation-timing-function: cubic-bezier(.12,.75,.2,1); }
-  62% { transform: scale(4.4); opacity: .85; box-shadow: 0 0 8px var(--ring); animation-timing-function: ease-in; }
-  100% { transform: scale(4.4); opacity: 0; box-shadow: 0 0 0 transparent; } }
-@keyframes burst2 { 0% { transform: scale(1); opacity: .6; animation-timing-function: cubic-bezier(.12,.75,.2,1); }
-  62% { transform: scale(3.2); opacity: .6; animation-timing-function: ease-in; }
-  100% { transform: scale(3.2); opacity: 0; } }
+  53% { transform: scale(2.95); opacity: .5; box-shadow: 0 0 8px var(--ring); animation-timing-function: cubic-bezier(.25,.5,.4,1); }
+  100% { transform: scale(3.25); opacity: 0; box-shadow: 0 0 0 transparent; } }
+@keyframes burst2 { 0% { transform: scale(1); opacity: .55; animation-timing-function: cubic-bezier(.12,.75,.2,1); }
+  53% { transform: scale(2.14); opacity: .3; animation-timing-function: cubic-bezier(.25,.5,.4,1); }
+  100% { transform: scale(2.35); opacity: 0; } }
 
 /* The line's color is --tone: purple while a bill is in progress, green once it is law, red once it has finally failed.
    When a line plays in, it runs purple, and after the halo peaks the whole line shifts to its outcome color while it
@@ -127,15 +127,15 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .meter { --tone: var(--law); --shift: calc(var(--dur) + .8s); }
 .meter.ok { --tone: var(--ok); }
 .meter.bad { --tone: var(--bad); }
-.meter.play.ok, .meter.play.bad { animation: tone .4s ease-in-out var(--shift) backwards; }
-.meter.play.ok .fill, .meter.play.bad .fill { animation: grow var(--dur) linear backwards, swell .6s cubic-bezier(.3,.7,.3,1) var(--shift); }
+.meter.play.ok, .meter.play.bad { animation: tone .9s ease-in-out var(--shift) backwards; }
+.meter.play.ok .fill, .meter.play.bad .fill { animation: grow var(--dur) linear backwards, swell .9s ease-in-out var(--shift); }
 @keyframes tone { from { --tone: var(--law); } }
-@keyframes swell { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(1.6); filter: drop-shadow(0 0 4px var(--tone)); } }
+@keyframes swell { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(1.6); box-shadow: 0 0 8px 1px var(--tone); } }
 /* A signed bill has no waiting station, so its President station gets the halo, in green */
 .node.fin { --ring: var(--tone); }  /* green once the line has shifted */
 .node.fin::before, .node.fin::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0; }
-.meter.play .node.fin::before { animation: burst 1.3s linear var(--dur); }
-.meter.play .node.fin::after { animation: burst2 1.3s linear calc(var(--dur) + .12s); }
+.meter.play .node.fin::before { animation: burst 1.5s linear var(--dur); }
+.meter.play .node.fin::after { animation: burst2 1.5s linear calc(var(--dur) + .12s); }
 .scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 6px; }
 .scale span { text-align: center; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--muted); }
 .scale span.done { color: var(--ink); }
