@@ -61,7 +61,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 0; padding: 12px 0 14px; border-top: 2px solid var(--ink); }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .num { font: 700 24px/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
-.origin { font-size: 13px; font-weight: 600; }
+.origin { font-size: 13px; font-weight: 600; line-height: 1; }  /* tight, so its underline hugs the letters like the numbers' */
 .card h2 { font: 700 clamp(22px, 3.4vw, 28px)/1.18 var(--font-display); letter-spacing: -.01em; }
 .sum { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 
