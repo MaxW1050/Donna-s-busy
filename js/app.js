@@ -217,6 +217,17 @@
       '<div class="twin" id="' + esc(id) + '" hidden><div class="merge"></div>' + meter(t, false) + "</div>";
   }
 
+  /* The companion row lines up with the "Introduced" label of the bill's own line above it, which is centred under
+     the first station, so how far in it sits depends on the font and the width. Measured, like layoutTwin. */
+  function alignTwinHeads() {
+    document.querySelectorAll(".twinhead").forEach((row) => {
+      const text = document.createRange();
+      text.selectNodeContents(row.closest(".card").querySelector(".main > .meter .scale span:first-child"));
+      row.style.setProperty("--align", "0px");
+      row.style.setProperty("--align", Math.max(0, text.getBoundingClientRect().left - row.getBoundingClientRect().left) + "px");
+    });
+  }
+
   /* Draw the perpendicular line from the companion's line up to the bill's President station, leaving a gap around
      the bill's own "President" label. Needs the companion on screen, so it runs when the companion opens and again
      when the window or fonts change the layout. Positions are measured, not assumed. */
@@ -290,6 +301,7 @@
       pctOf(b) - pctOf(a));
     $("list").innerHTML = rows.length ? rows.map(card).join("") : '<li class="empty">No bills match that search.</li>';
     document.querySelectorAll(".pop").forEach(fit);
+    alignTwinHeads();
     firstPaint = false;
   }
 
@@ -398,7 +410,7 @@
     fitPill($("q"), $("q").placeholder, 24);
     fitPill($("sort"), $("sort").selectedOptions[0].text, 8);  // the option shown, not the longest one
   };
-  const refit = () => { document.querySelectorAll(".pop").forEach(fit); document.querySelectorAll(".twin:not([hidden])").forEach(layoutTwin); fitPills(); };  // text widths change once the web font loads
+  const refit = () => { document.querySelectorAll(".pop").forEach(fit); alignTwinHeads(); document.querySelectorAll(".twin:not([hidden])").forEach(layoutTwin); fitPills(); };  // text widths change once the web font loads
   fitPills();
   window.addEventListener("resize", refit);
   $("sort").addEventListener("change", fitPills);
