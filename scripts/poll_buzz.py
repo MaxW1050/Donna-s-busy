@@ -20,6 +20,7 @@ Usage:
   python3 scripts/poll_buzz.py --offline DIR   # read DIR/<feed name, lower-case, underscores>.xml instead of the web
 """
 import email.utils
+import http.client
 import json
 import re
 import sys
@@ -44,6 +45,7 @@ UA = "bill-tracker-buzz-poller"
 TIMEOUT = 20  # seconds per feed request
 PAUSE = 2  # seconds between feed requests
 WINDOW = "7d"
+FEED_NAMESPACES = ("", "http://www.w3.org/2005/Atom", "http://purl.org/rss/1.0/")  # RSS 2.0, Atom, RSS 1.0
 FEED_DAYS = 7  # headlines older than this are ignored and dropped from the library
 MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title or alias match
 
@@ -103,7 +105,11 @@ def parse_feed(xml, today):
     for node in root.iter():
         if node.tag.rsplit("}", 1)[-1] not in ("item", "entry"):
             continue
-        field = {c.tag.rsplit("}", 1)[-1]: (c.text or "") for c in node}
+        field = {}
+        for c in node:  # only the feed's own tags (not media:title, dc:title ...), and the first of each wins
+            ns, _, local = c.tag.rpartition("}")
+            if ns.lstrip("{") in FEED_NAMESPACES:
+                field.setdefault(local, c.text or "")
         title = re.sub(r"\s+", " ", field.get("title", "")).strip()
         source = field.get("source", "").strip() or None
         if source and title.endswith(" - " + source):
@@ -191,8 +197,8 @@ def fetch_feed(feed, offline):
             return r.read()
     except urllib.error.HTTPError as e:
         raise FeedError("HTTP %s" % e.code)
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
-        raise FeedError(str(e))
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:  # e.g. IncompleteRead
+        raise FeedError(str(e) or type(e).__name__)
 
 
 def read_library():

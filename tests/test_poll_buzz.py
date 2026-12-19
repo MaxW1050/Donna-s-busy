@@ -242,3 +242,29 @@ class FeedsFileTests(unittest.TestCase):
         self.assertTrue(all(f["name"] and f["url"].startswith("https://") for f in feeds))
         self.assertIn("Associated Press", names)
         self.assertIn("Reuters", names)
+
+
+class FixPassTests(unittest.TestCase):
+    def test_dropped_connection_mid_download_is_a_feed_error_not_a_crash(self):
+        import http.client
+        import urllib.request
+
+        class Resp:
+            def __enter__(s): return s
+            def __exit__(s, *a): return False
+            def read(s): raise http.client.IncompleteRead(b"partial")
+        real = urllib.request.urlopen
+        urllib.request.urlopen = lambda req, timeout=0: Resp()
+        self.addCleanup(setattr, urllib.request, "urlopen", real)
+        with self.assertRaises(pb.FeedError):
+            pb.fetch_feed({"name": "X", "url": "https://x.example/rss"}, None)
+
+    def test_media_title_does_not_replace_the_headline(self):
+        xml = (b'<rss xmlns:media="http://search.yahoo.com/mrss/"><channel><item><title>Real headline</title>'
+               b'<media:title>Photo caption</media:title><pubDate>Fri, 18 Dec 2026 14:00:00 GMT</pubDate></item></channel></rss>')
+        self.assertEqual(pb.parse_feed(xml, date(2026, 12, 19))[0]["title"], "Real headline")
+
+    def test_first_title_wins_and_rdf_items_still_parse(self):
+        xml = (b'<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/">'
+               b'<item><title>First</title><title>Second</title></item></rdf:RDF>')
+        self.assertEqual([i["title"] for i in pb.parse_feed(xml, date(2026, 12, 19))], ["First"])
