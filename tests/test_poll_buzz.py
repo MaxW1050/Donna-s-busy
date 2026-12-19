@@ -268,3 +268,31 @@ class FixPassTests(unittest.TestCase):
         xml = (b'<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/">'
                b'<item><title>First</title><title>Second</title></item></rdf:RDF>')
         self.assertEqual([i["title"] for i in pb.parse_feed(xml, date(2026, 12, 19))], ["First"])
+
+
+class EfficiencyTests(unittest.TestCase):
+    def test_bill_number_pattern_is_built_once_per_bill_not_per_headline(self):
+        calls = []
+        real = pb.label_re
+        pb.label_re = lambda label: calls.append(label) or real(label)
+        self.addCleanup(setattr, pb, "label_re", real)
+        items = [item("Unrelated story number %d" % n) for n in range(50)]
+        pb.hits_from(items, "Roll Call", [SEQ, FARM])
+        self.assertLessEqual(len(calls), 2)
+
+    def test_matchers_are_built_once_per_run_not_once_per_feed(self):
+        tmp = Path(tempfile.mkdtemp())
+        saved = (pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS, pb.time.sleep, pb.build_matchers)
+        self.addCleanup(lambda: (setattr(pb, "WATCHLIST", saved[0]), setattr(pb, "OUT", saved[1]), setattr(pb, "LIBRARY", saved[2]),
+                                 setattr(pb, "FEEDS", saved[3]), setattr(pb.time, "sleep", saved[4]), setattr(pb, "build_matchers", saved[5])))
+        pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS = (tmp / n for n in ("w.json", "buzz.js", "h.json", "f.json"))
+        pb.WATCHLIST.write_text(json.dumps({"bills": [SEQ, FARM]}))
+        pb.FEEDS.write_text(json.dumps({"feeds": [{"name": n, "url": "https://x.example"} for n in ("A", "B", "C")]}))
+        for n in ("a", "b", "c"):
+            (tmp / (n + ".xml")).write_bytes(rss("Senate passes Save Our Sequoias Act %s" % n))
+        pb.time.sleep = lambda s: None
+        built = []
+        pb.build_matchers = lambda bills: built.append(1) or saved[5](bills)
+        with contextlib.redirect_stdout(io.StringIO()):
+            pb.main(["--offline", str(tmp)])
+        self.assertEqual(len(built), 1)
