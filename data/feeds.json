@@ -54,16 +54,16 @@
    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml"
   },
   {
+   "name": "PBS NewsHour Politics",
+   "url": "https://www.pbs.org/newshour/feeds/rss/politics"
+  },
+  {
    "name": "Fox News Politics",
    "url": "https://moxie.foxnews.com/google-publisher/politics.xml"
   },
   {
    "name": "Washington Examiner",
    "url": "https://www.washingtonexaminer.com/section/news/feed"
-  },
-  {
-   "name": "CNN Politics",
-   "url": "https://rss.cnn.com/rss/cnn_allpolitics.rss"
   },
   {
    "name": "Federal News Network",
