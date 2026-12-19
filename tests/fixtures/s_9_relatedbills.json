@@ -1,0 +1,43 @@
+{
+  "relatedBills": [
+    {
+      "congress": 118,
+      "type": "HR",
+      "number": "80",
+      "title": "Example Act",
+      "relationshipDetails": [
+        {
+          "identifiedBy": "CRS",
+          "type": "Related bill"
+        }
+      ]
+    },
+    {
+      "congress": 119,
+      "type": "HR",
+      "number": "90",
+      "title": "Example Act",
+      "relationshipDetails": [
+        {
+          "identifiedBy": "CRS",
+          "type": "Related bill"
+        }
+      ]
+    },
+    {
+      "congress": 119,
+      "type": "HR",
+      "number": "91",
+      "title": "Other Act",
+      "relationshipDetails": [
+        {
+          "identifiedBy": "CRS",
+          "type": "Related bill"
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "count": 3
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "bill": {
+    "title": "Example Act",
+    "type": "S",
+    "number": "9",
+    "congress": 119
+  }
+}

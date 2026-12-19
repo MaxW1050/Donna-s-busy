@@ -29,6 +29,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+import twins
+
 ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
 OUT = ROOT / "data" / "bills.js"
@@ -68,10 +70,15 @@ def fetch(path, **params):
     # 15 minutes makes each run ask for a fresh copy.
     url = f"{API}/{path}?" + urllib.parse.urlencode({"format": "json", **params, "cb": int(time.time() // 900)})
     req = urllib.request.Request(url, headers={"X-Api-Key": key, "User-Agent": "bill-tracker-updater"})
+    return json.loads(_open(req))
+
+
+def _open(req):
+    """GET with retries on rate limits, server errors and dropped connections. Returns the body bytes."""
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
-                return json.load(resp)
+                return resp.read()
         except urllib.error.HTTPError as err:
             if err.code in (429, 500, 502, 503, 504) and attempt < 3:
                 time.sleep(3 * 2 ** attempt)
@@ -84,6 +91,14 @@ def fetch(path, **params):
             raise
 
 
+def fetch_text(url):
+    """Download one version of a bill's text (a public Congress.gov page, no key needed)."""
+    if OFFLINE_DIR:
+        return (Path(OFFLINE_DIR) / "text" / url.rsplit("/", 1)[-1]).read_text()
+    req = urllib.request.Request(url, headers={"User-Agent": "bill-tracker-updater"})
+    return _open(req).decode("utf-8", "replace")
+
+
 def fetch_actions(congress, btype, number):
     actions, offset = [], 0
     while True:
@@ -94,6 +109,67 @@ def fetch_actions(congress, btype, number):
         offset += 250
     # The API lists newest first. Work oldest to newest, keeping the API order within a day.
     return sorted(reversed(actions), key=lambda a: a["actionDate"])
+
+
+# -------------------------------------------------------------- identical twins
+def related_bills(congress, btype, number):
+    """Every bill Congress.gov links to this one: {congress, type, number, title, kinds}, where kinds are the
+    relationship names ("Identical bill", "Related bill", ...)."""
+    out, offset = [], 0
+    while True:
+        data = fetch(f"bill/{congress}/{btype}/{number}/relatedbills", limit=250, offset=offset)
+        out += [{"congress": r["congress"], "type": r["type"].lower(), "number": int(r["number"]), "title": r["title"],
+                 "kinds": [d["type"] for d in r.get("relationshipDetails", [])]} for r in data.get("relatedBills", [])]
+        if not data.get("pagination", {}).get("next"):
+            return out
+        offset += 250
+
+
+def text_urls(congress, btype, number):
+    """XML addresses of every text version of a bill, oldest first (the API lists newest first)."""
+    versions = fetch(f"bill/{congress}/{btype}/{number}/text").get("textVersions", [])
+    urls = [f["url"] for v in versions for f in v.get("formats", []) if f.get("type") == "Formatted XML"]
+    return urls[::-1]
+
+
+def find_twin(entry, cache, today, budget):
+    """The bill's identical twin in the other chamber, as {type, number, how}, or None.
+
+    In order: the watchlist's "identical" field; Congress.gov's "Identical bill" link; a text match of at least
+    twins.THRESHOLD against a same-title bill in the other chamber that Congress.gov lists as related.
+    cache["pairs"] remembers text scores (a match is final; a miss is trusted for the rest of the day).
+    budget[0] is how many new text comparisons this run may still make."""
+    congress, btype, number = entry["congress"], entry["type"].lower(), entry["number"]
+    forced = re.fullmatch(r"([a-z]+)(\d+)", str(entry.get("identical", "")))
+    if forced:
+        return {"type": forced[1], "number": int(forced[2]), "how": "watchlist"}
+    # Only bills of this Congress in the other chamber can be a twin. Parallel lines need two chambers.
+    others = [r for r in related_bills(congress, btype, number)
+              if r["congress"] == congress and r["type"] in TYPES and TYPES[r["type"]][2] != TYPES[btype][2]]
+    for r in others:
+        if "Identical bill" in r["kinds"]:
+            return {"type": r["type"], "number": r["number"], "how": "congress.gov"}
+    if not others:
+        return None
+    title = twins.normalize_title(fetch(f"bill/{congress}/{btype}/{number}")["bill"]["title"])
+    mine = None  # this bill's text versions, loaded once and only if a comparison is needed
+    for r in others:
+        if twins.normalize_title(r["title"]) != title:
+            continue
+        key = "|".join(sorted([f"{btype}{number}", f"{r['type']}{r['number']}"]))
+        seen = cache["pairs"].get(key)
+        if seen is None or (seen["sim"] < twins.THRESHOLD and seen.get("day") != today):
+            theirs = text_urls(r["congress"], r["type"], r["number"])
+            if not theirs or budget[0] <= 0:
+                continue
+            budget[0] -= 1
+            mine = text_urls(congress, btype, number) if mine is None else mine
+            sim = round(twins.best_similarity([twins.body_words(fetch_text(u)) for u in mine],
+                                              [twins.body_words(fetch_text(u)) for u in theirs]), 3)
+            seen = cache["pairs"][key] = {"sim": sim} if sim >= twins.THRESHOLD else {"sim": sim, "day": today}
+        if seen["sim"] >= twins.THRESHOLD:
+            return {"type": r["type"], "number": r["number"], "how": "text"}
+    return None
 
 
 # ------------------------------------------------------------------ helpers

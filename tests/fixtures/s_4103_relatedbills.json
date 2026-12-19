@@ -1,0 +1,45 @@
+{
+  "relatedBills": [
+    {
+      "congress": 119,
+      "latestAction": {
+        "actionDate": "2026-12-16",
+        "text": "Message on Senate action sent to the House."
+      },
+      "number": 2709,
+      "relationshipDetails": [
+        {
+          "identifiedBy": "CRS",
+          "type": "Identical bill"
+        },
+        {
+          "identifiedBy": "House",
+          "type": "Related bill"
+        }
+      ],
+      "title": "Save Our Sequoias Act",
+      "type": "HR",
+      "url": "https://api.congress.gov/v3/bill/119/hr/2709?format=json"
+    },
+    {
+      "congress": 119,
+      "latestAction": {
+        "actionDate": "2026-05-19",
+        "text": "Received in the Senate."
+      },
+      "number": 7567,
+      "relationshipDetails": [
+        {
+          "identifiedBy": "CRS",
+          "type": "Related bill"
+        }
+      ],
+      "title": "Farm, Food, and National Security Act of 2026",
+      "type": "HR",
+      "url": "https://api.congress.gov/v3/bill/119/hr/7567?format=json"
+    }
+  ],
+  "pagination": {
+    "count": 2
+  }
+}
