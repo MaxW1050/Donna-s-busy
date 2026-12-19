@@ -5,7 +5,7 @@ Give scrolling a little dynamism: when a bill's progress line first comes into v
 purple up to the bill's stage, and a halo marks where it lands. After that, everything is as it is today.
 
 ## Goals
-- The line fills quickly (about 0.5 to 1 second, longer for bills further along), with a glowing spark at its leading edge.
+- The line fills quickly (half a second from Introduced to President; shorter for bills that haven't gone as far), with a glowing spark at its leading edge.
 - Each reached station lights up as the line passes it; its label brightens with it.
 - When the line reaches the waiting station (or the red-orange station of a vetoed or rejected bill), a halo about
   three times as strong as the idle pulse fires once (bigger, near-full opacity, glow, two rings). The popup fades in after.
@@ -30,6 +30,7 @@ purple up to the bill's stage, and a halo marks where it lands. After that, ever
 ## Design (my calls where the request was silent)
 - A meter below the screen is "armed" (shown empty) and plays once it is about a third visible. One above the screen is
   drawn finished. Leaving the screen re-sorts it into one or the other, by which side it left from.
-- Timing per meter: duration = 0.35s + 0.15s per segment, linear, so each station's delay is its share of that duration.
+- Timing per meter: 0.125s per segment (0.5s for the whole line, Introduced to President; never under 0.2s), linear, so
+  each station's delay is its share of that duration.
 - Bills on screen when search or filters re-render the list are drawn finished in place (no replay). A companion line animates the first time it is opened.
 - The old page-load fill (all bills at once, mostly off-screen) is replaced.

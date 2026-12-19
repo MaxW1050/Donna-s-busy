@@ -205,10 +205,10 @@
        or to the last station reached. */
     const reach = preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
-    /* Timing of the scroll-in: the line takes longer the further it goes, and a station lights up when the line reaches it */
+    /* Timing of the scroll-in: the line takes longer the further it goes (same speed for every bill), and a station lights up when the line reaches it */
     const key = (withPop ? "" : "t:") + b.id;
     const arm = canAnimate && !onScreen.has(key);
-    const dur = 0.35 + 0.15 * reach;
+    const dur = Math.max(0.2, 0.125 * reach);  // the whole line, Introduced to President, takes half a second
     const at = (i) => "--at:" + (i / Math.max(reach, 1)).toFixed(3);
     const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
     const spark = reach > 0 ? '<i class="spark" style="--end:' + (10 + reach / N * 100).toFixed(2) + '%"></i>' : "";
