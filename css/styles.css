@@ -118,12 +118,13 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
    station, broken where the label "President" sits. The companion's own President station, label and hover area step
    aside: the card's are the ones both lines lead to. */
 /* One row: the toggle, then the companion's name set like the card's own header (.top), smaller */
-.twinhead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 14px; max-width: calc(90% - 12px); }  /* wraps before it reaches the line that rises to the President station */
-.twinhead .twintoggle { margin: 0; }
-.twintop .num { font-size: 16px; }
-.twintop .origin { font-size: 12px; }
+.twinhead { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 10px; max-width: calc(90% - 12px); }  /* wraps before it reaches the line that rises to the President station */
+.twinhead .twintoggle { margin: 0; font-size: 13px; }
+.twinhead .top { gap: 2px 6px; }
+.twintop .num { font-size: 14px; }
+.twintop .origin { font-size: 11px; }
 .twin { position: relative; }
-.twin .meter { margin-top: 8px; }
+.twin .meter { margin-top: 4px; }
 .twin .track > .node:last-of-type { display: none; }
 .twin .scale span:last-child, .twin .hit:nth-child(5) { visibility: hidden; }
 .merge { position: absolute; left: 0; right: 0; pointer-events: none; }
