@@ -74,7 +74,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .fill { position: absolute; left: calc(100% / 10); top: 50%; height: 4px; margin-top: -2px; display: flex; border-radius: 2px; overflow: hidden; }
 .seg { flex: 1; background: var(--law); }
 .who { font-weight: 600; color: var(--p); }
-@keyframes grow { from { clip-path: inset(0 100% 0 0); } }
+@keyframes grow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }  /* both ends spelled out: from a shape to "none" would flip halfway instead of sweeping */
 .node { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--surface); border: 3px solid var(--track); }
 .node.done { background: var(--law); border-color: var(--law); }
 /* The station a bill is waiting on: the line reaches it and rings it in purple, but its center stays hollow.
