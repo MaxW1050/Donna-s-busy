@@ -173,3 +173,30 @@ class VetoOverrideTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PresentedWithoutSenateRecordTests(unittest.TestCase):
+    """Congress.gov can list "Presented to President" before it lists the second chamber's vote."""
+
+    ACTIONS = [
+        {"actionDate": "2026-12-18", "text": "Presented to President."},
+        {"actionDate": "2026-12-11", "text": "Passed/agreed to in House: On passage Passed by the Yeas and Nays: 376 - 43 (Roll no. 355)."},
+    ]
+    BILL = {"originChamber": "House", "introducedDate": "2026-12-09"}
+
+    def test_presentment_text_does_not_become_the_senate_stations_tip(self):
+        stage, events, tips, presented, origin, other, cleared = ub.analyze(self.BILL, self.ACTIONS, "House")
+        self.assertEqual(stage, "second")  # it is past the Senate, even though the Senate vote is not listed yet
+        self.assertTrue(presented)
+        self.assertTrue(cleared)
+        self.assertNotIn("second", tips)  # not "Presented to the President, Dec 18, 2026."
+        self.assertIn("376-43", tips["first"])
+
+    def test_presentment_is_the_presidents_tip(self):
+        tips = ub.analyze(self.BILL, self.ACTIONS, "House")[2]
+        self.assertEqual(tips["law"], "Presented to the President, Dec 18, 2026.")
+
+    def test_a_signed_bill_keeps_its_signing_tip(self):
+        actions = [{"actionDate": "2026-12-19", "text": "Became Public Law No: 119-200."}] + self.ACTIONS
+        tips = ub.analyze(self.BILL, actions, "House")[2]
+        self.assertTrue(tips["law"].startswith("President signed the bill"))
