@@ -127,12 +127,17 @@ def label(b):
     return "%s %d" % (TYPES[b["type"]][0], b["number"])
 
 
-def matches(headline, b, lowered=None):
-    """lowered: the bill's names already lower-cased (count() passes it so they are built once per bill)."""
+def matches(headline, b, lowered=None, number_re=None):
+    """lowered and number_re: the bill's lower-cased names and bill-number pattern, already built (see build_matchers)."""
     h = headline.lower()
     if any(n in h for n in (lowered if lowered is not None else [n.lower() for n in names(b)])):
         return True
-    return b["number"] >= MIN_NUMBER and bool(label_re(label(b)).search(headline))
+    return b["number"] >= MIN_NUMBER and bool((number_re or label_re(label(b))).search(headline))
+
+
+def build_matchers(bills):
+    """(bill, lower-cased names, bill-number pattern) for each bill, built once so matching a headline does no setup work."""
+    return [(b, [n.lower() for n in names(b)], label_re(label(b)) if b["number"] >= MIN_NUMBER else None) for b in bills]
 
 
 def count(articles, b):
@@ -153,13 +158,15 @@ def read_buzz():
         return {}
 
 
-def hits_from(items, feed_name, bills):
-    """Library entries for the items that match a bill: {"bill", "title", "source", "date"}. One item can match several bills."""
-    matchers = [(b, [n.lower() for n in names(b)]) for b in bills]
+def hits_from(items, feed_name, bills, matchers=None):
+    """Library entries for the items that match a bill: {"bill", "title", "source", "date"}. One item can match several bills.
+
+    matchers: build_matchers(bills), when the caller has it already (main builds it once for all feeds)."""
+    matchers = matchers or build_matchers(bills)
     hits = []
     for it in items:
-        for b, lowered in matchers:
-            if matches(it["title"], b, lowered):
+        for b, lowered, number_re in matchers:
+            if matches(it["title"], b, lowered, number_re):
                 hits.append({"bill": bill_id(b), "title": it["title"], "source": it["source"] or feed_name, "date": it["date"]})
     return hits
 
@@ -218,6 +225,7 @@ def main(argv):
     bills = json.loads(WATCHLIST.read_text())["bills"]
     today = date.today()
     library = read_library()
+    matchers = build_matchers(bills)
     new_hits, readable = [], 0
     for i, feed in enumerate(feeds):
         if i and not offline:
@@ -227,7 +235,7 @@ def main(argv):
         except (FeedError, ValueError) as e:
             print("%s: FAILED (%s)" % (feed["name"], e))
             continue
-        hits = hits_from(items, feed["name"], bills)
+        hits = hits_from(items, feed["name"], bills, matchers)
         new_hits += hits
         readable += 1
         print("%s: ok, %d item(s), %d match(es)" % (feed["name"], len(items), len(hits)))
