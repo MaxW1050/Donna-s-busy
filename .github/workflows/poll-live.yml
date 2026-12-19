@@ -2,8 +2,13 @@ name: Poll live floor feeds
 
 on:
   schedule:
-    # Every 5 minutes (GitHub's minimum), weekdays only, 8 a.m. to midnight Eastern.
-    - cron: "*/5 13-23,0-4 * * 1-5"
+    # 8 a.m. to midnight Eastern, every day (the Senate sometimes sits on a Saturday). Times are UTC, so an
+    # evening in the US lands on the next UTC day. Every 5 minutes (GitHub's minimum) Monday to Friday,
+    # every 15 minutes on Saturday and Sunday.
+    - cron: "*/5 13-23 * * 1-5"    # Monday-Friday, 8 a.m. to 7 p.m. Eastern
+    - cron: "*/5 0-4 * * 2-6"      # Monday-Friday evenings, 7 p.m. to midnight Eastern
+    - cron: "*/15 13-23 * * 0,6"   # Saturday and Sunday, 8 a.m. to 7 p.m. Eastern
+    - cron: "*/15 0-4 * * 0,1"     # Saturday and Sunday evenings, 7 p.m. to midnight Eastern
   workflow_dispatch: {}
 
 permissions:
