@@ -426,7 +426,12 @@ def next_step(stage, presented, origin, other, cleared):
 
 
 # -------------------------------------------------------------- build a bill
-def build_bill(entry, old=None, with_summary=True):
+def congress_end(congress):
+    """The day a Congress ends (noon on January 3 of the year its successor begins): a veto can no longer be overridden after it."""
+    return date(1789 + 2 * congress, 1, 3)
+
+
+def build_bill(entry, old=None, with_summary=True, today=None):
     congress, btype, number = entry["congress"], entry["type"].lower(), entry["number"]
     label, slug, default_origin = TYPES[btype]
     bill = fetch(f"bill/{congress}/{btype}/{number}")["bill"]
@@ -472,6 +477,10 @@ def build_bill(entry, old=None, with_summary=True):
         # Vetoed and not (yet) overridden: it is not waiting on a signature any more
         out["vetoed"] = True
         out["next"] = "Congress can override a veto with a two-thirds vote in both chambers."
+        # The veto is final when this Congress has ended, or when the watchlist says the override failed ("vetoFinal": true)
+        if entry.get("vetoFinal") or (today or date.today()) >= congress_end(entry["congress"]):
+            out["vetoFinal"] = True
+            out["next"] = "The veto stands: Congress can no longer override it."
         out["tips"]["law"] = f"President vetoed the bill, {nice_date(veto['date'])}."
     return out
 
@@ -484,7 +493,7 @@ def is_settled(b):
 
 def slim_twin(b, how):
     """The part of a built bill the page needs to draw its twin's progress line."""
-    keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "vetoed")
+    keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "vetoed", "vetoFinal")
     return {**{k: b[k] for k in keys if k in b}, "how": how}
 
 

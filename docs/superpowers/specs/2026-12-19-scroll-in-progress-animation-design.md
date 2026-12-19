@@ -34,3 +34,11 @@ purple up to the bill's stage, and a halo marks where it lands. After that, ever
   each station's delay is its share of that duration.
 - Bills on screen when search or filters re-render the list are drawn finished in place (no replay). A companion line animates the first time it is opened.
 - The old page-load fill (all bills at once, mostly off-screen) is replaced.
+
+## Addendum: outcome colors
+- When the halo peaks, the whole line (fill and reached stations) shifts from purple to green (signed into law, or a veto
+  overridden) or electric red (a final no), swelling about 1.6x in thickness and settling back. A bill in progress stays purple.
+- Red means final only. A veto Congress can still override gets an orange ring and a purple line, not red.
+  A veto is final when the Congress has ended or the watchlist sets `vetoFinal`; `rejected` (voted down) is final.
+- A signed bill has no waiting station, so its President station gets the halo, in green.
+- The shift runs on a registered `--tone` color so it blends. The finished state keeps the outcome color.

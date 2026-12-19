@@ -197,11 +197,15 @@
     const N = STAGES.length;
     const step = stepOf(b);
     const stopped = b.vetoed || b.rejected;  // vetoed, or voted down in a chamber (set "rejected": true on the bill)
+    /* How it ended: green once signed into law (or the veto was overridden), red only when nothing can change any more
+       (voted down, or a veto that stands). A veto Congress can still override is not an outcome yet: orange ring, purple line. */
+    const dead = b.rejected || b.vetoFinal;
+    const result = dead ? "bad" : stopped ? "" : b.stage === "law" ? "ok" : "";
     const stageName = b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared);
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
        where the bill is waiting to be passed, has a purple ring, a hollow center, and radiates. */
     const waiting = step < N && !stopped;  // a bill that is waiting on its next station
-    /* The line runs to the waiting station, or to the orange ring where a vetoed or rejected bill was stopped,
+    /* The line runs to the waiting station, or to the ring where a vetoed or rejected bill was stopped,
        or to the last station reached. */
     const reach = preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
@@ -210,7 +214,7 @@
     const arm = canAnimate && !onScreen.has(key);
     const dur = Math.max(0.2, 0.125 * reach);  // the whole line, Introduced to President, takes half a second
     const at = (i) => "--at:" + (i / Math.max(reach, 1)).toFixed(3);
-    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
+    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" + (dead ? " dead" : "") : "") + (i === N - 1 && result === "ok" ? " fin" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
     const spark = reach > 0 ? '<i class="spark" style="--end:' + (10 + reach / N * 100).toFixed(2) + '%"></i>' : "";
     const text = withPop && waiting && popText(b, step);
     const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
@@ -218,7 +222,7 @@
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
       esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
-    return '<div class="meter' + (arm ? " arm" : "") + '" data-key="' + esc(key) + '" style="--dur:' + dur.toFixed(2) + 's">' +
+    return '<div class="meter' + (arm ? " arm" : "") + (result ? " " + result : "") + '" data-key="' + esc(key) + '" style="--dur:' + dur.toFixed(2) + 's">' +
       '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
         '<div class="fill" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + spark + nodes + pop + "</div>" +
       '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>";

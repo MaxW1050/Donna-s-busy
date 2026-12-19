@@ -4,6 +4,7 @@ Run: python3 -m unittest discover -s tests
 """
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -91,6 +92,28 @@ class VetoTests(unittest.TestCase):
 
     def test_signed_bill_is_not_marked_vetoed(self):
         self.assertNotIn("vetoed", build("hr", 2347))
+
+    def test_a_veto_Congress_can_still_override_is_not_final(self):
+        b = build("hr", 185)
+        self.assertTrue(b["vetoed"])
+        self.assertNotIn("vetoFinal", b)
+
+    def test_a_veto_is_final_when_the_watchlist_says_so(self):
+        b = build("hr", 185, vetoFinal=True)
+        self.assertTrue(b["vetoFinal"])
+        self.assertNotIn("two-thirds", b["next"])
+
+    def test_a_veto_is_final_once_the_congress_has_ended(self):
+        entry = {"congress": 119, "type": "hr", "number": 185}
+        self.assertNotIn("vetoFinal", ub.build_bill(entry, today=date(2027, 1, 2)))
+        self.assertTrue(ub.build_bill(entry, today=date(2027, 1, 3))["vetoFinal"])
+
+    def test_a_signed_bill_is_never_marked_final(self):
+        self.assertNotIn("vetoFinal", ub.build_bill({"congress": 119, "type": "hr", "number": 2347}, today=date(2030, 1, 1)))
+
+    def test_the_end_of_each_congress(self):
+        self.assertEqual(ub.congress_end(119), date(2027, 1, 3))
+        self.assertEqual(ub.congress_end(1), date(1791, 1, 3))
 
 
 class SummaryTests(unittest.TestCase):

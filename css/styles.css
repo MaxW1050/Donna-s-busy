@@ -9,7 +9,8 @@
   --rep: #f2575c;
   --dem: #2f8dff;  /* a true blue, no purple */
   --law: #9575dc;  /* purple: links, highlights, progress line, law stage */
-  --stop: #ff4526;  /* vetoed or rejected: red-orange, apart from the Republican red and clear against purple */
+  --ok: #3dd6a0;  /* green: signed into law */
+  --bad: #ff2a4a;  /* electric red: a final no (voted down, or a veto that stands). Hotter than the Republican red above */
   --law-soft: #2a2640;
   --track: #35373c;
   --session: #ff9a2e;  /* "In session" popup: orange */
@@ -45,7 +46,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .tally .total { font-size: 17px; color: var(--ink); }
 .tally .parts { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .tally .parts b { color: var(--accent); }
-.tally .parts .law b { color: var(--law); }
+.tally .parts .law b { color: var(--ok); }
 .tally .total b { color: var(--total); }
 .tally b { font: 800 18px var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
 .tools { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin: 18px 0 26px; }
@@ -72,16 +73,17 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .p-r { --p: var(--rep); }
 .p-d { --p: var(--dem); }
 .fill { position: absolute; left: calc(100% / 10); top: 50%; height: 4px; margin-top: -2px; display: flex; border-radius: 2px; overflow: hidden; }
-.seg { flex: 1; background: var(--law); }
+.seg { flex: 1; background: var(--tone); }
 .who { font-weight: 600; color: var(--p); }
 @keyframes grow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }  /* both ends spelled out: from a shape to "none" would flip halfway instead of sweeping */
 .node { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--surface); border: 3px solid var(--track); }
-.node.done { background: var(--law); border-color: var(--law); }
+.node.done { background: var(--tone); border-color: var(--tone); }
 /* The station a bill is waiting on: the line reaches it and rings it in purple, but its center stays hollow.
    A thin ring also leaves it, grows and fades, then repeats. A vetoed or rejected bill gets the same
-   hollow ring and halo in red-orange, at the station where it was stopped. */
+   hollow ring and halo at the station where it was stopped: orange while Congress can still override, red once final. */
 .node.wait, .node.stop { --ring: var(--law); background: var(--bg); border-color: var(--ring); }
-.node.stop { --ring: var(--stop); }
+.node.stop { --ring: var(--session); }  /* vetoed, but Congress can still override: orange, not red */
+.node.stop.dead { --ring: var(--bad); }
 .node.wait::before, .node.wait::after, .node.stop::before, .node.stop::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0; animation: radiate 4.8s ease-out infinite; }
 .node.wait::after, .node.stop::after { animation-delay: -2.4s; }  /* a second ring half a cycle behind: a pulse every 2.4s, each growing at the original speed (the grow is the first 50% of 4.8s) */
 @media (prefers-reduced-motion: reduce) { .node.wait::before, .node.stop::before { animation: none; opacity: .35; transform: scale(1.7); } }
@@ -107,11 +109,27 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .meter.play .pop { transition: opacity .4s ease, transform .4s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--dur) + .3s); }
 .meter.play .scale span.done { transition: color .3s; transition-delay: calc(var(--dur) * var(--at)); }
 @keyframes spark { 0% { left: calc(100% / 10); opacity: 1; } 80% { opacity: 1; } 100% { left: var(--end); opacity: 0; } }
-@keyframes light { from { background: var(--surface); border-color: var(--track); transform: scale(1); } 40% { background: var(--law); border-color: #d4c5ff; transform: scale(1.55); } }
+@keyframes light { from { background: var(--surface); border-color: var(--track); transform: scale(1); } 40% { background: var(--tone); border-color: #d4c5ff; transform: scale(1.55); } }
 @keyframes land { from { background: var(--surface); border-color: var(--track); transform: scale(1); } 35% { background: var(--bg); border-color: var(--ring); transform: scale(1.7); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ring) 35%, transparent), 0 0 18px var(--ring); } to { box-shadow: 0 0 0 0 transparent; } }
 @keyframes burst { from { transform: scale(1); opacity: 1; border-width: 3px; box-shadow: 0 0 14px var(--ring); } to { transform: scale(4.4); opacity: 0; border-width: 3px; box-shadow: 0 0 0 transparent; } }
 @keyframes burst2 { from { transform: scale(1); opacity: .9; } to { transform: scale(3.2); opacity: 0; } }
 
+/* The line's color is --tone: purple while a bill is in progress, green once it is law, red once it has finally failed.
+   When a line plays in, it runs purple, and after the halo peaks the whole line shifts to its outcome color while it
+   swells a little and settles back. Registered as a color so the shift is a smooth blend. */
+@property --tone { syntax: "<color>"; inherits: true; initial-value: #9575dc; }
+.meter { --tone: var(--law); --shift: calc(var(--dur) + .95s); }
+.meter.ok { --tone: var(--ok); }
+.meter.bad { --tone: var(--bad); }
+.meter.play.ok, .meter.play.bad { animation: tone .4s ease-in-out var(--shift) backwards; }
+.meter.play.ok .fill, .meter.play.bad .fill { animation: grow var(--dur) linear backwards, swell .6s cubic-bezier(.3,.7,.3,1) var(--shift); }
+@keyframes tone { from { --tone: var(--law); } }
+@keyframes swell { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(1.6); filter: drop-shadow(0 0 4px var(--tone)); } }
+/* A signed bill has no waiting station, so its President station gets the halo, in green */
+.node.fin { --ring: var(--ok); }
+.node.fin::before, .node.fin::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0; }
+.meter.play .node.fin::before { animation: burst 1.3s cubic-bezier(.12,.75,.2,1) calc(var(--dur) + .15s); }
+.meter.play .node.fin::after { animation: burst2 1.3s cubic-bezier(.12,.75,.2,1) calc(var(--dur) + .27s); }
 .scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 6px; }
 .scale span { text-align: center; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--muted); }
 .scale span.done { color: var(--ink); }
