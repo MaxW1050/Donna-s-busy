@@ -245,7 +245,7 @@ def analyze(bill, actions, default_origin):
             continue
         if re.match(r"Presented to President", t):
             presented = True
-            add("presented", day, "Presented to the President.", "cleared")
+            add("presented", day, "Presented to the President.", "presented")  # the President's step, not the second chamber's
             continue
         m = re.match(r"Became (Public|Private) Law No: ?([\w-]+)", t)
         if m:
@@ -273,18 +273,26 @@ def analyze(bill, actions, default_origin):
         day = (bill.get("latestAction") or {}).get("actionDate", date.today().isoformat())
         add("law", day, "Became law.", "law")
 
-    cleared = "cleared" in stage_info
-    if cleared:
+    cleared = "cleared" in stage_info or presented
+    tipless = set()  # stations known to be reached, but with nothing true to say about them yet
+    if "cleared" in stage_info:
         stage_info.setdefault("second", stage_info["cleared"])  # cleared implies the second chamber acted
+    elif presented and "second" not in stage_info:
+        # Congress.gov can list the presentment before the second chamber's own vote. The second chamber acted,
+        # but "Presented to the President" is not what it did, so its station gets no text of its own.
+        stage_info["second"] = stage_info["presented"]
+        tipless.add("second")
     reached = [STAGES.index(s) for s in stage_info if s in STAGES]
     stage = STAGES[max(reached)] if reached else "introduced"
     idx = STAGES.index(stage)
 
     tips = {}
     for s, (day, text) in stage_info.items():
-        if s not in STAGES:
+        if s not in STAGES or s in tipless:
             continue
         tips[s] = f"{text.rstrip('.')}, {nice_date(day)}."
+    if presented and "law" not in tips:
+        tips["law"] = f"Presented to the President, {nice_date(stage_info['presented'][0])}."  # until it is signed or vetoed
     if idx > STAGES.index("committee") and "committee" not in tips:
         tips["committee"] = "Skipped. No committee vote."
     # A chamber's station shows the latest thing that chamber did, e.g. the House agreeing to a Senate amendment

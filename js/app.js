@@ -65,7 +65,13 @@
   }
 
   function tipText(b, i) {
-    return (b.tips && b.tips[STAGES[i].key]) || (i < stepOf(b) ? "Completed" : "");  // nothing to say about a step not reached
+    const own = b.tips && b.tips[STAGES[i].key];
+    if (own) return own;
+    if (i >= stepOf(b)) return "";  // nothing to say about a step not reached
+    /* A chamber that has voted but is not in the bill's history yet (Congress.gov lags the floor) takes its note from the floor feed */
+    const live = window.LIVE && window.LIVE.bills && window.LIVE.bills[b.id];
+    const chamber = i === 2 ? b.origin : i === 3 ? (b.origin === "house" ? "senate" : "house") : null;
+    return live && live.note && chamber && String(live.chamber).toLowerCase() === chamber ? live.note : "Completed";
   }
 
   /* Shorten a recorded action for display: "House passed the bill with an amendment, 376-43, Dec 11, 2026."
@@ -127,6 +133,7 @@
   const preparing = (b) => b.cleared && !b.presented;
   function popText(b, i) {
     if (preparing(b)) return "Being prepared for the President";
+    if (b.presented && b.tips && b.tips.law && b.stage !== "law") return concise(b.tips.law);  // the bill is on the President's desk: say so, not what the floor did before
     const live = window.LIVE && window.LIVE.bills && window.LIVE.bills[b.id];
     if (live && live.note) return glue(live.note.charAt(0).toUpperCase() + live.note.slice(1));
     const iso = convene(b, i);
