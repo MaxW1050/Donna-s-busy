@@ -10,7 +10,9 @@ css/styles.css                   All styling (light and dark themes)
 js/app.js                        Rendering, search, filter, sort, tooltips
 data/watchlist.json              Which bills to track. This is the file you edit.
 data/bills.js                    Generated status data. Do not edit by hand.
+data/twins.json                  Remembered text-match scores for companions (written by the updater)
 scripts/update_bills.py          Pulls status from Congress.gov and writes data/bills.js
+scripts/twins.py                 Compares the text of two bills (used to find companions)
 tests/                           Checks for the stage logic, using saved API responses
 .github/workflows/update-bills.yml   Runs the updater every 30 minutes
 ```
@@ -59,6 +61,7 @@ Add an entry to `bills` in `data/watchlist.json`:
 - `title`, `summary`: write your own instead of using Congress.gov's.
 - `tipOverrides`: pin the tooltip for a step, for example `{ "first": "My text." }`.
 - `extraEvents`: add history items the API doesn't have (`date`, `text`, and optionally `source`).
+- `companion`: name the bill's companion yourself, for example `"companion": "hr5578"`. It wins over the automatic search and is not checked.
 
 Commit the change on github.com and the next run picks it up (or run the workflow by hand).
 
@@ -72,6 +75,18 @@ python3 -m unittest discover -s tests
 ## How a bill's step is decided
 
 From the bill's recorded actions: *Introduced* by default; *Committee* once it is reported or discharged; *First chamber* when the chamber it started in passes it; *Second chamber* when the other one does; *President* once it becomes law. When the second chamber passes a bill without changing it, or the first chamber agrees to its changes, the bill is *cleared for the President*: the page says so in the bill's heading, but it is not a station of its own. A vetoed bill that Congress has not overridden shows as *Vetoed by the President*. This is a reading of the action log, so unusual procedures can occasionally be misread. Check Congress.gov for the official record.
+
+## Companions
+
+When the House and Senate each hold a bill with the same text, either one can be the one the President signs. These are companions. A card for such a bill gets a "View companion" button. It opens the companion's progress line under the bill's own, headed by its number in bold, like the bill itself. When the companion is also on the watchlist, the number links to its own card on the page. Otherwise it is plain text, since Donna only has cards for the bills on the watchlist. Both lines curve into one shared President station drawn between them, so it is clear that only one of them will be signed.
+
+The updater finds a bill's companion in this order:
+
+1. The `companion` field in `data/watchlist.json`, if you set one.
+2. Congress.gov's own "Identical bill" link (its name for the same thing).
+3. A text match: for bills Congress.gov only calls "Related", it looks at related bills from the other chamber of the same Congress that have the same title, and compares the bill text word by word. At 95% or more the pair counts as companions. Each bill's earliest text is compared with every version of the other, because a bill is often introduced with the text its companion was amended to.
+
+No bill text is stored. `data/twins.json` keeps only each pair's score and the bills that have become law. A bill that became law keeps the companion it had and is no longer looked up. A score under 95% is trusted for a day and then checked again. A run makes at most 5 new text comparisons, so many new pairs are worked through over several runs. A vetoed bill keeps updating, since Congress can still override the veto.
 
 ## Put it online
 

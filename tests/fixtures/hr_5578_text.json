@@ -1,0 +1,35 @@
+{
+  "textVersions": [
+    {
+      "type": "Engrossed in House",
+      "date": "2026-07-20T04:00:00Z",
+      "formats": [
+        {
+          "type": "Formatted Text",
+          "url": "https://www.congress.gov/119/bills/hr5578/BILLS-119hr5578eh.htm"
+        },
+        {
+          "type": "Formatted XML",
+          "url": "https://www.congress.gov/119/bills/hr5578/BILLS-119hr5578eh.xml"
+        }
+      ]
+    },
+    {
+      "type": "Introduced in House",
+      "date": "2025-09-26T04:00:00Z",
+      "formats": [
+        {
+          "type": "Formatted Text",
+          "url": "https://www.congress.gov/119/bills/hr5578/BILLS-119hr5578ih.htm"
+        },
+        {
+          "type": "Formatted XML",
+          "url": "https://www.congress.gov/119/bills/hr5578/BILLS-119hr5578ih.xml"
+        }
+      ]
+    }
+  ],
+  "pagination": {
+    "count": 2
+  }
+}

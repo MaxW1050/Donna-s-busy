@@ -18,14 +18,19 @@
   const BILLS = TRACKER.bills;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   /* Work out progress and search text once, not on every keystroke */
-  BILLS.forEach((b) => {
+  function prep(b) {
     b._pct = (STAGES.findIndex((s) => s.key === b.stage) + 1) / STAGES.length * 100;
-    b._hay = (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + b.summary).toLowerCase();
-  });
+    b._hay = (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + (b.summary || "")).toLowerCase();
+  }
+  BILLS.forEach(prep);
   /* News buzz: headlines about each bill in the past 7 days (data/buzz.js, from scripts/poll_buzz.py) */
   const BUZZ = (window.BUZZ && window.BUZZ.counts) || {};
   const buzzOf = (b) => BUZZ[b.id] || 0;
   const BY_ID = new Map(BILLS.map((b) => [b.id, b]));
+  const TRACKED = new Set(BILLS.map((b) => b.id));  // bills that have a card of their own
+  /* A bill's companion is drawn like a bill, so its tooltips need to find it by id. A twin that is also
+     tracked keeps its own, fuller record. */
+  BILLS.forEach((b) => { if (b.twin && !BY_ID.has(b.twin.id)) { prep(b.twin); BY_ID.set(b.twin.id, b.twin); } });
 
   /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
      appears. Only the name is colored, never the "Rep." or "Sen." title. */
@@ -168,7 +173,8 @@
 
   const srcLink = (e) => e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "";
 
-  function card(b) {
+  /* The progress line for one bill: stations, labels and hover areas. A bill's twin is drawn with the same function. */
+  function meter(b, withPop) {
     const pct = pctOf(b);
     const N = STAGES.length;
     const step = stepOf(b);
@@ -182,12 +188,69 @@
     const reach = preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
-    const text = waiting && popText(b, step);
+    const text = withPop && waiting && popText(b, step);
     const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
       esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
+    return '<div class="meter">' +
+      '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
+        '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
+      '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>";
+  }
+
+  /* A bill's companion: one row under the bill's line with the toggle and the companion's name, written the way the
+     bill's own header is (number in bold, smaller). The toggle opens the companion's line
+     under that row. The bill's own line stays as it is. The companion's line runs right to the same column as the
+     President station, then a perpendicular line rises to that station, broken where the label "President" sits
+     (see layoutTwin). */
+  function twinBlock(b) {
+    const t = b.twin;
+    if (!t) return "";
+    const id = "tw-" + b.id;
+    return '<div class="twinhead">' +
+        '<button type="button" class="twintoggle" aria-expanded="false" aria-controls="' + esc(id) + '">View companion</button>' +
+        /* named like the bill's own header (number in bold). The number links to the companion's own card when it has one. */
+        '<div class="top twintop">' + (TRACKED.has(t.id) ? '<a class="num twinlink" href="#' + esc(t.id) + '">' + esc(t.number) + "</a>" : '<span class="num">' + esc(t.number) + "</span>") + "</div>" +
+      "</div>" +
+      '<div class="twin" id="' + esc(id) + '" hidden><div class="merge"></div>' + meter(t, false) + "</div>";
+  }
+
+  /* The companion row lines up with the "Introduced" label of the bill's own line above it, which is centred under
+     the first station, so how far in it sits depends on the font and the width. Measured, like layoutTwin. */
+  function alignTwinHeads() {
+    document.querySelectorAll(".twinhead").forEach((row) => {
+      const text = document.createRange();
+      text.selectNodeContents(row.closest(".card").querySelector(".main > .meter .scale span:first-child"));
+      row.style.setProperty("--align", "0px");
+      row.style.setProperty("--align", Math.max(0, text.getBoundingClientRect().left - row.getBoundingClientRect().left) + "px");
+    });
+  }
+
+  /* Draw the perpendicular line from the companion's line up to the bill's President station, leaving a gap around
+     the bill's own "President" label. Needs the companion on screen, so it runs when the companion opens and again
+     when the window or fonts change the layout. Positions are measured, not assumed. */
+  function layoutTwin(box) {
+    const card = box.closest(".card"), t = BY_ID.get(card.id).twin;
+    const mid = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+    const mainTrack = card.querySelector(".main > .meter .track");
+    const w = mainTrack.getBoundingClientRect().width, top = mid(mainTrack), h = mid(box.querySelector(".track")) - top;
+    const text = document.createRange();
+    text.selectNodeContents(card.querySelector(".main > .meter .scale span:last-child"));
+    const label = text.getBoundingClientRect();
+    const x = w * 0.9, gap = 6, station = 9;  // the line's x, the space left around the label, and the station's edge
+    const above = label.top - top - gap, below = label.bottom - top + gap;
+    /* Colored once the companion has reached the President: signed, or waiting there and no longer being prepared */
+    const reached = t.stage === "law" || (t.stage === "second" && !preparing(t) && !t.vetoed && !t.rejected);
+    const merge = box.querySelector(".merge");
+    merge.style.top = (top - box.getBoundingClientRect().top) + "px";
+    merge.style.height = h + "px";
+    merge.innerHTML = '<svg class="mergesvg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' +
+      '<path class="' + (reached ? "on" : "") + '" d="' + (above > station ? "M" + x + " " + station + " V" + above + " " : "") + "M" + x + " " + below + " V" + h + '"/></svg>';
+  }
+
+  function card(b) {
     /* The newest event is already shown as the latest update (with its link), so History leaves it out */
     const latest = b.status ? b.events.filter((e) => e.text === b.status && e.date === b.updated).pop() : null;
     const hist = b.events.filter((e) => e !== latest).reverse().map((e) =>
@@ -199,10 +262,7 @@
       '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(b.number) + ' on Congress.gov">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
       '<div class="main"><h2>' + esc(b.title) + "</h2>" +
       '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" +
-      '<div class="meter">' +
-        '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
-          '<div class="fill' + (firstPaint ? " go" : "") + '" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + nodes + pop + "</div>" +
-        '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>" +
+      meter(b, true) + twinBlock(b) +
       (hist ? '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' : "") +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + rich(b.status) + (latest ? srcLink(latest) : "") + "</p>" : "") + "</div>" +
@@ -241,6 +301,7 @@
       pctOf(b) - pctOf(a));
     $("list").innerHTML = rows.length ? rows.map(card).join("") : '<li class="empty">No bills match that search.</li>';
     document.querySelectorAll(".pop").forEach(fit);
+    alignTwinHeads();
     firstPaint = false;
   }
 
@@ -306,6 +367,27 @@
     t.setAttribute("aria-expanded", open);
     $(t.getAttribute("aria-controls")).hidden = !open;
   });
+  /* "View companion" opens the companion's line under the bill's own; it is not remembered across searches */
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest(".twintoggle");
+    if (!t) return;
+    const open = t.getAttribute("aria-expanded") !== "true";
+    const box = $(t.getAttribute("aria-controls"));
+    t.setAttribute("aria-expanded", open);
+    t.textContent = open ? "Hide companion" : "View companion";
+    box.hidden = !open;
+    if (open) layoutTwin(box);
+  });
+  /* The companion's number goes to its own card. If the current search or filter hides that card, clear them first. */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest(".twinlink");
+    const id = a && a.getAttribute("href").slice(1);
+    if (!a || document.getElementById(id)) return;
+    e.preventDefault();
+    $("q").value = ""; $("chamber").value = "all";
+    writeParams(); render();
+    location.hash = id;
+  });
   document.addEventListener("click", (e) => { const h = e.target.closest && e.target.closest(".hit"); if (h) showTip(h); else hideTip(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
   window.addEventListener("scroll", hideTip, { passive: true });
@@ -328,8 +410,9 @@
     fitPill($("q"), $("q").placeholder, 24);
     fitPill($("sort"), $("sort").selectedOptions[0].text, 8);  // the option shown, not the longest one
   };
-  const refit = () => { document.querySelectorAll(".pop").forEach(fit); fitPills(); };  // text widths change once the web font loads
+  const refit = () => { document.querySelectorAll(".pop").forEach(fit); alignTwinHeads(); document.querySelectorAll(".twin:not([hidden])").forEach(layoutTwin); fitPills(); };  // text widths change once the web font loads
   fitPills();
+  window.addEventListener("resize", refit);
   $("sort").addEventListener("change", fitPills);
   if (document.fonts) { document.fonts.ready.then(refit); document.fonts.addEventListener("loadingdone", refit); }
   readParams();
