@@ -3,6 +3,7 @@
 GitHub's schedule is in UTC, so a late evening in the US lands on the next UTC day. This reads the cron lines out of
 the workflow file and checks every Eastern hour of every day of the week (Eastern standard time, UTC-5).
 """
+import functools
 import re
 import unittest
 from pathlib import Path
@@ -26,6 +27,7 @@ def field(spec, lo, hi):
     return out
 
 
+@functools.lru_cache(maxsize=None)  # read and parsed once, not on each of the few hundred checks
 def schedules():
     lines = re.findall(r'-\s*cron:\s*"([^"]+)"', WORKFLOW.read_text())
     return [(field(m, 0, 59), field(h, 0, 23), field(dw, 0, 6)) for m, h, _dom, _mon, dw in (l.split() for l in lines)]
