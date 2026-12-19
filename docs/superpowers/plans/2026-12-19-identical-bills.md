@@ -4,7 +4,7 @@
 
 **Goal:** Give a bill that has an identical twin in the other chamber a "View identical bill" button that opens the twin's progress line below its own, with both lines converging on one arrow tip at "President".
 
-**Architecture:** The updater finds each bill's twin (Congress.gov "Identical bill" link, else a 95% word-level text match among same-title other-chamber "Related" bills, else a watchlist `identical` override), and stores a slim copy of the twin inside the bill in `data/bills.js`. Pair scores (never bill text) are cached in `data/twins.json`, and are discarded once the bills they involve are signed or vetoed. The page draws both lines with one shared function.
+**Architecture:** The updater finds each bill's twin (Congress.gov "Identical bill" link, else a 95% word-level text match among same-title other-chamber "Related" bills, else a watchlist `identical` override), and stores a slim copy of the twin inside the bill in `data/bills.js`. Pair scores (never bill text) are cached in `data/twins.json`, and are discarded once the bills they involve become law. The page draws both lines with one shared function.
 
 **Tech Stack:** Python 3 standard library (updater, `unittest`); plain JavaScript and CSS (no build step).
 
@@ -20,7 +20,7 @@
 - Only "Identical bill"-labeled links from other-chamber bills are trusted without a text check.
 - A failed twin lookup keeps the bill's previous `twin` data; it never fails the bill or the run.
 - No bill text is ever written to disk. `data/twins.json` is `{"pairs": {...}, "done": [...]}`: pair scores and the ids of frozen bills.
-- A bill is settled when `stage == "law"` or `vetoed`. Settled bills stop being looked up (see Task 3). Pair scores are kept only while at least one of the two bills is tracked and unsettled.
+- A bill is settled only when `stage == "law"` (signed, or veto overridden). A vetoed bill is *not* settled: Congress can still override. Settled bills stop being looked up (see Task 3). Pair scores are kept only while at least one of the two bills is tracked and unsettled.
 - A score `< 0.95` is trusted for one day, then re-checked; a score `>= 0.95` is final until pruned.
 - At most `MAX_COMPARISONS_PER_RUN = 5` new text comparisons per run; the rest wait for the next run.
 - A twin that is not on the watchlist is built without the summary request.
@@ -34,7 +34,7 @@ Situations a real reader or the updater could hit that the design never spells o
 1. **A big bill with dozens of "related" bills (the farm bill).** Should download text for almost none of them: only bills in the other chamber, from this Congress, with the same title. (Task 2)
 2. **Same title, wrong bill.** S. 874 has the same title as S. 4631 but is also a Senate bill; a bill from the previous Congress can share a title too. Neither should ever be called the twin. (Task 2)
 3. **Congress.gov is down halfway through a run.** The bill keeps the twin it had before; other bills are unaffected and the run does not fail. (Task 3)
-4. **A bill signed into law, then forgotten.** Once a bill is settled the updater stops asking about it, keeps its last twin, and deletes its stored scores. A bill removed from the watchlist does the same. (Task 3)
+4. **A bill that became law, then forgotten.** Once a bill is settled (a veto alone does not count, since it can be overridden) the updater stops asking about it, keeps its last twin, and deletes its stored scores. A bill removed from the watchlist does the same. (Task 3)
 5. **Dozens of twin pairs at once.** No run makes more than 5 new text comparisons; the rest are picked up on later runs. (Task 3)
 6. **Phone-sized screens and keyboards.** The button works with the keyboard, announces open/closed, and the two lines do not push the page sideways at 375 px wide. (Task 4)
 
@@ -119,7 +119,7 @@ Situations a real reader or the updater could hit that the design never spells o
   - `MAX_COMPARISONS_PER_RUN = 5`; `TWINS = ROOT / "data" / "twins.json"`.
   - `load_twins() -> dict` (returns `{"pairs": {}, "done": []}` when missing or unreadable); `save_twins(cache: dict) -> None` (writes `json.dumps(cache, indent=2, sort_keys=True) + "\n"` only when the text differs from the file).
   - `build_bill(entry, old=None, with_summary=True)`: when `with_summary` is false it skips `summary_from_api` (summary stays `""` unless given). Existing callers and tests are unchanged.
-  - `is_settled(b: dict) -> bool`: `b["stage"] == "law"` or `b.get("vetoed")`.
+  - `is_settled(b: dict) -> bool`: `b["stage"] == "law"`. A vetoed bill is not settled.
   - `slim_twin(b: dict, how: str) -> dict`: keys `id, number, origin, title, stage, updated, tips, congressUrl, how`, plus `status`, `cleared`, `presented`, `vetoed` when present on `b`; never `events` or `summary`.
   - `attach_twins(watch: list[dict], bills: list[dict], cache: dict, old_by_id: dict, today: str) -> None`, mutating `bills` and `cache`, with one `budget = [MAX_COMPARISONS_PER_RUN]` for the whole run. For each bill (id = `entry.get("id") or f"{type}{number}"`):
     1. id in `cache["done"]` → keep `old_by_id[id]["twin"]` if there is one; no requests.
@@ -139,6 +139,7 @@ Situations a real reader or the updater could hit that the design never spells o
   - `test_known_twin_is_refreshed_not_searched_again`: with `old_by_id` holding a twin with `how == "text"`, `ub.find_twin` patched to raise: the twin is rebuilt from fixtures and no exception is swallowed into the fallback path (assert the refreshed `stage` equals the fixture's stage).
   - `test_settled_bill_is_frozen`: a bill with `stage == "law"` and an old twin: after one `attach_twins` its id is in `cache["done"]`; on a second call with `ub.find_twin` and `ub.build_bill` patched to raise, the old twin is kept unchanged.
   - `test_settled_twin_is_not_refreshed`: old twin with `stage == "law"`: `ub.build_bill` patched to raise; the old twin is kept.
+  - `test_vetoed_bill_and_vetoed_twin_keep_updating`: a bill with `vetoed: True` and `stage` `"second"` is not added to `cache["done"]`, and its pairs survive `prune_cache`; an old twin with `vetoed: True` is rebuilt (so an override that makes it law is picked up).
   - `test_prune_cache`: given `pairs` `{"hr5578|s4631", "hr1|s1", "hr2|s2"}`, tracked unsettled bill `s4631`, tracked settled bill `s1`, and `done == ["s1", "gone"]` with `gone` not on the watchlist: after `prune_cache` only `"hr5578|s4631"` remains in `pairs` and `done == ["s1"]`.
   - `test_at_most_five_new_comparisons_per_run`: a watchlist of 7 bills each with one fixture-backed candidate pair; after `attach_twins`, `fetch_text` was called for no more than 5 pairs' versions and exactly 5 pairs are in `cache["pairs"]`.
   - `test_bill_without_twin_has_no_twin_key`: no related items → no `"twin"`.

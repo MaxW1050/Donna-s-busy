@@ -75,7 +75,7 @@ Word-level similarity of the bill body, fetched from Congress.gov:
 
 Everything below keeps the stored data and the work per run bounded by the number of *active* bills, so dozens of twin pairs stay cheap.
 
-- **Settled bills freeze.** A bill is settled when it is signed into law or vetoed. On the first run where a settled bill's lookup succeeds, its twin record is kept as it is and the bill is marked done in `twins.json`. From then on Donna makes no twin requests for it.
+- **Settled bills freeze.** A bill is settled only when it has become law, by signature or by an overridden veto. A vetoed bill is not settled, because Congress can still override the veto. On the first run where a settled bill's lookup succeeds, its twin record is kept as it is and the bill is marked done in `twins.json`. From then on Donna makes no twin requests for it.
 - **Settled bills' scores are deleted.** Each run drops every pair score unless at least one of its two bills is a tracked, unsettled bill. A bill removed from the watchlist drops its pairs and its done mark the same way.
 - **A twin that is itself settled** is no longer refreshed; its stored record is kept.
 - **Known twins are not searched for again**, only refreshed (the tracked bill's own record, as today). Bills with no twin are searched again every run (one request), since the other chamber can introduce a twin at any time.
