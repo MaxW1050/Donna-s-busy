@@ -101,5 +101,5 @@ This site runs on GitHub Pages. Any static host works for the pages, but the 30-
 
 ## Sharing links
 
-- `#s4631` at the end of the URL jumps to that bill and highlights it.
+- `#s4631` at the end of the URL jumps to that bill.
 - Search, chamber filter and sort are kept in the URL (for example `?chamber=senate`), so a filtered view can be shared.

@@ -6,7 +6,6 @@
   --muted: #9c9fa6;
   --line: #2a2b2e;
   --accent: #8097ff;
-  --accent-soft: #272c47;
   --rep: #f2575c;
   --dem: #2f8dff;  /* a true blue, no purple */
   --law: #9575dc;  /* purple: links, highlights, progress line, law stage */
@@ -25,7 +24,9 @@ html, body { margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 body { min-width: 320px; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--font-ui); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
 h1, h2, h3, .num, .brand { font-variant-ligatures: none; }
-a { color: var(--law); }
+/* Every hyperlink looks like the "House bill" one: grey text, a fainter dashed line below, purple on hover */
+a { color: var(--muted); text-decoration: none; border-bottom: 1px dashed color-mix(in srgb, var(--muted) 40%, transparent); }
+a:hover { color: var(--law); border-color: var(--law); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--law); outline-offset: 2px; border-radius: 4px; }
 h1, h2, h3 { text-wrap: balance; margin: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -33,7 +34,7 @@ h1, h2, h3 { text-wrap: balance; margin: 0; }
 /* Site header */
 .site { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .site-inner { max-width: 960px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; }
-.brand { font: 800 16px var(--font-display); letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+.brand { font: 800 16px var(--font-display); letter-spacing: -.01em; color: var(--ink); text-decoration: none; border: 0; }  /* the wordmark is not a text link */
 
 /* Intro */
 .wrap { max-width: 960px; margin: 0 auto; padding: 56px 20px 0; }
@@ -57,11 +58,9 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 /* One row per bill */
 .list { max-width: 960px; margin: 0 auto; padding: 0 20px; list-style: none; }
 .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 0; padding: 12px 0 14px; border-top: 2px solid var(--ink); }
-.card:target { background: linear-gradient(var(--accent-soft), var(--accent-soft)) no-repeat left top / 100% 100%; box-shadow: 0 0 0 12px var(--accent-soft); border-radius: 2px; }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .num { font: 700 24px/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
-.origin { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
-.origin:hover { color: var(--law); border-color: var(--law); }
+.origin { font-size: 13px; font-weight: 600; line-height: 1; }  /* tight, so its underline hugs the letters like the numbers' */
 .card h2 { font: 700 clamp(22px, 3.4vw, 28px)/1.18 var(--font-display); letter-spacing: -.01em; }
 .sum { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 
@@ -119,13 +118,12 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
    aside: the card's are the ones both lines lead to. */
 /* One row: the toggle, then the companion's name set like the card's own header (.top), smaller */
 .twinhead { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin-top: 10px; margin-left: var(--align, 0px); max-width: calc(90% - 12px - var(--align, 0px)); }  /* wraps before it reaches the line that rises to the President station */
-.twinhead .twintoggle { margin: 0; font-size: 13px; }
-.twintop .num { font-size: 13px; }  /* the same size as the toggle beside it */
-a.twinlink { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }  /* the companion's number, when it has a card of its own */
-a.twinlink:hover { color: var(--law); border-color: var(--law); }
+.twinhead .twintoggle { margin: 0; font-size: 12px; }  /* a step under the History toggle (14px), so the two read as different things */
+.twintop .num { font-size: 12px; }  /* the same size as the toggle beside it (the companion's number is a link when it has a card of its own) */
 .twin { position: relative; }
 .twin .meter { margin-top: 4px; }
 .twin .track > .node:last-of-type { display: none; }
+.twin .hit:hover { background: none; }
 .twin .scale span:last-child, .twin .hit:nth-child(5) { visibility: hidden; }
 .merge { position: absolute; left: 0; right: 0; pointer-events: none; }
 .mergesvg { position: absolute; left: 0; top: 0; overflow: visible; }
