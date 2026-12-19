@@ -231,3 +231,14 @@ class MainTests(unittest.TestCase):
         self.run_main()
         self.assertEqual(self.counts()["hr4103"], 1)
 
+
+
+class FeedsFileTests(unittest.TestCase):
+    def test_real_feeds_file_is_valid(self):
+        feeds = json.loads((HERE.parent / "data" / "feeds.json").read_text())["feeds"]
+        names = [f["name"] for f in feeds]
+        self.assertGreaterEqual(len(feeds), 8)
+        self.assertEqual(len(names), len(set(names)))
+        self.assertTrue(all(f["name"] and f["url"].startswith("https://") for f in feeds))
+        self.assertIn("Associated Press", names)
+        self.assertIn("Reuters", names)
