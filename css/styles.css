@@ -113,25 +113,19 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .histtoggle, .twintoggle { display: flex; align-items: center; gap: 6px; margin: 18px 0 0; padding: 0; background: none; border: 0; cursor: pointer; font: 600 14px var(--font-ui); color: var(--law); }
 .histtoggle::before, .twintoggle::before { content: ""; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; transition: transform .15s; }
 .histtoggle[aria-expanded="true"]::before, .twintoggle[aria-expanded="true"]::before { transform: rotate(90deg); }
-/* A companion bill's line, opened under the card's own. Both lines stop at their 4th station and curve into one shared
-   President station between them (drawn by layoutTwin in app.js), so the two routes visibly end at the same place.
-   Each row's own President station, label and hover area step aside; the shared ones take over. */
+/* A companion bill's line, opened under the card's own. The card's own line is left as it is. The companion's line runs
+   to the same column as the President station, then a perpendicular line (drawn by layoutTwin in app.js) rises to that
+   station, broken where the label "President" sits. The companion's own President station, label and hover area step
+   aside: the card's are the ones both lines lead to. */
 .twintoggle { margin-top: 14px; }
 .twin { position: relative; }
 .twin .meter { margin-top: 6px; }
-.twinopen .main > .meter .track::before, .twin .track::before { right: calc(100% * 3 / 10); }
-.twinopen .main > .meter .fill, .twin .fill { max-width: 60%; }
-.twinopen .main > .meter .track > .node:last-of-type, .twin .track > .node:last-of-type { display: none; }
-.twinopen .main > .meter .scale span:last-child, .twin .scale span:last-child { visibility: hidden; }
-.twinopen .main > .meter .hit:nth-child(5), .twin .hit:nth-child(5), .twinopen .pop.toprez { display: none; }
+.twin .track > .node:last-of-type { display: none; }
+.twin .scale span:last-child, .twin .hit:nth-child(5) { visibility: hidden; }
 .merge { position: absolute; left: 0; right: 0; pointer-events: none; }
 .mergesvg { position: absolute; left: 0; top: 0; overflow: visible; }
 .mergesvg path { fill: none; stroke: var(--track); stroke-width: 4; stroke-linecap: round; }
 .mergesvg path.on { stroke: var(--law); }
-.merge .node { left: 90%; top: 50%; }
-.mergelabel { position: absolute; left: 90%; top: calc(50% + 14px); transform: translateX(-50%); white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--muted); }
-.mergelabel.done { color: var(--ink); }
-.sharedhit { position: absolute; left: 90%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; pointer-events: auto; }
 .twincap { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 .twincap a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
 .twincap a:hover { color: var(--law); border-color: var(--law); }
@@ -153,5 +147,5 @@ footer .fine { margin-top: 16px; font-size: 13px; }
 @media (max-width: 720px) {
   .wrap { padding-top: 40px; }
 }
-@media (max-width: 460px) { .scale span, .mergelabel { font-size: 10px; letter-spacing: -.02em; } }
-@media (max-width: 380px) { .scale span, .mergelabel { font-size: 9px; } }
+@media (max-width: 460px) { .scale span { font-size: 10px; letter-spacing: -.02em; } }
+@media (max-width: 380px) { .scale span { font-size: 9px; } }

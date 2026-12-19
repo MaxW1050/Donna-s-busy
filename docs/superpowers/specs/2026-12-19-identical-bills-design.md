@@ -10,21 +10,22 @@ When the House and Senate each hold a bill with the same text (an "identical bil
 
 *Terminology: readers see "companion bill". The code and this document say "twin" internally, and Congress.gov's own label, "Identical bill", is used only where it is matched.*
 
-A card for a bill that has a companion gets a button, "View companion bill (H.R. 2709: Cleared for the President)". The label names the companion and where it stands, so the news is visible before opening it. Pressing it opens the companion's progress line directly under the bill's own. Both lines run through their first four stations side by side, then curve into one shared President station drawn between them, like two routes joining at an interchange. There is no arrow: the join says "one of these two gets signed". The shared station and its label replace each row's own President station.
+A card for a bill that has a companion gets a button, "View companion bill (H.R. 2709: Cleared for the President)". The label names the companion and where it stands, so the news is visible before opening it. Pressing it opens the companion's progress line directly under the bill's own. **The bill's own line is left exactly as it is.** The companion's line runs right to the same column as the President station, then turns up in a perpendicular line that rises to that station. The perpendicular line is broken where the bill's own "President" label sits, so the label reads as part of the line. The companion's own President station and label are not drawn: the bill's are the ones both lines lead to.
 
 ```
 S. 4103  Senate bill                       
 Save Our Sequoias Act
 
- ●━━━━●━━━━●━━━━◎╌╌╌╌╌╌╌╌╮
- Intro Cmte Senate House   ╰──◯
- [ Hide companion bill ]      ╭──   President
- ●━━━━●━━━━●━━━━●━━━━━━━━╯
+ ●━━━━●━━━━●━━━━◎╌╌╌╌╌╌╌╌○
+ Intro Cmte Senate House  ┆
+ [ Hide companion bill ]   President
+                           ┆
+ ●━━━━●━━━━●━━━━●━━━━━━━━━┘
  Intro Cmte House Senate
  H.R. 2709 · House bill · companion
 ```
 
-Each curve is purple once its bill has reached the President, gray before. The shared station is filled once either bill is signed into law. Hovering it shows the President tooltip of the bill that was signed. The companion's labels follow its own chamber. Pressing the button again closes it. Cards with no companion get no button.
+The perpendicular line is purple once the companion has reached the President, gray before. The companion's labels follow its own chamber. Pressing the button again closes it and leaves the card exactly as it was. Cards with no companion get no button.
 
 ## Goals
 

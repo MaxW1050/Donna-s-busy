@@ -188,7 +188,7 @@
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%"></i>').join("");
     const text = withPop && waiting && popText(b, step);
-    const pop = text ? '<span class="pop' + (step === N - 1 ? " toprez" : "") + '" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
+    const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
     const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + STAGES.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
@@ -199,9 +199,9 @@
       '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>";
   }
 
-  /* The button that opens a bill's companion, and the companion's line under the bill's own. Both lines run to one
-     shared President station between them: each curves in from its last chamber station, like two routes joining
-     at an interchange (see layoutTwin). */
+  /* The button that opens a bill's companion, and the companion's line under the bill's own. The bill's own line stays
+     as it is. The companion's line runs right to the same column as the President station, then a perpendicular line
+     rises to that station, broken where the label "President" sits (see layoutTwin). */
   function twinBlock(b) {
     const t = b.twin;
     if (!t) return "";
@@ -214,28 +214,26 @@
       "</div>";
   }
 
-  /* Draw the shared President station between the two lines. Needs the companion on screen, so it runs when the
-     companion opens and again when the window or fonts change the layout. Positions are measured, not assumed. */
+  /* Draw the perpendicular line from the companion's line up to the bill's President station, leaving a gap around
+     the bill's own "President" label. Needs the companion on screen, so it runs when the companion opens and again
+     when the window or fonts change the layout. Positions are measured, not assumed. */
   function layoutTwin(box) {
-    const card = box.closest(".card"), b = BY_ID.get(card.id), t = b.twin;
+    const card = box.closest(".card"), t = BY_ID.get(card.id).twin;
     const mid = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
     const mainTrack = card.querySelector(".main > .meter .track");
     const w = mainTrack.getBoundingClientRect().width, top = mid(mainTrack), h = mid(box.querySelector(".track")) - top;
-    const x4 = w * 0.7, x5 = w * 0.9, bend = (x5 - x4) * 0.3;  // from the 4th station to the shared one at the 5th's place
-    const curve = (y) => "M" + x4 + " " + y + " C" + (x4 + bend) + " " + y + " " + (x4 + bend) + " " + h / 2 + " " + x5 + " " + h / 2;
-    /* A line is colored where its bill has reached the President: signed, or waiting there and no longer being prepared */
-    const reaches = (x) => x.stage === "law" || (x.stage === "second" && !preparing(x) && !x.vetoed && !x.rejected);
-    const signed = b.stage === "law" || t.stage === "law";
-    const waiting = !signed && [b, t].some((x) => x.stage === "second" && !x.vetoed && !x.rejected);
-    const src = [t, b].find((x) => x.stage === "law") || [b, t].find((x) => x.tips && x.tips.law);  // whose President tooltip to show
-    const hit = src ? '<span class="hit sharedhit" role="img" tabindex="0" data-bill="' + esc(src.id) + '" data-i="4" aria-label="President: ' + esc(tipView(src, 4).text.replace(/\n/g, " ")) + '"></span>' : "";
+    const text = document.createRange();
+    text.selectNodeContents(card.querySelector(".main > .meter .scale span:last-child"));
+    const label = text.getBoundingClientRect();
+    const x = w * 0.9, gap = 6, station = 9;  // the line's x, the space left around the label, and the station's edge
+    const above = label.top - top - gap, below = label.bottom - top + gap;
+    /* Colored once the companion has reached the President: signed, or waiting there and no longer being prepared */
+    const reached = t.stage === "law" || (t.stage === "second" && !preparing(t) && !t.vetoed && !t.rejected);
     const merge = box.querySelector(".merge");
     merge.style.top = (top - box.getBoundingClientRect().top) + "px";
     merge.style.height = h + "px";
     merge.innerHTML = '<svg class="mergesvg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' +
-        '<path class="' + (reaches(b) ? "on" : "") + '" d="' + curve(0) + '"/><path class="' + (reaches(t) ? "on" : "") + '" d="' + curve(h) + '"/></svg>' +
-      '<i class="node shared' + (signed ? " done" : waiting ? " wait" : "") + '"></i>' +
-      '<span class="mergelabel' + (signed ? " done" : "") + '">President</span>' + hit;
+      '<path class="' + (reached ? "on" : "") + '" d="' + (above > station ? "M" + x + " " + station + " V" + above + " " : "") + "M" + x + " " + below + " V" + h + '"/></svg>';
   }
 
   function card(b) {
@@ -362,7 +360,6 @@
     const box = $(t.getAttribute("aria-controls"));
     t.setAttribute("aria-expanded", open);
     t.textContent = open ? "Hide companion bill" : t.dataset.label;
-    t.closest(".card").classList.toggle("twinopen", open);
     box.hidden = !open;
     if (open) layoutTwin(box);
   });
