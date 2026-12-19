@@ -59,7 +59,6 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 /* One row per bill */
 .list { max-width: 960px; margin: 0 auto; padding: 0 20px; list-style: none; }
 .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 0; padding: 12px 0 14px; border-top: 2px solid var(--ink); }
-.card:target { background: linear-gradient(var(--accent-soft), var(--accent-soft)) no-repeat left top / 100% 100%; box-shadow: 0 0 0 12px var(--accent-soft); border-radius: 2px; }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .num { font: 700 24px/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
 .origin { font-size: 13px; font-weight: 600; }
@@ -125,6 +124,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .twin { position: relative; }
 .twin .meter { margin-top: 4px; }
 .twin .track > .node:last-of-type { display: none; }
+.twin .hit:hover { background: none; }
 .twin .scale span:last-child, .twin .hit:nth-child(5) { visibility: hidden; }
 .merge { position: absolute; left: 0; right: 0; pointer-events: none; }
 .mergesvg { position: absolute; left: 0; top: 0; overflow: visible; }
