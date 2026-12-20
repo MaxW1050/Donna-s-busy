@@ -105,18 +105,20 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .meter.play .node.done { animation: light .5s cubic-bezier(.2,.7,.2,1) calc(var(--dur) * var(--at)) backwards; }
 .meter.play .node.wait, .meter.play .node.stop { animation: land .7s cubic-bezier(.2,.7,.2,1) calc(var(--dur) * var(--at)) backwards; }
 .meter.play .node.wait::before, .meter.play .node.stop::before { animation: burst 1.6s linear calc(var(--dur) * var(--at)), radiate 4.8s ease-out calc(var(--dur) * var(--at) + 1.6s) infinite; }
-.meter.play .node.wait::after, .meter.play .node.stop::after { animation: burst2 1.6s linear calc(var(--dur) * var(--at) + .12s), radiate 4.8s ease-out calc(var(--dur) * var(--at) + 4s) infinite; }  /* the idle rings stay half a cycle apart */
+.meter.play .node.wait::after, .meter.play .node.stop::after { animation: burst2 1.6s linear calc(var(--dur) * var(--at)), radiate 4.8s ease-out calc(var(--dur) * var(--at) + 4s) infinite; }  /* the idle rings stay half a cycle apart */
 .meter.play .pop { transition: opacity .4s ease, transform .4s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--dur) + .3s); }
 .meter.play .scale span.done { transition: color .3s; transition-delay: calc(var(--dur) * var(--at)); }
 @keyframes spark { 0% { left: calc(100% / 10); opacity: 1; } 80% { opacity: 1; } 100% { left: var(--end); opacity: 0; } }
 @keyframes light { from { background: var(--surface); border-color: var(--track); transform: scale(1); } 40% { background: var(--tone); border-color: #d4c5ff; transform: scale(1.55); } }
 @keyframes land { from { background: var(--surface); border-color: var(--track); transform: scale(1); } 35% { background: var(--bg); border-color: var(--ring); transform: scale(1.7); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ring) 35%, transparent), 0 0 18px var(--ring); } to { box-shadow: 0 0 0 0 transparent; } }
 /* The big halo: one 1.6s motion, sampled and played linearly so nothing stalls. The ring shoots out to its largest (about
-   2.95x) at 0.48s, turns straight into the recede with no plateau, and fades back to the station by 1.6s. The color shift
+   2.95x) at 0.48s, turns straight into the recede with no plateau, and fades back to the station by 1.6s. The inner
+   ring (burst2) runs in lockstep with it: if it lagged, the two peaks would overlap and read as a pause at the top.
+   Only size and transparency animate, so the browser can run it off the main thread and it stays smooth mid-scroll. The color shift
    (--shift) starts a little before the peak and runs 1.25s, so color and halo are both moving at the top, and the line's swell
    peaks with the halo. */
 @keyframes burst {
-  0% { transform: scale(1.000); opacity: 0.850; box-shadow: 0 0 14px var(--ring); }
+  0% { transform: scale(1.000); opacity: 0.850; }
   4.17% { transform: scale(1.727); opacity: 0.845; }
   8.33% { transform: scale(2.028); opacity: 0.834; }
   12.5% { transform: scale(2.259); opacity: 0.819; }
@@ -124,7 +126,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
   20.83% { transform: scale(2.625); opacity: 0.781; }
   25% { transform: scale(2.780); opacity: 0.758; }
   29.17% { transform: scale(2.923); opacity: 0.732; }
-  30% { transform: scale(2.950); opacity: 0.726; box-shadow: 0 0 10px var(--ring); }
+  30% { transform: scale(2.950); opacity: 0.726; }
   33.33% { transform: scale(2.830); opacity: 0.703; }
   37.5% { transform: scale(2.683); opacity: 0.673; }
   41.67% { transform: scale(2.539); opacity: 0.641; }
@@ -141,7 +143,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
   87.5% { transform: scale(1.208); opacity: 0.164; }
   91.67% { transform: scale(1.123); opacity: 0.110; }
   95.83% { transform: scale(1.050); opacity: 0.056; }
-  100% { transform: scale(1.000); opacity: 0.000; box-shadow: 0 0 0 transparent; } }
+  100% { transform: scale(1.000); opacity: 0.000; } }
 @keyframes burst2 {
   0% { transform: scale(1.000); opacity: 0.550; }
   4.17% { transform: scale(1.425); opacity: 0.547; }
@@ -185,7 +187,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .node.fin { --ring: var(--tone); }  /* green once the line has shifted */
 .node.fin::before, .node.fin::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0; }
 .meter.play .node.fin::before { animation: burst 1.6s linear var(--dur); }
-.meter.play .node.fin::after { animation: burst2 1.6s linear calc(var(--dur) + .12s); }
+.meter.play .node.fin::after { animation: burst2 1.6s linear var(--dur); }
 .scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 6px; }
 .scale span { text-align: center; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--muted); }
 .scale span.done { color: var(--ink); }
