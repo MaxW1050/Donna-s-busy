@@ -11,6 +11,7 @@ struct StationTip: View {
                 RunsText(runs: lines[index], size: 13, textStyle: .footnote)
             }
         }
+        .lineSpacing(2.5)
         .foregroundStyle(.white)
         .multilineTextAlignment(.leading)
         .fixedSize(horizontal: false, vertical: true)

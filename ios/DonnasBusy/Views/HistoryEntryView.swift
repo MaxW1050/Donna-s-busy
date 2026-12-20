@@ -11,6 +11,7 @@ struct HistoryEntryView: View {
                 .font(Theme.font(12, .semibold, relativeTo: .caption))
                 .foregroundStyle(Theme.muted)
             RunsText(runs: item.runs, size: 14, textStyle: .subheadline)
+                .lineSpacing(4.5)
                 .foregroundStyle(Theme.ink)
             if let source = item.source {
                 DashedLink(title: source.label, url: source.url)

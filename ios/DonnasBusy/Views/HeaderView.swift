@@ -19,11 +19,13 @@ struct HeaderView: View {
             Text("Follow a bill from filing to law")
                 .font(Theme.font(40, .bold, relativeTo: .largeTitle))
                 .tracking(-0.8)
+                .lineSpacing(-6)
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
             Text("Each line shows how far a bill in the 119th Congress (2025 to 2027) has travelled. Tap a station to see what happened.")
                 .font(Theme.font(16, .regular, relativeTo: .callout))
+                .lineSpacing(5.5)
                 .foregroundStyle(Theme.muted)
                 .padding(.top, 20)
             if let updatedText {

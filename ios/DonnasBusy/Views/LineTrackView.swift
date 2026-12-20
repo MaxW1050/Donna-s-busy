@@ -15,7 +15,7 @@ struct LineTrackView: View {
                 .overlay(alignment: .topLeading) {
                     if let bubble {
                         StationTip(lines: bubble.lines)
-                            .frame(maxWidth: min(200, max(width - 16, 80)))
+                            .frame(maxWidth: min(180, max(width - 16, 80)))
                             .alignmentGuide(.leading) { dimensions in
                                 -min(max(anchor - dimensions.width / 2, 0), max(width - dimensions.width, 0))
                             }

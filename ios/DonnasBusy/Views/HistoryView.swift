@@ -29,9 +29,11 @@ struct HistoryView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityValue(isOpen ? "Expanded" : "Collapsed")
+                .padding(.top, 4)
             }
             if let latest {
                 HistoryEntryView(item: latest)
+                    .padding(.top, history.isEmpty ? 14 : 0)
             }
             if isOpen {
                 VStack(alignment: .leading, spacing: 8) {

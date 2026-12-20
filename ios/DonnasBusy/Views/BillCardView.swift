@@ -37,6 +37,7 @@ struct BillCardView: View {
                     .accessibilityAddTraits(.isHeader)
                 RunsText(runs: rules.rich(bill.summary ?? ""), size: 16, textStyle: .callout)
                     .foregroundStyle(Theme.muted)
+                    .lineSpacing(5.5)
                     .lineLimit(2)
                     .padding(.top, 10)
                 ProgressLineView(
