@@ -106,6 +106,10 @@ The updater finds a bill's companion in this order:
 
 No bill text is stored. `data/twins.json` keeps only each pair's score and the bills that have become law. A bill that became law keeps the companion it had and is no longer looked up. A score under 95% is trusted for a day and then checked again. A run makes at most 5 new text comparisons, so many new pairs are worked through over several runs. A vetoed bill keeps updating, since Congress can still override the veto.
 
+## iPhone app
+
+`ios/` holds a native iPhone app that shows the same bills from the same data: it downloads the `.json` copies from the published site. See [ios/README.md](ios/README.md) to open it in Xcode and run it.
+
 ## Put it online
 
 This site runs on GitHub Pages. Any static host works for the pages, but the 30-minute updates rely on GitHub Actions.
