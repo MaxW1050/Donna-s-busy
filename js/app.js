@@ -303,8 +303,10 @@
   function readParams() {
     const p = new URLSearchParams(location.search);
     if (p.has("q")) $("q").value = p.get("q");
-    if (p.has("chamber")) $("chamber").value = p.get("chamber");
-    if (p.has("sort")) $("sort").value = p.get("sort");
+    /* A value that is not one of the options (a mistyped or old link) is ignored, not shown as a blank box */
+    const pick = (id) => { const v = p.get(id); if ([...$(id).options].some((o) => o.value === v)) $(id).value = v; };
+    pick("chamber");
+    pick("sort");
   }
   function writeParams() {
     const p = new URLSearchParams();
