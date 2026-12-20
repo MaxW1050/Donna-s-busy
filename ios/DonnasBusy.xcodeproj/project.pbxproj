@@ -1,0 +1,334 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D0B5A0010000000000000001 /* DonnaCore in Frameworks */ = {isa = PBXBuildFile; productRef = D0B5C0010000000000000001 /* DonnaCore */; };
+		D0B5A0010000000000000002 /* bills.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000002 /* bills.json */; };
+		D0B5A0010000000000000003 /* live.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000003 /* live.json */; };
+		D0B5A0010000000000000004 /* buzz.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000004 /* buzz.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		D0B5F0010000000000000001 /* DonnasBusy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DonnasBusy.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D0B5F0010000000000000002 /* bills.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = bills.json; path = ../data/bills.json; sourceTree = SOURCE_ROOT; };
+		D0B5F0010000000000000003 /* live.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = live.json; path = ../data/live.json; sourceTree = SOURCE_ROOT; };
+		D0B5F0010000000000000004 /* buzz.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = buzz.json; path = ../data/buzz.json; sourceTree = SOURCE_ROOT; };
+		D0B5F0010000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D0B5F0010000000000000006 /* DonnaCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = DonnaCore; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		D0B5E0010000000000000001 /* DonnasBusy */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DonnasBusy;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D0B5B0010000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0B5A0010000000000000001 /* DonnaCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D0B5E0010000000000000000 = {
+			isa = PBXGroup;
+			children = (
+				D0B5E0010000000000000001 /* DonnasBusy */,
+				D0B5F0010000000000000006 /* DonnaCore */,
+				D0B5E0010000000000000002 /* Config */,
+				D0B5E0010000000000000003 /* Snapshot */,
+				D0B5E0010000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D0B5E0010000000000000002 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				D0B5F0010000000000000005 /* Info.plist */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		D0B5E0010000000000000003 /* Snapshot */ = {
+			isa = PBXGroup;
+			children = (
+				D0B5F0010000000000000002 /* bills.json */,
+				D0B5F0010000000000000003 /* live.json */,
+				D0B5F0010000000000000004 /* buzz.json */,
+			);
+			name = Snapshot;
+			sourceTree = "<group>";
+		};
+		D0B5E0010000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D0B5F0010000000000000001 /* DonnasBusy.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D0B5D0010000000000000001 /* DonnasBusy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D0B510010000000000000002 /* Build configuration list for PBXNativeTarget "DonnasBusy" */;
+			buildPhases = (
+				D0B5B0010000000000000001 /* Sources */,
+				D0B5B0010000000000000002 /* Frameworks */,
+				D0B5B0010000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				D0B5E0010000000000000001 /* DonnasBusy */,
+			);
+			name = DonnasBusy;
+			packageProductDependencies = (
+				D0B5C0010000000000000001 /* DonnaCore */,
+			);
+			productName = DonnasBusy;
+			productReference = D0B5F0010000000000000001 /* DonnasBusy.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D0B5900100000000000000AA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					D0B5D0010000000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = D0B510010000000000000001 /* Build configuration list for PBXProject "DonnasBusy" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D0B5E0010000000000000000;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D0B530010000000000000001 /* XCLocalSwiftPackageReference "DonnaCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D0B5E0010000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D0B5D0010000000000000001 /* DonnasBusy */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D0B5B0010000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0B5A0010000000000000002 /* bills.json in Resources */,
+				D0B5A0010000000000000003 /* live.json in Resources */,
+				D0B5A0010000000000000004 /* buzz.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D0B5B0010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		D0B520010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D0B520010000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D0B520010000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Donna's busy";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.maxw1050.DonnasBusy;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D0B520010000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Donna's busy";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.maxw1050.DonnasBusy;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D0B510010000000000000001 /* Build configuration list for PBXProject "DonnasBusy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D0B520010000000000000001 /* Debug */,
+				D0B520010000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D0B510010000000000000002 /* Build configuration list for PBXNativeTarget "DonnasBusy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D0B520010000000000000003 /* Debug */,
+				D0B520010000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		D0B530010000000000000001 /* XCLocalSwiftPackageReference "DonnaCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = DonnaCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D0B5C0010000000000000001 /* DonnaCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DonnaCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D0B5900100000000000000AA /* Project object */;
+}
