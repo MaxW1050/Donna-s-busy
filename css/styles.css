@@ -104,90 +104,38 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .meter.play .spark { display: block; animation: spark var(--dur) linear backwards; }
 .meter.play .node.done { animation: light .5s cubic-bezier(.2,.7,.2,1) calc(var(--dur) * var(--at)) backwards; }
 .meter.play .node.wait, .meter.play .node.stop { animation: land .7s cubic-bezier(.2,.7,.2,1) calc(var(--dur) * var(--at)) backwards; }
-.meter.play .node.wait::before, .meter.play .node.stop::before { animation: burst 1.6s linear calc(var(--dur) * var(--at)), radiate 4.8s ease-out calc(var(--dur) * var(--at) + 1.6s) infinite; }
-.meter.play .node.wait::after, .meter.play .node.stop::after { animation: burst2 1.6s linear calc(var(--dur) * var(--at)), radiate 4.8s ease-out calc(var(--dur) * var(--at) + 4s) infinite; }  /* the idle rings stay half a cycle apart */
+.meter.play .node.wait::before, .meter.play .node.stop::before { animation: burst 1.3s cubic-bezier(.12,.75,.2,1) calc(var(--dur) * var(--at)), fade 1s linear calc(var(--dur) * var(--at)), radiate 4.8s ease-out calc(var(--dur) * var(--at) + 1.6s) infinite; }
+.meter.play .node.wait::after, .meter.play .node.stop::after { animation: burst2 1.3s cubic-bezier(.12,.75,.2,1) calc(var(--dur) * var(--at) + .12s), fade2 1s linear calc(var(--dur) * var(--at) + .12s), radiate 4.8s ease-out calc(var(--dur) * var(--at) + 4s) infinite; }  /* the idle rings stay half a cycle apart */
 .meter.play .pop { transition: opacity .4s ease, transform .4s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--dur) + .3s); }
 .meter.play .scale span.done { transition: color .3s; transition-delay: calc(var(--dur) * var(--at)); }
 @keyframes spark { 0% { left: calc(100% / 10); opacity: 1; } 80% { opacity: 1; } 100% { left: var(--end); opacity: 0; } }
 @keyframes light { from { background: var(--surface); border-color: var(--track); transform: scale(1); } 40% { background: var(--tone); border-color: #d4c5ff; transform: scale(1.55); } }
 @keyframes land { from { background: var(--surface); border-color: var(--track); transform: scale(1); } 35% { background: var(--bg); border-color: var(--ring); transform: scale(1.7); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ring) 35%, transparent), 0 0 18px var(--ring); } to { box-shadow: 0 0 0 0 transparent; } }
-/* The big halo: one 1.6s motion, sampled and played linearly so nothing stalls. The ring shoots out to its largest (about
-   2.95x) at 0.48s, turns straight into the recede with no plateau, and fades back to the station by 1.6s. The inner
-   ring (burst2) runs in lockstep with it: if it lagged, the two peaks would overlap and read as a pause at the top.
-   Only size and transparency animate, so the browser can run it off the main thread and it stays smooth mid-scroll. The color shift
-   (--shift) starts a little before the peak and runs 1.25s, so color and halo are both moving at the top, and the line's swell
-   peaks with the halo. */
-@keyframes burst {
-  0% { transform: scale(1.000); opacity: 0.850; }
-  4.17% { transform: scale(1.727); opacity: 0.845; }
-  8.33% { transform: scale(2.028); opacity: 0.834; }
-  12.5% { transform: scale(2.259); opacity: 0.819; }
-  16.67% { transform: scale(2.453); opacity: 0.802; }
-  20.83% { transform: scale(2.625); opacity: 0.781; }
-  25% { transform: scale(2.780); opacity: 0.758; }
-  29.17% { transform: scale(2.923); opacity: 0.732; }
-  30% { transform: scale(2.950); opacity: 0.726; }
-  33.33% { transform: scale(2.830); opacity: 0.703; }
-  37.5% { transform: scale(2.683); opacity: 0.673; }
-  41.67% { transform: scale(2.539); opacity: 0.641; }
-  45.83% { transform: scale(2.397); opacity: 0.606; }
-  50% { transform: scale(2.259); opacity: 0.570; }
-  54.17% { transform: scale(2.124); opacity: 0.531; }
-  58.33% { transform: scale(1.993); opacity: 0.491; }
-  62.5% { transform: scale(1.866); opacity: 0.449; }
-  66.67% { transform: scale(1.743); opacity: 0.406; }
-  70.83% { transform: scale(1.625); opacity: 0.360; }
-  75% { transform: scale(1.511); opacity: 0.314; }
-  79.17% { transform: scale(1.403); opacity: 0.265; }
-  83.33% { transform: scale(1.302); opacity: 0.215; }
-  87.5% { transform: scale(1.208); opacity: 0.164; }
-  91.67% { transform: scale(1.123); opacity: 0.110; }
-  95.83% { transform: scale(1.050); opacity: 0.056; }
-  100% { transform: scale(1.000); opacity: 0.000; } }
-@keyframes burst2 {
-  0% { transform: scale(1.000); opacity: 0.550; }
-  4.17% { transform: scale(1.425); opacity: 0.547; }
-  8.33% { transform: scale(1.601); opacity: 0.540; }
-  12.5% { transform: scale(1.736); opacity: 0.530; }
-  16.67% { transform: scale(1.850); opacity: 0.519; }
-  20.83% { transform: scale(1.950); opacity: 0.505; }
-  25% { transform: scale(2.041); opacity: 0.490; }
-  29.17% { transform: scale(2.124); opacity: 0.473; }
-  30% { transform: scale(2.140); opacity: 0.470; }
-  33.33% { transform: scale(2.070); opacity: 0.455; }
-  37.5% { transform: scale(1.984); opacity: 0.435; }
-  41.67% { transform: scale(1.899); opacity: 0.414; }
-  45.83% { transform: scale(1.817); opacity: 0.392; }
-  50% { transform: scale(1.736); opacity: 0.369; }
-  54.17% { transform: scale(1.657); opacity: 0.344; }
-  58.33% { transform: scale(1.581); opacity: 0.318; }
-  62.5% { transform: scale(1.506); opacity: 0.291; }
-  66.67% { transform: scale(1.435); opacity: 0.263; }
-  70.83% { transform: scale(1.365); opacity: 0.233; }
-  75% { transform: scale(1.299); opacity: 0.203; }
-  79.17% { transform: scale(1.236); opacity: 0.172; }
-  83.33% { transform: scale(1.176); opacity: 0.139; }
-  87.5% { transform: scale(1.121); opacity: 0.106; }
-  91.67% { transform: scale(1.072); opacity: 0.071; }
-  95.83% { transform: scale(1.029); opacity: 0.036; }
-  100% { transform: scale(1.000); opacity: 0.000; } }
+/* The big halo: the original smooth burst, a third smaller. It shoots out and keeps slowing (ease-out, 1.3s) while it fades
+   evenly over 1s, so it never turns around or holds. A second ring echoes it 0.12s later. Only size and transparency
+   animate, so it stays smooth while the page scrolls. The color shift (--shift) starts 0.1s after the halo fires and takes
+   0.9s, so the ring, still visible, changes color with the line as it expands and fades. */
+@keyframes burst { from { transform: scale(1); } to { transform: scale(2.95); } }
+@keyframes burst2 { from { transform: scale(1); } to { transform: scale(2.14); } }
+@keyframes fade { from { opacity: .9; } to { opacity: 0; } }
+@keyframes fade2 { from { opacity: .7; } to { opacity: 0; } }
 
 /* The line's color is --tone: purple while a bill is in progress, green once it is law, red once it has finally failed.
    When a line plays in, it runs purple, and after the halo peaks the whole line shifts to its outcome color while it
    swells a little and settles back. Registered as a color so the shift is a smooth blend. */
 @property --tone { syntax: "<color>"; inherits: true; initial-value: #9575dc; }
-.meter { --tone: var(--law); --shift: calc(var(--dur) + .15s); }
+.meter { --tone: var(--law); --shift: calc(var(--dur) + .1s); }
 .meter.ok { --tone: var(--ok); }
 .meter.bad { --tone: var(--bad); }
-.meter.play.ok, .meter.play.bad { animation: tone 1.25s cubic-bezier(.3,0,.7,1) var(--shift) backwards; }
-.meter.play.ok .fill, .meter.play.bad .fill { animation: grow var(--dur) linear backwards, swell 1.25s ease-in-out var(--shift); }
+.meter.play.ok, .meter.play.bad { animation: tone .9s cubic-bezier(.35,0,.25,1) var(--shift) backwards; }
+.meter.play.ok .fill, .meter.play.bad .fill { animation: grow var(--dur) linear backwards, swell .9s ease-in-out var(--shift); }
 @keyframes tone { from { --tone: var(--law); } }
 @keyframes swell { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(1.6); box-shadow: 0 0 8px 1px var(--tone); } }
 /* A signed bill has no waiting station, so its President station gets the halo, in green */
 .node.fin { --ring: var(--tone); }  /* green once the line has shifted */
 .node.fin::before, .node.fin::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0; }
-.meter.play .node.fin::before { animation: burst 1.6s linear var(--dur); }
-.meter.play .node.fin::after { animation: burst2 1.6s linear var(--dur); }
+.meter.play .node.fin::before { animation: burst 1.3s cubic-bezier(.12,.75,.2,1) var(--dur), fade 1s linear var(--dur); }
+.meter.play .node.fin::after { animation: burst2 1.3s cubic-bezier(.12,.75,.2,1) calc(var(--dur) + .12s), fade2 1s linear calc(var(--dur) + .12s); }
 .scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 6px; }
 .scale span { text-align: center; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--muted); }
 .scale span.done { color: var(--ink); }
