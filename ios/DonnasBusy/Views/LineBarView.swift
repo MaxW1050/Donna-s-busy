@@ -9,6 +9,12 @@ struct LineBarView: View {
     /// Which stations pulse now (see `LineAnimation.pulsesIdle`).
     let pulses: [Bool]
     let reduceMotion: Bool
+    /// A companion's line has no President station: its connector leaves from that column instead.
+    let hidesLastStation: Bool
+
+    private var visibleStationIndices: Range<Int> {
+        0..<(hidesLastStation ? max(meter.stations.count - 1, 0) : meter.stations.count)
+    }
 
     var body: some View {
         let stationCount = CGFloat(meter.stations.count)
@@ -30,7 +36,7 @@ struct LineBarView: View {
                     .opacity(frame.sparkOpacity)
                     .offset(x: width * 0.1 + fullFill * frame.sparkPosition - 13, y: 11)
             }
-            ForEach(meter.stations.indices, id: \.self) { index in
+            ForEach(visibleStationIndices, id: \.self) { index in
                 LineNodeView(
                     station: meter.stations[index],
                     tone: tone,

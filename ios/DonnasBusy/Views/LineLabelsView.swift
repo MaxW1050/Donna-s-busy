@@ -1,12 +1,20 @@
 import DonnaCore
 import SwiftUI
 
-/// The names under the stations. The reached one is bold, earlier ones are bright, the rest muted. Each reached
-/// station's label brightens as the line lights it.
+/// The names under the stations. The reached one is bold, earlier ones are bright, the rest muted. When a line plays,
+/// each reached station's label brightens as the line lights it.
 struct LineLabelsView: View {
     let stations: [Station]
-    /// Per station, 0 to 1: how bright a reached station's label is.
-    let brightness: [Double]
+    /// The seconds the line takes to fill, so each label can brighten when the fill reaches it.
+    let duration: Double
+    /// False while the line is armed: reached labels are still muted.
+    let lit: Bool
+    /// True while the line plays: the labels brighten one after another instead of at once.
+    let animates: Bool
+    /// A companion's line keeps the President label's space but not the label.
+    let hidesLast: Bool
+    /// Set to publish this row's measurements under the line's key (see `LineMark`).
+    let markKey: String?
 
     var body: some View {
         HStack(spacing: 0) {
@@ -14,11 +22,24 @@ struct LineLabelsView: View {
                 let station = stations[index]
                 Text(station.label)
                     .font(Theme.font(11, station.labelCurrent ? .bold : .medium, relativeTo: .caption2))
-                    .foregroundStyle(station.labelDone ? Theme.label(mix: brightness[index]) : Theme.muted)
+                    .foregroundStyle(station.labelDone && lit ? Theme.ink : Theme.muted)
+                    .animation(animates ? .easeOut(duration: 0.3).delay(duration * station.at) : nil, value: lit)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
+                    .anchorPreference(key: LineMarksKey.self, value: .bounds) { anchor in
+                        marks(for: index == 0 ? .firstLabel : nil, anchor)
+                    }
                     .frame(maxWidth: .infinity)
+                    .opacity(hidesLast && index == stations.count - 1 ? 0 : 1)
             }
         }
+        .anchorPreference(key: LineMarksKey.self, value: .bounds) { anchor in
+            marks(for: .labels, anchor)
+        }
+    }
+
+    private func marks(for part: LineMark.Part?, _ anchor: Anchor<CGRect>) -> [LineMark] {
+        guard let markKey, let part else { return [] }
+        return [LineMark(lineKey: markKey, part: part, bounds: anchor)]
     }
 }

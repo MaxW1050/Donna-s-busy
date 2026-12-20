@@ -9,6 +9,7 @@ struct LineTrackView: View {
     let frame: LineFrame
     let pulses: [Bool]
     let reduceMotion: Bool
+    let hidesLastStation: Bool
     /// 0 to 1: how far the bubble has faded and slid in. A tapped tooltip is always 1; the popup fades in after the line.
     let bubbleReveal: Double
 
@@ -16,7 +17,7 @@ struct LineTrackView: View {
         GeometryReader { proxy in
             let width = proxy.size.width
             let anchor = width * (CGFloat(bubble?.station ?? 0) + 0.5) / CGFloat(max(meter.stations.count, 1))
-            LineBarView(meter: meter, width: width, frame: frame, pulses: pulses, reduceMotion: reduceMotion)
+            LineBarView(meter: meter, width: width, frame: frame, pulses: pulses, reduceMotion: reduceMotion, hidesLastStation: hidesLastStation)
                 .overlay(alignment: .topLeading) {
                     if let bubble {
                         StationTip(lines: bubble.lines)

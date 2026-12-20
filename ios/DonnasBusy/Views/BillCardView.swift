@@ -8,6 +8,12 @@ struct BillCardView: View {
     @Binding var activeTip: StationTipTarget?
     /// The ids of the bills whose History is open. The list owns it, so it survives the card scrolling away.
     @Binding var openHistories: Set<String>
+    /// The ids of the bills whose companion line is open.
+    @Binding var openCompanions: Set<String>
+    /// Scroll to another bill's card (clearing the search and filter first if they hide it).
+    let onShowCard: (String) -> Void
+
+    @State private var metrics = CompanionMetrics()
 
     /// The station of this card's own line whose tooltip is showing, if any.
     private var activeStation: Int? {
@@ -41,9 +47,21 @@ struct BillCardView: View {
                     trackerKey: bill.id,
                     tip: activeStation.flatMap { rules.tip(billID: bill.id, station: $0) },
                     activeStation: activeStation,
-                    onSelect: select
+                    onSelect: select,
+                    publishesMarks: bill.twin != nil
                 )
-                // Task 10: the companion row ("View companion" and the companion's line) goes here, under the line.
+                if let twin = bill.twin {
+                    CompanionView(
+                        bill: bill,
+                        twin: twin,
+                        rules: rules,
+                        metrics: metrics,
+                        isOpen: openCompanions.contains(bill.id),
+                        onToggle: toggleCompanion,
+                        onShowCard: onShowCard,
+                        activeTip: $activeTip
+                    )
+                }
                 HistoryView(
                     latest: rules.latest(bill),
                     history: rules.history(bill),
@@ -53,6 +71,26 @@ struct BillCardView: View {
             }
             .padding(.top, 12)
             .padding(.bottom, 14)
+            .overlayPreferenceValue(LineMarksKey.self) { marks in
+                if let twin = bill.twin {
+                    CompanionLayoutView(
+                        marks: marks,
+                        mainKey: bill.id,
+                        companionKey: "t:" + twin.id,
+                        showsConnector: openCompanions.contains(bill.id),
+                        reached: rules.twinReachedPresident(twin)
+                    )
+                }
+            }
+            .onPreferenceChange(CompanionMetricsKey.self) { newValue in
+                metrics = newValue
+            }
+        }
+    }
+
+    private func toggleCompanion() {
+        if openCompanions.remove(bill.id) == nil {
+            openCompanions.insert(bill.id)
         }
     }
 

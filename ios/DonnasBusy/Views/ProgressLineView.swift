@@ -16,6 +16,11 @@ struct ProgressLineView: View {
     let tip: [[Run]]?
     let activeStation: Int?
     let onSelect: (Int) -> Void
+    /// A companion's line: no President station, label or tap area (their space stays), a small gap above, and it
+    /// plays the first time it opens whichever way the list last moved.
+    var isCompanion = false
+    /// Publish the track and label measurements (see `LineMark`); set for lines in a card that has a companion.
+    var publishesMarks = false
 
     @State private var phase: LinePhase = .armed
     /// Whether `onScrollVisibilityChange` has reported at all; if it never does, a short fallback plays the line.
@@ -47,28 +52,44 @@ struct ProgressLineView: View {
         return meter.stageName + ". " + popup.runs.map(\.text).joined()
     }
 
+    private var topSpace: CGFloat {
+        if isCompanion { return 4 }
+        return meter.popup == nil ? roomWithoutPopup : roomWithPopup
+    }
+
     var body: some View {
         let animation = LineAnimation(timeline: LineTimeline(meter: meter), phase: phase, reduceMotion: reduceMotion, onScreen: isOnScreen)
-        TimelineView(.animation(paused: !phase.isPlaying)) { context in
-            let frame = animation.frame(at: context.date)
-            VStack(spacing: 6) {
+        VStack(spacing: 6) {
+            TimelineView(.animation(paused: !phase.isPlaying)) { context in
+                let frame = animation.frame(at: context.date)
                 LineTrackView(
                     meter: meter,
                     bubble: bubble,
                     frame: frame,
                     pulses: animation.pulses,
                     reduceMotion: reduceMotion,
+                    hidesLastStation: isCompanion,
                     bubbleReveal: isShowingTooltip ? 1 : frame.popup
                 )
-                .accessibilityHidden(true)
-                LineLabelsView(stations: meter.stations, brightness: frame.labels)
-                    .accessibilityHidden(true)
             }
+            .anchorPreference(key: LineMarksKey.self, value: .bounds) { anchor in
+                publishesMarks ? [LineMark(lineKey: trackerKey, part: .track, bounds: anchor)] : []
+            }
+            .accessibilityHidden(true)
+            LineLabelsView(
+                stations: meter.stations,
+                duration: meter.duration,
+                lit: phase != .armed || reduceMotion,
+                animates: phase.isPlaying && !reduceMotion,
+                hidesLast: isCompanion,
+                markKey: publishesMarks ? trackerKey : nil
+            )
+            .accessibilityHidden(true)
         }
         .overlay {
-            StationHitsView(stations: meter.stations, onSelect: onSelect)
+            StationHitsView(stations: meter.stations, hidesLast: isCompanion, onSelect: onSelect)
         }
-        .padding(.top, meter.popup == nil ? roomWithoutPopup : roomWithPopup)
+        .padding(.top, topSpace)
         .onScrollVisibilityChange(threshold: 0.35) { visible in
             visibilityChanged(visible)
         }
@@ -91,7 +112,7 @@ struct ProgressLineView: View {
     private func startFinishedIfOnScreen() {
         guard phase == .armed else { return }
         // Created while the list moves up the page: it is arriving from above, so it is drawn finished at once.
-        if tracker?.isOnScreen(trackerKey) == true || tracker?.scrollingDown == false {
+        if tracker?.isOnScreen(trackerKey) == true || (tracker?.scrollingDown == false && !isCompanion) {
             phase = .finished
         }
     }
@@ -102,7 +123,7 @@ struct ProgressLineView: View {
         try? await Task.sleep(for: .milliseconds(500))
         guard !Task.isCancelled, !heardVisibility, phase == .armed, let tracker,
               !tracker.hasScrolled, tracker.scrollingDown else { return }
-        phase = .playing(since: .now)
+        phase = reduceMotion ? .finished : .playing(since: .now)
     }
 
     private func visibilityChanged(_ visible: Bool) {
@@ -117,7 +138,14 @@ struct ProgressLineView: View {
         } else {
             tracker.leave(trackerKey)
         }
-        phase = LineAnimation.phase(afterVisibility: visible, current: phase, scrollingDown: tracker.scrollingDown, now: .now)
+        // With Reduce Motion a line is never played: no frames are drawn for it.
+        if reduceMotion {
+            phase = .finished
+            return
+        }
+        // A companion plays the first time it opens, even if the list last moved up.
+        let scrollingDown = tracker.scrollingDown || (visible && isCompanion)
+        phase = LineAnimation.phase(afterVisibility: visible, current: phase, scrollingDown: scrollingDown, now: .now)
     }
 
     /// Once the animation has run its course the line is simply finished, and the waiting station starts to pulse.

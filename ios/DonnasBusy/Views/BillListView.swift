@@ -5,8 +5,11 @@ import SwiftUI
 struct BillListView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var activeTip: StationTipTarget?
     @State private var openHistories: Set<String> = []
+    @State private var openCompanions: Set<String> = []
+    @State private var scrollTarget: String?
     @State private var lineTracker = LineTracker()
     @State private var showingSteps = false
 
@@ -14,54 +17,67 @@ struct BillListView: View {
         @Bindable var model = model
         let bills = model.visibleBills
         NavigationStack {
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 0) {
-                    HeaderView(
-                        generatedAt: model.snapshot.tracker.generatedAt,
-                        tally: model.rules.tally(),
-                        isUpdating: model.isUpdating,
-                        refreshFailed: model.refreshFailed
-                    )
-                    ForEach(bills) { bill in
-                        BillCardView(bill: bill, rules: model.rules, activeTip: $activeTip, openHistories: $openHistories)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        HeaderView(
+                            generatedAt: model.snapshot.tracker.generatedAt,
+                            tally: model.rules.tally(),
+                            isUpdating: model.isUpdating,
+                            refreshFailed: model.refreshFailed
+                        )
+                        ForEach(bills) { bill in
+                            BillCardView(
+                                bill: bill,
+                                rules: model.rules,
+                                activeTip: $activeTip,
+                                openHistories: $openHistories,
+                                openCompanions: $openCompanions,
+                                onShowCard: showCard
+                            )
+                            .id(bill.id)
+                        }
+                        if bills.isEmpty {
+                            Text("No bills match that search.")
+                                .font(Theme.font(16, .regular, relativeTo: .callout))
+                                .foregroundStyle(Theme.muted)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 40)
+                                .overlay(alignment: .top) {
+                                    Rectangle().fill(Theme.ink).frame(height: 2)
+                                }
+                        }
                     }
-                    if bills.isEmpty {
-                        Text("No bills match that search.")
-                            .font(Theme.font(16, .regular, relativeTo: .callout))
-                            .foregroundStyle(Theme.muted)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 40)
-                            .overlay(alignment: .top) {
-                                Rectangle().fill(Theme.ink).frame(height: 2)
-                            }
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 40)
+                    // A tap on a bubble's surroundings hides the tooltip. Buttons and links keep their own taps.
+                    .contentShape(.rect)
+                    .onTapGesture {
+                        activeTip = nil
                     }
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 40)
-                // A tap on a bubble's surroundings hides the tooltip. Buttons and links keep their own taps.
-                .contentShape(.rect)
-                .onTapGesture {
-                    activeTip = nil
+                .scrollDismissesKeyboard(.interactively)
+                .onScrollPhaseChange { _, newPhase in
+                    if newPhase == .interacting {
+                        lineTracker.hasScrolled = true
+                    }
+                    if newPhase == .interacting || newPhase == .decelerating {
+                        activeTip = nil
+                    }
                 }
-            }
-            .scrollDismissesKeyboard(.interactively)
-            .onScrollPhaseChange { _, newPhase in
-                if newPhase == .interacting {
-                    lineTracker.hasScrolled = true
+                .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                    geometry.contentOffset.y
+                } action: { oldValue, newValue in
+                    // Which way the list moved decides whether a line coming into view plays or is drawn finished.
+                    guard lineTracker.hasScrolled else { return }
+                    if newValue > oldValue {
+                        lineTracker.scrollingDown = true
+                    } else if newValue < oldValue {
+                        lineTracker.scrollingDown = false
+                    }
                 }
-                if newPhase == .interacting || newPhase == .decelerating {
-                    activeTip = nil
-                }
-            }
-            .onScrollGeometryChange(for: CGFloat.self) { geometry in
-                geometry.contentOffset.y
-            } action: { oldValue, newValue in
-                // Which way the list moved decides whether a line coming into view plays or is drawn finished.
-                guard lineTracker.hasScrolled else { return }
-                if newValue > oldValue {
-                    lineTracker.scrollingDown = true
-                } else if newValue < oldValue {
-                    lineTracker.scrollingDown = false
+                .task(id: scrollTarget) {
+                    await scroll(to: scrollTarget, with: proxy)
                 }
             }
             .background(Theme.bg.ignoresSafeArea())
@@ -96,6 +112,26 @@ struct BillListView: View {
                 await model.becameActive()
             }
         }
+    }
+
+    /// Scrolls to a bill's card. If the search or the chamber filter hides it, they are cleared first.
+    private func showCard(_ id: String) {
+        if !model.visibleBills.contains(where: { $0.id == id }) {
+            model.query = ""
+            model.chamber = .all
+        }
+        activeTip = nil
+        scrollTarget = id
+    }
+
+    /// Scrolls once the list has been rebuilt for the new filter.
+    private func scroll(to target: String?, with proxy: ScrollViewProxy) async {
+        guard let target else { return }
+        await Task.yield()
+        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.4)) {
+            proxy.scrollTo(target, anchor: .top)
+        }
+        scrollTarget = nil
     }
 
     private func showSteps() {
