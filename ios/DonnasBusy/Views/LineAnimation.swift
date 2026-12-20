@@ -7,6 +7,8 @@ struct LineAnimation {
     let timeline: LineTimeline
     let phase: LinePhase
     let reduceMotion: Bool
+    /// Idle pulses stop while the line is off screen.
+    var onScreen = true
 
     /// The frame to draw at `date`. With Reduce Motion everything is drawn finished.
     func frame(at date: Date) -> LineFrame {
@@ -23,7 +25,7 @@ struct LineAnimation {
 
     /// Which stations pulse: the waiting ones, once the line has settled. None with Reduce Motion.
     var pulses: [Bool] {
-        let settled = !reduceMotion && phase == .finished
+        let settled = !reduceMotion && onScreen && phase == .finished
         return timeline.pulses.map { $0 && settled }
     }
 

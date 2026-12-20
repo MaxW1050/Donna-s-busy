@@ -46,6 +46,9 @@ struct BillListView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .onScrollPhaseChange { _, newPhase in
+                if newPhase == .interacting {
+                    lineTracker.hasScrolled = true
+                }
                 if newPhase == .interacting || newPhase == .decelerating {
                     activeTip = nil
                 }
@@ -54,6 +57,7 @@ struct BillListView: View {
                 geometry.contentOffset.y
             } action: { oldValue, newValue in
                 // Which way the list moved decides whether a line coming into view plays or is drawn finished.
+                guard lineTracker.hasScrolled else { return }
                 if newValue > oldValue {
                     lineTracker.scrollingDown = true
                 } else if newValue < oldValue {

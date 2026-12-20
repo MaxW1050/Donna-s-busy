@@ -18,6 +18,9 @@ struct ProgressLineView: View {
     let onSelect: (Int) -> Void
 
     @State private var phase: LinePhase = .armed
+    /// Whether `onScrollVisibilityChange` has reported at all; if it never does, a short fallback plays the line.
+    @State private var heardVisibility = false
+    @State private var isOnScreen = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.lineTracker) private var tracker
     /// Room above the line for the popup, as the site leaves; grows with the text size.
@@ -45,7 +48,7 @@ struct ProgressLineView: View {
     }
 
     var body: some View {
-        let animation = LineAnimation(timeline: LineTimeline(meter: meter), phase: phase, reduceMotion: reduceMotion)
+        let animation = LineAnimation(timeline: LineTimeline(meter: meter), phase: phase, reduceMotion: reduceMotion, onScreen: isOnScreen)
         TimelineView(.animation(paused: !phase.isPlaying)) { context in
             let frame = animation.frame(at: context.date)
             VStack(spacing: 6) {
@@ -70,6 +73,12 @@ struct ProgressLineView: View {
             visibilityChanged(visible)
         }
         .onAppear(perform: startFinishedIfOnScreen)
+        .onDisappear {
+            tracker?.leave(trackerKey)
+        }
+        .task {
+            await playIfNoVisibilityReport()
+        }
         .task(id: phase) {
             await finishWhenPlayed()
         }
@@ -80,12 +89,25 @@ struct ProgressLineView: View {
 
     /// A line re-created while it is already on screen (after the list was rebuilt) is not replayed.
     private func startFinishedIfOnScreen() {
-        if tracker?.isOnScreen(trackerKey) == true, phase == .armed {
+        guard phase == .armed else { return }
+        // Created while the list moves up the page: it is arriving from above, so it is drawn finished at once.
+        if tracker?.isOnScreen(trackerKey) == true || tracker?.scrollingDown == false {
             phase = .finished
         }
     }
 
+    /// Safety net for lines that start on screen: if no visibility report has come shortly after the line appeared and
+    /// the list has not been scrolled, play it, so a first-screen line is never left drawn empty.
+    private func playIfNoVisibilityReport() async {
+        try? await Task.sleep(for: .milliseconds(500))
+        guard !Task.isCancelled, !heardVisibility, phase == .armed, let tracker,
+              !tracker.hasScrolled, tracker.scrollingDown else { return }
+        phase = .playing(since: .now)
+    }
+
     private func visibilityChanged(_ visible: Bool) {
+        heardVisibility = true
+        isOnScreen = visible
         guard let tracker else {
             phase = .finished
             return

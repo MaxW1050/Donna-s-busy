@@ -7,6 +7,10 @@ final class LineTracker {
     /// True while the list last moved down the page (content moving up), which is when a line may play.
     var scrollingDown = true
 
+    /// True once the user has dragged the list. Until then the direction is not trusted (the list may adjust its own
+    /// offset when it first lays out) and lines that start on screen play.
+    var hasScrolled = false
+
     private var onScreen: Set<String> = []
 
     func isOnScreen(_ key: String) -> Bool {
