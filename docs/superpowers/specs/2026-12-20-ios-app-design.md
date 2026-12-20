@@ -40,7 +40,7 @@ data that stays right after the 119th Congress ends on Jan 3, 2027.
 - Pipelines stay Python standard library only; site stays build-free and still opens from disk.
 - No Mac in this session: no Xcode, no simulator. The app is written blind; whatever can be checked on Linux
   (data decoding, display rules) is checked with the Swift toolchain for Linux if the network allows it.
-- iOS 17+, iPhone, Swift 5.9+ / SwiftUI, no third-party packages.
+- iOS 18+ (my call: it adds the scroll-visibility API the scroll-in animation needs), iPhone, Swift 5 language mode, SwiftUI, no third-party packages.
 - Data URL: `https://maxw1050.github.io/Donna-s-busy/data/{bills,live,buzz}.json`.
 - Subagents run on Sonnet (the user's request).
 
