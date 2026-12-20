@@ -167,6 +167,8 @@ public struct Bill: Codable, Equatable, Sendable {
     }
 }
 
+extension Bill: Identifiable {}
+
 /// A class gives the recursive `twin: Bill?` the indirection a struct needs.
 private final class TwinBox: Sendable {
     let bill: Bill

@@ -1,8 +1,10 @@
 import Foundation
 
 /// The five steps of a bill, in order (`STAGES` in js/app.js).
-public enum Stage: Int, CaseIterable, Sendable {
+public enum Stage: Int, CaseIterable, Identifiable, Sendable {
     case introduced, committee, first, second, law
+
+    public var id: Int { rawValue }
 
     public var key: String {
         switch self {
