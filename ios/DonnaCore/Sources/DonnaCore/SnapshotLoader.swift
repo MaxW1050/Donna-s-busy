@@ -1,0 +1,112 @@
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
+
+public protocol DataFetching: Sendable {
+    func data(from: URL) async throws -> Data
+}
+
+/// Downloads with `URLSession`, never answering from the local HTTP cache. A non-2xx answer is an error.
+public struct URLSessionFetcher: DataFetching {
+    public struct BadStatus: Error, Equatable {
+        public var code: Int
+    }
+
+    public init() {}
+
+    public func data(from url: URL) async throws -> Data {
+        let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+            throw BadStatus(code: http.statusCode)
+        }
+        return data
+    }
+}
+
+/// Downloads the three data files, keeps the last good copy on disk, and falls back to the copy bundled in the app.
+public struct SnapshotLoader: Sendable {
+    public static let defaultBaseURL = URL(string: "https://maxw1050.github.io/Donna-s-busy/data/") ?? URL(fileURLWithPath: "/")
+
+    public let baseURL: URL
+    public let cacheDirectory: URL
+    public let bundled: Snapshot?
+    private let fetcher: DataFetching
+
+    public init(
+        baseURL: URL = SnapshotLoader.defaultBaseURL,
+        cacheDirectory: URL,
+        bundled: Snapshot?,
+        fetcher: DataFetching = URLSessionFetcher()
+    ) {
+        self.baseURL = baseURL
+        self.cacheDirectory = cacheDirectory
+        self.bundled = bundled
+        self.fetcher = fetcher
+    }
+
+    /// The last saved copy if its bills file decodes, otherwise the bundled snapshot.
+    public func cached() -> Snapshot? {
+        saved() ?? bundled
+    }
+
+    /// Downloads fresh data. `bills.json` is required: if it fails or does not decode this throws and the cache is
+    /// left as it was. A failed `live.json` or `buzz.json` keeps the previous one. Whatever arrived is saved.
+    public func refresh() async throws -> Snapshot {
+        async let billsResult = download("bills")
+        async let liveResult = download("live")
+        async let buzzResult = download("buzz")
+        let (bills, live, buzz) = await (billsResult, liveResult, buzzResult)
+
+        let billsData = try bills.get()
+        let tracker = try JSONDecoder().decode(TrackerData.self, from: billsData)
+
+        let freshLive = Self.decoded(LiveData.self, from: live)
+        let freshBuzz = Self.decoded(BuzzData.self, from: buzz)
+
+        let previous = cached() ?? bundled
+        let snapshot = Snapshot(
+            tracker: tracker,
+            live: freshLive?.value ?? previous?.live,
+            buzz: freshBuzz?.value ?? previous?.buzz
+        )
+
+        try FileManager.default.createDirectory(at: cacheDirectory, withIntermediateDirectories: true)
+        try save(billsData, as: "bills")
+        if let freshLive { try save(freshLive.data, as: "live") }
+        if let freshBuzz { try save(freshBuzz.data, as: "buzz") }
+        return snapshot
+    }
+
+    /// The raw bytes and their decoded value, or nil if the download failed or does not decode.
+    private static func decoded<T: Decodable>(_ type: T.Type, from result: Result<Data, Error>) -> (data: Data, value: T)? {
+        guard let data = try? result.get(), let value = try? JSONDecoder().decode(type, from: data) else { return nil }
+        return (data, value)
+    }
+
+    private func download(_ name: String) async -> Result<Data, Error> {
+        do {
+            return .success(try await fetcher.data(from: baseURL.appending(path: "\(name).json")))
+        } catch {
+            return .failure(error)
+        }
+    }
+
+    private func fileURL(_ name: String) -> URL {
+        cacheDirectory.appending(path: "\(name).json")
+    }
+
+    private func save(_ data: Data, as name: String) throws {
+        try data.write(to: fileURL(name), options: .atomic)
+    }
+
+    private func saved() -> Snapshot? {
+        guard let bills = try? Data(contentsOf: fileURL("bills")) else { return nil }
+        return try? Snapshot.decode(
+            bills: bills,
+            live: try? Data(contentsOf: fileURL("live")),
+            buzz: try? Data(contentsOf: fileURL("buzz"))
+        )
+    }
+}
