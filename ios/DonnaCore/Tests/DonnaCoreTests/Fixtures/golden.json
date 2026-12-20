@@ -2610,7 +2610,7 @@
     "meter": {
      "step": 3,
      "reach": 3,
-     "percent": null,
+     "percent": 60,
      "outcome": "",
      "stageName": "Passed the House",
      "duration": 0.38,
@@ -3415,7 +3415,7 @@
     "meter": {
      "step": 4,
      "reach": 4,
-     "percent": null,
+     "percent": 80,
      "outcome": "",
      "stageName": "Cleared for the President",
      "duration": 0.5,
