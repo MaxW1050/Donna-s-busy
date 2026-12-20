@@ -1,0 +1,136 @@
+{
+ "actions": [
+  {
+   "actionDate": "2025-04-30",
+   "recordedVotes": [
+    {
+     "chamber": "Senate",
+     "congress": 119,
+     "date": "2025-05-01T00:16:54Z",
+     "rollNumber": 225,
+     "sessionNumber": 1,
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00225.xml"
+    }
+   ],
+   "sourceSystem": {
+    "name": "Senate"
+   },
+   "text": "Motion to table the motion to reconsider the vote by which S.J. Res. 49 failed of passage (Record Vote No. 225) agreed to in Senate by Yea-Nay Vote. 50 - 49. Record Vote Number: 226.",
+   "type": "Floor"
+  },
+  {
+   "actionDate": "2025-04-30",
+   "sourceSystem": {
+    "name": "Senate"
+   },
+   "text": "Motion by Senator Thune to reconsider the vote by which S.J. Res. 49 failed of passage (Record Vote No. 225) made in Senate.",
+   "type": "Floor"
+  },
+  {
+   "actionDate": "2025-04-30",
+   "recordedVotes": [
+    {
+     "chamber": "Senate",
+     "congress": 119,
+     "date": "2025-04-30T22:50:56Z",
+     "rollNumber": 225,
+     "sessionNumber": 1,
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00225.xml"
+    }
+   ],
+   "sourceSystem": {
+    "name": "Senate"
+   },
+   "text": "Failed of passage in Senate by Yea-Nay Vote. 49 - 49. Record Vote Number: 225.",
+   "type": "Floor"
+  },
+  {
+   "actionCode": "18000",
+   "actionDate": "2025-04-30",
+   "recordedVotes": [
+    {
+     "chamber": "Senate",
+     "congress": 119,
+     "date": "2025-04-30T22:50:56Z",
+     "rollNumber": 225,
+     "sessionNumber": 1,
+     "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1191/vote_119_1_00225.xml"
+    }
+   ],
+   "sourceSystem": {
+    "code": 9,
+    "name": "Library of Congress"
+   },
+   "text": "Failed of passage/not agreed to in Senate: Failed of passage in Senate by Yea-Nay Vote. 49 - 49. Record Vote Number: 225.",
+   "type": "Floor"
+  },
+  {
+   "actionDate": "2025-04-30",
+   "sourceSystem": {
+    "name": "Senate"
+   },
+   "text": "Measure laid before Senate by unanimous consent. (consideration: CR S2683, S2687-2695, S2683)",
+   "type": "Floor"
+  },
+  {
+   "actionDate": "2025-04-30",
+   "committees": [
+    {
+     "name": "Finance Committee",
+     "systemCode": "ssfi00",
+     "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+    }
+   ],
+   "sourceSystem": {
+    "name": "Senate"
+   },
+   "text": "Senate Committee on Finance discharged by Unanimous Consent.",
+   "type": "Discharge"
+  },
+  {
+   "actionCode": "14500",
+   "actionDate": "2025-04-30",
+   "committees": [
+    {
+     "name": "Finance Committee",
+     "systemCode": "ssfi00",
+     "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+    }
+   ],
+   "sourceSystem": {
+    "code": 9,
+    "name": "Library of Congress"
+   },
+   "text": "Senate Committee on Finance discharged by Unanimous Consent.",
+   "type": "Committee"
+  },
+  {
+   "actionDate": "2025-04-10",
+   "committees": [
+    {
+     "name": "Finance Committee",
+     "systemCode": "ssfi00",
+     "url": "https://api.congress.gov/v3/committee/senate/ssfi00?format=json"
+    }
+   ],
+   "sourceSystem": {
+    "name": "Senate"
+   },
+   "text": "Read twice and referred to the Committee on Finance.",
+   "type": "IntroReferral"
+  },
+  {
+   "actionCode": "10000",
+   "actionDate": "2025-04-10",
+   "sourceSystem": {
+    "code": 9,
+    "name": "Library of Congress"
+   },
+   "text": "Introduced in Senate",
+   "type": "IntroReferral"
+  }
+ ],
+ "pagination": {
+  "count": 9
+ }
+}

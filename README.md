@@ -61,6 +61,8 @@ Add an entry to `bills` in `data/watchlist.json`:
 - `title`, `summary`: write your own instead of using Congress.gov's.
 - `tipOverrides`: pin the tooltip for a step, for example `{ "first": "My text." }`.
 - `extraEvents`: add history items the API doesn't have (`date`, `text`, and optionally `source`).
+- `rejected`: set to `true` once a bill is voted down for good (for example, a failed passage vote whose motion to reconsider was tabled). Its line turns red. A failed vote alone is not enough, since a vote can be retried.
+- `vetoFinal`: set to `true` once a veto can no longer be overridden (the override vote failed). It also turns on by itself when the 119th Congress ends on Jan 3, 2027.
 - `companion`: name the bill's companion yourself, for example `"companion": "hr5578"`. It wins over the automatic search and is not checked.
 
 Commit the change on github.com and the next run picks it up (or run the workflow by hand).
@@ -75,6 +77,10 @@ python3 -m unittest discover -s tests
 ## How a bill's step is decided
 
 From the bill's recorded actions: *Introduced* by default; *Committee* once it is reported or discharged; *First chamber* when the chamber it started in passes it; *Second chamber* when the other one does; *President* once it becomes law. When the second chamber passes a bill without changing it, or the first chamber agrees to its changes, the bill is *cleared for the President*: the page says so in the bill's heading, but it is not a station of its own. A vetoed bill that Congress has not overridden shows as *Vetoed by the President*. This is a reading of the action log, so unusual procedures can occasionally be misread. Check Congress.gov for the official record.
+
+## Colors
+
+The progress line is purple while a bill is in progress. When it plays in on screen, the halo peaks and the whole line shifts to its outcome and swells a little: **green** once a bill is signed into law (or a veto is overridden), **red** only when nothing can change any more (voted down, or a veto that stands). A veto Congress can still override is not an outcome yet: its station has a hollow, pulsing orange ring (something is still pending) and the line stays purple. A final no gets a solid red station with no pulse, like a signed bill's solid green President station.
 
 ## Companions
 

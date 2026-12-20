@@ -9,7 +9,8 @@
   --rep: #f2575c;
   --dem: #2f8dff;  /* a true blue, no purple */
   --law: #9575dc;  /* purple: links, highlights, progress line, law stage */
-  --stop: #ff4526;  /* vetoed or rejected: red-orange, apart from the Republican red and clear against purple */
+  --ok: #3dd6a0;  /* green: signed into law */
+  --bad: #ff2a4a;  /* electric red: a final no (voted down, or a veto that stands). Hotter than the Republican red above */
   --law-soft: #2a2640;
   --track: #35373c;
   --session: #ff9a2e;  /* "In session" popup: orange */
@@ -45,7 +46,8 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .tally .total { font-size: 17px; color: var(--ink); }
 .tally .parts { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .tally .parts b { color: var(--accent); }
-.tally .parts .law b { color: var(--law); }
+.tally .parts .law b { color: var(--ok); }
+.tally .parts .bad b { color: var(--bad); }
 .tally .total b { color: var(--total); }
 .tally b { font: 800 18px var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
 .tools { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin: 18px 0 26px; }
@@ -72,21 +74,73 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .p-r { --p: var(--rep); }
 .p-d { --p: var(--dem); }
 .fill { position: absolute; left: calc(100% / 10); top: 50%; height: 4px; margin-top: -2px; display: flex; border-radius: 2px; overflow: hidden; }
-.seg { flex: 1; background: var(--law); }
+.seg { flex: 1; background: var(--tone); }
 .who { font-weight: 600; color: var(--p); }
-.fill.go { animation: grow .9s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes grow { from { clip-path: inset(0 100% 0 0); } }
+@keyframes grow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }  /* both ends spelled out: from a shape to "none" would flip halfway instead of sweeping */
 .node { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--surface); border: 3px solid var(--track); }
-.node.done { background: var(--law); border-color: var(--law); }
+.node.done { background: var(--tone); border-color: var(--tone); }
 /* The station a bill is waiting on: the line reaches it and rings it in purple, but its center stays hollow.
-   A thin ring also leaves it, grows and fades, then repeats. A vetoed or rejected bill gets the same
-   hollow ring and halo in red-orange, at the station where it was stopped. */
+   A thin ring also leaves it, grows and fades, then repeats. A vetoed bill gets the same hollow, pulsing ring in orange
+   at the President station while Congress can still override. A settled station has nothing pending, so it has no idle
+   pulse: a final no (voted down, or a veto that stands) is a solid station, red once the line has shifted, and a signed
+   bill's President station (.fin) is solid green. */
 .node.wait, .node.stop { --ring: var(--law); background: var(--bg); border-color: var(--ring); }
-.node.stop { --ring: var(--stop); }
-.node.wait::before, .node.wait::after, .node.stop::before, .node.stop::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0; animation: radiate 4.8s ease-out infinite; }
+.node.stop { --ring: var(--session); }  /* vetoed, but Congress can still override: orange, not red */
+.node.stop.dead { --ring: var(--tone); background: var(--ring); }
+.node.fin { --ring: var(--tone); }
+.node.wait::before, .node.wait::after, .node.stop::before, .node.stop::after, .node.fin::before, .node.fin::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0; animation: radiate 4.8s ease-out infinite; }
 .node.wait::after, .node.stop::after { animation-delay: -2.4s; }  /* a second ring half a cycle behind: a pulse every 2.4s, each growing at the original speed (the grow is the first 50% of 4.8s) */
-@media (prefers-reduced-motion: reduce) { .node.wait::before, .node.stop::before { animation: none; opacity: .35; transform: scale(1.7); } }
+.node.stop.dead::before, .node.stop.dead::after, .node.fin::before, .node.fin::after { animation: none; }  /* settled: no idle pulse */
+@media (prefers-reduced-motion: reduce) { .node.wait::before, .node.stop::before { animation: none; opacity: .35; transform: scale(1.7); } .node.stop.dead::before { opacity: 0; } }
 @keyframes radiate { 0% { transform: scale(1); opacity: .6; } 50%, 100% { transform: scale(2.4); opacity: 0; } }
+/* Scroll-in. A line below the screen waits "armed": empty track, unlit stations. When it comes up into view the purple
+   fills in, led by a small spark; each station lights as the spark reaches it (its --at is how far along the line it
+   sits) and its label brightens. Where the line ends, the big halo fires once and the popup follows; a station still
+   waiting then goes back to its idle pulse. A line that comes into view from the top is simply drawn finished, so
+   scrolling back up is calm. */
+.spark { display: none; opacity: 0; position: absolute; left: calc(100% / 10); top: 50%; width: 26px; height: 10px; margin: -5px 0 0 -13px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, #efe7ff, color-mix(in srgb, var(--law) 70%, transparent) 55%, transparent); box-shadow: 0 0 14px 3px color-mix(in srgb, var(--law) 60%, transparent); }
+.meter.arm .fill { clip-path: inset(0 100% 0 0); }
+.meter.arm .node.done, .meter.arm .node.wait, .meter.arm .node.stop { background: var(--surface); border-color: var(--track); }
+.meter.arm .node.wait::before, .meter.arm .node.wait::after, .meter.arm .node.stop::before, .meter.arm .node.stop::after { animation: none; }
+.meter.arm .pop { opacity: 0; transform: translateX(-50%) translateY(6px); }
+.meter.arm .scale span.done { color: var(--muted); }
+.meter.play .fill { animation: grow var(--dur) linear backwards; }  /* backwards only: once it ends, the line's own style is the finished look, so nothing keeps overriding it */
+.meter.play .spark { display: block; animation: spark var(--dur) linear backwards; }
+.meter.play .node { --t0: calc(var(--dur) * var(--at));  /* when the line reaches this station */
+  --halo: burst 1.3s cubic-bezier(.12,.75,.2,1) var(--t0), fade 1s linear var(--t0);  /* the big halo, defined once */
+  --halo2: burst2 1.3s cubic-bezier(.12,.75,.2,1) calc(var(--t0) + .12s), fade2 1s linear calc(var(--t0) + .12s); }
+.meter.play .node.done { animation: light .5s cubic-bezier(.2,.7,.2,1) var(--t0) backwards; }
+.meter.play .node.wait, .meter.play .node.stop { animation: land .7s cubic-bezier(.2,.7,.2,1) var(--t0) backwards; }
+.meter.play .node.wait::before, .meter.play .node.stop::before { animation: var(--halo), radiate 4.8s ease-out calc(var(--t0) + 1.6s) infinite; }
+.meter.play .node.wait::after, .meter.play .node.stop::after { animation: var(--halo2), radiate 4.8s ease-out calc(var(--t0) + 4s) infinite; }  /* the idle rings stay half a cycle apart */
+.meter.play .node.stop.dead::before, .meter.play .node.fin::before { animation: var(--halo); }  /* settled: the halo, then stillness */
+.meter.play .node.stop.dead::after, .meter.play .node.fin::after { animation: var(--halo2); }
+.meter.play .pop { transition: opacity .4s ease, transform .4s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--dur) + .3s); }
+.meter.play .scale span.done { transition: color .3s; transition-delay: calc(var(--dur) * var(--at)); }
+@keyframes spark { 0% { left: calc(100% / 10); opacity: 1; } 80% { opacity: 1; } 100% { left: var(--end); opacity: 0; } }
+@keyframes light { from { background: var(--surface); border-color: var(--track); transform: scale(1); } 40% { background: var(--tone); border-color: #d4c5ff; transform: scale(1.55); } }
+@keyframes land { from { background: var(--surface); border-color: var(--track); transform: scale(1); } 35% { background: var(--bg); border-color: var(--ring); transform: scale(1.7); box-shadow: 0 0 0 6px color-mix(in srgb, var(--ring) 35%, transparent), 0 0 18px var(--ring); } to { box-shadow: 0 0 0 0 transparent; } }
+/* The big halo: the original smooth burst, a third smaller. It shoots out and keeps slowing (ease-out, 1.3s) while it fades
+   evenly over 1s, so it never turns around or holds. A second ring echoes it 0.12s later. Only size and transparency
+   animate, so it stays smooth while the page scrolls. The color shift (--shift) starts 0.1s after the halo fires and takes
+   0.9s, so the ring, still visible, changes color with the line as it expands and fades. */
+@keyframes burst { from { transform: scale(1); } to { transform: scale(2.95); } }
+@keyframes burst2 { from { transform: scale(1); } to { transform: scale(2.14); } }
+@keyframes fade { from { opacity: .9; } to { opacity: 0; } }
+@keyframes fade2 { from { opacity: .7; } to { opacity: 0; } }
+
+/* The line's color is --tone: purple while a bill is in progress, green once it is law, red once it has finally failed.
+   When a line plays in, it runs purple; 0.1s after the halo fires, the whole line and the halo blend to the outcome color
+   while the line swells a little and settles back. Registered as a color so the shift is a smooth blend. */
+@property --tone { syntax: "<color>"; inherits: true; initial-value: #9575dc; }
+.meter { --tone: var(--law); --shift: calc(var(--dur) + .1s); }
+.meter.ok { --tone: var(--ok); }
+.meter.bad { --tone: var(--bad); }
+.meter.play.ok, .meter.play.bad { animation: tone .9s cubic-bezier(.35,0,.25,1) var(--shift) backwards; }
+.meter.play.ok .fill, .meter.play.bad .fill { animation: grow var(--dur) linear backwards, swell .9s ease-in-out var(--shift); }
+@keyframes tone { from { --tone: var(--law); } }
+@keyframes swell { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(1.6); box-shadow: 0 0 8px 1px var(--tone); } }
 .scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 6px; }
 .scale span { text-align: center; white-space: nowrap; font-size: 13px; font-weight: 500; color: var(--muted); }
 .scale span.done { color: var(--ink); }

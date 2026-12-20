@@ -4,6 +4,7 @@ Run: python3 -m unittest discover -s tests
 """
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -91,6 +92,40 @@ class VetoTests(unittest.TestCase):
 
     def test_signed_bill_is_not_marked_vetoed(self):
         self.assertNotIn("vetoed", build("hr", 2347))
+
+    def test_a_veto_Congress_can_still_override_is_not_final(self):
+        b = build("hr", 185)
+        self.assertTrue(b["vetoed"])
+        self.assertNotIn("vetoFinal", b)
+
+    def test_a_veto_is_final_when_the_watchlist_says_so(self):
+        b = build("hr", 185, vetoFinal=True)
+        self.assertTrue(b["vetoFinal"])
+        self.assertNotIn("two-thirds", b["next"])
+
+    def test_a_veto_is_final_once_the_congress_has_ended(self):
+        entry = {"congress": 119, "type": "hr", "number": 185}
+        self.assertNotIn("vetoFinal", ub.build_bill(entry, today=date(2027, 1, 2)))
+        self.assertTrue(ub.build_bill(entry, today=date(2027, 1, 3))["vetoFinal"])
+
+    def test_a_signed_bill_is_never_marked_final(self):
+        self.assertNotIn("vetoFinal", ub.build_bill({"congress": 119, "type": "hr", "number": 2347}, today=date(2030, 1, 1)))
+
+    def test_a_bill_the_watchlist_marks_voted_down_is_rejected(self):
+        b = build("hr", 11270, rejected=True)
+        self.assertTrue(b["rejected"])
+        self.assertIn("voted down", b["next"])
+
+    def test_a_bill_is_not_rejected_unless_the_watchlist_says_so(self):
+        self.assertNotIn("rejected", build("hr", 11270))
+
+    def test_a_companion_keeps_its_rejected_flag(self):
+        twin = ub.slim_twin({**build("hr", 11270, rejected=True)}, "identical")
+        self.assertTrue(twin["rejected"])
+
+    def test_the_end_of_each_congress(self):
+        self.assertEqual(ub.congress_end(119), date(2027, 1, 3))
+        self.assertEqual(ub.congress_end(1), date(1791, 1, 3))
 
 
 class SummaryTests(unittest.TestCase):
@@ -224,3 +259,38 @@ class SecondStationOwnActionsTests(unittest.TestCase):
         ]
         tips = ub.analyze(bill, actions, "Senate")[2]
         self.assertIn("House passed the bill", tips["second"])
+
+
+class RejectedTests(unittest.TestCase):
+    """S.J.Res. 49 failed 49-49 in the Senate and the motion to reconsider was tabled: voted down for good."""
+
+    def setUp(self):
+        self.b = build("sjres", 49, rejected=True)
+        self.texts = [e["text"] for e in self.b["events"]]
+
+    def test_the_failed_vote_is_in_the_history_once(self):
+        self.assertEqual(self.texts.count("Senate voted the bill down, 49-49."), 1)
+
+    def test_the_failed_vote_is_the_latest_update(self):
+        self.assertEqual(self.b["status"], "Senate voted the bill down, 49-49.")
+
+    def test_the_station_it_failed_at_says_so(self):
+        self.assertEqual(self.b["stage"], "committee")
+        self.assertEqual(self.b["tips"]["first"], "Senate voted the bill down, 49-49, Apr 30, 2025.")
+
+    def test_a_discharged_committee_reads_as_discharged(self):
+        self.assertIn("Discharged from the Committee on Finance.", self.texts)
+        self.assertEqual(self.b["tips"]["committee"], "Discharged from the Committee on Finance, Apr 30, 2025.")
+
+    def test_a_failed_vote_alone_does_not_mark_a_bill_rejected(self):
+        b = build("sjres", 49)
+        self.assertNotIn("rejected", b)
+        self.assertNotIn("first", b["tips"])  # no red station, so nothing claims it failed there
+
+    def test_a_failed_suspension_vote_says_two_thirds_were_needed(self):
+        bill = {"originChamber": "House", "introducedDate": "2026-01-01"}
+        actions = [{"actionDate": "2026-12-16", "text": "Failed of passage/not agreed to in House: On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 204 - 213 (Roll no. 370)."}]
+        stage, events = ub.analyze(bill, actions, "House")[:2]
+        self.assertEqual(stage, "introduced")
+        self.assertIn("House voted the bill down under suspension of the rules (two-thirds needed), 204-213.", [e["text"] for e in events])
+
