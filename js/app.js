@@ -338,11 +338,11 @@
 
   function tally() {
     const counts = {};
-    BILLS.forEach((b) => { const k = b.vetoed ? "vetoed" : b.cleared ? "cleared" : b.stage; counts[k] = (counts[k] || 0) + 1; });
-    const labels = { vetoed: "vetoed by the President", law: "signed into law", cleared: "cleared for the President", second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };
-    const order = ["law", "cleared", "vetoed", "second", "first", "committee", "introduced"];
+    BILLS.forEach((b) => { const k = b.rejected ? "rejected" : b.vetoed ? "vetoed" : b.cleared ? "cleared" : b.stage; counts[k] = (counts[k] || 0) + 1; });
+    const labels = { rejected: "voted down", vetoed: "vetoed by the President", law: "signed into law", cleared: "cleared for the President", second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };
+    const order = ["law", "cleared", "vetoed", "rejected", "second", "first", "committee", "introduced"];
     const parts = order.filter((k) => counts[k]).map((k) =>
-      '<span class="' + (k === "law" ? "law" : "") + '"><b>' + counts[k] + "</b> " + labels[k] + "</span>");
+      '<span class="' + (k === "law" ? "law" : k === "rejected" ? "bad" : "") + '"><b>' + counts[k] + "</b> " + labels[k] + "</span>");
     $("tally").innerHTML = '<span class="total"><b>' + BILLS.length + "</b> bills tracked</span>" + '<span class="parts">' + parts.join("") + "</span>";
   }
 

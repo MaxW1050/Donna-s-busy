@@ -61,6 +61,7 @@ Add an entry to `bills` in `data/watchlist.json`:
 - `title`, `summary`: write your own instead of using Congress.gov's.
 - `tipOverrides`: pin the tooltip for a step, for example `{ "first": "My text." }`.
 - `extraEvents`: add history items the API doesn't have (`date`, `text`, and optionally `source`).
+- `rejected`: set to `true` once a bill is voted down for good (for example, a failed passage vote whose motion to reconsider was tabled). Its line turns red. A failed vote alone is not enough, since a vote can be retried.
 - `vetoFinal`: set to `true` once a veto can no longer be overridden (the override vote failed). It also turns on by itself when the 119th Congress ends on Jan 3, 2027.
 - `companion`: name the bill's companion yourself, for example `"companion": "hr5578"`. It wins over the automatic search and is not checked.
 

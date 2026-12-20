@@ -331,8 +331,12 @@ def analyze(bill, actions, default_origin):
             add("ordered", day, f"Committee voted to report the bill{vote_phrase(t)}.", "committee")
             continue
         if re.match(r"Reported\b", t) or re.search(r"discharged (by|from)", t, re.I):
-            c = re.search(r"Committee on ([A-Z][^.,(]*)", t)
-            text = f"Reported by the Committee on {c.group(1).strip()}." if c else "Reported by committee."
+            c = re.search(r"Committee on ([A-Z][^.,(]*?)(?= discharged|[.,(]|$)", t)
+            name = c.group(1).strip() if c else ""
+            if re.search(r"discharged", t, re.I):  # the floor took the bill without a committee vote
+                text = f"Discharged from the Committee on {name}." if name else "Discharged from committee."
+            else:
+                text = f"Reported by the Committee on {name}." if name else "Reported by committee."
             add("reported", day, text, "committee")
             continue
 
@@ -344,6 +348,14 @@ def analyze(bill, actions, default_origin):
             text = f"{chamber} agreed to the {opposite} amendment{vote_phrase(t)}."
             note(chamber, day, text)
             add("resolved", day, text, "cleared")
+            continue
+
+        m = re.match(r"Failed of passage(?:/not agreed to)? in (House|Senate)", t)
+        if m:
+            # A floor vote that failed. It only goes in the history: whether the bill is dead for good is the
+            # watchlist's call ("rejected": true), since a failed vote can be retried.
+            how = " under suspension of the rules (two-thirds needed)" if re.search(r"suspend the rules", t, re.I) else ""
+            add("failed-" + m.group(1), day, f"{m.group(1)} voted the bill down{how}{vote_phrase(t)}.")
             continue
 
         if re.match(r"Cleared for White House", t):
@@ -482,6 +494,14 @@ def build_bill(entry, old=None, with_summary=True, today=None):
             out["vetoFinal"] = True
             out["next"] = "The veto stands: Congress can no longer override it."
         out["tips"]["law"] = f"President vetoed the bill, {nice_date(veto['date'])}."
+    if entry.get("rejected"):
+        # Voted down for good (say, a failed passage vote whose reconsideration was tabled): set by hand in the watchlist.
+        # The station it failed to reach (drawn with the red ring) shows the vote that stopped it.
+        out["rejected"] = True
+        out["next"] = "It was voted down and can't move forward."
+        failed = next((e for e in reversed(events) if " voted the bill down" in e["text"]), None)
+        if failed and stage != "law":
+            out["tips"][STAGES[STAGES.index(stage) + 1]] = f"{failed['text'].rstrip('.')}, {nice_date(failed['date'])}."
     return out
 
 
@@ -493,7 +513,7 @@ def is_settled(b):
 
 def slim_twin(b, how):
     """The part of a built bill the page needs to draw its twin's progress line."""
-    keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "vetoed", "vetoFinal")
+    keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "vetoed", "vetoFinal", "rejected")
     return {**{k: b[k] for k in keys if k in b}, "how": how}
 
 

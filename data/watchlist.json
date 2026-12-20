@@ -117,6 +117,12 @@
       "congress": 119,
       "type": "hr",
       "number": 3857
+    },
+    {
+      "congress": 119,
+      "type": "sjres",
+      "number": 49,
+      "rejected": true
     }
   ]
 }

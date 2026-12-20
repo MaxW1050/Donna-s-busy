@@ -1,0 +1,66 @@
+{
+ "bill": {
+  "actions": {
+   "count": 9,
+   "url": "https://api.congress.gov/v3/bill/119/sjres/49/actions?format=json"
+  },
+  "committees": {
+   "count": 1,
+   "url": "https://api.congress.gov/v3/bill/119/sjres/49/committees?format=json"
+  },
+  "congress": 119,
+  "cosponsors": {
+   "count": 6,
+   "countIncludingWithdrawnCosponsors": 6,
+   "url": "https://api.congress.gov/v3/bill/119/sjres/49/cosponsors?format=json"
+  },
+  "introducedDate": "2025-04-10",
+  "latestAction": {
+   "actionDate": "2025-04-30",
+   "text": "Motion to table the motion to reconsider the vote by which S.J. Res. 49 failed of passage (Record Vote No. 225) agreed to in Senate by Yea-Nay Vote. 50 - 49. Record Vote Number: 226."
+  },
+  "legislationUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49",
+  "number": "49",
+  "originChamber": "Senate",
+  "originChamberCode": "S",
+  "policyArea": {
+   "name": "Foreign Trade and International Finance"
+  },
+  "relatedBills": {
+   "count": 3,
+   "url": "https://api.congress.gov/v3/bill/119/sjres/49/relatedbills?format=json"
+  },
+  "sponsors": [
+   {
+    "bioguideId": "W000779",
+    "firstName": "Ron",
+    "fullName": "Sen. Wyden, Ron [D-OR]",
+    "isByRequest": "N",
+    "lastName": "Wyden",
+    "party": "D",
+    "state": "OR",
+    "url": "https://api.congress.gov/v3/member/W000779?format=json"
+   }
+  ],
+  "subjects": {
+   "count": 5,
+   "url": "https://api.congress.gov/v3/bill/119/sjres/49/subjects?format=json"
+  },
+  "summaries": {
+   "count": 1,
+   "url": "https://api.congress.gov/v3/bill/119/sjres/49/summaries?format=json"
+  },
+  "textVersions": {
+   "count": 1,
+   "url": "https://api.congress.gov/v3/bill/119/sjres/49/text?format=json"
+  },
+  "title": "A joint resolution terminating the national emergency declared to impose global tariffs.",
+  "titles": {
+   "count": 2,
+   "url": "https://api.congress.gov/v3/bill/119/sjres/49/titles?format=json"
+  },
+  "type": "SJRES",
+  "updateDate": "2026-02-27T09:06:47Z",
+  "updateDateIncludingText": "2026-02-27T09:06:47Z"
+ }
+}
