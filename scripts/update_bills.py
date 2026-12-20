@@ -2,7 +2,7 @@
 """Refresh data/bills.js from the Congress.gov API.
 
 Reads the bills to track from data/watchlist.json, asks the Congress.gov API for
-each bill's details and full action history, works out which of the six tracker
+each bill's details and full action history, works out which of the five tracker
 steps the bill has reached, and writes data/bills.js (which the website loads).
 
 Needs only the Python standard library. The API key comes from the
@@ -438,6 +438,28 @@ def next_step(stage, presented, origin, other, cleared):
 
 
 # -------------------------------------------------------------- build a bill
+def _congress_year(day):
+    """The year whose Congress and session `day` belongs to: Jan 1 and 2 still belong to the year before."""
+    return day.year - 1 if (day.month, day.day) < (1, 3) else day.year
+
+
+def current_congress(day):
+    """The Congress sitting on `day` (each starts on January 3 of an odd year)."""
+    return (_congress_year(day) - 1789) // 2 + 1
+
+
+def session_of(day):
+    """The session of the sitting Congress: 1 in its first year, 2 in its second."""
+    return 1 if _congress_year(day) % 2 else 2
+
+
+def sitting(bills, day):
+    """The watchlist entries of the Congress sitting on `day`. Floor feeds and headlines about later bills that share a
+    number must not be credited to a bill whose Congress has ended. An entry without "congress" counts as sitting."""
+    now = current_congress(day)
+    return [b for b in bills if b.get("congress", now) == now]
+
+
 def congress_end(congress):
     """The day a Congress ends (noon on January 3 of the year its successor begins): a veto can no longer be overridden after it."""
     return date(1789 + 2 * congress, 1, 3)

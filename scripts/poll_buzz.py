@@ -32,7 +32,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from update_bills import TYPES  # noqa: E402
+from update_bills import TYPES, sitting  # noqa: E402
 from poll_live import label_re  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -225,7 +225,7 @@ def main(argv):
     bills = json.loads(WATCHLIST.read_text())["bills"]
     today = date.today()
     library = read_library()
-    matchers = build_matchers(bills)
+    matchers = build_matchers(sitting(bills, today))  # a bill whose Congress ended collects no new headlines
     new_hits, readable = [], 0
     for i, feed in enumerate(feeds):
         if i and not offline:

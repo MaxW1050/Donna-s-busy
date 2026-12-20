@@ -11,7 +11,7 @@ station a bill is waiting on. The feeds say what happened, not what is scheduled
 never invents a vote time.
 
 Cautious by design (no published rate limits exist for these feeds):
-  * 3 to 4 small requests per run, one at a time, with a pause between them.
+  * 5 small requests per run (3 House days, 2 Senate feeds), one at a time, with a pause between them.
   * Plain User-Agent. No retries. Any 403, 429 or 5xx stops the run without changes.
   * The file is only rewritten when the content changed.
 
@@ -33,7 +33,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from update_bills import TYPES  # noqa: E402  (bill type -> "H.R." etc., shared with the main updater)
+from update_bills import TYPES, current_congress, session_of, sitting  # noqa: E402  (shared with the main updater)
 
 ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
@@ -170,10 +170,10 @@ def parse_senate_schedule(json_bytes):
 
 # ---------------------------------------------------------------- main
 def collect(now):
-    bills = json.loads(WATCHLIST.read_text())["bills"]
-    ids = tracked(bills)
+    day = now.date()
+    ids = tracked(sitting(json.loads(WATCHLIST.read_text())["bills"], day))  # a bill whose Congress ended gets no notes
     notes = {}
-    congress, session = bills[0].get("congress", 119), (2 if now.year % 2 == 0 else 1)
+    congress, session = current_congress(day), session_of(day)
 
     house_next = ""
     for day in house_days(now):  # newest first
