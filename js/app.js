@@ -187,6 +187,15 @@
     }
     el.style.width = hi + "px";
   }
+  /* A popup is centred over its station, so near the edge of a narrow screen it can stick out of the card. Slide it
+     back inside, keeping it as close to its station as it can be. */
+  function keepInside(pop) {
+    pop.style.marginLeft = "";
+    const r = pop.getBoundingClientRect(), box = pop.closest(".card").getBoundingClientRect();
+    const shift = r.right > box.right ? box.right - r.right : r.left < box.left ? box.left - r.left : 0;
+    if (shift) pop.style.marginLeft = shift + "px";
+  }
+  const fitPop = (pop) => { fit(pop); keepInside(pop); };
 
   const srcLink = (e) => e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "";
 
@@ -332,7 +341,7 @@
       pctOf(b) - pctOf(a));
     if (lineObserver) lineObserver.disconnect();
     $("list").innerHTML = rows.length ? rows.map(card).join("") : '<li class="empty">No bills match that search.</li>';
-    document.querySelectorAll(".pop").forEach(fit);
+    document.querySelectorAll(".pop").forEach(fitPop);
     alignTwinHeads();
     watchLines($("list"));
   }
@@ -443,8 +452,8 @@
     fitPill($("q"), $("q").placeholder, 24);
     fitPill($("sort"), $("sort").selectedOptions[0].text, 8);  // the option shown, not the longest one
   };
-  const relayout = () => { alignTwinHeads(); document.querySelectorAll(".twin:not([hidden])").forEach(layoutTwin); };
-  const refit = () => { document.querySelectorAll(".pop").forEach(fit); relayout(); fitPills(); };  // text widths change once the web font loads
+  const relayout = () => { alignTwinHeads(); document.querySelectorAll(".twin:not([hidden])").forEach(layoutTwin); document.querySelectorAll(".pop").forEach(keepInside); };
+  const refit = () => { document.querySelectorAll(".pop").forEach(fitPop); relayout(); fitPills(); };  // text widths change once the web font loads
   fitPills();
   let frame = 0;
   window.addEventListener("resize", () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(relayout); });  // once per frame
