@@ -35,11 +35,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain data/live.js)" ]; then
-            git add data/live.js
+          if [ -n "$(git status --porcelain data/live.js data/live.json)" ]; then
+            git add data/live.js data/live.json
             git commit -m "Update live floor notes"
             # The 30-minute bill job may have pushed since we checked out, so rebase and retry.
-            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+            pushed=""
+            for i in 1 2 3; do git pull --rebase -q && git push && { pushed=1; break; }; sleep 5; done
+            [ -n "$pushed" ] || { echo "::error::Could not push after 3 tries; the new data did not reach the site."; exit 1; }
           else
             echo "No live changes to commit."
           fi

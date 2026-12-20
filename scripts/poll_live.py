@@ -34,6 +34,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from update_bills import TYPES, current_congress, session_of, sitting  # noqa: E402  (shared with the main updater)
+from datafiles import mirror_json, read_js  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
@@ -195,6 +196,12 @@ def collect(now):
 
 
 def main(argv):
+    code = run(argv)
+    mirror_json(OUT, PREFIX)  # the app's JSON copy, caught up even when nothing changed
+    return code
+
+
+def run(argv):
     global OFFLINE_DIR
     now = datetime.now(EASTERN_TZ)  # House and Senate days follow Eastern time
     if "--offline" in argv:
@@ -205,12 +212,7 @@ def main(argv):
     except Blocked as e:
         print("Feed unavailable, no changes made:", e)
         return 0
-    old = {}
-    if OUT.exists():
-        try:
-            old = json.loads(OUT.read_text()[len(PREFIX):].rsplit(";", 1)[0])
-        except ValueError:
-            pass
+    old = read_js(OUT, PREFIX) or {}
     old.pop("checkedAt", None)
     if old == live:
         print("No live changes.")

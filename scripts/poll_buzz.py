@@ -34,6 +34,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from update_bills import TYPES, sitting  # noqa: E402
 from poll_live import label_re  # noqa: E402
+from datafiles import mirror_json, read_js  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
@@ -152,10 +153,7 @@ def count(articles, b):
 
 def read_buzz():
     """The payload currently in data/buzz.js, or {} if it is missing or unreadable."""
-    try:
-        return json.loads(OUT.read_text()[len(PREFIX):].rsplit(";", 1)[0])
-    except (OSError, ValueError):
-        return {}
+    return read_js(OUT, PREFIX) or {}
 
 
 def hits_from(items, feed_name, bills, matchers=None):
@@ -216,6 +214,12 @@ def read_library():
 
 
 def main(argv):
+    code = run(argv)
+    mirror_json(OUT, PREFIX)  # the app's JSON copy, caught up even when nothing changed
+    return code
+
+
+def run(argv):
     offline = argv[argv.index("--offline") + 1] if "--offline" in argv else None
     try:
         feeds = json.loads(FEEDS.read_text())["feeds"]

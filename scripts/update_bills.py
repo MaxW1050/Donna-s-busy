@@ -30,6 +30,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 import twins
+from datafiles import mirror_json, read_js
 
 ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
@@ -486,6 +487,7 @@ def build_bill(entry, old=None, with_summary=True, today=None):
     veto = next((e for e in events if e["text"].startswith("President vetoed")), None)
     out = {
         "id": entry_id(entry),
+        "congress": congress,
         "number": f"{label} {number}",
         "origin": origin.lower(),
         "title": entry.get("title") or bill.get("title", f"{label} {number}"),
@@ -609,14 +611,16 @@ def save_twins(cache):
 
 # --------------------------------------------------------------------- main
 def load_previous():
-    try:
-        text = OUT.read_text()
-        return json.loads(text[text.index(PREFIX) + len(PREFIX):].rstrip().rstrip(";"))
-    except (OSError, ValueError):
-        return {"bills": []}
+    return read_js(OUT, PREFIX) or {"bills": []}
 
 
 def main(argv):
+    code = run(argv)
+    mirror_json(OUT, PREFIX)  # the app's JSON copy, caught up even when nothing changed
+    return code
+
+
+def run(argv):
     global OFFLINE_DIR
     if "--offline" in argv:
         OFFLINE_DIR = argv[argv.index("--offline") + 1]
