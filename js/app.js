@@ -52,12 +52,11 @@
   let scrollDir = 1, lastY = scrollY;  // which way the page last moved: a line that arrives while scrolling up is drawn finished
   addEventListener("scroll", () => { if (scrollY !== lastY) { scrollDir = scrollY > lastY ? 1 : -1; lastY = scrollY; } }, { passive: true });
   const lineObserver = canAnimate && new IntersectionObserver((entries) => {
-    entries.forEach(({ target: m, isIntersecting }) => {
+    entries.forEach(({ target: m, isIntersecting, boundingClientRect: r }) => {
       const cl = m.classList;
       if (isIntersecting) { onScreen.add(m.dataset.key); if (cl.contains("arm")) { cl.remove("arm"); if (scrollDir > 0) cl.add("play"); } return; }
       onScreen.delete(m.dataset.key);
-      const r = m.getBoundingClientRect();
-      const below = r.top + r.height / 2 > innerHeight / 2;
+      const below = r.top + r.height / 2 > innerHeight / 2;  // the entry's own rect: no extra layout pass
       cl.remove("play");
       cl.toggle("arm", below);
     });
@@ -196,11 +195,11 @@
     const pct = pctOf(b);
     const N = STAGES.length;
     const step = stepOf(b);
-    const stopped = b.vetoed || b.rejected;  // vetoed, or voted down in a chamber (set "rejected": true on the bill)
+    const stopped = b.vetoed || b.rejected;  // vetoed, or voted down in a chamber (the watchlist's "rejected": true)
     /* How it ended: green once signed into law (or the veto was overridden), red only when nothing can change any more
        (voted down, or a veto that stands). A veto Congress can still override is not an outcome yet: orange ring, purple line. */
     const dead = b.rejected || b.vetoFinal;
-    const result = dead ? "bad" : stopped ? "" : b.stage === "law" ? "ok" : "";
+    const result = dead ? "bad" : b.stage === "law" ? "ok" : "";  // a vetoed bill is never at "law", so an open veto gets neither
     const stageName = b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared);
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
        where the bill is waiting to be passed, has a purple ring, a hollow center, and radiates. */

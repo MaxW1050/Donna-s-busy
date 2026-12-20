@@ -496,7 +496,7 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         out["tips"]["law"] = f"President vetoed the bill, {nice_date(veto['date'])}."
     if entry.get("rejected"):
         # Voted down for good (say, a failed passage vote whose reconsideration was tabled): set by hand in the watchlist.
-        # The station it failed to reach (drawn with the red ring) shows the vote that stopped it.
+        # The station it failed to reach (drawn as the solid red station) shows the vote that stopped it.
         out["rejected"] = True
         out["next"] = "It was voted down and can't move forward."
         failed = next((e for e in reversed(events) if " voted the bill down" in e["text"]), None)
