@@ -30,7 +30,7 @@
   const TRACKED = new Set(BILLS.map((b) => b.id));  // bills that have a card of their own
   /* A bill's companion is drawn like a bill, so its tooltips need to find it by id. A twin that is also
      tracked keeps its own, fuller record. */
-  BILLS.forEach((b) => { if (b.twin && !BY_ID.has(b.twin.id)) { prep(b.twin); BY_ID.set(b.twin.id, b.twin); } });
+  BILLS.forEach((b) => { if (b.twin) { prep(b.twin); if (!BY_ID.has(b.twin.id)) BY_ID.set(b.twin.id, b.twin); } });  // its line needs its progress even when it is tracked
 
   /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
      appears. Only the name is colored, never the "Rep." or "Sen." title. */
