@@ -24,5 +24,6 @@ struct FilterSortMenu: View {
                 .pickerStyle(.inline)
             }
         }
+        .accessibilityValue("\(model.chamber.title), \(model.sort.title)")
     }
 }

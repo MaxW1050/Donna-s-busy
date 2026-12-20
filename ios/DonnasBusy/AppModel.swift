@@ -11,7 +11,9 @@ final class AppModel {
 
     private(set) var snapshot: Snapshot
     private(set) var rules: Rules
-    private(set) var isRefreshing = false
+    /// True while a refresh that started by itself (launch, returning to the app) runs. A pull-to-refresh is not
+    /// reported here: the system spinner already shows it.
+    private(set) var isUpdating = false
     private(set) var refreshFailed = false
 
     var query = ""
@@ -20,6 +22,7 @@ final class AppModel {
 
     private let loader: SnapshotLoader
     @ObservationIgnored private var lastRefresh: Date?
+    @ObservationIgnored private var isLoading = false
 
     init() {
         let bundled = Self.bundledSnapshot()
@@ -38,11 +41,27 @@ final class AppModel {
         rules.bills(query: query, chamber: chamber, sort: sort)
     }
 
-    /// Downloads fresh data. A failure keeps what is on screen and sets `refreshFailed`.
+    /// Downloads fresh data for a pull-to-refresh.
     func refresh() async {
-        guard !isRefreshing else { return }
-        isRefreshing = true
-        defer { isRefreshing = false }
+        await load(showsStatus: false)
+    }
+
+    /// Called when the app becomes active: brings the rules' clock up to date, then refreshes if the data is old.
+    func becameActive() async {
+        rules = Rules(snapshot: snapshot, now: .now)
+        if let lastRefresh, Date.now.timeIntervalSince(lastRefresh) < Self.staleAfter { return }
+        await load(showsStatus: true)
+    }
+
+    /// A failure keeps what is on screen and sets `refreshFailed`.
+    private func load(showsStatus: Bool) async {
+        guard !isLoading else { return }
+        isLoading = true
+        isUpdating = showsStatus
+        defer {
+            isLoading = false
+            isUpdating = false
+        }
         do {
             let fresh = try await loader.refresh()
             snapshot = fresh
@@ -53,13 +72,6 @@ final class AppModel {
             // A cancelled refresh (the app went to the background) is not a failure worth mentioning.
             if !Task.isCancelled { refreshFailed = true }
         }
-    }
-
-    /// Called when the app becomes active: brings the rules' clock up to date, then refreshes if the data is old.
-    func becameActive() async {
-        rules = Rules(snapshot: snapshot, now: .now)
-        if let lastRefresh, Date.now.timeIntervalSince(lastRefresh) < Self.staleAfter { return }
-        await refresh()
     }
 
     /// The snapshot that ships inside the app, so the first launch is never empty.

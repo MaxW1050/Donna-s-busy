@@ -8,10 +8,13 @@ struct RunsText: View {
     var size: CGFloat = 14
     var weight: Font.Weight = .regular
     var textStyle: Font.TextStyle = .body
+    /// A source link added after the text, muted with a dashed underline, as the site draws it.
+    var link: Source?
 
     var body: some View {
         Text(attributed)
             .font(Theme.font(size, weight, relativeTo: textStyle))
+            .tint(Theme.muted)  // links take the tint color
     }
 
     private var attributed: AttributedString {
@@ -27,7 +30,19 @@ struct RunsText: View {
             }
             result.append(piece)
         }
+        if let link, let url = URL(string: link.url) {
+            result.append(AttributedString(" "))
+            result.append(linkPiece(link.label, url: url))
+        }
         return result
+    }
+
+    private func linkPiece(_ label: String, url: URL) -> AttributedString {
+        var piece = AttributedString(label)
+        piece[AttributeScopes.FoundationAttributes.LinkAttribute.self] = url
+        piece[AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.self] = Theme.muted
+        piece[AttributeScopes.SwiftUIAttributes.UnderlineStyleAttribute.self] = Text.LineStyle(pattern: .dash, color: Theme.muted.opacity(0.4))
+        return piece
     }
 
     /// Sets the color and weight of a run. The attribute keys are named in full so they cannot be confused with UIKit's.

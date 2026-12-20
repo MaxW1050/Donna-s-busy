@@ -3,32 +3,56 @@ import SwiftUI
 
 /// The site's colors and font (css/styles.css).
 enum Theme {
+    // Raw values, for blending between two colors during the line's animation.
+    private static let rawInk: UInt32 = 0xECECED
+    private static let rawMuted: UInt32 = 0x9C9FA6
+    private static let rawLaw: UInt32 = 0x9575DC
+    private static let rawOk: UInt32 = 0x3DD6A0
+    private static let rawBad: UInt32 = 0xFF2A4A
+
     static let bg = hex(0x111112)
     static let surface = hex(0x1A1A1C)
-    static let ink = hex(0xECECED)
-    static let muted = hex(0x9C9FA6)
+    static let ink = hex(rawInk)
+    static let muted = hex(rawMuted)
     static let line = hex(0x2A2B2E)
     static let accent = hex(0x8097FF)
     static let rep = hex(0xF2575C)
     static let dem = hex(0x2F8DFF)
     /// Purple: links, the progress line, the waiting station.
-    static let law = hex(0x9575DC)
+    static let law = hex(rawLaw)
     /// Green: signed into law.
-    static let ok = hex(0x3DD6A0)
+    static let ok = hex(rawOk)
     /// Electric red: a final no.
-    static let bad = hex(0xFF2A4A)
+    static let bad = hex(rawBad)
     static let track = hex(0x35373C)
     /// Orange: "In session" and a veto Congress can still override.
     static let session = hex(0xFF9A2E)
     static let total = hex(0xFFB84D)
     static let tipBackground = hex(0x2C2D31)
     static let tipBorder = hex(0x3D3F45)
+    /// The pale border of a station as it lights, and the core of the spark.
+    static let lightBorder = hex(0xD4C5FF)
+    static let sparkCore = hex(0xEFE7FF)
 
     static func color(for party: Party) -> Color {
         switch party {
         case .r: rep
         case .d: dem
         }
+    }
+
+    /// The line's color: purple while in progress, blending to green or red (`mix` 0 to 1) once it has an outcome.
+    static func tone(for outcome: Outcome, mix: Double) -> Color {
+        switch outcome {
+        case .none: law
+        case .ok: blend(rawLaw, rawOk, mix)
+        case .bad: blend(rawLaw, rawBad, mix)
+        }
+    }
+
+    /// A label's color as it brightens from muted to ink (`mix` 0 to 1).
+    static func label(mix: Double) -> Color {
+        blend(rawMuted, rawInk, mix)
     }
 
     /// Figtree at the given size, scaling with Dynamic Type like `style`. Falls back to the system font if Figtree is missing.
@@ -44,6 +68,16 @@ enum Theme {
         case .heavy, .black: "Figtree-ExtraBold"
         default: "Figtree-Regular"
         }
+    }
+
+    private static func blend(_ from: UInt32, _ to: UInt32, _ amount: Double) -> Color {
+        let t = min(max(amount, 0), 1)
+        func channel(_ shift: UInt32) -> Double {
+            let a = Double((from >> shift) & 0xFF)
+            let b = Double((to >> shift) & 0xFF)
+            return (a + (b - a) * t) / 255
+        }
+        return Color(.sRGB, red: channel(16), green: channel(8), blue: channel(0), opacity: 1)
     }
 
     private static func hex(_ value: UInt32) -> Color {

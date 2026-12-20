@@ -6,8 +6,9 @@ import SwiftUI
 struct HistoryView: View {
     let latest: HistoryItem?
     let history: [HistoryItem]
+    let isOpen: Bool
+    let onToggle: () -> Void
 
-    @State private var isOpen = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -18,7 +19,6 @@ struct HistoryView: View {
                         Image(systemName: "play.fill")
                             .font(.caption2)
                             .rotationEffect(.degrees(isOpen ? 90 : 0))
-                            .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: isOpen)
                             .accessibilityHidden(true)
                         Text("History")
                             .font(Theme.font(14, .semibold, relativeTo: .subheadline))
@@ -47,6 +47,8 @@ struct HistoryView: View {
     }
 
     private func toggle() {
-        isOpen.toggle()
+        withAnimation(reduceMotion ? nil : .easeOut(duration: 0.2)) {
+            onToggle()
+        }
     }
 }

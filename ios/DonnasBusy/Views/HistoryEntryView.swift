@@ -1,7 +1,7 @@
 import DonnaCore
 import SwiftUI
 
-/// One dated line: the date above, the text below, then the source link.
+/// One dated line: the date above, the text below, with the source link at the end of it.
 struct HistoryEntryView: View {
     let item: HistoryItem
 
@@ -10,12 +10,9 @@ struct HistoryEntryView: View {
             Text(item.date)
                 .font(Theme.font(12, .semibold, relativeTo: .caption))
                 .foregroundStyle(Theme.muted)
-            RunsText(runs: item.runs, size: 14, textStyle: .subheadline)
+            RunsText(runs: item.runs, size: 14, textStyle: .subheadline, link: item.source)
                 .lineSpacing(4.5)
                 .foregroundStyle(Theme.ink)
-            if let source = item.source {
-                DashedLink(title: source.label, url: source.url)
-            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

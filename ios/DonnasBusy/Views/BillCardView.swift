@@ -6,6 +6,8 @@ struct BillCardView: View {
     let bill: Bill
     let rules: Rules
     @Binding var activeTip: StationTipTarget?
+    /// The ids of the bills whose History is open. The list owns it, so it survives the card scrolling away.
+    @Binding var openHistories: Set<String>
 
     /// The station of this card's own line whose tooltip is showing, if any.
     private var activeStation: Int? {
@@ -20,14 +22,7 @@ struct BillCardView: View {
                 .frame(height: 2)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    Text(bill.number)
-                        .font(Theme.font(24, .bold, relativeTo: .title2))
-                        .tracking(-0.24)
-                        .foregroundStyle(Theme.ink)
-                    DashedLink(title: Rules.originLabel(bill), url: bill.congressUrl, size: 13, weight: .semibold)
-                        .accessibilityLabel("\(bill.number) on Congress.gov")
-                }
+                BillTopRow(bill: bill)
                 Text(bill.title)
                     .font(Theme.font(22, .bold, relativeTo: .title3))
                     .tracking(-0.22)
@@ -43,15 +38,27 @@ struct BillCardView: View {
                 ProgressLineView(
                     meter: rules.meter(bill, withPopup: true),
                     title: bill.number,
+                    trackerKey: bill.id,
                     tip: activeStation.flatMap { rules.tip(billID: bill.id, station: $0) },
                     activeStation: activeStation,
                     onSelect: select
                 )
                 // Task 10: the companion row ("View companion" and the companion's line) goes here, under the line.
-                HistoryView(latest: rules.latest(bill), history: rules.history(bill))
+                HistoryView(
+                    latest: rules.latest(bill),
+                    history: rules.history(bill),
+                    isOpen: openHistories.contains(bill.id),
+                    onToggle: toggleHistory
+                )
             }
             .padding(.top, 12)
             .padding(.bottom, 14)
+        }
+    }
+
+    private func toggleHistory() {
+        if openHistories.remove(bill.id) == nil {
+            openHistories.insert(bill.id)
         }
     }
 

@@ -9,16 +9,12 @@ struct StepsSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("The five steps")
-                        .font(Theme.font(20, .heavy, relativeTo: .title3))
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
                     ForEach(Stage.allCases) { stage in
                         HStack(alignment: .firstTextBaseline, spacing: 12) {
                             Text("\(stage.rawValue + 1)")
                                 .font(Theme.font(12, .bold, relativeTo: .caption))
                                 .foregroundStyle(Theme.surface)
-                                .frame(width: 24, height: 24)
+                                .frame(width: 22, height: 22)
                                 .background(Theme.accent, in: .circle)
                             Text(description(of: stage))
                                 .font(Theme.font(14, .regular, relativeTo: .subheadline))
@@ -39,6 +35,7 @@ struct StepsSheet: View {
                 .padding(20)
             }
             .background(Theme.bg)
+            .navigationTitle("The five steps")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

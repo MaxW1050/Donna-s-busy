@@ -6,6 +6,8 @@ struct BillListView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
     @State private var activeTip: StationTipTarget?
+    @State private var openHistories: Set<String> = []
+    @State private var lineTracker = LineTracker()
     @State private var showingSteps = false
 
     var body: some View {
@@ -17,11 +19,11 @@ struct BillListView: View {
                     HeaderView(
                         generatedAt: model.snapshot.tracker.generatedAt,
                         tally: model.rules.tally(),
-                        isRefreshing: model.isRefreshing,
+                        isUpdating: model.isUpdating,
                         refreshFailed: model.refreshFailed
                     )
                     ForEach(bills) { bill in
-                        BillCardView(bill: bill, rules: model.rules, activeTip: $activeTip)
+                        BillCardView(bill: bill, rules: model.rules, activeTip: $activeTip, openHistories: $openHistories)
                     }
                     if bills.isEmpty {
                         Text("No bills match that search.")
@@ -46,6 +48,16 @@ struct BillListView: View {
             .onScrollPhaseChange { _, newPhase in
                 if newPhase == .interacting || newPhase == .decelerating {
                     activeTip = nil
+                }
+            }
+            .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                geometry.contentOffset.y
+            } action: { oldValue, newValue in
+                // Which way the list moved decides whether a line coming into view plays or is drawn finished.
+                if newValue > oldValue {
+                    lineTracker.scrollingDown = true
+                } else if newValue < oldValue {
+                    lineTracker.scrollingDown = false
                 }
             }
             .background(Theme.bg.ignoresSafeArea())
@@ -74,6 +86,7 @@ struct BillListView: View {
                 StepsSheet()
             }
         }
+        .environment(\.lineTracker, lineTracker)
         .task(id: scenePhase) {
             if scenePhase == .active {
                 await model.becameActive()

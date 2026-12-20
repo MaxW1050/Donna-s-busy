@@ -5,7 +5,8 @@ import SwiftUI
 struct HeaderView: View {
     let generatedAt: String?
     let tally: Tally
-    let isRefreshing: Bool
+    /// True while a refresh that started by itself (launch, returning to the app) runs; pull-to-refresh has its own spinner.
+    let isUpdating: Bool
     let refreshFailed: Bool
 
     /// "December 20, 2026 at 2:32 PM EST", in the device's time zone.
@@ -39,7 +40,7 @@ struct HeaderView: View {
                     .font(Theme.font(13, .medium, relativeTo: .footnote))
                     .foregroundStyle(Theme.session)
                     .padding(.top, 4)
-            } else if isRefreshing {
+            } else if isUpdating {
                 Text("Updating…")
                     .font(Theme.font(13, .medium, relativeTo: .footnote))
                     .foregroundStyle(Theme.muted)

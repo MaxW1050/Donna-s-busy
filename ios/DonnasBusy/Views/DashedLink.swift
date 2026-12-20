@@ -1,6 +1,7 @@
 import SwiftUI
 
 /// A hyperlink the way the site draws every one: muted text with a faint dashed line under it.
+/// The tap area is at least 44 points tall without taking more room in the layout.
 struct DashedLink: View {
     let title: String
     let url: String?
@@ -10,7 +11,7 @@ struct DashedLink: View {
     var body: some View {
         if let url, let destination = URL(string: url) {
             Link(destination: destination) {
-                label
+                tappableLabel
             }
         } else {
             label
@@ -26,5 +27,13 @@ struct DashedLink: View {
                     .stroke(Theme.muted.opacity(0.4), style: StrokeStyle(lineWidth: 1, dash: [3, 2]))
                     .frame(height: 1)
             }
+    }
+
+    /// Padding makes the tap area taller; the same amount of negative padding gives the room back.
+    private var tappableLabel: some View {
+        label
+            .padding(.vertical, 14)
+            .contentShape(.rect)
+            .padding(.vertical, -14)
     }
 }

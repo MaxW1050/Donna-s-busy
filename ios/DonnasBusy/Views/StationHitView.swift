@@ -13,6 +13,7 @@ struct StationHitView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(station.a11y)
+            .accessibilityHint("Shows what happened here")
         } else {
             Color.clear
                 .accessibilityElement()

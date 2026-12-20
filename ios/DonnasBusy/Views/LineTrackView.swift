@@ -6,12 +6,17 @@ import SwiftUI
 struct LineTrackView: View {
     let meter: MeterModel
     let bubble: StationBubble?
+    let frame: LineFrame
+    let pulses: [Bool]
+    let reduceMotion: Bool
+    /// 0 to 1: how far the bubble has faded and slid in. A tapped tooltip is always 1; the popup fades in after the line.
+    let bubbleReveal: Double
 
     var body: some View {
         GeometryReader { proxy in
             let width = proxy.size.width
             let anchor = width * (CGFloat(bubble?.station ?? 0) + 0.5) / CGFloat(max(meter.stations.count, 1))
-            LineBarView(meter: meter, width: width)
+            LineBarView(meter: meter, width: width, frame: frame, pulses: pulses, reduceMotion: reduceMotion)
                 .overlay(alignment: .topLeading) {
                     if let bubble {
                         StationTip(lines: bubble.lines)
@@ -20,6 +25,8 @@ struct LineTrackView: View {
                                 -min(max(anchor - dimensions.width / 2, 0), max(width - dimensions.width, 0))
                             }
                             .alignmentGuide(.top) { dimensions in dimensions.height + 6 }
+                            .opacity(bubbleReveal)
+                            .offset(y: 6 * (1 - bubbleReveal))
                             .allowsHitTesting(false)
                     }
                 }
@@ -33,6 +40,8 @@ struct LineTrackView: View {
                             .frame(width: 12, height: 7)
                             .alignmentGuide(.leading) { _ in -(anchor - 6) }
                             .alignmentGuide(.top) { _ in 7 }
+                            .opacity(bubbleReveal)
+                            .offset(y: 6 * (1 - bubbleReveal))
                             .allowsHitTesting(false)
                     }
                 }
