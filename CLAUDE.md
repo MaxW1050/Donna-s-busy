@@ -47,6 +47,7 @@ The display rules exist twice: `js/app.js` and `ios/DonnaCore/Sources/DonnaCore/
 - Keep the pollers gentle: few requests, pauses between them, stop quietly on any error. A failing feed must never stop the others.
 - The repository is public: no keys or secrets in any file. The API key lives only in the `CONGRESS_API_KEY` repository secret.
 - Keep the scripts standard-library only, and keep tests offline (use saved responses in `tests/fixtures`).
+- For any visual change (`css/styles.css`, how `js/app.js` draws a card, the iOS views, README layout), use the `frontend-design:frontend-design` skill first. Use `design:design-critique` to review the result and `design:accessibility-review` before finishing a change to colors, contrast or touch targets.
 - Don't open a pull request unless asked.
 
 ## Things to keep in mind
