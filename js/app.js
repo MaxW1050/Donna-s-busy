@@ -324,7 +324,7 @@
     /* Colored once the companion has reached the President: signed, or waiting there and no longer being prepared */
     const reached = t.stage === "law" || (t.stage === "second" && !preparing(t) && !t.vetoed && !t.rejected);
     const merge = box.querySelector(".merge");
-    if (gone(BY_ID.get(card.id)) || gone(t)) { merge.innerHTML = ""; return; }  // a superseded line stops short of the President station
+    if (!box.querySelector(".meter.joined")) { merge.innerHTML = ""; return; }  // nothing joins when either line is grey (see meter())
     merge.style.top = (top - box.getBoundingClientRect().top) + "px";
     merge.style.height = h + "px";
     merge.innerHTML = '<svg class="mergesvg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' +

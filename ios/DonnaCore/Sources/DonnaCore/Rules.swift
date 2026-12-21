@@ -165,6 +165,14 @@ public struct Rules: Sendable {
     }
 
     /// The dashed stop's tooltip; `tipView` shortens it like any other (this year's date loses its year).
+    /// Whether a partner's line is joined to its bill's President station by a rising line: not when either line is grey,
+    /// since then nothing joins and the partner's line keeps its own President station.
+    public func joinsPartner(_ twin: Bill) -> Bool {
+        if isSuperseded(twin) { return false }
+        if let partner = partners[twin.id], isSuperseded(partner) { return false }
+        return true
+    }
+
     private func supersededText(_ bill: Bill) -> String {
         guard let partner = partners[bill.id] else { return "" }
         let what = partner.stage == "law" ? " became law, " : " was presented to the President, "
@@ -437,8 +445,7 @@ public struct Rules: Sendable {
         let count = Stage.allCases.count
         let step = stepOf(bill)
         let gone = isSuperseded(bill)
-        var joins = isCompanion && !gone
-        if joins, let partner = partners[bill.id], isSuperseded(partner) { joins = false }
+        let joins = isCompanion && joinsPartner(bill)
         let stopped = bill.vetoed == true || bill.rejected == true
         let dead = bill.rejected == true || bill.vetoFinal == true
         let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : .none
