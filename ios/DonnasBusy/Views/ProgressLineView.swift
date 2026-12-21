@@ -49,10 +49,11 @@ struct ProgressLineView: View {
         return nil
     }
 
-    /// The last station drawn: a superseded line ends at its dashed stop, and a companion's line has no President station.
+    /// The last station drawn: a superseded line ends at its dashed stop, and a joined companion's line has no
+    /// President station (the line that joins it to its bill's rises from there instead).
     private var shownThrough: Int {
         if meter.gone { return meter.lastStation }
-        return meter.stations.count - (isCompanion ? 2 : 1)
+        return meter.stations.count - (meter.joinsPartner ? 2 : 1)
     }
 
     private var spokenStatus: String {

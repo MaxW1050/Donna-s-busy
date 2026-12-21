@@ -68,16 +68,40 @@ await test("tapping the dashed stop says the other bill became law", async () =>
   assert.equal(await tipOver(page, `${twin} .meter`, 1), "Superseded\nH.R. 8552 became law, Nov 23");
 });
 
-await test("a bill whose partner is only on the President's desk keeps its normal line", async () => {
+await test("a bill whose partner is on the President's desk is superseded too", async () => {
   const page = await open();
-  assert.equal(await page.$("#s4631 .meter.gone"), null);
+  assert.equal(await page.$("#s4631 .meter.gone"), null, "S. 4631 itself is the one on the desk");
   assert.equal((await page.$$("#s4631 .meter .track > .node")).length, 5);
+  const twin = await openTwin(page, "s4631");  // H.R. 5578 passed the House; S. 4631 was presented Dec 18
+  assert.ok(await page.$(`${twin} .meter.gone`), "H.R. 5578 is grey");
+  assert.equal((await page.$$(`${twin} .meter .track > .node`)).length, 4, "the dashed stop is the Senate");
+  assert.equal(await page.$(`${twin} .merge path`), null, "no joining line into a President station it never reached");
+  assert.equal(await tipOver(page, `${twin} .meter`, 3), "Superseded\nS. 4631 was presented to the President, Dec 18");
+});
+
+await test("a bill that is itself presented is never grey, even if its partner is too", async () => {
+  const page = await open((data) => {
+    data.bills.find((x) => x.id === "s4631").twin.presented = true;  // pretend H.R. 5578 was also presented
+  });
+  assert.equal(await page.$("#s4631 .meter.gone"), null);
   const twin = await openTwin(page, "s4631");
-  assert.equal(await page.$(`${twin} .meter.gone`), null, "H.R. 5578 is not grey while S. 4631 awaits signature");
+  assert.equal(await page.$(`${twin} .meter.gone`), null);
+});
+
+await test("a partner that is neither presented nor law leaves the bill alone", async () => {
+  const page = await open((data) => {
+    const b = data.bills.find((x) => x.id === "s4631");
+    delete b.presented; delete b.cleared;  // pretend S. 4631 has not reached the President
+  });
+  const twin = await openTwin(page, "s4631");
+  assert.equal(await page.$(`${twin} .meter.gone`), null);
 });
 
 await test("a partner line that is not grey shows the next-session popup on its waiting station", async () => {
-  const page = await open();
+  const page = await open((data) => {
+    const b = data.bills.find((x) => x.id === "s4631");
+    delete b.presented; delete b.cleared;  // S. 4631 is not on the President's desk, so H.R. 5578 is still live
+  });
   const twin = await openTwin(page, "s4631");  // H.R. 5578 passed the House; the Senate is next
   const pop = (await page.textContent(`${twin} .meter .pop`)).replace(/\u00a0/g, " ");
   assert.match(pop, /^Next session Dec 21, 10 AM ET$/);
@@ -90,13 +114,38 @@ await test("a superseded line says so to a screen reader", async () => {
   assert.match(await page.getAttribute(`${twin} .track`, "aria-valuetext"), /superseded/i);
 });
 
+await test("a tracked bill whose partner is on the President's desk draws its own line grey too", async () => {
+  const page = await open();  // H.R. 3857 passed the House; its twin S. 2437 was presented Dec 18
+  assert.ok(await page.$("#hr3857 > .main > .meter.gone"), "H.R. 3857's own line is grey");
+  assert.equal((await page.$$("#hr3857 > .main > .meter .track > .node")).length, 4, "the dashed stop is the Senate");
+  assert.equal(await page.$("#s2437 > .main > .meter.gone"), null, "S. 2437 itself is the one on the desk");
+  const twin = await openTwin(page, "hr3857");
+  assert.equal(await page.$(`${twin} .merge path`), null, "no purple line into H.R. 3857's unlit President circle");
+});
+
 await test("a tracked bill whose partner became law draws its own line grey too", async () => {
   const page = await open((data) => {
-    const b = data.bills.find((x) => x.id === "s2437");
-    b.twin.stage = "law";  // pretend H.R. 3857 was signed
+    const b = data.bills.find((x) => x.id === "hr3857");
+    b.twin.stage = "law"; delete b.twin.presented;  // pretend S. 2437 was signed
   });
-  assert.ok(await page.$("#s2437 > .main > .meter.gone"), "S. 2437's own line is grey");
-  assert.equal((await page.$$("#s2437 > .main > .meter .track > .node")).length, 5, "it had reached the second chamber, so the dashed stop is the President");
+  assert.ok(await page.$("#hr3857 > .main > .meter.gone"));
+  assert.equal(await tipOver(page, "#hr3857 > .main > .meter", 3), "Superseded\nS. 2437 became law, Dec 18");
+});
+
+await test("a partner line with no joining line shows its own President station", async () => {
+  const page = await open();
+  const twin = await openTwin(page, "hr3857");  // H.R. 3857 is grey, so S. 2437's line does not join it
+  assert.equal(await page.$eval(`${twin} .meter .track > .node:last-of-type`, (el) => getComputedStyle(el).display), "block");
+  assert.equal(await page.$eval(`${twin} .meter .scale span:last-child`, (el) => getComputedStyle(el).visibility), "visible");
+  const pop = (await page.textContent(`${twin} .meter .pop`)).replace(/\u00a0/g, " ");
+  assert.equal(pop, "Presented to the President, Dec 18");
+});
+
+await test("a partner line that joins its bill hides its own President station", async () => {
+  const page = await open();
+  const twin = await openTwin(page, "s4103");  // neither S. 4103 nor H.R. 2709 is presented or law
+  assert.equal(await page.$eval(`${twin} .meter .track > .node:last-of-type`, (el) => getComputedStyle(el).display), "none");
+  assert.ok(await page.$(`${twin} .merge path`), "the joining line is drawn");
 });
 
 await browser.close();

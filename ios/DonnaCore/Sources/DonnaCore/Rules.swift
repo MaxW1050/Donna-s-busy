@@ -41,6 +41,9 @@ public struct MeterModel: Equatable, Sendable {
     public var gone: Bool
     /// The last station drawn. Always the President station, except on a superseded line, which ends at its dashed stop.
     public var lastStation: Int
+    /// A partner's line whose President station is replaced by the line that joins it to its bill's. False when either
+    /// line is grey: then nothing joins, and the partner's line keeps its own President station.
+    public var joinsPartner: Bool
 
     /// The stations the line actually draws (`stations` always holds all five).
     public var drawnStations: ArraySlice<Station> {
@@ -150,18 +153,22 @@ public struct Rules: Sendable {
 
     public func isTracked(_ id: String) -> Bool { trackedIDs.contains(id) }
 
-    /// A bill is superseded once its partner has become law, the one thing we can be sure of: it can no longer be voted
-    /// on, so its line is drawn grey and ends at the first station it never reached. Nothing in the data says a chamber
-    /// has quietly given up on a bill, so that is never guessed.
+    /// A bill is superseded once its partner has been presented to the President or has become law. Both chambers have
+    /// then passed identical text, so there is nothing left to vote on, and a veto would be fought on the vetoed bill,
+    /// not its twin. Its line is drawn grey and ends at the first station it never reached. Nothing in the data says a
+    /// chamber has quietly given up on a bill, so that is never guessed. A bill that is itself on the President's desk
+    /// is never grey.
     public func isSuperseded(_ bill: Bill) -> Bool {
         guard let partner = partners[bill.id] else { return false }
-        return partner.stage == "law" && bill.stage != "law" && bill.rejected != true && bill.vetoed != true
+        return (partner.stage == "law" || partner.presented == true)
+            && bill.stage != "law" && bill.presented != true && bill.rejected != true && bill.vetoed != true
     }
 
     /// The dashed stop's tooltip; `tipView` shortens it like any other (this year's date loses its year).
     private func supersededText(_ bill: Bill) -> String {
         guard let partner = partners[bill.id] else { return "" }
-        return "Superseded.\n" + partner.number + " became law, " + Rules.formatDate(partner.updated)
+        let what = partner.stage == "law" ? " became law, " : " was presented to the President, "
+        return "Superseded.\n" + partner.number + what + Rules.formatDate(partner.updated)
     }
 
     /// True once the companion has reached the President: signed, or waiting there and no longer being prepared.
@@ -425,11 +432,13 @@ public struct Rules: Sendable {
     // MARK: Meter
 
     /// `isCompanion` is a partner's line under a bill's card: it shows the same popup as a bill's own line, except over
-    /// the President station, where the line joining the two bills rises.
+    /// the President station of a joined line, where the line joining the two bills rises.
     public func meter(_ bill: Bill, withPopup: Bool, isCompanion: Bool = false) -> MeterModel {
         let count = Stage.allCases.count
         let step = stepOf(bill)
         let gone = isSuperseded(bill)
+        var joins = isCompanion && !gone
+        if joins, let partner = partners[bill.id], isSuperseded(partner) { joins = false }
         let stopped = bill.vetoed == true || bill.rejected == true
         let dead = bill.rejected == true || bill.vetoFinal == true
         let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : .none
@@ -469,7 +478,7 @@ public struct Rules: Sendable {
         }
 
         var popup: Popup?
-        if withPopup, waiting, !(isCompanion && step >= count - 1) {
+        if withPopup, waiting, !(joins && step >= count - 1) {
             let text = popText(bill, step)
             if !text.isEmpty { popup = Popup(station: step, runs: popRuns(text)) }
         }
@@ -483,7 +492,8 @@ public struct Rules: Sendable {
             popup: popup,
             duration: duration,
             gone: gone,
-            lastStation: gone ? step : count - 1
+            lastStation: gone ? step : count - 1,
+            joinsPartner: joins
         )
     }
 

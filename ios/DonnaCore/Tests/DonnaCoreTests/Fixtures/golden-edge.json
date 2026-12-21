@@ -1575,11 +1575,11 @@
     "reached": false,
     "meter": {
      "step": 3,
-     "reach": 3,
+     "reach": 2,
      "percent": 60,
      "outcome": "",
-     "stageName": "Passed the House",
-     "duration": 0.38,
+     "stageName": "Passed the House, superseded",
+     "duration": 0.25,
      "stations": [
       {
        "state": "done",
@@ -1621,7 +1621,7 @@
        "labelCurrent": false,
        "hasTip": true,
        "a11y": "Committee: Committee reported 44-0, Dec 2, 2025",
-       "at": 0.333,
+       "at": 0.5,
        "tip": [
         [
          {
@@ -1641,7 +1641,7 @@
        "labelCurrent": true,
        "hasTip": true,
        "a11y": "House: House passed by voice vote, Jul 20",
-       "at": 0.667,
+       "at": 1,
        "tip": [
         [
          {
@@ -1660,39 +1660,35 @@
        ]
       },
       {
-       "state": "wait",
+       "state": "goneStop",
        "final": false,
        "label": "Senate",
        "labelDone": false,
        "labelCurrent": false,
-       "hasTip": false,
-       "a11y": "Senate",
-       "at": 1,
-       "tip": null
-      },
-      {
-       "state": "pending",
-       "final": false,
-       "label": "President",
-       "labelDone": false,
-       "labelCurrent": false,
-       "hasTip": false,
-       "a11y": "President",
-       "at": 1.333,
-       "tip": null
+       "hasTip": true,
+       "a11y": "Senate: Superseded S. 4631 was presented to the President, Dec 18",
+       "at": 1.5,
+       "tip": [
+        [
+         {
+          "text": "Superseded",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ],
+        [
+         {
+          "text": "S. 4631 was presented to the President, Dec 18",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
       }
      ],
-     "popup": {
-      "station": 3,
-      "runs": [
-       {
-        "text": "Next session Dec 21, 10 AM ET",
-        "party": null,
-        "bold": false,
-        "live": false
-       }
-      ]
-     }
+     "popup": null
     }
    },
    "latest": {
@@ -1958,11 +1954,11 @@
     "reached": false,
     "meter": {
      "step": 3,
-     "reach": 3,
+     "reach": 2,
      "percent": 60,
      "outcome": "",
-     "stageName": "Passed the House",
-     "duration": 0.38,
+     "stageName": "Passed the House, superseded",
+     "duration": 0.25,
      "stations": [
       {
        "state": "done",
@@ -2004,7 +2000,7 @@
        "labelCurrent": false,
        "hasTip": true,
        "a11y": "Committee: Committee reported by unanimous consent, Apr 21",
-       "at": 0.333,
+       "at": 0.5,
        "tip": [
         [
          {
@@ -2024,7 +2020,7 @@
        "labelCurrent": true,
        "hasTip": true,
        "a11y": "House: House passed by voice vote, Jun 2",
-       "at": 0.667,
+       "at": 1,
        "tip": [
         [
          {
@@ -2043,39 +2039,35 @@
        ]
       },
       {
-       "state": "wait",
+       "state": "goneStop",
        "final": false,
        "label": "Senate",
        "labelDone": false,
        "labelCurrent": false,
-       "hasTip": false,
-       "a11y": "Senate",
-       "at": 1,
-       "tip": null
-      },
-      {
-       "state": "pending",
-       "final": false,
-       "label": "President",
-       "labelDone": false,
-       "labelCurrent": false,
-       "hasTip": false,
-       "a11y": "President",
-       "at": 1.333,
-       "tip": null
+       "hasTip": true,
+       "a11y": "Senate: Superseded S. 2754 was presented to the President, Dec 18",
+       "at": 1.5,
+       "tip": [
+        [
+         {
+          "text": "Superseded",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ],
+        [
+         {
+          "text": "S. 2754 was presented to the President, Dec 18",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
       }
      ],
-     "popup": {
-      "station": 3,
-      "runs": [
-       {
-        "text": "Next session Dec 21, 10 AM ET",
-        "party": null,
-        "bold": false,
-        "live": false
-       }
-      ]
-     }
+     "popup": null
     }
    },
    "latest": {
@@ -2597,11 +2589,11 @@
     "reached": false,
     "meter": {
      "step": 3,
-     "reach": 3,
+     "reach": 2,
      "percent": 60,
      "outcome": "",
-     "stageName": "Passed the House",
-     "duration": 0.38,
+     "stageName": "Passed the House, superseded",
+     "duration": 0.25,
      "stations": [
       {
        "state": "done",
@@ -2643,7 +2635,7 @@
        "labelCurrent": false,
        "hasTip": true,
        "a11y": "Committee: Committee reported by unanimous consent, Jul 23, 2025",
-       "at": 0.333,
+       "at": 0.5,
        "tip": [
         [
          {
@@ -2663,7 +2655,7 @@
        "labelCurrent": true,
        "hasTip": true,
        "a11y": "House: House passed by voice vote, Dec 10, 2025",
-       "at": 0.667,
+       "at": 1,
        "tip": [
         [
          {
@@ -2682,39 +2674,35 @@
        ]
       },
       {
-       "state": "wait",
+       "state": "goneStop",
        "final": false,
        "label": "Senate",
        "labelDone": false,
        "labelCurrent": false,
-       "hasTip": false,
-       "a11y": "Senate",
-       "at": 1,
-       "tip": null
-      },
-      {
-       "state": "pending",
-       "final": false,
-       "label": "President",
-       "labelDone": false,
-       "labelCurrent": false,
-       "hasTip": false,
-       "a11y": "President",
-       "at": 1.333,
-       "tip": null
+       "hasTip": true,
+       "a11y": "Senate: Superseded S. 2437 was presented to the President, Dec 18",
+       "at": 1.5,
+       "tip": [
+        [
+         {
+          "text": "Superseded",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ],
+        [
+         {
+          "text": "S. 2437 was presented to the President, Dec 18",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
       }
      ],
-     "popup": {
-      "station": 3,
-      "runs": [
-       {
-        "text": "Next session Dec 21, 10 AM ET",
-        "party": null,
-        "bold": false,
-        "live": false
-       }
-      ]
-     }
+     "popup": null
     }
    },
    "latest": {
@@ -3292,11 +3280,11 @@
    },
    "meter": {
     "step": 3,
-    "reach": 3,
+    "reach": 2,
     "percent": 60,
     "outcome": "",
-    "stageName": "Passed the House",
-    "duration": 0.38,
+    "stageName": "Passed the House, superseded",
+    "duration": 0.25,
     "stations": [
      {
       "state": "done",
@@ -3338,7 +3326,7 @@
       "labelCurrent": false,
       "hasTip": true,
       "a11y": "Committee: Committee reported by unanimous consent, Jul 23, 2025",
-      "at": 0.333,
+      "at": 0.5,
       "tip": [
        [
         {
@@ -3358,7 +3346,7 @@
       "labelCurrent": true,
       "hasTip": true,
       "a11y": "House: House passed by voice vote, Dec 10, 2025",
-      "at": 0.667,
+      "at": 1,
       "tip": [
        [
         {
@@ -3377,44 +3365,40 @@
       ]
      },
      {
-      "state": "wait",
+      "state": "goneStop",
       "final": false,
       "label": "Senate",
       "labelDone": false,
       "labelCurrent": false,
-      "hasTip": false,
-      "a11y": "Senate",
-      "at": 1,
-      "tip": null
-     },
-     {
-      "state": "pending",
-      "final": false,
-      "label": "President",
-      "labelDone": false,
-      "labelCurrent": false,
-      "hasTip": false,
-      "a11y": "President",
-      "at": 1.333,
-      "tip": null
+      "hasTip": true,
+      "a11y": "Senate: Superseded S. 2437 was presented to the President, Dec 18",
+      "at": 1.5,
+      "tip": [
+       [
+        {
+         "text": "Superseded",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ],
+       [
+        {
+         "text": "S. 2437 was presented to the President, Dec 18",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
      }
     ],
-    "popup": {
-     "station": 3,
-     "runs": [
-      {
-       "text": "Next session Dec 21, 10 AM ET",
-       "party": null,
-       "bold": false,
-       "live": false
-      }
-     ]
-    }
+    "popup": null
    },
    "twin": {
     "number": "S. 2437",
     "linked": true,
-    "reached": true,
+    "reached": false,
     "meter": {
      "step": 4,
      "reach": 4,
@@ -3548,7 +3532,17 @@
        ]
       }
      ],
-     "popup": null
+     "popup": {
+      "station": 4,
+      "runs": [
+       {
+        "text": "Presented to the President, Dec 18",
+        "party": null,
+        "bold": false,
+        "live": false
+       }
+      ]
+     }
     }
    },
    "latest": {
