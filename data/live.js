@@ -1,6 +1,6 @@
 window.LIVE = {
   "bills": {},
-  "checkedAt": "2026-12-21T13:56:35Z",
+  "checkedAt": "2026-12-21T15:37:32Z",
   "houseNext": "",
-  "senateNext": "2026-12-21T10:00:00-05:00"
+  "senateNext": "2026-12-24T07:00:00-05:00"
 };
