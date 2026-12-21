@@ -20,7 +20,7 @@ scripts/twins.py                 Compares the text of two bills (used to find co
 scripts/poll_live.py             Reads the House and Senate floor feeds and writes data/live.js
 scripts/poll_buzz.py             Counts news headlines per bill and writes data/buzz.js
 scripts/datafiles.py             Reads the data files and keeps their JSON copies in step
-tests/                           Checks for all of the above, using saved responses (no network)
+tests/                           Checks for all of the above, using saved responses (no network). pairs.test.mjs is a browser check (needs Playwright)
 .github/workflows/               Runs the updater every 30 minutes, the live poller every 5 to 15, the buzz poller hourly
 ios/                             The iPhone app (see ios/README.md)
 ```
@@ -43,7 +43,7 @@ Every 30 minutes a GitHub Action runs `scripts/update_bills.py`. For each bill i
 
 ### Live floor notes
 
-A second Action, `.github/workflows/poll-live.yml`, runs `scripts/poll_live.py` every 5 minutes on weekdays and every 15 minutes on weekends (8 a.m. to midnight Eastern, every day, since the Senate sometimes sits on a Saturday). It reads the House Clerk floor XML and the Senate roll call and floor schedule feeds, and writes `data/live.js`. The popup over a bill's next station gives one short line, like "Senate cloture agreed 92-7, Dec 17", when polling has seen recent action on the bill. Otherwise it says "Next session Dec 21, 9 AM ET" for the chamber that votes next. Bills waiting on a committee or the President get no popup, since the feeds have no times for those. These feeds say what happened, not what is scheduled, so a "Vote scheduled" time still needs a `voteAt` on the bill. The feeds publish no rate limits, so the poller makes 5 small requests per run, pauses between them, and stops quietly on any error.
+A second Action, `.github/workflows/poll-live.yml`, runs `scripts/poll_live.py` every 5 minutes on weekdays and every 15 minutes on weekends (8 a.m. to midnight Eastern, every day, since the Senate sometimes sits on a Saturday). It reads the House Clerk floor XML and the Senate roll call and floor schedule feeds, and writes `data/live.js`. The popup over a bill's next station gives one short line, like "Senate cloture agreed 92-7, Dec 17", when polling has seen recent action on the bill. Otherwise it says "Next session Dec 21, 9 AM ET" for the chamber that votes next. A bill waiting on the President shows "Presented to the President, Dec 18" (or "Being prepared for the President" until it is presented). A bill waiting on a committee gets no popup, since the feeds have no times for those. When a chamber convened in the last 12 hours and has no later session listed, the popup reads "In session", in orange. That says the chamber is sitting, not that this bill is being voted on: the feeds report votes that have happened, not ones under way, so following a bill that is being voted on at that exact moment is not built. These feeds say what happened, not what is scheduled, so a "Vote scheduled" time still needs a `voteAt` on the bill. The feeds publish no rate limits, so the poller makes 5 small requests per run, pauses between them, and stops quietly on any error.
 
 ### News buzz
 
@@ -102,11 +102,11 @@ From the bill's recorded actions: *Introduced* by default; *Committee* once it i
 
 ## Colors
 
-The progress line is purple while a bill is in progress. When it plays in on screen, the halo peaks and the whole line shifts to its outcome and swells a little: **green** once a bill is signed into law (or a veto is overridden), **red** only when nothing can change any more (voted down, or a veto that stands). A veto Congress can still override is not an outcome yet: its station has a hollow, pulsing orange ring (something is still pending) and the line stays purple. A final no gets a solid red station with no pulse, like a signed bill's solid green President station.
+The progress line is purple while a bill is in progress. When it plays in on screen, the halo peaks and the whole line shifts to its outcome and swells a little: **green** once a bill is signed into law (or a veto is overridden), **red** only when nothing can change any more (voted down, or a veto that stands). A veto Congress can still override is not final: the whole line turns **orange**, and its President station is a hollow, pulsing orange ring (something is still pending). A final no gets a solid red station with no pulse, like a signed bill's solid green President station. A bill whose partner was presented to the President or signed is grey (see "Superseded bills"). Orange appears in exactly two places: an unresolved veto (the whole line and its ring), and the "In session" popup (see "Live floor notes").
 
 ## Companions
 
-When the House and Senate each hold a bill with the same text, either one can be the one the President signs. These are companions. A card for such a bill gets a "View companion" button. It opens the companion's progress line under the bill's own, headed by its number in bold, like the bill itself. When the companion is also on the watchlist, the number links to its own card on the page. Otherwise it is plain text, since Donna only has cards for the bills on the watchlist. Both lines curve into one shared President station drawn between them, so it is clear that only one of them will be signed.
+When the House and Senate each hold a bill with the same text, either one can be the one the President signs. These are companions. A card for such a bill gets a "View companion" button. It opens the companion's progress line under the bill's own, headed by its number in bold, like the bill itself. When the companion is also on the watchlist, the number links to its own card on the page. Otherwise it is plain text, since Donna only has cards for the bills on the watchlist. While both bills are active, a line rises from the companion's line to the bill's President station, so it is clear that only one of them will be signed. See "Superseded bills" for when that line is left out.
 
 The updater finds a bill's companion in this order:
 

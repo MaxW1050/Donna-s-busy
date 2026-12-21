@@ -9,6 +9,7 @@ enum Theme {
     private static let rawLaw: UInt32 = 0x9575DC
     private static let rawOk: UInt32 = 0x3DD6A0
     private static let rawBad: UInt32 = 0xFF2A4A
+    private static let rawSession: UInt32 = 0xFF9A2E
 
     static let bg = hex(0x111112)
     static let surface = hex(0x1A1A1C)
@@ -28,7 +29,7 @@ enum Theme {
     /// Neutral grey: this bill's partner became law, so it can no longer move.
     static let gone = hex(0x7D8087)
     /// Orange: "In session" and a veto Congress can still override.
-    static let session = hex(0xFF9A2E)
+    static let session = hex(rawSession)
     static let total = hex(0xFFB84D)
     static let tipBackground = hex(0x2C2D31)
     static let tipBorder = hex(0x3D3F45)
@@ -43,12 +44,14 @@ enum Theme {
         }
     }
 
-    /// The line's color: purple while in progress, blending to green or red (`mix` 0 to 1) once it has an outcome.
+    /// The line's color: purple while in progress, blending to green, red or (a veto that can still be overridden)
+    /// orange (`mix` 0 to 1) once it has an outcome.
     static func tone(for outcome: Outcome, mix: Double) -> Color {
         switch outcome {
         case .none: law
         case .ok: blend(rawLaw, rawOk, mix)
         case .bad: blend(rawLaw, rawBad, mix)
+        case .veto: blend(rawLaw, rawSession, mix)
         }
     }
 

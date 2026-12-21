@@ -103,6 +103,7 @@ final class ParityTests: XCTestCase {
         case .none: ""
         case .ok: "ok"
         case .bad: "bad"
+        case .veto: "veto"
         }
     }
 

@@ -109,7 +109,7 @@ const golden = await page.evaluate(({ NOW, SEARCHES }) => {
       step: nodes.filter((n) => n.classList.contains("done")).length,
       reach: Math.round(fill / 20),
       percent: Number(track.getAttribute("aria-valuenow")),
-      outcome: m.classList.contains("ok") ? "ok" : m.classList.contains("bad") ? "bad" : "",
+      outcome: m.classList.contains("ok") ? "ok" : m.classList.contains("bad") ? "bad" : m.classList.contains("veto") ? "veto" : "",
       stageName: track.getAttribute("aria-valuetext"),
       duration: parseFloat(m.style.getPropertyValue("--dur")),
       stations,

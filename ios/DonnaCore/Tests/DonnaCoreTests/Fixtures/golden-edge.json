@@ -2177,7 +2177,7 @@
     "step": 4,
     "reach": 4,
     "percent": 80,
-    "outcome": "",
+    "outcome": "veto",
     "stageName": "Vetoed by the President",
     "duration": 0.5,
     "stations": [

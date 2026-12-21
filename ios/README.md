@@ -9,7 +9,7 @@ A native SwiftUI app that shows the same bills as the website, the same way, fro
 3. Choose an iPhone simulator at the top of the window and press Run (⌘R).
 4. To run on your own iPhone: select the DonnasBusy target, Signing & Capabilities, pick your Team (a free Apple ID works for your own phone), plug the phone in, choose it at the top, and press Run.
 
-The app was written without a Mac, so the first build may stop on a few compile errors. Copy them to Claude and they get fixed.
+Some changes (for example the grey lines for superseded bills) were written without a Mac, so a build after them may stop on a compile error. Copy it to Claude and it gets fixed.
 
 ## What's where
 

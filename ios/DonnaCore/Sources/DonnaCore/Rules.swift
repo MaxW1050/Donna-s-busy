@@ -23,7 +23,8 @@ public struct Popup: Equatable, Sendable {
 }
 
 public enum Outcome: Equatable, Sendable {
-    case none, ok, bad
+    /// `veto` is a veto Congress can still override: the whole line turns orange, as it is not final yet.
+    case none, ok, bad, veto
 }
 
 /// Everything needed to draw one bill's progress line (`meter()` in js/app.js).
@@ -452,7 +453,7 @@ public struct Rules: Sendable {
         let joins = isCompanion && joinsPartner(bill)
         let stopped = bill.vetoed == true || bill.rejected == true
         let dead = bill.rejected == true || bill.vetoFinal == true
-        let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : .none
+        let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : bill.vetoed == true ? .veto : .none
         let stageName = (bill.vetoed == true ? "Vetoed by the President"
             : bill.rejected == true ? "Rejected"
             : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true)) + (gone ? ", superseded" : "")
