@@ -54,7 +54,7 @@ public struct LineTimeline: Sendable {
 
     private func node(_ station: Station, x: Double) -> LineFrame.Node {
         switch station.state {
-        case .pending:
+        case .pending, .goneStop:  // a dashed stop is just there: nothing lights or lands
             return LineFrame.Node(lit: 1, scale: 1, glow: 0, halo: Self.noHalo)
         case .done:
             let lit = light(x)

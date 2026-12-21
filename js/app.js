@@ -31,6 +31,15 @@
   /* A bill's companion is drawn like a bill, so its tooltips need to find it by id. A twin that is also
      tracked keeps its own, fuller record. */
   BILLS.forEach((b) => { if (b.twin) { prep(b.twin); if (!BY_ID.has(b.twin.id)) BY_ID.set(b.twin.id, b.twin); } });  // its line needs its progress even when it is tracked
+  /* The bill each bill is paired with: a tracked bill's own twin, and the tracked bill for a twin that has no card. */
+  const PARTNER = new Map();
+  BILLS.forEach((b) => { if (b.twin) PARTNER.set(b.id, b.twin); });
+  BILLS.forEach((b) => { if (b.twin && !PARTNER.has(b.twin.id)) PARTNER.set(b.twin.id, b); });
+  /* A bill is superseded once its partner has become law: the one thing we can be sure of. It can no longer be voted
+     on, so its line is drawn grey, ends at the first station it never reached (dashed), and shows nothing after it.
+     Nothing in the data says a chamber has quietly given up on a bill, so that is never guessed. */
+  const gone = (b) => { const p = PARTNER.get(b.id); return !!p && p.stage === "law" && b.stage !== "law" && !b.rejected && !b.vetoed; };
+  const supersededText = (b) => { const p = PARTNER.get(b.id); return "Superseded.\n" + p.number + " became law, " + fmt(p.updated); };  // tipView shortens it like any tooltip
 
   /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
      appears. Only the name is colored, never the "Rep." or "Sen." title. */
@@ -87,6 +96,7 @@
   }
 
   function tipText(b, i) {
+    if (i === stepOf(b) && gone(b)) return supersededText(b);  // the dashed stop says why the line ends
     const own = b.tips && b.tips[STAGES[i].key];
     if (own) return own;
     if (i >= stepOf(b)) return "";  // nothing to say about a step not reached
@@ -215,38 +225,43 @@
   const srcLink = (e) => e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "";
 
   /* The progress line for one bill: stations, labels and hover areas. A bill's twin is drawn with the same function. */
-  function meter(b, withPop) {
+  function meter(b, isTwin) {
     const pct = pctOf(b);
     const N = STAGES.length;
     const step = stepOf(b);
+    const isGone = gone(b);
+    const shown = STAGES.slice(0, (isGone ? step : N - 1) + 1);  // the stations drawn: a superseded line ends at its dashed stop
+    /* The popup over the station a bill waits on shows on the bill's own line and on its partner's line, but not on a
+       superseded line, and not over the President station of a partner line, where the line that joins the two rises. */
+    const withPop = !isGone && (!isTwin || step < N - 1);
     const stopped = b.vetoed || b.rejected;  // vetoed, or voted down in a chamber (the watchlist's "rejected": true)
     /* How it ended: green once signed into law (or the veto was overridden), red only when nothing can change any more
        (voted down, or a veto that stands). A veto Congress can still override is not an outcome yet: orange ring, purple line. */
     const dead = b.rejected || b.vetoFinal;
     const result = dead ? "bad" : b.stage === "law" ? "ok" : "";  // a vetoed bill is never at "law", so an open veto gets neither
-    const stageName = b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared);
+    const stageName = (b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared)) + (isGone ? ", superseded" : "");
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
        where the bill is waiting to be passed, has a purple ring, a hollow center, and radiates. */
-    const waiting = step < N && !stopped;  // a bill that is waiting on its next station
+    const waiting = step < N && !stopped && !isGone;  // a bill that is waiting on its next station
     /* The line runs to the waiting station, or to the ring where a vetoed or rejected bill was stopped,
        or to the last station reached. */
-    const reach = preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
+    const reach = isGone ? step - 1 : preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     /* Timing of the scroll-in: the line takes longer the further it goes (same speed for every bill), and a station lights up when the line reaches it */
-    const key = (withPop ? "" : "t:") + b.id;
+    const key = (isTwin ? "t:" : "") + b.id;
     const arm = canAnimate && !onScreen.has(key);
     const dur = Math.max(0.2, 0.125 * reach);  // the whole line, Introduced to President, takes half a second
     const at = (i) => "--at:" + (i / Math.max(reach, 1)).toFixed(3);
-    const nodes = STAGES.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" + (dead ? " dead" : "") : "") + (i === N - 1 && result === "ok" ? " fin" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
+    const nodes = shown.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && isGone ? " gone-stop" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" + (dead ? " dead" : "") : "") + (i === N - 1 && result === "ok" ? " fin" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
     const spark = reach > 0 ? '<i class="spark" style="--end:' + (10 + reach / N * 100).toFixed(2) + '%"></i>' : "";
     const text = withPop && waiting && popText(b, step);
     const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
-    const scale = STAGES.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '" style="' + at(i) + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
-    const hits = '<div class="hits">' + STAGES.map((s, i) =>
+    const scale = shown.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '" style="' + at(i) + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
+    const hits = '<div class="hits">' + shown.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
       esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
-    return '<div class="meter' + (arm ? " arm" : "") + (result ? " " + result : "") + '" data-key="' + esc(key) + '" style="--dur:' + dur.toFixed(2) + 's">' +
-      '<div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
+    return '<div class="meter' + (arm ? " arm" : "") + (result ? " " + result : "") + (isGone ? " gone" : "") + '" data-key="' + esc(key) + '" style="--dur:' + dur.toFixed(2) + 's">' +
+      '<div class="track"' + (isGone ? ' style="--stop:' + ((step + 0.5) / N * 100).toFixed(2) + '%"' : "") + ' role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
         '<div class="fill" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + spark + nodes + pop + "</div>" +
       '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>";
   }
@@ -297,6 +312,7 @@
     /* Colored once the companion has reached the President: signed, or waiting there and no longer being prepared */
     const reached = t.stage === "law" || (t.stage === "second" && !preparing(t) && !t.vetoed && !t.rejected);
     const merge = box.querySelector(".merge");
+    if (gone(BY_ID.get(card.id)) || gone(t)) { merge.innerHTML = ""; return; }  // a superseded line stops short of the President station
     merge.style.top = (top - box.getBoundingClientRect().top) + "px";
     merge.style.height = h + "px";
     merge.innerHTML = '<svg class="mergesvg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' +
@@ -315,7 +331,7 @@
       '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(b.number) + ' on Congress.gov">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
       '<div class="main"><h2>' + esc(b.title) + "</h2>" +
       '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" +
-      meter(b, true) + twinBlock(b) +
+      meter(b, false) + twinBlock(b) +
       (hist ? '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' : "") +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + rich(b.status) + (latest ? srcLink(latest) : "") + "</p>" : "") + "</div>" +
@@ -431,9 +447,9 @@
     const box = $(t.getAttribute("aria-controls"));
     t.setAttribute("aria-expanded", open);
     t.textContent = open ? "Hide companion" : "View companion";
-    if (open && !box.querySelector(".meter")) { box.insertAdjacentHTML("beforeend", meter(BY_ID.get(box.closest(".card").id).twin, false)); watchLines(box); }
+    if (open && !box.querySelector(".meter")) { box.insertAdjacentHTML("beforeend", meter(BY_ID.get(box.closest(".card").id).twin, true)); watchLines(box); }
     box.hidden = !open;
-    if (open) layoutTwin(box);
+    if (open) { fitPops(); layoutTwin(box); }  // fit once the box is visible: a hidden popup has no width to measure
   });
   /* The companion's number goes to its own card. If the current search or filter hides that card, clear them first. */
   document.addEventListener("click", (e) => {

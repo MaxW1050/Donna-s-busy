@@ -78,7 +78,7 @@ struct BillCardView: View {
                         marks: marks,
                         mainKey: bill.id,
                         companionKey: "t:" + twin.id,
-                        showsConnector: openCompanions.contains(bill.id),
+                        showsConnector: openCompanions.contains(bill.id) && !rules.isSuperseded(bill) && !rules.isSuperseded(twin),
                         reached: rules.twinReachedPresident(twin)
                     )
                 }

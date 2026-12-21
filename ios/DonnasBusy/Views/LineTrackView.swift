@@ -9,14 +9,15 @@ struct LineTrackView: View {
     let frame: LineFrame
     let pulses: [Bool]
     let reduceMotion: Bool
-    let hidesLastStation: Bool
+    /// The last station drawn (see `LineBarView`).
+    let shownThrough: Int
     /// 0 to 1: how far the bubble has faded and slid in. A tapped tooltip is always 1; the popup fades in after the line.
     let bubbleReveal: Double
 
     var body: some View {
         GeometryReader { proxy in
             let width = proxy.size.width
-            LineBarView(meter: meter, width: width, frame: frame, pulses: pulses, reduceMotion: reduceMotion, hidesLastStation: hidesLastStation)
+            LineBarView(meter: meter, width: width, frame: frame, pulses: pulses, reduceMotion: reduceMotion, shownThrough: shownThrough)
                 .overlay(alignment: .topLeading) {
                     if let bubble {
                         let fraction = (CGFloat(bubble.station) + 0.5) / CGFloat(max(meter.stations.count, 1))

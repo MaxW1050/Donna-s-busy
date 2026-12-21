@@ -49,14 +49,20 @@ struct ProgressLineView: View {
         return nil
     }
 
+    /// The last station drawn: a superseded line ends at its dashed stop, and a companion's line has no President station.
+    private var shownThrough: Int {
+        if meter.gone { return meter.lastStation }
+        return meter.stations.count - (isCompanion ? 2 : 1)
+    }
+
     private var spokenStatus: String {
         guard let popup = meter.popup else { return meter.stageName }
         return meter.stageName + ". " + popup.runs.map(\.text).joined()
     }
 
     private var topSpace: CGFloat {
-        if isCompanion { return 4 }
-        return meter.popup == nil ? roomWithoutPopup : roomWithPopup
+        if meter.popup != nil { return roomWithPopup }
+        return isCompanion ? 4 : roomWithoutPopup
     }
 
     var body: some View {
@@ -70,7 +76,7 @@ struct ProgressLineView: View {
                     frame: frame,
                     pulses: animation.pulses,
                     reduceMotion: reduceMotion,
-                    hidesLastStation: isCompanion,
+                    shownThrough: shownThrough,
                     bubbleReveal: isShowingTooltip ? 1 : frame.popup
                 )
             }
@@ -83,13 +89,13 @@ struct ProgressLineView: View {
                 duration: meter.duration,
                 lit: phase != .armed || reduceMotion,
                 animates: phase.isPlaying && !reduceMotion,
-                hidesLast: isCompanion,
+                shownThrough: shownThrough,
                 markKey: publishesMarks ? trackerKey : nil
             )
             .accessibilityHidden(true)
         }
         .overlay {
-            StationHitsView(stations: meter.stations, hidesLast: isCompanion, onSelect: onSelect)
+            StationHitsView(stations: meter.stations, shownThrough: shownThrough, onSelect: onSelect)
         }
         .padding(.top, topSpace)
         .onScrollVisibilityChange(threshold: 0.35) { visible in

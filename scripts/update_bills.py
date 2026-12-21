@@ -303,6 +303,7 @@ def analyze(bill, actions, default_origin):
     latest = {}  # chamber (or "President") -> (date, text) for the most recent thing it did: pass, agree to an amendment, override, sign, veto
     presented = False
     overrides = {}  # chamber -> (date, text) for a vote to pass the bill over the President's veto
+    referral = None  # (date, committee name) of the latest referral to a full committee, for a bill still waiting there
 
     def note(chamber, day, text):
         if chamber not in latest or day >= latest[chamber][0]:
@@ -323,6 +324,14 @@ def analyze(bill, actions, default_origin):
 
     for a in actions:
         t, day = a["text"], a["actionDate"]
+
+        # "Referred to the Committee on Ways and Means, and in addition to ..." names the first committee only. Some
+        # names hold commas ("Commerce, Science, and Transportation"), so the name runs to the end of the sentence
+        # unless a second committee or a time limit follows. A subcommittee does not match, so it never replaces
+        # the committee the bill went to.
+        m = re.search(r"[Rr]eferred to (?:the )?((?:House |Senate )?Committee on .+?)(?=, and in addition|, for a period|[.;(]|$)", t)
+        if m and (referral is None or day >= referral[0]):
+            referral = (day, m.group(1).strip())
 
         m = re.match(r"Passed/agreed to in (House|Senate)", t)
         if m:
@@ -426,6 +435,8 @@ def analyze(bill, actions, default_origin):
         tips["law"] = f"Presented to the President, {nice_date(stage_info['presented'][0])}."  # until it is signed or vetoed
     if idx > STAGES.index("committee") and "committee" not in tips:
         tips["committee"] = "Skipped. No committee vote."
+    if idx == 0 and referral and "committee" not in tips:
+        tips["committee"] = f"Referred to the {referral[1]}, {nice_date(referral[0])}."  # still waiting in committee
     # A chamber's station shows the latest thing that chamber did, e.g. the House agreeing to a Senate amendment
     # rather than its earlier vote to pass the bill.
     # The President station likewise shows the President's own action, so an overridden veto reads "vetoed".

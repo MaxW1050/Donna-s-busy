@@ -35,7 +35,7 @@ struct CompanionView: View {
                 // The tooltips come from the tracked bill's full record when the companion has one; the line itself
                 // is drawn from the slim companion, as the site does.
                 ProgressLineView(
-                    meter: rules.meter(twin, withPopup: false),
+                    meter: rules.meter(twin, withPopup: true, isCompanion: true),
                     title: twin.number,
                     trackerKey: "t:" + twin.id,
                     tip: activeStation.flatMap { rules.tip(billID: twin.id, station: $0) },
