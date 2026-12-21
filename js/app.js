@@ -291,11 +291,8 @@
     const id = "tw-" + b.id;
     return '<div class="twinhead">' +
         '<button type="button" class="twintoggle" aria-expanded="false" aria-controls="' + esc(id) + '">View companion</button>' +
-        /* named like the bill's own header (number in bold). The number links to the companion's own card when it has
-           one, and otherwise to the companion on Congress.gov. */
-        '<div class="top twintop">' + (TRACKED.has(t.id) ? '<a class="num twinlink" href="#' + esc(t.id) + '">' + esc(t.number) + "</a>"
-          : t.congressUrl ? '<a class="num" href="' + esc(t.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(t.number) + ' on Congress.gov">' + esc(t.number) + "</a>"
-          : '<span class="num">' + esc(t.number) + "</span>") + "</div>" +
+        /* named like the bill's own header (number in bold). The number links to the companion's own card when it has one. */
+        '<div class="top twintop">' + (TRACKED.has(t.id) ? '<a class="num twinlink" href="#' + esc(t.id) + '">' + esc(t.number) + "</a>" : '<span class="num">' + esc(t.number) + "</span>") + "</div>" +
       "</div>" +
       '<div class="twin" id="' + esc(id) + '" hidden><div class="merge"></div></div>';  // its line is added the first time it opens
   }

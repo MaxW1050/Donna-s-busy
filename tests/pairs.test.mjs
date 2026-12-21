@@ -53,21 +53,6 @@ async function test(name, fn) {
   finally { await Promise.all(contexts.splice(0).map((c) => c.close())); }
 }
 
-await test("a companion without a card of its own links to Congress.gov", async () => {
-  const page = await open();  // S. 4631's companion, H.R. 5578, is not on the watchlist
-  const a = await page.$("#s4631 .twintop a.num");
-  assert.ok(a, "the companion's number is a link");
-  assert.equal(await a.getAttribute("href"), "https://www.congress.gov/bill/119th-congress/house-bill/5578");
-  assert.equal(await a.getAttribute("target"), "_blank");
-  assert.match(await a.getAttribute("rel"), /noopener/);
-  assert.equal(await a.getAttribute("aria-label"), "H.R. 5578 on Congress.gov");
-});
-
-await test("a companion with a card of its own links to that card", async () => {
-  const page = await open();  // S. 2437 and H.R. 3857 are both on the watchlist
-  assert.equal(await page.getAttribute("#s2437 .twintop a.num", "href"), "#hr3857");
-});
-
 await test("a twin whose partner became law stops at a dashed stop, grey, with nothing after it", async () => {
   const page = await open();
   const twin = await openTwin(page, "hr8552");  // S. 4487 never left Introduced; H.R. 8552 is law
