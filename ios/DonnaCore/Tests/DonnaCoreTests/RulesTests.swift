@@ -78,12 +78,12 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(capitalized, [Run(text: "Passed 88-9, Dec\u{00A0}18")])
     }
 
-    func testVetoedBillStopsWithOrangeRing() {
+    func testVetoedBillStopsWithOrangeRingAndAnOrangeLine() {
         let bill = waiting { $0.stage = "second"; $0.vetoed = true; $0.tips = ["law": "President vetoed the bill, Dec 10, 2026."] }
         let model = rules(bill).meter(bill, withPopup: true)
         XCTAssertEqual(model.stations[4].state, .stop)
         XCTAssertEqual(model.stations[3].state, .done)
-        XCTAssertEqual(model.outcome, .none)
+        XCTAssertEqual(model.outcome, .veto, "an unresolved veto turns the whole line orange")
         XCTAssertEqual(model.stageName, "Vetoed by the President")
         XCTAssertEqual(model.reach, 4)
         XCTAssertNil(model.popup)

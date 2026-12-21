@@ -138,12 +138,13 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .meter { --tone: var(--law); --shift: calc(var(--dur) + .1s); }
 .meter.ok { --tone: var(--ok); }
 .meter.bad { --tone: var(--bad); }
+.meter.veto { --tone: var(--session); }  /* a veto Congress can still override: the whole line is orange, not just the ring */
 .meter.gone { --tone: var(--gone); }
 .meter.gone .track::before { right: calc(100% - var(--stop)); }  /* the grey track ends at the dashed stop */
 .node.gone-stop { background: var(--bg); border: 2px dashed var(--muted); }  /* the first station it never reached; nothing is drawn after it */
 .twin .meter:has(.pop) { margin-top: 56px; }  /* the same room for the popup as a bill's own line, so it clears the companion's name row */
-.meter.play.ok, .meter.play.bad { animation: tone .9s cubic-bezier(.35,0,.25,1) var(--shift) backwards; }
-.meter.play.ok .fill, .meter.play.bad .fill { animation: grow var(--dur) linear backwards, swell .9s ease-in-out var(--shift); }
+.meter.play.ok, .meter.play.bad, .meter.play.veto { animation: tone .9s cubic-bezier(.35,0,.25,1) var(--shift) backwards; }
+.meter.play.ok .fill, .meter.play.bad .fill, .meter.play.veto .fill { animation: grow var(--dur) linear backwards, swell .9s ease-in-out var(--shift); }
 @keyframes tone { from { --tone: var(--law); } }
 @keyframes swell { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(1.6); box-shadow: 0 0 8px 1px var(--tone); } }
 .scale { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 6px; }

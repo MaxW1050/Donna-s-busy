@@ -250,9 +250,9 @@
     const withPop = !isGone && (!joined || step < N - 1);
     const stopped = b.vetoed || b.rejected;  // vetoed, or voted down in a chamber (the watchlist's "rejected": true)
     /* How it ended: green once signed into law (or the veto was overridden), red only when nothing can change any more
-       (voted down, or a veto that stands). A veto Congress can still override is not an outcome yet: orange ring, purple line. */
+       (voted down, or a veto that stands). A veto Congress can still override is not final: the whole line and the ring are orange. */
     const dead = b.rejected || b.vetoFinal;
-    const result = dead ? "bad" : b.stage === "law" ? "ok" : "";  // a vetoed bill is never at "law", so an open veto gets neither
+    const result = dead ? "bad" : b.stage === "law" ? "ok" : b.vetoed ? "veto" : "";  // a vetoed bill is never at "law"; an open veto is orange, since it can still be overridden
     const stageName = (b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared)) + (isGone ? ", superseded" : "");
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
        where the bill is waiting to be passed, has a purple ring, a hollow center, and radiates. */

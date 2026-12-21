@@ -20,7 +20,7 @@ let failed = 0;
 const contexts = [];  // every page a test opens is closed when the test ends, so memory does not pile up
 
 /* Render the page with the fixture data, after `edit` has changed the bills (parsed JSON) */
-async function open(edit = () => {}) {
+async function open(edit = () => {}, options = {}) {
   const site = mkdtempSync(join(tmpdir(), "pairs-"));
   for (const part of ["index.html", "css", "js"]) cpSync(join(ROOT, part), join(site, part), { recursive: true });
   mkdirSync(join(site, "data"));
@@ -29,7 +29,7 @@ async function open(edit = () => {}) {
     if (name === "bills") edit(data);
     writeFileSync(join(site, "data", name + ".js"), prefix + JSON.stringify(data) + ";\n");
   }
-  const context = await browser.newContext({ timezoneId: "America/New_York", locale: "en-US", viewport: { width: 1000, height: 900 } });
+  const context = await browser.newContext({ timezoneId: "America/New_York", locale: "en-US", viewport: { width: 1000, height: 900 }, ...options });
   contexts.push(context);
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date(NOW));
@@ -162,6 +162,28 @@ await test("the lines join only while both bills are active: a voted-down or vet
   const page = await open((data) => { Object.assign(data.bills.find((x) => x.id === "s4103"), { rejected: true }); });
   const twin = await openTwin(page, "s4103");  // the bill itself is dead, its partner is not
   assert.ok(!(await page.$(`${twin} .merge path`)), "a dead bill's partner does not join it either");
+});
+
+/* Colors at rest: reduced motion draws every line finished, so there is no purple-to-outcome fade to wait for */
+const REST = { reducedMotion: "reduce" };
+const ORANGE = "rgb(255, 154, 46)", RED = "rgb(255, 42, 74)", PURPLE_RGB = "rgb(149, 117, 220)";
+const segColor = (page, sel) => page.$eval(`${sel} .fill .seg`, (el) => getComputedStyle(el).backgroundColor);
+const nodeColor = (page, sel, n) => page.$$eval(`${sel} .track > .node`, (nodes, i) => getComputedStyle(nodes[i - 1]).borderTopColor, n);
+
+await test("an unresolved veto draws the whole line orange, not just the ring", async () => {
+  const page = await open((data) => { data.bills.find((x) => x.id === "s4631").vetoed = true; }, REST);
+  assert.ok(await page.$("#s4631 > .main > .meter.veto"), "the line is marked as an unresolved veto");
+  assert.equal(await segColor(page, "#s4631 > .main > .meter"), ORANGE, "the line itself is orange");
+  assert.equal(await nodeColor(page, "#s4631 > .main > .meter", 1), ORANGE, "the stations along it are orange");
+  assert.equal(await nodeColor(page, "#s4631 > .main > .meter", 5), ORANGE, "and so is the ring at the President station");
+});
+
+await test("a veto that stands is red, and a normal bill is still purple", async () => {
+  const page = await open((data) => { Object.assign(data.bills.find((x) => x.id === "s4631"), { vetoed: true, vetoFinal: true }); }, REST);
+  assert.equal(await segColor(page, "#s4631 > .main > .meter"), RED);
+  assert.ok(!(await page.$("#s4631 > .main > .meter.veto")), "a final veto is not an unresolved one");
+  const plain = await open(() => {}, REST);
+  assert.equal(await segColor(plain, "#s2754 > .main > .meter"), PURPLE_RGB);
 });
 
 await browser.close();

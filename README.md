@@ -102,7 +102,7 @@ From the bill's recorded actions: *Introduced* by default; *Committee* once it i
 
 ## Colors
 
-The progress line is purple while a bill is in progress. When it plays in on screen, the halo peaks and the whole line shifts to its outcome and swells a little: **green** once a bill is signed into law (or a veto is overridden), **red** only when nothing can change any more (voted down, or a veto that stands). A veto Congress can still override is not an outcome yet: its station has a hollow, pulsing orange ring (something is still pending) and the line stays purple. A final no gets a solid red station with no pulse, like a signed bill's solid green President station. A bill whose partner was presented to the President or signed is grey (see "Superseded bills"). Orange appears in exactly two places: that unresolved-veto ring, and the "In session" popup (see "Live floor notes").
+The progress line is purple while a bill is in progress. When it plays in on screen, the halo peaks and the whole line shifts to its outcome and swells a little: **green** once a bill is signed into law (or a veto is overridden), **red** only when nothing can change any more (voted down, or a veto that stands). A veto Congress can still override is not final: the whole line turns **orange**, and its President station is a hollow, pulsing orange ring (something is still pending). A final no gets a solid red station with no pulse, like a signed bill's solid green President station. A bill whose partner was presented to the President or signed is grey (see "Superseded bills"). Orange appears in exactly two places: an unresolved veto (the whole line and its ring), and the "In session" popup (see "Live floor notes").
 
 ## Companions
 
