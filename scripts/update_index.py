@@ -26,6 +26,7 @@ PAGE = 250  # the most the API gives at once
 PAUSE = 0.5  # seconds between pages
 FULL_EVERY = timedelta(days=7)
 STAMP = "%Y-%m-%dT%H:%M:%SZ"
+REPO = ub.ROOT  # where git runs; its saved sign-in is what lets the job push
 
 
 # ------------------------------------------------------------ stage
@@ -68,7 +69,7 @@ def stage_of(btype, text):
 # ------------------------------------------------------------ building
 def download(congress, since, fetch, page, pause):
     """Every bill of `congress`, or only those updated since `since`. Raises ValueError when some are missing."""
-    params = {"limit": page, "sort": "updateDate desc"}
+    params = {"limit": page}  # no "sort": dates tie, so sorted pages repeat some bills and skip others
     if since:
         params["fromDateTime"] = since
     bills, offset = [], 0
@@ -80,8 +81,9 @@ def download(congress, since, fetch, page, pause):
         if not got or offset >= count:
             break
         time.sleep(pause)
-    if len(bills) < 0.99 * count:
-        raise ValueError(f"got {len(bills)} of {count} bills")
+    unique = len({(b["type"], b["number"]) for b in bills})
+    if unique < 0.999 * count:  # a few can move between pages while downloading
+        raise ValueError(f"got {unique} of {count} bills")
     return bills
 
 
@@ -135,12 +137,12 @@ def render(index):
 
 
 # ------------------------------------------------------------ publishing
-def _git(*args, cwd=None, text=None):
+def _git(*args, text=None):
     env = dict(os.environ)
     for role in ("AUTHOR", "COMMITTER"):
         env.setdefault(f"GIT_{role}_NAME", "github-actions[bot]")
         env.setdefault(f"GIT_{role}_EMAIL", "41898282+github-actions[bot]@users.noreply.github.com")
-    return subprocess.run(["git", *args], cwd=cwd or ub.ROOT, input=text, env=env, check=True,
+    return subprocess.run(["git", *args], cwd=REPO, input=text, env=env, check=True,
                           capture_output=True, encoding="utf-8").stdout
 
 
@@ -148,7 +150,7 @@ def read_published(remote):
     """The list on the branch, or None when there is no branch yet. Raises when the remote cannot be read."""
     if not _git("ls-remote", "--heads", remote, BRANCH).strip():
         return None
-    _git("fetch", "-q", "--depth=1", remote, BRANCH)
+    _git("fetch", "-q", remote, BRANCH)  # one commit, so no --depth: that makes later pushes fail
     return json.loads(_git("show", f"FETCH_HEAD:{NAME}"))
 
 

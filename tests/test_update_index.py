@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -122,6 +123,15 @@ class BuildTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build(None, Api([bill(1)], count=500))
 
+    def test_repeated_bills_do_not_stand_in_for_missing_ones(self):
+        with self.assertRaises(ValueError):
+            build(None, Api([bill(1), bill(2), bill(1), bill(2)]))
+
+    def test_no_sort_is_asked_for(self):
+        api = Api([bill(1)])  # sorting by date has ties, so pages repeat some bills and skip others
+        build(None, api)
+        self.assertNotIn("sort", api.calls[0][1])
+
     def test_a_full_download_much_smaller_than_the_last_list_raises(self):
         first = build(None, Api([bill(n) for n in range(1, 41)]))
         with self.assertRaises(ValueError):
@@ -142,8 +152,12 @@ class PublishTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.remote = tmp.name
-        git("init", "--bare", "-q", cwd=self.remote)
+        self.remote, work = f"{tmp.name}/remote", f"{tmp.name}/work"
+        git("init", "--bare", "-q", self.remote, cwd=tmp.name)
+        git("init", "-q", work, cwd=tmp.name)
+        patcher = mock.patch.object(ui, "REPO", work)  # never the project's own repository
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def test_no_branch_yet(self):
         self.assertIsNone(ui.read_published(self.remote))
@@ -154,6 +168,13 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(ui.read_published(self.remote), {"bills": [2]})
         self.assertEqual(git("rev-list", "--count", "bill-index", cwd=self.remote).strip(), "1")
         self.assertEqual(git("ls-tree", "--name-only", "bill-index", cwd=self.remote).split(), ["index.json"])
+
+    def test_publishing_still_works_after_reading(self):
+        ui.publish('{"bills": [1]}\n', self.remote)
+        ui.read_published(self.remote)
+        ui.publish('{"bills": [2]}\n', self.remote)
+        self.assertEqual(ui.read_published(self.remote), {"bills": [2]})
+        self.assertFalse(Path(ui.REPO, ".git", "shallow").exists())
 
     def test_an_unreachable_remote_is_an_error_not_an_empty_list(self):
         with self.assertRaises(subprocess.CalledProcessError):
