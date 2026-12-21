@@ -1,0 +1,537 @@
+import Foundation
+
+public enum StationState: Equatable, Sendable {
+    case pending, done, wait, stop, stopDead
+}
+
+public struct Station: Equatable, Sendable {
+    public var state: StationState
+    public var final: Bool
+    public var label: String
+    public var labelDone: Bool
+    public var labelCurrent: Bool
+    public var hasTip: Bool
+    public var a11y: String
+    /// How far along the line (0...1) the line has to be drawn before this station lights up.
+    public var at: Double
+}
+
+public struct Popup: Equatable, Sendable {
+    public var station: Int
+    public var runs: [Run]
+}
+
+public enum Outcome: Equatable, Sendable {
+    case none, ok, bad
+}
+
+/// Everything needed to draw one bill's progress line (`meter()` in js/app.js).
+public struct MeterModel: Equatable, Sendable {
+    public var step: Int
+    public var reach: Int
+    public var percent: Int
+    public var outcome: Outcome
+    public var stageName: String
+    public var stations: [Station]
+    public var popup: Popup?
+    /// Seconds the scroll-in fill takes.
+    public var duration: Double
+}
+
+/// A dated line of text with an optional source link: one entry of a bill's history, or its latest update.
+/// `date` is already formatted for display ("Dec 3, 2026").
+public struct HistoryItem: Equatable, Sendable {
+    public var date: String
+    public var runs: [Run]
+    public var source: Source?
+}
+
+public struct TallyPart: Equatable, Sendable {
+    public var key: String
+    public var count: Int
+    public var label: String
+}
+
+public struct Tally: Equatable, Sendable {
+    public var total: Int
+    public var parts: [TallyPart]
+}
+
+/// The page's display rules, ported from js/app.js. Build one per snapshot and clock reading.
+public struct Rules: Sendable {
+    public let snapshot: Snapshot
+    public let now: Date
+    public let control: Control
+
+    private let byID: [String: Bill]
+    private let trackedIDs: Set<String>
+    private let members: [Member]
+    private let haystacks: [String]
+    private let yearPatterns: YearPatterns
+
+    private struct Member: Sendable {
+        let regex: NSRegularExpression
+        let party: Party
+        let name: String
+    }
+
+    public init(snapshot: Snapshot, now: Date, control: Control = .current) {
+        self.snapshot = snapshot
+        self.now = now
+        self.control = control
+        let bills = snapshot.tracker.bills
+
+        var map: [String: Bill] = [:]
+        for bill in bills { map[bill.id] = bill }
+        for bill in bills {
+            if let twin = bill.twin, map[twin.id] == nil { map[twin.id] = twin }
+        }
+        byID = map
+        trackedIDs = Set(bills.map(\.id))
+
+        // Every "Rep. Name (R-ST)" in the data (bills and their twins) teaches a member's party.
+        var party: [String: Party] = [:]
+        var corpus: [String] = []
+        for bill in bills {
+            Rules.collectStrings(bill, into: &corpus)
+            if let twin = bill.twin { Rules.collectStrings(twin, into: &corpus) }
+        }
+        let text = corpus.joined(separator: "\"")
+        for match in Patterns.who.matches(in: text, range: Text.fullRange(text)) {
+            let ns = text as NSString
+            let name = ns.substring(with: match.range(at: 1))
+            if let p = Party(rawValue: ns.substring(with: match.range(at: 2)).lowercased()) { party[name] = p }
+        }
+        members = party.keys.sorted { $0.count != $1.count ? $0.count > $1.count : $0 < $1 }.map { name in
+            Member(
+                regex: Text.regex(#"\b(Rep\.|Sen\.|Del\.) "# + NSRegularExpression.escapedPattern(for: name)),
+                party: party[name] ?? .r,
+                name: name
+            )
+        }
+
+        haystacks = bills.map { bill in
+            let squeezed = bill.number.filter { $0 != "." && !$0.isWhitespace }
+            return "\(bill.number) \(squeezed) \(bill.title) \(bill.summary ?? "")".lowercased()
+        }
+
+        yearPatterns = YearPatterns.forYear(String(Rules.easternCalendar.component(.year, from: now)))
+    }
+
+    private static func collectStrings(_ bill: Bill, into out: inout [String]) {
+        out.append(bill.number)
+        out.append(bill.title)
+        if let s = bill.summary { out.append(s) }
+        if let s = bill.next { out.append(s) }
+        if let s = bill.status { out.append(s) }
+        out.append(contentsOf: bill.tips.values)
+        out.append(contentsOf: bill.events.map(\.text))
+    }
+
+    // MARK: Lookups
+
+    public func bill(id: String) -> Bill? { byID[id] }
+
+    public func isTracked(_ id: String) -> Bool { trackedIDs.contains(id) }
+
+    /// True once the companion has reached the President: signed, or waiting there and no longer being prepared.
+    public func twinReachedPresident(_ twin: Bill) -> Bool {
+        twin.stage == "law" || (twin.stage == "second" && !preparing(twin) && twin.vetoed != true && twin.rejected != true)
+    }
+
+    public static func originLabel(_ bill: Bill) -> String {
+        bill.origin == "house" ? "House bill" : "Senate bill"
+    }
+
+    // MARK: Text with member colors
+
+    /// Splits text into runs, coloring each known member's name (never the "Rep." title).
+    public func rich(_ text: String) -> [Run] {
+        var segments = [Run(text: Text.normalized(text))]
+        for member in members {
+            var next: [Run] = []
+            for segment in segments {
+                guard segment.party == nil, !segment.bold else { next.append(segment); continue }
+                let ns = segment.text as NSString
+                var cursor = 0
+                for match in member.regex.matches(in: segment.text, range: Text.fullRange(segment.text)) {
+                    let titleRange = match.range(at: 1)
+                    next.append(Run(text: ns.substring(with: NSRange(location: cursor, length: titleRange.location + titleRange.length - cursor)) + " "))
+                    next.append(Run(text: member.name, party: member.party))
+                    cursor = match.range.location + match.range.length
+                }
+                next.append(Run(text: ns.substring(from: cursor)))
+            }
+            segments = next
+        }
+        return merged(segments)
+    }
+
+    // MARK: Dates
+
+    static let eastern = TimeZone(identifier: "America/New_York") ?? .gmt
+    private static let months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+    /// "2026-12-03" becomes "Dec 3, 2026".
+    public static func formatDate(_ iso: String) -> String {
+        let parts = iso.split(separator: "-", omittingEmptySubsequences: false)
+        guard parts.count == 3, parts[0].count == 4,
+              let year = Int(parts[0]), let month = Int(parts[1]), let day = Int(parts[2]),
+              (1...12).contains(month), (1...31).contains(day)
+        else { return "Invalid Date" }
+        return "\(months[month - 1]) \(day), \(year)"
+    }
+
+    /// Reads a date the way JavaScript's `new Date(string)` would for the shapes the pipelines write.
+    static func parseDate(_ text: String) -> Date? {
+        if let date = internetFormatter.date(from: text) { return date }
+        if let date = fractionalFormatter.date(from: text) { return date }
+        return localFormatters.lazy.compactMap { $0.date(from: text) }.first
+    }
+
+    // Formatters are expensive to make, so they are made once. They are only used to read, which is safe from any thread.
+    private static let internetFormatter: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        return formatter
+    }()
+
+    private static let fractionalFormatter: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter
+    }()
+
+    /// Dates with no offset: Eastern time, except a bare date, which JavaScript reads as UTC.
+    private static let localFormatters: [DateFormatter] = [
+        ("yyyy-MM-dd'T'HH:mm:ss", eastern), ("yyyy-MM-dd'T'HH:mm", eastern), ("yyyy-MM-dd", TimeZone.gmt),
+    ].map { format, zone in
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = zone
+        formatter.dateFormat = format
+        return formatter
+    }
+
+    static let easternCalendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = eastern
+        return calendar
+    }()
+
+    /// "Dec 18, 2 PM ET", with no-break spaces so it stays on one line.
+    static func etText(_ date: Date) -> String {
+        let c = easternCalendar.dateComponents([.month, .day, .hour, .minute], from: date)
+        let hour = c.hour ?? 0
+        let clock = (hour % 12 == 0 ? 12 : hour % 12).formatted(.number.grouping(.never))
+        let minute = c.minute ?? 0
+        let time = minute == 0 ? clock : "\(clock):\(minute < 10 ? "0" : "")\(minute)"
+        let text = "\(months[(c.month ?? 1) - 1]) \(c.day ?? 1), \(time) \(hour < 12 ? "AM" : "PM") ET"
+        return text.replacing(" ", with: "\u{00A0}")
+    }
+
+    // MARK: Stages and tooltips
+
+    private enum Patterns {
+        static let who = Text.regex(#"\b(?:Rep|Sen|Del)\.\s+([A-Z][A-Za-z.'\u2019 -]*?)\s+\(([RD])-[A-Z]{2}\)"#)
+        static let glue = Text.regex(#"\b([A-Z][a-z]{2}) (\d{1,2})\b"#)
+        static let signed = Text.regex(#"signed the bill\. It became "#)
+        static let sentenceBreak = Text.regex(#"(?<=\.)\s+(?=[A-Z])"#)
+        static let trailingDot = Text.regex(#"\.\z"#)
+        static let committee = Text.regex(#"^Committee voted to report the bill"#)
+        static let theBill = Text.regex(#" the bill"#)
+        static let amendment = Text.regex(#" with(?:out)? (?:an? )?amendment"#)
+        static let chamberAmendment = Text.regex(#" the (Senate|House) amendment"#)
+        static let tally = Text.regex(#", (\d+-\d+)"#)
+        static let introducedBy = Text.regex(#"^Introduced in the (?:House|Senate) by "#)
+        static let member = Text.regex(#"^(Rep|Sen|Del)\."#)
+        static let skipped = Text.regex(#"^Skipped\.\s*"#)
+        static let chamberWord = Text.regex(#"^(House|Senate)\b([\s\S]*)$"#)
+        static let tipWord = Text.regex(#"^(House|Senate|President)\b([\s\S]*)$"#)
+    }
+
+    private func stepOf(_ bill: Bill) -> Int {
+        (Stage(key: bill.stage)?.rawValue).map { $0 + 1 } ?? 0
+    }
+
+    private func percentValue(_ bill: Bill) -> Double {
+        Double(stepOf(bill)) / Double(Stage.allCases.count) * 100
+    }
+
+    private func preparing(_ bill: Bill) -> Bool {
+        bill.cleared == true && bill.presented != true
+    }
+
+    private func stageLabel(_ key: String, origin: String, cleared: Bool) -> String {
+        let first = origin == "house" ? "House" : "Senate"
+        let second = origin == "house" ? "Senate" : "House"
+        return switch key {
+        case "introduced": "Introduced"
+        case "committee": "Reported by committee"
+        case "first": "Passed the \(first)"
+        case "second": cleared ? "Cleared for the President" : "Passed the \(second)"
+        default: "Signed into law"
+        }
+    }
+
+    private func tickLabel(_ stage: Stage, origin: String) -> String {
+        switch stage {
+        case .first: origin == "house" ? "House" : "Senate"
+        case .second: origin == "house" ? "Senate" : "House"
+        default: stage.name
+        }
+    }
+
+    /// The chamber whose vote this station is: stations 2 and 3 only.
+    private func chamber(of bill: Bill, station: Int) -> String? {
+        switch station {
+        case 2: bill.origin
+        case 3: bill.origin == "house" ? "senate" : "house"
+        default: nil
+        }
+    }
+
+    private func tipText(_ bill: Bill, _ i: Int) -> String {
+        guard let stage = Stage(rawValue: i) else { return "" }
+        if let own = bill.tips[stage.key], !own.isEmpty { return own }
+        if i >= stepOf(bill) { return "" }
+        // A chamber that has voted but is not in the bill's history yet takes its note from the floor feed.
+        let live = snapshot.live?.bills[bill.id]
+        if let note = live?.note, !note.isEmpty, let chamber = chamber(of: bill, station: i),
+           live?.chamber?.lowercased() == chamber {
+            return note
+        }
+        return "Completed"
+    }
+
+    private func glue(_ s: String) -> String {
+        Text.replaceAll(s, Patterns.glue, "$1\u{00A0}$2")
+    }
+
+    private func concise(_ text: String) -> String {
+        let shortened = Text.replaceFirst(text, Patterns.signed, "signed ")
+        let lines = Text.split(shortened, Patterns.sentenceBreak).map { sentence in
+            var s = Text.replaceFirst(sentence, Patterns.trailingDot, "")
+            s = Text.replaceFirst(s, Patterns.committee, "Committee reported")
+            s = Text.replaceFirst(s, Patterns.theBill, "")
+            s = Text.replaceFirst(s, Patterns.amendment, "")
+            s = Text.replaceFirst(s, Patterns.chamberAmendment, " $1 amendment")
+            s = Text.replaceFirst(s, Patterns.tally, " $1")
+            return Text.replaceFirst(s, yearPatterns.atEnd, "")
+        }
+        return glue(lines.joined(separator: "\n"))
+    }
+
+    /// What the tooltip says; `plain` text is not split into lines or shortened.
+    private func tipView(_ bill: Bill, _ i: Int) -> (text: String, plain: Bool) {
+        var t = tipText(bill, i)
+        if i == Stage.introduced.rawValue {
+            t = Text.replaceFirst(t, Patterns.introducedBy, "By ")
+            if Text.matches(t, Patterns.member) { t = "By " + t }
+            return (Text.replaceFirst(t, yearPatterns.beforeDot, ""), true)
+        }
+        if Text.matches(t, Patterns.skipped) { return (Text.replaceFirst(t, Patterns.skipped, ""), true) }
+        return (concise(t), false)
+    }
+
+    private func controlParty(_ word: String) -> Party {
+        switch word {
+        case "House": control.house
+        case "Senate": control.senate
+        default: control.president
+        }
+    }
+
+    /// The tooltip for one station of a bill, as lines of runs; nil when the station has nothing to say.
+    /// A companion that is also tracked uses the tracked bill's full record.
+    public func tip(billID: String, station: Int) -> [[Run]]? {
+        guard let bill = byID[billID], Stage(rawValue: station) != nil, !tipText(bill, station).isEmpty else { return nil }
+        let view = tipView(bill, station)
+        if view.plain { return [rich(view.text)] }
+        return view.text.components(separatedBy: "\n").map { line in
+            let ns = line as NSString
+            guard let m = Patterns.tipWord.firstMatch(in: line, range: Text.fullRange(line)) else { return rich(line) }
+            let word = ns.substring(with: m.range(at: 1))
+            return merged([Run(text: word, party: controlParty(word), bold: true)] + rich(ns.substring(with: m.range(at: 2))))
+        }
+    }
+
+    // MARK: Popup
+
+    private static let inSession = "In session"
+    private static let sessionLength: TimeInterval = 12 * 3600
+
+    private func popText(_ bill: Bill, _ i: Int) -> String {
+        if preparing(bill) { return "Being prepared for the President" }
+        if bill.presented == true, let law = bill.tips["law"], !law.isEmpty, bill.stage != "law" { return concise(law) }
+        if let note = snapshot.live?.bills[bill.id]?.note, !note.isEmpty {
+            return glue(note.prefix(1).uppercased() + note.dropFirst())
+        }
+        var next: (iso: String, date: Date)?
+        let chamberNext = switch chamber(of: bill, station: i) {
+        case "house": snapshot.live?.houseNext
+        case "senate": snapshot.live?.senateNext
+        default: String?.none
+        }
+        if let iso = chamberNext, !iso.isEmpty, let date = Rules.parseDate(iso) { next = (iso, date) }
+        let age = next.map { now.timeIntervalSince($0.date) }
+        if let age, age >= 0, age < Rules.sessionLength { return Rules.inSession }
+        if let voteAt = bill.voteAt, let date = Rules.parseDate(voteAt) { return "Vote scheduled " + Rules.etText(date) }
+        if let age, age < 0, let next { return "Next session " + Rules.etText(next.date) }
+        return ""
+    }
+
+    private func popRuns(_ text: String) -> [Run] {
+        if text == Rules.inSession { return [Run(text: text, bold: true, live: true)] }
+        let ns = text as NSString
+        if let m = Patterns.chamberWord.firstMatch(in: text, range: Text.fullRange(text)) {
+            let word = ns.substring(with: m.range(at: 1))
+            return merged([Run(text: word, party: controlParty(word), bold: true), Run(text: ns.substring(with: m.range(at: 2)))])
+        }
+        return merged([Run(text: text)])
+    }
+
+    // MARK: Meter
+
+    public func meter(_ bill: Bill, withPopup: Bool) -> MeterModel {
+        let count = Stage.allCases.count
+        let step = stepOf(bill)
+        let stopped = bill.vetoed == true || bill.rejected == true
+        let dead = bill.rejected == true || bill.vetoFinal == true
+        let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : .none
+        let stageName = bill.vetoed == true ? "Vetoed by the President"
+            : bill.rejected == true ? "Rejected"
+            : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true)
+        let waiting = step < count && !stopped
+        let reach = preparing(bill) && waiting ? step - 1 : waiting || stopped ? step : step - 1
+        let duration = (max(0.2, 0.125 * Double(reach)) * 100).rounded() / 100
+
+        let stations = Stage.allCases.map { stage in
+            let i = stage.rawValue
+            let state: StationState = if i == step && stopped {
+                dead ? .stopDead : .stop
+            } else if i == step && waiting {
+                .wait
+            } else if i < step {
+                .done
+            } else {
+                .pending
+            }
+            let label = tickLabel(stage, origin: bill.origin)
+            let tip = tipText(bill, i)
+            let a11y = label + (tip.isEmpty ? "" : ": " + tipView(bill, i).text.replacing("\n", with: " "))
+            return Station(
+                state: state,
+                final: i == count - 1 && outcome == .ok,
+                label: label,
+                labelDone: i < step,
+                labelCurrent: i == step - 1,
+                hasTip: i < step || !tip.isEmpty,
+                a11y: Text.normalized(a11y),
+                at: (Double(i) / Double(max(reach, 1)) * 1000).rounded() / 1000
+            )
+        }
+
+        var popup: Popup?
+        if withPopup, waiting {
+            let text = popText(bill, step)
+            if !text.isEmpty { popup = Popup(station: step, runs: popRuns(text)) }
+        }
+        return MeterModel(
+            step: min(step, count),
+            reach: reach,
+            percent: Int(percentValue(bill).rounded()),
+            outcome: outcome,
+            stageName: stageName,
+            stations: stations,
+            popup: popup,
+            duration: duration
+        )
+    }
+
+    // MARK: Latest update and history
+
+    private func item(date: String, text: String, source: Source?) -> HistoryItem {
+        var runs = rich(text)
+        if source != nil {
+            // the page puts a space before the link; the recorder trims it again
+            runs = merged(runs + [Run(text: " ")])
+            if let last = runs.last { runs[runs.count - 1].text = Text.trimTrailingSpace(last.text) }
+            runs = runs.filter { !$0.text.isEmpty }
+        }
+        return HistoryItem(date: Rules.formatDate(date), runs: runs, source: source)
+    }
+
+    /// The index of the event the latest update is drawn from: the last one whose text and date match.
+    private func latestIndex(_ bill: Bill) -> Int? {
+        guard let status = bill.status, !status.isEmpty else { return nil }
+        return bill.events.lastIndex { $0.text == status && $0.date == bill.updated }
+    }
+
+    public func latest(_ bill: Bill) -> HistoryItem? {
+        guard let status = bill.status, !status.isEmpty else { return nil }
+        let source = latestIndex(bill).flatMap { bill.events[$0].source }
+        return item(date: bill.updated, text: status, source: source)
+    }
+
+    /// Whether `history(_:)` has anything in it, without building it.
+    public func hasHistory(_ bill: Bill) -> Bool {
+        bill.events.count - (latestIndex(bill) == nil ? 0 : 1) > 0
+    }
+
+    /// Every event except the one shown as the latest update, newest first.
+    public func history(_ bill: Bill) -> [HistoryItem] {
+        let skip = latestIndex(bill)
+        return bill.events.enumerated().reversed().compactMap { index, event in
+            index == skip ? nil : item(date: event.date, text: event.text, source: event.source)
+        }
+    }
+
+    // MARK: List
+
+    public func tally() -> Tally {
+        let bills = snapshot.tracker.bills
+        var counts: [String: Int] = [:]
+        for bill in bills {
+            let key = bill.rejected == true ? "rejected" : bill.vetoed == true ? "vetoed" : bill.cleared == true ? "cleared" : bill.stage
+            counts[key, default: 0] += 1
+        }
+        let labels = [
+            "rejected": "voted down", "vetoed": "vetoed by the President", "law": "signed into law",
+            "cleared": "cleared for the President", "second": "passed both chambers", "first": "passed one chamber",
+            "committee": "reported by committee", "introduced": "introduced",
+        ]
+        let order = ["law", "cleared", "vetoed", "rejected", "second", "first", "committee", "introduced"]
+        let parts = order.compactMap { key in
+            counts[key].map { TallyPart(key: key, count: $0, label: labels[key] ?? key) }
+        }
+        return Tally(total: bills.count, parts: parts)
+    }
+
+    /// The bills the list shows: filtered by chamber and search text, then sorted (stable).
+    public func bills(query: String, chamber: Chamber, sort: BillSort) -> [Bill] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let buzz = snapshot.buzz?.counts ?? [:]
+        let rows = snapshot.tracker.bills.enumerated().filter { index, bill in
+            (chamber == .all || bill.origin == chamber.rawValue)
+                && (q.isEmpty || haystacks[index].range(of: q, options: .literal) != nil)
+        }
+        let sorted = rows.sorted { a, b in
+            let order: Int = switch sort {
+            case .buzz:
+                (buzz[b.element.id] ?? 0) - (buzz[a.element.id] ?? 0) != 0
+                    ? (buzz[b.element.id] ?? 0) - (buzz[a.element.id] ?? 0)
+                    : compare(percentValue(b.element), percentValue(a.element))
+            case .progressAsc: compare(percentValue(a.element), percentValue(b.element))
+            case .updated: b.element.updated == a.element.updated ? 0 : (b.element.updated < a.element.updated ? -1 : 1)
+            case .progressDesc: compare(percentValue(b.element), percentValue(a.element))
+            }
+            return order != 0 ? order < 0 : a.offset < b.offset
+        }
+        return sorted.map(\.element)
+    }
+
+    private func compare(_ a: Double, _ b: Double) -> Int {
+        a == b ? 0 : (a < b ? -1 : 1)
+    }
+}

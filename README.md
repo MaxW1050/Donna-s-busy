@@ -6,16 +6,26 @@ A static website that tracks bills in the 119th U.S. Congress. Each bill gets a 
 
 ```
 index.html                       Page structure
-css/styles.css                   All styling (light and dark themes)
+css/styles.css                   All styling (dark theme)
 js/app.js                        Rendering, search, filter, sort, tooltips
 data/watchlist.json              Which bills to track. This is the file you edit.
-data/bills.js                    Generated status data. Do not edit by hand.
+data/feeds.json                  News feeds the buzz poller reads. Edit freely.
+data/bills.js, bills.json        Generated status data. Do not edit by hand.
+data/live.js, live.json          Generated floor notes and next sessions
+data/buzz.js, buzz.json          Generated headline counts per bill
+data/headlines.json              The buzz poller's rolling 7-day headline library
 data/twins.json                  Remembered text-match scores for companions (written by the updater)
 scripts/update_bills.py          Pulls status from Congress.gov and writes data/bills.js
 scripts/twins.py                 Compares the text of two bills (used to find companions)
-tests/                           Checks for the stage logic, using saved API responses
-.github/workflows/update-bills.yml   Runs the updater every 30 minutes
+scripts/poll_live.py             Reads the House and Senate floor feeds and writes data/live.js
+scripts/poll_buzz.py             Counts news headlines per bill and writes data/buzz.js
+scripts/datafiles.py             Reads the data files and keeps their JSON copies in step
+tests/                           Checks for all of the above, using saved responses (no network)
+.github/workflows/               Runs the updater every 30 minutes, the live poller every 5 to 15, the buzz poller hourly
+ios/                             The iPhone app (see ios/README.md)
 ```
+
+Each generated `.js` file has a plain `.json` copy beside it with the same data. The page loads the `.js` files (so it works straight from disk); the iPhone app downloads the `.json` copies from the published site.
 
 ## View it locally
 
@@ -28,10 +38,12 @@ Every 30 minutes a GitHub Action runs `scripts/update_bills.py`. For each bill i
 - A bill that fails to load keeps its previous data. If every bill fails, the run fails and GitHub emails you.
 - GitHub sometimes starts scheduled runs several minutes late.
 - Run it on demand: repository → Actions → "Update bills" → Run workflow.
+- If a run cannot push its changes after 3 tries, it fails (and GitHub emails you) instead of passing quietly.
+- Once a bill's Congress has ended (the 119th ends on Jan 3, 2027), the live and buzz pollers stop collecting notes and headlines for it, so a new bill with the same number in the next Congress is never credited to it.
 
 ### Live floor notes
 
-A second Action, `.github/workflows/poll-live.yml`, runs `scripts/poll_live.py` every 5 minutes on weekdays and every 15 minutes on weekends (8 a.m. to midnight Eastern, every day, since the Senate sometimes sits on a Saturday). It reads the House Clerk floor XML and the Senate roll call and floor schedule feeds, and writes `data/live.js`. The popup over a bill's next station gives one short line, like "Senate cloture agreed 92-7, Dec 17", when polling has seen recent action on the bill. Otherwise it says "Next session Dec 21, 9 AM ET" for the chamber that votes next. Bills waiting on a committee or the President get no popup, since the feeds have no times for those. These feeds say what happened, not what is scheduled, so a "Vote scheduled" time still needs a `voteAt` on the bill. The feeds publish no rate limits, so the poller makes 4 small requests per run, pauses between them, and stops quietly on any error.
+A second Action, `.github/workflows/poll-live.yml`, runs `scripts/poll_live.py` every 5 minutes on weekdays and every 15 minutes on weekends (8 a.m. to midnight Eastern, every day, since the Senate sometimes sits on a Saturday). It reads the House Clerk floor XML and the Senate roll call and floor schedule feeds, and writes `data/live.js`. The popup over a bill's next station gives one short line, like "Senate cloture agreed 92-7, Dec 17", when polling has seen recent action on the bill. Otherwise it says "Next session Dec 21, 9 AM ET" for the chamber that votes next. Bills waiting on a committee or the President get no popup, since the feeds have no times for those. These feeds say what happened, not what is scheduled, so a "Vote scheduled" time still needs a `voteAt` on the bill. The feeds publish no rate limits, so the poller makes 5 small requests per run, pauses between them, and stops quietly on any error.
 
 ### News buzz
 
@@ -93,6 +105,10 @@ The updater finds a bill's companion in this order:
 3. A text match: for bills Congress.gov only calls "Related", it looks at related bills from the other chamber of the same Congress that have the same title, and compares the bill text word by word. At 95% or more the pair counts as companions. Each bill's earliest text is compared with every version of the other, because a bill is often introduced with the text its companion was amended to.
 
 No bill text is stored. `data/twins.json` keeps only each pair's score and the bills that have become law. A bill that became law keeps the companion it had and is no longer looked up. A score under 95% is trusted for a day and then checked again. A run makes at most 5 new text comparisons, so many new pairs are worked through over several runs. A vetoed bill keeps updating, since Congress can still override the veto.
+
+## iPhone app
+
+`ios/` holds a native iPhone app that shows the same bills from the same data: it downloads the `.json` copies from the published site. See [ios/README.md](ios/README.md) to open it in Xcode and run it.
 
 ## Put it online
 

@@ -11,7 +11,7 @@ station a bill is waiting on. The feeds say what happened, not what is scheduled
 never invents a vote time.
 
 Cautious by design (no published rate limits exist for these feeds):
-  * 3 to 4 small requests per run, one at a time, with a pause between them.
+  * 5 small requests per run (3 House days, 2 Senate feeds), one at a time, with a pause between them.
   * Plain User-Agent. No retries. Any 403, 429 or 5xx stops the run without changes.
   * The file is only rewritten when the content changed.
 
@@ -33,7 +33,8 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from update_bills import TYPES  # noqa: E402  (bill type -> "H.R." etc., shared with the main updater)
+from update_bills import TYPES, current_congress, session_of, session_year, sitting  # noqa: E402  (shared with the main updater)
+from datafiles import mirror_json, read_js  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
@@ -170,21 +171,21 @@ def parse_senate_schedule(json_bytes):
 
 # ---------------------------------------------------------------- main
 def collect(now):
-    bills = json.loads(WATCHLIST.read_text())["bills"]
-    ids = tracked(bills)
+    day = now.date()
+    ids = tracked(sitting(json.loads(WATCHLIST.read_text())["bills"], day))  # a bill whose Congress ended gets no notes
     notes = {}
-    congress, session = bills[0].get("congress", 119), (2 if now.year % 2 == 0 else 1)
+    congress, session = current_congress(day), session_of(day)
 
     house_next = ""
-    for day in house_days(now):  # newest first
-        data = get("https://clerk.house.gov/floor/%s.xml" % day, "house_%s.xml" % day)
+    for stamp in house_days(now):  # newest first
+        data = get("https://clerk.house.gov/floor/%s.xml" % stamp, "house_%s.xml" % stamp)
         if data:
             merge(notes, parse_house(data, ids))
             house_next = house_next or parse_house_next(data)
 
     data = get("https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_%d_%d.xml" % (congress, session), "senate_votes.xml")
     if data:
-        merge(notes, parse_senate_votes(data, ids, now.year))
+        merge(notes, parse_senate_votes(data, ids, session_year(day)))  # on Jan 1-2 the list still holds last year's votes
 
     data = get("https://www.senate.gov/legislative/schedule/floor_schedule.json", "senate_schedule.json")
     convene = parse_senate_schedule(data) if data else ""
@@ -195,6 +196,12 @@ def collect(now):
 
 
 def main(argv):
+    code = run(argv)
+    mirror_json(OUT, PREFIX)  # the app's JSON copy, caught up even when nothing changed
+    return code
+
+
+def run(argv):
     global OFFLINE_DIR
     now = datetime.now(EASTERN_TZ)  # House and Senate days follow Eastern time
     if "--offline" in argv:
@@ -205,12 +212,7 @@ def main(argv):
     except Blocked as e:
         print("Feed unavailable, no changes made:", e)
         return 0
-    old = {}
-    if OUT.exists():
-        try:
-            old = json.loads(OUT.read_text()[len(PREFIX):].rsplit(";", 1)[0])
-        except ValueError:
-            pass
+    old = read_js(OUT, PREFIX) or {}
     old.pop("checkedAt", None)
     if old == live:
         print("No live changes.")

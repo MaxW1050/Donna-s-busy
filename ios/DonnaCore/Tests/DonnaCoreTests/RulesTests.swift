@@ -1,0 +1,162 @@
+import Foundation
+import XCTest
+@testable import DonnaCore
+
+/// Cases the golden data does not contain.
+final class RulesTests: XCTestCase {
+    private let now = Date(timeIntervalSince1970: 1_766_260_800)  // 2025-12-20T20:00:00Z
+
+    private func nbsp(_ s: String) -> String { s.replacing(" ", with: "\u{00A0}") }
+
+    /// A House bill that passed the House and waits on the Senate.
+    private func waiting(_ configure: (inout Bill) -> Void = { _ in }) -> Bill {
+        var bill = Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "A bill", stage: "first")
+        configure(&bill)
+        return bill
+    }
+
+    private func rules(_ bill: Bill, live: LiveData? = nil) -> Rules {
+        Rules(snapshot: Snapshot(tracker: TrackerData(bills: [bill]), live: live), now: now)
+    }
+
+    func testInSessionWhenChamberConvenedTwoHoursAgo() {
+        let bill = waiting()
+        let convened = ISO8601DateFormatter().string(from: now.addingTimeInterval(-2 * 3600))
+        let model = rules(bill, live: LiveData(senateNext: convened)).meter(bill, withPopup: true)
+        XCTAssertEqual(model.popup, Popup(station: 3, runs: [Run(text: "In session", bold: true, live: true)]))
+    }
+
+    func testNoLongerInSessionAfterTwelveHours() {
+        let bill = waiting()
+        let convened = ISO8601DateFormatter().string(from: now.addingTimeInterval(-13 * 3600))
+        XCTAssertNil(rules(bill, live: LiveData(senateNext: convened)).meter(bill, withPopup: true).popup)
+    }
+
+    func testOtherChambersSessionIsNotUsed() {
+        let bill = waiting()
+        let soon = ISO8601DateFormatter().string(from: now.addingTimeInterval(3600))
+        XCTAssertNil(rules(bill, live: LiveData(houseNext: soon)).meter(bill, withPopup: true).popup)
+    }
+
+    func testVoteScheduledFromVoteAt() {
+        let bill = waiting { $0.voteAt = "2026-12-18T14:00:00-05:00" }
+        let model = rules(bill).meter(bill, withPopup: true)
+        XCTAssertEqual(model.popup?.runs, [Run(text: "Vote scheduled " + nbsp("Dec 18, 2 PM ET"))])
+    }
+
+    func testVoteAtBeatsNextSessionButNotInSession() {
+        let bill = waiting { $0.voteAt = "2026-12-22T14:30:00-05:00" }
+        let soon = ISO8601DateFormatter().string(from: now.addingTimeInterval(3600))
+        let model = rules(bill, live: LiveData(senateNext: soon)).meter(bill, withPopup: true)
+        XCTAssertEqual(model.popup?.runs, [Run(text: "Vote scheduled " + nbsp("Dec 22, 2:30 PM ET"))])
+    }
+
+    func testNextSessionText() {
+        let bill = waiting()
+        let model = rules(bill, live: LiveData(senateNext: "2026-12-21T10:00:00-05:00")).meter(bill, withPopup: true)
+        XCTAssertEqual(model.popup?.runs, [Run(text: "Next session " + nbsp("Dec 21, 10 AM ET"))])
+    }
+
+    func testNoPopupWhenNextSessionUnknown() {
+        let bill = waiting()
+        XCTAssertNil(rules(bill).meter(bill, withPopup: true).popup)
+        XCTAssertNil(rules(bill, live: LiveData(houseNext: "", senateNext: "")).meter(bill, withPopup: true).popup)
+    }
+
+    func testNoPopupWhenAskedNotTo() {
+        let bill = waiting { $0.voteAt = "2026-12-18T14:00:00-05:00" }
+        XCTAssertNil(rules(bill).meter(bill, withPopup: false).popup)
+    }
+
+    func testPopupColorsAChamberName() {
+        let bill = waiting()
+        let live = LiveData(bills: ["hr1": LiveNote(chamber: "Senate", note: "senate cloture agreed 92-7, Dec 17")])
+        let runs = rules(bill, live: live).meter(bill, withPopup: true).popup?.runs
+        XCTAssertEqual(runs?.first, Run(text: "Senate", party: .r, bold: true))
+        let capitalized = rules(bill, live: LiveData(bills: ["hr1": LiveNote(note: "passed 88-9, Dec 18")]))
+            .meter(bill, withPopup: true).popup?.runs
+        XCTAssertEqual(capitalized, [Run(text: "Passed 88-9, Dec\u{00A0}18")])
+    }
+
+    func testVetoedBillStopsWithOrangeRing() {
+        let bill = waiting { $0.stage = "second"; $0.vetoed = true; $0.tips = ["law": "President vetoed the bill, Dec 10, 2026."] }
+        let model = rules(bill).meter(bill, withPopup: true)
+        XCTAssertEqual(model.stations[4].state, .stop)
+        XCTAssertEqual(model.stations[3].state, .done)
+        XCTAssertEqual(model.outcome, .none)
+        XCTAssertEqual(model.stageName, "Vetoed by the President")
+        XCTAssertEqual(model.reach, 4)
+        XCTAssertNil(model.popup)
+        XCTAssertFalse(model.stations[4].final)
+    }
+
+    func testFinalVetoIsDead() {
+        let bill = waiting { $0.stage = "second"; $0.vetoed = true; $0.vetoFinal = true }
+        let model = rules(bill).meter(bill, withPopup: true)
+        XCTAssertEqual(model.stations[4].state, .stopDead)
+        XCTAssertEqual(model.outcome, .bad)
+        XCTAssertEqual(model.stageName, "Vetoed by the President")
+    }
+
+    func testRejectedBillIsDeadAtTheStationItFailed() {
+        let bill = waiting { $0.rejected = true }
+        let model = rules(bill).meter(bill, withPopup: true)
+        XCTAssertEqual(model.stations[3].state, .stopDead)
+        XCTAssertEqual(model.outcome, .bad)
+        XCTAssertEqual(model.stageName, "Rejected")
+    }
+
+    func testClearedBillBeingPreparedStopsTheLineShort() {
+        let bill = waiting { $0.stage = "second"; $0.cleared = true }
+        let model = rules(bill).meter(bill, withPopup: true)
+        XCTAssertEqual(model.reach, 3)
+        XCTAssertEqual(model.stageName, "Cleared for the President")
+        XCTAssertEqual(model.popup?.runs, [Run(text: "Being prepared for the President")])
+        XCTAssertEqual(model.stations[4].state, .wait)
+    }
+
+    func testSignedBillIsGreen() {
+        let bill = waiting { $0.stage = "law" }
+        let model = rules(bill).meter(bill, withPopup: true)
+        XCTAssertEqual(model.outcome, .ok)
+        XCTAssertTrue(model.stations[4].final)
+        XCTAssertEqual(model.percent, 100)
+        XCTAssertEqual(model.duration, 0.5)
+    }
+
+    func testFormatDate() {
+        XCTAssertEqual(Rules.formatDate("2026-12-03"), "Dec 3, 2026")
+        XCTAssertEqual(Rules.formatDate("2027-09-30"), "Sep 30, 2027")
+        XCTAssertEqual(Rules.formatDate(""), "Invalid Date")
+    }
+
+    func testConciseDropsTheCurrentYearOnly() {
+        let bill = waiting { $0.tips = ["first": "House passed the bill with an amendment, 376-43, Dec 11, 2025.", "committee": "Reported, Mar 3, 2024."] }
+        let rules = rules(bill)
+        XCTAssertEqual(rules.tip(billID: "hr1", station: 2)?.first?.map(\.text).joined(), "House passed 376-43, Dec\u{00A0}11")
+        XCTAssertEqual(rules.tip(billID: "hr1", station: 1)?.first?.map(\.text).joined(), "Reported, Mar\u{00A0}3, 2024")
+    }
+
+    func testPartyColorsComeFromTheWholeData() {
+        let a = waiting { $0.summary = "Sponsored by Rep. Jane Doe (D-CA)." }
+        var b = Bill(id: "s1", number: "S. 1", origin: "senate", title: "T", stage: "introduced")
+        b.twin = Bill(id: "hr9", number: "H.R. 9", origin: "house", title: "T", stage: "introduced", tips: ["introduced": "Sen. Al Roe (R-TX), Jan 1."])
+        let rules = Rules(snapshot: Snapshot(tracker: TrackerData(bills: [a, b])), now: now)
+        XCTAssertEqual(rules.rich("Rep. Jane Doe and Sen. Al Roe"), [
+            Run(text: "Rep. "), Run(text: "Jane Doe", party: .d), Run(text: " and Sen. "), Run(text: "Al Roe", party: .r),
+        ])
+        XCTAssertEqual(rules.bill(id: "hr9")?.number, "H.R. 9")
+        XCTAssertFalse(rules.isTracked("hr9"))
+        XCTAssertTrue(rules.isTracked("s1"))
+    }
+
+    func testSortsAreStable() {
+        let bills = ["a", "b", "c", "d"].map { Bill(id: $0, number: $0, origin: "house", title: $0, stage: "committee", updated: "2026-01-01") }
+        let rules = Rules(snapshot: Snapshot(tracker: TrackerData(bills: bills), buzz: BuzzData(counts: ["c": 2])), now: now)
+        XCTAssertEqual(rules.bills(query: "", chamber: .all, sort: .buzz).map(\.id), ["c", "a", "b", "d"])
+        for sort in [BillSort.progressAsc, .progressDesc, .updated] {
+            XCTAssertEqual(rules.bills(query: "", chamber: .all, sort: sort).map(\.id), ["a", "b", "c", "d"], "\(sort)")
+        }
+        XCTAssertEqual(rules.bills(query: " H.R ", chamber: .senate, sort: .buzz), [])
+    }
+}

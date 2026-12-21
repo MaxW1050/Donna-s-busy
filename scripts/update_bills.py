@@ -2,7 +2,7 @@
 """Refresh data/bills.js from the Congress.gov API.
 
 Reads the bills to track from data/watchlist.json, asks the Congress.gov API for
-each bill's details and full action history, works out which of the six tracker
+each bill's details and full action history, works out which of the five tracker
 steps the bill has reached, and writes data/bills.js (which the website loads).
 
 Needs only the Python standard library. The API key comes from the
@@ -17,6 +17,7 @@ Usage:
   python3 scripts/update_bills.py --offline DIR   # read saved responses from DIR
 """
 import html
+import http.client
 import json
 import os
 import re
@@ -30,6 +31,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 import twins
+from datafiles import mirror_json, read_js
 
 ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
@@ -81,9 +83,20 @@ def fetch(path, **params):
     # Congress.gov caches each exact URL, and a repeated URL can keep serving an old copy for hours (seen:
     # 50 actions while a differently spelled request returned 55). An unused "cb" value that changes every
     # 15 minutes makes each run ask for a fresh copy.
-    url = f"{API}/{path}?" + urllib.parse.urlencode({"format": "json", **params, "cb": int(time.time() // 900)})
-    req = urllib.request.Request(url, headers={"X-Api-Key": key, "User-Agent": "bill-tracker-updater"})
-    return json.loads(_open(req))
+    seen = (path, tuple(sorted(params.items())))
+    if seen not in _FETCHED:  # a run asks for some addresses twice (a bill's details, for its companion search too)
+        url = f"{API}/{path}?" + urllib.parse.urlencode({"format": "json", **params, "cb": int(time.time() // 900)})
+        req = urllib.request.Request(url, headers={"X-Api-Key": key, "User-Agent": "bill-tracker-updater"})
+        _FETCHED[seen] = _open(req)
+    return json.loads(_FETCHED[seen])  # parsed afresh, so no caller sees another's changes
+
+
+_FETCHED = {}  # API responses already downloaded in this run, by address
+
+
+def forget_fetches():
+    """Start a run with nothing downloaded yet."""
+    _FETCHED.clear()
 
 
 def _open(req):
@@ -97,7 +110,8 @@ def _open(req):
                 time.sleep(3 * 2 ** attempt)
                 continue
             raise
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
+            # also a download that stalls or breaks after it started (urlopen only wraps errors while connecting)
             if attempt < 3:
                 time.sleep(3 * 2 ** attempt)
                 continue
@@ -438,6 +452,33 @@ def next_step(stage, presented, origin, other, cleared):
 
 
 # -------------------------------------------------------------- build a bill
+def _congress_year(day):
+    """The year whose Congress and session `day` belongs to: Jan 1 and 2 still belong to the year before."""
+    return day.year - 1 if (day.month, day.day) < (1, 3) else day.year
+
+
+def current_congress(day):
+    """The Congress sitting on `day` (each starts on January 3 of an odd year)."""
+    return (_congress_year(day) - 1789) // 2 + 1
+
+
+def session_year(day):
+    """The calendar year of the session sitting on `day`: its vote list's dates belong to this year."""
+    return _congress_year(day)
+
+
+def session_of(day):
+    """The session of the sitting Congress: 1 in its first year, 2 in its second."""
+    return 1 if _congress_year(day) % 2 else 2
+
+
+def sitting(bills, day):
+    """The watchlist entries of the Congress sitting on `day`. Floor feeds and headlines about later bills that share a
+    number must not be credited to a bill whose Congress has ended. An entry without "congress" counts as sitting."""
+    now = current_congress(day)
+    return [b for b in bills if b.get("congress", now) == now]
+
+
 def congress_end(congress):
     """The day a Congress ends (noon on January 3 of the year its successor begins): a veto can no longer be overridden after it."""
     return date(1789 + 2 * congress, 1, 3)
@@ -464,6 +505,7 @@ def build_bill(entry, old=None, with_summary=True, today=None):
     veto = next((e for e in events if e["text"].startswith("President vetoed")), None)
     out = {
         "id": entry_id(entry),
+        "congress": congress,
         "number": f"{label} {number}",
         "origin": origin.lower(),
         "title": entry.get("title") or bill.get("title", f"{label} {number}"),
@@ -587,15 +629,18 @@ def save_twins(cache):
 
 # --------------------------------------------------------------------- main
 def load_previous():
-    try:
-        text = OUT.read_text()
-        return json.loads(text[text.index(PREFIX) + len(PREFIX):].rstrip().rstrip(";"))
-    except (OSError, ValueError):
-        return {"bills": []}
+    return read_js(OUT, PREFIX) or {"bills": []}
 
 
 def main(argv):
+    code = run(argv)
+    mirror_json(OUT, PREFIX)  # the app's JSON copy, caught up even when nothing changed
+    return code
+
+
+def run(argv):
     global OFFLINE_DIR
+    forget_fetches()
     if "--offline" in argv:
         OFFLINE_DIR = argv[argv.index("--offline") + 1]
     elif not os.environ.get("CONGRESS_API_KEY", "").strip():

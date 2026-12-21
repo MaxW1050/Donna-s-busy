@@ -22,7 +22,10 @@ class BuzzTests(unittest.TestCase):
     def test_counts_title_and_number_dedupes_and_drops_noise(self):
         bill = dict(BILL, type="hr")
         # 2 syndicated copies count once, "H.R. 4103" counts, the unrelated hikers headline and H.R. 41030 do not
-        self.assertEqual(pb.count(ARTICLES, bill), 2)
+        day = pb.date(2026, 12, 20)
+        items = [{"title": a["title"], "source": None, "date": day.isoformat()} for a in ARTICLES]
+        library = pb.update_library([], pb.hits_from(items, "Wire", [bill]), [bill], day)
+        self.assertEqual(pb.counts_from(library, [bill])[pb.bill_id(bill)], 2)
 
     def test_low_numbers_need_a_name(self):
         b = {"type": "hr", "number": 1, "title": "One Big Beautiful Bill Act"}

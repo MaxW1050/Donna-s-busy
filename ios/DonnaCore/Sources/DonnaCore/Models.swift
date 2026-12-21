@@ -1,0 +1,280 @@
+import Foundation
+
+/// The contents of `bills.json`.
+public struct TrackerData: Codable, Equatable, Sendable {
+    public var generatedAt: String?
+    public var source: String?
+    public var bills: [Bill]
+
+    public init(generatedAt: String? = nil, source: String? = nil, bills: [Bill]) {
+        self.generatedAt = generatedAt
+        self.source = source
+        self.bills = bills
+    }
+
+    private enum CodingKeys: String, CodingKey { case generatedAt, source, bills }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        generatedAt = try c.decodeIfPresent(String.self, forKey: .generatedAt)
+        source = try c.decodeIfPresent(String.self, forKey: .source)
+        bills = try c.decodeIfPresent([Bill].self, forKey: .bills) ?? []
+    }
+}
+
+/// One bill, or one companion ("twin") bill, which carries only part of these fields.
+public struct Bill: Codable, Equatable, Sendable {
+    public var id: String
+    public var congress: Int?
+    public var number: String
+    public var origin: String
+    public var title: String
+    public var summary: String?
+    public var stage: String
+    public var updated: String
+    public var next: String?
+    public var tips: [String: String]
+    public var congressUrl: String?
+    public var events: [Event]
+    public var status: String?
+    public var cleared: Bool?
+    public var presented: Bool?
+    public var vetoed: Bool?
+    public var vetoFinal: Bool?
+    public var rejected: Bool?
+    /// When the next vote is scheduled (ISO 8601 with offset); the page shows "Vote scheduled ...".
+    public var voteAt: String?
+    /// How a companion bill was found. Only present on a twin.
+    public var how: String?
+
+    private var twinBox: TwinBox?
+
+    /// The companion bill in the other chamber, if the pipeline found one.
+    public var twin: Bill? {
+        get { twinBox?.bill }
+        set { twinBox = newValue.map(TwinBox.init) }
+    }
+
+    public init(
+        id: String,
+        congress: Int? = nil,
+        number: String,
+        origin: String,
+        title: String,
+        summary: String? = nil,
+        stage: String,
+        updated: String = "",
+        next: String? = nil,
+        tips: [String: String] = [:],
+        congressUrl: String? = nil,
+        events: [Event] = [],
+        status: String? = nil,
+        cleared: Bool? = nil,
+        presented: Bool? = nil,
+        vetoed: Bool? = nil,
+        vetoFinal: Bool? = nil,
+        rejected: Bool? = nil,
+        voteAt: String? = nil,
+        how: String? = nil,
+        twin: Bill? = nil
+    ) {
+        self.id = id
+        self.congress = congress
+        self.number = number
+        self.origin = origin
+        self.title = title
+        self.summary = summary
+        self.stage = stage
+        self.updated = updated
+        self.next = next
+        self.tips = tips
+        self.congressUrl = congressUrl
+        self.events = events
+        self.status = status
+        self.cleared = cleared
+        self.presented = presented
+        self.vetoed = vetoed
+        self.vetoFinal = vetoFinal
+        self.rejected = rejected
+        self.voteAt = voteAt
+        self.how = how
+        self.twinBox = twin.map(TwinBox.init)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, congress, number, origin, title, summary, stage, updated, next, tips, congressUrl, events
+        case status, cleared, presented, vetoed, vetoFinal, rejected, voteAt, how, twin
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        congress = try c.decodeIfPresent(Int.self, forKey: .congress)
+        number = try c.decode(String.self, forKey: .number)
+        origin = try c.decodeIfPresent(String.self, forKey: .origin) ?? ""
+        title = try c.decodeIfPresent(String.self, forKey: .title) ?? number
+        summary = try c.decodeIfPresent(String.self, forKey: .summary)
+        stage = try c.decodeIfPresent(String.self, forKey: .stage) ?? "introduced"
+        updated = try c.decodeIfPresent(String.self, forKey: .updated) ?? ""
+        next = try c.decodeIfPresent(String.self, forKey: .next)
+        tips = try c.decodeIfPresent([String: String].self, forKey: .tips) ?? [:]
+        congressUrl = try c.decodeIfPresent(String.self, forKey: .congressUrl)
+        events = try c.decodeIfPresent([Event].self, forKey: .events) ?? []
+        status = try c.decodeIfPresent(String.self, forKey: .status)
+        cleared = try c.decodeIfPresent(Bool.self, forKey: .cleared)
+        presented = try c.decodeIfPresent(Bool.self, forKey: .presented)
+        vetoed = try c.decodeIfPresent(Bool.self, forKey: .vetoed)
+        vetoFinal = try c.decodeIfPresent(Bool.self, forKey: .vetoFinal)
+        rejected = try c.decodeIfPresent(Bool.self, forKey: .rejected)
+        voteAt = try c.decodeIfPresent(String.self, forKey: .voteAt)
+        how = try c.decodeIfPresent(String.self, forKey: .how)
+        twinBox = try c.decodeIfPresent(Bill.self, forKey: .twin).map(TwinBox.init)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encodeIfPresent(congress, forKey: .congress)
+        try c.encode(number, forKey: .number)
+        try c.encode(origin, forKey: .origin)
+        try c.encode(title, forKey: .title)
+        try c.encodeIfPresent(summary, forKey: .summary)
+        try c.encode(stage, forKey: .stage)
+        try c.encode(updated, forKey: .updated)
+        try c.encodeIfPresent(next, forKey: .next)
+        try c.encode(tips, forKey: .tips)
+        try c.encodeIfPresent(congressUrl, forKey: .congressUrl)
+        try c.encode(events, forKey: .events)
+        try c.encodeIfPresent(status, forKey: .status)
+        try c.encodeIfPresent(cleared, forKey: .cleared)
+        try c.encodeIfPresent(presented, forKey: .presented)
+        try c.encodeIfPresent(vetoed, forKey: .vetoed)
+        try c.encodeIfPresent(vetoFinal, forKey: .vetoFinal)
+        try c.encodeIfPresent(rejected, forKey: .rejected)
+        try c.encodeIfPresent(voteAt, forKey: .voteAt)
+        try c.encodeIfPresent(how, forKey: .how)
+        try c.encodeIfPresent(twin, forKey: .twin)
+    }
+
+    public static func == (lhs: Bill, rhs: Bill) -> Bool {
+        lhs.id == rhs.id && lhs.congress == rhs.congress && lhs.number == rhs.number
+            && lhs.origin == rhs.origin && lhs.title == rhs.title && lhs.summary == rhs.summary
+            && lhs.stage == rhs.stage && lhs.updated == rhs.updated && lhs.next == rhs.next
+            && lhs.tips == rhs.tips && lhs.congressUrl == rhs.congressUrl && lhs.events == rhs.events
+            && lhs.status == rhs.status && lhs.cleared == rhs.cleared && lhs.presented == rhs.presented
+            && lhs.vetoed == rhs.vetoed && lhs.vetoFinal == rhs.vetoFinal && lhs.rejected == rhs.rejected
+            && lhs.voteAt == rhs.voteAt && lhs.how == rhs.how && lhs.twin == rhs.twin
+    }
+}
+
+extension Bill: Identifiable {}
+
+/// A class gives the recursive `twin: Bill?` the indirection a struct needs.
+private final class TwinBox: Sendable {
+    let bill: Bill
+    init(_ bill: Bill) { self.bill = bill }
+}
+
+public struct Event: Codable, Equatable, Sendable {
+    public var date: String
+    public var text: String
+    public var source: Source?
+
+    public init(date: String, text: String, source: Source? = nil) {
+        self.date = date
+        self.text = text
+        self.source = source
+    }
+}
+
+public struct Source: Codable, Equatable, Sendable {
+    public var label: String
+    public var url: String
+
+    public init(label: String, url: String) {
+        self.label = label
+        self.url = url
+    }
+}
+
+/// The contents of `live.json`: the latest floor note per bill.
+public struct LiveData: Codable, Equatable, Sendable {
+    public var bills: [String: LiveNote]
+    public var checkedAt: String?
+    public var houseNext: String?
+    public var senateNext: String?
+
+    public init(bills: [String: LiveNote] = [:], checkedAt: String? = nil, houseNext: String? = nil, senateNext: String? = nil) {
+        self.bills = bills
+        self.checkedAt = checkedAt
+        self.houseNext = houseNext
+        self.senateNext = senateNext
+    }
+
+    private enum CodingKeys: String, CodingKey { case bills, checkedAt, houseNext, senateNext }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        bills = try c.decodeIfPresent([String: LiveNote].self, forKey: .bills) ?? [:]
+        checkedAt = try c.decodeIfPresent(String.self, forKey: .checkedAt)
+        houseNext = try c.decodeIfPresent(String.self, forKey: .houseNext)
+        senateNext = try c.decodeIfPresent(String.self, forKey: .senateNext)
+    }
+}
+
+public struct LiveNote: Codable, Equatable, Sendable {
+    public var at: String?
+    public var chamber: String?
+    public var note: String?
+
+    public init(at: String? = nil, chamber: String? = nil, note: String? = nil) {
+        self.at = at
+        self.chamber = chamber
+        self.note = note
+    }
+}
+
+/// The contents of `buzz.json`: news mentions per bill.
+public struct BuzzData: Codable, Equatable, Sendable {
+    public var counts: [String: Int]
+    public var checkedAt: String?
+    public var window: String?
+
+    public init(counts: [String: Int] = [:], checkedAt: String? = nil, window: String? = nil) {
+        self.counts = counts
+        self.checkedAt = checkedAt
+        self.window = window
+    }
+
+    private enum CodingKeys: String, CodingKey { case counts, checkedAt, window }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        counts = try c.decodeIfPresent([String: Int].self, forKey: .counts) ?? [:]
+        checkedAt = try c.decodeIfPresent(String.self, forKey: .checkedAt)
+        window = try c.decodeIfPresent(String.self, forKey: .window)
+    }
+}
+
+/// Everything the app shows, from one download or the bundled copy.
+public struct Snapshot: Codable, Equatable, Sendable {
+    public var tracker: TrackerData
+    public var live: LiveData?
+    public var buzz: BuzzData?
+
+    public init(tracker: TrackerData, live: LiveData? = nil, buzz: BuzzData? = nil) {
+        self.tracker = tracker
+        self.live = live
+        self.buzz = buzz
+    }
+
+    /// Decodes raw JSON files. `bills` must decode; `live` and `buzz` become nil if absent or unreadable.
+    public static func decode(bills: Data, live: Data?, buzz: Data?) throws -> Snapshot {
+        let decoder = JSONDecoder()
+        return Snapshot(
+            tracker: try decoder.decode(TrackerData.self, from: bills),
+            live: live.flatMap { try? decoder.decode(LiveData.self, from: $0) },
+            buzz: buzz.flatMap { try? decoder.decode(BuzzData.self, from: $0) }
+        )
+    }
+}

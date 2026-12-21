@@ -1,0 +1,4443 @@
+{
+ "now": "2026-12-20T20:00:00Z",
+ "steps": [
+  {
+   "name": "Introduced",
+   "desc": "A member files the bill."
+  },
+  {
+   "name": "Committee",
+   "desc": "A committee votes to send it to the full chamber."
+  },
+  {
+   "name": "First chamber",
+   "desc": "The chamber where it started passes it, House or Senate."
+  },
+  {
+   "name": "Second chamber",
+   "desc": "The other chamber passes it. If it changes the text, the first chamber has to agree."
+  },
+  {
+   "name": "President",
+   "desc": "The President signs it into law."
+  }
+ ],
+ "tally": {
+  "total": 14,
+  "parts": [
+   {
+    "key": "law",
+    "count": 3,
+    "label": "signed into law"
+   },
+   {
+    "key": "cleared",
+    "count": 3,
+    "label": "cleared for the President"
+   },
+   {
+    "key": "vetoed",
+    "count": 2,
+    "label": "vetoed by the President"
+   },
+   {
+    "key": "rejected",
+    "count": 2,
+    "label": "voted down"
+   },
+   {
+    "key": "first",
+    "count": 2,
+    "label": "passed one chamber"
+   },
+   {
+    "key": "committee",
+    "count": 2,
+    "label": "reported by committee"
+   }
+  ]
+ },
+ "order": {
+  "buzz": [
+   "hr185",
+   "hr11270",
+   "hr2347",
+   "hr8552",
+   "s4631",
+   "s2754",
+   "hr2625",
+   "s2437",
+   "hr9640",
+   "hr681",
+   "hr3857",
+   "s4103",
+   "hr9624",
+   "sjres49"
+  ],
+  "progress-desc": [
+   "hr2347",
+   "hr8552",
+   "hr185",
+   "s4631",
+   "hr11270",
+   "s2754",
+   "hr2625",
+   "s2437",
+   "hr9640",
+   "hr681",
+   "hr3857",
+   "s4103",
+   "hr9624",
+   "sjres49"
+  ],
+  "progress-asc": [
+   "s4103",
+   "hr9624",
+   "sjres49",
+   "hr9640",
+   "hr681",
+   "hr3857",
+   "s4631",
+   "hr11270",
+   "s2754",
+   "hr2625",
+   "s2437",
+   "hr2347",
+   "hr8552",
+   "hr185"
+  ],
+  "updated": [
+   "s4631",
+   "hr11270",
+   "s2754",
+   "s2437",
+   "hr2625",
+   "hr185",
+   "hr2347",
+   "s4103",
+   "hr8552",
+   "hr9624",
+   "hr9640",
+   "hr3857",
+   "hr681",
+   "sjres49"
+  ]
+ },
+ "searches": [
+  {
+   "q": "farm",
+   "chamber": "all",
+   "ids": [
+    "hr11270"
+   ]
+  },
+  {
+   "q": "hr2347",
+   "chamber": "all",
+   "ids": [
+    "hr2347"
+   ]
+  },
+  {
+   "q": "s. 4631",
+   "chamber": "all",
+   "ids": [
+    "s4631"
+   ]
+  },
+  {
+   "q": "SEQUOIA",
+   "chamber": "all",
+   "ids": [
+    "s4103"
+   ]
+  },
+  {
+   "q": "",
+   "chamber": "senate",
+   "ids": [
+    "s4631",
+    "s2754",
+    "s2437",
+    "s4103",
+    "sjres49"
+   ]
+  },
+  {
+   "q": "act",
+   "chamber": "house",
+   "ids": [
+    "hr185",
+    "hr11270",
+    "hr2347",
+    "hr8552",
+    "hr2625",
+    "hr9640",
+    "hr3857",
+    "hr9624"
+   ]
+  },
+  {
+   "q": "zzz",
+   "chamber": "all",
+   "ids": []
+  }
+ ],
+ "bills": [
+  {
+   "id": "hr185",
+   "header": {
+    "number": "H.R. 185",
+    "originLabel": "House bill",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/185",
+    "title": "Epstein Files Transparency Act II",
+    "summary": [
+     {
+      "text": "This bill strengthens the disclosure requirements under the Epstein Files Transparency Act (EFTA) and establishes a mechanism to enforce the requirements. Sponsored by Rep. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "James McGovern",
+      "party": "d",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (D-MA).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 5,
+    "reach": 4,
+    "percent": 100,
+    "outcome": "ok",
+    "stageName": "Signed into law",
+    "duration": 0.5,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Rep. James McGovern (D-MA), Jan 3, 2025.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Rep. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "James McGovern",
+         "party": "d",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (D-MA), Jan 3, 2025.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Committee: No committee vote.",
+      "at": 0.25,
+      "tip": [
+       [
+        {
+         "text": "No committee vote.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "House",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "House: Completed",
+      "at": 0.5,
+      "tip": [
+       [
+        {
+         "text": "Completed",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Senate",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Senate: Senate passed over the veto 98-1, Dec 17",
+      "at": 0.75,
+      "tip": [
+       [
+        {
+         "text": "Senate",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " passed over the veto 98-1, Dec 17",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": true,
+      "label": "President",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "President: President signed Public Law 119-164, Dec 17",
+      "at": 1,
+      "tip": [
+       [
+        {
+         "text": "President",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " signed Public Law 119-164, Dec 17",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     }
+    ],
+    "popup": null
+   },
+   "twin": {
+    "number": "S. 5005",
+    "linked": false,
+    "reached": false,
+    "meter": {
+     "step": 1,
+     "reach": 1,
+     "percent": 20,
+     "outcome": "",
+     "stageName": "Introduced",
+     "duration": 0.2,
+     "stations": [
+      {
+       "state": "done",
+       "final": false,
+       "label": "Introduced",
+       "labelDone": true,
+       "labelCurrent": true,
+       "hasTip": true,
+       "a11y": "Introduced: By Sen. Jeff Merkley (D-OR), Jul 15.",
+       "at": 0,
+       "tip": [
+        [
+         {
+          "text": "By Sen. ",
+          "party": null,
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": "Jeff Merkley",
+          "party": "d",
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": " (D-OR), Jul 15.",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "wait",
+       "final": false,
+       "label": "Committee",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "Committee",
+       "at": 1,
+       "tip": null
+      },
+      {
+       "state": "pending",
+       "final": false,
+       "label": "Senate",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "Senate",
+       "at": 2,
+       "tip": null
+      },
+      {
+       "state": "pending",
+       "final": false,
+       "label": "House",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "House",
+       "at": 3,
+       "tip": null
+      },
+      {
+       "state": "pending",
+       "final": false,
+       "label": "President",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "President",
+       "at": 4,
+       "tip": null
+      }
+     ],
+     "popup": null
+    }
+   },
+   "latest": {
+    "date": "Dec 17, 2026",
+    "runs": [
+     {
+      "text": "President signed the bill. It became Public Law 119-164.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Dec 17, 2026",
+     "runs": [
+      {
+       "text": "Senate passed the bill over the veto, 98-1.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "Dec 17, 2026",
+     "runs": [
+      {
+       "text": "House passed the bill over the veto, 415-5.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "Dec 16, 2026",
+     "runs": [
+      {
+       "text": "President vetoed the bill.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "Dec 4, 2026",
+     "runs": [
+      {
+       "text": "Presented to the President.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "Dec 2, 2026",
+     "runs": [
+      {
+       "text": "Senate passed the bill without amendment by unanimous consent.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "Jan 3, 2025",
+     "runs": [
+      {
+       "text": "Introduced in the House by Rep. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "James McGovern",
+       "party": "d",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (D-MA).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hr11270",
+   "header": {
+    "number": "H.R. 11270",
+    "originLabel": "House bill",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+    "title": "Farm, Food, and National Security Act of 2026",
+    "summary": [
+     {
+      "text": "A five-year farm bill funding USDA programs through fiscal 2031. The compromise text delays state cost-sharing for SNAP by two years and makes year-round E15 permanent. Sponsored by Rep. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "Glenn Thompson",
+      "party": "r",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (R-PA).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 4,
+    "reach": 4,
+    "percent": 80,
+    "outcome": "",
+    "stageName": "Cleared for the President",
+    "duration": 0.5,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Rep. Glenn Thompson (R-PA), Dec 9.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Rep. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "Glenn Thompson",
+         "party": "r",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (R-PA), Dec 9.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Committee: No committee vote.",
+      "at": 0.25,
+      "tip": [
+       [
+        {
+         "text": "No committee vote.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "House",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "House: Completed",
+      "at": 0.5,
+      "tip": [
+       [
+        {
+         "text": "Completed",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Senate",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "Senate: Completed",
+      "at": 0.75,
+      "tip": [
+       [
+        {
+         "text": "Completed",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "wait",
+      "final": false,
+      "label": "President",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "President: Presented to the President, Dec 18",
+      "at": 1,
+      "tip": [
+       [
+        {
+         "text": "Presented to the President, Dec 18",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     }
+    ],
+    "popup": {
+     "station": 4,
+     "runs": [
+      {
+       "text": "Presented to the President, Dec 18",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ]
+    }
+   },
+   "twin": null,
+   "latest": {
+    "date": "Dec 18, 2026",
+    "runs": [
+     {
+      "text": "Presented to the President.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Dec 9, 2026",
+     "runs": [
+      {
+       "text": "Introduced in the House by Rep. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "Glenn Thompson",
+       "party": "r",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (R-PA).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hr2347",
+   "header": {
+    "number": "H.R. 2347",
+    "originLabel": "House bill",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347",
+    "title": "Bipartisan American Affordability and Jobs Act of 2026",
+    "summary": [
+     {
+      "text": "Overhauls federal permitting by streamlining requirements under the National Environmental Policy Act, the Clean Water Act, the Endangered Species Act and related laws. Sponsored by Rep. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "Lloyd Smucker",
+      "party": "r",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (R-PA).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 5,
+    "reach": 4,
+    "percent": 100,
+    "outcome": "ok",
+    "stageName": "Signed into law",
+    "duration": 0.5,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Rep. Lloyd Smucker (R-PA), Mar 25, 2025. Senate later swapped in the permitting text.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Rep. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "Lloyd Smucker",
+         "party": "r",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (R-PA), Mar 25, 2025. Senate later swapped in the permitting text.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Committee: Committee reported 41-0, Mar 25",
+      "at": 0.25,
+      "tip": [
+       [
+        {
+         "text": "Committee reported 41-0, Mar 25",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "House",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "House: House agreed to Senate amendment 249-176, Dec 1",
+      "at": 0.5,
+      "tip": [
+       [
+        {
+         "text": "House",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " agreed to Senate amendment 249-176, Dec 1",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Senate",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Senate: Senate passed 62-33, Nov 19",
+      "at": 0.75,
+      "tip": [
+       [
+        {
+         "text": "Senate",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " passed 62-33, Nov 19",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": true,
+      "label": "President",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "President: President signed Public Law 119-155, Dec 3",
+      "at": 1,
+      "tip": [
+       [
+        {
+         "text": "President",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " signed Public Law 119-155, Dec 3",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     }
+    ],
+    "popup": null
+   },
+   "twin": null,
+   "latest": {
+    "date": "Dec 3, 2026",
+    "runs": [
+     {
+      "text": "President signed the bill. It became Public Law 119-155.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Dec 3, 2026",
+     "runs": [
+      {
+       "text": "Presented to the President.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "Dec 1, 2026",
+     "runs": [
+      {
+       "text": "House agreed to the Senate amendment, 249-176.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "Nov 19, 2026",
+     "runs": [
+      {
+       "text": "Senate passed the bill with an amendment, 62-33.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "Apr 27, 2026",
+     "runs": [
+      {
+       "text": "House passed the bill with an amendment by voice vote.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "Apr 9, 2026",
+     "runs": [
+      {
+       "text": "Reported by the Committee on Ways and Means.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "Mar 25, 2026",
+     "runs": [
+      {
+       "text": "Committee voted to report the bill, 41-0.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "Mar 25, 2025",
+     "runs": [
+      {
+       "text": "Introduced in the House by Rep. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "Lloyd Smucker",
+       "party": "r",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (R-PA).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hr8552",
+   "header": {
+    "number": "H.R. 8552",
+    "originLabel": "House bill",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552",
+    "title": "Veterans' Compensation Cost-of-Living Adjustment Act of 2026",
+    "summary": [
+     {
+      "text": "Requires the VA to raise veterans' disability compensation, dependent compensation and the clothing allowance. Sponsored by Rep. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "Morgan Luttrell",
+      "party": "r",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (R-TX).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 5,
+    "reach": 4,
+    "percent": 100,
+    "outcome": "ok",
+    "stageName": "Signed into law",
+    "duration": 0.5,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Rep. Morgan Luttrell (R-TX), Apr 28.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Rep. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "Morgan Luttrell",
+         "party": "r",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (R-TX), Apr 28.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Committee: No committee vote.",
+      "at": 0.25,
+      "tip": [
+       [
+        {
+         "text": "No committee vote.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "House",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "House: House passed by voice vote, Nov 9",
+      "at": 0.5,
+      "tip": [
+       [
+        {
+         "text": "House",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " passed by voice vote, Nov 9",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Senate",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Senate: Senate passed by voice vote, Nov 11",
+      "at": 0.75,
+      "tip": [
+       [
+        {
+         "text": "Senate",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " passed by voice vote, Nov 11",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": true,
+      "label": "President",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "President: President signed Public Law 119-149, Nov 23",
+      "at": 1,
+      "tip": [
+       [
+        {
+         "text": "President",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " signed Public Law 119-149, Nov 23",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     }
+    ],
+    "popup": null
+   },
+   "twin": {
+    "number": "S. 4487",
+    "linked": false,
+    "reached": false,
+    "meter": {
+     "step": 1,
+     "reach": 1,
+     "percent": 20,
+     "outcome": "",
+     "stageName": "Introduced",
+     "duration": 0.2,
+     "stations": [
+      {
+       "state": "done",
+       "final": false,
+       "label": "Introduced",
+       "labelDone": true,
+       "labelCurrent": true,
+       "hasTip": true,
+       "a11y": "Introduced: By Sen. Jerry Moran (R-KS), May 11.",
+       "at": 0,
+       "tip": [
+        [
+         {
+          "text": "By Sen. ",
+          "party": null,
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": "Jerry Moran",
+          "party": "r",
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": " (R-KS), May 11.",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "wait",
+       "final": false,
+       "label": "Committee",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "Committee",
+       "at": 1,
+       "tip": null
+      },
+      {
+       "state": "pending",
+       "final": false,
+       "label": "Senate",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "Senate",
+       "at": 2,
+       "tip": null
+      },
+      {
+       "state": "pending",
+       "final": false,
+       "label": "House",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "House",
+       "at": 3,
+       "tip": null
+      },
+      {
+       "state": "pending",
+       "final": false,
+       "label": "President",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "President",
+       "at": 4,
+       "tip": null
+      }
+     ],
+     "popup": null
+    }
+   },
+   "latest": {
+    "date": "Nov 23, 2026",
+    "runs": [
+     {
+      "text": "President signed the bill. It became Public Law 119-149.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Nov 17, 2026",
+     "runs": [
+      {
+       "text": "Presented to the President.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552/all-actions"
+     }
+    },
+    {
+     "date": "Nov 11, 2026",
+     "runs": [
+      {
+       "text": "Senate passed the bill without amendment by voice vote.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552/all-actions"
+     }
+    },
+    {
+     "date": "Nov 9, 2026",
+     "runs": [
+      {
+       "text": "House passed the bill by voice vote.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552/all-actions"
+     }
+    },
+    {
+     "date": "Apr 28, 2026",
+     "runs": [
+      {
+       "text": "Introduced in the House by Rep. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "Morgan Luttrell",
+       "party": "r",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (R-TX).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4631",
+   "header": {
+    "number": "S. 4631",
+    "originLabel": "Senate bill",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4631",
+    "title": "Expanding Whistleblower Protections for Contractors Act of 2026",
+    "summary": [
+     {
+      "text": "Protects whistleblowers, including federal contractors, from retaliation when a federal employee orders a reprisal. Sponsored by Sen. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "Gary Peters",
+      "party": "d",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (D-MI) with Sen. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "Chuck Grassley",
+      "party": "r",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (R-IA).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 4,
+    "reach": 4,
+    "percent": 80,
+    "outcome": "",
+    "stageName": "Cleared for the President",
+    "duration": 0.5,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Sen. Gary Peters (D-MI), May 21.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Sen. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "Gary Peters",
+         "party": "d",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (D-MI), May 21.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Committee: No committee vote.",
+      "at": 0.25,
+      "tip": [
+       [
+        {
+         "text": "No committee vote.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Senate",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Senate: Senate agreed to House amendment by unanimous consent, Dec 15",
+      "at": 0.5,
+      "tip": [
+       [
+        {
+         "text": "Senate",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " agreed to House amendment by unanimous consent, Dec 15",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "House",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "House: Completed",
+      "at": 0.75,
+      "tip": [
+       [
+        {
+         "text": "Completed",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "wait",
+      "final": false,
+      "label": "President",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "President: Presented to the President, Dec 18",
+      "at": 1,
+      "tip": [
+       [
+        {
+         "text": "Presented to the President, Dec 18",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     }
+    ],
+    "popup": {
+     "station": 4,
+     "runs": [
+      {
+       "text": "Presented to the President, Dec 18",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ]
+    }
+   },
+   "twin": {
+    "number": "H.R. 5578",
+    "linked": false,
+    "reached": false,
+    "meter": {
+     "step": 3,
+     "reach": 3,
+     "percent": 60,
+     "outcome": "",
+     "stageName": "Passed the House",
+     "duration": 0.38,
+     "stations": [
+      {
+       "state": "done",
+       "final": false,
+       "label": "Introduced",
+       "labelDone": true,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "Introduced: By Rep. Robert Garcia (D-CA), Sep 26, 2025.",
+       "at": 0,
+       "tip": [
+        [
+         {
+          "text": "By Rep. ",
+          "party": null,
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": "Robert Garcia",
+          "party": "d",
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": " (D-CA), Sep 26, 2025.",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "done",
+       "final": false,
+       "label": "Committee",
+       "labelDone": true,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "Committee: Committee reported 44-0, Dec 2, 2025",
+       "at": 0.333,
+       "tip": [
+        [
+         {
+          "text": "Committee reported 44-0, Dec 2, 2025",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "done",
+       "final": false,
+       "label": "House",
+       "labelDone": true,
+       "labelCurrent": true,
+       "hasTip": true,
+       "a11y": "House: House passed by voice vote, Jul 20",
+       "at": 0.667,
+       "tip": [
+        [
+         {
+          "text": "House",
+          "party": "r",
+          "bold": true,
+          "live": false
+         },
+         {
+          "text": " passed by voice vote, Jul 20",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "wait",
+       "final": false,
+       "label": "Senate",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "Senate",
+       "at": 1,
+       "tip": null
+      },
+      {
+       "state": "pending",
+       "final": false,
+       "label": "President",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "President",
+       "at": 1.333,
+       "tip": null
+      }
+     ],
+     "popup": null
+    }
+   },
+   "latest": {
+    "date": "Dec 18, 2026",
+    "runs": [
+     {
+      "text": "Presented to the President.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4631/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Dec 15, 2026",
+     "runs": [
+      {
+       "text": "Senate agreed to the House amendment by unanimous consent.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4631/all-actions"
+     }
+    },
+    {
+     "date": "Jul 20, 2026",
+     "runs": [
+      {
+       "text": "House passed the companion bill, H.R. 5578, by a unanimous vote.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congressional Record",
+      "url": "https://www.govinfo.gov/link/crec/172/h/4664"
+     }
+    },
+    {
+     "date": "May 21, 2026",
+     "runs": [
+      {
+       "text": "Senate passed the bill without amendment by unanimous consent.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4631/all-actions"
+     }
+    },
+    {
+     "date": "May 21, 2026",
+     "runs": [
+      {
+       "text": "Introduced in the Senate by Sen. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "Gary Peters",
+       "party": "d",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (D-MI).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4631/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2754",
+   "header": {
+    "number": "S. 2754",
+    "originLabel": "Senate bill",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2754",
+    "title": "Crystal Reservoir Conveyance Act",
+    "summary": [
+     {
+      "text": "Directs the Forest Service to give the City of Ouray, Colorado, property and water rights in Ouray County for free public recreation, such as fishing. Sponsored by Sen. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "Michael Bennet",
+      "party": "d",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (D-CO).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 4,
+    "reach": 4,
+    "percent": 80,
+    "outcome": "",
+    "stageName": "Cleared for the President",
+    "duration": 0.5,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Sen. Michael Bennet (D-CO), Sep 10, 2025.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Sen. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "Michael Bennet",
+         "party": "d",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (D-CO), Sep 10, 2025.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Committee: Committee reported, Jul 16",
+      "at": 0.25,
+      "tip": [
+       [
+        {
+         "text": "Committee reported, Jul 16",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Senate",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Senate: Senate passed by unanimous consent, Sep 30",
+      "at": 0.5,
+      "tip": [
+       [
+        {
+         "text": "Senate",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " passed by unanimous consent, Sep 30",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "House",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "House: Completed",
+      "at": 0.75,
+      "tip": [
+       [
+        {
+         "text": "Completed",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "wait",
+      "final": false,
+      "label": "President",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "President: Presented to the President, Dec 18",
+      "at": 1,
+      "tip": [
+       [
+        {
+         "text": "Presented to the President, Dec 18",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     }
+    ],
+    "popup": {
+     "station": 4,
+     "runs": [
+      {
+       "text": "Presented to the President, Dec 18",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ]
+    }
+   },
+   "twin": {
+    "number": "H.R. 5911",
+    "linked": false,
+    "reached": false,
+    "meter": {
+     "step": 3,
+     "reach": 3,
+     "percent": 60,
+     "outcome": "",
+     "stageName": "Passed the House",
+     "duration": 0.38,
+     "stations": [
+      {
+       "state": "done",
+       "final": false,
+       "label": "Introduced",
+       "labelDone": true,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "Introduced: By Rep. Jeff Hurd (R-CO), Nov 4, 2025.",
+       "at": 0,
+       "tip": [
+        [
+         {
+          "text": "By Rep. ",
+          "party": null,
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": "Jeff Hurd",
+          "party": "r",
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": " (R-CO), Nov 4, 2025.",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "done",
+       "final": false,
+       "label": "Committee",
+       "labelDone": true,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "Committee: Committee reported by unanimous consent, Apr 21",
+       "at": 0.333,
+       "tip": [
+        [
+         {
+          "text": "Committee reported by unanimous consent, Apr 21",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "done",
+       "final": false,
+       "label": "House",
+       "labelDone": true,
+       "labelCurrent": true,
+       "hasTip": true,
+       "a11y": "House: House passed by voice vote, Jun 2",
+       "at": 0.667,
+       "tip": [
+        [
+         {
+          "text": "House",
+          "party": "r",
+          "bold": true,
+          "live": false
+         },
+         {
+          "text": " passed by voice vote, Jun 2",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "wait",
+       "final": false,
+       "label": "Senate",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "Senate",
+       "at": 1,
+       "tip": null
+      },
+      {
+       "state": "pending",
+       "final": false,
+       "label": "President",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "President",
+       "at": 1.333,
+       "tip": null
+      }
+     ],
+     "popup": null
+    }
+   },
+   "latest": {
+    "date": "Dec 18, 2026",
+    "runs": [
+     {
+      "text": "Presented to the President.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2754/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Sep 30, 2026",
+     "runs": [
+      {
+       "text": "Senate passed the bill with an amendment by unanimous consent.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2754/all-actions"
+     }
+    },
+    {
+     "date": "Jul 16, 2026",
+     "runs": [
+      {
+       "text": "Committee voted to report the bill.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2754/all-actions"
+     }
+    },
+    {
+     "date": "Sep 10, 2025",
+     "runs": [
+      {
+       "text": "Introduced in the Senate by Sen. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "Michael Bennet",
+       "party": "d",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (D-CO).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2754/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hr2625",
+   "header": {
+    "number": "H.R. 2625",
+    "originLabel": "House bill",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625",
+    "title": "Veterans Employment Readiness Yield Act of 2025",
+    "summary": [
+     {
+      "text": "Replaces the term \"employment handicap\" with \"employment barrier\" in the VA's Veteran Readiness and Employment program. Sponsored by Rep. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "Donald Davis",
+      "party": "d",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (D-NC).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 4,
+    "reach": 4,
+    "percent": 80,
+    "outcome": "",
+    "stageName": "Vetoed by the President",
+    "duration": 0.5,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Rep. Donald Davis (D-NC), Apr 3, 2025.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Rep. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "Donald Davis",
+         "party": "d",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (D-NC), Apr 3, 2025.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Committee: Committee reported by voice vote, May 6, 2025",
+      "at": 0.25,
+      "tip": [
+       [
+        {
+         "text": "Committee reported by voice vote, May 6, 2025",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "House",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "House: House passed by voice vote, Jul 21, 2025",
+      "at": 0.5,
+      "tip": [
+       [
+        {
+         "text": "House",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " passed by voice vote, Jul 21, 2025",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Senate",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "Senate: Senate passed by unanimous consent, Dec 17",
+      "at": 0.75,
+      "tip": [
+       [
+        {
+         "text": "Senate",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " passed by unanimous consent, Dec 17",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "stop",
+      "final": false,
+      "label": "President",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "President: President vetoed, Dec 19",
+      "at": 1,
+      "tip": [
+       [
+        {
+         "text": "President",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " vetoed, Dec 19",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     }
+    ],
+    "popup": null
+   },
+   "twin": null,
+   "latest": {
+    "date": "Dec 17, 2026",
+    "runs": [
+     {
+      "text": "Senate passed the bill without amendment by unanimous consent.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Dec 17, 2026",
+     "runs": [
+      {
+       "text": "Discharged from the Committee on Veterans' Affairs.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625/all-actions"
+     }
+    },
+    {
+     "date": "Jul 21, 2025",
+     "runs": [
+      {
+       "text": "House passed the bill by voice vote.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625/all-actions"
+     }
+    },
+    {
+     "date": "Jun 25, 2025",
+     "runs": [
+      {
+       "text": "Reported by the Committee on Veterans' Affairs.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625/all-actions"
+     }
+    },
+    {
+     "date": "May 6, 2025",
+     "runs": [
+      {
+       "text": "Committee voted to report the bill by voice vote.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625/all-actions"
+     }
+    },
+    {
+     "date": "Apr 3, 2025",
+     "runs": [
+      {
+       "text": "Introduced in the House by Rep. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "Donald Davis",
+       "party": "d",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (D-NC).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2437",
+   "header": {
+    "number": "S. 2437",
+    "originLabel": "Senate bill",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2437",
+    "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026",
+    "summary": [
+     {
+      "text": "This bill reauthorizes through FY2031 and modifies the Snow Water Supply Forecasting Program of the Bureau of Reclamation. Under the existing program, Reclamation implements activities to improve snowpack measurements used for water supply forecasts in certain western states. Sponsored by Sen. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "John Hickenlooper",
+      "party": "d",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (D-CO).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 4,
+    "reach": 4,
+    "percent": 80,
+    "outcome": "bad",
+    "stageName": "Vetoed by the President",
+    "duration": 0.5,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Sen. John Hickenlooper (D-CO), Jul 24, 2025.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Sen. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "John Hickenlooper",
+         "party": "d",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (D-CO), Jul 24, 2025.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Committee: Committee reported, Jun 10",
+      "at": 0.25,
+      "tip": [
+       [
+        {
+         "text": "Committee reported, Jun 10",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Senate",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Senate: Senate passed by unanimous consent, Sep 30",
+      "at": 0.5,
+      "tip": [
+       [
+        {
+         "text": "Senate",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " passed by unanimous consent, Sep 30",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "House",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "House: Completed",
+      "at": 0.75,
+      "tip": [
+       [
+        {
+         "text": "Completed",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "stopDead",
+      "final": false,
+      "label": "President",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "President: President vetoed, Dec 10",
+      "at": 1,
+      "tip": [
+       [
+        {
+         "text": "President",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " vetoed, Dec 10",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     }
+    ],
+    "popup": null
+   },
+   "twin": {
+    "number": "H.R. 3857",
+    "linked": true,
+    "reached": false,
+    "meter": {
+     "step": 3,
+     "reach": 3,
+     "percent": 60,
+     "outcome": "",
+     "stageName": "Passed the House",
+     "duration": 0.38,
+     "stations": [
+      {
+       "state": "done",
+       "final": false,
+       "label": "Introduced",
+       "labelDone": true,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "Introduced: By Rep. Jeff Hurd (R-CO), Jun 10, 2025.",
+       "at": 0,
+       "tip": [
+        [
+         {
+          "text": "By Rep. ",
+          "party": null,
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": "Jeff Hurd",
+          "party": "r",
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": " (R-CO), Jun 10, 2025.",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "done",
+       "final": false,
+       "label": "Committee",
+       "labelDone": true,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "Committee: Committee reported by unanimous consent, Jul 23, 2025",
+       "at": 0.333,
+       "tip": [
+        [
+         {
+          "text": "Committee reported by unanimous consent, Jul 23, 2025",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "done",
+       "final": false,
+       "label": "House",
+       "labelDone": true,
+       "labelCurrent": true,
+       "hasTip": true,
+       "a11y": "House: House passed by voice vote, Dec 10, 2025",
+       "at": 0.667,
+       "tip": [
+        [
+         {
+          "text": "House",
+          "party": "r",
+          "bold": true,
+          "live": false
+         },
+         {
+          "text": " passed by voice vote, Dec 10, 2025",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "wait",
+       "final": false,
+       "label": "Senate",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "Senate",
+       "at": 1,
+       "tip": null
+      },
+      {
+       "state": "pending",
+       "final": false,
+       "label": "President",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "President",
+       "at": 1.333,
+       "tip": null
+      }
+     ],
+     "popup": null
+    }
+   },
+   "latest": {
+    "date": "Dec 18, 2026",
+    "runs": [
+     {
+      "text": "Presented to the President.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2437/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Sep 30, 2026",
+     "runs": [
+      {
+       "text": "Senate passed the bill with an amendment by unanimous consent.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2437/all-actions"
+     }
+    },
+    {
+     "date": "Jun 10, 2026",
+     "runs": [
+      {
+       "text": "Committee voted to report the bill.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2437/all-actions"
+     }
+    },
+    {
+     "date": "Jul 24, 2025",
+     "runs": [
+      {
+       "text": "Introduced in the Senate by Sen. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "John Hickenlooper",
+       "party": "d",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (D-CO).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2437/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hr9640",
+   "header": {
+    "number": "H.R. 9640",
+    "originLabel": "House bill",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/9640",
+    "title": "Earth MRI Reauthorization Act of 2026",
+    "summary": [
+     {
+      "text": "Renews through fiscal 2031 the USGS program that maps U.S. natural resources, focused on critical minerals such as lithium and titanium. Sponsored by Rep. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "Robert Wittman",
+      "party": "r",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (R-VA).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 3,
+    "reach": 3,
+    "percent": 60,
+    "outcome": "",
+    "stageName": "Passed the House",
+    "duration": 0.38,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Rep. Robert Wittman (R-VA), Jul 9.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Rep. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "Robert Wittman",
+         "party": "r",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (R-VA), Jul 9.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Committee: Committee reported by unanimous consent, Sep 15",
+      "at": 0.333,
+      "tip": [
+       [
+        {
+         "text": "Committee reported by unanimous consent, Sep 15",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "House",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "House: House passed 396-14, Nov 18",
+      "at": 0.667,
+      "tip": [
+       [
+        {
+         "text": "House",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " passed 396-14, Nov 18",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "wait",
+      "final": false,
+      "label": "Senate",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "Senate",
+      "at": 1,
+      "tip": null
+     },
+     {
+      "state": "pending",
+      "final": false,
+      "label": "President",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "President",
+      "at": 1.333,
+      "tip": null
+     }
+    ],
+    "popup": {
+     "station": 3,
+     "runs": [
+      {
+       "text": "Next session Dec 21, 10 AM ET",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ]
+    }
+   },
+   "twin": null,
+   "latest": {
+    "date": "Nov 18, 2026",
+    "runs": [
+     {
+      "text": "House passed the bill with an amendment, 396-14.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/9640/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Oct 29, 2026",
+     "runs": [
+      {
+       "text": "Reported by the Committee on Natural Resources.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9640/all-actions"
+     }
+    },
+    {
+     "date": "Sep 15, 2026",
+     "runs": [
+      {
+       "text": "Committee voted to report the bill by unanimous consent.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9640/all-actions"
+     }
+    },
+    {
+     "date": "Jul 9, 2026",
+     "runs": [
+      {
+       "text": "Introduced in the House by Rep. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "Robert Wittman",
+       "party": "r",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (R-VA).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9640/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hr681",
+   "header": {
+    "number": "H.R. 681",
+    "originLabel": "House bill",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/681",
+    "title": "99-Year Land Leases for Two Massachusetts Wampanoag Tribes",
+    "summary": [
+     {
+      "text": "Lets the Mashpee Wampanoag Tribe and the Wampanoag Tribe of Gay Head (Aquinnah) lease their trust land for up to 99 years. Sponsored by Rep. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "William Keating",
+      "party": "d",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (D-MA).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 3,
+    "reach": 3,
+    "percent": 60,
+    "outcome": "bad",
+    "stageName": "Rejected",
+    "duration": 0.38,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Rep. William Keating (D-MA), Jan 23, 2025.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Rep. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "William Keating",
+         "party": "d",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (D-MA), Jan 23, 2025.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Committee: Committee reported by unanimous consent, Nov 20, 2025",
+      "at": 0.333,
+      "tip": [
+       [
+        {
+         "text": "Committee reported by unanimous consent, Nov 20, 2025",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "House",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "House: House passed by voice vote, Mar 3",
+      "at": 0.667,
+      "tip": [
+       [
+        {
+         "text": "House",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " passed by voice vote, Mar 3",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "stopDead",
+      "final": false,
+      "label": "Senate",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Senate: Senate voted down 48-51, Dec 16",
+      "at": 1,
+      "tip": [
+       [
+        {
+         "text": "Senate",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " voted down 48-51, Dec 16",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "pending",
+      "final": false,
+      "label": "President",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "President",
+      "at": 1.333,
+      "tip": null
+     }
+    ],
+    "popup": null
+   },
+   "twin": null,
+   "latest": {
+    "date": "May 20, 2026",
+    "runs": [
+     {
+      "text": "Committee voted to report the bill.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/681/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Mar 3, 2026",
+     "runs": [
+      {
+       "text": "House passed the bill with an amendment by voice vote.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/681/all-actions"
+     }
+    },
+    {
+     "date": "Jan 14, 2026",
+     "runs": [
+      {
+       "text": "Reported by the Committee on Natural Resources.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/681/all-actions"
+     }
+    },
+    {
+     "date": "Nov 20, 2025",
+     "runs": [
+      {
+       "text": "Committee voted to report the bill by unanimous consent.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/681/all-actions"
+     }
+    },
+    {
+     "date": "Jan 23, 2025",
+     "runs": [
+      {
+       "text": "Introduced in the House by Rep. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "William Keating",
+       "party": "d",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (D-MA).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/681/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hr3857",
+   "header": {
+    "number": "H.R. 3857",
+    "originLabel": "House bill",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/3857",
+    "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026",
+    "summary": [
+     {
+      "text": "This bill reauthorizes through FY2031 and modifies the Snow Water Supply Forecasting Program of the Bureau of Reclamation. Under the existing program, Reclamation implements activities to improve snowpack measurements used for water supply forecasts in certain western states. Sponsored by Rep. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "Jeff Hurd",
+      "party": "r",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (R-CO).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 3,
+    "reach": 3,
+    "percent": 60,
+    "outcome": "",
+    "stageName": "Passed the House",
+    "duration": 0.38,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Rep. Jeff Hurd (R-CO), Jun 10, 2025.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Rep. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "Jeff Hurd",
+         "party": "r",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (R-CO), Jun 10, 2025.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Committee: Committee reported by unanimous consent, Jul 23, 2025",
+      "at": 0.333,
+      "tip": [
+       [
+        {
+         "text": "Committee reported by unanimous consent, Jul 23, 2025",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "House",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "House: House passed by voice vote, Dec 10, 2025",
+      "at": 0.667,
+      "tip": [
+       [
+        {
+         "text": "House",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " passed by voice vote, Dec 10, 2025",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "wait",
+      "final": false,
+      "label": "Senate",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "Senate",
+      "at": 1,
+      "tip": null
+     },
+     {
+      "state": "pending",
+      "final": false,
+      "label": "President",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "President",
+      "at": 1.333,
+      "tip": null
+     }
+    ],
+    "popup": {
+     "station": 3,
+     "runs": [
+      {
+       "text": "Next session Dec 21, 10 AM ET",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ]
+    }
+   },
+   "twin": {
+    "number": "S. 2437",
+    "linked": true,
+    "reached": true,
+    "meter": {
+     "step": 4,
+     "reach": 4,
+     "percent": 80,
+     "outcome": "",
+     "stageName": "Cleared for the President",
+     "duration": 0.5,
+     "stations": [
+      {
+       "state": "done",
+       "final": false,
+       "label": "Introduced",
+       "labelDone": true,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "Introduced: By Sen. John Hickenlooper (D-CO), Jul 24, 2025.",
+       "at": 0,
+       "tip": [
+        [
+         {
+          "text": "By Sen. ",
+          "party": null,
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": "John Hickenlooper",
+          "party": "d",
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": " (D-CO), Jul 24, 2025.",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "done",
+       "final": false,
+       "label": "Committee",
+       "labelDone": true,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "Committee: Committee reported, Jun 10",
+       "at": 0.25,
+       "tip": [
+        [
+         {
+          "text": "Committee reported, Jun 10",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "done",
+       "final": false,
+       "label": "Senate",
+       "labelDone": true,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "Senate: Senate passed by unanimous consent, Sep 30",
+       "at": 0.5,
+       "tip": [
+        [
+         {
+          "text": "Senate",
+          "party": "r",
+          "bold": true,
+          "live": false
+         },
+         {
+          "text": " passed by unanimous consent, Sep 30",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "done",
+       "final": false,
+       "label": "House",
+       "labelDone": true,
+       "labelCurrent": true,
+       "hasTip": true,
+       "a11y": "House: Completed",
+       "at": 0.75,
+       "tip": [
+        [
+         {
+          "text": "Completed",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "wait",
+       "final": false,
+       "label": "President",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "President: Presented to the President, Dec 18",
+       "at": 1,
+       "tip": [
+        [
+         {
+          "text": "President",
+          "party": "r",
+          "bold": true,
+          "live": false
+         },
+         {
+          "text": " vetoed, Dec 10",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      }
+     ],
+     "popup": null
+    }
+   },
+   "latest": {
+    "date": "Jun 10, 2026",
+    "runs": [
+     {
+      "text": "Committee voted to report the bill.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/3857/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Dec 10, 2025",
+     "runs": [
+      {
+       "text": "House passed the bill with an amendment by voice vote.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3857/all-actions"
+     }
+    },
+    {
+     "date": "Sep 15, 2025",
+     "runs": [
+      {
+       "text": "Reported by the Committee on Natural Resources.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3857/all-actions"
+     }
+    },
+    {
+     "date": "Jul 23, 2025",
+     "runs": [
+      {
+       "text": "Committee voted to report the bill by unanimous consent.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3857/all-actions"
+     }
+    },
+    {
+     "date": "Jun 10, 2025",
+     "runs": [
+      {
+       "text": "Introduced in the House by Rep. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "Jeff Hurd",
+       "party": "r",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (R-CO).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3857/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4103",
+   "header": {
+    "number": "S. 4103",
+    "originLabel": "Senate bill",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4103",
+    "title": "Save Our Sequoias Act",
+    "summary": [
+     {
+      "text": "Conserves California's giant sequoia trees and gives the Giant Sequoia Lands Coalition legal authority and set duties. Sponsored by Sen. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "Alex Padilla",
+      "party": "d",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (D-CA).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 2,
+    "reach": 2,
+    "percent": 40,
+    "outcome": "",
+    "stageName": "Reported by committee",
+    "duration": 0.25,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Sen. Alex Padilla (D-CA), Mar 16.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Sen. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "Alex Padilla",
+         "party": "d",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (D-CA), Mar 16.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "Committee: Committee reported, Dec 1",
+      "at": 0.5,
+      "tip": [
+       [
+        {
+         "text": "Committee reported, Dec 1",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "wait",
+      "final": false,
+      "label": "Senate",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "Senate",
+      "at": 1,
+      "tip": null
+     },
+     {
+      "state": "pending",
+      "final": false,
+      "label": "House",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "House",
+      "at": 1.5,
+      "tip": null
+     },
+     {
+      "state": "pending",
+      "final": false,
+      "label": "President",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "President",
+      "at": 2,
+      "tip": null
+     }
+    ],
+    "popup": {
+     "station": 2,
+     "runs": [
+      {
+       "text": "Vote scheduled Dec 22, 2:30 PM ET",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ]
+    }
+   },
+   "twin": {
+    "number": "H.R. 2709",
+    "linked": false,
+    "reached": false,
+    "meter": {
+     "step": 4,
+     "reach": 3,
+     "percent": 80,
+     "outcome": "",
+     "stageName": "Cleared for the President",
+     "duration": 0.38,
+     "stations": [
+      {
+       "state": "done",
+       "final": false,
+       "label": "Introduced",
+       "labelDone": true,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "Introduced: By Rep. Vince Fong (R-CA), Apr 8, 2025.",
+       "at": 0,
+       "tip": [
+        [
+         {
+          "text": "By Rep. ",
+          "party": null,
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": "Vince Fong",
+          "party": "r",
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": " (R-CA), Apr 8, 2025.",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "done",
+       "final": false,
+       "label": "Committee",
+       "labelDone": true,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "Committee: Committee reported by unanimous consent, Mar 5",
+       "at": 0.333,
+       "tip": [
+        [
+         {
+          "text": "Committee reported by unanimous consent, Mar 5",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "done",
+       "final": false,
+       "label": "House",
+       "labelDone": true,
+       "labelCurrent": false,
+       "hasTip": true,
+       "a11y": "House: House passed by voice vote, Mar 16",
+       "at": 0.667,
+       "tip": [
+        [
+         {
+          "text": "House",
+          "party": "r",
+          "bold": true,
+          "live": false
+         },
+         {
+          "text": " passed by voice vote, Mar 16",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "done",
+       "final": false,
+       "label": "Senate",
+       "labelDone": true,
+       "labelCurrent": true,
+       "hasTip": true,
+       "a11y": "Senate: Senate passed by voice vote, Dec 16",
+       "at": 1,
+       "tip": [
+        [
+         {
+          "text": "Senate",
+          "party": "r",
+          "bold": true,
+          "live": false
+         },
+         {
+          "text": " passed by voice vote, Dec 16",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "wait",
+       "final": false,
+       "label": "President",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "President",
+       "at": 1.333,
+       "tip": null
+      }
+     ],
+     "popup": null
+    }
+   },
+   "latest": {
+    "date": "Dec 1, 2026",
+    "runs": [
+     {
+      "text": "Committee voted to report the bill.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4103/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Mar 16, 2026",
+     "runs": [
+      {
+       "text": "Introduced in the Senate by Sen. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "Alex Padilla",
+       "party": "d",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (D-CA).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4103/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hr9624",
+   "header": {
+    "number": "H.R. 9624",
+    "originLabel": "House bill",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/9624",
+    "title": "Intelligence Authorization Act for Fiscal Year 2027",
+    "summary": [
+     {
+      "text": "Sets funding and policy for U.S. intelligence agencies for fiscal year 2027. Sponsored by Rep. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "Eric Crawford",
+      "party": "r",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (R-AR).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 2,
+    "reach": 2,
+    "percent": 40,
+    "outcome": "",
+    "stageName": "Reported by committee",
+    "duration": 0.25,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Rep. Eric Crawford (R-AR), Jul 9.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Rep. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "Eric Crawford",
+         "party": "r",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (R-AR), Jul 9.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "Committee: Committee reported by voice vote, Jul 20",
+      "at": 0.5,
+      "tip": [
+       [
+        {
+         "text": "Committee reported by voice vote, Jul 20",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "wait",
+      "final": false,
+      "label": "House",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "House",
+      "at": 1,
+      "tip": null
+     },
+     {
+      "state": "pending",
+      "final": false,
+      "label": "Senate",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "Senate",
+      "at": 1.5,
+      "tip": null
+     },
+     {
+      "state": "pending",
+      "final": false,
+      "label": "President",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "President",
+      "at": 2,
+      "tip": null
+     }
+    ],
+    "popup": {
+     "station": 2,
+     "runs": [
+      {
+       "text": "In session",
+       "party": null,
+       "bold": true,
+       "live": true
+      }
+     ]
+    }
+   },
+   "twin": null,
+   "latest": {
+    "date": "Nov 18, 2026",
+    "runs": [
+     {
+      "text": "Reported by the Committee on Intelligence.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/9624/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Jul 20, 2026",
+     "runs": [
+      {
+       "text": "Committee voted to report the bill by voice vote.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9624/all-actions"
+     }
+    },
+    {
+     "date": "Jul 9, 2026",
+     "runs": [
+      {
+       "text": "Introduced in the House by Rep. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "Eric Crawford",
+       "party": "r",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (R-AR).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9624/all-actions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sjres49",
+   "header": {
+    "number": "S.J.Res. 49",
+    "originLabel": "Senate bill",
+    "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49",
+    "title": "A joint resolution terminating the national emergency declared to impose global tariffs.",
+    "summary": [
+     {
+      "text": "This joint resolution terminates the national emergency declared by President Donald J. Trump on April 2, 2025, which imposed a 10% tariff on most imports to the United States and additional duties on specified trading partners. Sponsored by Sen. ",
+      "party": null,
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": "Ron Wyden",
+      "party": "d",
+      "bold": false,
+      "live": false
+     },
+     {
+      "text": " (D-OR).",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ]
+   },
+   "meter": {
+    "step": 2,
+    "reach": 2,
+    "percent": 40,
+    "outcome": "bad",
+    "stageName": "Rejected",
+    "duration": 0.25,
+    "stations": [
+     {
+      "state": "done",
+      "final": false,
+      "label": "Introduced",
+      "labelDone": true,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Introduced: By Sen. Ron Wyden (D-OR), Apr 10, 2025.",
+      "at": 0,
+      "tip": [
+       [
+        {
+         "text": "By Sen. ",
+         "party": null,
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": "Ron Wyden",
+         "party": "d",
+         "bold": false,
+         "live": false
+        },
+        {
+         "text": " (D-OR), Apr 10, 2025.",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "done",
+      "final": false,
+      "label": "Committee",
+      "labelDone": true,
+      "labelCurrent": true,
+      "hasTip": true,
+      "a11y": "Committee: Discharged from the Committee on Finance, Apr 30, 2025",
+      "at": 0.5,
+      "tip": [
+       [
+        {
+         "text": "Discharged from the Committee on Finance, Apr 30, 2025",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "stopDead",
+      "final": false,
+      "label": "Senate",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": true,
+      "a11y": "Senate: Senate voted down 49-49, Apr 30, 2025",
+      "at": 1,
+      "tip": [
+       [
+        {
+         "text": "Senate",
+         "party": "r",
+         "bold": true,
+         "live": false
+        },
+        {
+         "text": " voted down 49-49, Apr 30, 2025",
+         "party": null,
+         "bold": false,
+         "live": false
+        }
+       ]
+      ]
+     },
+     {
+      "state": "pending",
+      "final": false,
+      "label": "House",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "House",
+      "at": 1.5,
+      "tip": null
+     },
+     {
+      "state": "pending",
+      "final": false,
+      "label": "President",
+      "labelDone": false,
+      "labelCurrent": false,
+      "hasTip": false,
+      "a11y": "President",
+      "at": 2,
+      "tip": null
+     }
+    ],
+    "popup": null
+   },
+   "twin": {
+    "number": "H.J.Res. 150",
+    "linked": false,
+    "reached": false,
+    "meter": {
+     "step": 1,
+     "reach": 1,
+     "percent": 20,
+     "outcome": "",
+     "stageName": "Introduced",
+     "duration": 0.2,
+     "stations": [
+      {
+       "state": "done",
+       "final": false,
+       "label": "Introduced",
+       "labelDone": true,
+       "labelCurrent": true,
+       "hasTip": true,
+       "a11y": "Introduced: By Rep. Gregory Meeks (D-NY), Feb 17.",
+       "at": 0,
+       "tip": [
+        [
+         {
+          "text": "By Rep. ",
+          "party": null,
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": "Gregory Meeks",
+          "party": "d",
+          "bold": false,
+          "live": false
+         },
+         {
+          "text": " (D-NY), Feb 17.",
+          "party": null,
+          "bold": false,
+          "live": false
+         }
+        ]
+       ]
+      },
+      {
+       "state": "wait",
+       "final": false,
+       "label": "Committee",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "Committee",
+       "at": 1,
+       "tip": null
+      },
+      {
+       "state": "pending",
+       "final": false,
+       "label": "House",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "House",
+       "at": 2,
+       "tip": null
+      },
+      {
+       "state": "pending",
+       "final": false,
+       "label": "Senate",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "Senate",
+       "at": 3,
+       "tip": null
+      },
+      {
+       "state": "pending",
+       "final": false,
+       "label": "President",
+       "labelDone": false,
+       "labelCurrent": false,
+       "hasTip": false,
+       "a11y": "President",
+       "at": 4,
+       "tip": null
+      }
+     ],
+     "popup": null
+    }
+   },
+   "latest": {
+    "date": "Apr 30, 2025",
+    "runs": [
+     {
+      "text": "Senate voted the bill down, 49-49.",
+      "party": null,
+      "bold": false,
+      "live": false
+     }
+    ],
+    "source": {
+     "label": "Congress.gov",
+     "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/all-actions"
+    }
+   },
+   "history": [
+    {
+     "date": "Apr 30, 2025",
+     "runs": [
+      {
+       "text": "Discharged from the Committee on Finance.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/all-actions"
+     }
+    },
+    {
+     "date": "Apr 10, 2025",
+     "runs": [
+      {
+       "text": "Introduced in the Senate by Sen. ",
+       "party": null,
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": "Ron Wyden",
+       "party": "d",
+       "bold": false,
+       "live": false
+      },
+      {
+       "text": " (D-OR).",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/all-actions"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -30,7 +30,7 @@
   const TRACKED = new Set(BILLS.map((b) => b.id));  // bills that have a card of their own
   /* A bill's companion is drawn like a bill, so its tooltips need to find it by id. A twin that is also
      tracked keeps its own, fuller record. */
-  BILLS.forEach((b) => { if (b.twin && !BY_ID.has(b.twin.id)) { prep(b.twin); BY_ID.set(b.twin.id, b.twin); } });
+  BILLS.forEach((b) => { if (b.twin) { prep(b.twin); if (!BY_ID.has(b.twin.id)) BY_ID.set(b.twin.id, b.twin); } });  // its line needs its progress even when it is tracked
 
   /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
      appears. Only the name is colored, never the "Rep." or "Sen." title. */
@@ -187,6 +187,30 @@
     }
     el.style.width = hi + "px";
   }
+  /* A popup is centred over its station, so near the edge of a narrow screen it can stick out of the card. Slide it
+     back inside, keeping it as close to its station as it can be. All positions are read before any popup moves,
+     so the page is laid out once, not once per popup. */
+  function keepInside(pops) {
+    pops.forEach((pop) => { pop.style.marginLeft = ""; });
+    const shifts = pops.map((pop) => {
+      const r = pop.getBoundingClientRect(), box = pop.closest(".card").getBoundingClientRect();
+      return r.right > box.right ? box.right - r.right : r.left < box.left ? box.left - r.left : 0;
+    });
+    pops.forEach((pop, i) => { if (shifts[i]) pop.style.marginLeft = shifts[i] + "px"; });
+  }
+  /* Every keystroke in the search box redraws the list, and fitting a popup takes several layouts. Its width depends
+     only on its text and the font (and on a very narrow window), so each text is fitted once and the width reused.
+     Forgotten when the font loads or the window is resized. */
+  const popWidths = new Map();
+  function fitPops() {
+    const pops = [...document.querySelectorAll(".pop")];
+    pops.forEach((pop) => {
+      const known = popWidths.get(pop.innerHTML);
+      if (known) pop.style.width = known;
+      else { fit(pop); popWidths.set(pop.innerHTML, pop.style.width); }
+    });
+    keepInside(pops);
+  }
 
   const srcLink = (e) => e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "";
 
@@ -303,8 +327,10 @@
   function readParams() {
     const p = new URLSearchParams(location.search);
     if (p.has("q")) $("q").value = p.get("q");
-    if (p.has("chamber")) $("chamber").value = p.get("chamber");
-    if (p.has("sort")) $("sort").value = p.get("sort");
+    /* A value that is not one of the options (a mistyped or old link) is ignored, not shown as a blank box */
+    const pick = (id) => { const v = p.get(id); if ([...$(id).options].some((o) => o.value === v)) $(id).value = v; };
+    pick("chamber");
+    pick("sort");
   }
   function writeParams() {
     const p = new URLSearchParams();
@@ -330,7 +356,7 @@
       pctOf(b) - pctOf(a));
     if (lineObserver) lineObserver.disconnect();
     $("list").innerHTML = rows.length ? rows.map(card).join("") : '<li class="empty">No bills match that search.</li>';
-    document.querySelectorAll(".pop").forEach(fit);
+    fitPops();
     alignTwinHeads();
     watchLines($("list"));
   }
@@ -441,11 +467,11 @@
     fitPill($("q"), $("q").placeholder, 24);
     fitPill($("sort"), $("sort").selectedOptions[0].text, 8);  // the option shown, not the longest one
   };
-  const relayout = () => { alignTwinHeads(); document.querySelectorAll(".twin:not([hidden])").forEach(layoutTwin); };
-  const refit = () => { document.querySelectorAll(".pop").forEach(fit); relayout(); fitPills(); };  // text widths change once the web font loads
+  const relayout = () => { alignTwinHeads(); document.querySelectorAll(".twin:not([hidden])").forEach(layoutTwin); keepInside([...document.querySelectorAll(".pop")]); };
+  const refit = () => { popWidths.clear(); fitPops(); relayout(); fitPills(); };  // text widths change once the web font loads
   fitPills();
   let frame = 0;
-  window.addEventListener("resize", () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(relayout); });  // once per frame
+  window.addEventListener("resize", () => { popWidths.clear(); cancelAnimationFrame(frame); frame = requestAnimationFrame(relayout); });  // once per frame
   $("sort").addEventListener("change", fitPills);
   if (document.fonts) { document.fonts.ready.then(refit); document.fonts.addEventListener("loadingdone", refit); }
   readParams();

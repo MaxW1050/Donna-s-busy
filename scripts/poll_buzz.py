@@ -29,11 +29,13 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from update_bills import TYPES  # noqa: E402
+from update_bills import TYPES, sitting  # noqa: E402
 from poll_live import label_re  # noqa: E402
+from datafiles import mirror_json, read_js  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
@@ -48,6 +50,11 @@ WINDOW = "7d"
 FEED_NAMESPACES = ("", "http://www.w3.org/2005/Atom", "http://purl.org/rss/1.0/")  # RSS 2.0, Atom, RSS 1.0
 FEED_DAYS = 7  # headlines older than this are ignored and dropped from the library
 MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title or alias match
+
+
+def today_eastern():
+    """Today in Washington, so a Congress ends at the same moment for this poller as for the live one."""
+    return datetime.now(ZoneInfo("America/New_York")).date()
 
 
 class FeedError(Exception):
@@ -140,22 +147,9 @@ def build_matchers(bills):
     return [(b, [n.lower() for n in names(b)], label_re(label(b)) if b["number"] >= MIN_NUMBER else None) for b in bills]
 
 
-def count(articles, b):
-    seen = set()
-    lowered = [n.lower() for n in names(b)]
-    for a in articles:
-        t = re.sub(r"\s+", " ", a.get("title", "")).strip()
-        if t and matches(t, b, lowered):
-            seen.add(re.sub(r"\W+", "", t.lower()))
-    return len(seen)
-
-
 def read_buzz():
     """The payload currently in data/buzz.js, or {} if it is missing or unreadable."""
-    try:
-        return json.loads(OUT.read_text()[len(PREFIX):].rsplit(";", 1)[0])
-    except (OSError, ValueError):
-        return {}
+    return read_js(OUT, PREFIX) or {}
 
 
 def hits_from(items, feed_name, bills, matchers=None):
@@ -216,6 +210,12 @@ def read_library():
 
 
 def main(argv):
+    code = run(argv)
+    mirror_json(OUT, PREFIX)  # the app's JSON copy, caught up even when nothing changed
+    return code
+
+
+def run(argv):
     offline = argv[argv.index("--offline") + 1] if "--offline" in argv else None
     try:
         feeds = json.loads(FEEDS.read_text())["feeds"]
@@ -223,9 +223,9 @@ def main(argv):
         print("Cannot read the feeds list %s: %s" % (FEEDS, e))
         return 1
     bills = json.loads(WATCHLIST.read_text())["bills"]
-    today = date.today()
+    today = today_eastern()
     library = read_library()
-    matchers = build_matchers(bills)
+    matchers = build_matchers(sitting(bills, today))  # a bill whose Congress ended collects no new headlines
     new_hits, readable = [], 0
     for i, feed in enumerate(feeds):
         if i and not offline:
