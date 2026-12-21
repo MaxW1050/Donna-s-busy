@@ -33,7 +33,6 @@ struct ProgressLineView: View {
     /// Room above the line for the popup, as the site leaves; grows with the text size.
     @ScaledMetric(relativeTo: .footnote) private var roomWithPopup: CGFloat = 56
     @ScaledMetric(relativeTo: .footnote) private var roomWithoutPopup: CGFloat = 22
-    @ScaledMetric(relativeTo: .footnote) private var roomWithPopupCompanion: CGFloat = 40
 
     private var isShowingTooltip: Bool {
         activeStation != nil && tip != nil
@@ -62,8 +61,8 @@ struct ProgressLineView: View {
     }
 
     private var topSpace: CGFloat {
-        if isCompanion { return meter.popup == nil ? 4 : roomWithPopupCompanion }
-        return meter.popup == nil ? roomWithoutPopup : roomWithPopup
+        if meter.popup != nil { return roomWithPopup }
+        return isCompanion ? 4 : roomWithoutPopup
     }
 
     var body: some View {

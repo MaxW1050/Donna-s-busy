@@ -141,7 +141,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .meter.gone { --tone: var(--gone); }
 .meter.gone .track::before { right: calc(100% - var(--stop)); }  /* the grey track ends at the dashed stop */
 .node.gone-stop { background: var(--bg); border: 2px dashed var(--muted); }  /* the first station it never reached; nothing is drawn after it */
-.twin .meter:has(.pop) { margin-top: 40px; }
+.twin .meter:has(.pop) { margin-top: 56px; }  /* the same room for the popup as a bill's own line, so it clears the companion's name row */
 .meter.play.ok, .meter.play.bad { animation: tone .9s cubic-bezier(.35,0,.25,1) var(--shift) backwards; }
 .meter.play.ok .fill, .meter.play.bad .fill { animation: grow var(--dur) linear backwards, swell .9s ease-in-out var(--shift); }
 @keyframes tone { from { --tone: var(--law); } }
