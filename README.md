@@ -8,6 +8,8 @@ A progress line for every bill in the 119th U.S. Congress, from introduction to 
 
 ### [Open the live site →](https://maxw1050.github.io/Donna-s-busy/)
 
+[What you get](#what-you-get) · [Colors](#what-the-colors-mean) · [iPhone app](ios/README.md) · [For maintainers](#for-maintainers)
+
 </div>
 
 ---
