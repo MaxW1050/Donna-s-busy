@@ -256,4 +256,16 @@ final class RulesTests: XCTestCase {
         XCTAssertFalse(r.isSuperseded(bill))
         XCTAssertTrue(r.meter(twin, withPopup: true, isCompanion: true).joinsPartner)
     }
+
+    func testTheLinesJoinOnlyWhileBothBillsAreActive() {
+        for (rejected, vetoed) in [(true, false), (false, true)] {
+            let deadTwin = Bill(id: "s2", number: "S. 2", origin: "senate", title: "A bill", stage: "committee", vetoed: vetoed, rejected: rejected)
+            let bill = waiting { $0.twin = deadTwin }
+            XCTAssertFalse(rules(bill).joinsPartner(deadTwin), "a dead twin does not join")
+
+            let liveTwin = Bill(id: "s2", number: "S. 2", origin: "senate", title: "A bill", stage: "committee")
+            let deadBill = waiting { $0.twin = liveTwin; $0.vetoed = vetoed; $0.rejected = rejected }
+            XCTAssertFalse(rules(deadBill).joinsPartner(liveTwin), "a dead bill's partner does not join it")
+        }
+    }
 }

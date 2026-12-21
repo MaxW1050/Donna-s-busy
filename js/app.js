@@ -44,6 +44,8 @@
     const p = PARTNER.get(b.id);
     return !!p && (p.stage === "law" || !!p.presented) && b.stage !== "law" && !b.presented && !b.rejected && !b.vetoed;
   };
+  /* Active: still in play. Not signed, not voted down, not vetoed, and not grey. */
+  const active = (b) => b.stage !== "law" && !b.rejected && !b.vetoed && !gone(b);
   const supersededText = (b) => {  // tipView shortens it like any tooltip
     const p = PARTNER.get(b.id);
     return "Superseded.\n" + p.number + (p.stage === "law" ? " became law, " : " was presented to the President, ") + fmt(p.updated);
@@ -238,10 +240,10 @@
     const N = STAGES.length;
     const step = stepOf(b);
     const isGone = gone(b);
-    /* A partner's line joins its bill's President station with a rising line. It does not when either line is grey:
-       then nothing joins, and the partner's line keeps its own President station. */
+    /* A partner's line joins its bill's President station with a rising line, but only while both bills are active.
+       Otherwise nothing joins, and the partner's line keeps its own President station. */
     const partner = isTwin && PARTNER.get(b.id);
-    const joined = isTwin && !isGone && !(partner && gone(partner));
+    const joined = isTwin && active(b) && !!partner && active(partner);
     const shown = STAGES.slice(0, (isGone ? step : N - 1) + 1);  // the stations drawn: a superseded line ends at its dashed stop
     /* The popup over the station a bill waits on shows on the bill's own line and on its partner's line, but not on a
        superseded line, and not over the President station of a joined partner line, where the joining line rises. */

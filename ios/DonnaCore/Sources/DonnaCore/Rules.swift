@@ -41,8 +41,8 @@ public struct MeterModel: Equatable, Sendable {
     public var gone: Bool
     /// The last station drawn. Always the President station, except on a superseded line, which ends at its dashed stop.
     public var lastStation: Int
-    /// A partner's line whose President station is replaced by the line that joins it to its bill's. False when either
-    /// line is grey: then nothing joins, and the partner's line keeps its own President station.
+    /// A partner's line whose President station is replaced by the line that joins it to its bill's. True only while
+    /// both bills are active: otherwise nothing joins, and the partner's line keeps its own President station.
     public var joinsPartner: Bool
 
     /// The stations the line actually draws (`stations` always holds all five).
@@ -165,12 +165,16 @@ public struct Rules: Sendable {
     }
 
     /// The dashed stop's tooltip; `tipView` shortens it like any other (this year's date loses its year).
-    /// Whether a partner's line is joined to its bill's President station by a rising line: not when either line is grey,
-    /// since then nothing joins and the partner's line keeps its own President station.
+    /// Still in play: not signed, not voted down, not vetoed, and not grey.
+    private func isActive(_ bill: Bill) -> Bool {
+        bill.stage != "law" && bill.rejected != true && bill.vetoed != true && !isSuperseded(bill)
+    }
+
+    /// Whether a partner's line is joined to its bill's President station by a rising line: only while both bills are
+    /// active. Otherwise nothing joins, and the partner's line keeps its own President station.
     public func joinsPartner(_ twin: Bill) -> Bool {
-        if isSuperseded(twin) { return false }
-        if let partner = partners[twin.id], isSuperseded(partner) { return false }
-        return true
+        guard let partner = partners[twin.id] else { return false }
+        return isActive(twin) && isActive(partner)
     }
 
     private func supersededText(_ bill: Bill) -> String {

@@ -120,7 +120,7 @@ When a bill's partner has been presented to the President or has become law, the
 
 Grey means only that, taken from the partner's record (`presented`, or `laws` in Congress.gov). A bill that is itself on the President's desk is never grey, and nothing in the data says a chamber has quietly given up on a bill, so that is never guessed. A bill that was voted down is red, as before.
 
-Either bill of a pair is treated the same way: there is no "main" bill. A partner's line that is not grey shows the same "Next session" popup as a bill's own line, over the station it waits on. When neither line is grey, the partner's line joins its bill's President station with a rising line, as before; when one is grey nothing joins, and the partner's line keeps its own President station.
+Either bill of a pair is treated the same way: there is no "main" bill. A partner's line that is not grey shows the same "Next session" popup as a bill's own line, over the station it waits on. The partner's line joins its bill's President station with a rising line only while both bills are active (not signed, voted down, vetoed or grey); otherwise nothing joins, and the partner's line keeps its own President station.
 
 No bill text is stored. `data/twins.json` keeps only each pair's score and the bills that have become law. A bill that became law keeps the companion it had and is no longer looked up. A score under 95% is trusted for a day and then checked again. A run makes at most 5 new text comparisons, so many new pairs are worked through over several runs. A vetoed bill keeps updating, since Congress can still override the veto.
 
