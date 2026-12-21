@@ -4,6 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A static tracker for 119th Congress bills (GitHub Pages) plus a native iPhone app that shows the same data. `README.md` explains the user-facing behavior (colors, companions, superseded bills, how a step is decided); read it before changing display or status rules.
 
+**Stack:** plain HTML, CSS and JavaScript (no framework or build), Python 3 standard library for the data scripts, SwiftUI for the iPhone app.
+
+**Design system:** dark theme, Figtree font. Every color is a CSS variable in `:root` at the top of `css/styles.css` (`--law` purple for progress, `--ok` green for law, `--bad` red for a final no, `--session` orange for "In session", `--gone` grey for superseded). Use these variables, not new hex values, and keep the iOS `Theme.swift` colors matching them.
+
 ## Commands
 
 ```bash
