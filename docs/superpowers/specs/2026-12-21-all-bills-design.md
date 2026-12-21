@@ -27,7 +27,6 @@ Today the tracker shows only the hand-picked bills in `data/watchlist.json`. Peo
 | Requests to download the whole list | 85 (250 per request) |
 | Bills whose latest action is not a referral ("moving", rough count) | about 3,500 |
 | Bills updated in the previous 7 days | 2,172 |
-| Repository growth, simulated: 180 list updates of 60 changed bills | about 2.8 MB |
 
 ## Approaches
 
@@ -42,21 +41,25 @@ Today the tracker shows only the hand-picked bills in `data/watchlist.json`. Peo
 | File | Holds | Loaded | Written |
 |---|---|---|---|
 | `data/bills.js` / `.json` (exists) | Watchlist bills, full detail | On open | Every 30 minutes, unchanged |
-| `data/index.js` / `.json` (new) | Every bill: type, number, title, latest action and date, stage | After the first screen is drawn | Every 4 hours |
+| `index.json` on the `bill-index` branch (new) | Every bill: type, number, title, latest action and date, stage | After the first screen is drawn | Every 4 hours |
 | `data/detail/<type><number>.js` / `.json` (new) | One moving bill, same shape as an entry in `bills` | When that bill is opened | When the bill has changed |
 
-- The index is **one file, replaced whole**, one bill per line in a fixed order. Splitting it is not needed: Git
-  stores the small differences between versions, as the simulation shows.
-- `.js` copies are needed so the page still works when opened from disk (`scripts/datafiles.py` convention).
-- A file is committed only when its contents change.
+- The index is **one file, replaced whole**. It lives on its own branch, `bill-index`, which holds a single commit
+  that each update overwrites. `main` is not touched and no history builds up.
+- The website and the iPhone app read it from GitHub's raw file address, which allows requests from any page
+  (including one opened from disk) and sends it compressed. It can lag an update by 5 minutes.
+- That address is set in one place in each app, so the list can later move to a database or other storage
+  without changing how search works.
+- Detail files stay in `data/detail/` on `main`, with `.js` and `.json` copies, committed only when changed.
 
 ## Updating
 
-A new script, `scripts/update_index.py`, and a workflow that runs it every 4 hours.
+A new script, `scripts/update_index.py`, and a workflow that runs it every 4 hours: read the current list from
+`bill-index`, apply what changed, and replace it.
 
 - Normal run: ask Congress.gov only for bills updated since the last successful run, with a one-day overlap.
 - Once a week: download the whole list again, to repair anything missed.
-- A failed run keeps the previous files.
+- A failed run keeps the previous list.
 - Detail files are built with the existing `build_bill` / `analyze` code, about 3 requests per bill. At most 500
   bills per run, so the first backfill of about 3,500 takes about 8 runs and stays under 5,000 requests an hour.
 
