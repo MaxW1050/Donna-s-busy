@@ -2,6 +2,8 @@
 //
 //   node ios/tools/make_golden.mjs            # render the page from the test fixtures, write golden.json
 //   node ios/tools/make_golden.mjs --refresh  # first copy data/*.json into the fixtures
+//   node ios/tools/make_golden.mjs --set edge # Fixtures/edge/*.json (rarer states: vetoes, rejected, a scheduled
+//                                             # vote, a chamber in session) -> Fixtures/golden-edge.json
 //
 // The page is rendered from a temporary copy of the site whose data files are rebuilt from the fixture JSON, with the
 // clock fixed (NOW) in Eastern time, so the result never depends on when it runs. Output: Fixtures/golden.json.
@@ -15,7 +17,10 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const FIX = join(ROOT, "ios", "DonnaCore", "Tests", "DonnaCoreTests", "Fixtures");
+const FIXTURES = join(ROOT, "ios", "DonnaCore", "Tests", "DonnaCoreTests", "Fixtures");
+const SET = process.argv.includes("--set") ? process.argv[process.argv.indexOf("--set") + 1] : "";
+const FIX = SET ? join(FIXTURES, SET) : FIXTURES;
+const OUT = join(FIXTURES, SET ? `golden-${SET}.json` : "golden.json");
 const NOW = "2026-12-20T20:00:00Z";
 const FILES = { bills: "window.TRACKER = ", live: "window.LIVE = ", buzz: "window.BUZZ = " };
 const SEARCHES = [
@@ -23,7 +28,7 @@ const SEARCHES = [
   { q: "SEQUOIA", chamber: "all" }, { q: "", chamber: "senate" }, { q: "act", chamber: "house" }, { q: "zzz", chamber: "all" },
 ];
 
-if (process.argv.includes("--refresh")) {
+if (process.argv.includes("--refresh") && !SET) {
   for (const name of Object.keys(FILES)) cpSync(join(ROOT, "data", name + ".json"), join(FIX, name + ".json"));
 }
 
@@ -179,5 +184,5 @@ const golden = await page.evaluate(({ NOW, SEARCHES }) => {
 await browser.close();
 rmSync(site, { recursive: true, force: true });
 if (errors.length) { console.error("The page raised errors:\n" + errors.join("\n")); process.exit(1); }
-writeFileSync(join(FIX, "golden.json"), JSON.stringify(golden, null, 1) + "\n");
-console.log(`Wrote golden.json: ${golden.bills.length} bills, ${golden.bills.filter((b) => b.twin).length} companions.`);
+writeFileSync(OUT, JSON.stringify(golden, null, 1) + "\n");
+console.log(`Wrote ${OUT.split("/").pop()}: ${golden.bills.length} bills, ${golden.bills.filter((b) => b.twin).length} companions.`);
