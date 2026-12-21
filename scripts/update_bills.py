@@ -17,6 +17,7 @@ Usage:
   python3 scripts/update_bills.py --offline DIR   # read saved responses from DIR
 """
 import html
+import http.client
 import json
 import os
 import re
@@ -82,9 +83,20 @@ def fetch(path, **params):
     # Congress.gov caches each exact URL, and a repeated URL can keep serving an old copy for hours (seen:
     # 50 actions while a differently spelled request returned 55). An unused "cb" value that changes every
     # 15 minutes makes each run ask for a fresh copy.
-    url = f"{API}/{path}?" + urllib.parse.urlencode({"format": "json", **params, "cb": int(time.time() // 900)})
-    req = urllib.request.Request(url, headers={"X-Api-Key": key, "User-Agent": "bill-tracker-updater"})
-    return json.loads(_open(req))
+    seen = (path, tuple(sorted(params.items())))
+    if seen not in _FETCHED:  # a run asks for some addresses twice (a bill's details, for its companion search too)
+        url = f"{API}/{path}?" + urllib.parse.urlencode({"format": "json", **params, "cb": int(time.time() // 900)})
+        req = urllib.request.Request(url, headers={"X-Api-Key": key, "User-Agent": "bill-tracker-updater"})
+        _FETCHED[seen] = _open(req)
+    return json.loads(_FETCHED[seen])  # parsed afresh, so no caller sees another's changes
+
+
+_FETCHED = {}  # API responses already downloaded in this run, by address
+
+
+def forget_fetches():
+    """Start a run with nothing downloaded yet."""
+    _FETCHED.clear()
 
 
 def _open(req):
@@ -98,7 +110,8 @@ def _open(req):
                 time.sleep(3 * 2 ** attempt)
                 continue
             raise
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
+            # also a download that stalls or breaks after it started (urlopen only wraps errors while connecting)
             if attempt < 3:
                 time.sleep(3 * 2 ** attempt)
                 continue
@@ -622,6 +635,7 @@ def main(argv):
 
 def run(argv):
     global OFFLINE_DIR
+    forget_fetches()
     if "--offline" in argv:
         OFFLINE_DIR = argv[argv.index("--offline") + 1]
     elif not os.environ.get("CONGRESS_API_KEY", "").strip():

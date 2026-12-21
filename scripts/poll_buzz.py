@@ -141,16 +141,6 @@ def build_matchers(bills):
     return [(b, [n.lower() for n in names(b)], label_re(label(b)) if b["number"] >= MIN_NUMBER else None) for b in bills]
 
 
-def count(articles, b):
-    seen = set()
-    lowered = [n.lower() for n in names(b)]
-    for a in articles:
-        t = re.sub(r"\s+", " ", a.get("title", "")).strip()
-        if t and matches(t, b, lowered):
-            seen.add(re.sub(r"\W+", "", t.lower()))
-    return len(seen)
-
-
 def read_buzz():
     """The payload currently in data/buzz.js, or {} if it is missing or unreadable."""
     return read_js(OUT, PREFIX) or {}
