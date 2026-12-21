@@ -1,0 +1,42 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+A static tracker for 119th Congress bills (GitHub Pages) plus a native iPhone app that shows the same data. `README.md` explains the user-facing behavior (colors, companions, superseded bills, how a step is decided); read it before changing display or status rules.
+
+**Stack:** plain HTML, CSS and JavaScript (no framework or build), Python 3 standard library for the data scripts, SwiftUI for the iPhone app.
+
+**Design system:** dark theme, Figtree font. Every color is a CSS variable in `:root` at the top of `css/styles.css` (`--law` purple for progress, `--ok` green for law, `--bad` red for a final no, `--session` orange for "In session", `--gone` grey for superseded). Use these variables, not new hex values, and keep the iOS `Theme.swift` colors matching them.
+
+## Commands
+
+```bash
+python3 -m unittest discover -s tests                     # all Python tests (offline, stdlib only)
+python3 -m unittest discover -s tests -p "test_twins.py"  # one test file
+node tests/pairs.test.mjs                                 # browser check of paired/superseded drawing (needs Playwright)
+cd ios/DonnaCore && swift test                            # iOS rules and parity tests (also builds on Linux)
+node ios/tools/make_golden.mjs [--refresh]                # rebuild ios golden.json from the web page (needs Playwright)
+```
+
+No build, lint or install step. `index.html` opens straight from disk. The scripts in `scripts/` take `--offline DIR` to read saved responses, but they still write into `data/`, so run `git checkout data/` afterwards.
+
+## Gotchas
+
+- Scheduled workflows commit generated data straight to `main` all day. Everything in `data/` except `watchlist.json` and `feeds.json` is generated, so edit `data/watchlist.json` to add or change a bill.
+- Each generated `data/*.js` file (what the page loads) has a `.json` twin (what the iPhone app downloads). `scripts/datafiles.py` keeps them in step.
+- Every workflow runs the unit tests first, so a failing test stops data from publishing.
+- The display rules exist twice: `js/app.js` and `ios/DonnaCore/Sources/DonnaCore/Rules.swift`. `ParityTests` checks the Swift side against `golden.json`. The Swift code may not have been compiled in Xcode, since it was edited without a Mac.
+- Party colors come from the `CONTROL` constant at the top of `js/app.js`; update it when chamber control changes.
+- The 119th Congress ends Jan 3, 2027. After that the live and buzz pollers stop crediting its bills, so reused bill numbers are not matched.
+
+## Working rules
+
+- Run the Python tests and `git pull --rebase` before every push.
+- A display-rule change in `js/app.js` is not done until it is ported to `Rules.swift` and `golden.json` is regenerated.
+- Keep the pollers gentle: few requests, pauses between them, stop quietly on any error. One failing feed must not stop the others.
+- Keep scripts standard-library only and tests offline (saved responses in `tests/fixtures`).
+- The repository is public. The API key lives only in the `CONGRESS_API_KEY` repository secret, never in a file.
+- For visual changes (`css/styles.css`, how `js/app.js` draws a card, the iOS views, README layout), start with the `frontend-design:frontend-design` skill. Review with `design:design-critique`, and run `design:accessibility-review` after changes to colors, contrast or touch targets.
+- Before calling a change finished, run `simplify`; run `code-review` before a pull request. Avoid per-keystroke or per-frame work that could be done once (see `prep()` in `js/app.js`).
+- Use the superpowers skills: `superpowers:brainstorming` before building anything new, `superpowers:systematic-debugging` for bugs and failing tests, `superpowers:test-driven-development` for behavior changes, and `superpowers:verification-before-completion` before saying work is done.
+- Don't open a pull request unless asked.
