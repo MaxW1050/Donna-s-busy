@@ -462,6 +462,11 @@ def current_congress(day):
     return (_congress_year(day) - 1789) // 2 + 1
 
 
+def session_year(day):
+    """The calendar year of the session sitting on `day`: its vote list's dates belong to this year."""
+    return _congress_year(day)
+
+
 def session_of(day):
     """The session of the sitting Congress: 1 in its first year, 2 in its second."""
     return 1 if _congress_year(day) % 2 else 2

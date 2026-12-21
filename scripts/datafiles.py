@@ -7,7 +7,7 @@ def read_js(path, prefix):
     """The payload of a data file written as `prefix + JSON + ";"` (a header comment before it is fine), or None when
     the file is missing or unreadable."""
     try:
-        text = path.read_text()
+        text = path.read_text(encoding="utf-8")
         return json.loads(text[text.index(prefix) + len(prefix):].rstrip().rstrip(";"))
     except (OSError, ValueError):
         return None

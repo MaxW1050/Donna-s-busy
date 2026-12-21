@@ -29,6 +29,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -49,6 +50,11 @@ WINDOW = "7d"
 FEED_NAMESPACES = ("", "http://www.w3.org/2005/Atom", "http://purl.org/rss/1.0/")  # RSS 2.0, Atom, RSS 1.0
 FEED_DAYS = 7  # headlines older than this are ignored and dropped from the library
 MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title or alias match
+
+
+def today_eastern():
+    """Today in Washington, so a Congress ends at the same moment for this poller as for the live one."""
+    return datetime.now(ZoneInfo("America/New_York")).date()
 
 
 class FeedError(Exception):
@@ -217,7 +223,7 @@ def run(argv):
         print("Cannot read the feeds list %s: %s" % (FEEDS, e))
         return 1
     bills = json.loads(WATCHLIST.read_text())["bills"]
-    today = date.today()
+    today = today_eastern()
     library = read_library()
     matchers = build_matchers(sitting(bills, today))  # a bill whose Congress ended collects no new headlines
     new_hits, readable = [], 0

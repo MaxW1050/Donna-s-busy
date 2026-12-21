@@ -34,6 +34,11 @@ class CongressDates(unittest.TestCase):
         self.assertEqual(ub.session_of(date(2027, 1, 2)), 2)
         self.assertEqual(ub.session_of(date(2027, 1, 10)), 1)
 
+    def test_session_year(self):
+        # Jan 1 and 2 still belong to the session that began the year before (its vote list holds that year's votes)
+        self.assertEqual(ub.session_year(date(2027, 1, 2)), 2026)
+        self.assertEqual(ub.session_year(date(2027, 1, 10)), 2027)
+
     def test_sitting_keeps_only_the_current_congress(self):
         bills = [{"congress": 119, "type": "hr", "number": 1}, {"congress": 120, "type": "s", "number": 2}, {"type": "s", "number": 3}]
         self.assertEqual([b["number"] for b in ub.sitting(bills, date(2027, 2, 1))], [2, 3])
@@ -68,6 +73,11 @@ class LivePollerAfterTheCongressEnds(unittest.TestCase):
         with mock.patch.object(pl, "get", self.serve_fixtures([])):
             self.assertEqual(pl.collect(datetime(2027, 1, 10, 9, 0))["bills"], {})
 
+    def test_votes_read_on_jan_2_keep_last_years_dates(self):
+        with mock.patch.object(pl, "get", self.serve_fixtures([])):
+            notes = pl.collect(datetime(2027, 1, 2, 9, 0))["bills"]
+        self.assertFalse([n for n in notes.values() if n["at"].startswith("2027")], notes)
+
     def test_sitting_congress_bills_still_get_notes(self):
         with mock.patch.object(pl, "get", self.serve_fixtures([])):
             self.assertIn("hr11270", pl.collect(datetime(2026, 12, 18, 9, 0))["bills"])
@@ -87,13 +97,15 @@ class BuzzPollerAfterTheCongressEnds(unittest.TestCase):
         pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS = self.saved
 
     def run_on(self, day):
-        class Day(date):
-            @classmethod
-            def today(cls):
-                return day
-        with mock.patch.object(pb, "date", Day):
+        with mock.patch.object(pb, "today_eastern", lambda: day):
             self.assertEqual(pb.main(["--offline", str(self.tmp)]), 0)
         return pb.read_buzz()["counts"]
+
+    def test_json_copy_catches_up_on_a_run_that_changes_nothing(self):
+        self.run_on(date(2027, 1, 2))
+        pb.OUT.with_suffix(".json").unlink()
+        self.run_on(date(2027, 1, 2))  # nothing new, so buzz.js is not rewritten
+        self.assertEqual(json.loads(pb.OUT.with_suffix(".json").read_text())["counts"], {"hr11270": 1})
 
     def test_ended_congress_bill_gets_no_new_headlines(self):
         self.assertEqual(self.run_on(date(2027, 1, 10)), {"hr11270": 0})

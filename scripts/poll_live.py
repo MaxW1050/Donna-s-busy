@@ -33,7 +33,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from update_bills import TYPES, current_congress, session_of, sitting  # noqa: E402  (shared with the main updater)
+from update_bills import TYPES, current_congress, session_of, session_year, sitting  # noqa: E402  (shared with the main updater)
 from datafiles import mirror_json, read_js  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -177,15 +177,15 @@ def collect(now):
     congress, session = current_congress(day), session_of(day)
 
     house_next = ""
-    for day in house_days(now):  # newest first
-        data = get("https://clerk.house.gov/floor/%s.xml" % day, "house_%s.xml" % day)
+    for stamp in house_days(now):  # newest first
+        data = get("https://clerk.house.gov/floor/%s.xml" % stamp, "house_%s.xml" % stamp)
         if data:
             merge(notes, parse_house(data, ids))
             house_next = house_next or parse_house_next(data)
 
     data = get("https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_%d_%d.xml" % (congress, session), "senate_votes.xml")
     if data:
-        merge(notes, parse_senate_votes(data, ids, now.year))
+        merge(notes, parse_senate_votes(data, ids, session_year(day)))  # on Jan 1-2 the list still holds last year's votes
 
     data = get("https://www.senate.gov/legislative/schedule/floor_schedule.json", "senate_schedule.json")
     convene = parse_senate_schedule(data) if data else ""
