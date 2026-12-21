@@ -158,19 +158,10 @@ public struct Rules: Sendable {
         return partner.stage == "law" && bill.stage != "law" && bill.rejected != true && bill.vetoed != true
     }
 
-    /// "Nov 23", or "Nov 23, 2025" when it is not this year.
-    private func plainDate(_ iso: String) -> String {
-        let parts = iso.split(separator: "-")
-        guard parts.count == 3, let year = Int(parts[0]), let month = Int(parts[1]), let day = Int(parts[2]),
-              (1...12).contains(month)
-        else { return iso }
-        let thisYear = Rules.easternCalendar.component(.year, from: now)
-        return "\(Rules.months[month - 1]) \(day)" + (year == thisYear ? "" : ", \(year)")
-    }
-
+    /// The dashed stop's tooltip; `tipView` shortens it like any other (this year's date loses its year).
     private func supersededText(_ bill: Bill) -> String {
         guard let partner = partners[bill.id] else { return "" }
-        return "Superseded.\n" + partner.number + " became law, " + plainDate(partner.updated)
+        return "Superseded.\n" + partner.number + " became law, " + Rules.formatDate(partner.updated)
     }
 
     /// True once the companion has reached the President: signed, or waiting there and no longer being prepared.
@@ -365,7 +356,6 @@ public struct Rules: Sendable {
     /// What the tooltip says; `plain` text is not split into lines or shortened.
     private func tipView(_ bill: Bill, _ i: Int) -> (text: String, plain: Bool) {
         var t = tipText(bill, i)
-        if isSuperseded(bill), i == stepOf(bill) { return (glue(t), true) }
         if i == Stage.introduced.rawValue {
             t = Text.replaceFirst(t, Patterns.introducedBy, "By ")
             if Text.matches(t, Patterns.member) { t = "By " + t }
@@ -388,7 +378,7 @@ public struct Rules: Sendable {
     public func tip(billID: String, station: Int) -> [[Run]]? {
         guard let bill = byID[billID], Stage(rawValue: station) != nil, !tipText(bill, station).isEmpty else { return nil }
         let view = tipView(bill, station)
-        if view.plain { return view.text.components(separatedBy: "\n").map { rich($0) } }
+        if view.plain { return [rich(view.text)] }
         return view.text.components(separatedBy: "\n").map { line in
             let ns = line as NSString
             guard let m = Patterns.tipWord.firstMatch(in: line, range: Text.fullRange(line)) else { return rich(line) }

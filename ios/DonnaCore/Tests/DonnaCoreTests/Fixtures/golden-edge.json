@@ -398,12 +398,12 @@
        "labelDone": false,
        "labelCurrent": false,
        "hasTip": true,
-       "a11y": "Committee: Superseded. H.R. 185 became law, Dec 17",
+       "a11y": "Committee: Superseded H.R. 185 became law, Dec 17",
        "at": 1,
        "tip": [
         [
          {
-          "text": "Superseded.",
+          "text": "Superseded",
           "party": null,
           "bold": false,
           "live": false
@@ -1275,12 +1275,12 @@
        "labelDone": false,
        "labelCurrent": false,
        "hasTip": true,
-       "a11y": "Committee: Superseded. H.R. 8552 became law, Nov 23",
+       "a11y": "Committee: Superseded H.R. 8552 became law, Nov 23",
        "at": 1,
        "tip": [
         [
          {
-          "text": "Superseded.",
+          "text": "Superseded",
           "party": null,
           "bold": false,
           "live": false

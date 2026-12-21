@@ -183,7 +183,7 @@ final class RulesTests: XCTestCase {
         let lines = try XCTUnwrap(rules(bill).tip(billID: bill.id, station: 3))
         XCTAssertEqual(
             lines.map { $0.map(\.text).joined().replacing("\u{00A0}", with: " ") },
-            ["Superseded.", "S. 1 became law, Nov 23"]
+            ["Superseded", "S. 1 became law, Nov 23"]
         )
     }
 

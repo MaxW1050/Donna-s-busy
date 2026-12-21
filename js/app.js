@@ -39,11 +39,7 @@
      on, so its line is drawn grey, ends at the first station it never reached (dashed), and shows nothing after it.
      Nothing in the data says a chamber has quietly given up on a bill, so that is never guessed. */
   const gone = (b) => { const p = PARTNER.get(b.id); return !!p && p.stage === "law" && b.stage !== "law" && !b.rejected && !b.vetoed; };
-  const when = (iso) => {
-    const d = new Date(iso + "T12:00:00");
-    return d.toLocaleDateString("en-US", d.getFullYear() === new Date().getFullYear() ? { month: "short", day: "numeric" } : { month: "short", day: "numeric", year: "numeric" });
-  };
-  const supersededText = (b) => { const p = PARTNER.get(b.id); return "Superseded.\n" + p.number + " became law, " + when(p.updated); };
+  const supersededText = (b) => { const p = PARTNER.get(b.id); return "Superseded.\n" + p.number + " became law, " + fmt(p.updated); };  // tipView shortens it like any tooltip
 
   /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
      appears. Only the name is colored, never the "Rep." or "Sen." title. */
@@ -100,7 +96,7 @@
   }
 
   function tipText(b, i) {
-    if (gone(b) && i === stepOf(b)) return supersededText(b);  // the dashed stop says why the line ends
+    if (i === stepOf(b) && gone(b)) return supersededText(b);  // the dashed stop says why the line ends
     const own = b.tips && b.tips[STAGES[i].key];
     if (own) return own;
     if (i >= stepOf(b)) return "";  // nothing to say about a step not reached
@@ -132,7 +128,6 @@
      "No committee vote." Everything else is shortened, one line per sentence. */
   function tipView(b, i) {
     let t = tipText(b, i);
-    if (gone(b) && i === stepOf(b)) return { text: glue(t), plain: true };
     if (STAGES[i].key === "introduced") {
       t = t.replace(/^Introduced in the (?:House|Senate) by /, "By ");
       if (/^(Rep|Sen|Del)\./.test(t)) t = "By " + t;
@@ -235,7 +230,7 @@
     const N = STAGES.length;
     const step = stepOf(b);
     const isGone = gone(b);
-    const last = isGone ? step : N - 1;  // the last station drawn: a superseded line ends at its dashed stop
+    const shown = STAGES.slice(0, (isGone ? step : N - 1) + 1);  // the stations drawn: a superseded line ends at its dashed stop
     /* The popup over the station a bill waits on shows on the bill's own line and on its partner's line, but not on a
        superseded line, and not over the President station of a partner line, where the line that joins the two rises. */
     const withPop = !isGone && (!isTwin || step < N - 1);
@@ -257,12 +252,12 @@
     const arm = canAnimate && !onScreen.has(key);
     const dur = Math.max(0.2, 0.125 * reach);  // the whole line, Introduced to President, takes half a second
     const at = (i) => "--at:" + (i / Math.max(reach, 1)).toFixed(3);
-    const nodes = STAGES.slice(0, last + 1).map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && isGone ? " gone-stop" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" + (dead ? " dead" : "") : "") + (i === N - 1 && result === "ok" ? " fin" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
+    const nodes = shown.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && isGone ? " gone-stop" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" + (dead ? " dead" : "") : "") + (i === N - 1 && result === "ok" ? " fin" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
     const spark = reach > 0 ? '<i class="spark" style="--end:' + (10 + reach / N * 100).toFixed(2) + '%"></i>' : "";
     const text = withPop && waiting && popText(b, step);
     const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
-    const scale = STAGES.slice(0, last + 1).map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '" style="' + at(i) + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
-    const hits = '<div class="hits">' + STAGES.slice(0, last + 1).map((s, i) =>
+    const scale = shown.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '" style="' + at(i) + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
+    const hits = '<div class="hits">' + shown.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
       esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
     return '<div class="meter' + (arm ? " arm" : "") + (result ? " " + result : "") + (isGone ? " gone" : "") + '" data-key="' + esc(key) + '" style="--dur:' + dur.toFixed(2) + 's">' +
@@ -415,7 +410,7 @@
       const m = l.match(/^(House|Senate|President)\b([\s\S]*)$/);
       return m ? '<b class="p-' + CONTROL[m[1] === "President" ? "president" : m[1].toLowerCase()].toLowerCase() + '">' + m[1] + "</b>" + rich(m[2]) : rich(l);
     };
-    tip.innerHTML = v.plain ? rich(v.text).replace(/\n/g, "<br>") : v.text.split("\n").map(line).join("<br>");
+    tip.innerHTML = v.plain ? rich(v.text) : v.text.split("\n").map(line).join("<br>");
     tip.hidden = false;
     fit(tip);
     tippingCard = el.closest(".card");

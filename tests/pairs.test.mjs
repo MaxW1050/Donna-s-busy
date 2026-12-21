@@ -65,7 +65,7 @@ await test("a twin whose partner became law stops at a dashed stop, grey, with n
 await test("tapping the dashed stop says the other bill became law", async () => {
   const page = await open();
   const twin = await openTwin(page, "hr8552");
-  assert.equal(await tipOver(page, `${twin} .meter`, 1), "Superseded.\nH.R. 8552 became law, Nov 23");
+  assert.equal(await tipOver(page, `${twin} .meter`, 1), "Superseded\nH.R. 8552 became law, Nov 23");
 });
 
 await test("a bill whose partner is only on the President's desk keeps its normal line", async () => {
