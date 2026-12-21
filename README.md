@@ -94,33 +94,18 @@ Never put the key in a file in the repository. The repository is public.
 
 <br>
 
-Three GitHub Actions keep the data fresh. Each writes a `.js` file the page loads (so it works from disk) and a `.json` copy the iPhone app downloads.
+Three GitHub Actions keep the data fresh. Each rewrites a `.js` file the page loads (so it works from disk) and a `.json` copy the iPhone app downloads, then commits only if something changed.
 
-**Bill status: every 30 minutes** (`update-bills.yml`)
+| Action | Runs | What it does |
+|---|---|---|
+| Update bills (`update-bills.yml`) | every 30 minutes | Asks Congress.gov for each watchlist bill's details and action history, works out which of the five steps it has reached, and rewrites `data/bills.js`. A bill that fails to load keeps its previous data. If every bill fails, the run fails and GitHub emails you. |
+| Poll live (`poll-live.yml`) | every 5 minutes on weekdays, every 15 on weekends, 8 a.m. to midnight Eastern | Reads the House Clerk floor XML and the Senate roll call and schedule feeds, and writes the popup line over a bill's next station (`data/live.js`). |
+| Poll buzz (`poll-buzz.yml`) | hourly | Counts distinct news headlines per bill over a rolling 7 days from the 17 feeds in `data/feeds.json`, and writes `data/buzz.js`. |
 
-- Runs `scripts/update_bills.py`. For each bill in `data/watchlist.json` it asks the [Congress.gov API](https://api.congress.gov/) for details and the full action history, works out which of the five steps the bill has reached, and rewrites `data/bills.js`.
-- If anything changed it commits the file, and GitHub Pages republishes the site within a minute or two. If nothing changed, nothing is committed.
-- A bill that fails to load keeps its previous data. If every bill fails, the run fails and GitHub emails you.
-- If a run cannot push its changes after 3 tries, it fails (and GitHub emails you) instead of passing quietly.
-- GitHub sometimes starts scheduled runs several minutes late. Run it on demand from repository → Actions → "Update bills" → Run workflow.
-- Once a bill's Congress has ended (the 119th ends on Jan 3, 2027), the live and buzz pollers stop collecting notes and headlines for it, so a new bill with the same number in the next Congress is never credited to it.
-
-**Live floor notes: every 5 minutes on weekdays, every 15 on weekends** (`poll-live.yml`)
-
-- Runs `scripts/poll_live.py`, 8 a.m. to midnight Eastern every day, since the Senate sometimes sits on a Saturday. It reads the House Clerk floor XML and the Senate roll call and floor schedule feeds, and writes `data/live.js`.
-- The popup over a bill's next station gives one short line when polling has seen recent action on the bill. Otherwise it says "Next session Dec 21, 9 AM ET" for the chamber that votes next.
-- A bill waiting on the President shows "Presented to the President, Dec 18" (or "Being prepared for the President" until it is presented). A bill waiting on a committee gets no popup, since the feeds have no times for those.
-- When a chamber convened in the last 12 hours and has no later session listed, the popup reads "In session", in orange. The feeds report votes that have happened, not ones under way, so following a bill that is being voted on at that exact moment is not built.
-- These feeds say what happened, not what is scheduled, so a "Vote scheduled" time still needs a `voteAt` on the bill.
-- The feeds publish no rate limits, so the poller makes 5 small requests per run, pauses between them, and stops quietly on any error.
-
-**News buzz: every hour** (`poll-buzz.yml`)
-
-- Runs `scripts/poll_buzz.py`. It downloads the RSS feeds of about ten news sites listed in `data/feeds.json` (including the AP and Reuters wires, read through Google News search feeds), and keeps only headlines that contain a tracked bill's short title, an alias, or its bill number (numbers under 100 are never matched alone).
-- Matches are saved in `data/headlines.json`, a rolling 7-day library. A bill's buzz is how many distinct headlines it has there; the same headline from two outlets counts once. The counts go to `data/buzz.js`.
-- Feeds only show recent items, so a bill you add starts at 0 and builds up from that day. Bills with equal buzz fall back to most progress first.
-- To add or drop a news source, edit `data/feeds.json`. Each run's log prints one line per feed (ok with item and match counts, or FAILED with the reason), and a feed that fails never stops the others.
-- A later step could send ambiguous headlines to a small model.
+- Run any of them on demand: repository → Actions → pick the workflow → Run workflow. GitHub sometimes starts scheduled runs several minutes late.
+- **Popup text.** A recent action reads like "Senate cloture agreed 92-7, Dec 17". Otherwise it shows "Next session Dec 21, 9 AM ET". "In session" (orange) means a chamber is sitting, not that this bill is being voted on. The feeds report votes that have happened, not ones under way, and give no times for committees. A "Vote scheduled" time needs a `voteAt` on the bill.
+- **Buzz matching.** A headline counts when it contains a tracked bill's short title, an alias, or its bill number (numbers under 100 are never matched alone). A newly added bill starts at 0. Bills with equal buzz sort by progress. To add or drop a source, edit `data/feeds.json`. Each run's log prints one line per feed, and one failing feed never stops the others.
+- **When a Congress ends** (the 119th on Jan 3, 2027), the live and buzz pollers stop collecting for its bills, so a new bill with the same number in the next Congress is never credited to them.
 
 </details>
 
@@ -148,21 +133,15 @@ This is a reading of the action log, so unusual procedures can occasionally be m
 
 <br>
 
-When the House and Senate each hold a bill with the same text, either one can be the one the President signs. These are companions. A card for such a bill gets a "View companion" button. It opens the companion's progress line under the bill's own, headed by its number in bold. When the companion is also on the watchlist, the number links to its own card on the page. Otherwise it is plain text, since Donna only has cards for the bills on the watchlist. While both bills are active, a line rises from the companion's line to the bill's President station, so it is clear that only one of them will be signed.
+When the House and Senate each hold a bill with the same text, either one can be the one the President signs. These are **companions**. A card for such a bill gets a "View companion" button that opens the companion's progress line under its own, with a line rising to the President station while both bills are active.
 
-**How the updater finds a companion**, in this order:
+**How the updater finds a companion**, in order:
 
 1. The `companion` field in `data/watchlist.json`, if you set one.
-2. Congress.gov's own "Identical bill" link (its name for the same thing).
-3. A text match: for bills Congress.gov only calls "Related", it looks at related bills from the other chamber of the same Congress that have the same title, and compares the bill text word by word. At 95% or more the pair counts as companions. Each bill's earliest text is compared with every version of the other, because a bill is often introduced with the text its companion was amended to.
+2. Congress.gov's own "Identical bill" link.
+3. A text match for bills Congress.gov only calls "Related": same title, other chamber, same Congress, compared word by word. At 95% or more they are companions. A run makes at most 5 new comparisons, so many new pairs take several runs. No bill text is stored, only each pair's score in `data/twins.json`.
 
-**Superseded bills.** When a bill's partner has been presented to the President or has become law, the bill can no longer usefully be voted on: both chambers have already passed identical text, and a veto would be fought on the vetoed bill, not its twin. So the bill is drawn differently, on its own card and in the companion's line alike. Its line is neutral grey up to the last station it reached, then one dashed station (the first it never reached), and nothing after that: no later stations or labels, and no line up to the other bill's President station. Tapping the dashed station says "Superseded / H.R. 8552 became law, Nov 23" or "Superseded / S. 4631 was presented to the President, Dec 18".
-
-- Grey means only that, taken from the partner's record (`presented`, or `laws` in Congress.gov). A bill that is itself on the President's desk is never grey, and nothing in the data says a chamber has quietly given up on a bill, so that is never guessed. A bill that was voted down is red, as before.
-- Either bill of a pair is treated the same way: there is no "main" bill. A partner's line that is not grey shows the same "Next session" popup as a bill's own line, over the station it waits on.
-- The partner's line joins its bill's President station with a rising line only while both bills are active (not signed, voted down, vetoed or grey). Otherwise nothing joins, and the partner's line keeps its own President station.
-
-**What is stored.** No bill text is stored. `data/twins.json` keeps only each pair's score and the bills that have become law. A bill that became law keeps the companion it had and is no longer looked up. A score under 95% is trusted for a day and then checked again. A run makes at most 5 new text comparisons, so many new pairs are worked through over several runs. A vetoed bill keeps updating, since Congress can still override the veto.
+**Superseded bills.** Once a bill's partner has been presented to the President or has become law, the bill can no longer usefully be voted on. Its line turns grey up to the last station it reached, then one dashed station, with nothing after it. Tapping the dashed station says, for example, "Superseded / H.R. 8552 became law, Nov 23". Either bill of a pair is treated the same way; there is no "main" bill. A bill on the President's desk is never grey, and a bill voted down stays red. Nothing in the data says a chamber has quietly given up on a bill, so that is never guessed.
 
 </details>
 
@@ -207,20 +186,14 @@ This site runs on GitHub Pages. Any static host works for the pages, but the 30-
 <br>
 
 ```
-index.html                  Page structure
-css/styles.css              All styling (dark theme)
-js/app.js                   Rendering, search, filter, sort, tooltips
-data/watchlist.json         Which bills to track. This is the file you edit.
-data/feeds.json             News feeds the buzz poller reads. Edit freely.
-data/bills.*  live.*  buzz.*  Generated data. Do not edit by hand.
-data/headlines.json         The buzz poller's rolling 7-day headline library
-data/twins.json             Remembered text-match scores for companions
-scripts/                    update_bills, poll_live, poll_buzz, twins, datafiles
-tests/                      Checks using saved responses (no network)
-.github/workflows/          The three scheduled Actions
-ios/                        The iPhone app (see ios/README.md)
+index.html, css/, js/app.js   The page (no build step)
+data/watchlist.json           Which bills to track. This is the file you edit.
+data/feeds.json               News feeds for the buzz count
+data/                         Everything else here is generated. Do not edit by hand.
+scripts/                      The three data scripts, plus twins.py and datafiles.py
+tests/                        Offline checks using saved responses
+.github/workflows/            The three scheduled Actions
+ios/                          The iPhone app (see ios/README.md)
 ```
-
-Each generated `.js` file has a plain `.json` copy beside it with the same data. The page loads the `.js` files (so it works straight from disk); the iPhone app downloads the `.json` copies from the published site.
 
 </details>
