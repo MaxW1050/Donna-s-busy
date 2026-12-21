@@ -23,7 +23,6 @@ final class LineTimelineTests: XCTestCase {
         XCTAssertEqual(armed.sparkOpacity, 0)
         XCTAssertEqual(armed.popup, 0)
         XCTAssertEqual(armed.toneMix, 0)
-        XCTAssertEqual(armed.labels, Array(repeating: 0, count: meter.stations.count))
         XCTAssertTrue(armed.nodes.allSatisfy { $0.halo.allSatisfy { $0.opacity == 0 } })
         for (station, node) in zip(meter.stations, armed.nodes) where station.state != .pending {
             XCTAssertEqual(node.lit, 0, "\(station.label) should be unlit")
@@ -39,7 +38,6 @@ final class LineTimelineTests: XCTestCase {
             XCTAssertEqual(done.swell, 0, bill.id)
             XCTAssertEqual(done.sparkOpacity, 0, bill.id)
             XCTAssertEqual(done.toneMix, meter.outcome == .none ? 0 : 1, bill.id)
-            XCTAssertTrue(done.labels.allSatisfy { $0 == 1 }, bill.id)
             XCTAssertTrue(done.nodes.allSatisfy { $0.lit == 1 && $0.scale == 1 && $0.glow == 0 }, bill.id)
             XCTAssertTrue(done.nodes.allSatisfy { $0.halo.allSatisfy { $0.opacity == 0 && $0.scale == 1 } }, bill.id)
         }

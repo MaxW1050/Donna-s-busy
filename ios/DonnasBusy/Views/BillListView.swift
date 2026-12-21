@@ -127,10 +127,16 @@ struct BillListView: View {
     /// Scrolls once the list has been rebuilt for the new filter.
     private func scroll(to target: String?, with proxy: ScrollViewProxy) async {
         guard let target else { return }
-        await Task.yield()
+        // Let the list rebuild for a cleared filter first.
+        try? await Task.sleep(for: .milliseconds(80))
+        guard !Task.isCancelled else { return }
         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.4)) {
             proxy.scrollTo(target, anchor: .top)
         }
+        // A lazy list estimates the height of rows it has not built, so the first scroll can land short: correct it once.
+        try? await Task.sleep(for: .milliseconds(550))
+        guard !Task.isCancelled else { return }
+        proxy.scrollTo(target, anchor: .top)
         scrollTarget = nil
     }
 

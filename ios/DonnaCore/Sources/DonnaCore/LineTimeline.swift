@@ -46,7 +46,6 @@ public struct LineTimeline: Sendable {
             toneMix: hasOutcome ? easeInOut(u) : 0,
             swell: hasOutcome ? swell(u) : 0,
             popup: easeOut((t - (duration + 0.3)) / 0.4),
-            labels: meter.stations.map { clamp((t - duration * $0.at) / 0.3) },
             nodes: meter.stations.map { node($0, x: t - duration * $0.at) }
         )
     }

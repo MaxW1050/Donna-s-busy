@@ -31,7 +31,5 @@ public struct LineFrame: Equatable, Sendable {
     public var swell: Double
     /// 0 to 1: how far the popup has faded and slid in.
     public var popup: Double
-    /// Per station, 0 to 1: how far its label has brightened from muted to ink.
-    public var labels: [Double]
     public var nodes: [Node]
 }

@@ -43,7 +43,7 @@ struct CompanionRow: View {
             .expandedTapArea()
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Companion bill \(twin.number)")
+        .accessibilityLabel("\(isOpen ? "Hide" : "View") companion \(twin.number)")
         .accessibilityValue(isOpen ? "Expanded" : "Collapsed")
         .accessibilityInputLabels(["View companion", "Hide companion"])
     }
@@ -55,7 +55,9 @@ struct CompanionRow: View {
             .foregroundStyle(Theme.ink)
         if isTracked {
             Button(action: onShowCard) {
-                label.expandedTapArea()
+                // The site draws a link to a card with the dashed underline.
+                label.underline(pattern: .dash, color: Theme.muted.opacity(0.4))
+                    .expandedTapArea()
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Go to \(twin.number)")
