@@ -38,9 +38,18 @@ Three scheduled GitHub Actions each run a Python script that rewrites generated 
 
 The display rules exist twice: `js/app.js` and `ios/DonnaCore/Sources/DonnaCore/Rules.swift`. `ParityTests` compares the Swift rules against `golden.json`, which `ios/tools/make_golden.mjs` produces by running the web page. When you change a display rule in `app.js`, port it to `Rules.swift`, then regenerate the golden file. The iOS app has been edited without a Mac, so a Swift change may not have been compiled in Xcode.
 
+## Working rules
+
+- Run `python3 -m unittest discover -s tests` before every push. The workflows run it too, and a failure blocks the data updates.
+- `git pull --rebase` before pushing, since the workflows commit generated data to `main` all day.
+- Never hand-edit generated files in `data/` (everything except `watchlist.json` and `feeds.json`). To add or change a bill, edit `data/watchlist.json`.
+- A display-rule change in `js/app.js` is not done until it is ported to `Rules.swift` and `golden.json` is regenerated.
+- Keep the pollers gentle: few requests, pauses between them, stop quietly on any error. A failing feed must never stop the others.
+- The repository is public: no keys or secrets in any file. The API key lives only in the `CONGRESS_API_KEY` repository secret.
+- Keep the scripts standard-library only, and keep tests offline (use saved responses in `tests/fixtures`).
+- Don't open a pull request unless asked.
+
 ## Things to keep in mind
 
-- The repository is public. The API key lives only in the `CONGRESS_API_KEY` repository secret.
-- Pollers must stay gentle: the House/Senate feeds publish no rate limits, so `poll_live.py` makes few requests, pauses between them and stops quietly on any error. A failing feed never stops the others in `poll_buzz.py`.
 - Once a Congress ends (the 119th on Jan 3, 2027) the live and buzz pollers stop crediting its bills, so bill numbers reused by the next Congress are not matched.
 - Past designs and plans for features are in `docs/superpowers/specs/` and `docs/superpowers/plans/`.
