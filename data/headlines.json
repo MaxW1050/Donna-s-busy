@@ -2,6 +2,12 @@
  "hits": [
   {
    "bill": "hr185",
+   "date": "2026-12-21",
+   "source": "NYT Politics",
+   "title": "The Web of Influence Revealed in the Epstein Files"
+  },
+  {
+   "bill": "hr185",
    "date": "2026-12-20",
    "source": "NBC News Politics",
    "title": "Thomas Massie dismisses Trump\u2019s attacks on the new Epstein files law"

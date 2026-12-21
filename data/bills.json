@@ -1,9 +1,10 @@
 {
- "generatedAt": "2026-12-20T19:32:36Z",
+ "generatedAt": "2026-12-21T04:27:03Z",
  "source": "Congress.gov API",
  "bills": [
   {
    "id": "hr2347",
+   "congress": 119,
    "number": "H.R. 2347",
    "origin": "house",
    "title": "Bipartisan American Affordability and Jobs Act of 2026",
@@ -90,6 +91,7 @@
   },
   {
    "id": "s4631",
+   "congress": 119,
    "number": "S. 4631",
    "origin": "senate",
    "title": "Expanding Whistleblower Protections for Contractors Act of 2026",
@@ -168,6 +170,7 @@
   },
   {
    "id": "hr11270",
+   "congress": 119,
    "number": "H.R. 11270",
    "origin": "house",
    "title": "Farm, Food, and National Security Act of 2026",
@@ -205,6 +208,7 @@
   },
   {
    "id": "s4103",
+   "congress": 119,
    "number": "S. 4103",
    "origin": "senate",
    "title": "Save Our Sequoias Act",
@@ -257,6 +261,7 @@
   },
   {
    "id": "hr9624",
+   "congress": 119,
    "number": "H.R. 9624",
    "origin": "house",
    "title": "Intelligence Authorization Act for Fiscal Year 2027",
@@ -299,6 +304,7 @@
   },
   {
    "id": "hr9640",
+   "congress": 119,
    "number": "H.R. 9640",
    "origin": "house",
    "title": "Earth MRI Reauthorization Act of 2026",
@@ -350,6 +356,7 @@
   },
   {
    "id": "hr681",
+   "congress": 119,
    "number": "H.R. 681",
    "origin": "house",
    "title": "99-Year Land Leases for Two Massachusetts Wampanoag Tribes",
@@ -409,6 +416,7 @@
   },
   {
    "id": "s2754",
+   "congress": 119,
    "number": "S. 2754",
    "origin": "senate",
    "title": "Crystal Reservoir Conveyance Act",
@@ -479,6 +487,7 @@
   },
   {
    "id": "hr2625",
+   "congress": 119,
    "number": "H.R. 2625",
    "origin": "house",
    "title": "Veterans Employment Readiness Yield Act of 2025",
@@ -548,6 +557,7 @@
   },
   {
    "id": "hr8552",
+   "congress": 119,
    "number": "H.R. 8552",
    "origin": "house",
    "title": "Veterans' Compensation Cost-of-Living Adjustment Act of 2026",
@@ -624,6 +634,7 @@
   },
   {
    "id": "hr185",
+   "congress": 119,
    "number": "H.R. 185",
    "origin": "house",
    "title": "Epstein Files Transparency Act II",
@@ -715,6 +726,7 @@
   },
   {
    "id": "s2437",
+   "congress": 119,
    "number": "S. 2437",
    "origin": "senate",
    "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026",
@@ -785,6 +797,7 @@
   },
   {
    "id": "hr3857",
+   "congress": 119,
    "number": "H.R. 3857",
    "origin": "house",
    "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026",
@@ -863,6 +876,7 @@
   },
   {
    "id": "sjres49",
+   "congress": 119,
    "number": "S.J.Res. 49",
    "origin": "senate",
    "title": "A joint resolution terminating the national emergency declared to impose global tariffs.",
