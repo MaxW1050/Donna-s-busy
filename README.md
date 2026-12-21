@@ -135,7 +135,7 @@ This is a reading of the action log, so unusual procedures can occasionally be m
 
 <br>
 
-When the House and Senate each hold a bill with the same text, either one can be the one the President signs. These are **companions**. A card for such a bill gets a "View companion" button that opens the companion's progress line under its own, with a line rising to the President station while both bills are active.
+When the House and Senate each hold a bill with the same text, either one can be the one the President signs. These are **companions**. A card for such a bill gets a "View companion" button that opens the companion's progress line under its own, with a line rising to the President station while both bills are active. The companion's number links to its own card when it has one, and to Congress.gov when it doesn't.
 
 **How the updater finds a companion**, in order:
 
