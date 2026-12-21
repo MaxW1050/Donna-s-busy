@@ -181,9 +181,9 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .twintop .num { font-size: 12px; }  /* the same size as the toggle beside it (the companion's number is a link when it has a card of its own) */
 .twin { position: relative; }
 .twin .meter { margin-top: 4px; }
-.twin .meter:not(.gone) .track > .node:last-of-type { display: none; }
+.twin .meter.joined .track > .node:last-of-type { display: none; }
 .twin .hit:hover { background: none; }
-.twin .meter:not(.gone) .scale span:last-child, .twin .meter:not(.gone) .hit:nth-child(5) { visibility: hidden; }
+.twin .meter.joined .scale span:last-child, .twin .meter.joined .hit:nth-child(5) { visibility: hidden; }
 .merge { position: absolute; left: 0; right: 0; pointer-events: none; }
 .mergesvg { position: absolute; left: 0; top: 0; overflow: visible; }
 .mergesvg path { fill: none; stroke: var(--track); stroke-width: 4; stroke-linecap: round; }

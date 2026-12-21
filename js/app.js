@@ -35,11 +35,21 @@
   const PARTNER = new Map();
   BILLS.forEach((b) => { if (b.twin) PARTNER.set(b.id, b.twin); });
   BILLS.forEach((b) => { if (b.twin && !PARTNER.has(b.twin.id)) PARTNER.set(b.twin.id, b); });
-  /* A bill is superseded once its partner has become law: the one thing we can be sure of. It can no longer be voted
-     on, so its line is drawn grey, ends at the first station it never reached (dashed), and shows nothing after it.
-     Nothing in the data says a chamber has quietly given up on a bill, so that is never guessed. */
-  const gone = (b) => { const p = PARTNER.get(b.id); return !!p && p.stage === "law" && b.stage !== "law" && !b.rejected && !b.vetoed; };
-  const supersededText = (b) => { const p = PARTNER.get(b.id); return "Superseded.\n" + p.number + " became law, " + fmt(p.updated); };  // tipView shortens it like any tooltip
+  /* A bill is superseded once its partner has been presented to the President or has become law. Both chambers have
+     then passed identical text, so there is nothing left to vote on, and a veto would be fought on the vetoed bill, not
+     its twin. Its line is drawn grey, ends at the first station it never reached (dashed), and shows nothing after it.
+     Nothing in the data says a chamber has quietly given up on a bill, so that is never guessed. A bill that is itself
+     on the President's desk is never grey. */
+  const gone = (b) => {
+    const p = PARTNER.get(b.id);
+    return !!p && (p.stage === "law" || !!p.presented) && b.stage !== "law" && !b.presented && !b.rejected && !b.vetoed;
+  };
+  /* Active: still in play. Not signed, not voted down, not vetoed, and not grey. */
+  const active = (b) => b.stage !== "law" && !b.rejected && !b.vetoed && !gone(b);
+  const supersededText = (b) => {  // tipView shortens it like any tooltip
+    const p = PARTNER.get(b.id);
+    return "Superseded.\n" + p.number + (p.stage === "law" ? " became law, " : " was presented to the President, ") + fmt(p.updated);
+  };
 
   /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
      appears. Only the name is colored, never the "Rep." or "Sen." title. */
@@ -230,10 +240,14 @@
     const N = STAGES.length;
     const step = stepOf(b);
     const isGone = gone(b);
+    /* A partner's line joins its bill's President station with a rising line, but only while both bills are active.
+       Otherwise nothing joins, and the partner's line keeps its own President station. */
+    const partner = isTwin && PARTNER.get(b.id);
+    const joined = isTwin && active(b) && !!partner && active(partner);
     const shown = STAGES.slice(0, (isGone ? step : N - 1) + 1);  // the stations drawn: a superseded line ends at its dashed stop
     /* The popup over the station a bill waits on shows on the bill's own line and on its partner's line, but not on a
-       superseded line, and not over the President station of a partner line, where the line that joins the two rises. */
-    const withPop = !isGone && (!isTwin || step < N - 1);
+       superseded line, and not over the President station of a joined partner line, where the joining line rises. */
+    const withPop = !isGone && (!joined || step < N - 1);
     const stopped = b.vetoed || b.rejected;  // vetoed, or voted down in a chamber (the watchlist's "rejected": true)
     /* How it ended: green once signed into law (or the veto was overridden), red only when nothing can change any more
        (voted down, or a veto that stands). A veto Congress can still override is not an outcome yet: orange ring, purple line. */
@@ -260,7 +274,7 @@
     const hits = '<div class="hits">' + shown.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
       esc(tickLabel(s.key, b.origin) + (tipText(b, i) ? ": " + tipView(b, i).text.replace(/\n/g, " ") : "")) + '"></span>').join("") + "</div>";
-    return '<div class="meter' + (arm ? " arm" : "") + (result ? " " + result : "") + (isGone ? " gone" : "") + '" data-key="' + esc(key) + '" style="--dur:' + dur.toFixed(2) + 's">' +
+    return '<div class="meter' + (arm ? " arm" : "") + (result ? " " + result : "") + (isGone ? " gone" : "") + (joined ? " joined" : "") + '" data-key="' + esc(key) + '" style="--dur:' + dur.toFixed(2) + 's">' +
       '<div class="track"' + (isGone ? ' style="--stop:' + ((step + 0.5) / N * 100).toFixed(2) + '%"' : "") + ' role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '" aria-valuetext="' + esc(stageName) + '" aria-label="' + esc(b.number) + ' progress">' +
         '<div class="fill" style="width:' + (reach / N * 100) + '%">' + segs + "</div>" + spark + nodes + pop + "</div>" +
       '<div class="scale" aria-hidden="true">' + scale + "</div>" + hits + "</div>";
@@ -312,7 +326,7 @@
     /* Colored once the companion has reached the President: signed, or waiting there and no longer being prepared */
     const reached = t.stage === "law" || (t.stage === "second" && !preparing(t) && !t.vetoed && !t.rejected);
     const merge = box.querySelector(".merge");
-    if (gone(BY_ID.get(card.id)) || gone(t)) { merge.innerHTML = ""; return; }  // a superseded line stops short of the President station
+    if (!box.querySelector(".meter.joined")) { merge.innerHTML = ""; return; }  // nothing joins when either line is grey (see meter())
     merge.style.top = (top - box.getBoundingClientRect().top) + "px";
     merge.style.height = h + "px";
     merge.innerHTML = '<svg class="mergesvg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' +

@@ -116,11 +116,11 @@ The updater finds a bill's companion in this order:
 
 ### Superseded bills
 
-When a bill's partner has become law, the bill can no longer be voted on, so it is drawn differently, on its own card and in the companion's line alike. Its line is neutral grey up to the last station it reached, then one dashed station (the first it never reached), and nothing after that: no later stations or labels, and no line up to the other bill's President station. Tapping the dashed station says "Superseded. H.R. 8552 became law, Nov 23".
+When a bill's partner has been presented to the President or has become law, the bill can no longer usefully be voted on: both chambers have already passed identical text, and a veto would be fought on the vetoed bill, not its twin. So the bill is drawn differently, on its own card and in the companion's line alike. Its line is neutral grey up to the last station it reached, then one dashed station (the first it never reached), and nothing after that: no later stations or labels, and no line up to the other bill's President station. Tapping the dashed station says "Superseded / H.R. 8552 became law, Nov 23" or "Superseded / S. 4631 was presented to the President, Dec 18".
 
-Grey means one thing only: the partner is signed into law (its `laws` field in Congress.gov). A partner that is only on the President's desk does not count, since it could still be vetoed, and nothing in the data says a chamber has quietly given up on a bill, so that is never guessed. A bill that was voted down is red, as before.
+Grey means only that, taken from the partner's record (`presented`, or `laws` in Congress.gov). A bill that is itself on the President's desk is never grey, and nothing in the data says a chamber has quietly given up on a bill, so that is never guessed. A bill that was voted down is red, as before.
 
-Either bill of a pair is treated the same way: there is no "main" bill. A partner's line that is not grey shows the same "Next session" popup as a bill's own line, over the station it waits on.
+Either bill of a pair is treated the same way: there is no "main" bill. A partner's line that is not grey shows the same "Next session" popup as a bill's own line, over the station it waits on. The partner's line joins its bill's President station with a rising line only while both bills are active (not signed, voted down, vetoed or grey); otherwise nothing joins, and the partner's line keeps its own President station.
 
 No bill text is stored. `data/twins.json` keeps only each pair's score and the bills that have become law. A bill that became law keeps the companion it had and is no longer looked up. A score under 95% is trusted for a day and then checked again. A run makes at most 5 new text comparisons, so many new pairs are worked through over several runs. A vetoed bill keeps updating, since Congress can still override the veto.
 

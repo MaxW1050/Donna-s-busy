@@ -187,11 +187,29 @@ final class RulesTests: XCTestCase {
         )
     }
 
-    func testNothingIsGreyUntilThePartnerIsLaw() {
-        let bill = waiting { $0.twin = Bill(id: "s1", number: "S. 1", origin: "senate", title: "A bill", stage: "second", presented: true) }
+    func testABillWhosePartnerIsOnThePresidentsDeskIsSuperseded() throws {
+        let bill = waiting { $0.twin = Bill(id: "s1", number: "S. 1", origin: "senate", title: "A bill", stage: "second", updated: "2025-12-18", presented: true) }
+        let r = rules(bill)
+        let model = r.meter(bill, withPopup: true)
+        XCTAssertTrue(model.gone)
+        XCTAssertEqual(model.lastStation, 3)
+        let lines = try XCTUnwrap(r.tip(billID: bill.id, station: 3))
+        XCTAssertEqual(
+            lines.map { $0.map(\.text).joined().replacing("\u{00A0}", with: " ") },
+            ["Superseded", "S. 1 was presented to the President, Dec 18"]
+        )
+    }
+
+    func testAPartnerThatIsNeitherPresentedNorLawLeavesTheBillAlone() {
+        let bill = waiting { $0.twin = Bill(id: "s1", number: "S. 1", origin: "senate", title: "A bill", stage: "second") }
         let model = rules(bill).meter(bill, withPopup: true)
-        XCTAssertFalse(model.gone, "a partner on the President's desk could still be vetoed")
+        XCTAssertFalse(model.gone)
         XCTAssertEqual(model.lastStation, 4)
+    }
+
+    func testABillThatIsItselfPresentedIsNeverGrey() {
+        let bill = waiting { $0.stage = "second"; $0.presented = true; $0.twin = Bill(id: "s1", number: "S. 1", origin: "senate", title: "A bill", stage: "second", presented: true) }
+        XCTAssertFalse(rules(bill).isSuperseded(bill))
     }
 
     func testTheSignedBillItselfStaysNormalAndItsTwinGoesGrey() throws {
@@ -217,5 +235,37 @@ final class RulesTests: XCTestCase {
         let bill = waiting { $0.stage = "second"; $0.presented = true; $0.tips = ["law": "Presented to the President, Dec 18, 2025."] }
         XCTAssertNotNil(rules(bill).meter(bill, withPopup: true).popup)
         XCTAssertNil(rules(bill).meter(bill, withPopup: true, isCompanion: true).popup)
+    }
+
+    func testAPartnerLineWithNoJoiningLineKeepsItsPresidentStation() throws {
+        // H.R. 1 is superseded (its twin was presented), so S. 2's line does not join it.
+        let twin = Bill(id: "s2", number: "S. 2", origin: "senate", title: "A bill", stage: "second", presented: true,
+                        tips: ["law": "Presented to the President, Dec 18, 2025."])
+        let bill = waiting { $0.twin = twin }
+        let r = rules(bill)
+        XCTAssertTrue(r.isSuperseded(bill))
+        let model = r.meter(twin, withPopup: true, isCompanion: true)
+        XCTAssertFalse(model.joinsPartner)
+        XCTAssertEqual(model.popup?.station, 4, "its own President station shows the popup")
+    }
+
+    func testAPartnerLineThatJoinsItsBillHidesItsPresidentStation() {
+        let twin = Bill(id: "s2", number: "S. 2", origin: "senate", title: "A bill", stage: "second")
+        let bill = waiting { $0.twin = twin }
+        let r = rules(bill)
+        XCTAssertFalse(r.isSuperseded(bill))
+        XCTAssertTrue(r.meter(twin, withPopup: true, isCompanion: true).joinsPartner)
+    }
+
+    func testTheLinesJoinOnlyWhileBothBillsAreActive() {
+        for (rejected, vetoed) in [(true, false), (false, true)] {
+            let deadTwin = Bill(id: "s2", number: "S. 2", origin: "senate", title: "A bill", stage: "committee", vetoed: vetoed, rejected: rejected)
+            let bill = waiting { $0.twin = deadTwin }
+            XCTAssertFalse(rules(bill).joinsPartner(deadTwin), "a dead twin does not join")
+
+            let liveTwin = Bill(id: "s2", number: "S. 2", origin: "senate", title: "A bill", stage: "committee")
+            let deadBill = waiting { $0.twin = liveTwin; $0.vetoed = vetoed; $0.rejected = rejected }
+            XCTAssertFalse(rules(deadBill).joinsPartner(liveTwin), "a dead bill's partner does not join it")
+        }
     }
 }

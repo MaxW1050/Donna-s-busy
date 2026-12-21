@@ -17,6 +17,7 @@ const PREFIX = { bills: "window.TRACKER = ", live: "window.LIVE = ", buzz: "wind
 
 const browser = await chromium.launch();
 let failed = 0;
+const contexts = [];  // every page a test opens is closed when the test ends, so memory does not pile up
 
 /* Render the page with the fixture data, after `edit` has changed the bills (parsed JSON) */
 async function open(edit = () => {}) {
@@ -29,6 +30,7 @@ async function open(edit = () => {}) {
     writeFileSync(join(site, "data", name + ".js"), prefix + JSON.stringify(data) + ";\n");
   }
   const context = await browser.newContext({ timezoneId: "America/New_York", locale: "en-US", viewport: { width: 1000, height: 900 } });
+  contexts.push(context);
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date(NOW));
   await page.goto("file://" + join(site, "index.html"));
@@ -45,8 +47,10 @@ async function tipOver(page, selector, i) {
   return page.evaluate(() => { const t = document.getElementById("tip"); return t.hidden ? null : t.innerText.replace(/\u00a0/g, " "); });
 }
 async function test(name, fn) {
+  if (process.env.ONLY && !name.includes(process.env.ONLY)) return;  // ONLY="text" runs just the tests whose name contains it
   try { await fn(); console.log("ok   " + name); }
   catch (e) { failed++; console.log("FAIL " + name + "\n     " + String(e.message).split("\n").join("\n     ")); }
+  finally { await Promise.all(contexts.splice(0).map((c) => c.close())); }
 }
 
 await test("a twin whose partner became law stops at a dashed stop, grey, with nothing after it", async () => {
@@ -58,8 +62,8 @@ await test("a twin whose partner became law stops at a dashed stop, grey, with n
   assert.ok(await page.$(`${meter} .track > .node.done`), "the reached station is filled");
   assert.ok(await page.$(`${meter} .track > .node.gone-stop`), "the first station it never reached is dashed");
   assert.deepEqual(await page.$$eval(`${meter} .scale span`, (s) => s.map((x) => x.textContent)), ["Introduced", "Committee"]);
-  assert.equal(await page.$(`${twin} .merge path`), null, "no line rises to the other bill's President station");
-  assert.equal(await page.$(`${meter} .pop`), null, "a superseded line has no next-session popup");
+  assert.ok(!(await page.$(`${twin} .merge path`)), "no line rises to the other bill's President station");
+  assert.ok(!(await page.$(`${meter} .pop`)), "a superseded line has no next-session popup");
 });
 
 await test("tapping the dashed stop says the other bill became law", async () => {
@@ -68,16 +72,40 @@ await test("tapping the dashed stop says the other bill became law", async () =>
   assert.equal(await tipOver(page, `${twin} .meter`, 1), "Superseded\nH.R. 8552 became law, Nov 23");
 });
 
-await test("a bill whose partner is only on the President's desk keeps its normal line", async () => {
+await test("a bill whose partner is on the President's desk is superseded too", async () => {
   const page = await open();
-  assert.equal(await page.$("#s4631 .meter.gone"), null);
+  assert.ok(!(await page.$("#s4631 .meter.gone")), "S. 4631 itself is the one on the desk");
   assert.equal((await page.$$("#s4631 .meter .track > .node")).length, 5);
+  const twin = await openTwin(page, "s4631");  // H.R. 5578 passed the House; S. 4631 was presented Dec 18
+  assert.ok(await page.$(`${twin} .meter.gone`), "H.R. 5578 is grey");
+  assert.equal((await page.$$(`${twin} .meter .track > .node`)).length, 4, "the dashed stop is the Senate");
+  assert.ok(!(await page.$(`${twin} .merge path`)), "no joining line into a President station it never reached");
+  assert.equal(await tipOver(page, `${twin} .meter`, 3), "Superseded\nS. 4631 was presented to the President, Dec 18");
+});
+
+await test("a bill that is itself presented is never grey, even if its partner is too", async () => {
+  const page = await open((data) => {
+    data.bills.find((x) => x.id === "s4631").twin.presented = true;  // pretend H.R. 5578 was also presented
+  });
+  assert.ok(!(await page.$("#s4631 .meter.gone")));
   const twin = await openTwin(page, "s4631");
-  assert.equal(await page.$(`${twin} .meter.gone`), null, "H.R. 5578 is not grey while S. 4631 awaits signature");
+  assert.ok(!(await page.$(`${twin} .meter.gone`)));
+});
+
+await test("a partner that is neither presented nor law leaves the bill alone", async () => {
+  const page = await open((data) => {
+    const b = data.bills.find((x) => x.id === "s4631");
+    delete b.presented; delete b.cleared;  // pretend S. 4631 has not reached the President
+  });
+  const twin = await openTwin(page, "s4631");
+  assert.ok(!(await page.$(`${twin} .meter.gone`)));
 });
 
 await test("a partner line that is not grey shows the next-session popup on its waiting station", async () => {
-  const page = await open();
+  const page = await open((data) => {
+    const b = data.bills.find((x) => x.id === "s4631");
+    delete b.presented; delete b.cleared;  // S. 4631 is not on the President's desk, so H.R. 5578 is still live
+  });
   const twin = await openTwin(page, "s4631");  // H.R. 5578 passed the House; the Senate is next
   const pop = (await page.textContent(`${twin} .meter .pop`)).replace(/\u00a0/g, " ");
   assert.match(pop, /^Next session Dec 21, 10 AM ET$/);
@@ -90,13 +118,50 @@ await test("a superseded line says so to a screen reader", async () => {
   assert.match(await page.getAttribute(`${twin} .track`, "aria-valuetext"), /superseded/i);
 });
 
+await test("a tracked bill whose partner is on the President's desk draws its own line grey too", async () => {
+  const page = await open();  // H.R. 3857 passed the House; its twin S. 2437 was presented Dec 18
+  assert.ok(await page.$("#hr3857 > .main > .meter.gone"), "H.R. 3857's own line is grey");
+  assert.equal((await page.$$("#hr3857 > .main > .meter .track > .node")).length, 4, "the dashed stop is the Senate");
+  assert.ok(!(await page.$("#s2437 > .main > .meter.gone")), "S. 2437 itself is the one on the desk");
+  const twin = await openTwin(page, "hr3857");
+  assert.ok(!(await page.$(`${twin} .merge path`)), "no purple line into H.R. 3857's unlit President circle");
+});
+
 await test("a tracked bill whose partner became law draws its own line grey too", async () => {
   const page = await open((data) => {
-    const b = data.bills.find((x) => x.id === "s2437");
-    b.twin.stage = "law";  // pretend H.R. 3857 was signed
+    const b = data.bills.find((x) => x.id === "hr3857");
+    b.twin.stage = "law"; delete b.twin.presented;  // pretend S. 2437 was signed
   });
-  assert.ok(await page.$("#s2437 > .main > .meter.gone"), "S. 2437's own line is grey");
-  assert.equal((await page.$$("#s2437 > .main > .meter .track > .node")).length, 5, "it had reached the second chamber, so the dashed stop is the President");
+  assert.ok(await page.$("#hr3857 > .main > .meter.gone"));
+  assert.equal(await tipOver(page, "#hr3857 > .main > .meter", 3), "Superseded\nS. 2437 became law, Dec 18");
+});
+
+await test("a partner line with no joining line shows its own President station", async () => {
+  const page = await open();
+  const twin = await openTwin(page, "hr3857");  // H.R. 3857 is grey, so S. 2437's line does not join it
+  assert.equal(await page.$eval(`${twin} .meter .track > .node:last-of-type`, (el) => getComputedStyle(el).display), "block");
+  assert.equal(await page.$eval(`${twin} .meter .scale span:last-child`, (el) => getComputedStyle(el).visibility), "visible");
+  const pop = (await page.textContent(`${twin} .meter .pop`)).replace(/\u00a0/g, " ");
+  assert.equal(pop, "Presented to the President, Dec 18");
+});
+
+await test("a partner line that joins its bill hides its own President station", async () => {
+  const page = await open();
+  const twin = await openTwin(page, "s4103");  // neither S. 4103 nor H.R. 2709 is presented or law
+  assert.equal(await page.$eval(`${twin} .meter .track > .node:last-of-type`, (el) => getComputedStyle(el).display), "none");
+  assert.ok(await page.$(`${twin} .merge path`), "the joining line is drawn");
+});
+
+await test("the lines join only while both bills are active: a voted-down or vetoed bill breaks the join", async () => {
+  for (const [name, mark] of [["voted down", { rejected: true }], ["vetoed", { vetoed: true }]]) {
+    const page = await open((data) => { Object.assign(data.bills.find((x) => x.id === "s4103").twin, mark); });
+    const twin = await openTwin(page, "s4103");  // H.R. 2709's line, marked dead
+    assert.ok(!(await page.$(`${twin} .merge path`)), name + ": no joining line to or from a dead bill");
+    assert.equal(await page.$eval(`${twin} .meter .track > .node:last-of-type`, (el) => getComputedStyle(el).display), "block", name + ": it keeps its own President station");
+  }
+  const page = await open((data) => { Object.assign(data.bills.find((x) => x.id === "s4103"), { rejected: true }); });
+  const twin = await openTwin(page, "s4103");  // the bill itself is dead, its partner is not
+  assert.ok(!(await page.$(`${twin} .merge path`)), "a dead bill's partner does not join it either");
 });
 
 await browser.close();
