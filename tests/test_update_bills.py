@@ -18,6 +18,46 @@ def build(btype, number, **extra):
     return ub.build_bill({"congress": 119, "type": btype, "number": number, **extra})
 
 
+class ReferralTests(unittest.TestCase):
+    """A bill still at "Introduced" says which committee it was sent to, and when."""
+
+    def tips_for(self, origin, actions):
+        bill = {"originChamber": origin, "introducedDate": "2026-05-11"}
+        stage, _events, tips, *_rest = ub.analyze(bill, actions, origin)
+        return stage, tips
+
+    def test_senate_bill_names_its_committee_and_date(self):
+        stage, tips = self.tips_for("Senate", [
+            {"actionDate": "2026-05-11", "text": "Read twice and referred to the Committee on Finance."}])
+        self.assertEqual(stage, "introduced")
+        self.assertEqual(tips["committee"], "Referred to the Committee on Finance, May 11, 2026.")
+
+    def test_house_bill_keeps_the_chamber_in_the_name(self):
+        _stage, tips = self.tips_for("House", [
+            {"actionDate": "2026-05-12", "text": "Referred to the House Committee on Agriculture."}])
+        self.assertEqual(tips["committee"], "Referred to the House Committee on Agriculture, May 12, 2026.")
+
+    def test_a_bill_sent_to_several_committees_names_the_first(self):
+        _stage, tips = self.tips_for("House", [
+            {"actionDate": "2026-05-12", "text": "Referred to the Committee on Ways and Means, and in addition to the "
+                                                  "Committees on Agriculture and Armed Services, for a period to be determined."}])
+        self.assertEqual(tips["committee"], "Referred to the Committee on Ways and Means, May 12, 2026.")
+
+    def test_a_subcommittee_referral_does_not_replace_the_committee(self):
+        _stage, tips = self.tips_for("House", [
+            {"actionDate": "2026-05-12", "text": "Referred to the House Committee on Agriculture."},
+            {"actionDate": "2026-06-02", "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."}])
+        self.assertEqual(tips["committee"], "Referred to the House Committee on Agriculture, May 12, 2026.")
+
+    def test_no_referral_no_tip(self):
+        _stage, tips = self.tips_for("Senate", [])
+        self.assertNotIn("committee", tips)
+
+    def test_a_bill_that_skipped_committee_keeps_the_skipped_note(self):
+        b = build("s", 4631)
+        self.assertEqual(b["tips"]["committee"], "Skipped. No committee vote.")
+
+
 class StageTests(unittest.TestCase):
     def test_signed_law(self):
         b = build("hr", 2347)
