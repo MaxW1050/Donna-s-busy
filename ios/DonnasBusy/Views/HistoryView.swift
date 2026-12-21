@@ -5,7 +5,9 @@ import SwiftUI
 /// History sits above the latest update so that opening it never moves the latest update.
 struct HistoryView: View {
     let latest: HistoryItem?
-    let history: [HistoryItem]
+    let hasHistory: Bool
+    /// Builds the older entries; called only while History is open.
+    let history: () -> [HistoryItem]
     let isOpen: Bool
     let onToggle: () -> Void
 
@@ -13,7 +15,7 @@ struct HistoryView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if !history.isEmpty {
+            if hasHistory {
                 Button(action: toggle) {
                     HStack(spacing: 6) {
                         Image(systemName: "play.fill")
@@ -33,12 +35,13 @@ struct HistoryView: View {
             }
             if let latest {
                 HistoryEntryView(item: latest)
-                    .padding(.top, history.isEmpty ? 14 : 0)
+                    .padding(.top, hasHistory ? 0 : 14)
             }
             if isOpen {
+                let items = history()
                 VStack(alignment: .leading, spacing: 8) {
-                    ForEach(history.indices, id: \.self) { index in
-                        HistoryEntryView(item: history[index])
+                    ForEach(items.indices, id: \.self) { index in
+                        HistoryEntryView(item: items[index])
                     }
                 }
                 .padding(.top, 8)

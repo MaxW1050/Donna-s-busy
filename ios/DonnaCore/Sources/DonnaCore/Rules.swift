@@ -67,7 +67,7 @@ public struct Rules: Sendable {
     private let trackedIDs: Set<String>
     private let members: [Member]
     private let haystacks: [String]
-    private let thisYear: String
+    private let yearPatterns: YearPatterns
 
     private struct Member: Sendable {
         let regex: NSRegularExpression
@@ -115,9 +115,7 @@ public struct Rules: Sendable {
             return "\(bill.number) \(squeezed) \(bill.title) \(bill.summary ?? "")".lowercased()
         }
 
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = Rules.eastern
-        thisYear = String(calendar.component(.year, from: now))
+        yearPatterns = YearPatterns.forYear(String(Rules.easternCalendar.component(.year, from: now)))
     }
 
     private static func collectStrings(_ bill: Bill, into out: inout [String]) {
@@ -186,26 +184,44 @@ public struct Rules: Sendable {
 
     /// Reads a date the way JavaScript's `new Date(string)` would for the shapes the pipelines write.
     static func parseDate(_ text: String) -> Date? {
-        let internet = ISO8601DateFormatter()
-        internet.formatOptions = [.withInternetDateTime]
-        if let date = internet.date(from: text) { return date }
-        internet.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        if let date = internet.date(from: text) { return date }
-        for (format, zone) in [("yyyy-MM-dd'T'HH:mm:ss", eastern), ("yyyy-MM-dd'T'HH:mm", eastern), ("yyyy-MM-dd", TimeZone.gmt)] {
-            let formatter = DateFormatter()
-            formatter.locale = Locale(identifier: "en_US_POSIX")
-            formatter.timeZone = zone
-            formatter.dateFormat = format
-            if let date = formatter.date(from: text) { return date }
-        }
-        return nil
+        if let date = internetFormatter.date(from: text) { return date }
+        if let date = fractionalFormatter.date(from: text) { return date }
+        return localFormatters.lazy.compactMap { $0.date(from: text) }.first
     }
+
+    // Formatters are expensive to make, so they are made once. They are only used to read, which is safe from any thread.
+    private static let internetFormatter: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        return formatter
+    }()
+
+    private static let fractionalFormatter: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return formatter
+    }()
+
+    /// Dates with no offset: Eastern time, except a bare date, which JavaScript reads as UTC.
+    private static let localFormatters: [DateFormatter] = [
+        ("yyyy-MM-dd'T'HH:mm:ss", eastern), ("yyyy-MM-dd'T'HH:mm", eastern), ("yyyy-MM-dd", TimeZone.gmt),
+    ].map { format, zone in
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = zone
+        formatter.dateFormat = format
+        return formatter
+    }
+
+    static let easternCalendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = eastern
+        return calendar
+    }()
 
     /// "Dec 18, 2 PM ET", with no-break spaces so it stays on one line.
     static func etText(_ date: Date) -> String {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = eastern
-        let c = calendar.dateComponents([.month, .day, .hour, .minute], from: date)
+        let c = easternCalendar.dateComponents([.month, .day, .hour, .minute], from: date)
         let hour = c.hour ?? 0
         let clock = (hour % 12 == 0 ? 12 : hour % 12).formatted(.number.grouping(.never))
         let minute = c.minute ?? 0
@@ -293,7 +309,6 @@ public struct Rules: Sendable {
     }
 
     private func concise(_ text: String) -> String {
-        let yearEnd = Text.regex(", \(thisYear)\\z")
         let shortened = Text.replaceFirst(text, Patterns.signed, "signed ")
         let lines = Text.split(shortened, Patterns.sentenceBreak).map { sentence in
             var s = Text.replaceFirst(sentence, Patterns.trailingDot, "")
@@ -302,7 +317,7 @@ public struct Rules: Sendable {
             s = Text.replaceFirst(s, Patterns.amendment, "")
             s = Text.replaceFirst(s, Patterns.chamberAmendment, " $1 amendment")
             s = Text.replaceFirst(s, Patterns.tally, " $1")
-            return Text.replaceFirst(s, yearEnd, "")
+            return Text.replaceFirst(s, yearPatterns.atEnd, "")
         }
         return glue(lines.joined(separator: "\n"))
     }
@@ -313,7 +328,7 @@ public struct Rules: Sendable {
         if i == Stage.introduced.rawValue {
             t = Text.replaceFirst(t, Patterns.introducedBy, "By ")
             if Text.matches(t, Patterns.member) { t = "By " + t }
-            return (Text.replaceFirst(t, Text.regex(", \(thisYear)(?=\\.)"), ""), true)
+            return (Text.replaceFirst(t, yearPatterns.beforeDot, ""), true)
         }
         if Text.matches(t, Patterns.skipped) { return (Text.replaceFirst(t, Patterns.skipped, ""), true) }
         return (concise(t), false)
@@ -459,6 +474,11 @@ public struct Rules: Sendable {
         return item(date: bill.updated, text: status, source: source)
     }
 
+    /// Whether `history(_:)` has anything in it, without building it.
+    public func hasHistory(_ bill: Bill) -> Bool {
+        bill.events.count - (latestIndex(bill) == nil ? 0 : 1) > 0
+    }
+
     /// Every event except the one shown as the latest update, newest first.
     public func history(_ bill: Bill) -> [HistoryItem] {
         let skip = latestIndex(bill)
@@ -489,7 +509,7 @@ public struct Rules: Sendable {
     }
 
     /// The bills the list shows: filtered by chamber and search text, then sorted (stable).
-    public func bills(query: String, chamber: Chamber, sort: SortOrder) -> [Bill] {
+    public func bills(query: String, chamber: Chamber, sort: BillSort) -> [Bill] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let buzz = snapshot.buzz?.counts ?? [:]
         let rows = snapshot.tracker.bills.enumerated().filter { index, bill in

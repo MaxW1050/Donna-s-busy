@@ -3,8 +3,10 @@ import XCTest
 @testable import DonnaCore
 
 enum Fixture {
-    static func data(_ name: String) throws -> Data {
-        let url = try XCTUnwrap(Bundle.module.url(forResource: name, withExtension: "json", subdirectory: "Fixtures"))
+    /// A fixture file; `folder` is a subfolder of Fixtures ("edge" holds the rarer states).
+    static func data(_ name: String, folder: String? = nil) throws -> Data {
+        let directory = folder.map { "Fixtures/" + $0 } ?? "Fixtures"
+        let url = try XCTUnwrap(Bundle.module.url(forResource: name, withExtension: "json", subdirectory: directory))
         return try Data(contentsOf: url)
     }
 }

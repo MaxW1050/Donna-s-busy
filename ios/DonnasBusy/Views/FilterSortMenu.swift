@@ -17,7 +17,7 @@ struct FilterSortMenu: View {
             }
             Section("Sort by") {
                 Picker("Sort by", selection: $model.sort) {
-                    ForEach(SortOrder.allCases) { order in
+                    ForEach(BillSort.allCases) { order in
                         Text(order.title).tag(order)
                     }
                 }

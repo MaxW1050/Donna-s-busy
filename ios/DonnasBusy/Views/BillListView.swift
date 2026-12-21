@@ -110,6 +110,7 @@ struct BillListView: View {
         .task(id: scenePhase) {
             if scenePhase == .active {
                 await model.becameActive()
+                await model.keepClockFresh()
             }
         }
     }
@@ -127,6 +128,10 @@ struct BillListView: View {
     /// Scrolls once the list has been rebuilt for the new filter.
     private func scroll(to target: String?, with proxy: ScrollViewProxy) async {
         guard let target else { return }
+        // Cleared even when the task is cancelled, so tapping the same companion number again scrolls again.
+        defer {
+            if scrollTarget == target { scrollTarget = nil }
+        }
         // Let the list rebuild for a cleared filter first.
         try? await Task.sleep(for: .milliseconds(80))
         guard !Task.isCancelled else { return }
@@ -137,7 +142,6 @@ struct BillListView: View {
         try? await Task.sleep(for: .milliseconds(550))
         guard !Task.isCancelled else { return }
         proxy.scrollTo(target, anchor: .top)
-        scrollTarget = nil
     }
 
     private func showSteps() {

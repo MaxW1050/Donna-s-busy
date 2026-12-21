@@ -26,6 +26,8 @@ struct ProgressLineView: View {
     /// Whether `onScrollVisibilityChange` has reported at all; if it never does, a short fallback plays the line.
     @State private var heardVisibility = false
     @State private var isOnScreen = true
+    /// Whether the line has actually been visible. A line the lazy list built but never showed stays armed.
+    @State private var wasVisible = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.lineTracker) private var tracker
     /// Room above the line for the popup, as the site leaves; grows with the text size.
@@ -134,9 +136,13 @@ struct ProgressLineView: View {
             return
         }
         if visible {
+            wasVisible = true
             tracker.enter(trackerKey)
         } else {
             tracker.leave(trackerKey)
+            // Only a line that was on screen can have left through the top or the bottom.
+            guard wasVisible else { return }
+            wasVisible = false
         }
         // With Reduce Motion a line is never played: no frames are drawn for it.
         if reduceMotion {

@@ -18,7 +18,7 @@ final class AppModel {
 
     var query = ""
     var chamber = Chamber.all
-    var sort = SortOrder.buzz
+    var sort = BillSort.buzz
 
     private let loader: SnapshotLoader
     @ObservationIgnored private var lastRefresh: Date?
@@ -44,6 +44,16 @@ final class AppModel {
     /// Downloads fresh data for a pull-to-refresh.
     func refresh() async {
         await load(showsStatus: false)
+    }
+
+    /// Keeps the rules' clock moving while the app is in use, so "In session" and "Next session" do not go stale.
+    /// Runs until the calling task is cancelled.
+    func keepClockFresh() async {
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(60))
+            if Task.isCancelled { return }
+            rules = Rules(snapshot: snapshot, now: .now)
+        }
     }
 
     /// Called when the app becomes active: brings the rules' clock up to date, then refreshes if the data is old.

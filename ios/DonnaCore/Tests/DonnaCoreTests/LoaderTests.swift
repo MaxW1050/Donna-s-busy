@@ -131,4 +131,33 @@ final class LoaderTests: XCTestCase {
         _ = try await loader(fixtures()).refresh()
         XCTAssertTrue(FileManager.default.fileExists(atPath: directory.path))
     }
+
+    func testEmptyBillListKeepsTheCache() async throws {
+        let files = try fixtures()
+        _ = try await loader(files).refresh()
+        var empty = files
+        empty["bills"] = Data(#"{"generatedAt":"2099-01-01T00:00:00Z","bills":[]}"#.utf8)
+        do { _ = try await loader(empty).refresh(); XCTFail("expected a throw") } catch is SnapshotLoader.EmptyBillList {}
+        XCTAssertEqual(saved("bills"), files["bills"])
+    }
+
+    func testEmptyBillListIsFineWhenThereIsNothingToKeep() async throws {
+        let snapshot = try await loader(["bills": Data(#"{"bills":[]}"#.utf8)]).refresh()
+        XCTAssertTrue(snapshot.tracker.bills.isEmpty)
+    }
+
+    func testBundledSnapshotWinsWhenItIsNewerThanTheSavedCopy() async throws {
+        let files = try fixtures()
+        _ = try await loader(files).refresh()
+        let saved = try Snapshot.decode(bills: files["bills"]!, live: nil, buzz: nil)
+        var newer = saved
+        newer.tracker.generatedAt = "2099-01-01T00:00:00Z"
+        XCTAssertEqual(loader([:], bundled: newer).cached(), newer)
+        var older = saved
+        older.tracker.generatedAt = "2000-01-01T00:00:00Z"
+        XCTAssertEqual(loader([:], bundled: older).cached()?.tracker.generatedAt, saved.tracker.generatedAt)
+        var same = saved
+        same.tracker.bills = []
+        XCTAssertEqual(loader([:], bundled: same).cached()?.tracker.bills.count, saved.tracker.bills.count)
+    }
 }

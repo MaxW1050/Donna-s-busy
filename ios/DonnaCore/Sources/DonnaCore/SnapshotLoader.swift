@@ -46,9 +46,19 @@ public struct SnapshotLoader: Sendable {
         self.fetcher = fetcher
     }
 
-    /// The last saved copy if its bills file decodes, otherwise the bundled snapshot.
+    /// The last saved copy if its bills file decodes, otherwise the bundled snapshot. A bundled snapshot that is newer
+    /// than the saved copy (the app was updated since) wins.
     public func cached() -> Snapshot? {
-        saved() ?? bundled
+        guard let saved = saved() else { return bundled }
+        if let bundled, Self.isNewer(bundled.tracker.generatedAt, than: saved.tracker.generatedAt) {
+            return bundled
+        }
+        return saved
+    }
+
+    /// The download's list was empty although a copy with bills exists, so it was not used.
+    public struct EmptyBillList: Error, Equatable {
+        public init() {}
     }
 
     /// Downloads fresh data. `bills.json` is required: if it fails or does not decode this throws and the cache is
@@ -61,11 +71,15 @@ public struct SnapshotLoader: Sendable {
 
         let billsData = try bills.get()
         let tracker = try JSONDecoder().decode(TrackerData.self, from: billsData)
+        let previous = cached() ?? bundled
+        // An empty list is almost certainly a bad publish, not Congress having nothing to track.
+        if tracker.bills.isEmpty, previous?.tracker.bills.isEmpty == false {
+            throw EmptyBillList()
+        }
 
         let freshLive = Self.decoded(LiveData.self, from: live)
         let freshBuzz = Self.decoded(BuzzData.self, from: buzz)
 
-        let previous = cached() ?? bundled
         let snapshot = Snapshot(
             tracker: tracker,
             live: freshLive?.value ?? previous?.live,
@@ -91,6 +105,16 @@ public struct SnapshotLoader: Sendable {
         } catch {
             return .failure(error)
         }
+    }
+
+    /// Whether `a` is a later `generatedAt` than `b`. A missing one is older than any date.
+    private static func isNewer(_ a: String?, than b: String?) -> Bool {
+        guard let a else { return false }
+        guard let b else { return true }
+        if let first = try? Date(a, strategy: .iso8601), let second = try? Date(b, strategy: .iso8601) {
+            return first > second
+        }
+        return a > b
     }
 
     private func fileURL(_ name: String) -> URL {

@@ -15,7 +15,7 @@ public enum Chamber: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-public enum SortOrder: String, CaseIterable, Identifiable, Sendable {
+public enum BillSort: String, CaseIterable, Identifiable, Sendable {
     case buzz
     case progressDesc = "progress-desc"
     case progressAsc = "progress-asc"

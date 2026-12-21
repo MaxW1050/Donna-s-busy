@@ -34,15 +34,47 @@ private struct Golden: Decodable {
 }
 
 final class ParityTests: XCTestCase {
+    private struct Case {
+        var name: String
+        var golden: Golden
+        var snapshot: Snapshot
+        var rules: Rules
+    }
+
+    private var cases: [Case] = []
+    private var caseName = ""
     private var golden: Golden!
     private var snapshot: Snapshot!
     private var rules: Rules!
 
+    /// The page's usual state, and the rarer ones (vetoes, rejected bills, a scheduled vote, a chamber in session).
     override func setUpWithError() throws {
-        golden = try JSONDecoder().decode(Golden.self, from: Fixture.data("golden"))
-        snapshot = try Snapshot.decode(bills: Fixture.data("bills"), live: Fixture.data("live"), buzz: Fixture.data("buzz"))
+        cases = try [
+            try load(name: "main", golden: "golden", folder: nil),
+            try load(name: "edge", golden: "golden-edge", folder: "edge"),
+        ]
+    }
+
+    private func load(name: String, golden goldenName: String, folder: String?) throws -> Case {
+        let golden = try JSONDecoder().decode(Golden.self, from: Fixture.data(goldenName))
+        let snapshot = try Snapshot.decode(
+            bills: Fixture.data("bills", folder: folder),
+            live: Fixture.data("live", folder: folder),
+            buzz: Fixture.data("buzz", folder: folder)
+        )
         let now = try XCTUnwrap(ISO8601DateFormatter().date(from: golden.now))
-        rules = Rules(snapshot: snapshot, now: now)
+        return Case(name: name, golden: golden, snapshot: snapshot, rules: Rules(snapshot: snapshot, now: now))
+    }
+
+    /// Runs a check against every golden file, with the case's name in any failure message.
+    private func eachCase(_ body: () throws -> Void) throws {
+        for current in cases {
+            caseName = current.name
+            golden = current.golden
+            snapshot = current.snapshot
+            rules = current.rules
+            try body()
+        }
     }
 
     private func runs(_ g: [Golden.GRun]) -> [Run] {
@@ -51,7 +83,7 @@ final class ParityTests: XCTestCase {
 
     private func check<T: Equatable>(_ actual: T, _ expected: T, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
         if actual != expected {
-            XCTFail("\(what)\n  swift: \(actual)\n  page:  \(expected)", file: file, line: line)
+            XCTFail("[\(caseName)] \(what)\n  swift: \(actual)\n  page:  \(expected)", file: file, line: line)
         }
     }
 
@@ -103,85 +135,115 @@ final class ParityTests: XCTestCase {
         check(item?.source, g?.source, "\(name): source")
     }
 
-    func testGoldenCoversEveryBill() {
-        XCTAssertEqual(golden.bills.map(\.id).sorted(), snapshot.tracker.bills.map(\.id).sorted())
-        XCTAssertGreaterThan(golden.bills.count, 10)
-        let tips = golden.bills.flatMap(\.meter.stations).count { $0.tip != nil }
-        XCTAssertGreaterThan(tips, 20, "the golden file should exercise tooltips")
-        let colored = golden.bills.flatMap(\.header.summary).count { $0.party != nil }
-        XCTAssertGreaterThan(colored, 5, "the golden file should exercise party colors")
-        XCTAssertEqual(golden.bills.count { $0.twin != nil }, snapshot.tracker.bills.count { $0.twin != nil })
+    func testGoldenCoversEveryBill() throws {
+        try eachCase {
+            XCTAssertEqual(golden.bills.map(\.id).sorted(), snapshot.tracker.bills.map(\.id).sorted())
+            XCTAssertGreaterThan(golden.bills.count, 10)
+            let tips = golden.bills.flatMap(\.meter.stations).count { $0.tip != nil }
+            XCTAssertGreaterThan(tips, 20, "the golden file should exercise tooltips")
+            let colored = golden.bills.flatMap(\.header.summary).count { $0.party != nil }
+            XCTAssertGreaterThan(colored, 5, "the golden file should exercise party colors")
+            XCTAssertEqual(golden.bills.count { $0.twin != nil }, snapshot.tracker.bills.count { $0.twin != nil })
+        }
     }
 
     func testHeadersMatch() throws {
-        for g in golden.bills {
-            let bill = try XCTUnwrap(rules.bill(id: g.id))
-            check(bill.number, g.header.number, "\(g.id): header number")
-            check(Rules.originLabel(bill), g.header.originLabel, "\(g.id): origin label")
-            check(bill.congressUrl, g.header.url, "\(g.id): url")
-            check(bill.title, g.header.title, "\(g.id): title")
-            check(rules.rich(bill.summary ?? ""), runs(g.header.summary), "\(g.id): summary runs")
+        try eachCase {
+            for g in golden.bills {
+                let bill = try XCTUnwrap(rules.bill(id: g.id))
+                check(bill.number, g.header.number, "\(g.id): header number")
+                check(Rules.originLabel(bill), g.header.originLabel, "\(g.id): origin label")
+                check(bill.congressUrl, g.header.url, "\(g.id): url")
+                check(bill.title, g.header.title, "\(g.id): title")
+                check(rules.rich(bill.summary ?? ""), runs(g.header.summary), "\(g.id): summary runs")
+            }
         }
     }
 
     func testMetersAndTipsMatch() throws {
-        for g in golden.bills {
-            let bill = try XCTUnwrap(rules.bill(id: g.id))
-            compare(rules.meter(bill, withPopup: true), tipsFor: g.id, to: g.meter, "\(g.id) meter")
+        try eachCase {
+            for g in golden.bills {
+                let bill = try XCTUnwrap(rules.bill(id: g.id))
+                compare(rules.meter(bill, withPopup: true), tipsFor: g.id, to: g.meter, "\(g.id) meter")
+            }
         }
     }
 
     func testTwinsMatch() throws {
-        for g in golden.bills {
-            let bill = try XCTUnwrap(rules.bill(id: g.id))
-            guard let expected = g.twin else {
-                XCTAssertNil(bill.twin, "\(g.id): the page shows no companion")
-                continue
+        try eachCase {
+            for g in golden.bills {
+                let bill = try XCTUnwrap(rules.bill(id: g.id))
+                guard let expected = g.twin else {
+                    XCTAssertNil(bill.twin, "\(g.id): the page shows no companion")
+                    continue
+                }
+                let twin = try XCTUnwrap(bill.twin, "\(g.id): the page shows a companion")
+                check(twin.number, expected.number, "\(g.id) twin: number")
+                check(rules.isTracked(twin.id), expected.linked, "\(g.id) twin: linked")
+                check(rules.twinReachedPresident(twin), expected.reached, "\(g.id) twin: reached")
+                compare(rules.meter(twin, withPopup: false), tipsFor: twin.id, to: expected.meter, "\(g.id) twin meter")
             }
-            let twin = try XCTUnwrap(bill.twin, "\(g.id): the page shows a companion")
-            check(twin.number, expected.number, "\(g.id) twin: number")
-            check(rules.isTracked(twin.id), expected.linked, "\(g.id) twin: linked")
-            check(rules.twinReachedPresident(twin), expected.reached, "\(g.id) twin: reached")
-            compare(rules.meter(twin, withPopup: false), tipsFor: twin.id, to: expected.meter, "\(g.id) twin meter")
         }
     }
 
     func testLatestAndHistoryMatch() throws {
-        for g in golden.bills {
-            let bill = try XCTUnwrap(rules.bill(id: g.id))
-            compare(rules.latest(bill), to: g.latest, "\(g.id) latest")
-            let history = rules.history(bill)
-            check(history.count, g.history.count, "\(g.id): history count")
-            for (i, (item, expected)) in zip(history, g.history).enumerated() {
-                compare(item, to: expected, "\(g.id) history \(i)")
+        try eachCase {
+            for g in golden.bills {
+                let bill = try XCTUnwrap(rules.bill(id: g.id))
+                compare(rules.latest(bill), to: g.latest, "\(g.id) latest")
+                let history = rules.history(bill)
+                check(rules.hasHistory(bill), !history.isEmpty, "\(g.id): hasHistory")
+                check(history.count, g.history.count, "\(g.id): history count")
+                for (i, (item, expected)) in zip(history, g.history).enumerated() {
+                    compare(item, to: expected, "\(g.id) history \(i)")
+                }
             }
         }
     }
 
-    func testStepsMatch() {
-        check(Stage.allCases.map(\.name), golden.steps.map(\.name), "step names")
-        check(Stage.allCases.map(\.desc), golden.steps.map(\.desc), "step descriptions")
+    func testEdgeGoldenExercisesTheRarerStates() throws {
+        let edge = try XCTUnwrap(cases.first { $0.name == "edge" }).golden
+        let states = Set(edge.bills.flatMap(\.meter.stations).map(\.state))
+        XCTAssertTrue(states.isSuperset(of: ["stop", "stopDead", "wait"]))
+        let popups = edge.bills.compactMap { $0.meter.popup?.runs.map(\.text).joined() }
+        XCTAssertTrue(popups.contains("In session"))
+        XCTAssertTrue(popups.contains { $0.hasPrefix("Vote scheduled") })
+        XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Vetoed by the President" && $0.meter.outcome == "bad" })
+        XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Rejected" })
     }
 
-    func testTallyMatches() {
-        let tally = rules.tally()
-        check(tally.total, golden.tally.total, "tally total")
-        check(tally.parts.map(\.key), golden.tally.parts.map(\.key), "tally keys")
-        check(tally.parts.map(\.count), golden.tally.parts.map(\.count), "tally counts")
-        check(tally.parts.map(\.label), golden.tally.parts.map(\.label), "tally labels")
+    func testStepsMatch() throws {
+        try eachCase {
+            check(Stage.allCases.map(\.name), golden.steps.map(\.name), "step names")
+            check(Stage.allCases.map(\.desc), golden.steps.map(\.desc), "step descriptions")
+        }
+    }
+
+    func testTallyMatches() throws {
+        try eachCase {
+            let tally = rules.tally()
+            check(tally.total, golden.tally.total, "tally total")
+            check(tally.parts.map(\.key), golden.tally.parts.map(\.key), "tally keys")
+            check(tally.parts.map(\.count), golden.tally.parts.map(\.count), "tally counts")
+            check(tally.parts.map(\.label), golden.tally.parts.map(\.label), "tally labels")
+        }
     }
 
     func testOrderMatches() throws {
-        for sort in SortOrder.allCases {
-            let expected = try XCTUnwrap(golden.order[sort.rawValue], "golden has no order for \(sort.rawValue)")
-            check(rules.bills(query: "", chamber: .all, sort: sort).map(\.id), expected, "order \(sort.rawValue)")
+        try eachCase {
+            for sort in BillSort.allCases {
+                let expected = try XCTUnwrap(golden.order[sort.rawValue], "golden has no order for \(sort.rawValue)")
+                check(rules.bills(query: "", chamber: .all, sort: sort).map(\.id), expected, "order \(sort.rawValue)")
+            }
         }
     }
 
     func testSearchesMatch() throws {
-        for s in golden.searches {
-            let chamber = try XCTUnwrap(Chamber(rawValue: s.chamber))
-            check(rules.bills(query: s.q, chamber: chamber, sort: .buzz).map(\.id), s.ids, "search \"\(s.q)\" in \(s.chamber)")
+        try eachCase {
+            for s in golden.searches {
+                let chamber = try XCTUnwrap(Chamber(rawValue: s.chamber))
+                check(rules.bills(query: s.q, chamber: chamber, sort: .buzz).map(\.id), s.ids, "search \"\(s.q)\" in \(s.chamber)")
+            }
         }
     }
 }

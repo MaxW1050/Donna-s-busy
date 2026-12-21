@@ -64,7 +64,8 @@ struct BillCardView: View {
                 }
                 HistoryView(
                     latest: rules.latest(bill),
-                    history: rules.history(bill),
+                    hasHistory: rules.hasHistory(bill),
+                    history: { rules.history(bill) },
                     isOpen: openHistories.contains(bill.id),
                     onToggle: toggleHistory
                 )
