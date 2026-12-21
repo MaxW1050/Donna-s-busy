@@ -25,6 +25,8 @@ enum Theme {
     /// Electric red: a final no.
     static let bad = hex(rawBad)
     static let track = hex(0x35373C)
+    /// Neutral grey: this bill's partner became law, so it can no longer move.
+    static let gone = hex(0x7D8087)
     /// Orange: "In session" and a veto Congress can still override.
     static let session = hex(0xFF9A2E)
     static let total = hex(0xFFB84D)

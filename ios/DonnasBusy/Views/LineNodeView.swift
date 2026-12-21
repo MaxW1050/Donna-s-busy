@@ -51,7 +51,12 @@ struct LineNodeView: View {
             Circle()
                 .fill(Theme.surface)
                 .overlay { Circle().strokeBorder(Theme.track, lineWidth: 3) }
-            if station.state != .pending {
+            if station.state == .goneStop {
+                // The first station a superseded bill never reached: a dashed outline, nothing lit.
+                Circle()
+                    .fill(Theme.bg)
+                    .overlay { Circle().strokeBorder(Theme.muted, style: StrokeStyle(lineWidth: 2, dash: [3, 2])) }
+            } else if station.state != .pending {
                 Circle()
                     .fill(finalFill)
                     .overlay { Circle().strokeBorder(finalBorder, lineWidth: 3) }
@@ -80,7 +85,7 @@ struct LineNodeView: View {
 
     private var finalFill: Color {
         switch station.state {
-        case .pending: Theme.surface
+        case .pending, .goneStop: Theme.surface
         case .done, .stopDead: tone
         case .wait, .stop: Theme.bg
         }
@@ -88,7 +93,7 @@ struct LineNodeView: View {
 
     private var finalBorder: Color {
         switch station.state {
-        case .pending: Theme.track
+        case .pending, .goneStop: Theme.track
         case .done, .stopDead: tone
         case .wait: Theme.law
         case .stop: Theme.session

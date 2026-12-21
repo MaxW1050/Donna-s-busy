@@ -94,6 +94,7 @@ final class ParityTests: XCTestCase {
         case .wait: "wait"
         case .stop: "stop"
         case .stopDead: "stopDead"
+        case .goneStop: "goneStop"
         }
     }
 
@@ -114,8 +115,9 @@ final class ParityTests: XCTestCase {
         check(model.duration, g.duration, "\(name): duration")
         check(model.popup?.station, g.popup?.station, "\(name): popup station")
         check(model.popup?.runs, g.popup.map { runs($0.runs) }, "\(name): popup runs")
-        check(model.stations.count, g.stations.count, "\(name): station count")
-        for (i, (s, e)) in zip(model.stations, g.stations).enumerated() {
+        // The page draws only the stations up to the line's end; a superseded line ends at its dashed stop.
+        check(model.drawnStations.count, g.stations.count, "\(name): station count")
+        for (i, (s, e)) in zip(model.drawnStations, g.stations).enumerated() {
             let at = "\(name): station \(i)"
             check(state(s.state), e.state, "\(at) state")
             check(s.final, e.final, "\(at) final")
@@ -181,7 +183,7 @@ final class ParityTests: XCTestCase {
                 check(twin.number, expected.number, "\(g.id) twin: number")
                 check(rules.isTracked(twin.id), expected.linked, "\(g.id) twin: linked")
                 check(rules.twinReachedPresident(twin), expected.reached, "\(g.id) twin: reached")
-                compare(rules.meter(twin, withPopup: false), tipsFor: twin.id, to: expected.meter, "\(g.id) twin meter")
+                compare(rules.meter(twin, withPopup: true, isCompanion: true), tipsFor: twin.id, to: expected.meter, "\(g.id) twin meter")
             }
         }
     }

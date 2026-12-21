@@ -9,21 +9,24 @@ struct LineBarView: View {
     /// Which stations pulse now (see `LineAnimation.pulsesIdle`).
     let pulses: [Bool]
     let reduceMotion: Bool
-    /// A companion's line has no President station: its connector leaves from that column instead.
-    let hidesLastStation: Bool
+    /// The last station drawn. A companion's line has no President station (its connector leaves from that column
+    /// instead), and a superseded line ends at its dashed stop.
+    let shownThrough: Int
 
     private var visibleStationIndices: Range<Int> {
-        0..<(hidesLastStation ? max(meter.stations.count - 1, 0) : meter.stations.count)
+        0..<max(min(shownThrough + 1, meter.stations.count), 0)
     }
 
     var body: some View {
         let stationCount = CGFloat(meter.stations.count)
-        let tone = Theme.tone(for: meter.outcome, mix: frame.toneMix)
+        let tone = meter.gone ? Theme.gone : Theme.tone(for: meter.outcome, mix: frame.toneMix)
         let fullFill = width * CGFloat(max(meter.reach, 0)) / stationCount
+        // The grey track of a superseded line ends at its dashed stop.
+        let trackWidth = meter.gone ? width * ((CGFloat(meter.lastStation) + 0.5) / stationCount - 0.1) : width * 0.8
         ZStack(alignment: .topLeading) {
             Capsule()
                 .fill(Theme.track)
-                .frame(width: width * 0.8, height: 4)
+                .frame(width: trackWidth, height: 4)
                 .offset(x: width * 0.1, y: 14)
             Capsule()
                 .fill(tone)

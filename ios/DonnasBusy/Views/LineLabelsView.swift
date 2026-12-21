@@ -11,8 +11,9 @@ struct LineLabelsView: View {
     let lit: Bool
     /// True while the line plays: the labels brighten one after another instead of at once.
     let animates: Bool
-    /// A companion's line keeps the President label's space but not the label.
-    let hidesLast: Bool
+    /// Labels after this station are not shown, but keep their space: a companion's line has no President label, and
+    /// a superseded line ends at its dashed stop.
+    let shownThrough: Int
     /// Set to publish this row's measurements under the line's key (see `LineMark`).
     let markKey: String?
 
@@ -30,7 +31,7 @@ struct LineLabelsView: View {
                         marks(for: index == 0 ? .firstLabel : nil, anchor)
                     }
                     .frame(maxWidth: .infinity)
-                    .opacity(hidesLast && index == stations.count - 1 ? 0 : 1)
+                    .opacity(index > shownThrough ? 0 : 1)
             }
         }
         .anchorPreference(key: LineMarksKey.self, value: .bounds) { anchor in

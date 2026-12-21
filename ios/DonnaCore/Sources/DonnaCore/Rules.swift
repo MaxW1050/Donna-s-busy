@@ -1,7 +1,8 @@
 import Foundation
 
 public enum StationState: Equatable, Sendable {
-    case pending, done, wait, stop, stopDead
+    /// `goneStop` is the dashed stop that ends a superseded bill's line: the first station it never reached.
+    case pending, done, wait, stop, stopDead, goneStop
 }
 
 public struct Station: Equatable, Sendable {
@@ -36,6 +37,15 @@ public struct MeterModel: Equatable, Sendable {
     public var popup: Popup?
     /// Seconds the scroll-in fill takes.
     public var duration: Double
+    /// True once the bill's partner has become law: the line is grey and ends at its dashed stop.
+    public var gone: Bool
+    /// The last station drawn. Always the President station, except on a superseded line, which ends at its dashed stop.
+    public var lastStation: Int
+
+    /// The stations the line actually draws (`stations` always holds all five).
+    public var drawnStations: ArraySlice<Station> {
+        stations.prefix(lastStation + 1)
+    }
 }
 
 /// A dated line of text with an optional source link: one entry of a bill's history, or its latest update.
@@ -64,6 +74,8 @@ public struct Rules: Sendable {
     public let control: Control
 
     private let byID: [String: Bill]
+    /// The bill each bill is paired with: a tracked bill's own twin, and the tracked bill for a twin with no card.
+    private let partners: [String: Bill]
     private let trackedIDs: Set<String>
     private let members: [Member]
     private let haystacks: [String]
@@ -87,6 +99,10 @@ public struct Rules: Sendable {
             if let twin = bill.twin, map[twin.id] == nil { map[twin.id] = twin }
         }
         byID = map
+        var paired: [String: Bill] = [:]
+        for bill in bills { if let twin = bill.twin { paired[bill.id] = twin } }
+        for bill in bills { if let twin = bill.twin, paired[twin.id] == nil { paired[twin.id] = bill } }
+        partners = paired
         trackedIDs = Set(bills.map(\.id))
 
         // Every "Rep. Name (R-ST)" in the data (bills and their twins) teaches a member's party.
@@ -133,6 +149,29 @@ public struct Rules: Sendable {
     public func bill(id: String) -> Bill? { byID[id] }
 
     public func isTracked(_ id: String) -> Bool { trackedIDs.contains(id) }
+
+    /// A bill is superseded once its partner has become law, the one thing we can be sure of: it can no longer be voted
+    /// on, so its line is drawn grey and ends at the first station it never reached. Nothing in the data says a chamber
+    /// has quietly given up on a bill, so that is never guessed.
+    public func isSuperseded(_ bill: Bill) -> Bool {
+        guard let partner = partners[bill.id] else { return false }
+        return partner.stage == "law" && bill.stage != "law" && bill.rejected != true && bill.vetoed != true
+    }
+
+    /// "Nov 23", or "Nov 23, 2025" when it is not this year.
+    private func plainDate(_ iso: String) -> String {
+        let parts = iso.split(separator: "-")
+        guard parts.count == 3, let year = Int(parts[0]), let month = Int(parts[1]), let day = Int(parts[2]),
+              (1...12).contains(month)
+        else { return iso }
+        let thisYear = Rules.easternCalendar.component(.year, from: now)
+        return "\(Rules.months[month - 1]) \(day)" + (year == thisYear ? "" : ", \(year)")
+    }
+
+    private func supersededText(_ bill: Bill) -> String {
+        guard let partner = partners[bill.id] else { return "" }
+        return "Superseded.\n" + partner.number + " became law, " + plainDate(partner.updated)
+    }
 
     /// True once the companion has reached the President: signed, or waiting there and no longer being prepared.
     public func twinReachedPresident(_ twin: Bill) -> Bool {
@@ -293,6 +332,7 @@ public struct Rules: Sendable {
 
     private func tipText(_ bill: Bill, _ i: Int) -> String {
         guard let stage = Stage(rawValue: i) else { return "" }
+        if isSuperseded(bill), i == stepOf(bill) { return supersededText(bill) }  // the dashed stop says why the line ends
         if let own = bill.tips[stage.key], !own.isEmpty { return own }
         if i >= stepOf(bill) { return "" }
         // A chamber that has voted but is not in the bill's history yet takes its note from the floor feed.
@@ -325,6 +365,7 @@ public struct Rules: Sendable {
     /// What the tooltip says; `plain` text is not split into lines or shortened.
     private func tipView(_ bill: Bill, _ i: Int) -> (text: String, plain: Bool) {
         var t = tipText(bill, i)
+        if isSuperseded(bill), i == stepOf(bill) { return (glue(t), true) }
         if i == Stage.introduced.rawValue {
             t = Text.replaceFirst(t, Patterns.introducedBy, "By ")
             if Text.matches(t, Patterns.member) { t = "By " + t }
@@ -347,7 +388,7 @@ public struct Rules: Sendable {
     public func tip(billID: String, station: Int) -> [[Run]]? {
         guard let bill = byID[billID], Stage(rawValue: station) != nil, !tipText(bill, station).isEmpty else { return nil }
         let view = tipView(bill, station)
-        if view.plain { return [rich(view.text)] }
+        if view.plain { return view.text.components(separatedBy: "\n").map { rich($0) } }
         return view.text.components(separatedBy: "\n").map { line in
             let ns = line as NSString
             guard let m = Patterns.tipWord.firstMatch(in: line, range: Text.fullRange(line)) else { return rich(line) }
@@ -393,23 +434,28 @@ public struct Rules: Sendable {
 
     // MARK: Meter
 
-    public func meter(_ bill: Bill, withPopup: Bool) -> MeterModel {
+    /// `isCompanion` is a partner's line under a bill's card: it shows the same popup as a bill's own line, except over
+    /// the President station, where the line joining the two bills rises.
+    public func meter(_ bill: Bill, withPopup: Bool, isCompanion: Bool = false) -> MeterModel {
         let count = Stage.allCases.count
         let step = stepOf(bill)
+        let gone = isSuperseded(bill)
         let stopped = bill.vetoed == true || bill.rejected == true
         let dead = bill.rejected == true || bill.vetoFinal == true
         let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : .none
         let stageName = bill.vetoed == true ? "Vetoed by the President"
             : bill.rejected == true ? "Rejected"
             : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true)
-        let waiting = step < count && !stopped
-        let reach = preparing(bill) && waiting ? step - 1 : waiting || stopped ? step : step - 1
+        let waiting = step < count && !stopped && !gone
+        let reach = gone ? step - 1 : preparing(bill) && waiting ? step - 1 : waiting || stopped ? step : step - 1
         let duration = (max(0.2, 0.125 * Double(reach)) * 100).rounded() / 100
 
         let stations = Stage.allCases.map { stage in
             let i = stage.rawValue
             let state: StationState = if i == step && stopped {
                 dead ? .stopDead : .stop
+            } else if i == step && gone {
+                .goneStop
             } else if i == step && waiting {
                 .wait
             } else if i < step {
@@ -433,7 +479,7 @@ public struct Rules: Sendable {
         }
 
         var popup: Popup?
-        if withPopup, waiting {
+        if withPopup, waiting, !(isCompanion && step >= count - 1) {
             let text = popText(bill, step)
             if !text.isEmpty { popup = Popup(station: step, runs: popRuns(text)) }
         }
@@ -445,7 +491,9 @@ public struct Rules: Sendable {
             stageName: stageName,
             stations: stations,
             popup: popup,
-            duration: duration
+            duration: duration,
+            gone: gone,
+            lastStation: gone ? step : count - 1
         )
     }
 

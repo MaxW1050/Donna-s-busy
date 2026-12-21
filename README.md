@@ -79,11 +79,21 @@ Add an entry to `bills` in `data/watchlist.json`:
 
 Commit the change on github.com and the next run picks it up (or run the workflow by hand).
 
+### Where a bill waits in committee
+
+A bill still at Introduced gets a Committee tooltip from the latest referral to a full committee in its action log, for example "Referred to the Committee on Finance, May 11". A subcommittee never replaces the committee, and a bill sent to several committees names the first.
+
 ## Run the updater yourself
 
 ```bash
 CONGRESS_API_KEY=your-key python3 scripts/update_bills.py
 python3 -m unittest discover -s tests
+```
+
+The page's drawing of superseded bills and partner lines has its own browser check (it uses the iPhone app's saved data, so it needs no network):
+
+```bash
+node tests/pairs.test.mjs
 ```
 
 ## How a bill's step is decided
@@ -103,6 +113,14 @@ The updater finds a bill's companion in this order:
 1. The `companion` field in `data/watchlist.json`, if you set one.
 2. Congress.gov's own "Identical bill" link (its name for the same thing).
 3. A text match: for bills Congress.gov only calls "Related", it looks at related bills from the other chamber of the same Congress that have the same title, and compares the bill text word by word. At 95% or more the pair counts as companions. Each bill's earliest text is compared with every version of the other, because a bill is often introduced with the text its companion was amended to.
+
+### Superseded bills
+
+When a bill's partner has become law, the bill can no longer be voted on, so it is drawn differently, on its own card and in the companion's line alike. Its line is neutral grey up to the last station it reached, then one dashed station (the first it never reached), and nothing after that: no later stations or labels, and no line up to the other bill's President station. Tapping the dashed station says "Superseded. H.R. 8552 became law, Nov 23".
+
+Grey means one thing only: the partner is signed into law (its `laws` field in Congress.gov). A partner that is only on the President's desk does not count, since it could still be vetoed, and nothing in the data says a chamber has quietly given up on a bill, so that is never guessed. A bill that was voted down is red, as before.
+
+Either bill of a pair is treated the same way: there is no "main" bill. A partner's line that is not grey shows the same "Next session" popup as a bill's own line, over the station it waits on.
 
 No bill text is stored. `data/twins.json` keeps only each pair's score and the bills that have become law. A bill that became law keeps the companion it had and is no longer looked up. A score under 95% is trusted for a day and then checked again. A run makes at most 5 new text comparisons, so many new pairs are worked through over several runs. A vetoed bill keeps updating, since Congress can still override the veto.
 
