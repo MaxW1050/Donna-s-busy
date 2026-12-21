@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T04:27:03Z",
+ "generatedAt": "2026-12-21T17:36:12Z",
  "source": "Congress.gov API",
  "bills": [
   {
@@ -926,7 +926,8 @@
     "stage": "introduced",
     "updated": "2026-02-17",
     "tips": {
-     "introduced": "Introduced in the House by Rep. Gregory Meeks (D-NY), Feb 17, 2026."
+     "introduced": "Introduced in the House by Rep. Gregory Meeks (D-NY), Feb 17, 2026.",
+     "committee": "Referred to the House Committee on Foreign Affairs, Feb 17, 2026."
     },
     "congressUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/150",
     "status": "Introduced in the House by Rep. Gregory Meeks (D-NY).",
