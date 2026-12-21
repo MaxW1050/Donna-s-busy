@@ -239,7 +239,7 @@
        (voted down, or a veto that stands). A veto Congress can still override is not an outcome yet: orange ring, purple line. */
     const dead = b.rejected || b.vetoFinal;
     const result = dead ? "bad" : b.stage === "law" ? "ok" : "";  // a vetoed bill is never at "law", so an open veto gets neither
-    const stageName = b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared);
+    const stageName = (b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared)) + (isGone ? ", superseded" : "");
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
        where the bill is waiting to be passed, has a purple ring, a hollow center, and radiates. */
     const waiting = step < N && !stopped && !isGone;  // a bill that is waiting on its next station
@@ -449,7 +449,7 @@
     t.textContent = open ? "Hide companion" : "View companion";
     if (open && !box.querySelector(".meter")) { box.insertAdjacentHTML("beforeend", meter(BY_ID.get(box.closest(".card").id).twin, true)); watchLines(box); }
     box.hidden = !open;
-    if (open) layoutTwin(box);
+    if (open) { fitPops(); layoutTwin(box); }  // fit once the box is visible: a hidden popup has no width to measure
   });
   /* The companion's number goes to its own card. If the current search or filter hides that card, clear them first. */
   document.addEventListener("click", (e) => {

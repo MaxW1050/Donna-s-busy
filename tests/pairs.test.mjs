@@ -81,6 +81,13 @@ await test("a partner line that is not grey shows the next-session popup on its 
   const twin = await openTwin(page, "s4631");  // H.R. 5578 passed the House; the Senate is next
   const pop = (await page.textContent(`${twin} .meter .pop`)).replace(/\u00a0/g, " ");
   assert.match(pop, /^Next session Dec 21, 10 AM ET$/);
+  assert.notEqual(await page.$eval(`${twin} .meter .pop`, (el) => el.style.width), "", "the popup is fitted to its text when the companion opens");
+});
+
+await test("a superseded line says so to a screen reader", async () => {
+  const page = await open();
+  const twin = await openTwin(page, "hr8552");
+  assert.match(await page.getAttribute(`${twin} .track`, "aria-valuetext"), /superseded/i);
 });
 
 await test("a tracked bill whose partner became law draws its own line grey too", async () => {

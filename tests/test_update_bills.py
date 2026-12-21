@@ -49,6 +49,13 @@ class ReferralTests(unittest.TestCase):
             {"actionDate": "2026-06-02", "text": "Referred to the Subcommittee on Livestock, Dairy, and Poultry."}])
         self.assertEqual(tips["committee"], "Referred to the House Committee on Agriculture, May 12, 2026.")
 
+    def test_a_committee_name_with_commas_is_kept_whole(self):
+        for name in ("Commerce, Science, and Transportation", "Health, Education, Labor, and Pensions",
+                     "Banking, Housing, and Urban Affairs", "Agriculture, Nutrition, and Forestry"):
+            _stage, tips = self.tips_for("Senate", [
+                {"actionDate": "2026-05-11", "text": f"Read twice and referred to the Committee on {name}."}])
+            self.assertEqual(tips["committee"], f"Referred to the Committee on {name}, May 11, 2026.")
+
     def test_no_referral_no_tip(self):
         _stage, tips = self.tips_for("Senate", [])
         self.assertNotIn("committee", tips)

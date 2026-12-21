@@ -325,9 +325,11 @@ def analyze(bill, actions, default_origin):
     for a in actions:
         t, day = a["text"], a["actionDate"]
 
-        # "Referred to the Committee on Ways and Means, and in addition to ..." names the first committee only.
-        # A subcommittee does not match, so it never replaces the committee the bill went to.
-        m = re.search(r"[Rr]eferred to (?:the )?((?:House |Senate )?Committee on [^,.;(]+)", t)
+        # "Referred to the Committee on Ways and Means, and in addition to ..." names the first committee only. Some
+        # names hold commas ("Commerce, Science, and Transportation"), so the name runs to the end of the sentence
+        # unless a second committee or a time limit follows. A subcommittee does not match, so it never replaces
+        # the committee the bill went to.
+        m = re.search(r"[Rr]eferred to (?:the )?((?:House |Senate )?Committee on .+?)(?=, and in addition|, for a period|[.;(]|$)", t)
         if m and (referral is None or day >= referral[0]):
             referral = (day, m.group(1).strip())
 

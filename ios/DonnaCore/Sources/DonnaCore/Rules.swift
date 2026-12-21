@@ -433,9 +433,9 @@ public struct Rules: Sendable {
         let stopped = bill.vetoed == true || bill.rejected == true
         let dead = bill.rejected == true || bill.vetoFinal == true
         let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : .none
-        let stageName = bill.vetoed == true ? "Vetoed by the President"
+        let stageName = (bill.vetoed == true ? "Vetoed by the President"
             : bill.rejected == true ? "Rejected"
-            : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true)
+            : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true)) + (gone ? ", superseded" : "")
         let waiting = step < count && !stopped && !gone
         let reach = gone ? step - 1 : preparing(bill) && waiting ? step - 1 : waiting || stopped ? step : step - 1
         let duration = (max(0.2, 0.125 * Double(reach)) * 100).rounded() / 100
