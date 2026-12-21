@@ -13,6 +13,7 @@
   --bad: #ff2a4a;  /* electric red: a final no (voted down, or a veto that stands). Hotter than the Republican red above */
   --law-soft: #2a2640;
   --track: #35373c;
+  --gone: #7d8087;  /* neutral grey: this bill's partner became law, so it can no longer move */
   --session: #ff9a2e;  /* "In session" popup: orange */
   --mark: #ffb84d;
   --total: #ffb84d;
@@ -137,6 +138,12 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .meter { --tone: var(--law); --shift: calc(var(--dur) + .1s); }
 .meter.ok { --tone: var(--ok); }
 .meter.bad { --tone: var(--bad); }
+.meter.gone { --tone: var(--gone); }
+.meter.gone .track::before { right: calc(100% - var(--stop)); }  /* the grey track ends at the dashed stop */
+.node.gone-stop { background: var(--bg); border: 2px dashed var(--muted); }  /* the first station it never reached; nothing is drawn after it */
+.twin .meter.gone .track > .node:last-of-type { display: block; }
+.twin .meter.gone .scale span:last-child, .twin .meter.gone .hit:nth-child(5) { visibility: visible; }
+.twin .meter:has(.pop) { margin-top: 40px; }
 .meter.play.ok, .meter.play.bad { animation: tone .9s cubic-bezier(.35,0,.25,1) var(--shift) backwards; }
 .meter.play.ok .fill, .meter.play.bad .fill { animation: grow var(--dur) linear backwards, swell .9s ease-in-out var(--shift); }
 @keyframes tone { from { --tone: var(--law); } }
