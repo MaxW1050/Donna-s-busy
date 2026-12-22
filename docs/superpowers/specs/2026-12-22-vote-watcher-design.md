@@ -43,7 +43,19 @@ Not goals: a live vote tally, paid news wires, any AI calls, another hosting acc
   the others.
 
 ### News
-- Only while a vote is expected on a followed bill, read the quickest news feeds every 1 to 2 minutes.
+- A separate, fast headline check, run by the watcher. The hourly buzz job and its counts, which rank bills, stay as
+  they are. The fast check reuses its feed reading and bill matching.
+- It runs only while a vote is expected on a followed bill, on a few of the quickest feeds, and speeds up as the
+  result nears:
+
+  | Where the vote is | Reads news |
+  |---|---|
+  | Ordered, not yet under way | every 5 minutes |
+  | Under way | every 2 minutes |
+  | Result about due, or just in but not yet reported | every 30 to 60 seconds |
+
+- The Senate has no sign that a vote is ending, so its news pace stays at every 1 to 2 minutes.
+- A feed that refuses or slows us is dropped back to a slower pace.
 - A report counts when the headline names the bill (the buzz job's matching), says it passed or failed in a named
   chamber, and comes from AP or Reuters, or from two different outlets. (My proposal.)
 - A counted report also makes the watcher check the official record at once.
@@ -68,6 +80,8 @@ Not goals: a live vote tally, paid news wires, any AI calls, another hosting acc
   address that is fresh within about a minute and stays within GitHub's limits. If there is none, say so before
   building the rest.
 - **How fast the floor records update.** Time it on a real session day.
+- **How soon each feed shows a new story,** and which ones allow frequent reads. AP and Reuters come through Google
+  News searches, which may run late.
 - **Whether news beats the official record** often enough to be worth showing.
 
 ## Left to the builder
