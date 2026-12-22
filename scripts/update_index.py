@@ -142,20 +142,20 @@ def _git(*args, text=None):
                           capture_output=True, encoding="utf-8").stdout
 
 
-def read_published(remote):
-    """The list on the branch, or None when there is no branch yet. Raises when the remote cannot be read."""
-    if not _git("ls-remote", "--heads", remote, BRANCH).strip():
+def read_published(remote, branch=BRANCH, name=NAME):
+    """The file on the branch, or None when there is no branch yet. Raises when the remote cannot be read."""
+    if not _git("ls-remote", "--heads", remote, branch).strip():
         return None
-    _git("fetch", "-q", remote, BRANCH)  # one commit, so no --depth: that makes later pushes fail
-    return json.loads(_git("show", f"FETCH_HEAD:{NAME}"))
+    _git("fetch", "-q", remote, branch)  # one commit, so no --depth: that makes later pushes fail
+    return json.loads(_git("show", f"FETCH_HEAD:{name}"))
 
 
-def publish(text, remote):
+def publish(text, remote, branch=BRANCH, name=NAME):
     """Make `text` the branch's only file, in its only commit. The working tree is not touched."""
     blob = _git("hash-object", "-w", "--stdin", text=text).strip()
-    tree = _git("mktree", text=f"100644 blob {blob}\t{NAME}\n").strip()
-    commit = _git("commit-tree", tree, "-m", "Replace the bill list").strip()
-    _git("push", "-q", "--force", remote, f"{commit}:refs/heads/{BRANCH}")
+    tree = _git("mktree", text=f"100644 blob {blob}\t{name}\n").strip()
+    commit = _git("commit-tree", tree, "-m", f"Replace {name}").strip()
+    _git("push", "-q", "--force", remote, f"{commit}:refs/heads/{branch}")
 
 
 def main(argv):

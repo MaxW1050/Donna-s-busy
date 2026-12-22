@@ -23,15 +23,30 @@ const INDEX = {
 const browser = await chromium.launch();
 let failed = 0;
 const contexts = [];
-async function open({ index = INDEX, url = "", bills = BILLS } = {}) {
+/* A full card, as scripts/update_cards.py publishes it, for the resolution in the list */
+const CARD = {
+  id: "sres9998", congress: 119, number: "S.Res. 9998", origin: "senate", title: "A lighthouse resolution",
+  summary: "This resolution thanks keepers. Sponsored by Sen. Ann Lee (D-ME).", stage: "first", updated: "2026-12-01",
+  status: "Senate passed the bill by voice vote.", next: "", tips: {}, congressUrl: "https://www.congress.gov/x",
+  events: [{ date: "2026-11-01", text: "Introduced in the Senate." }, { date: "2026-12-01", text: "Senate passed the bill by voice vote." }],
+  listed: [{}, ["2026-12-01", "Agreed to in Senate."], null],
+  twin: { id: "hr9996", number: "H.R. 9996", origin: "house", title: "Twin", stage: "committee", updated: "2026-11-02", tips: {}, congressUrl: "https://www.congress.gov/y", how: "text" },
+};
+const CARDS = { congress: 119, bills: [CARD] };
+async function open({ index = INDEX, url = "", bills = BILLS, cards = null, asked = [] } = {}) {
   const site = mkdtempSync(join(tmpdir(), "search-"));
   for (const part of ["index.html", "css", "js"]) cpSync(join(ROOT, part), join(site, part), { recursive: true });
   mkdirSync(join(site, "data"));
   writeFileSync(join(site, "data", "bills.js"), "window.TRACKER = " + JSON.stringify(bills) + ";\n");
   const context = await browser.newContext({ viewport: { width: 1000, height: 900 } });
   contexts.push(context);
-  await context.route(/^https:/, (route) => !route.request().url().includes("bill-index") ? route.abort()
-    : index ? route.fulfill({ json: index, headers: { "access-control-allow-origin": "*" } }) : route.fulfill({ status: 404, headers: { "access-control-allow-origin": "*" } }));
+  await context.route(/^https:/, (route) => {
+    const url = route.request().url(), headers = { "access-control-allow-origin": "*" };
+    const data = url.includes("bill-index") ? index : url.includes("bill-cards") ? cards : undefined;
+    if (data === undefined) return route.abort();
+    asked.push(url.includes("bill-cards") ? "cards" : "index");
+    return data ? route.fulfill({ json: data, headers }) : route.fulfill({ status: 404, headers });
+  });
   const page = await context.newPage();
   await page.goto("file://" + join(site, "index.html") + url);
   await page.waitForSelector("#tally .total");  // drawn; a search link may match no bill of the page's own
@@ -130,6 +145,29 @@ await test("a phrase is not matched with its spaces taken out", async () => {
   await page.fill("#q", "in a");  // "criminal" holds "ina"
   await page.waitForFunction(() => !/lighthouse/i.test(document.querySelector("#list").innerText));
   assert.doesNotMatch(await page.innerText("#list"), /Criminal Justice Act/);
+});
+
+await test("a search result gets its full card, fetched only once someone searches", async () => {
+  const asked = [];
+  const page = await open({ cards: CARDS, asked });
+  await page.waitForTimeout(300);
+  assert.ok(!asked.includes("cards"));
+  await page.fill("#q", "lighthouse");
+  await page.waitForSelector("#sres9998 .sum");
+  assert.match(await page.innerText("#sres9998"), /thanks keepers.*View companion.*History/is);
+  assert.equal(await page.textContent("#sres9998 .sum .who.p-d"), "Ann Lee");  // a name only the card mentions
+  await page.click("#sres9998 .twintoggle");
+  await page.waitForSelector("#sres9998 .twin .meter");
+  assert.equal(await page.$("#hr9999 .sum"), null);  // no card for this one: it stays short
+});
+
+await test("a card older than the bill's latest action is not used", async () => {
+  const stale = { congress: 119, bills: [{ ...CARD, listed: [{}, ["2026-10-01", "Referred."], null] }] };
+  const page = await open({ cards: stale });
+  await page.fill("#q", "lighthouse");
+  await page.waitForSelector("#sres9998");
+  await page.waitForTimeout(400);
+  assert.equal(await page.$("#sres9998 .sum"), null);
 });
 
 await test("on a phone the two menus share a row", async () => {

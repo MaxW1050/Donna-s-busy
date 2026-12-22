@@ -96,7 +96,7 @@ Never put the key in a file in the repository. The repository is public.
 
 <br>
 
-Four GitHub Actions keep the data fresh. Three of them each rewrite a `.js` file the page loads (so it works from disk) and a `.json` copy the iPhone app downloads, then commits only if something changed.
+Five GitHub Actions keep the data fresh. Three of them each rewrite a `.js` file the page loads (so it works from disk) and a `.json` copy the iPhone app downloads, then commits only if something changed.
 
 | Action | Runs | What it does |
 |---|---|---|
@@ -104,6 +104,7 @@ Four GitHub Actions keep the data fresh. Three of them each rewrite a `.js` file
 | Floor activity (`poll-live.yml`) | every 5 minutes on weekdays, every 15 on weekends, 8 a.m. to midnight Eastern | For the bills on the page and the watchlist, reads the House Clerk floor XML and the Senate roll call and schedule feeds, and writes the popup line over a bill's next station (`data/live.js`). |
 | News buzz (`poll-buzz.yml`) | hourly | Counts distinct news headlines for each bill on the page or the watchlist over a rolling 7 days from the 17 feeds in `data/feeds.json`, and writes `data/buzz.js`. |
 | All bills download (`update-index.yml`) | every 4 hours | Lists every bill in Congress (number, title, latest action, stage) in `index.json` on the `bill-index` branch, which holds one commit that each update replaces. |
+| Full cards for search (`update-cards.yml`) | every hour | Builds the same full card for every other bill past introduction with action in the last 30 days, at most 60 a run, into `cards.json` on the `bill-cards` branch (also one replaced commit). The page fetches it when someone first searches, and shows a short card for a bill that has moved since its card was built. |
 
 - Run any of them on demand: repository → Actions → pick the workflow → Run workflow. GitHub sometimes starts scheduled runs several minutes late.
 - **Popup text.** A recent action reads like "Senate cloture agreed 92-7, Dec 17". Otherwise it shows "Next session Dec 21, 9 AM ET". "In session" (orange) means a chamber is sitting, not that this bill is being voted on. The feeds report votes that have happened, not ones under way, and give no times for committees. A "Vote scheduled" time needs a `voteAt` on the bill.

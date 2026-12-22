@@ -670,9 +670,19 @@ def home_entries(watch, listed):
         return watch
     rows = sorted(list_rows(listed), key=lambda r: r["actionDate"], reverse=True)  # stable: a day's bills keep the list's order
     rows.sort(key=lambda r: r["stage"] == STAGES[0])  # bills that moved first
+    return entries_for(rows[:HOME_COUNT], listed["congress"], watch)
+
+
+def entries_for(rows, congress, watch):
+    """The entries to build for rows of the list: the watchlist's own where it has one."""
     own = {(e["congress"], e["type"].lower(), e["number"]): e for e in watch}
-    keys = [(listed["congress"], r["type"], r["number"]) for r in rows[:HOME_COUNT]]
+    keys = [(congress, r["type"], r["number"]) for r in rows]
     return [own.get(k) or {"congress": k[0], "type": k[1], "number": k[2]} for k in keys]
+
+
+def list_lines(listed):
+    """{id: [date, latest action]} as the list has each bill, for telling which changed."""
+    return {entry_id(r): [r["actionDate"], r["action"]] for r in list_rows(listed)}
 
 
 def followed(watch):
@@ -697,16 +707,16 @@ def list_mark(entry, bill, lines):
     return [entry, lines.get(name), lines.get(twin["id"]) if twin else None]
 
 
-def to_build(entries, old_by_id, lines):
+def to_build(entries, old_by_id, lines, limit=None):
     """(entries to build now, {id: earlier copy to keep}, ids kept although they changed). Unchanged bills are kept;
-    past HOME_BUILDS, a changed bill keeps its earlier copy and a new one waits for a later run."""
+    past `limit` (HOME_BUILDS), a changed bill keeps its earlier copy and a new one waits for a later run."""
     build, keep, behind = [], {}, set()
     for entry in entries:
         name = entry_id(entry)
         old = old_by_id.get(name)
         if old and old.get("listed") == list_mark(entry, old, lines):
             keep[name] = dict(old)  # a copy, so a repeated companion search cannot hide its change
-        elif len(build) < HOME_BUILDS:
+        elif len(build) < (limit or HOME_BUILDS):
             build.append(entry)
         elif old:
             keep[name] = dict(old)
@@ -726,6 +736,58 @@ def describe(bills, today):
                 sponsor = bill.get("summary", "")
                 bill["summary"] = f"{text} {sponsor}".strip()
             bill["summaryTried"] = today
+
+
+# ------------------------------------------------------------------ building
+def refresh(entries, previous, lines, cache, limit=None):
+    """The bills for `entries`, in their order, or None when building them failed across the board. `previous` is the
+    last run's bills and `lines` what the list says now (None without a list: everything is built). `cache` is the
+    companion cache, updated in place."""
+    old_by_id = {b["id"]: b for b in previous}
+
+    def load(entry):
+        name = f"{entry['type']}{entry['number']}"
+        old = old_by_id.get(entry_id(entry))
+        try:
+            bill = build_bill(entry, old)
+            print(f"ok     {name}: {bill['stage']}")
+            return bill, False
+        except Exception as err:  # keep the old data rather than drop the bill
+            print(f"::warning::{name} failed ({type(err).__name__}: {err}); keeping previous data", file=sys.stderr)
+            return (dict(old) if old else None), True  # a copy, so attaching twins cannot hide a change from the comparison
+
+    build, kept, behind = entries, {}, set()
+    if lines is not None:
+        build, kept, behind = to_build(entries, old_by_id, lines, limit)
+    # Bills are independent, so fetch them side by side. map() keeps their order.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(load, build))
+    built = {entry_id(e): b for e, (b, _) in zip(build, results) if b}
+    found = {**kept, **built}
+    bills = [found[entry_id(e)] for e in entries if entry_id(e) in found]
+    failed_ids = {entry_id(e) for e, (_, failed) in zip(build, results) if failed}
+    if len(failed_ids) == len(build) >= 3 or (build and lines is None and len(failed_ids) == len(build)):
+        return None  # with a list, one or two bad bills are not an outage
+
+    # kept bills whose companion search did not finish are searched again, without building them again
+    search = build + [e for e in entries if kept.get(entry_id(e), {}).get("twinPending") and entry_id(e) not in behind]
+    today = date.today().isoformat()
+    unfinished = attach_twins(search, bills, cache, old_by_id, today, stale=behind | failed_ids)
+    if lines is not None:
+        describe(bills, today)
+        for entry in search:
+            bill = found.get(entry_id(entry))
+            if not bill:
+                continue
+            bill.pop("twinPending", None)
+            if bill["id"] in failed_ids:
+                bill.pop("listed", None)  # try again next run
+                continue
+            bill["listed"] = list_mark(entry, bill, lines)
+            if bill["id"] in unfinished:
+                bill["twinPending"] = True
+    prune_cache(cache, entries, bills)
+    return bills
 
 
 # --------------------------------------------------------------------- main
@@ -762,54 +824,12 @@ def run(argv):
             print("No bills in the list yet; the page is left as it is.")
             return 0
     previous = load_previous()
-    old_by_id = {b["id"]: b for b in previous.get("bills", [])}
-
-    def load(entry):
-        name = f"{entry['type']}{entry['number']}"
-        old = old_by_id.get(entry_id(entry))
-        try:
-            bill = build_bill(entry, old)
-            print(f"ok     {name}: {bill['stage']}")
-            return bill, False
-        except Exception as err:  # keep the old data rather than drop the bill
-            print(f"::warning::{name} failed ({type(err).__name__}: {err}); keeping previous data", file=sys.stderr)
-            return (dict(old) if old else None), True  # a copy, so attaching twins cannot hide a change from the comparison below
-
-    # Bills are independent, so fetch them side by side. map() keeps watchlist order.
-    lines, build, kept, behind = {}, watch, {}, set()
-    if listed:
-        lines = {entry_id(r): [r["actionDate"], r["action"]] for r in list_rows(listed)}
-        build, kept, behind = to_build(watch, old_by_id, lines)
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(load, build))
-    built = {entry_id(e): b for e, (b, _) in zip(build, results) if b}
-    found = {**kept, **built}
-    bills = [found[entry_id(e)] for e in watch if entry_id(e) in found]
-    failed_ids = {entry_id(e) for e, (_, failed) in zip(build, results) if failed}
-
-    if len(failed_ids) == len(build) >= 3:  # one or two bad bills are not an outage
+    cache = load_twins()
+    lines = list_lines(listed) if listed else None
+    bills = refresh(watch, previous.get("bills", []), lines, cache)
+    if bills is None:
         print("Every bill failed to update, so nothing was written.", file=sys.stderr)
         return 1
-
-    cache = load_twins()
-    # kept bills whose companion search did not finish are searched again, without building them again
-    search = build + [e for e in watch if kept.get(entry_id(e), {}).get("twinPending") and entry_id(e) not in behind]
-    today = date.today().isoformat()
-    unfinished = attach_twins(search, bills, cache, old_by_id, today, stale=behind | failed_ids)
-    if listed:
-        describe(bills, today)
-        for entry in search:
-            bill = found.get(entry_id(entry))
-            if not bill:
-                continue
-            bill.pop("twinPending", None)
-            if bill["id"] in failed_ids:
-                bill.pop("listed", None)  # try again next run
-                continue
-            bill["listed"] = list_mark(entry, bill, lines)
-            if bill["id"] in unfinished:
-                bill["twinPending"] = True
-    prune_cache(cache, watch, bills)
     save_twins(cache)
 
     if bills == previous.get("bills"):
