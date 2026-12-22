@@ -157,6 +157,8 @@ class MainTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.saved = (pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS, pb.time.sleep)
+        self.addCleanup(setattr, ub, "OUT", ub.OUT)
+        ub.OUT = self.tmp / "bills.js"  # no page bills: only the watchlist
         pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS = (self.tmp / n for n in ("watchlist.json", "buzz.js", "headlines.json", "feeds.json"))
         pb.WATCHLIST.write_text(json.dumps({"bills": [SEQ, FARM]}))
         pb.FEEDS.write_text(json.dumps({"feeds": [{"name": "Roll Call", "url": "https://a.example/rss"},
@@ -286,6 +288,8 @@ class EfficiencyTests(unittest.TestCase):
     def test_matchers_are_built_once_per_run_not_once_per_feed(self):
         tmp = Path(tempfile.mkdtemp())
         saved = (pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS, pb.time.sleep, pb.build_matchers)
+        self.addCleanup(setattr, ub, "OUT", ub.OUT)
+        ub.OUT = tmp / "bills.js"
         self.addCleanup(lambda: (setattr(pb, "WATCHLIST", saved[0]), setattr(pb, "OUT", saved[1]), setattr(pb, "LIBRARY", saved[2]),
                                  setattr(pb, "FEEDS", saved[3]), setattr(pb.time, "sleep", saved[4]), setattr(pb, "build_matchers", saved[5])))
         pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS = (tmp / n for n in ("w.json", "buzz.js", "h.json", "f.json"))

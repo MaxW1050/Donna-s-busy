@@ -2,7 +2,7 @@
 """Refresh data/buzz.js: how much news coverage each tracked bill got in the past 7 days.
 
 Reads the RSS/Atom feeds listed in data/feeds.json (about ten news sites, including the AP and Reuters wires).
-Each run downloads every feed once, matches the headlines against the bills in data/watchlist.json, and adds the
+Each run downloads every feed once, matches the headlines against the bills on the page (data/bills.js) and in data/watchlist.json, and adds the
 matches to data/headlines.json, a rolling 7-day library. A bill's buzz is how many distinct headlines it has there.
   1. Keyword match: a headline only counts if it contains the bill's short title, an alias from the watchlist
      ("aliases": ["Epstein files bill"]), or its bill number. Numbers below 100 (like "H.R. 1") are too ambiguous
@@ -33,7 +33,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from update_bills import TYPES, sitting  # noqa: E402
+from update_bills import TYPES, followed, sitting  # noqa: E402
 from poll_live import label_re  # noqa: E402
 from datafiles import mirror_json, read_js  # noqa: E402
 
@@ -222,7 +222,7 @@ def run(argv):
     except (OSError, ValueError, KeyError) as e:
         print("Cannot read the feeds list %s: %s" % (FEEDS, e))
         return 1
-    bills = json.loads(WATCHLIST.read_text())["bills"]
+    bills = followed(json.loads(WATCHLIST.read_text())["bills"])
     today = today_eastern()
     library = read_library()
     matchers = build_matchers(sitting(bills, today))  # a bill whose Congress ended collects no new headlines

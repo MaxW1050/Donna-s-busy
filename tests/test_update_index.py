@@ -37,6 +37,10 @@ class StageTests(unittest.TestCase):
         self.check("hr", "Placed on Senate Legislative Calendar under General Orders. Calendar No. 3.", "first")
         self.check("s", "Placed on the Union Calendar, Calendar No. 12.", "first")
 
+    def test_a_passed_bill_placed_straight_on_the_other_calendar(self):
+        self.check("hr", "Read the second time. Placed on Senate Legislative Calendar under General Orders.", "first")
+        self.check("hr", "Read twice. Placed on Senate Legislative Calendar under General Orders.", "first")
+
     def test_passage(self):
         self.check("sres", "Submitted in the Senate, considered, and agreed to without amendment.", "first")
         self.check("s", "Passed Senate without amendment by Unanimous Consent.", "first")

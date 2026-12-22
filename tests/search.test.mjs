@@ -16,7 +16,8 @@ const many = Array.from({ length: 60 }, (_, i) => ["s", 7000 + i, `Widget Act ${
 const INDEX = {
   congress: 119, generatedAt: "2026-12-20T12:00:00Z", fields: ["type", "number", "title", "actionDate", "action", "stage"],
   bills: [["hr", 9999, "Lighthouse <b>Repair</b> Act", "2026-03-02", "Referred to the Committee on Rules.", "introduced"],
-          ["sres", 9998, "A lighthouse resolution", "2026-12-01", "Agreed to in Senate.", "first"], ...many],
+          ["sres", 9998, "A lighthouse resolution", "2026-12-01", "Agreed to in Senate.", "first"], ...many,
+          ["hr", 9997, "Criminal Justice Act", "2026-02-01", "Referred.", "introduced"]],
 };
 
 const browser = await chromium.launch();
@@ -121,6 +122,14 @@ await test("words are searched from the third letter, bill numbers at once", asy
   await page.waitForSelector("#s7000");
   await page.fill("#q", "99");
   await page.waitForFunction(() => document.getElementById("sort").disabled);
+});
+
+await test("a phrase is not matched with its spaces taken out", async () => {
+  const page = await open();
+  await search(page, "lighthouse");
+  await page.fill("#q", "in a");  // "criminal" holds "ina"
+  await page.waitForFunction(() => !/lighthouse/i.test(document.querySelector("#list").innerText));
+  assert.doesNotMatch(await page.innerText("#list"), /Criminal Justice Act/);
 });
 
 await test("on a phone the two menus share a row", async () => {

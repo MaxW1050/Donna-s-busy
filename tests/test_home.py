@@ -30,7 +30,11 @@ class HomeEntriesTests(unittest.TestCase):
     def test_only_bills_that_moved_newest_first(self):
         listed = index(row("hr", 1, "2026-12-01"), row("hr", 2, "2026-12-03", "law"),
                        row("s", 3, "2026-12-09", "introduced"), row("s", 4, "2026-12-02", "first"))
-        self.assertEqual(self.names(ub.home_entries([], listed)), ["hr2", "s4", "hr1"])
+        self.assertEqual(self.names(ub.home_entries([], listed)), ["hr2", "s4", "hr1", "s3"])  # just filed ones fill up
+
+    def test_introduced_bills_only_fill_what_moved_ones_leave(self):
+        listed = index(*[row("hr", n, "2026-12-01") for n in range(1, 101)], row("s", 1, "2026-12-09", "introduced"))
+        self.assertNotIn("s1", self.names(ub.home_entries([], listed)))
 
     def test_no_more_than_a_hundred(self):
         listed = index(*[row("hr", n, "2026-12-01") for n in range(1, 151)])
@@ -63,6 +67,8 @@ class RunTests(unittest.TestCase):
                       mock.patch.object(ub, "WATCHLIST", root / "watchlist.json"),
                       mock.patch.object(ub, "build_bill", self.build_bill),
                       mock.patch.object(ub, "find_twin", lambda *a, **k: None),
+                      mock.patch.object(ub, "summary_from_api", lambda *a: ""),
+                      mock.patch.object(ub, "fetch", side_effect=OSError("no network in tests")),
                       mock.patch.object(ui, "read_published", lambda remote: self.listed),
                       mock.patch.dict("os.environ", {"CONGRESS_API_KEY": "x"})):
             patch.start()
@@ -124,6 +130,86 @@ class RunTests(unittest.TestCase):
         self.assertEqual(self.run_once(), [])
         self.watchlist.write_text(json.dumps({"bills": [dict(entry, title="Mine now")]}))
         self.assertEqual(self.run_once(), ["hr1"])
+
+
+    def test_a_changed_bill_past_the_limit_is_still_built_later(self):
+        self.listed = index(row("hr", 1, "2026-10-01"))
+        with mock.patch.object(ub, "find_twin", side_effect=ub.Deferred()):
+            self.run_once()  # hr1 now waits for its companion search
+        newer = [row("s", n, "2026-12-01") for n in range(1, ub.HOME_BUILDS + 1)]
+        self.listed = index(row("hr", 1, "2026-10-02"), *newer)
+        self.assertNotIn("hr1", self.run_once())
+        self.assertIn("hr1", self.run_once())
+
+    def test_a_companion_held_back_by_the_limit_is_still_shown_fresh(self):
+        twin = lambda e, *a, **k: {"type": "s", "number": 99, "how": "text"} if e["type"] == "hr" else None
+        self.listed = index(row("hr", 1, "2026-12-30"), row("s", 99, "2026-09-01"))
+        with mock.patch.object(ub, "find_twin", twin):
+            self.run_once()
+            newer = [row("s", n, "2026-12-01") for n in range(1, ub.HOME_BUILDS)]
+            self.listed = index(row("hr", 1, "2026-12-30"), row("s", 99, "2026-09-02"), *newer)
+            self.listed["bills"][0][4] = "something new"
+            built = self.run_once()
+        self.assertEqual(built.count("s99"), 1)  # not copied from its out-of-date card
+
+    def test_one_broken_bill_does_not_fail_the_run(self):
+        self.listed = index(row("hr", 1, "2026-12-02"))
+        with mock.patch.object(ub, "build_bill", side_effect=OSError("down")), contextlib.redirect_stderr(io.StringIO()):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(ub.run([]), 0)
+
+    def test_an_empty_new_congress_leaves_the_page_as_it_is(self):
+        self.listed = index(row("hr", 1, "2026-12-02"))
+        self.run_once()
+        self.listed = index()
+        self.run_once()
+        self.assertEqual(self.shown(), ["hr1"])
+
+    def test_a_missing_description_is_asked_for_again_once_a_day(self):
+        self.listed = index(row("hr", 1, "2026-12-02"))
+        build = lambda e, *a, **k: {"id": "hr1", "title": "hr1", "stage": "committee", "summary": "Sponsored by X."}
+        with mock.patch.object(ub, "build_bill", build), \
+                mock.patch.object(ub, "summary_from_api", side_effect=["", "This bill does things."]) as asked:
+            self.run_once()
+            self.run_once()
+            self.run_once()
+            self.assertEqual(asked.call_count, 1)  # once today, not every run
+            data = self.out.read_text().replace('"summaryTried": "', '"summaryTried": "x')
+            self.out.write_text(data)
+            self.run_once()
+        self.assertEqual(ub.read_js(self.out, ub.PREFIX)["bills"][0]["summary"], "This bill does things. Sponsored by X.")
+
+    def test_only_a_few_descriptions_are_asked_for_in_one_run(self):
+        self.listed = index(*[row("hr", n, "2026-12-02") for n in range(1, 16)])
+        with mock.patch.object(ub, "summary_from_api", return_value="") as asked:
+            self.run_once()
+            self.assertEqual(asked.call_count, ub.DESCRIBE_PER_RUN)
+            self.run_once()
+            self.assertEqual(asked.call_count, 15)
+
+    def test_a_correction_with_its_own_id_still_follows_the_list(self):
+        self.listed = index(row("hr", 1, "2026-12-02"))
+        self.watchlist.write_text(json.dumps({"bills": [{"congress": 119, "type": "hr", "number": 1, "id": "mine"}]}))
+        build = lambda e, *a, **k: self.built.append("hr1") or {"id": "mine", "title": "t", "stage": "committee"}
+        with mock.patch.object(ub, "build_bill", build):
+            self.run_once()
+            self.listed["bills"][0][4] = "something new"
+            self.assertEqual(self.run_once(), ["hr1"])
+
+
+class FollowedTests(unittest.TestCase):
+    def test_the_pollers_follow_the_bills_on_the_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp, "bills.js")
+            out.write_text(ub.PREFIX + json.dumps({"bills": [
+                {"id": "hr1", "congress": 119, "title": "Page Act"}, {"id": "s2", "congress": 119, "title": "Old name"}]}) + ";")
+            watch = [{"congress": 119, "type": "s", "number": 2, "aliases": ["The Two"]},
+                     {"congress": 119, "type": "s", "number": 3}]
+            with mock.patch.object(ub, "OUT", out):
+                got = ub.followed(watch)
+        self.assertEqual(got, [{"congress": 119, "type": "hr", "number": 1, "title": "Page Act"},
+                               {"congress": 119, "type": "s", "number": 2, "title": "Old name", "aliases": ["The Two"]},
+                               {"congress": 119, "type": "s", "number": 3}])
 
 
 class UnreadableListTests(unittest.TestCase):

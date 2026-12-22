@@ -410,7 +410,7 @@
   /* How well a bill answers a search: its own number first, then numbers that start that way, then its title, then
      only its summary. 0 is no match. */
   function relevance(b, q, code, isCode) {
-    if (!b._hay.includes(q) && (code === q || !b._hay.includes(code))) return 0;  // most bills: the number and title are both in here
+    if (!b._hay.includes(q) && !(isCode && b._hay.includes(code))) return 0;  // most bills: the number and title are both in here
     if (b._code === code || b._n === code) return 6;
     if (isCode && b._code.startsWith(code)) return 5;
     if (b._title.startsWith(q)) return 4;

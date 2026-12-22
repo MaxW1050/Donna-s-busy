@@ -50,6 +50,9 @@ class LivePollerAfterTheCongressEnds(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.saved = pl.WATCHLIST
         pl.WATCHLIST = self.tmp / "watchlist.json"
+        no_page = mock.patch.object(ub, "OUT", self.tmp / "bills.js")  # only the watchlist
+        no_page.start()
+        self.addCleanup(no_page.stop)
         pl.WATCHLIST.write_text(json.dumps({"bills": [{"congress": 119, "type": "hr", "number": 11270},
                                                       {"congress": 119, "type": "hr", "number": 185}]}))
 
@@ -89,6 +92,9 @@ class BuzzPollerAfterTheCongressEnds(unittest.TestCase):
         self.saved = (pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS)
         pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS = (self.tmp / n for n in ("watchlist.json", "buzz.js", "headlines.json", "feeds.json"))
         pb.WATCHLIST.write_text(json.dumps({"bills": [OLD]}))
+        no_page = mock.patch.object(ub, "OUT", self.tmp / "bills.js")
+        no_page.start()
+        self.addCleanup(no_page.stop)
         pb.FEEDS.write_text(json.dumps({"feeds": [{"name": "Wire", "url": "https://example.invalid/feed"}]}))
         (self.tmp / "wire.xml").write_text(
             "<rss><channel><item><title>Senate passes the farm bill</title><pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate></item></channel></rss>")

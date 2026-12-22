@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh data/live.js from the official House and Senate floor feeds.
 
-Reads data/watchlist.json, then checks three free public feeds for each tracked bill:
+Takes the bills on the page (data/bills.js) and the watchlist, then checks three free public feeds for each:
   * House Clerk floor XML        https://clerk.house.gov/floor/YYYYMMDD.xml
   * Senate roll call vote list   https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.xml
   * Senate floor schedule JSON   https://www.senate.gov/legislative/schedule/floor_schedule.json
@@ -33,7 +33,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from update_bills import TYPES, current_congress, session_of, session_year, sitting  # noqa: E402  (shared with the main updater)
+from update_bills import TYPES, current_congress, followed, session_of, session_year, sitting  # noqa: E402  (shared with the main updater)
 from datafiles import mirror_json, read_js  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -172,7 +172,7 @@ def parse_senate_schedule(json_bytes):
 # ---------------------------------------------------------------- main
 def collect(now):
     day = now.date()
-    ids = tracked(sitting(json.loads(WATCHLIST.read_text())["bills"], day))  # a bill whose Congress ended gets no notes
+    ids = tracked(sitting(followed(json.loads(WATCHLIST.read_text())["bills"]), day))  # a bill whose Congress ended gets no notes
     notes = {}
     congress, session = current_congress(day), session_of(day)
 

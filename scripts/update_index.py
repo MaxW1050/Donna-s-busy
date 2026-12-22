@@ -56,10 +56,12 @@ def stage_of(btype, text):
         return passed_by(m[1])
     if re.match(r"(Motion to reconsider laid on the table Agreed|On agreeing to the resolution Agreed)", text):
         return passed_by("House")
-    m = re.match(r"Placed on (?:the )?(Senate Legislative|Union|House) Calendar", text)
+    m = re.match(r"(Read (?:the second time|twice)\. )?Placed on (?:the )?(Senate Legislative|Union|House) Calendar", text)
     if m:
-        chamber = "Senate" if m[1] == "Senate Legislative" else "House"
-        return "committee" if chamber == origin else "first"  # there, so the origin chamber passed it
+        chamber = "Senate" if m[2] == "Senate Legislative" else "House"
+        if chamber != origin:
+            return "first"  # there, so the origin chamber passed it
+        return "introduced" if m[1] else "committee"  # "Read twice" at home: put there without a committee
     if re.match(r"(Reported\b|Rules Committee Resolution .* Reported)", text) \
             or re.search(r"ordered to be reported|discharged (by|from)", text, re.I):
         return "committee"
