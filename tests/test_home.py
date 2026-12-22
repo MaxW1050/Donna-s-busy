@@ -1,6 +1,7 @@
 """Which bills the home screen gets (no network needed)."""
 import contextlib
 import io
+import json
 import subprocess
 import sys
 import tempfile
@@ -45,6 +46,69 @@ class HomeEntriesTests(unittest.TestCase):
     def test_before_there_is_a_list_the_picked_bills_stay(self):
         watch = [{"congress": 119, "type": "hr", "number": 99}]
         self.assertEqual(ub.home_entries(watch, None), watch)
+
+
+class RunTests(unittest.TestCase):
+    """Only bills whose line in the list changed are built again, a few at a time."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        Path(root, "watchlist.json").write_text(json.dumps({"bills": []}))
+        self.out, self.built, self.listed = root / "bills.js", [], None
+        for patch in (mock.patch.object(ub, "ROOT", root), mock.patch.object(ub, "OUT", self.out),
+                      mock.patch.object(ub, "TWINS", root / "twins.json"), mock.patch.object(ub, "OFFLINE_DIR", None),
+                      mock.patch.object(ub, "WATCHLIST", root / "watchlist.json"),
+                      mock.patch.object(ub, "build_bill", self.build_bill),
+                      mock.patch.object(ub, "find_twin", lambda *a, **k: None),
+                      mock.patch.object(ui, "read_published", lambda remote: self.listed),
+                      mock.patch.dict("os.environ", {"CONGRESS_API_KEY": "x"})):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def build_bill(self, entry, old=None, with_summary=True):
+        name = f"{entry['type']}{entry['number']}"
+        self.built.append(name)
+        return {"id": name, "title": name, "stage": "committee"}
+
+    def run_once(self):
+        self.built = []
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(ub.run([]), 0)
+        return sorted(self.built)
+
+    def shown(self):
+        return [b["id"] for b in ub.read_js(self.out, ub.PREFIX)["bills"]]
+
+    def test_an_unchanged_bill_is_not_built_again(self):
+        self.listed = index(row("hr", 1, "2026-12-02"), row("hr", 2, "2026-12-01"))
+        self.assertEqual(self.run_once(), ["hr1", "hr2"])
+        self.assertEqual(self.run_once(), [])
+        self.listed["bills"][1][4] = "something new"
+        self.assertEqual(self.run_once(), ["hr2"])
+        self.assertEqual(self.shown(), ["hr1", "hr2"])
+
+    def test_a_first_fill_takes_several_runs_newest_first(self):
+        self.listed = index(*[row("hr", n, f"2026-11-{n:02}") for n in range(1, 31)])
+        self.assertEqual(len(self.run_once()), ub.HOME_BUILDS)
+        self.assertEqual(self.shown()[0], "hr30")
+        self.assertEqual(len(self.run_once()), 30 - ub.HOME_BUILDS)
+        self.assertEqual(len(self.shown()), 30)
+
+    def test_a_companion_that_moves_rebuilds_the_bill(self):
+        self.listed = index(row("hr", 1, "2026-12-02"), row("s", 2, "2026-12-01"))
+        with mock.patch.object(ub, "find_twin", lambda e, *a, **k: {"type": "s", "number": 2, "how": "text"}
+                               if e["number"] == 1 else None):
+            self.run_once()
+            self.listed["bills"][1][4] = "something new"
+            self.assertIn("hr1", self.run_once())
+
+    def test_a_companion_search_cut_short_is_tried_again(self):
+        self.listed = index(row("hr", 1, "2026-12-02"))
+        with mock.patch.object(ub, "find_twin", side_effect=ub.Deferred()):
+            self.run_once()
+            self.assertEqual(self.run_once(), ["hr1"])
 
 
 class UnreadableListTests(unittest.TestCase):

@@ -50,7 +50,7 @@ def stage_of(btype, text):
     if text.startswith("Held at the desk"):
         return "first"
     m = re.match(r"(?:Passed|Passed/agreed to in|Message on) (House|Senate)", text) \
-        or re.search(r"(?:agreed to in|considered passed) (?:the )?(House|Senate)", text) \
+        or re.search(r"(?:[Rr]esolution agreed to in|considered passed) (?:the )?(House|Senate)", text) \
         or re.match(r"(?:Submitted|Introduced) in the (House|Senate), .*(?:agreed to|passed)", text)
     if m:
         return passed_by(m[1])

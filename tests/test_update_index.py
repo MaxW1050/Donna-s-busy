@@ -53,6 +53,8 @@ class StageTests(unittest.TestCase):
         self.check("hr", "On motion to suspend the rules and pass the bill Failed by the Yeas and Nays.", "introduced")
         self.check("sjres", "Motion to discharge Senate Committee on Finance rejected.", "introduced")
         self.check("hr", "", "introduced")
+        self.check("s", "Motion by Senator Thune to reconsider the vote by which cloture was not invoked on the motion "
+                        "to proceed to the measure agreed to in Senate by Voice Vote.", "introduced")
 
 
 def bill(number, action="Referred to the House Committee on Rules.", btype="HR"):

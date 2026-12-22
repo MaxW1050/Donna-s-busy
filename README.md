@@ -100,7 +100,7 @@ Four GitHub Actions keep the data fresh. Three of them each rewrite a `.js` file
 
 | Action | Runs | What it does |
 |---|---|---|
-| Update bills (`update-bills.yml`) | every 30 minutes | Takes the 100 most recently moved bills from the bill list (the watchlist until a list is published), asks Congress.gov for each one's details and action history, works out which of the five steps it has reached, and rewrites `data/bills.js`. A bill that fails to load keeps its previous data. If every bill fails, the run fails and GitHub emails you. |
+| Update bills (`update-bills.yml`) | every 30 minutes | Takes the 100 most recently moved bills from the bill list (the watchlist until a list is published), asks Congress.gov for each one's details and action history, works out which of the five steps it has reached, and rewrites `data/bills.js`. Only bills whose line in the list changed are fetched again, at most 20 a run, so a first fill takes a few hours. A bill that fails to load keeps its previous data. If every bill fails, the run fails and GitHub emails you. |
 | Poll live (`poll-live.yml`) | every 5 minutes on weekdays, every 15 on weekends, 8 a.m. to midnight Eastern | Reads the House Clerk floor XML and the Senate roll call and schedule feeds, and writes the popup line over a bill's next station (`data/live.js`). |
 | Poll buzz (`poll-buzz.yml`) | hourly | Counts distinct news headlines per bill over a rolling 7 days from the 17 feeds in `data/feeds.json`, and writes `data/buzz.js`. |
 | Update bill list (`update-index.yml`) | every 4 hours | Lists every bill in Congress (number, title, latest action, stage) in `index.json` on the `bill-index` branch, which holds one commit that each update replaces. |

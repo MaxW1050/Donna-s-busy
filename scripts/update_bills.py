@@ -39,6 +39,7 @@ WATCHLIST = ROOT / "data" / "watchlist.json"
 OUT = ROOT / "data" / "bills.js"
 TWINS = ROOT / "data" / "twins.json"
 HOME_COUNT = 100  # recently moved bills on the home screen
+HOME_BUILDS = 20  # most of them built in one run: a fresh request can take 10 seconds
 MAX_COMPARISONS_PER_RUN = 5  # new text comparisons per run; any more wait for the next run
 API = "https://api.congress.gov/v3"
 PREFIX = "window.TRACKER = "
@@ -583,8 +584,9 @@ def attach_twins(watch, bills, cache, old_by_id, today):
     """Give each bill its twin (bill["twin"]), searching for one only when none is known yet.
 
     A bill that has become law is frozen: it keeps the twin it had and its id goes in cache["done"]. A search or
-    refresh that fails or is cut short keeps the previous twin."""
+    refresh that fails or is cut short keeps the previous twin, and its bill's id is returned."""
     budget = [MAX_COMPARISONS_PER_RUN]
+    unfinished = set()  # ids whose search or refresh has to be tried again
     by_id = {b["id"]: b for b in bills}
     for entry in watch:
         bid = entry_id(entry)
@@ -615,8 +617,11 @@ def attach_twins(watch, bills, cache, old_by_id, today):
         except Exception as err:
             print(f"::warning::{bid} twin lookup failed ({type(err).__name__}: {err}); keeping previous twin", file=sys.stderr)
             keep_old = True
-        if keep_old and old:
-            bill["twin"] = old
+        if keep_old:
+            unfinished.add(bid)
+            if old:
+                bill["twin"] = old
+    return unfinished
 
 
 def prune_cache(cache, watch, bills):
@@ -655,6 +660,32 @@ def home_entries(watch, listed, count=HOME_COUNT):
     return [own.get(k) or {"congress": k[0], "type": k[1], "number": k[2]} for k in keys]
 
 
+def list_mark(congress, bill, lines):
+    """What the list said about a bill and its companion when it was built. While this holds, the bill is not
+    built again."""
+    twin = bill.get("twin")
+    return [congress, lines.get(bill["id"]), lines.get(twin["id"]) if twin else None]
+
+
+def to_build(entries, old_by_id, lines, limit=HOME_BUILDS):
+    """(entries to build now, {id: earlier copy to keep}). Unchanged bills are kept; past `limit`, a changed bill
+    keeps its earlier copy and a new one waits for a later run. Entries with hand corrections are always built."""
+    build, keep = [], {}
+    for entry in entries:
+        name = entry_id(entry)
+        old = old_by_id.get(name)
+        same_congress = old and old.get("listed", [None])[0] == entry["congress"]
+        if set(entry) != {"congress", "type", "number"}:
+            build.append(entry)
+        elif same_congress and old["listed"] == list_mark(entry["congress"], old, lines):
+            keep[name] = old
+        elif len(build) < limit:
+            build.append(entry)
+        elif old:
+            keep[name] = old
+    return build, keep
+
+
 # --------------------------------------------------------------------- main
 def load_previous():
     return read_js(OUT, PREFIX) or {"bills": []}
@@ -676,10 +707,12 @@ def run(argv):
         return 1
 
     watch = json.loads(WATCHLIST.read_text())["bills"]
+    listed = None
     if not OFFLINE_DIR:
         import update_index  # here, since it imports this module
         try:
-            watch = home_entries(watch, update_index.read_published("origin"))
+            listed = update_index.read_published("origin")
+            watch = home_entries(watch, listed)
         except (subprocess.CalledProcessError, ValueError) as err:  # keep the page as it is
             print(f"::error::Could not read the list of bills ({type(err).__name__})", file=sys.stderr)
             return 1
@@ -698,17 +731,31 @@ def run(argv):
             return (dict(old) if old else None), True  # a copy, so attaching twins cannot hide a change from the comparison below
 
     # Bills are independent, so fetch them side by side. map() keeps watchlist order.
+    lines, build, kept = {}, watch, {}
+    if listed:
+        at = {name: i for i, name in enumerate(listed["fields"])}
+        lines = {f"{r[at['type']]}{r[at['number']]}": [r[at["actionDate"]], r[at["action"]]] for r in listed["bills"]}
+        build, kept = to_build(watch, old_by_id, lines)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(load, watch))
-    bills = [b for b, _ in results if b]
+        results = list(pool.map(load, build))
+    built = {entry_id(e): b for e, (b, _) in zip(build, results) if b}
+    bills = [built.get(entry_id(e)) or kept.get(entry_id(e)) for e in watch]
+    bills = [b for b in bills if b]
     failures = sum(1 for _, failed in results if failed)
 
-    if watch and failures == len(watch):
+    if build and failures == len(build):
         print("Every bill failed to update, so nothing was written.", file=sys.stderr)
         return 1
 
     cache = load_twins()
-    attach_twins(watch, bills, cache, old_by_id, date.today().isoformat())
+    unfinished = attach_twins(build, bills, cache, old_by_id, date.today().isoformat())
+    if listed:
+        for entry, (_, failed) in zip(build, results):
+            bill = built.get(entry_id(entry))
+            if bill and not failed and bill["id"] not in unfinished:
+                bill["listed"] = list_mark(entry["congress"], bill, lines)
+            elif bill:
+                bill.pop("listed", None)  # try again next run
     prune_cache(cache, watch, bills)
     save_twins(cache)
 
