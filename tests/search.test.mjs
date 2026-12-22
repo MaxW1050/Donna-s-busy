@@ -41,7 +41,7 @@ async function test(name, fn) {
   catch (e) { failed++; console.log("FAIL " + name + "\n     " + String(e.message).split("\n").join("\n     ")); }
   finally { await Promise.all(contexts.splice(0).map((c) => c.close())); }
 }
-const other = (page) => page.$$eval("#list li.card", (cards) => cards.map((c) => c.innerText.replace(/\s+/g, " ")));
+const cardTexts = (page) => page.$$eval("#list li.card", (cards) => cards.map((c) => c.innerText.replace(/\s+/g, " ")));
 /* Search, and wait for the list of every bill to arrive: its matches are the best ones in these searches */
 const search = async (page, q) => {
   await page.fill("#q", q);
@@ -61,7 +61,7 @@ await test("a bill that is not on the page is found by number, dots and spaces i
   const page = await open();
   for (const q of ["hr 9999", "H.R.9999", "9999"]) {
     await search(page, q);
-    const rows = await other(page);
+    const rows = await cardTexts(page);
     assert.equal(rows.length, 1, q);
     assert.match(rows[0], /H\.R\. 9999.*Lighthouse <b>Repair<\/b> Act/);  // shown as text, never as markup
   }
@@ -74,9 +74,9 @@ await test("a bill that is not on the page is found by number, dots and spaces i
 await test("a title search puts the closer match first, and follows the chamber filter", async () => {
   const page = await open();
   await search(page, "lighthouse");
-  assert.deepEqual((await other(page)).map((r) => r.match(/(H\.R\.|S\.Res\.) \d+/)[0]), ["H.R. 9999", "S.Res. 9998"]);  // title starts with it, then title holds it
+  assert.deepEqual((await cardTexts(page)).map((r) => r.match(/(H\.R\.|S\.Res\.) \d+/)[0]), ["H.R. 9999", "S.Res. 9998"]);  // title starts with it, then title holds it
   await page.selectOption("#chamber", "house");
-  assert.equal((await other(page)).length, 1);
+  assert.equal((await cardTexts(page)).length, 1);
 });
 
 await test("a search is one list, best match first, whether or not the bill was on the page", async () => {
@@ -113,6 +113,10 @@ await test("words are searched from the third letter, bill numbers at once", asy
   await page.fill("#q", "li");
   await page.waitForFunction((n) => document.querySelectorAll("#list li.card").length === n, BILLS.bills.length);
   assert.equal(await page.isDisabled("#sort"), false);  // still the page as it was
+  await page.evaluate(() => { document.querySelector("#list li.card").dataset.kept = "1"; });
+  await page.fill("#q", "lh");
+  await page.waitForTimeout(400);
+  assert.equal(await page.getAttribute("#list li.card", "data-kept"), "1");  // nothing changed, so nothing redrawn
   await page.fill("#q", "s 7000");
   await page.waitForSelector("#s7000");
   await page.fill("#q", "99");

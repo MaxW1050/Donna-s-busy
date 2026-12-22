@@ -25,7 +25,7 @@
     b._n = b.number.replace(/^\D+/, "");
     b._title = b.title.toLowerCase();
     b._words = " " + b._title;  // " veterans" finds the start of a word
-    b._hay = (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + (b.summary || "")).toLowerCase();
+    b._hay = (b.number + " " + b._code + " " + b.title + " " + (b.summary || "")).toLowerCase();
   }
   BILLS.forEach(prep);
   /* News buzz: headlines about each bill in the past 7 days (data/buzz.js, from scripts/poll_buzz.py) */
@@ -371,21 +371,23 @@
   };
   const ordinal = (n) => n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
   /* Every bill a search looks through, newest first. Sorted when the list arrives, so a search never sorts. */
-  const newestFirst = (bills) => bills.slice().sort((a, b) => b.updated.localeCompare(a.updated));
-  let others = null, listFailed = false, pool = newestFirst(BILLS);
+  const byNewest = (a, b) => a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0;  // ISO dates
+  const newestFirst = (bills) => bills.slice().sort(byNewest);
+  let listState = "loading", pool = newestFirst(BILLS), drawn = "";
   function prepList(data) {
     const at = Object.fromEntries(data.fields.map((f, i) => [f, i]));
-    const tracked = new Set(BILLS.map((b) => b.id));
-    others = data.bills.filter((r) => !tracked.has(r[at.type] + r[at.number]) && KINDS[r[at.type]]).map((r) => {
+    const others = data.bills.filter((r) => !TRACKED.has(r[at.type] + r[at.number]) && KINDS[r[at.type]]).map((r) => {
       const [prefix, slug, origin] = KINDS[r[at.type]];
       /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
       const o = { id: r[at.type] + r[at.number], number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
         updated: r[at.actionDate], status: r[at.action], vetoed: /^Vetoed by President/.test(r[at.action]), summary: "", events: [], tips: {},
         congressUrl: "https://www.congress.gov/bill/" + ordinal(data.congress) + "-congress/" + slug + "/" + r[at.number] };
       prep(o);
+      if (!BY_ID.has(o.id)) BY_ID.set(o.id, o);  // its tooltips find it by id
       return o;
     });
     pool = newestFirst(BILLS.concat(others));
+    listState = "ready";
   }
   /* The matches, best first and newest first among equals: one pass over the pool, a bucket for each score */
   function search(q, inChamber) {
@@ -401,7 +403,7 @@
     fetch(INDEX_URL)
       .then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status)))
       .then(prepList)
-      .catch(() => { listFailed = true; })
+      .catch(() => { listState = "failed"; })
       .then(() => { if ($("q").value.trim()) render(); });
   }
 
@@ -443,21 +445,24 @@
     const chamber = $("chamber").value;
     const sort = $("sort").value;
     const inChamber = (b) => chamber === "all" || b.origin === chamber;
+    /* the same view as is already on screen (a second letter, say) is left alone */
+    const view = [q, chamber, q ? listState : sort].join("|");
+    if (view === drawn) return;
+    drawn = view;
     let rows = BILLS.filter(inChamber), note = "", matches = "";
     $("sort").disabled = !!q;  // a search is ordered by how well bills match
     if (!q) rows.sort((a, b) =>
       sort === "buzz" ? (buzzOf(b) - buzzOf(a)) || (pctOf(b) - pctOf(a)) :
       sort === "progress-asc" ? pctOf(a) - pctOf(b) :
-      sort === "updated" ? b.updated.localeCompare(a.updated) :
+      sort === "updated" ? byNewest(a, b) :
       pctOf(b) - pctOf(a));
     else {
       /* A search looks through every bill, on the page or not, and lists the best match first */
       const found = search(q, inChamber);
       rows = found.slice(0, SHOWN_MAX);
-      rows.forEach((b) => { if (!BY_ID.has(b.id)) BY_ID.set(b.id, b); });  // its tooltips find it by id
       matches = found.length + (found.length === 1 ? " bill found" : " bills found");
       note = found.length > SHOWN_MAX ? "Showing " + SHOWN_MAX + " of " + found.length + ". Type more to narrow it down." :
-        others ? "" : listFailed ? "Could not load the full list, so only the bills on this page were searched. Reload the page to try again." : "Searching the rest of Congress\u2026";
+        listState === "ready" ? "" : listState === "failed" ? "Could not load the full list, so only the bills on this page were searched. Reload the page to try again." : "Searching the rest of Congress\u2026";
     }
     $("found").textContent = matches;  // read out by screen readers
     if (lineObserver) lineObserver.disconnect();

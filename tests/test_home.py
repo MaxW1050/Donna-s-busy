@@ -55,7 +55,8 @@ class RunTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        Path(root, "watchlist.json").write_text(json.dumps({"bills": []}))
+        self.watchlist = root / "watchlist.json"
+        self.watchlist.write_text(json.dumps({"bills": []}))
         self.out, self.built, self.listed = root / "bills.js", [], None
         for patch in (mock.patch.object(ub, "ROOT", root), mock.patch.object(ub, "OUT", self.out),
                       mock.patch.object(ub, "TWINS", root / "twins.json"), mock.patch.object(ub, "OFFLINE_DIR", None),
@@ -108,7 +109,21 @@ class RunTests(unittest.TestCase):
         self.listed = index(row("hr", 1, "2026-12-02"))
         with mock.patch.object(ub, "find_twin", side_effect=ub.Deferred()):
             self.run_once()
-            self.assertEqual(self.run_once(), ["hr1"])
+        looked = []
+        with mock.patch.object(ub, "find_twin", lambda e, *a, **k: looked.append(e["number"])):
+            self.assertEqual(self.run_once(), [])  # only the search is repeated, not the bill
+            self.assertEqual(looked, [1])
+            self.run_once()
+            self.assertEqual(looked, [1])  # and once it has run, not again
+
+    def test_a_hand_correction_is_built_only_when_it_changes(self):
+        self.listed = index(row("hr", 1, "2026-12-02"))
+        entry = {"congress": 119, "type": "hr", "number": 1, "title": "Mine"}
+        self.watchlist.write_text(json.dumps({"bills": [entry]}))
+        self.assertEqual(self.run_once(), ["hr1"])
+        self.assertEqual(self.run_once(), [])
+        self.watchlist.write_text(json.dumps({"bills": [dict(entry, title="Mine now")]}))
+        self.assertEqual(self.run_once(), ["hr1"])
 
 
 class UnreadableListTests(unittest.TestCase):

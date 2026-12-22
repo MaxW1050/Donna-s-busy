@@ -647,43 +647,44 @@ def save_twins(cache):
 
 
 # ------------------------------------------------------------- which bills
-def home_entries(watch, listed, count=HOME_COUNT):
-    """The bills to build: the `count` that moved past introduction most recently, from `listed` (the list of every
+def list_rows(listed):
+    """The rows of the list of every bill, by field name."""
+    return [dict(zip(listed["fields"], r)) for r in listed["bills"]]
+
+
+def home_entries(watch, listed):
+    """The bills to build: the HOME_COUNT that moved past introduction most recently, from `listed` (the list of every
     bill). A watchlist entry for one of them is used in its place, so hand corrections still apply. With no list
     published yet, the watchlist itself."""
     if listed is None:
         return watch
-    at = {name: i for i, name in enumerate(listed["fields"])}
-    moved = [r for r in listed["bills"] if r[at["stage"]] != STAGES[0]]
-    moved.sort(key=lambda r: r[at["actionDate"]], reverse=True)  # stable: a day's bills keep the list's order
+    moved = [r for r in list_rows(listed) if r["stage"] != STAGES[0]]
+    moved.sort(key=lambda r: r["actionDate"], reverse=True)  # stable: a day's bills keep the list's order
     own = {(e["congress"], e["type"].lower(), e["number"]): e for e in watch}
-    keys = [(listed["congress"], r[at["type"]], r[at["number"]]) for r in moved[:count]]
+    keys = [(listed["congress"], r["type"], r["number"]) for r in moved[:HOME_COUNT]]
     return [own.get(k) or {"congress": k[0], "type": k[1], "number": k[2]} for k in keys]
 
 
-def list_mark(congress, bill, lines):
-    """What the list said about a bill and its companion when it was built. While this holds, the bill is not
-    built again."""
+def list_mark(entry, bill, lines):
+    """What a bill was built from: its watchlist entry, and what the list said about it and its companion. While
+    this holds, the bill is not built again."""
     twin = bill.get("twin")
-    return [congress, lines.get(bill["id"]), lines.get(twin["id"]) if twin else None]
+    return [entry, lines.get(bill["id"]), lines.get(twin["id"]) if twin else None]
 
 
-def to_build(entries, old_by_id, lines, limit=HOME_BUILDS):
-    """(entries to build now, {id: earlier copy to keep}). Unchanged bills are kept; past `limit`, a changed bill
-    keeps its earlier copy and a new one waits for a later run. Entries with hand corrections are always built."""
+def to_build(entries, old_by_id, lines):
+    """(entries to build now, {id: earlier copy to keep}). Unchanged bills are kept; past HOME_BUILDS, a changed
+    bill keeps its earlier copy and a new one waits for a later run."""
     build, keep = [], {}
     for entry in entries:
         name = entry_id(entry)
         old = old_by_id.get(name)
-        same_congress = old and old.get("listed", [None])[0] == entry["congress"]
-        if set(entry) != {"congress", "type", "number"}:
-            build.append(entry)
-        elif same_congress and old["listed"] == list_mark(entry["congress"], old, lines):
-            keep[name] = old
-        elif len(build) < limit:
+        if old and old.get("listed") == list_mark(entry, old, lines):
+            keep[name] = dict(old)  # a copy, so a repeated companion search cannot hide its change
+        elif len(build) < HOME_BUILDS:
             build.append(entry)
         elif old:
-            keep[name] = old
+            keep[name] = dict(old)
     return build, keep
 
 
@@ -734,14 +735,13 @@ def run(argv):
     # Bills are independent, so fetch them side by side. map() keeps watchlist order.
     lines, build, kept = {}, watch, {}
     if listed:
-        at = {name: i for i, name in enumerate(listed["fields"])}
-        lines = {f"{r[at['type']]}{r[at['number']]}": [r[at["actionDate"]], r[at["action"]]] for r in listed["bills"]}
+        lines = {entry_id(r): [r["actionDate"], r["action"]] for r in list_rows(listed)}
         build, kept = to_build(watch, old_by_id, lines)
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(load, build))
     built = {entry_id(e): b for e, (b, _) in zip(build, results) if b}
-    bills = [built.get(entry_id(e)) or kept.get(entry_id(e)) for e in watch]
-    bills = [b for b in bills if b]
+    found = {**kept, **built}
+    bills = [found[entry_id(e)] for e in watch if entry_id(e) in found]
     failures = sum(1 for _, failed in results if failed)
 
     if build and failures == len(build):
@@ -749,14 +749,22 @@ def run(argv):
         return 1
 
     cache = load_twins()
-    unfinished = attach_twins(build, bills, cache, old_by_id, date.today().isoformat())
+    # kept bills whose companion search did not finish are searched again, without building them again
+    search = build + [e for e in watch if kept.get(entry_id(e), {}).get("twinPending")]
+    unfinished = attach_twins(search, bills, cache, old_by_id, date.today().isoformat())
     if listed:
-        for entry, (_, failed) in zip(build, results):
-            bill = built.get(entry_id(entry))
-            if bill and not failed and bill["id"] not in unfinished:
-                bill["listed"] = list_mark(entry["congress"], bill, lines)
-            elif bill:
+        failed_ids = {entry_id(e) for e, (_, failed) in zip(build, results) if failed}
+        for entry in search:
+            bill = found.get(entry_id(entry))
+            if not bill:
+                continue
+            bill.pop("twinPending", None)
+            if bill["id"] in failed_ids:
                 bill.pop("listed", None)  # try again next run
+                continue
+            bill["listed"] = list_mark(entry, bill, lines)
+            if bill["id"] in unfinished:
+                bill["twinPending"] = True
     prune_cache(cache, watch, bills)
     save_twins(cache)
 

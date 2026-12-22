@@ -99,11 +99,12 @@ def to_row(bill, old):
 
 
 def build(previous, congress, now, fetch, page=PAGE, pause=PAUSE):
-    """The new list, or None when no bill changed. `previous` is the published list, or None."""
+    """The new list, or None when there is nothing to publish. `previous` is the published list, or None."""
     if previous and previous.get("congress") != congress:
         previous = None
     old = {(r[0], r[1]): r for r in previous["bills"]} if previous else {}
     since = None
+    made = None
     if previous:
         made = datetime.strptime(previous["generatedAt"], STAMP).replace(tzinfo=timezone.utc)
         since = (made - timedelta(days=1)).strftime(STAMP)
@@ -113,7 +114,8 @@ def build(previous, congress, now, fetch, page=PAGE, pause=PAUSE):
         if bill["type"].lower() in ub.TYPES:
             key = (bill["type"].lower(), int(bill["number"]))
             rows[key] = to_row(bill, old.get(key))
-    if rows == old:
+    # republished after a quiet day anyway, so the next download starts from today rather than from the last change
+    if rows == old and (made is None or now - made < timedelta(days=1)):
         return None
     return {"congress": congress, "generatedAt": now.strftime(STAMP),
             "fields": FIELDS, "bills": [rows[k] for k in sorted(rows)]}

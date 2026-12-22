@@ -99,8 +99,13 @@ class BuildTests(unittest.TestCase):
     def test_old_bills_are_never_downloaded_again(self):
         first = build(None, Api([bill(1), bill(2)]))
         api = Api([])
-        self.assertIsNone(build(first, api, now=NOW + timedelta(days=400)))
+        self.assertIsNone(build(first, api, now=NOW + timedelta(hours=20)))
         self.assertEqual(api.calls[0][1]["fromDateTime"], "2026-12-20T12:00:00Z")
+
+    def test_a_quiet_spell_does_not_widen_the_download(self):
+        first = build(None, Api([bill(1)]))
+        later = build(first, Api([]), now=NOW + timedelta(days=3))
+        self.assertEqual((later["bills"], later["generatedAt"]), (first["bills"], "2026-12-24T12:00:00Z"))
 
     def test_a_stage_never_moves_backward(self):
         first = build(None, Api([bill(1, "Passed House by voice vote.")]))
