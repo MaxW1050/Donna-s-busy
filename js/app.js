@@ -353,6 +353,63 @@
       "</div></li>";
   }
 
+  /* Every other bill in the Congress, for search. The list is on its own branch (scripts/update_index.py) and is
+     fetched after the page is drawn; this is the one place its address is set. */
+  const INDEX_URL = "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/bill-index/index.json";
+  const MORE_MAX = 50;  // results drawn at once
+  const KINDS = {  // type -> [number prefix, Congress.gov address part, origin chamber]
+    hr: ["H.R.", "house-bill", "house"], s: ["S.", "senate-bill", "senate"],
+    hjres: ["H.J.Res.", "house-joint-resolution", "house"], sjres: ["S.J.Res.", "senate-joint-resolution", "senate"],
+    hconres: ["H.Con.Res.", "house-concurrent-resolution", "house"], sconres: ["S.Con.Res.", "senate-concurrent-resolution", "senate"],
+    hres: ["H.Res.", "house-resolution", "house"], sres: ["S.Res.", "senate-resolution", "senate"]
+  };
+  const squash = (s) => s.toLowerCase().replace(/[.\s]/g, "");  // "H.R. 2347" and "hr 2347" read alike
+  const ordinal = (n) => n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
+  let others = null, listFailed = false;
+  function prepList(data) {
+    const at = Object.fromEntries(data.fields.map((f, i) => [f, i]));
+    const tracked = new Set(BILLS.map((b) => b.id));
+    others = data.bills.filter((r) => !tracked.has(r[at.type] + r[at.number]) && KINDS[r[at.type]]).map((r) => {
+      const [prefix, slug, origin] = KINDS[r[at.type]];
+      return { number: prefix + " " + r[at.number], n: String(r[at.number]), title: r[at.title], date: r[at.actionDate],
+        action: r[at.action], stage: r[at.stage], origin, id: r[at.type] + r[at.number],
+        url: "https://www.congress.gov/bill/" + ordinal(data.congress) + "-congress/" + slug + "/" + r[at.number],
+        _code: r[at.type] + r[at.number], _title: r[at.title].toLowerCase() };
+    }).sort((a, b) => b.date.localeCompare(a.date));  // once, so searching keeps newest first
+  }
+  function loadList() {
+    fetch(INDEX_URL)
+      .then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+      .then(prepList)
+      .catch(() => { listFailed = true; })
+      .then(() => { if ($("q").value.trim()) render(); });
+  }
+
+  const otherRow = (r) => '<li><div class="top"><span class="num">' + esc(r.number) + '</span><a class="origin" href="' + esc(r.url) + '" target="_blank" rel="noopener" aria-label="' + esc(r.number) + ' on Congress.gov">Congress.gov</a></div>' +
+    "<h4>" + esc(r.title) + '</h4><p class="where"><b class="' + (r.stage === "law" ? "law" : "") + '">' +
+    esc(r.stage === "second" ? "Passed both chambers" : stageLabel(r.stage, r.origin)) + "</b>" +
+    (r.date ? ' <time datetime="' + esc(r.date) + '">' + fmt(r.date) + "</time>" : "") + "</p>" +
+    (r.action ? '<p class="said">' + esc(r.action) + "</p>" : "") + "</li>";
+
+  /* The "Other bills" part of a search. Returns how many matched, or null while that is not known. */
+  function renderOthers(q, chamber) {
+    const box = $("more");
+    box.hidden = !q;
+    if (!q) { box.innerHTML = ""; return 0; }
+    const head = "<h3>Other bills</h3>";
+    if (!others) {
+      box.innerHTML = head + '<p class="note">' + (listFailed ? "Could not load the full list, so only the bills above were searched. Reload the page to try again." : "Searching the rest of Congress\u2026") + "</p>";
+      return null;
+    }
+    const code = squash(q), isCode = /^(h|s)[a-z]*\d+$/.test(code), isNumber = /^\d+$/.test(code);
+    const found = others.filter((r) => (chamber === "all" || r.origin === chamber) &&
+      (isCode ? r._code.startsWith(code) : isNumber ? r.n === code || r._title.includes(q) : r._title.includes(q)));
+    found.sort((a, b) => (b._code === code || b.n === code) - (a._code === code || a.n === code));  // the exact number first
+    box.innerHTML = found.length ? head + '<p class="note">' + (found.length > MORE_MAX ? "Showing " + MORE_MAX + " of " + found.length + ". Type more to narrow it down." : found.length + " found.") + "</p><ul>" + found.slice(0, MORE_MAX).map(otherRow).join("") + "</ul>" : "";
+    box.hidden = !found.length;
+    return found.length;
+  }
+
   /* Keep search, filter and sort in the URL so a filtered view can be shared */
   function readParams() {
     const p = new URLSearchParams(location.search);
@@ -366,7 +423,7 @@
     const p = new URLSearchParams();
     if ($("q").value.trim()) p.set("q", $("q").value.trim());
     if ($("chamber").value !== "all") p.set("chamber", $("chamber").value);
-    if ($("sort").value !== "buzz") p.set("sort", $("sort").value);
+    if ($("sort").value !== "updated") p.set("sort", $("sort").value);
     const qs = p.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
   }
@@ -378,14 +435,15 @@
     const sort = $("sort").value;
     const rows = BILLS
       .filter((b) => chamber === "all" || b.origin === chamber)
-      .filter((b) => !q || b._hay.includes(q));
+      .filter((b) => !q || b._hay.includes(q) || b._hay.includes(squash(q)));
     rows.sort((a, b) =>
       sort === "buzz" ? (buzzOf(b) - buzzOf(a)) || (pctOf(b) - pctOf(a)) :
       sort === "progress-asc" ? pctOf(a) - pctOf(b) :
       sort === "updated" ? b.updated.localeCompare(a.updated) :
       pctOf(b) - pctOf(a));
     if (lineObserver) lineObserver.disconnect();
-    $("list").innerHTML = rows.length ? rows.map(card).join("") : '<li class="empty">No bills match that search.</li>';
+    const more = renderOthers(q, chamber);
+    $("list").innerHTML = rows.length ? rows.map(card).join("") : more === 0 ? '<li class="empty">No bills match that search.</li>' : "";
     fitPops();
     alignTwinHeads();
     watchLines($("list"));
@@ -398,7 +456,7 @@
     const order = ["law", "cleared", "vetoed", "rejected", "second", "first", "committee", "introduced"];
     const parts = order.filter((k) => counts[k]).map((k) =>
       '<span class="' + (k === "law" ? "law" : k === "rejected" ? "bad" : "") + '"><b>' + counts[k] + "</b> " + labels[k] + "</span>");
-    $("tally").innerHTML = '<span class="total"><b>' + BILLS.length + "</b> bills tracked</span>" + '<span class="parts">' + parts.join("") + "</span>";
+    $("tally").innerHTML = '<span class="total"><b>' + BILLS.length + "</b> bills on this page. Search finds the rest.</span>" + '<span class="parts">' + parts.join("") + "</span>";
   }
 
   function key() {
@@ -508,6 +566,7 @@
   tally();
   key();
   render();
+  loadList();
 
   /* Jump to a bill when the page opens with #billid */
   if (location.hash) {

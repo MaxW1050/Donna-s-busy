@@ -29,22 +29,23 @@
   <div class="tally" id="tally" aria-live="polite"></div>
 
   <div class="tools">
-    <input id="q" type="search" placeholder="Search by bill number or title" aria-label="Search bills">
+    <input id="q" type="search" placeholder="Search any bill by number or title" aria-label="Search bills">
     <select id="chamber" aria-label="Filter by chamber">
       <option value="all">Both chambers</option>
       <option value="house">House bills</option>
       <option value="senate">Senate bills</option>
     </select>
     <select id="sort" aria-label="Sort bills">
+      <option value="updated">Recently moved</option>
       <option value="buzz">Media buzz</option>
       <option value="progress-desc">Most progress first</option>
       <option value="progress-asc">Least progress first</option>
-      <option value="updated">Recent</option>
     </select>
   </div>
 </main>
 
 <ul class="list" id="list"></ul>
+<section class="more" id="more" aria-label="Other bills" hidden></section>
 
 <footer>
   <h3>The five steps</h3>

@@ -194,6 +194,18 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .now time, .hist time { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
 .empty { text-align: center; color: var(--muted); padding: 40px 0; border-top: 2px solid var(--ink); }
 
+/* Search results from the rest of Congress: the same ruled rows, without a progress line */
+.more { max-width: 960px; margin: 24px auto 0; padding: 0 20px; }
+.more h3 { font: 800 20px var(--font-display); letter-spacing: -.01em; }
+.more ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.more li { padding: 12px 0 14px; border-top: 1px solid var(--line); }
+.more .num { font-size: 18px; }
+.more h4 { margin: 6px 0 0; font: 600 17px/1.3 var(--font-display); }
+.note { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.where, .said { margin: 4px 0 0; font-size: 14px; color: var(--muted); max-width: 70ch; }
+.where b { color: var(--law); }
+.where b.law { color: var(--ok); }
+
 /* Footer */
 footer { max-width: 920px; width: calc(100% - 40px); margin: 24px auto 0; padding: 32px 0 64px; border-top: 2px solid var(--ink); color: var(--muted); font-size: 14px; }
 footer h3 { font: 800 20px var(--font-display); letter-spacing: -.01em; color: var(--ink); margin-bottom: 14px; }
