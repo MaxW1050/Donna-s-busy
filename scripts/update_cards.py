@@ -21,6 +21,7 @@ BRANCH = "bill-cards"
 NAME = "cards.json"
 CARD_DAYS = 30
 CARD_BUILDS = 60  # most built in one run, about 25 minutes of requests
+CARD_BATCH = 20  # published after each, so a run that times out keeps what it did
 
 
 def wanted(listed, on_home, watch, today):
@@ -43,7 +44,8 @@ def main():
     except (subprocess.CalledProcessError, ValueError) as err:  # keep the cards as they are
         print(f"::error::Could not read the published files ({type(err).__name__})", file=sys.stderr)
         return 1
-    on_home = {b["id"] for b in (ub.read_js(ub.OUT, ub.PREFIX) or {}).get("bills", [])}
+    congress = listed["congress"] if listed else None
+    on_home = {b["id"] for b in (ub.read_js(ub.OUT, ub.PREFIX) or {}).get("bills", []) if b.get("congress", congress) == congress}
     watch = json.loads(ub.WATCHLIST.read_text())["bills"]
     entries = wanted(listed, on_home, watch, date.today()) if listed else []
     if not entries:  # no list yet, or the first days of a Congress
@@ -51,22 +53,26 @@ def main():
         return 0
     # last Congress's cards share numbers with this one's bills, so they are not carried over
     old = published if published and published.get("congress") == listed["congress"] else {"bills": []}
-    cache = json.loads(json.dumps(old.get("twins") or {"pairs": {}, "done": []}))  # a copy, so a change shows
-    bills = ub.refresh(entries, old["bills"], ub.list_lines(listed), cache, CARD_BUILDS)
-    if bills is None:
-        print("Every bill failed to update, so nothing was published.", file=sys.stderr)
-        return 1
-    if bills == old["bills"] and cache == old.get("twins"):
-        print("No changes.")
-        return 0
-    data = {"congress": listed["congress"], "generatedAt": datetime.now(timezone.utc).strftime(ui.STAMP),
-            "bills": bills, "twins": cache}
-    try:
-        ui.publish(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", "origin", BRANCH, NAME)
-    except subprocess.CalledProcessError as err:
-        print(f"::error::The cards were not published ({err.stderr.strip()})", file=sys.stderr)
-        return 1
-    print(f"Published {len(bills)} of {len(entries)} cards.")
+    done, saved = old["bills"], old.get("twins")
+    cache = json.loads(json.dumps(saved or {"pairs": {}, "done": []}))  # a copy, so a change shows
+    # text comparisons the home job already made are not downloaded again
+    cache["pairs"] = {**ub.load_twins()["pairs"], **cache["pairs"]}
+    for _ in range(CARD_BUILDS // CARD_BATCH):
+        bills = ub.refresh(entries, done, ub.list_lines(listed), cache, CARD_BATCH)
+        if bills is None:
+            print("Every bill failed to update, so nothing more was published.", file=sys.stderr)
+            return 1
+        if bills == done and cache == saved:
+            break
+        data = {"congress": listed["congress"], "generatedAt": datetime.now(timezone.utc).strftime(ui.STAMP),
+                "bills": bills, "twins": cache}
+        try:
+            ui.publish(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", "origin", BRANCH, NAME)
+        except subprocess.CalledProcessError as err:
+            print(f"::error::The cards were not published ({err.stderr.strip()})", file=sys.stderr)
+            return 1
+        print(f"Published {len(bills)} of {len(entries)} cards.")
+        done, saved = bills, json.loads(json.dumps(cache))
     return 0
 
 

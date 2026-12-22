@@ -743,7 +743,12 @@ def refresh(entries, previous, lines, cache, limit=None):
     """The bills for `entries`, in their order, or None when building them failed across the board. `previous` is the
     last run's bills and `lines` what the list says now (None without a list: everything is built). `cache` is the
     companion cache, updated in place."""
-    old_by_id = {b["id"]: b for b in previous}
+    # ids repeat every Congress: an earlier Congress's "hr1", and what the cache says about it, is another bill
+    congresses = {e["congress"] for e in entries}
+    same = [b for b in previous if b.get("congress") is None or b["congress"] in congresses]
+    if previous and not same:
+        cache["pairs"], cache["done"] = {}, []
+    old_by_id = {b["id"]: b for b in same}
 
     def load(entry):
         name = f"{entry['type']}{entry['number']}"

@@ -40,7 +40,8 @@
   function pair(b) {
     if (!b.twin) return;
     prep(b.twin);  // its line needs its progress even when it is tracked
-    if (!BY_ID.has(b.twin.id)) BY_ID.set(b.twin.id, b.twin);
+    const held = BY_ID.get(b.twin.id);
+    if (!held || held.short) BY_ID.set(b.twin.id, b.twin);  // a search result without a card has no tooltips
     PARTNER.set(b.id, b.twin);
     if (!PARTNER.has(b.twin.id)) PARTNER.set(b.twin.id, b);
   }
@@ -392,7 +393,7 @@
       const [prefix, slug, origin] = KINDS[r[at.type]];
       /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
       const o = { id: r[at.type] + r[at.number], number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
-        updated: r[at.actionDate], status: r[at.action], vetoed: /^Vetoed by President/.test(r[at.action]), summary: "", events: [], tips: {},
+        updated: r[at.actionDate], status: r[at.action], vetoed: /^Vetoed by President/.test(r[at.action]), summary: "", events: [], tips: {}, short: true,
         congressUrl: "https://www.congress.gov/bill/" + ordinal(data.congress) + "-congress/" + slug + "/" + r[at.number] };
       prep(o);
       if (!BY_ID.has(o.id)) BY_ID.set(o.id, o);  // its tooltips find it by id
@@ -420,13 +421,20 @@
     learnNames(used);  // once, when the cards arrive
     carded = used.length;
   }
+  /* Redraw a search because a download arrived: what was opened stays open */
+  function redraw() {
+    if (!$("q").value.trim()) return;
+    const open = [...$("list").querySelectorAll('[aria-expanded="true"]')].map((b) => b.getAttribute("aria-controls"));
+    render();
+    open.forEach((id) => { const b = $("list").querySelector('[aria-controls="' + id + '"][aria-expanded="false"]'); if (b) b.click(); });
+  }
   function loadCards() {
     cardsAsked = true;
     fetch(CARDS_URL)
       .then((r) => r.ok ? r.json() : null)
       .then((data) => { cards = data; useCards(); })
       .catch(() => {})  // without them a search still shows every bill
-      .then(() => { if ($("q").value.trim()) render(); });
+      .then(redraw);
   }
   /* The matches, best first and newest first among equals: one pass over the pool, a bucket for each score */
   function search(q, inChamber) {
@@ -443,7 +451,7 @@
       .then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status)))
       .then(prepList)
       .catch(() => { listState = "failed"; })
-      .then(() => { if ($("q").value.trim()) render(); });
+      .then(redraw);
   }
 
   /* How well a bill answers a search: its own number first, then numbers that start that way, then its title, then

@@ -33,18 +33,19 @@ const CARD = {
   twin: { id: "hr9996", number: "H.R. 9996", origin: "house", title: "Twin", stage: "committee", updated: "2026-11-02", tips: {}, congressUrl: "https://www.congress.gov/y", how: "text" },
 };
 const CARDS = { congress: 119, bills: [CARD] };
-async function open({ index = INDEX, url = "", bills = BILLS, cards = null, asked = [] } = {}) {
+async function open({ index = INDEX, url = "", bills = BILLS, cards = null, asked = [], hold = null } = {}) {
   const site = mkdtempSync(join(tmpdir(), "search-"));
   for (const part of ["index.html", "css", "js"]) cpSync(join(ROOT, part), join(site, part), { recursive: true });
   mkdirSync(join(site, "data"));
   writeFileSync(join(site, "data", "bills.js"), "window.TRACKER = " + JSON.stringify(bills) + ";\n");
   const context = await browser.newContext({ viewport: { width: 1000, height: 900 } });
   contexts.push(context);
-  await context.route(/^https:/, (route) => {
+  await context.route(/^https:/, async (route) => {
     const url = route.request().url(), headers = { "access-control-allow-origin": "*" };
     const data = url.includes("bill-index") ? index : url.includes("bill-cards") ? cards : undefined;
     if (data === undefined) return route.abort();
     asked.push(url.includes("bill-cards") ? "cards" : "index");
+    if (url.includes("bill-cards")) await hold;
     return data ? route.fulfill({ json: data, headers }) : route.fulfill({ status: 404, headers });
   });
   const page = await context.newPage();
@@ -159,6 +160,32 @@ await test("a search result gets its full card, fetched only once someone search
   await page.click("#sres9998 .twintoggle");
   await page.waitForSelector("#sres9998 .twin .meter");
   assert.equal(await page.$("#hr9999 .sum"), null);  // no card for this one: it stays short
+});
+
+await test("the companion's steps on a full card have their tooltips", async () => {
+  const twin = { ...CARD.twin, tips: { introduced: "Introduced in the House, Nov 2, 2026." } };
+  const page = await open({
+    cards: { congress: 119, bills: [{ ...CARD, twin }] },
+    index: { ...INDEX, bills: [...INDEX.bills, ["hr", 9996, "Twin", "2026-11-02", "Referred.", "committee"]] },  // also in the list
+  });
+  await page.fill("#q", "lighthouse");
+  await page.click("#sres9998 .twintoggle");
+  await page.hover('#sres9998 .twin .hit[data-i="0"]');
+  assert.match(await page.innerText("body"), /Introduced in the House, Nov 2/);
+});
+
+await test("cards arriving do not close what was opened", async () => {
+  const bills = structuredClone(BILLS);
+  const own = bills.bills.find((b) => b.events.length > 1);
+  own.summary = "Also pays for a lighthouse.";
+  let release;
+  const page = await open({ cards: CARDS, bills, hold: new Promise((r) => { release = r; }) });
+  await page.fill("#q", "lighthouse");
+  await page.waitForSelector("#sres9998");  // the search is drawn
+  await page.click(`[id="${own.id}"] .histtoggle`);
+  release();
+  await page.waitForSelector("#sres9998 .sum");
+  assert.equal(await page.getAttribute(`[id="${own.id}"] .histtoggle`, "aria-expanded"), "true");
 });
 
 await test("a card older than the bill's latest action is not used", async () => {

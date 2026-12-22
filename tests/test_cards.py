@@ -35,10 +35,11 @@ class CardTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        self.watchlist, self.home = root / "watchlist.json", root / "bills.js"
+        self.watchlist, self.home, self.twins = root / "watchlist.json", root / "bills.js", root / "twins.json"
         self.watchlist.write_text(json.dumps({"bills": []}))
         self.listed, self.cards, self.built, self.published = index(), None, [], 0
         for patch in (mock.patch.object(ub, "WATCHLIST", self.watchlist), mock.patch.object(ub, "OUT", self.home),
+                      mock.patch.object(ub, "TWINS", self.twins),
                       mock.patch.object(ub, "build_bill", self.build_bill),
                       mock.patch.object(ub, "find_twin", lambda *a, **k: None),
                       mock.patch.object(ub, "summary_from_api", lambda *a: ""),
@@ -90,6 +91,7 @@ class CardTests(unittest.TestCase):
     def test_a_first_fill_takes_several_runs(self):
         self.listed = index(*[row("hr", n, 2) for n in range(1, uc.CARD_BUILDS + 6)])
         self.assertEqual(len(self.run_once()), uc.CARD_BUILDS)
+        self.assertEqual(self.published, uc.CARD_BUILDS // uc.CARD_BATCH)  # saved as it goes, so a timeout keeps progress
         self.assertEqual(len(self.run_once()), 5)
         self.assertEqual(len(self.shown()), uc.CARD_BUILDS + 5)
 
@@ -105,6 +107,19 @@ class CardTests(unittest.TestCase):
         self.watchlist.write_text(json.dumps({"bills": [{"congress": 119, "type": "hr", "number": 1, "title": "Mine"}]}))
         self.run_once()
         self.assertEqual(self.cards["bills"][0]["title"], "Mine")
+
+    def test_text_comparisons_already_made_for_the_home_page_are_reused(self):
+        self.twins.write_text(json.dumps({"pairs": {"hr1|s2": {"sim": 1.0}}, "done": ["hr1"]}))
+        self.listed = index(row("hr", 1, 2))
+        seen = []
+        with mock.patch.object(ub, "find_twin", lambda e, cache, *a: seen.append(dict(cache["pairs"]))):
+            self.run_once()
+        self.assertEqual(seen, [{"hr1|s2": {"sim": 1.0}}])  # and "done" is not taken: the card has no companion yet
+
+    def test_a_home_bill_of_the_last_congress_does_not_hide_this_ones(self):
+        self.listed = dict(index(row("hr", 1, 2)), congress=120)
+        self.home.write_text(ub.PREFIX + json.dumps({"bills": [{"id": "hr1", "congress": 119}]}) + ";")
+        self.assertEqual(self.run_once(), ["hr1"])
 
     def test_with_no_list_yet_nothing_happens(self):
         self.listed = None
