@@ -24,6 +24,7 @@
     b._code = squash(b.number);
     b._n = b.number.replace(/^\D+/, "");
     b._title = b.title.toLowerCase();
+    b._words = " " + b._title;  // " veterans" finds the start of a word
     b._hay = (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + (b.summary || "")).toLowerCase();
   }
   BILLS.forEach(prep);
@@ -369,7 +370,9 @@
     hres: ["H.Res.", "house-resolution", "house"], sres: ["S.Res.", "senate-resolution", "senate"]
   };
   const ordinal = (n) => n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
-  let others = null, listFailed = false;
+  /* Every bill a search looks through, newest first. Sorted when the list arrives, so a search never sorts. */
+  const newestFirst = (bills) => bills.slice().sort((a, b) => b.updated.localeCompare(a.updated));
+  let others = null, listFailed = false, pool = newestFirst(BILLS);
   function prepList(data) {
     const at = Object.fromEntries(data.fields.map((f, i) => [f, i]));
     const tracked = new Set(BILLS.map((b) => b.id));
@@ -382,6 +385,17 @@
       prep(o);
       return o;
     });
+    pool = newestFirst(BILLS.concat(others));
+  }
+  /* The matches, best first and newest first among equals: one pass over the pool, a bucket for each score */
+  function search(q, inChamber) {
+    const code = squash(q), isCode = /^(h|s)[a-z]*\d+$/.test(code), buckets = [[], [], [], [], [], [], []];
+    for (const b of pool) {
+      if (!inChamber(b)) continue;
+      const score = relevance(b, q, code, isCode);
+      if (score) buckets[score].push(b);
+    }
+    return buckets.reverse().flat();
   }
   function loadList() {
     fetch(INDEX_URL)
@@ -393,13 +407,14 @@
 
   /* How well a bill answers a search: its own number first, then numbers that start that way, then its title, then
      only its summary. 0 is no match. */
-  function relevance(b, q, code) {
-    if (b._code === code || b._n === code) return 5;
-    if (/^(h|s)[a-z]*\d+$/.test(code) && b._code.startsWith(code)) return 4;
-    if (b._title.startsWith(q)) return 3;
-    if ((" " + b._title).includes(" " + q)) return 2.5;
+  function relevance(b, q, code, isCode) {
+    if (!b._hay.includes(q) && (code === q || !b._hay.includes(code))) return 0;  // most bills: the number and title are both in here
+    if (b._code === code || b._n === code) return 6;
+    if (isCode && b._code.startsWith(code)) return 5;
+    if (b._title.startsWith(q)) return 4;
+    if (b._words.includes(" " + q)) return 3;
     if (b._title.includes(q)) return 2;
-    return b._hay.includes(q) || b._hay.includes(code) ? 1 : 0;
+    return 1;
   }
 
   /* Keep search, filter and sort in the URL so a filtered view can be shared */
@@ -435,10 +450,8 @@
       pctOf(b) - pctOf(a));
     else {
       /* A search looks through every bill, on the page or not, and lists the best match first */
-      const code = squash(q);
-      const found = rows.concat(others ? others.filter(inChamber) : []).map((b) => [relevance(b, q, code), b])
-        .filter(([score]) => score).sort(([x, a], [y, b]) => y - x || b.updated.localeCompare(a.updated));
-      rows = found.slice(0, SHOWN_MAX).map(([, b]) => b);
+      const found = search(q, inChamber);
+      rows = found.slice(0, SHOWN_MAX);
       rows.forEach((b) => { if (!BY_ID.has(b.id)) BY_ID.set(b.id, b); });  // its tooltips find it by id
       matches = found.length + (found.length === 1 ? " bill found" : " bills found");
       note = found.length > SHOWN_MAX ? "Showing " + SHOWN_MAX + " of " + found.length + ". Type more to narrow it down." :
