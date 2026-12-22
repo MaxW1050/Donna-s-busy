@@ -18,9 +18,14 @@
   const BILLS = TRACKER.bills;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   /* Work out progress and search text once, not on every keystroke */
+  const squash = (s) => s.toLowerCase().replace(/[.\s]/g, "");  // "H.R. 2347" and "hr 2347" read alike
   function prep(b) {
     b._pct = (STAGES.findIndex((s) => s.key === b.stage) + 1) / STAGES.length * 100;
-    b._hay = (b.number + " " + b.number.replace(/[.\s]/g, "") + " " + b.title + " " + (b.summary || "")).toLowerCase();
+    b._code = squash(b.number);
+    b._n = b.number.replace(/^\D+/, "");
+    b._title = b.title.toLowerCase();
+    b._words = " " + b._title;  // " veterans" finds the start of a word
+    b._hay = (b.number + " " + b._code + " " + b.title + " " + (b.summary || "")).toLowerCase();
   }
   BILLS.forEach(prep);
   /* News buzz: headlines about each bill in the past 7 days (data/buzz.js, from scripts/poll_buzz.py) */
@@ -344,13 +349,74 @@
     return '<li class="card" id="' + esc(b.id) + '">' +
       '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(b.number) + ' on Congress.gov">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
       '<div class="main"><h2>' + esc(b.title) + "</h2>" +
-      '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" +
+      (b.summary ? '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" : "") +
       meter(b, false) + twinBlock(b) +
       (hist ? '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' : "") +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + rich(b.status) + (latest ? srcLink(latest) : "") + "</p>" : "") + "</div>" +
       (hist ? '<div class="histwrap" id="h-' + esc(b.id) + '" hidden><ol class="hist">' + hist + "</ol></div>" : "") +
       "</div></li>";
+  }
+
+  /* Every other bill in the Congress, for search. The list is on its own branch (scripts/update_index.py) and is
+     fetched after the page is drawn; this is the one place its address is set. */
+  const INDEX_URL = "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/bill-index/index.json";
+  const SHOWN_MAX = 20;  // search results drawn at once: drawing is what makes typing lag on a slow phone
+  const TYPING_MS = 120;  // search once the typing pauses, not on every letter
+  const KINDS = {  // type -> [number prefix, Congress.gov address part, origin chamber]
+    hr: ["H.R.", "house-bill", "house"], s: ["S.", "senate-bill", "senate"],
+    hjres: ["H.J.Res.", "house-joint-resolution", "house"], sjres: ["S.J.Res.", "senate-joint-resolution", "senate"],
+    hconres: ["H.Con.Res.", "house-concurrent-resolution", "house"], sconres: ["S.Con.Res.", "senate-concurrent-resolution", "senate"],
+    hres: ["H.Res.", "house-resolution", "house"], sres: ["S.Res.", "senate-resolution", "senate"]
+  };
+  const ordinal = (n) => n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
+  /* Every bill a search looks through, newest first. Sorted when the list arrives, so a search never sorts. */
+  const byNewest = (a, b) => a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0;  // ISO dates
+  const newestFirst = (bills) => bills.slice().sort(byNewest);
+  let listState = "loading", pool = newestFirst(BILLS), drawn = "";
+  function prepList(data) {
+    const at = Object.fromEntries(data.fields.map((f, i) => [f, i]));
+    const others = data.bills.filter((r) => !TRACKED.has(r[at.type] + r[at.number]) && KINDS[r[at.type]]).map((r) => {
+      const [prefix, slug, origin] = KINDS[r[at.type]];
+      /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
+      const o = { id: r[at.type] + r[at.number], number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
+        updated: r[at.actionDate], status: r[at.action], vetoed: /^Vetoed by President/.test(r[at.action]), summary: "", events: [], tips: {},
+        congressUrl: "https://www.congress.gov/bill/" + ordinal(data.congress) + "-congress/" + slug + "/" + r[at.number] };
+      prep(o);
+      if (!BY_ID.has(o.id)) BY_ID.set(o.id, o);  // its tooltips find it by id
+      return o;
+    });
+    pool = newestFirst(BILLS.concat(others));
+    listState = "ready";
+  }
+  /* The matches, best first and newest first among equals: one pass over the pool, a bucket for each score */
+  function search(q, inChamber) {
+    const code = squash(q), isCode = /^(h|s)[a-z]*\d+$/.test(code), buckets = [[], [], [], [], [], [], []];
+    for (const b of pool) {
+      if (!inChamber(b)) continue;
+      const score = relevance(b, q, code, isCode);
+      if (score) buckets[score].push(b);
+    }
+    return buckets.reverse().flat();
+  }
+  function loadList() {
+    fetch(INDEX_URL)
+      .then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+      .then(prepList)
+      .catch(() => { listState = "failed"; })
+      .then(() => { if ($("q").value.trim()) render(); });
+  }
+
+  /* How well a bill answers a search: its own number first, then numbers that start that way, then its title, then
+     only its summary. 0 is no match. */
+  function relevance(b, q, code, isCode) {
+    if (!b._hay.includes(q) && !(isCode && b._hay.includes(code))) return 0;  // most bills: the number and title are both in here
+    if (b._code === code || b._n === code) return 6;
+    if (isCode && b._code.startsWith(code)) return 5;
+    if (b._title.startsWith(q)) return 4;
+    if (b._words.includes(" " + q)) return 3;
+    if (b._title.includes(q)) return 2;
+    return 1;
   }
 
   /* Keep search, filter and sort in the URL so a filtered view can be shared */
@@ -366,26 +432,41 @@
     const p = new URLSearchParams();
     if ($("q").value.trim()) p.set("q", $("q").value.trim());
     if ($("chamber").value !== "all") p.set("chamber", $("chamber").value);
-    if ($("sort").value !== "buzz") p.set("sort", $("sort").value);
+    if ($("sort").value !== "updated") p.set("sort", $("sort").value);
     const qs = p.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
   }
 
   function render() {
     hideTip();
-    const q = $("q").value.trim().toLowerCase();
+    /* One or two letters match nearly everything, so words are searched from the third; a bill number ("s8", "12") at once */
+    const typed = $("q").value.trim().toLowerCase();
+    const q = typed.length >= 3 || /\d/.test(typed) ? typed : "";
     const chamber = $("chamber").value;
     const sort = $("sort").value;
-    const rows = BILLS
-      .filter((b) => chamber === "all" || b.origin === chamber)
-      .filter((b) => !q || b._hay.includes(q));
-    rows.sort((a, b) =>
+    const inChamber = (b) => chamber === "all" || b.origin === chamber;
+    /* the same view as is already on screen (a second letter, say) is left alone */
+    const view = [q, chamber, q ? listState : sort].join("|");
+    if (view === drawn) return;
+    drawn = view;
+    let rows = BILLS.filter(inChamber), note = "", matches = "";
+    $("sort").disabled = !!q;  // a search is ordered by how well bills match
+    if (!q) rows.sort((a, b) =>
       sort === "buzz" ? (buzzOf(b) - buzzOf(a)) || (pctOf(b) - pctOf(a)) :
       sort === "progress-asc" ? pctOf(a) - pctOf(b) :
-      sort === "updated" ? b.updated.localeCompare(a.updated) :
+      sort === "updated" ? byNewest(a, b) :
       pctOf(b) - pctOf(a));
+    else {
+      /* A search looks through every bill, on the page or not, and lists the best match first */
+      const found = search(q, inChamber);
+      rows = found.slice(0, SHOWN_MAX);
+      matches = found.length + (found.length === 1 ? " bill found" : " bills found");
+      note = found.length > SHOWN_MAX ? "Showing " + SHOWN_MAX + " of " + found.length + ". Type more to narrow it down." :
+        listState === "ready" ? "" : listState === "failed" ? "Could not load the full list, so only the bills on this page were searched. Reload the page to try again." : "Searching the rest of Congress\u2026";
+    }
+    $("found").textContent = matches;  // read out by screen readers
     if (lineObserver) lineObserver.disconnect();
-    $("list").innerHTML = rows.length ? rows.map(card).join("") : '<li class="empty">No bills match that search.</li>';
+    $("list").innerHTML = rows.map(card).join("") + (note ? '<li class="empty">' + note + "</li>" : rows.length ? "" : '<li class="empty">No bills match that search.</li>');
     fitPops();
     alignTwinHeads();
     watchLines($("list"));
@@ -398,7 +479,7 @@
     const order = ["law", "cleared", "vetoed", "rejected", "second", "first", "committee", "introduced"];
     const parts = order.filter((k) => counts[k]).map((k) =>
       '<span class="' + (k === "law" ? "law" : k === "rejected" ? "bad" : "") + '"><b>' + counts[k] + "</b> " + labels[k] + "</span>");
-    $("tally").innerHTML = '<span class="total"><b>' + BILLS.length + "</b> bills tracked</span>" + '<span class="parts">' + parts.join("") + "</span>";
+    $("tally").innerHTML = '<span class="total"><b>' + BILLS.length + "</b> bills on this page. Search finds the rest.</span>" + '<span class="parts">' + parts.join("") + "</span>";
   }
 
   function key() {
@@ -479,7 +560,9 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
   window.addEventListener("scroll", hideTip, { passive: true });
 
-  ["q", "chamber", "sort"].forEach((id) => $(id).addEventListener(id === "q" ? "input" : "change", () => { writeParams(); render(); }));
+  ["chamber", "sort"].forEach((id) => $(id).addEventListener("change", () => { writeParams(); render(); }));
+  let typing = 0;
+  $("q").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(() => { writeParams(); render(); }, TYPING_MS); });
 
   if (TRACKER.generatedAt) {
     const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
@@ -508,6 +591,7 @@
   tally();
   key();
   render();
+  loadList();
 
   /* Jump to a bill when the page opens with #billid */
   if (location.hash) {

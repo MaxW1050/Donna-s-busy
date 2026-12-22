@@ -21,6 +21,7 @@ import http.client
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -37,6 +38,9 @@ ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
 OUT = ROOT / "data" / "bills.js"
 TWINS = ROOT / "data" / "twins.json"
+HOME_COUNT = 100  # recently moved bills on the home screen
+HOME_BUILDS = 20  # most of them built in one run: a fresh request can take 10 seconds
+DESCRIBE_PER_RUN = 10  # missing descriptions asked for again in one run
 MAX_COMPARISONS_PER_RUN = 5  # new text comparisons per run; any more wait for the next run
 API = "https://api.congress.gov/v3"
 PREFIX = "window.TRACKER = "
@@ -280,6 +284,11 @@ def summary_from_api(congress, btype, number):
     return text
 
 
+def undescribed(summary):
+    """Nothing but the sponsor line: Congress.gov had not written a description yet."""
+    return not summary or summary.startswith("Sponsored by ")
+
+
 def with_sponsor(summary, who):
     """Brief description first, then who sponsored it. Skips bills that already say so."""
     summary = summary.strip()
@@ -333,7 +342,8 @@ def analyze(bill, actions, default_origin):
         if m and (referral is None or day >= referral[0]):
             referral = (day, m.group(1).strip())
 
-        m = re.match(r"Passed/agreed to in (House|Senate)", t)
+        # "Passed/agreed to in House: ...", "Passed House: ..." or, for a resolution, "Agreed to in Senate: ..."
+        m = re.match(r"(?:Passed/agreed to in|Passed|Agreed to in) (House|Senate):", t)
         if m:
             chamber = m.group(1)
             amend = " with an amendment" if re.search(r"with an amendment|as amended", t, re.I) else (
@@ -514,6 +524,9 @@ def build_bill(entry, old=None, with_summary=True, today=None):
     # paperwork such as "Message on Senate action sent to the House" or "Motion to reconsider laid on the table".
     last = events[-1] if events else None
     veto = next((e for e in events if e["text"].startswith("President vetoed")), None)
+    kept_summary = (old or {}).get("summary", "")
+    if undescribed(kept_summary):
+        kept_summary = ""
     out = {
         "id": entry_id(entry),
         "congress": congress,
@@ -521,7 +534,7 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         "origin": origin.lower(),
         "title": entry.get("title") or bill.get("title", f"{label} {number}"),
         "summary": with_sponsor(
-            entry.get("summary") or (old or {}).get("summary") or (summary_from_api(congress, btype, number) if with_summary else ""),
+            entry.get("summary") or kept_summary or (summary_from_api(congress, btype, number) if with_summary else ""),
             sponsor_name(bill)),
         "stage": stage,
         "updated": last["date"] if last else latest.get("actionDate", ""),
@@ -577,12 +590,14 @@ def known_ref(old, entry):
     return {"type": found[0], "number": found[1], "how": old["how"]} if found else None
 
 
-def attach_twins(watch, bills, cache, old_by_id, today):
+def attach_twins(watch, bills, cache, old_by_id, today, stale=()):
     """Give each bill its twin (bill["twin"]), searching for one only when none is known yet.
 
     A bill that has become law is frozen: it keeps the twin it had and its id goes in cache["done"]. A search or
-    refresh that fails or is cut short keeps the previous twin."""
+    refresh that fails or is cut short keeps the previous twin, and its bill's id is returned. A twin whose id is in
+    `stale` is built afresh rather than copied from `bills`."""
     budget = [MAX_COMPARISONS_PER_RUN]
+    unfinished = set()  # ids whose search or refresh has to be tried again
     by_id = {b["id"]: b for b in bills}
     for entry in watch:
         bid = entry_id(entry)
@@ -604,7 +619,7 @@ def attach_twins(watch, bills, cache, old_by_id, today):
                 if old and old["id"] == tid and is_settled(old):
                     bill["twin"] = old
                 else:
-                    twin = by_id.get(tid) or build_bill({"congress": entry["congress"], "type": ref["type"], "number": ref["number"]}, None, False)
+                    twin = (None if tid in stale else by_id.get(tid)) or build_bill({"congress": entry["congress"], "type": ref["type"], "number": ref["number"]}, None, False)
                     bill["twin"] = slim_twin(twin, ref["how"])
             if is_settled(bill):
                 cache["done"].append(bid)
@@ -613,8 +628,11 @@ def attach_twins(watch, bills, cache, old_by_id, today):
         except Exception as err:
             print(f"::warning::{bid} twin lookup failed ({type(err).__name__}: {err}); keeping previous twin", file=sys.stderr)
             keep_old = True
-        if keep_old and old:
-            bill["twin"] = old
+        if keep_old:
+            unfinished.add(bid)
+            if old:
+                bill["twin"] = old
+    return unfinished
 
 
 def prune_cache(cache, watch, bills):
@@ -638,6 +656,78 @@ def save_twins(cache):
         TWINS.write_text(text)
 
 
+# ------------------------------------------------------------- which bills
+def list_rows(listed):
+    """The rows of the list of every bill, by field name."""
+    return [dict(zip(listed["fields"], r)) for r in listed["bills"]]
+
+
+def home_entries(watch, listed):
+    """The bills to build: the HOME_COUNT that moved past introduction most recently, from `listed` (the list of every
+    bill), topped up with the newest introductions while fewer have moved (early in a Congress). A watchlist entry for one of them is used in its place, so hand corrections still apply. With no list
+    published yet, the watchlist itself."""
+    if listed is None:
+        return watch
+    rows = sorted(list_rows(listed), key=lambda r: r["actionDate"], reverse=True)  # stable: a day's bills keep the list's order
+    rows.sort(key=lambda r: r["stage"] == STAGES[0])  # bills that moved first
+    own = {(e["congress"], e["type"].lower(), e["number"]): e for e in watch}
+    keys = [(listed["congress"], r["type"], r["number"]) for r in rows[:HOME_COUNT]]
+    return [own.get(k) or {"congress": k[0], "type": k[1], "number": k[2]} for k in keys]
+
+
+def followed(watch):
+    """The bills the pollers watch: those on the page (data/bills.js) and the watchlist, whose entry adds to or
+    replaces what the page says."""
+    out = {}
+    for b in (read_js(OUT, PREFIX) or {}).get("bills", []):
+        ref = parse_ref(b.get("id"))
+        if ref and ref[0] in TYPES:
+            out[b["id"]] = {"type": ref[0], "number": ref[1], **{k: b[k] for k in ("congress", "title") if k in b}}
+    for e in watch:
+        name = f"{e['type']}{e['number']}"
+        out[name] = {**out.get(name, {}), **e}
+    return list(out.values())
+
+
+def list_mark(entry, bill, lines):
+    """What a bill was built from: its watchlist entry, and what the list said about it and its companion. While
+    this holds, the bill is not built again."""
+    twin = bill.get("twin")
+    name = f"{entry['type'].lower()}{entry['number']}"  # the list's name for it, whatever "id" the watchlist gave
+    return [entry, lines.get(name), lines.get(twin["id"]) if twin else None]
+
+
+def to_build(entries, old_by_id, lines):
+    """(entries to build now, {id: earlier copy to keep}, ids kept although they changed). Unchanged bills are kept;
+    past HOME_BUILDS, a changed bill keeps its earlier copy and a new one waits for a later run."""
+    build, keep, behind = [], {}, set()
+    for entry in entries:
+        name = entry_id(entry)
+        old = old_by_id.get(name)
+        if old and old.get("listed") == list_mark(entry, old, lines):
+            keep[name] = dict(old)  # a copy, so a repeated companion search cannot hide its change
+        elif len(build) < HOME_BUILDS:
+            build.append(entry)
+        elif old:
+            keep[name] = dict(old)
+            behind.add(name)
+    return build, keep, behind
+
+
+def describe(bills, today):
+    """Ask again for the descriptions Congress.gov had not written yet: one request per such bill, once a day."""
+    asked = 0
+    for bill in bills:
+        ref = parse_ref(bill["id"])
+        if ref and asked < DESCRIBE_PER_RUN and undescribed(bill.get("summary")) and bill.get("summaryTried") != today:
+            asked += 1
+            text = summary_from_api(bill.get("congress"), *ref)
+            if text:
+                sponsor = bill.get("summary", "")
+                bill["summary"] = f"{text} {sponsor}".strip()
+            bill["summaryTried"] = today
+
+
 # --------------------------------------------------------------------- main
 def load_previous():
     return read_js(OUT, PREFIX) or {"bills": []}
@@ -659,6 +749,18 @@ def run(argv):
         return 1
 
     watch = json.loads(WATCHLIST.read_text())["bills"]
+    listed = None
+    if not OFFLINE_DIR:
+        import update_index  # here, since it imports this module
+        try:
+            listed = update_index.read_published("origin")
+            watch = home_entries(watch, listed)
+        except (subprocess.CalledProcessError, ValueError) as err:  # keep the page as it is
+            print(f"::error::Could not read the list of bills ({type(err).__name__})", file=sys.stderr)
+            return 1
+        if listed is not None and not watch:  # the first days of a Congress
+            print("No bills in the list yet; the page is left as it is.")
+            return 0
     previous = load_previous()
     old_by_id = {b["id"]: b for b in previous.get("bills", [])}
 
@@ -674,17 +776,39 @@ def run(argv):
             return (dict(old) if old else None), True  # a copy, so attaching twins cannot hide a change from the comparison below
 
     # Bills are independent, so fetch them side by side. map() keeps watchlist order.
+    lines, build, kept, behind = {}, watch, {}, set()
+    if listed:
+        lines = {entry_id(r): [r["actionDate"], r["action"]] for r in list_rows(listed)}
+        build, kept, behind = to_build(watch, old_by_id, lines)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(load, watch))
-    bills = [b for b, _ in results if b]
-    failures = sum(1 for _, failed in results if failed)
+        results = list(pool.map(load, build))
+    built = {entry_id(e): b for e, (b, _) in zip(build, results) if b}
+    found = {**kept, **built}
+    bills = [found[entry_id(e)] for e in watch if entry_id(e) in found]
+    failed_ids = {entry_id(e) for e, (_, failed) in zip(build, results) if failed}
 
-    if watch and failures == len(watch):
+    if len(failed_ids) == len(build) >= 3:  # one or two bad bills are not an outage
         print("Every bill failed to update, so nothing was written.", file=sys.stderr)
         return 1
 
     cache = load_twins()
-    attach_twins(watch, bills, cache, old_by_id, date.today().isoformat())
+    # kept bills whose companion search did not finish are searched again, without building them again
+    search = build + [e for e in watch if kept.get(entry_id(e), {}).get("twinPending") and entry_id(e) not in behind]
+    today = date.today().isoformat()
+    unfinished = attach_twins(search, bills, cache, old_by_id, today, stale=behind | failed_ids)
+    if listed:
+        describe(bills, today)
+        for entry in search:
+            bill = found.get(entry_id(entry))
+            if not bill:
+                continue
+            bill.pop("twinPending", None)
+            if bill["id"] in failed_ids:
+                bill.pop("listed", None)  # try again next run
+                continue
+            bill["listed"] = list_mark(entry, bill, lines)
+            if bill["id"] in unfinished:
+                bill["twinPending"] = True
     prune_cache(cache, watch, bills)
     save_twins(cache)
 

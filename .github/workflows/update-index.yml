@@ -1,0 +1,29 @@
+name: Update bill list
+
+on:
+  schedule:
+    - cron: "41 */4 * * *"
+  workflow_dispatch: {}
+
+# Needed to replace the bill-index branch.
+permissions:
+  contents: write
+
+concurrency:
+  group: update-index
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the tests still pass
+        run: python3 -m unittest discover -s tests
+
+      - name: Replace the list of every bill
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: python3 scripts/update_index.py
