@@ -1,11 +1,12 @@
 # Search every bill: design
 
-Date: 2026-12-21. Status: waiting for approval. No code has been written.
+Date: 2026-12-21, changed 2026-12-22 (no picked bills). Status: the list job (step 1) is built; the rest is not.
 
 ## Intent
 
-Today the tracker shows only the hand-picked bills in `data/watchlist.json`. People should be able to search
-**any federal bill**, and the app should still open as quickly as it does now.
+The tracker stops showing a hand-picked list and covers **every federal bill**. The home screen shows the bills
+that moved most recently, can be re-ordered by media buzz, and search finds the rest. It should still open as
+quickly as it does now.
 
 ## Goals
 
@@ -16,7 +17,6 @@ Today the tracker shows only the hand-picked bills in `data/watchlist.json`. Peo
 ## Not in this version
 
 - State bills, full bill text, text search inside bills, accounts, alerts, a server or database.
-- Media buzz, live floor notes and companion matching for bills that are not on the watchlist.
 
 ## What was measured (119th Congress, 2026-12-21)
 
@@ -40,7 +40,7 @@ Today the tracker shows only the hand-picked bills in `data/watchlist.json`. Peo
 
 | File | Holds | Loaded | Written |
 |---|---|---|---|
-| `data/bills.js` / `.json` (exists) | Watchlist bills, full detail | On open | Every 30 minutes, unchanged |
+| `data/bills.js` / `.json` (exists) | Home screen: the 100 most recently moved bills and the 100 with most buzz, full detail | On open | Every 4 hours, buzz order hourly |
 | `index.json` on the `bill-index` branch (new) | Every bill: type, number, title, latest action and date, stage | After the first screen is drawn | Every 4 hours |
 | `data/detail/<type><number>.js` / `.json` (new) | One moving bill, same shape as an entry in `bills` | When that bill is opened | When the bill has changed |
 
@@ -75,28 +75,37 @@ The list gives only the latest action, which can mislead. 455 bills that had pas
 
 ## What people see
 
-- The search box searches watchlist bills first, then every other bill, under a separate heading.
-- Until the index arrives, the other results say they are loading. If it cannot load, watchlist search still works.
+- The home screen opens on **Recently moved**: bills past "introduced", newest action first.
+- The second choice in the sort menu is **Media buzz**.
+- The search box searches every bill. Until the list arrives it searches the home bills and says the rest are
+  loading. If the list cannot load, home bills stay searchable.
 - Number searches ignore dots and spaces ("hr 2347", "H.R.2347").
 - At most 50 results are drawn at once.
 - Opening a moving bill shows its progress line. Opening any other shows title, stage, latest action and a
   Congress.gov link.
-- The iPhone app keeps the index and opened details on the device and checks for newer copies in the background.
+- The iPhone app keeps the list and opened details on the device and checks for newer copies in the background.
+
+## Buzz, floor notes and companions
+
+My calls, to check:
+
+- Buzz counts headlines that name any bill by number, or a moving bill by title. Today it only counts picked bills.
+- Live floor notes and companion matching cover the home screen bills.
+- `data/watchlist.json` no longer decides which bills show. It stays only for nicknames and hand corrections.
 
 ## The change of Congress (January 3, 2027)
 
-My proposal, to check:
-
-- Build and test against the 119th, with the Congress number set in one place.
-- After January 3 the index covers the 120th only. Watchlist bills from the 119th stay until removed.
-- Page text that names the 119th Congress changes in the same switch.
+- The list switches by itself once the new Congress has its first bills. The old Congress then leaves search.
+- The home screen starts nearly empty and fills as bills move.
+- Page text that names the 119th Congress has to change.
 
 ## Order of work
 
-1. Index script, tests with saved responses, workflow.
-2. Website search.
-3. Detail files and opening a bill.
-4. iPhone app, with any new display rule ported to `Rules.swift` and `golden.json` regenerated.
+1. Index script, tests with saved responses, workflow. **Built.**
+2. Detail files and the home screen file (recently moved).
+3. Website: home screen, sort menu, search.
+4. Buzz for all bills.
+5. iPhone app, with any new display rule ported to `Rules.swift` and `golden.json` regenerated.
 
 ## Left to the builder
 
