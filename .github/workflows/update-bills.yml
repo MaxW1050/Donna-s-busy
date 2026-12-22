@@ -1,4 +1,4 @@
-name: Home page bills (every 30 minutes)
+name: Recently moved bills (every 30 minutes)
 
 on:
   schedule:

@@ -1,4 +1,4 @@
-name: All bills list (every 4 hours)
+name: All bills download (every 4 hours)
 
 on:
   schedule:
