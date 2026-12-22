@@ -1,4 +1,4 @@
-name: Poll news buzz
+name: News buzz (hourly)
 
 on:
   schedule:

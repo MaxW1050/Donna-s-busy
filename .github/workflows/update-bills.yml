@@ -1,4 +1,4 @@
-name: Update bills
+name: Recently moved bills (every 30 minutes)
 
 on:
   schedule:
