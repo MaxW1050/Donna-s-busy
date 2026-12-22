@@ -87,14 +87,31 @@ await test("a search is one list, best match first, whether or not the bill was 
   const order = await page.$$eval("#list > li", (l) => l.map((x) => x.id));
   assert.deepEqual(order, ["hr9999", "sres9998", bills.bills[0].id]);
   await page.fill("#q", "");
-  assert.equal((await page.$$("#list li.card")).length, bills.bills.length);
+  await page.waitForFunction((n) => document.querySelectorAll("#list li.card").length === n, bills.bills.length);
 });
 
-await test("only 50 results are drawn, and the page says so", async () => {
+await test("only 20 results are drawn, and the page says so", async () => {
   const page = await open();
   await search(page, "widget");
-  assert.equal((await other(page)).length, 50);
-  assert.match(await page.innerText("#list"), /50 of 60/);
+  await page.waitForFunction(() => document.querySelectorAll("#list li.card").length === 20);
+  assert.match(await page.innerText("#list"), /20 of 60/);
+});
+
+await test("while searching, the sort menu is off and the number of matches is announced", async () => {
+  const page = await open();
+  await search(page, "lighthouse");
+  assert.equal(await page.isDisabled("#sort"), true);
+  assert.equal(await page.textContent("#found[role=status]"), "2 bills found");
+  await page.fill("#q", "");
+  await page.waitForFunction(() => !document.getElementById("sort").disabled);
+  assert.equal(await page.textContent("#found"), "");
+});
+
+await test("on a phone the two menus share a row", async () => {
+  const page = await open();
+  await page.setViewportSize({ width: 375, height: 760 });
+  const [a, b] = await page.$$eval("#chamber, #sort", (els) => els.map((e) => e.getBoundingClientRect().top));
+  assert.equal(a, b);
 });
 
 await test("a shared search link works once the list arrives", async () => {
@@ -107,7 +124,7 @@ await test("with no list, the page still searches its own bills and says what is
   await page.fill("#q", "zzzz");
   await page.waitForFunction(() => /could not load/i.test(document.getElementById("list").innerText));
   await page.fill("#q", "");
-  assert.ok((await page.$$("#list li.card")).length > 0);
+  await page.waitForSelector("#list li.card");
   assert.doesNotMatch(await page.innerText("#list"), /could not load/i);
 });
 

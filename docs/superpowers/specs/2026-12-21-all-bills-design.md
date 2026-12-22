@@ -80,7 +80,7 @@ The list gives only the latest action, which can mislead. 455 bills that had pas
 - The search box searches every bill. Until the list arrives it searches the home bills and says the rest are
   loading. If the list cannot load, home bills stay searchable.
 - Number searches ignore dots and spaces ("hr 2347", "H.R.2347").
-- At most 50 results are drawn at once.
+- At most 20 results are drawn at once, after typing pauses; drawing more lags on a slow phone.
 - Opening a moving bill shows its progress line. Opening any other shows title, stage, latest action and a
   Congress.gov link.
 - The iPhone app keeps the list and opened details on the device and checks for newer copies in the background.

@@ -360,7 +360,8 @@
   /* Every other bill in the Congress, for search. The list is on its own branch (scripts/update_index.py) and is
      fetched after the page is drawn; this is the one place its address is set. */
   const INDEX_URL = "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/bill-index/index.json";
-  const SHOWN_MAX = 50;  // search results drawn at once
+  const SHOWN_MAX = 20;  // search results drawn at once: drawing is what makes typing lag on a slow phone
+  const TYPING_MS = 120;  // search once the typing pauses, not on every letter
   const KINDS = {  // type -> [number prefix, Congress.gov address part, origin chamber]
     hr: ["H.R.", "house-bill", "house"], s: ["S.", "senate-bill", "senate"],
     hjres: ["H.J.Res.", "house-joint-resolution", "house"], sjres: ["S.J.Res.", "senate-joint-resolution", "senate"],
@@ -425,7 +426,8 @@
     const chamber = $("chamber").value;
     const sort = $("sort").value;
     const inChamber = (b) => chamber === "all" || b.origin === chamber;
-    let rows = BILLS.filter(inChamber), note = "";
+    let rows = BILLS.filter(inChamber), note = "", matches = "";
+    $("sort").disabled = !!q;  // a search is ordered by how well bills match
     if (!q) rows.sort((a, b) =>
       sort === "buzz" ? (buzzOf(b) - buzzOf(a)) || (pctOf(b) - pctOf(a)) :
       sort === "progress-asc" ? pctOf(a) - pctOf(b) :
@@ -438,9 +440,11 @@
         .filter(([score]) => score).sort(([x, a], [y, b]) => y - x || b.updated.localeCompare(a.updated));
       rows = found.slice(0, SHOWN_MAX).map(([, b]) => b);
       rows.forEach((b) => { if (!BY_ID.has(b.id)) BY_ID.set(b.id, b); });  // its tooltips find it by id
+      matches = found.length + (found.length === 1 ? " bill found" : " bills found");
       note = found.length > SHOWN_MAX ? "Showing " + SHOWN_MAX + " of " + found.length + ". Type more to narrow it down." :
         others ? "" : listFailed ? "Could not load the full list, so only the bills on this page were searched. Reload the page to try again." : "Searching the rest of Congress\u2026";
     }
+    $("found").textContent = matches;  // read out by screen readers
     if (lineObserver) lineObserver.disconnect();
     $("list").innerHTML = rows.map(card).join("") + (note ? '<li class="empty">' + note + "</li>" : rows.length ? "" : '<li class="empty">No bills match that search.</li>');
     fitPops();
@@ -536,7 +540,9 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
   window.addEventListener("scroll", hideTip, { passive: true });
 
-  ["q", "chamber", "sort"].forEach((id) => $(id).addEventListener(id === "q" ? "input" : "change", () => { writeParams(); render(); }));
+  ["chamber", "sort"].forEach((id) => $(id).addEventListener("change", () => { writeParams(); render(); }));
+  let typing = 0;
+  $("q").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(() => { writeParams(); render(); }, TYPING_MS); });
 
   if (TRACKER.generatedAt) {
     const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
