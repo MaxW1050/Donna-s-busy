@@ -437,7 +437,9 @@
 
   function render() {
     hideTip();
-    const q = $("q").value.trim().toLowerCase();
+    /* One or two letters match nearly everything, so words are searched from the third; a bill number ("s8", "12") at once */
+    const typed = $("q").value.trim().toLowerCase();
+    const q = typed.length >= 3 || /\d/.test(typed) ? typed : "";
     const chamber = $("chamber").value;
     const sort = $("sort").value;
     const inChamber = (b) => chamber === "all" || b.origin === chamber;

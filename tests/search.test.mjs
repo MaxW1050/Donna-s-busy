@@ -107,6 +107,18 @@ await test("while searching, the sort menu is off and the number of matches is a
   assert.equal(await page.textContent("#found"), "");
 });
 
+await test("words are searched from the third letter, bill numbers at once", async () => {
+  const page = await open();
+  await search(page, "lighthouse");
+  await page.fill("#q", "li");
+  await page.waitForFunction((n) => document.querySelectorAll("#list li.card").length === n, BILLS.bills.length);
+  assert.equal(await page.isDisabled("#sort"), false);  // still the page as it was
+  await page.fill("#q", "s 7000");
+  await page.waitForSelector("#s7000");
+  await page.fill("#q", "99");
+  await page.waitForFunction(() => document.getElementById("sort").disabled);
+});
+
 await test("on a phone the two menus share a row", async () => {
   const page = await open();
   await page.setViewportSize({ width: 375, height: 760 });
