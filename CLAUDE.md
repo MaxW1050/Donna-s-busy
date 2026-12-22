@@ -6,6 +6,8 @@ A static tracker for 119th Congress bills (GitHub Pages) plus a native iPhone ap
 
 **Stack:** plain HTML, CSS and JavaScript (no framework or build), Python 3 standard library for the data scripts, SwiftUI for the iPhone app.
 
+**Cloudflare:** the plan for the vote watcher and the move to Cloudflare is `docs/superpowers/plans/2026-12-22-cloudflare-implementation-plan.md`.
+
 **Design system:** dark theme, Figtree font. Every color is a CSS variable in `:root` at the top of `css/styles.css` (`--law` purple for progress, `--ok` green for law, `--bad` red for a final no, `--session` orange for "In session", `--gone` grey for superseded). Use these variables, not new hex values, and keep the iOS `Theme.swift` colors matching them.
 
 ## Commands
