@@ -391,21 +391,21 @@
     (r.date ? ' <time datetime="' + esc(r.date) + '">' + fmt(r.date) + "</time>" : "") + "</p>" +
     (r.action ? '<p class="said">' + esc(r.action) + "</p>" : "") + "</li>";
 
-  /* The "Other bills" part of a search. Returns how many matched, or null while that is not known. */
+  /* The matches from the rest of Congress, under the page's own. Returns how many matched, or null while that is not known. */
   function renderOthers(q, chamber) {
     const box = $("more");
     box.hidden = !q;
     if (!q) { box.innerHTML = ""; return 0; }
-    const head = "<h3>Other bills</h3>";
     if (!others) {
-      box.innerHTML = head + '<p class="note">' + (listFailed ? "Could not load the full list, so only the bills above were searched. Reload the page to try again." : "Searching the rest of Congress\u2026") + "</p>";
+      box.innerHTML = '<p class="note">' + (listFailed ? "Could not load the full list, so only the bills above were searched. Reload the page to try again." : "Searching the rest of Congress\u2026") + "</p>";
       return null;
     }
     const code = squash(q), isCode = /^(h|s)[a-z]*\d+$/.test(code), isNumber = /^\d+$/.test(code);
     const found = others.filter((r) => (chamber === "all" || r.origin === chamber) &&
       (isCode ? r._code.startsWith(code) : isNumber ? r.n === code || r._title.includes(q) : r._title.includes(q)));
     found.sort((a, b) => (b._code === code || b.n === code) - (a._code === code || a.n === code));  // the exact number first
-    box.innerHTML = found.length ? head + '<p class="note">' + (found.length > MORE_MAX ? "Showing " + MORE_MAX + " of " + found.length + ". Type more to narrow it down." : found.length + " found.") + "</p><ul>" + found.slice(0, MORE_MAX).map(otherRow).join("") + "</ul>" : "";
+    const cut = found.length > MORE_MAX ? '<p class="note">Showing ' + MORE_MAX + " of " + found.length + ". Type more to narrow it down.</p>" : "";
+    box.innerHTML = found.length ? "<ul>" + found.slice(0, MORE_MAX).map(otherRow).join("") + "</ul>" + cut : "";
     box.hidden = !found.length;
     return found.length;
   }

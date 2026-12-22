@@ -33,7 +33,7 @@ async function open({ index = INDEX, url = "" } = {}) {
     : index ? route.fulfill({ json: index, headers: { "access-control-allow-origin": "*" } }) : route.fulfill({ status: 404, headers: { "access-control-allow-origin": "*" } }));
   const page = await context.newPage();
   await page.goto("file://" + join(site, "index.html") + url);
-  await page.waitForSelector("#list li.card");
+  await page.waitForSelector("#tally .total");  // drawn; a search link may match no bill of the page's own
   return page;
 }
 async function test(name, fn) {
@@ -71,6 +71,12 @@ await test("a title search finds others, newest first, and follows the chamber f
   assert.deepEqual((await other(page)).map((r) => r.match(/(H\.R\.|S\.Res\.) \d+/)[0]), ["S.Res. 9998", "H.R. 9999"]);
   await page.selectOption("#chamber", "house");
   assert.equal((await other(page)).length, 1);
+});
+
+await test("search results get no heading", async () => {
+  const page = await open();
+  await search(page, "lighthouse");
+  assert.equal(await page.$("#more h1, #more h2, #more h3"), null);
 });
 
 await test("only 50 other results are drawn, and the page says so", async () => {
