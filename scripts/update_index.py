@@ -2,7 +2,8 @@
 """Publish a list of every bill in the sitting Congress, for search.
 
 The list is one file, index.json, on the bill-index branch, which holds a single commit that each change replaces.
-A run asks Congress.gov only for bills updated since the last published list, and downloads everything once a week.
+Everything is downloaded once, when there is no list yet or a new Congress starts. After that a run asks Congress.gov
+only for bills updated since the last published list.
 Nothing is published when the download fails or looks short. Standard library only.
 
     CONGRESS_API_KEY=... python3 scripts/update_index.py             # publish to origin
@@ -24,7 +25,6 @@ NAME = "index.json"
 FIELDS = ["type", "number", "title", "actionDate", "action", "stage"]
 PAGE = 250  # the most the API gives at once
 PAUSE = 0.5  # seconds between pages
-FULL_EVERY = timedelta(days=7)
 STAMP = "%Y-%m-%dT%H:%M:%SZ"
 REPO = ub.ROOT  # where git runs; its saved sign-in is what lets the job push
 
@@ -103,27 +103,19 @@ def build(previous, congress, now, fetch, page=PAGE, pause=PAUSE):
     if previous and previous.get("congress") != congress:
         previous = None
     old = {(r[0], r[1]): r for r in previous["bills"]} if previous else {}
-    full_at = previous and datetime.strptime(previous["fullAt"], STAMP).replace(tzinfo=timezone.utc)
-    full = not previous or now - full_at >= FULL_EVERY
     since = None
-    if not full:
+    if previous:
         made = datetime.strptime(previous["generatedAt"], STAMP).replace(tzinfo=timezone.utc)
         since = (made - timedelta(days=1)).strftime(STAMP)
 
-    rows = {} if full else dict(old)
+    rows = dict(old)
     for bill in download(congress, since, fetch, page, pause):
         if bill["type"].lower() in ub.TYPES:
             key = (bill["type"].lower(), int(bill["number"]))
             rows[key] = to_row(bill, old.get(key))
-    if len(rows) < 0.95 * len(old):
-        raise ValueError(f"only {len(rows)} bills, the published list has {len(old)}")
-    # An unchanged list is still published after a full download, so the next one is a week away.
-    if previous and not full and rows == old:
+    if rows == old:
         return None
-    if not rows and not previous:
-        return None
-    stamp = now.strftime(STAMP)
-    return {"congress": congress, "generatedAt": stamp, "fullAt": stamp if full else previous["fullAt"],
+    return {"congress": congress, "generatedAt": now.strftime(STAMP),
             "fields": FIELDS, "bills": [rows[k] for k in sorted(rows)]}
 
 

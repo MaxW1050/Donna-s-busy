@@ -58,7 +58,8 @@ A new script, `scripts/update_index.py`, and a workflow that runs it every 4 hou
 `bill-index`, apply what changed, and replace it.
 
 - Normal run: ask Congress.gov only for bills updated since the last successful run, with a one-day overlap.
-- Once a week: download the whole list again, to repair anything missed.
+- The whole list is downloaded only once, when there is no list yet or a new Congress starts. Deleting the
+  `bill-index` branch forces a fresh download.
 - A failed run keeps the previous list.
 - Detail files are built with the existing `build_bill` / `analyze` code, about 3 requests per bill. At most 500
   bills per run, so the first backfill of about 3,500 takes about 8 runs and stays under 5,000 requests an hour.

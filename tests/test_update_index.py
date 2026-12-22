@@ -92,14 +92,13 @@ class BuildTests(unittest.TestCase):
         index = build(first, api, now=NOW + timedelta(hours=4))
         self.assertEqual(api.calls[0][1]["fromDateTime"], "2026-12-20T12:00:00Z")
         self.assertEqual([r[5] for r in index["bills"]], ["introduced", "first"])
-        self.assertEqual(index["fullAt"], first["fullAt"])
+        self.assertNotIn("fullAt", index)
 
-    def test_a_week_later_everything_is_downloaded_again(self):
-        first = build(None, Api([bill(1)]))
-        api = Api([bill(1), bill(2)])
-        index = build(first, api, now=NOW + timedelta(days=7))
-        self.assertNotIn("fromDateTime", api.calls[0][1])
-        self.assertEqual(index["fullAt"], "2026-12-28T12:00:00Z")
+    def test_old_bills_are_never_downloaded_again(self):
+        first = build(None, Api([bill(1), bill(2)]))
+        api = Api([])
+        self.assertIsNone(build(first, api, now=NOW + timedelta(days=400)))
+        self.assertEqual(api.calls[0][1]["fromDateTime"], "2026-12-20T12:00:00Z")
 
     def test_a_stage_never_moves_backward(self):
         first = build(None, Api([bill(1, "Passed House by voice vote.")]))
@@ -131,11 +130,6 @@ class BuildTests(unittest.TestCase):
         api = Api([bill(1)])  # sorting by date has ties, so pages repeat some bills and skip others
         build(None, api)
         self.assertNotIn("sort", api.calls[0][1])
-
-    def test_a_full_download_much_smaller_than_the_last_list_raises(self):
-        first = build(None, Api([bill(n) for n in range(1, 41)]))
-        with self.assertRaises(ValueError):
-            build(first, Api([bill(1)]), now=NOW + timedelta(days=8))
 
     def test_one_bill_per_line(self):
         index = build(None, Api([bill(1), bill(2)]))
