@@ -1,4 +1,4 @@
-name: Poll live floor feeds
+name: Floor activity (every 5 to 15 minutes)
 
 on:
   schedule:

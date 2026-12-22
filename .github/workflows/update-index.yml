@@ -1,4 +1,4 @@
-name: Update bill list
+name: All bills list (every 4 hours)
 
 on:
   schedule:
