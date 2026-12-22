@@ -21,6 +21,7 @@ import http.client
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -37,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
 OUT = ROOT / "data" / "bills.js"
 TWINS = ROOT / "data" / "twins.json"
+HOME_COUNT = 100  # recently moved bills on the home screen
 MAX_COMPARISONS_PER_RUN = 5  # new text comparisons per run; any more wait for the next run
 API = "https://api.congress.gov/v3"
 PREFIX = "window.TRACKER = "
@@ -638,6 +640,21 @@ def save_twins(cache):
         TWINS.write_text(text)
 
 
+# ------------------------------------------------------------- which bills
+def home_entries(watch, listed, count=HOME_COUNT):
+    """The bills to build: the `count` that moved past introduction most recently, from `listed` (the list of every
+    bill). A watchlist entry for one of them is used in its place, so hand corrections still apply. With no list
+    published yet, the watchlist itself."""
+    if listed is None:
+        return watch
+    at = {name: i for i, name in enumerate(listed["fields"])}
+    moved = [r for r in listed["bills"] if r[at["stage"]] != STAGES[0]]
+    moved.sort(key=lambda r: r[at["actionDate"]], reverse=True)  # stable: a day's bills keep the list's order
+    own = {(e["congress"], e["type"].lower(), e["number"]): e for e in watch}
+    keys = [(listed["congress"], r[at["type"]], r[at["number"]]) for r in moved[:count]]
+    return [own.get(k) or {"congress": k[0], "type": k[1], "number": k[2]} for k in keys]
+
+
 # --------------------------------------------------------------------- main
 def load_previous():
     return read_js(OUT, PREFIX) or {"bills": []}
@@ -659,6 +676,13 @@ def run(argv):
         return 1
 
     watch = json.loads(WATCHLIST.read_text())["bills"]
+    if not OFFLINE_DIR:
+        import update_index  # here, since it imports this module
+        try:
+            watch = home_entries(watch, update_index.read_published("origin"))
+        except (subprocess.CalledProcessError, ValueError) as err:  # keep the page as it is
+            print(f"::error::Could not read the list of bills ({type(err).__name__})", file=sys.stderr)
+            return 1
     previous = load_previous()
     old_by_id = {b["id"]: b for b in previous.get("bills", [])}
 
