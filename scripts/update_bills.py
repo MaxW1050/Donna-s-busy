@@ -336,7 +336,8 @@ def analyze(bill, actions, default_origin):
         if m and (referral is None or day >= referral[0]):
             referral = (day, m.group(1).strip())
 
-        m = re.match(r"Passed/agreed to in (House|Senate)", t)
+        # "Passed/agreed to in House: ...", "Passed House: ..." or, for a resolution, "Agreed to in Senate: ..."
+        m = re.match(r"(?:Passed/agreed to in|Passed|Agreed to in) (House|Senate):", t)
         if m:
             chamber = m.group(1)
             amend = " with an amendment" if re.search(r"with an amendment|as amended", t, re.I) else (

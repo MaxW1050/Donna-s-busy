@@ -18,6 +18,24 @@ def build(btype, number, **extra):
     return ub.build_bill({"congress": 119, "type": btype, "number": number, **extra})
 
 
+class PassageWordingTests(unittest.TestCase):
+    """Congress.gov words a passage three ways."""
+
+    def stage(self, origin, text):
+        bill = {"originChamber": origin, "introducedDate": "2026-12-01"}
+        return ub.analyze(bill, [{"actionDate": "2026-12-20", "text": text}], origin)[0]
+
+    def test_passed_without_the_agreed_to_wording(self):
+        self.assertEqual(self.stage("Senate", "Passed Senate: Introduced in the Senate, read twice, considered, read "
+                                    "the third time, and passed without amendment by Unanimous Consent."), "first")
+        self.assertEqual(self.stage("Senate", "Passed House: On motion to suspend the rules and pass the bill Agreed "
+                                    "to by the Yeas and Nays: 331 - 0 (Roll no. 382)."), "second")
+
+    def test_a_resolution_agreed_to(self):
+        self.assertEqual(self.stage("Senate", "Agreed to in Senate: Submitted in the Senate, considered, and agreed to "
+                                    "without amendment by Unanimous Consent."), "first")
+
+
 class ReferralTests(unittest.TestCase):
     """A bill still at "Introduced" says which committee it was sent to, and when."""
 
