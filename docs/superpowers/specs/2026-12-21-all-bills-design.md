@@ -1,6 +1,6 @@
 # Search every bill: design
 
-Date: 2026-12-21, changed 2026-12-22 (no picked bills). Status: the list job (step 1) is built; the rest is not.
+Date: 2026-12-21, changed 2026-12-22 (no picked bills). Status: the list, home bills, website search and full cards are built; the iPhone app is not.
 
 ## Intent
 
@@ -42,7 +42,7 @@ quickly as it does now.
 |---|---|---|---|
 | `data/bills.js` / `.json` (exists) | Home screen: the 100 most recently moved bills and the 100 with most buzz, full detail | On open | Every 4 hours, buzz order hourly |
 | `index.json` on the `bill-index` branch (new) | Every bill: type, number, title, latest action and date, stage | After the first screen is drawn | Every 4 hours |
-| `data/detail/<type><number>.js` / `.json` (new) | One moving bill, same shape as an entry in `bills` | When that bill is opened | When the bill has changed |
+| `cards.json` on the `bill-cards` branch (new) | Full cards for other bills past introduction with action in the last 30 days, same shape as `bills` | When someone first searches | Every hour, changed bills only |
 
 - The index is **one file, replaced whole**. It lives on its own branch, `bill-index`, which holds a single commit
   that each update overwrites. `main` is not touched and no history builds up.
@@ -50,7 +50,7 @@ quickly as it does now.
   (including one opened from disk) and sends it compressed. It can lag an update by 5 minutes.
 - That address is set in one place in each app, so the list can later move to a database or other storage
   without changing how search works.
-- Detail files stay in `data/detail/` on `main`, with `.js` and `.json` copies, committed only when changed.
+- Cards are one file, about 100 KB compressed for 400 bills, on a branch with a single replaced commit, so `main` does not grow.
 
 ## Updating
 
@@ -61,8 +61,8 @@ A new script, `scripts/update_index.py`, and a workflow that runs it every 4 hou
 - The whole list is downloaded only once, when there is no list yet or a new Congress starts. Deleting the
   `bill-index` branch forces a fresh download.
 - A failed run keeps the previous list.
-- Detail files are built with the existing `build_bill` / `analyze` code, about 3 requests per bill. At most 500
-  bills per run, so the first backfill of about 3,500 takes about 8 runs and stays under 5,000 requests an hour.
+- Cards are built with the same code as the home bills (`update_bills.refresh`), at most 60 a run. A card built
+  before the bill's latest action in the list is not shown.
 
 ## Stage in the list
 
@@ -70,7 +70,7 @@ The list gives only the latest action, which can mislead. 455 bills that had pas
 "Received in the ... referred to ..." and would look as if they were still in committee.
 
 - "Received in the Senate" means the House passed it, and the reverse.
-- When a bill has a detail file, its stage comes from there, since that is worked out from the full history.
+- A bill with a full card takes its stage from the card, since that is worked out from the full history.
 - A bill never moves backward in the list because of a newer, less informative action.
 
 ## What people see
@@ -81,7 +81,7 @@ The list gives only the latest action, which can mislead. 455 bills that had pas
   loading. If the list cannot load, home bills stay searchable.
 - Number searches ignore dots and spaces ("hr 2347", "H.R.2347").
 - At most 20 results are drawn at once, after typing pauses; drawing more lags on a slow phone.
-- Opening a moving bill shows its progress line. Opening any other shows title, stage, latest action and a
+- A search result has a full card when one was built for it. Any other shows title, stage, latest action and a
   Congress.gov link.
 - The iPhone app keeps the list and opened details on the device and checks for newer copies in the background.
 
@@ -102,7 +102,7 @@ My calls, to check:
 ## Order of work
 
 1. Index script, tests with saved responses, workflow. **Built.**
-2. Detail files and the home screen file (recently moved).
+2. Full cards and the home screen file (recently moved).
 3. Website: home screen, sort menu, search.
 4. Buzz for all bills.
 5. iPhone app, with any new display rule ported to `Rules.swift` and `golden.json` regenerated.

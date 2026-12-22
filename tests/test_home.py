@@ -197,6 +197,23 @@ class RunTests(unittest.TestCase):
             self.assertEqual(self.run_once(), ["hr1"])
 
 
+class NewCongressTests(unittest.TestCase):
+    def test_nothing_is_carried_over_to_a_bill_with_the_same_number(self):
+        previous = [{"id": "hr1", "congress": 119, "summary": "Old.", "twin": {"id": "s2"}, "listed": []}]
+        cache = {"pairs": {"hr1|s2": {"sim": 1.0}}, "done": ["hr1"]}
+        entry, seen = {"congress": 120, "type": "hr", "number": 1}, []
+
+        def build(e, old=None, with_summary=True):
+            seen.append(old)
+            return {"id": "hr1", "congress": 120, "title": "New", "stage": "committee", "summary": "New."}
+        with mock.patch.object(ub, "build_bill", build), mock.patch.object(ub, "find_twin", lambda *a: None), \
+                contextlib.redirect_stdout(io.StringIO()):
+            bills = ub.refresh([entry], previous, {"hr1": ["2027-01-04", "text"]}, cache)
+        self.assertEqual(seen, [None])
+        self.assertNotIn("twin", bills[0])
+        self.assertEqual(cache, {"pairs": {}, "done": []})
+
+
 class FollowedTests(unittest.TestCase):
     def test_the_pollers_follow_the_bills_on_the_page(self):
         with tempfile.TemporaryDirectory() as tmp:

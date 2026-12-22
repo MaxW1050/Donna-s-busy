@@ -1,0 +1,29 @@
+name: Full cards for search (every hour)
+
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch: {}
+
+# Needed to replace the bill-cards branch.
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cards
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the tests still pass
+        run: python3 -m unittest discover -s tests
+
+      - name: Replace the full cards
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: python3 scripts/update_cards.py

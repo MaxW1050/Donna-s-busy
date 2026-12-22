@@ -34,12 +34,18 @@
   const BY_ID = new Map(BILLS.map((b) => [b.id, b]));
   const TRACKED = new Set(BILLS.map((b) => b.id));  // bills that have a card of their own
   /* A bill's companion is drawn like a bill, so its tooltips need to find it by id. A twin that is also
-     tracked keeps its own, fuller record. */
-  BILLS.forEach((b) => { if (b.twin) { prep(b.twin); if (!BY_ID.has(b.twin.id)) BY_ID.set(b.twin.id, b.twin); } });  // its line needs its progress even when it is tracked
-  /* The bill each bill is paired with: a tracked bill's own twin, and the tracked bill for a twin that has no card. */
+     tracked keeps its own, fuller record.
+     PARTNER is the bill each bill is paired with: a bill's own twin, and the bill for a twin that has no card. */
   const PARTNER = new Map();
-  BILLS.forEach((b) => { if (b.twin) PARTNER.set(b.id, b.twin); });
-  BILLS.forEach((b) => { if (b.twin && !PARTNER.has(b.twin.id)) PARTNER.set(b.twin.id, b); });
+  function pair(b) {
+    if (!b.twin) return;
+    prep(b.twin);  // its line needs its progress even when it is tracked
+    const held = BY_ID.get(b.twin.id);
+    if (!held || held.short) BY_ID.set(b.twin.id, b.twin);  // a search result without a card has no tooltips
+    PARTNER.set(b.id, b.twin);
+    if (!PARTNER.has(b.twin.id)) PARTNER.set(b.twin.id, b);
+  }
+  BILLS.forEach(pair);
   /* A bill is superseded once its partner has been presented to the President or has become law. Both chambers have
      then passed identical text, so there is nothing left to vote on, and a veto would be fought on the vetoed bill, not
      its twin. Its line is drawn grey, ends at the first station it never reached (dashed), and shows nothing after it.
@@ -58,15 +64,18 @@
 
   /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
      appears. Only the name is colored, never the "Rep." or "Sen." title. */
-  const PARTY = {};
   const WHO = /\b(?:Rep|Sen|Del)\.\s+([A-Z][A-Za-z.'\u2019 -]*?)\s+\(([RD])-[A-Z]{2}\)/g;
-  JSON.stringify(BILLS).replace(WHO, (m, name, party) => { PARTY[name] = party; return m; });
-  const NAME_RES = Object.keys(PARTY).sort((a, b) => b.length - a.length).map((name) => ({
-    re: new RegExp("\\b(Rep\\.|Sen\\.|Del\\.) " + esc(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"),
-    cls: "p-" + PARTY[name].toLowerCase(), html: esc(name)
-  }));
+  /* One pattern for every known name, longest first, so coloring a text is a single pass however many there are */
+  let nameRe = null;
+  const partyOf = new Map();  // name as it appears in escaped text -> "r" or "d"
+  function learnNames(bills) {
+    JSON.stringify(bills).replace(WHO, (m, name, party) => { partyOf.set(esc(name), party.toLowerCase()); return m; });
+    const names = [...partyOf.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    nameRe = names.length ? new RegExp("\\b(Rep\\.|Sen\\.|Del\\.) (" + names.join("|") + ")", "g") : null;
+  }
+  learnNames(BILLS);
   /* Escape text for HTML and color any known member name in it */
-  const rich = (raw) => NAME_RES.reduce((t, n) => t.replace(n.re, (m, title) => title + ' <span class="who ' + n.cls + '">' + n.html + "</span>"), esc(raw));
+  const rich = (raw) => !nameRe ? esc(raw) : esc(raw).replace(nameRe, (m, title, name) => title + ' <span class="who p-' + partyOf.get(name) + '">' + name + "</span>");
   const $ = (id) => document.getElementById(id);
   /* Progress lines animate in as they scroll into view from below. Lines still below the screen wait "armed" (drawn
      empty); lines that left through the top are drawn finished. Keys of lines now on screen are kept so a re-render
@@ -361,6 +370,9 @@
   /* Every other bill in the Congress, for search. The list is on its own branch (scripts/update_index.py) and is
      fetched after the page is drawn; this is the one place its address is set. */
   const INDEX_URL = "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/bill-index/index.json";
+  /* Full cards (description, history, companion) for bills that moved lately, from scripts/update_cards.py.
+     Fetched when someone first searches. */
+  const CARDS_URL = "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/bill-cards/cards.json";
   const SHOWN_MAX = 20;  // search results drawn at once: drawing is what makes typing lag on a slow phone
   const TYPING_MS = 120;  // search once the typing pauses, not on every letter
   const KINDS = {  // type -> [number prefix, Congress.gov address part, origin chamber]
@@ -374,13 +386,14 @@
   const byNewest = (a, b) => a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0;  // ISO dates
   const newestFirst = (bills) => bills.slice().sort(byNewest);
   let listState = "loading", pool = newestFirst(BILLS), drawn = "";
+  let cards = null, cardsAsked = false, carded = 0, listCongress = 0;
   function prepList(data) {
     const at = Object.fromEntries(data.fields.map((f, i) => [f, i]));
     const others = data.bills.filter((r) => !TRACKED.has(r[at.type] + r[at.number]) && KINDS[r[at.type]]).map((r) => {
       const [prefix, slug, origin] = KINDS[r[at.type]];
       /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
       const o = { id: r[at.type] + r[at.number], number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
-        updated: r[at.actionDate], status: r[at.action], vetoed: /^Vetoed by President/.test(r[at.action]), summary: "", events: [], tips: {},
+        updated: r[at.actionDate], status: r[at.action], vetoed: /^Vetoed by President/.test(r[at.action]), summary: "", events: [], tips: {}, short: true,
         congressUrl: "https://www.congress.gov/bill/" + ordinal(data.congress) + "-congress/" + slug + "/" + r[at.number] };
       prep(o);
       if (!BY_ID.has(o.id)) BY_ID.set(o.id, o);  // its tooltips find it by id
@@ -388,6 +401,40 @@
     });
     pool = newestFirst(BILLS.concat(others));
     listState = "ready";
+    listCongress = data.congress;
+    useCards();
+  }
+  /* Swap a short card for the full one once both downloads are in. A card built before the bill's latest action is
+     left out, so a search never shows an older status than the list has. */
+  function useCards() {
+    if (!cards || listState !== "ready" || cards.congress !== listCongress) return;
+    const full = new Map(cards.bills.map((c) => [c.id, c])), used = [];
+    pool = pool.map((b) => {
+      const c = full.get(b.id), line = c && c.listed && c.listed[1];
+      if (!line || TRACKED.has(b.id) || line[0] !== b.updated || line[1] !== b.status) return b;
+      prep(c);
+      BY_ID.set(c.id, c);
+      pair(c);
+      used.push(c);
+      return c;
+    });
+    learnNames(used);  // once, when the cards arrive
+    carded = used.length;
+  }
+  /* Redraw a search because a download arrived: what was opened stays open */
+  function redraw() {
+    if (!$("q").value.trim()) return;
+    const open = [...$("list").querySelectorAll('[aria-expanded="true"]')].map((b) => b.getAttribute("aria-controls"));
+    render();
+    open.forEach((id) => { const b = $("list").querySelector('[aria-controls="' + id + '"][aria-expanded="false"]'); if (b) b.click(); });
+  }
+  function loadCards() {
+    cardsAsked = true;
+    fetch(CARDS_URL)
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => { cards = data; useCards(); })
+      .catch(() => {})  // without them a search still shows every bill
+      .then(redraw);
   }
   /* The matches, best first and newest first among equals: one pass over the pool, a bucket for each score */
   function search(q, inChamber) {
@@ -404,7 +451,7 @@
       .then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status)))
       .then(prepList)
       .catch(() => { listState = "failed"; })
-      .then(() => { if ($("q").value.trim()) render(); });
+      .then(redraw);
   }
 
   /* How well a bill answers a search: its own number first, then numbers that start that way, then its title, then
@@ -446,7 +493,8 @@
     const sort = $("sort").value;
     const inChamber = (b) => chamber === "all" || b.origin === chamber;
     /* the same view as is already on screen (a second letter, say) is left alone */
-    const view = [q, chamber, q ? listState : sort].join("|");
+    if (q && !cardsAsked) loadCards();
+    const view = [q, chamber, q ? listState + carded : sort].join("|");
     if (view === drawn) return;
     drawn = view;
     let rows = BILLS.filter(inChamber), note = "", matches = "";
