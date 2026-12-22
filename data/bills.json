@@ -1,877 +1,987 @@
 {
- "generatedAt": "2026-12-22T20:36:15Z",
+ "generatedAt": "2026-12-22T20:50:59Z",
  "source": "Congress.gov API",
  "bills": [
   {
-   "id": "hr2347",
+   "id": "hjres223",
    "congress": 119,
-   "number": "H.R. 2347",
+   "number": "H.J.Res. 223",
    "origin": "house",
-   "title": "Bipartisan American Affordability and Jobs Act of 2026",
-   "summary": "Overhauls federal permitting by streamlining requirements under the National Environmental Policy Act, the Clean Water Act, the Endangered Species Act and related laws. Sponsored by Rep. Lloyd Smucker (R-PA).",
-   "stage": "law",
-   "updated": "2026-12-03",
-   "next": "",
+   "title": "Providing for the appointment of Christine Udvar-Hazy as a citizen regent of the Board of Regents of the Smithsonian Institution.",
+   "summary": "Sponsored by Rep. Adrian Smith (R-NE).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
    "tips": {
-    "introduced": "Rep. Lloyd Smucker (R-PA), Mar 25, 2025. Senate later swapped in the permitting text.",
-    "committee": "Committee voted to report the bill, 41-0, Mar 25, 2026.",
-    "first": "House agreed to the Senate amendment, 249-176, Dec 1, 2026.",
-    "second": "Senate passed the bill with an amendment, 62-33, Nov 19, 2026.",
-    "law": "President signed the bill. It became Public Law 119-155, Dec 3, 2026."
+    "introduced": "Introduced in the House by Rep. Adrian Smith (R-NE), Dec 4, 2026.",
+    "first": "House passed the bill, Dec 16, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "committee": "Skipped. No committee vote."
    },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347",
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/223",
    "events": [
     {
-     "date": "2025-03-25",
-     "text": "Introduced in the House by Rep. Lloyd Smucker (R-PA).",
+     "date": "2026-12-04",
+     "text": "Introduced in the House by Rep. Adrian Smith (R-NE).",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/223/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "House passed the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/223/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/223/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "summaryTried": "2026-12-22",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hjres",
+     "number": 223
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hjres224",
+   "congress": 119,
+   "number": "H.J.Res. 224",
+   "origin": "house",
+   "title": "Providing for the appointment of Rachel Brand as a citizen regent of the Board of Regents of the Smithsonian Institution.",
+   "summary": "Sponsored by Rep. Adrian Smith (R-NE).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Adrian Smith (R-NE), Dec 4, 2026.",
+    "first": "House passed the bill, Dec 16, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/224",
+   "events": [
+    {
+     "date": "2026-12-04",
+     "text": "Introduced in the House by Rep. Adrian Smith (R-NE).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/224/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "House passed the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/224/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/224/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "summaryTried": "2026-12-22",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hjres",
+     "number": 224
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hjres225",
+   "congress": 119,
+   "number": "H.J.Res. 225",
+   "origin": "house",
+   "title": "Providing for the appointment of James Dicke II as a citizen regent of the Board of Regents of the Smithsonian Institution.",
+   "summary": "Sponsored by Rep. Adrian Smith (R-NE).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Adrian Smith (R-NE), Dec 4, 2026.",
+    "first": "House passed the bill, Dec 16, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/225",
+   "events": [
+    {
+     "date": "2026-12-04",
+     "text": "Introduced in the House by Rep. Adrian Smith (R-NE).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/225/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "House passed the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/225/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/225/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "summaryTried": "2026-12-22",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hjres",
+     "number": 225
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hjres226",
+   "congress": 119,
+   "number": "H.J.Res. 226",
+   "origin": "house",
+   "title": "Providing for the appointment of Hope Eccles as a citizen regent of the Board of Regents of the Smithsonian Institution.",
+   "summary": "Sponsored by Rep. Adrian Smith (R-NE).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Adrian Smith (R-NE), Dec 4, 2026.",
+    "first": "House passed the bill, Dec 16, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/226",
+   "events": [
+    {
+     "date": "2026-12-04",
+     "text": "Introduced in the House by Rep. Adrian Smith (R-NE).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/226/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "House passed the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/226/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/226/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "summaryTried": "2026-12-22",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hjres",
+     "number": 226
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hjres227",
+   "congress": 119,
+   "number": "H.J.Res. 227",
+   "origin": "house",
+   "title": "Providing for the reappointment of Franklin D. Raines as a citizen Regent of the Board of Regents of the Smithsonian Institution.",
+   "summary": "Sponsored by Rep. Adrian Smith (R-NE).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Adrian Smith (R-NE), Dec 4, 2026.",
+    "first": "House passed the bill, Dec 16, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/227",
+   "events": [
+    {
+     "date": "2026-12-04",
+     "text": "Introduced in the House by Rep. Adrian Smith (R-NE).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/227/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "House passed the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/227/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/227/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "summaryTried": "2026-12-22",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hjres",
+     "number": 227
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hjres228",
+   "congress": 119,
+   "number": "H.J.Res. 228",
+   "origin": "house",
+   "title": "Providing for the reappointment of Denise O’Leary as a citizen Regent of the Board of Regents of the Smithsonian Institution.",
+   "summary": "Sponsored by Rep. Adrian Smith (R-NE).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Adrian Smith (R-NE), Dec 4, 2026.",
+    "first": "House passed the bill, Dec 16, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/228",
+   "events": [
+    {
+     "date": "2026-12-04",
+     "text": "Introduced in the House by Rep. Adrian Smith (R-NE).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/228/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "House passed the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/228/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/228/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "summaryTried": "2026-12-22",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hjres",
+     "number": 228
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr255",
+   "congress": 119,
+   "number": "H.R. 255",
+   "origin": "house",
+   "title": "To name the Department of Veterans Affairs community-based outpatient clinic in Lubbock, Texas, as the \"Lieutenant General Bernie Mittemeyer VA Clinic\".",
+   "summary": "This bill designates the community-based outpatient clinic of the Department of Veterans Affairs in Lubbock, Texas, as the General Bernie Mittemeyer VA Clinic. Sponsored by Rep. Jodey Arrington (R-TX).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Jodey Arrington (R-TX), Jan 9, 2025.",
+    "first": "House passed the bill with an amendment by voice vote, Dec 14, 2026.",
+    "committee": "Discharged from the Committee on Veterans' Affairs, Dec 20, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/255",
+   "events": [
+    {
+     "date": "2025-01-09",
+     "text": "Introduced in the House by Rep. Jodey Arrington (R-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/255/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-14",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/255/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from the Committee on Veterans' Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/255/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/255/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 255
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr375",
+   "congress": 119,
+   "number": "H.R. 375",
+   "origin": "house",
+   "title": "Continued Rapid Ohia Death Response Act of 2025",
+   "summary": "This bill establishes requirements to research and control Rapid Ohia Death, which is the disease caused by the fungal pathogen known as Ceratocystis fimbriata that affects the tree of the species Metrosideros polymorpha . Sponsored by Rep. Jill Tokuda (D-HI).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Jill Tokuda (D-HI), Jan 13, 2025.",
+    "first": "House passed the bill, 359-62, Jan 23, 2025.",
+    "committee": "Discharged from the Committee on Agriculture, Dec 18, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/375",
+   "events": [
+    {
+     "date": "2025-01-13",
+     "text": "Introduced in the House by Rep. Jill Tokuda (D-HI).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/375/all-actions"
+     }
+    },
+    {
+     "date": "2025-01-23",
+     "text": "House passed the bill, 359-62.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/375/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Discharged from the Committee on Agriculture.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/375/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/375/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 375
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr1628",
+   "congress": 119,
+   "number": "H.R. 1628",
+   "origin": "house",
+   "title": "761st Tank Battalion Congressional Gold Medal Act",
+   "summary": "This bill provides for the award of a Congressional Gold Medal to the 761st Tank Battalion in recognition of their role in the success of Allied forces in Europe during World War II and for the example they set as the first Black soldiers to go to war as part of an American armored unit. Sponsored by Rep. Gary Palmer (R-AL).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Gary Palmer (R-AL), Feb 26, 2025.",
+    "first": "House passed the bill with an amendment by voice vote, Dec 2, 2026.",
+    "committee": "Discharged from the Committee on Banking, Dec 18, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1628",
+   "events": [
+    {
+     "date": "2025-02-26",
+     "text": "Introduced in the House by Rep. Gary Palmer (R-AL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1628/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1628/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Discharged from the Committee on Banking.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1628/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1628/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 1628
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr1829",
+   "congress": 119,
+   "number": "H.R. 1829",
+   "origin": "house",
+   "title": "Apache County and Navajo County Conveyance Act of 2026",
+   "summary": "This bill requires the Forest Service to convey certain lands within the Apache-Sitgreaves National Forest to Navajo County and Apache County, Arizona. The counties must use the land as cemeteries. Sponsored by Rep. Elijah Crane (R-AZ).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "The two chambers must now agree on identical text.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Elijah Crane (R-AZ), Mar 4, 2025.",
+    "first": "House passed the bill by voice vote, May 13, 2025.",
+    "committee": "Committee voted to report the bill, Mar 4, 2026.",
+    "second": "Senate passed the bill with an amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1829",
+   "events": [
+    {
+     "date": "2025-03-04",
+     "text": "Introduced in the House by Rep. Elijah Crane (R-AZ).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1829/all-actions"
+     }
+    },
+    {
+     "date": "2025-05-13",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1829/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-04",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1829/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill with an amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1829/all-actions"
+     }
+    }
+   ],
+   "status": "Senate passed the bill with an amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 1829
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr1964",
+   "congress": 119,
+   "number": "H.R. 1964",
+   "origin": "house",
+   "title": "Las Cruces Bataan Memorial Clinic Act",
+   "summary": "This bill designates the community-based outpatient clinic of the Department of Veterans Affairs in Las Cruces, New Mexico, as the Las Cruces Bataan Memorial Clinic. Sponsored by Rep. Gabe Vasquez (D-NM).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Gabe Vasquez (D-NM), Mar 6, 2025.",
+    "first": "House passed the bill by voice vote, Dec 8, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1964",
+   "events": [
+    {
+     "date": "2025-03-06",
+     "text": "Introduced in the House by Rep. Gabe Vasquez (D-NM).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1964/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1964/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1964/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 1964
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr2071",
+   "congress": 119,
+   "number": "H.R. 2071",
+   "origin": "house",
+   "title": "Save Our Shrimpers Act",
+   "summary": "This bill prohibits federal funds from being made available to international financial institutions (e.g., the International Monetary Fund) for financing activities related to foreign shrimp farms. The bill also requires an annual report on compliance by U.S. Sponsored by Rep. Troy Nehls (R-TX).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Troy Nehls (R-TX), Mar 11, 2025.",
+    "committee": "Committee voted to report the bill, 42-1, Mar 4, 2026.",
+    "first": "House passed the bill with an amendment, 391-18, May 12, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2071",
+   "events": [
+    {
+     "date": "2025-03-11",
+     "text": "Introduced in the House by Rep. Troy Nehls (R-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2071/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-04",
+     "text": "Committee voted to report the bill, 42-1.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2071/all-actions"
      }
     },
     {
      "date": "2026-03-25",
-     "text": "Committee voted to report the bill, 41-0.",
+     "text": "Reported by the Committee on Financial Services.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2071/all-actions"
      }
     },
     {
-     "date": "2026-04-09",
-     "text": "Reported by the Committee on Ways and Means.",
+     "date": "2026-05-12",
+     "text": "House passed the bill with an amendment, 391-18.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2071/all-actions"
      }
     },
     {
-     "date": "2026-04-27",
-     "text": "House passed the bill with an amendment by voice vote.",
+     "date": "2026-12-18",
+     "text": "Discharged from the Committee on Foreign Relations.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2071/all-actions"
      }
     },
     {
-     "date": "2026-11-19",
-     "text": "Senate passed the bill with an amendment, 62-33.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-01",
-     "text": "House agreed to the Senate amendment, 249-176.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-03",
-     "text": "Presented to the President.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-03",
-     "text": "President signed the bill. It became Public Law 119-155.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
-     }
-    }
-   ],
-   "presented": true,
-   "status": "President signed the bill. It became Public Law 119-155."
-  },
-  {
-   "id": "s4631",
-   "congress": 119,
-   "number": "S. 4631",
-   "origin": "senate",
-   "title": "Expanding Whistleblower Protections for Contractors Act of 2026",
-   "summary": "Protects whistleblowers, including federal contractors, from retaliation when a federal employee orders a reprisal. Sponsored by Sen. Gary Peters (D-MI) with Sen. Chuck Grassley (R-IA).",
-   "stage": "second",
-   "updated": "2026-12-18",
-   "next": "Presented to the President. Awaiting a signature.",
-   "tips": {
-    "introduced": "Introduced in the Senate by Sen. Gary Peters (D-MI), May 21, 2026.",
-    "first": "Senate agreed to the House amendment by unanimous consent, Dec 15, 2026.",
-    "second": "House passed the bill with an amendment by voice vote, Dec 2, 2026.",
-    "law": "Presented to the President, Dec 18, 2026.",
-    "committee": "Skipped. No committee vote."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4631",
-   "events": [
-    {
-     "date": "2026-05-21",
-     "text": "Introduced in the Senate by Sen. Gary Peters (D-MI).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4631/all-actions"
-     }
-    },
-    {
-     "date": "2026-05-21",
+     "date": "2026-12-18",
      "text": "Senate passed the bill without amendment by unanimous consent.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4631/all-actions"
-     }
-    },
-    {
-     "date": "2026-07-20",
-     "text": "House passed the companion bill, H.R. 5578, by a unanimous vote.",
-     "source": {
-      "label": "Congressional Record",
-      "url": "https://www.govinfo.gov/link/crec/172/h/4664"
-     }
-    },
-    {
-     "date": "2026-12-02",
-     "text": "House passed the bill with an amendment by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4631/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-15",
-     "text": "Senate agreed to the House amendment by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4631/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-18",
-     "text": "Presented to the President.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4631/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2071/all-actions"
      }
     }
    ],
    "cleared": true,
-   "presented": true,
-   "status": "Presented to the President.",
+   "status": "Senate passed the bill without amendment by unanimous consent.",
    "twin": {
-    "id": "hr5578",
-    "number": "H.R. 5578",
-    "origin": "house",
-    "title": "Expanding Whistleblower Protections for Contractors Act of 2026",
-    "stage": "first",
-    "updated": "2026-07-20",
+    "id": "s4805",
+    "number": "S. 4805",
+    "origin": "senate",
+    "title": "Save Our Shrimpers Act",
+    "stage": "introduced",
+    "updated": "2026-06-17",
     "tips": {
-     "introduced": "Introduced in the House by Rep. Robert Garcia (D-CA), Sep 26, 2025.",
-     "committee": "Committee voted to report the bill, 44-0, Dec 2, 2025.",
-     "first": "House passed the bill with an amendment by voice vote, Jul 20, 2026."
+     "introduced": "Introduced in the Senate by Sen. Cindy Hyde-Smith (R-MS), Jun 17, 2026.",
+     "committee": "Referred to the Committee on Foreign Relations, Jun 17, 2026."
     },
-    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5578",
-    "status": "House passed the bill with an amendment by voice vote.",
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4805",
+    "status": "Introduced in the Senate by Sen. Cindy Hyde-Smith (R-MS).",
     "how": "text"
-   }
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2071
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    [
+     "2026-06-17",
+     "Read twice and referred to the Committee on Foreign Relations."
+    ]
+   ]
   },
   {
-   "id": "hr11270",
+   "id": "hr2159",
    "congress": 119,
-   "number": "H.R. 11270",
+   "number": "H.R. 2159",
    "origin": "house",
-   "title": "Farm, Food, and National Security Act of 2026",
-   "summary": "A five-year farm bill funding USDA programs through fiscal 2031. The compromise text delays state cost-sharing for SNAP by two years and makes year-round E15 permanent. Sponsored by Rep. Glenn Thompson (R-PA).",
+   "title": "Count the Crimes to Cut Act",
+   "summary": "This bill establishes public databases of federal criminal offenses. Specifically, the bill requires the Department of Justice to report on and create a public database of all criminal statutory offenses. Sponsored by Rep. Chip Roy (R-TX).",
    "stage": "second",
    "updated": "2026-12-18",
-   "next": "Presented to the President. Awaiting a signature.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Glenn Thompson (R-PA), Dec 9, 2026.",
-    "first": "House passed the bill, 376-43, Dec 11, 2026.",
-    "second": "Senate passed the bill without amendment, 88-9, Dec 18, 2026.",
-    "law": "Presented to the President, Dec 18, 2026.",
-    "committee": "Skipped. No committee vote."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
-   "events": [
-    {
-     "date": "2026-12-09",
-     "text": "Introduced in the House by Rep. Glenn Thompson (R-PA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-11",
-     "text": "House passed the bill, 376-43.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-18",
-     "text": "Senate passed the bill without amendment, 88-9.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-18",
-     "text": "Presented to the President.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270/all-actions"
-     }
-    }
-   ],
-   "cleared": true,
-   "presented": true,
-   "status": "Presented to the President."
-  },
-  {
-   "id": "s4103",
-   "congress": 119,
-   "number": "S. 4103",
-   "origin": "senate",
-   "title": "Save Our Sequoias Act",
-   "summary": "Conserves California's giant sequoia trees and gives the Giant Sequoia Lands Coalition legal authority and set duties. Sponsored by Sen. Alex Padilla (D-CA).",
-   "stage": "committee",
-   "updated": "2026-12-01",
-   "next": "Next is a vote in the full Senate.",
-   "tips": {
-    "introduced": "Introduced in the Senate by Sen. Alex Padilla (D-CA), Mar 16, 2026.",
-    "committee": "Committee voted to report the bill, Dec 1, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4103",
-   "events": [
-    {
-     "date": "2026-03-16",
-     "text": "Introduced in the Senate by Sen. Alex Padilla (D-CA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4103/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-01",
-     "text": "Committee voted to report the bill.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4103/all-actions"
-     }
-    }
-   ],
-   "status": "Committee voted to report the bill.",
-   "twin": {
-    "id": "hr2709",
-    "number": "H.R. 2709",
-    "origin": "house",
-    "title": "Save Our Sequoias Act",
-    "stage": "second",
-    "updated": "2026-12-16",
-    "tips": {
-     "introduced": "Introduced in the House by Rep. Vince Fong (R-CA), Apr 8, 2025.",
-     "committee": "Committee voted to report the bill by unanimous consent, Mar 5, 2026.",
-     "first": "House passed the bill with an amendment by voice vote, Mar 16, 2026.",
-     "second": "Senate passed the bill without amendment by voice vote, Dec 16, 2026."
-    },
-    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2709",
-    "status": "Senate passed the bill without amendment by voice vote.",
-    "cleared": true,
-    "how": "congress.gov"
-   }
-  },
-  {
-   "id": "hr9624",
-   "congress": 119,
-   "number": "H.R. 9624",
-   "origin": "house",
-   "title": "Intelligence Authorization Act for Fiscal Year 2027",
-   "summary": "Sets funding and policy for U.S. intelligence agencies for fiscal year 2027. Sponsored by Rep. Eric Crawford (R-AR).",
-   "stage": "committee",
-   "updated": "2026-11-18",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Eric Crawford (R-AR), Jul 9, 2026.",
-    "committee": "Committee voted to report the bill by voice vote, Jul 20, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9624",
-   "events": [
-    {
-     "date": "2026-07-09",
-     "text": "Introduced in the House by Rep. Eric Crawford (R-AR).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9624/all-actions"
-     }
-    },
-    {
-     "date": "2026-07-20",
-     "text": "Committee voted to report the bill by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9624/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-18",
-     "text": "Reported by the Committee on Intelligence.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9624/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Intelligence."
-  },
-  {
-   "id": "hr9640",
-   "congress": 119,
-   "number": "H.R. 9640",
-   "origin": "house",
-   "title": "Earth MRI Reauthorization Act of 2026",
-   "summary": "Renews through fiscal 2031 the USGS program that maps U.S. natural resources, focused on critical minerals such as lithium and titanium. Sponsored by Rep. Robert Wittman (R-VA).",
-   "stage": "first",
-   "updated": "2026-11-18",
-   "next": "Next is a vote in the Senate.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Robert Wittman (R-VA), Jul 9, 2026.",
-    "committee": "Committee voted to report the bill by unanimous consent, Sep 15, 2026.",
-    "first": "House passed the bill with an amendment, 396-14, Nov 18, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9640",
-   "events": [
-    {
-     "date": "2026-07-09",
-     "text": "Introduced in the House by Rep. Robert Wittman (R-VA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9640/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-15",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9640/all-actions"
-     }
-    },
-    {
-     "date": "2026-10-29",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9640/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-18",
-     "text": "House passed the bill with an amendment, 396-14.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9640/all-actions"
-     }
-    }
-   ],
-   "status": "House passed the bill with an amendment, 396-14."
-  },
-  {
-   "id": "hr681",
-   "congress": 119,
-   "number": "H.R. 681",
-   "origin": "house",
-   "title": "99-Year Land Leases for Two Massachusetts Wampanoag Tribes",
-   "summary": "Lets the Mashpee Wampanoag Tribe and the Wampanoag Tribe of Gay Head (Aquinnah) lease their trust land for up to 99 years. Sponsored by Rep. William Keating (D-MA).",
-   "stage": "first",
-   "updated": "2026-05-20",
-   "next": "Next is a vote in the Senate.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. William Keating (D-MA), Jan 23, 2025.",
-    "committee": "Committee voted to report the bill by unanimous consent, Nov 20, 2025.",
-    "first": "House passed the bill with an amendment by voice vote, Mar 3, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/681",
-   "events": [
-    {
-     "date": "2025-01-23",
-     "text": "Introduced in the House by Rep. William Keating (D-MA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/681/all-actions"
-     }
-    },
-    {
-     "date": "2025-11-20",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/681/all-actions"
-     }
-    },
-    {
-     "date": "2026-01-14",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/681/all-actions"
-     }
-    },
-    {
-     "date": "2026-03-03",
-     "text": "House passed the bill with an amendment by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/681/all-actions"
-     }
-    },
-    {
-     "date": "2026-05-20",
-     "text": "Committee voted to report the bill.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/681/all-actions"
-     }
-    }
-   ],
-   "status": "Committee voted to report the bill."
-  },
-  {
-   "id": "s2754",
-   "congress": 119,
-   "number": "S. 2754",
-   "origin": "senate",
-   "title": "Crystal Reservoir Conveyance Act",
-   "summary": "Directs the Forest Service to give the City of Ouray, Colorado, property and water rights in Ouray County for free public recreation, such as fishing. Sponsored by Sen. Michael Bennet (D-CO).",
-   "stage": "second",
-   "updated": "2026-12-18",
-   "next": "Presented to the President. Awaiting a signature.",
-   "tips": {
-    "introduced": "Introduced in the Senate by Sen. Michael Bennet (D-CO), Sep 10, 2025.",
-    "committee": "Committee voted to report the bill, Jul 16, 2026.",
-    "first": "Senate passed the bill with an amendment by unanimous consent, Sep 30, 2026.",
-    "second": "House passed the bill by voice vote, Dec 9, 2026.",
-    "law": "Presented to the President, Dec 18, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2754",
-   "events": [
-    {
-     "date": "2025-09-10",
-     "text": "Introduced in the Senate by Sen. Michael Bennet (D-CO).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2754/all-actions"
-     }
-    },
-    {
-     "date": "2026-07-16",
-     "text": "Committee voted to report the bill.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2754/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-30",
-     "text": "Senate passed the bill with an amendment by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2754/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-09",
-     "text": "House passed the bill by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2754/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-18",
-     "text": "Presented to the President.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2754/all-actions"
-     }
-    }
-   ],
-   "cleared": true,
-   "presented": true,
-   "status": "Presented to the President.",
-   "twin": {
-    "id": "hr5911",
-    "number": "H.R. 5911",
-    "origin": "house",
-    "title": "Crystal Reservoir Conveyance Act",
-    "stage": "first",
-    "updated": "2026-06-02",
-    "tips": {
-     "introduced": "Introduced in the House by Rep. Jeff Hurd (R-CO), Nov 4, 2025.",
-     "committee": "Committee voted to report the bill by unanimous consent, Apr 21, 2026.",
-     "first": "House passed the bill with an amendment by voice vote, Jun 2, 2026."
-    },
-    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5911",
-    "status": "House passed the bill with an amendment by voice vote.",
-    "how": "text"
-   }
-  },
-  {
-   "id": "hr2625",
-   "congress": 119,
-   "number": "H.R. 2625",
-   "origin": "house",
-   "title": "Veterans Employment Readiness Yield Act of 2025",
-   "summary": "Replaces the term \"employment handicap\" with \"employment barrier\" in the VA's Veteran Readiness and Employment program. Sponsored by Rep. Donald Davis (D-NC).",
-   "stage": "second",
-   "updated": "2026-12-17",
    "next": "Next step is presentment to the President for signature.",
    "tips": {
-    "introduced": "Introduced in the House by Rep. Donald Davis (D-NC), Apr 3, 2025.",
-    "committee": "Committee voted to report the bill by voice vote, May 6, 2025.",
-    "first": "House passed the bill by voice vote, Jul 21, 2025.",
-    "second": "Senate passed the bill without amendment by unanimous consent, Dec 17, 2026."
+    "introduced": "Introduced in the House by Rep. Chip Roy (R-TX), Mar 14, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Jun 10, 2025.",
+    "first": "House passed the bill with an amendment by voice vote, Dec 1, 2025.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
    },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2625",
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2159",
    "events": [
     {
-     "date": "2025-04-03",
-     "text": "Introduced in the House by Rep. Donald Davis (D-NC).",
+     "date": "2025-03-14",
+     "text": "Introduced in the House by Rep. Chip Roy (R-TX).",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2159/all-actions"
      }
     },
     {
-     "date": "2025-05-06",
+     "date": "2025-06-10",
      "text": "Committee voted to report the bill by voice vote.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2159/all-actions"
      }
     },
     {
-     "date": "2025-06-25",
-     "text": "Reported by the Committee on Veterans' Affairs.",
+     "date": "2025-10-17",
+     "text": "Reported by the Committee on Judiciary.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2159/all-actions"
      }
     },
     {
-     "date": "2025-07-21",
-     "text": "House passed the bill by voice vote.",
+     "date": "2025-12-01",
+     "text": "House passed the bill with an amendment by voice vote.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2159/all-actions"
      }
     },
     {
-     "date": "2026-12-17",
-     "text": "Discharged from the Committee on Veterans' Affairs.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-17",
-     "text": "Senate passed the bill without amendment by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2625/all-actions"
-     }
-    }
-   ],
-   "cleared": true,
-   "status": "Senate passed the bill without amendment by unanimous consent."
-  },
-  {
-   "id": "hr8552",
-   "congress": 119,
-   "number": "H.R. 8552",
-   "origin": "house",
-   "title": "Veterans' Compensation Cost-of-Living Adjustment Act of 2026",
-   "summary": "Requires the VA to raise veterans' disability compensation, dependent compensation and the clothing allowance. Sponsored by Rep. Morgan Luttrell (R-TX).",
-   "stage": "law",
-   "updated": "2026-11-23",
-   "next": "",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Morgan Luttrell (R-TX), Apr 28, 2026.",
-    "first": "House passed the bill by voice vote, Nov 9, 2026.",
-    "second": "Senate passed the bill without amendment by voice vote, Nov 11, 2026.",
-    "law": "President signed the bill. It became Public Law 119-149, Nov 23, 2026.",
-    "committee": "Skipped. No committee vote."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8552",
-   "events": [
-    {
-     "date": "2026-04-28",
-     "text": "Introduced in the House by Rep. Morgan Luttrell (R-TX).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-09",
-     "text": "House passed the bill by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-11",
-     "text": "Senate passed the bill without amendment by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-17",
-     "text": "Presented to the President.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-23",
-     "text": "President signed the bill. It became Public Law 119-149.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8552/all-actions"
-     }
-    }
-   ],
-   "presented": true,
-   "status": "President signed the bill. It became Public Law 119-149.",
-   "twin": {
-    "id": "s4487",
-    "number": "S. 4487",
-    "origin": "senate",
-    "title": "Veterans’ Compensation Cost-of-Living Adjustment Act of 2026",
-    "stage": "introduced",
-    "updated": "2026-05-11",
-    "tips": {
-     "introduced": "Introduced in the Senate by Sen. Jerry Moran (R-KS), May 11, 2026."
-    },
-    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4487",
-    "status": "Introduced in the Senate by Sen. Jerry Moran (R-KS).",
-    "how": "congress.gov"
-   }
-  },
-  {
-   "id": "hr185",
-   "congress": 119,
-   "number": "H.R. 185",
-   "origin": "house",
-   "title": "Epstein Files Transparency Act II",
-   "summary": "This bill strengthens the disclosure requirements under the Epstein Files Transparency Act (EFTA) and establishes a mechanism to enforce the requirements. Sponsored by Rep. James McGovern (D-MA).",
-   "stage": "law",
-   "updated": "2026-12-17",
-   "next": "",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. James McGovern (D-MA), Jan 3, 2025.",
-    "first": "House passed the bill over the veto, 415-5, Dec 17, 2026.",
-    "second": "Senate passed the bill over the veto, 98-1, Dec 17, 2026.",
-    "law": "President signed the bill. It became Public Law 119-164, Dec 17, 2026.",
-    "committee": "Skipped. No committee vote."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/185",
-   "events": [
-    {
-     "date": "2025-01-03",
-     "text": "Introduced in the House by Rep. James McGovern (D-MA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-01",
-     "text": "House passed the bill with an amendment, 419-4.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-02",
-     "text": "Senate passed the bill without amendment by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-04",
-     "text": "Presented to the President.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-16",
-     "text": "President vetoed the bill.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-17",
-     "text": "House passed the bill over the veto, 415-5.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-17",
-     "text": "Senate passed the bill over the veto, 98-1.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-17",
-     "text": "President signed the bill. It became Public Law 119-164.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    }
-   ],
-   "presented": true,
-   "status": "President signed the bill. It became Public Law 119-164.",
-   "twin": {
-    "id": "s5005",
-    "number": "S. 5005",
-    "origin": "senate",
-    "title": "Epstein Files Transparency Act II",
-    "stage": "introduced",
-    "updated": "2026-07-15",
-    "tips": {
-     "introduced": "Introduced in the Senate by Sen. Jeff Merkley (D-OR), Jul 15, 2026."
-    },
-    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5005",
-    "status": "Introduced in the Senate by Sen. Jeff Merkley (D-OR).",
-    "how": "text"
-   }
-  },
-  {
-   "id": "s2437",
-   "congress": 119,
-   "number": "S. 2437",
-   "origin": "senate",
-   "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026",
-   "summary": "This bill reauthorizes through FY2031 and modifies the Snow Water Supply Forecasting Program of the Bureau of Reclamation. Under the existing program, Reclamation implements activities to improve snowpack measurements used for water supply forecasts in certain western states. Sponsored by Sen. John Hickenlooper (D-CO).",
-   "stage": "second",
-   "updated": "2026-12-18",
-   "next": "Presented to the President. Awaiting a signature.",
-   "tips": {
-    "introduced": "Introduced in the Senate by Sen. John Hickenlooper (D-CO), Jul 24, 2025.",
-    "committee": "Committee voted to report the bill, Jun 10, 2026.",
-    "first": "Senate passed the bill with an amendment by unanimous consent, Sep 30, 2026.",
-    "second": "House passed the bill by voice vote, Dec 16, 2026.",
-    "law": "Presented to the President, Dec 18, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2437",
-   "events": [
-    {
-     "date": "2025-07-24",
-     "text": "Introduced in the Senate by Sen. John Hickenlooper (D-CO).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2437/all-actions"
-     }
-    },
-    {
-     "date": "2026-06-10",
+     "date": "2026-03-26",
      "text": "Committee voted to report the bill.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2437/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-30",
-     "text": "Senate passed the bill with an amendment by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2437/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-16",
-     "text": "House passed the bill by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2437/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2159/all-actions"
      }
     },
     {
      "date": "2026-12-18",
-     "text": "Presented to the President.",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2437/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2159/all-actions"
      }
     }
    ],
    "cleared": true,
-   "presented": true,
-   "status": "Presented to the President.",
+   "status": "Senate passed the bill without amendment by unanimous consent.",
    "twin": {
-    "id": "hr3857",
-    "number": "H.R. 3857",
-    "origin": "house",
-    "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026",
-    "stage": "first",
-    "updated": "2026-06-10",
+    "id": "s3868",
+    "number": "S. 3868",
+    "origin": "senate",
+    "title": "Count the Crimes to Cut Act",
+    "stage": "introduced",
+    "updated": "2026-02-12",
     "tips": {
-     "introduced": "Introduced in the House by Rep. Jeff Hurd (R-CO), Jun 10, 2025.",
-     "committee": "Committee voted to report the bill by unanimous consent, Jul 23, 2025.",
-     "first": "House passed the bill with an amendment by voice vote, Dec 10, 2025."
+     "introduced": "Introduced in the Senate by Sen. Mike Lee (R-UT), Feb 12, 2026.",
+     "committee": "Referred to the Committee on the Judiciary, Feb 12, 2026."
     },
-    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3857",
-    "status": "Committee voted to report the bill.",
-    "how": "congress.gov"
-   }
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3868",
+    "status": "Introduced in the Senate by Sen. Mike Lee (R-UT).",
+    "how": "text"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2159
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    [
+     "2026-02-12",
+     "Read twice and referred to the Committee on the Judiciary."
+    ]
+   ]
   },
   {
-   "id": "hr3857",
+   "id": "hr2252",
    "congress": 119,
-   "number": "H.R. 3857",
+   "number": "H.R. 2252",
    "origin": "house",
-   "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026",
-   "summary": "This bill reauthorizes through FY2031 and modifies the Snow Water Supply Forecasting Program of the Bureau of Reclamation. Under the existing program, Reclamation implements activities to improve snowpack measurements used for water supply forecasts in certain western states. Sponsored by Rep. Jeff Hurd (R-CO).",
-   "stage": "first",
-   "updated": "2026-06-10",
-   "next": "Next is a vote in the Senate.",
+   "title": "North Dakota Trust Lands Completion Act of 2026",
+   "summary": "This bill allows North Dakota to exchange certain state land grant parcels (e.g., lands granted to North Dakota by Congress when it became a state) located wholly or partially within an Indian reservation for certain federal land of substantially equivalent value. Sponsored by Rep. Julie Fedorchak (R-ND).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "The two chambers must now agree on identical text.",
    "tips": {
-    "introduced": "Introduced in the House by Rep. Jeff Hurd (R-CO), Jun 10, 2025.",
-    "committee": "Committee voted to report the bill by unanimous consent, Jul 23, 2025.",
-    "first": "House passed the bill with an amendment by voice vote, Dec 10, 2025."
+    "introduced": "Introduced in the House by Rep. Julie Fedorchak (R-ND), Mar 21, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Mar 5, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, May 19, 2026.",
+    "second": "Senate passed the bill with an amendment by unanimous consent, Dec 18, 2026."
    },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3857",
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2252",
    "events": [
     {
-     "date": "2025-06-10",
-     "text": "Introduced in the House by Rep. Jeff Hurd (R-CO).",
+     "date": "2025-03-21",
+     "text": "Introduced in the House by Rep. Julie Fedorchak (R-ND).",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3857/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2252/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-05",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2252/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-02",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2252/all-actions"
+     }
+    },
+    {
+     "date": "2026-05-19",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2252/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Discharged from the Committee on Energy and Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2252/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill with an amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2252/all-actions"
+     }
+    }
+   ],
+   "status": "Senate passed the bill with an amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2252
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr2290",
+   "congress": 119,
+   "number": "H.R. 2290",
+   "origin": "house",
+   "title": "World War II Women's Memorial Location Act",
+   "summary": "This bill requires the commemorative work for women who worked on the home front during World War II to be located in the Reserve, an area that generally extends from the U. S. Capitol to the Lincoln Memorial and from the White House to the Jefferson Memorial. Sponsored by Rep. Debbie Dingell (D-MI).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Debbie Dingell (D-MI), Mar 24, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Jul 23, 2025.",
+    "first": "House agreed to the Senate amendment, Dec 14, 2026.",
+    "second": "Senate agreed to the House amendment by voice vote, Dec 20, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2290",
+   "events": [
+    {
+     "date": "2025-03-24",
+     "text": "Introduced in the House by Rep. Debbie Dingell (D-MI).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2290/all-actions"
      }
     },
     {
@@ -879,7 +989,7 @@
      "text": "Committee voted to report the bill by unanimous consent.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3857/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2290/all-actions"
      }
     },
     {
@@ -887,15 +997,461 @@
      "text": "Reported by the Committee on Natural Resources.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3857/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2290/all-actions"
      }
     },
     {
-     "date": "2025-12-10",
+     "date": "2025-12-09",
      "text": "House passed the bill with an amendment by voice vote.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3857/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2290/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "text": "Discharged from the Committee on Energy and Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2290/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "text": "Senate passed the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2290/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-14",
+     "text": "House agreed to the Senate amendment.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2290/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate agreed to the House amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2290/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate agreed to the House amendment by voice vote.",
+   "twin": {
+    "id": "s1088",
+    "number": "S. 1088",
+    "origin": "senate",
+    "title": "World War II Women's Memorial Location Act",
+    "stage": "introduced",
+    "updated": "2025-03-24",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Jeanne Shaheen (D-NH), Mar 24, 2025.",
+     "committee": "Referred to the Committee on Energy and Natural Resources, Mar 24, 2025."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1088",
+    "status": "Introduced in the Senate by Sen. Jeanne Shaheen (D-NH).",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2290
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    [
+     "2025-12-09",
+     "Committee on Energy and Natural Resources Subcommittee on National Parks. Hearings held. With printed Hearing: S.Hrg. 119-238."
+    ]
+   ]
+  },
+  {
+   "id": "hr2317",
+   "congress": 119,
+   "number": "H.R. 2317",
+   "origin": "house",
+   "title": "Northern Nevada Economic Development and Conservation Act of 2026",
+   "summary": "This bill provides for the designation, conveyance, exchange, sale, or disposal of certain federal lands in Nevada. Additionally, federal land in Utah must be conveyed upon request to the city of St. George or the Washington County Water Conservancy District. Sponsored by Rep. Mark Amodei (R-NV).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Mark Amodei (R-NV), Mar 25, 2025.",
+    "committee": "Committee voted to report the bill, 23-12, Jul 15, 2026.",
+    "first": "House agreed to the Senate amendment, Dec 16, 2026.",
+    "second": "Senate agreed to the House amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2317",
+   "events": [
+    {
+     "date": "2025-03-25",
+     "text": "Introduced in the House by Rep. Mark Amodei (R-NV).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-15",
+     "text": "Committee voted to report the bill, 23-12.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-10",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-14",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-03",
+     "text": "Senate passed the bill with an amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "House agreed to the Senate amendment.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate agreed to the House amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate agreed to the House amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2317
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr2488",
+   "congress": 119,
+   "number": "H.R. 2488",
+   "origin": "house",
+   "title": "To designate the facility of the United States Postal Service located at 3817 Marysville Boulevard in Sacramento, California, as the \"Grantland Johnson Post Office\".",
+   "summary": "This bill designates the facility of the United States Postal Service located at 3817 Marysville Boulevard in Sacramento, California, as the \"Grantland Johnson Post Office\". Sponsored by Rep. Ami Bera (D-CA).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Ami Bera (D-CA), Mar 31, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Apr 29, 2026.",
+    "first": "House passed the bill by voice vote, Dec 8, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2488",
+   "events": [
+    {
+     "date": "2025-03-31",
+     "text": "Introduced in the House by Rep. Ami Bera (D-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2488/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-29",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2488/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2488/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2488/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2488
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr3100",
+   "congress": 119,
+   "number": "H.R. 3100",
+   "origin": "house",
+   "title": "CHILD Act of 2026",
+   "summary": "This bill restores the authority for businesses and organizations that provide care or care placement services for children, the elderly, or individuals with disabilities (care-providing businesses and organizations) to request national criminal history background checks for contractors and for... Sponsored by Rep. Russell Fry (R-SC).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Russell Fry (R-SC), Apr 30, 2025.",
+    "committee": "Committee voted to report the bill, 23-0, Jul 15, 2026.",
+    "first": "House passed the bill with an amendment, 390-1, Nov 30, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3100",
+   "events": [
+    {
+     "date": "2025-04-30",
+     "text": "Introduced in the House by Rep. Russell Fry (R-SC).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3100/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-15",
+     "text": "Committee voted to report the bill, 23-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3100/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-05",
+     "text": "Reported by the Committee on Judiciary.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3100/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-30",
+     "text": "House passed the bill with an amendment, 390-1.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3100/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3100/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3100/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 3100
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr3307",
+   "congress": 119,
+   "number": "H.R. 3307",
+   "origin": "house",
+   "title": "Eastern Mediterranean Gateway Act",
+   "summary": "This bill requires the Department of State to prioritize the Eastern Mediterranean region in foreign policy, with a focus on energy security and defense cooperation with countries in that region. Sponsored by Rep. Bradley Schneider (D-IL).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Bradley Schneider (D-IL), May 8, 2025.",
+    "committee": "Committee voted to report the bill, 45-2, Jan 21, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, Dec 16, 2026.",
+    "second": "Senate passed the bill without amendment by voice vote, Dec 20, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3307",
+   "events": [
+    {
+     "date": "2025-05-08",
+     "text": "Introduced in the House by Rep. Bradley Schneider (D-IL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3307/all-actions"
+     }
+    },
+    {
+     "date": "2026-01-21",
+     "text": "Committee voted to report the bill, 45-2.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3307/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3307/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3307/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by voice vote.",
+   "twin": {
+    "id": "s4443",
+    "number": "S. 4443",
+    "origin": "senate",
+    "title": "Eastern Mediterranean Gateway Act",
+    "stage": "committee",
+    "updated": "2026-06-17",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Cory Booker (D-NJ), Apr 29, 2026.",
+     "committee": "Committee voted to report the bill, Jun 17, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4443",
+    "status": "Committee voted to report the bill.",
+    "how": "text"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 3307
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    [
+     "2026-07-27",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 509."
+    ]
+   ]
+  },
+  {
+   "id": "hr3937",
+   "congress": 119,
+   "number": "H.R. 3937",
+   "origin": "house",
+   "title": "Wabeno Economic Development Act",
+   "summary": "This bill requires the Forest Service to convey approximately 14 acres of federal land, including the mineral rights, in the Chequamegon-Nicolet National Forest, Wisconsin, to Tony's Wabeno Redi-Mix, LLC, upon receiving an offer to buy the land for market value. Sponsored by Rep. Thomas Tiffany (R-WI).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Thomas Tiffany (R-WI), Jun 11, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Jun 25, 2025.",
+    "first": "House passed the bill with an amendment, 410-1, Jul 22, 2025.",
+    "second": "Senate passed the bill by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3937",
+   "events": [
+    {
+     "date": "2025-06-11",
+     "text": "Introduced in the House by Rep. Thomas Tiffany (R-WI).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3937/all-actions"
+     }
+    },
+    {
+     "date": "2025-06-25",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3937/all-actions"
+     }
+    },
+    {
+     "date": "2025-07-21",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3937/all-actions"
+     }
+    },
+    {
+     "date": "2025-07-22",
+     "text": "House passed the bill with an amendment, 410-1.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3937/all-actions"
      }
     },
     {
@@ -903,91 +1459,32 @@
      "text": "Committee voted to report the bill.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3857/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3937/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3937/all-actions"
      }
     }
    ],
-   "status": "Committee voted to report the bill.",
-   "twin": {
-    "id": "s2437",
-    "number": "S. 2437",
-    "origin": "senate",
-    "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026",
-    "stage": "second",
-    "updated": "2026-12-18",
-    "tips": {
-     "introduced": "Introduced in the Senate by Sen. John Hickenlooper (D-CO), Jul 24, 2025.",
-     "committee": "Committee voted to report the bill, Jun 10, 2026.",
-     "first": "Senate passed the bill with an amendment by unanimous consent, Sep 30, 2026.",
-     "second": "House passed the bill by voice vote, Dec 16, 2026.",
-     "law": "Presented to the President, Dec 18, 2026."
-    },
-    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2437",
-    "status": "Presented to the President.",
-    "cleared": true,
-    "presented": true,
-    "how": "congress.gov"
-   }
-  },
-  {
-   "id": "sjres49",
-   "congress": 119,
-   "number": "S.J.Res. 49",
-   "origin": "senate",
-   "title": "A joint resolution terminating the national emergency declared to impose global tariffs.",
-   "summary": "This joint resolution terminates the national emergency declared by President Donald J. Trump on April 2, 2025, which imposed a 10% tariff on most imports to the United States and additional duties on specified trading partners. Sponsored by Sen. Ron Wyden (D-OR).",
-   "stage": "committee",
-   "updated": "2025-04-30",
-   "next": "It was voted down and can't move forward.",
-   "tips": {
-    "introduced": "Introduced in the Senate by Sen. Ron Wyden (D-OR), Apr 10, 2025.",
-    "committee": "Discharged from the Committee on Finance, Apr 30, 2025.",
-    "first": "Senate voted the bill down, 49-49, Apr 30, 2025."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49",
-   "events": [
+   "cleared": true,
+   "status": "Senate passed the bill by unanimous consent.",
+   "listed": [
     {
-     "date": "2025-04-10",
-     "text": "Introduced in the Senate by Sen. Ron Wyden (D-OR).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/all-actions"
-     }
+     "congress": 119,
+     "type": "hr",
+     "number": 3937
     },
-    {
-     "date": "2025-04-30",
-     "text": "Discharged from the Committee on Finance.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/all-actions"
-     }
-    },
-    {
-     "date": "2025-04-30",
-     "text": "Senate voted the bill down, 49-49.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-joint-resolution/49/all-actions"
-     }
-    }
-   ],
-   "status": "Senate voted the bill down, 49-49.",
-   "rejected": true,
-   "twin": {
-    "id": "hjres150",
-    "number": "H.J.Res. 150",
-    "origin": "house",
-    "title": "Terminating the national emergency declared to impose global tariffs.",
-    "stage": "introduced",
-    "updated": "2026-02-17",
-    "tips": {
-     "introduced": "Introduced in the House by Rep. Gregory Meeks (D-NY), Feb 17, 2026.",
-     "committee": "Referred to the House Committee on Foreign Affairs, Feb 17, 2026."
-    },
-    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-joint-resolution/150",
-    "status": "Introduced in the House by Rep. Gregory Meeks (D-NY).",
-    "how": "congress.gov"
-   }
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
   }
  ]
 }
