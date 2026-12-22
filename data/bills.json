@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T20:50:59Z",
+ "generatedAt": "2026-12-22T21:30:05Z",
  "source": "Congress.gov API",
  "bills": [
   {
@@ -1484,6 +1484,1463 @@
      "Message on Senate action sent to the House."
     ],
     null
+   ]
+  },
+  {
+   "id": "hr4283",
+   "congress": 119,
+   "number": "H.R. 4283",
+   "origin": "house",
+   "title": "To designate the facility of the United States Postal Service located at 1157 West Mission Avenue in Escondido, California, as the \"Captain E. Royce Williams Post Office Building\".",
+   "summary": "This bill designates the facility of the United States Postal Service located at 1157 West Mission Avenue in Escondido, California, as the \"Captain E. Royce Williams Post Office Building\". Sponsored by Rep. Darrell Issa (R-CA).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Darrell Issa (R-CA), Jul 2, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Jul 22, 2026.",
+    "first": "House passed the bill by voice vote, Dec 8, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4283",
+   "events": [
+    {
+     "date": "2025-07-02",
+     "text": "Introduced in the House by Rep. Darrell Issa (R-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4283/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-22",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4283/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4283/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4283/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 4283
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr4288",
+   "congress": 119,
+   "number": "H.R. 4288",
+   "origin": "house",
+   "title": "To name the Department of Veterans Affairs community-based outpatient clinic in San Jose, California, as the \"Corporal Patrick D. Tillman VA Clinic\".",
+   "summary": "This bill designates the community-based outpatient clinic of the Department of Veterans Affairs in San Jose, California, as the Corporal Patrick D. Tillman Department of Veterans Affairs Clinic or the Pat Tillman VA Clinic. Sponsored by Rep. Jimmy Panetta (D-CA).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Jimmy Panetta (D-CA), Jul 2, 2025.",
+    "first": "House passed the bill by voice vote, Jul 15, 2026.",
+    "committee": "Discharged from the Committee on Veterans' Affairs, Dec 18, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4288",
+   "events": [
+    {
+     "date": "2025-07-02",
+     "text": "Introduced in the House by Rep. Jimmy Panetta (D-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4288/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-15",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4288/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Discharged from the Committee on Veterans' Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4288/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4288/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 4288
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr4465",
+   "congress": 119,
+   "number": "H.R. 4465",
+   "origin": "house",
+   "title": "To amend chapters 4, 10, and 131 of title 5, United States Code, as necessary to keep those chapters current and to correct related technical errors.",
+   "summary": "This bill amends Chapter 4 (Inspectors General), Chapter 10 (Federal Advisory Committees), and Chapter 131 (Ethics in Government) of Title 5 of the U.S. Code . Sponsored by Rep. Derek Schmidt (R-KS).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Derek Schmidt (R-KS), Jul 16, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4465",
+   "events": [
+    {
+     "date": "2025-07-16",
+     "text": "Introduced in the House by Rep. Derek Schmidt (R-KS).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4465/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4465/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4465/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4465/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4465/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 4465
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr4499",
+   "congress": 119,
+   "number": "H.R. 4499",
+   "origin": "house",
+   "title": "To make technical amendments to update statutory references to provisions reclassified to title 34, United States Code, and to correct related technical errors.",
+   "summary": "This bill makes technical amendments to the U.S. Code to revise references to statutory provisions reclassified to Title 34 (Crime Control and Law Enforcement). Sponsored by Rep. Mark Harris (R-NC).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Mark Harris (R-NC), Jul 17, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill with an amendment by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4499",
+   "events": [
+    {
+     "date": "2025-07-17",
+     "text": "Introduced in the House by Rep. Mark Harris (R-NC).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4499/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4499/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4499/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4499/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4499/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 4499
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr4523",
+   "congress": 119,
+   "number": "H.R. 4523",
+   "origin": "house",
+   "title": "To make technical amendments to title 49, United States Code, as necessary to improve the Code.",
+   "summary": "This bill makes technical amendments to Title 49 (Transportation) of the U.S. Code , including amendments related to the Railroad Rehabilitation and Improvement Financing program. Sponsored by Rep. Robert Onder (R-MO).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Robert Onder (R-MO), Jul 17, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4523",
+   "events": [
+    {
+     "date": "2025-07-17",
+     "text": "Introduced in the House by Rep. Robert Onder (R-MO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4523/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4523/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4523/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4523/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4523/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 4523
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr4584",
+   "congress": 119,
+   "number": "H.R. 4584",
+   "origin": "house",
+   "title": "To make technical amendments to update statutory references to certain provisions which were formerly classified to chapters 14 and 19 of title 25, United States Code, and to correct related technical errors.",
+   "summary": "This bill updates references in the U.S. Code to certain provisions in Title 25 (Indians). Sponsored by Rep. Michael Baumgartner (R-WA).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Michael Baumgartner (R-WA), Jul 22, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4584",
+   "events": [
+    {
+     "date": "2025-07-22",
+     "text": "Introduced in the House by Rep. Michael Baumgartner (R-WA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4584/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4584/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4584/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4584/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4584/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 4584
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr5174",
+   "congress": 119,
+   "number": "H.R. 5174",
+   "origin": "house",
+   "title": "To make revisions in title 51, United States Code, as necessary to keep the title current, and to make technical amendments to improve the United States Code.",
+   "summary": "This bill restates current law concerning specified U.S. space programs and related activities. Those provisions are consolidated into title 51 of the United States Code (National and Commercial Space Programs). Sponsored by Rep. Jasmine Crockett (D-TX).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Jasmine Crockett (D-TX), Sep 8, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5174",
+   "events": [
+    {
+     "date": "2025-09-08",
+     "text": "Introduced in the House by Rep. Jasmine Crockett (D-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5174/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5174/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5174/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5174/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5174/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5174
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr5182",
+   "congress": 119,
+   "number": "H.R. 5182",
+   "origin": "house",
+   "title": "To make improvements in the enactment of title 54, United States Code, into a positive law title and to correct related technical errors.",
+   "summary": "This bill makes technical corrections and other modifications to Title 54 of the U.S. Code and related laws. (Title 54 addresses the National Park Service .). Sponsored by Rep. Daniel Goldman (D-NY).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Daniel Goldman (D-NY), Sep 8, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill with an amendment by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5182",
+   "events": [
+    {
+     "date": "2025-09-08",
+     "text": "Introduced in the House by Rep. Daniel Goldman (D-NY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5182/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5182/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5182/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5182/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5182/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5182
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr5210",
+   "congress": 119,
+   "number": "H.R. 5210",
+   "origin": "house",
+   "title": "To make technical amendments to update statutory references to certain provisions classified to title 2, United States Code, title 50, United States Code, and title 52, United States Code, and to correct related technical errors.",
+   "summary": "This bill makes technical amendments to various titles of the U.S. Code to reflect reclassification of provisions of Title 2 (The Congress), Title 50 (War And National Defense), and Title 52 (Voting And Elections). Sponsored by Rep. Jamie Raskin (D-MD).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Jamie Raskin (D-MD), Sep 8, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5210",
+   "events": [
+    {
+     "date": "2025-09-08",
+     "text": "Introduced in the House by Rep. Jamie Raskin (D-MD).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5210/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5210/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5210/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5210/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5210/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5210
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr5645",
+   "congress": 119,
+   "number": "H.R. 5645",
+   "origin": "house",
+   "title": "Pray Safe Act of 2025",
+   "summary": "This bill temporarily establishes within the Department of Homeland Security (DHS) a centralized federal clearinghouse to provide information and resources (e.g., best practices and grant information) on safety and security for nonprofit organizations, including faith-based organizations, and... Sponsored by Rep. Grace Meng (D-NY).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Grace Meng (D-NY), Sep 30, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 15, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, Dec 9, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5645",
+   "events": [
+    {
+     "date": "2025-09-30",
+     "text": "Introduced in the House by Rep. Grace Meng (D-NY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5645/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-15",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5645/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Reported by the Committee on Transportation and Infrastructure.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5645/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5645/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Discharged from the Committee on Homeland Security and Governmental Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5645/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5645/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "twin": {
+    "id": "s2947",
+    "number": "S. 2947",
+    "origin": "senate",
+    "title": "Pray Safe Act of 2025",
+    "stage": "introduced",
+    "updated": "2025-09-30",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Maggie Hassan (D-NH), Sep 30, 2025.",
+     "committee": "Referred to the Committee on Homeland Security and Governmental Affairs, Sep 30, 2025."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2947",
+    "status": "Introduced in the Senate by Sen. Maggie Hassan (D-NH).",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5645
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    [
+     "2025-09-30",
+     "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+    ]
+   ]
+  },
+  {
+   "id": "hr5688",
+   "congress": 119,
+   "number": "H.R. 5688",
+   "origin": "house",
+   "title": "Non-Domiciled CDL Integrity Act",
+   "summary": "Sponsored by Rep. David Rouzer (R-NC).",
+   "stage": "committee",
+   "updated": "2026-12-21",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. David Rouzer (R-NC), Oct 3, 2025.",
+    "committee": "Committee voted to report the bill, 35-26, Mar 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5688",
+   "events": [
+    {
+     "date": "2025-10-03",
+     "text": "Introduced in the House by Rep. David Rouzer (R-NC).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5688/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-18",
+     "text": "Committee voted to report the bill, 35-26.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5688/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "Reported by the Committee on Transportation and Infrastructure.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5688/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Transportation and Infrastructure.",
+   "summaryTried": "2026-12-22",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5688
+    },
+    [
+     "2026-12-21",
+     "Placed on the Union Calendar, Calendar No. 822."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr6006",
+   "congress": 119,
+   "number": "H.R. 6006",
+   "origin": "house",
+   "title": "To designate the facility of the United States Postal Service located at 401 North Elm Street in Tuskegee, Alabama, as the \"Tuskegee Airmen Memorial Post Office\".",
+   "summary": "This bill designates the facility of the United States Postal Service located at 401 North Elm Street in Tuskegee, Alabama, as the \"Tuskegee Airmen Memorial Post Office\". Sponsored by Rep. Shomari Figures (D-AL).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Shomari Figures (D-AL), Nov 10, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Jul 22, 2026.",
+    "first": "House passed the bill by voice vote, Sep 16, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6006",
+   "events": [
+    {
+     "date": "2025-11-10",
+     "text": "Introduced in the House by Rep. Shomari Figures (D-AL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6006/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-22",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6006/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-16",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6006/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Discharged from the Committee on Homeland Security and Governmental Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6006/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6006/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 6006
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr6099",
+   "congress": 119,
+   "number": "H.R. 6099",
+   "origin": "house",
+   "title": "To designate the facility of the United States Postal Service located at 2200 South Salina Street in Syracuse, New York, as the \"Wallie Howard Jr. Post Office Building\".",
+   "summary": "This bill designates the facility of the United States Postal Service located at 2200 South Salina Street in Syracuse, New York, as the \"Wallie Howard Jr. Post Office Building\". Sponsored by Rep. John Mannion (D-NY).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. John Mannion (D-NY), Nov 18, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Apr 29, 2026.",
+    "first": "House passed the bill by voice vote, Dec 8, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6099",
+   "events": [
+    {
+     "date": "2025-11-18",
+     "text": "Introduced in the House by Rep. John Mannion (D-NY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6099/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-29",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6099/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6099/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6099/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 6099
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr6470",
+   "congress": 119,
+   "number": "H.R. 6470",
+   "origin": "house",
+   "title": "Increasing Baseline Updates Act",
+   "summary": "This bill requires the Congressional Budget Office (CBO) to submit to Congress at least two updates to its annual baseline unless CBO is otherwise directed by the chairs of the congressional budget committees. Sponsored by Rep. Blake Moore (R-UT).",
+   "stage": "committee",
+   "updated": "2026-12-21",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Blake Moore (R-UT), Dec 4, 2025.",
+    "committee": "Committee voted to report the bill, 26-0, Sep 16, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6470",
+   "events": [
+    {
+     "date": "2025-12-04",
+     "text": "Introduced in the House by Rep. Blake Moore (R-UT).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6470/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-16",
+     "text": "Committee voted to report the bill, 26-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6470/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "Reported by the Committee on Budget.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6470/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Budget.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 6470
+    },
+    [
+     "2026-12-21",
+     "Placed on the Union Calendar, Calendar No. 825."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr6963",
+   "congress": 119,
+   "number": "H.R. 6963",
+   "origin": "house",
+   "title": "To designate the community-based outpatient clinic of the Department of Veterans Affairs in Lafayette, Louisiana, as the \"Rodney C. Hamilton Sr. VA Clinic\".",
+   "summary": "This bill designates the community-based outpatient clinic of the Department of Veterans Affairs in Lafayette, Louisiana, as the Rodney C. Hamilton Sr. VA Clinic. Sponsored by Rep. Clay Higgins (R-LA).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Clay Higgins (R-LA), Jan 7, 2026.",
+    "first": "House passed the bill by voice vote, Jul 15, 2026.",
+    "committee": "Discharged from the Committee on Veterans' Affairs, Dec 18, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6963",
+   "events": [
+    {
+     "date": "2026-01-07",
+     "text": "Introduced in the House by Rep. Clay Higgins (R-LA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6963/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-15",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6963/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Discharged from the Committee on Veterans' Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6963/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6963/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "twin": {
+    "id": "s3689",
+    "number": "S. 3689",
+    "origin": "senate",
+    "title": "A bill to designate the community-based outpatient clinic of the Department of Veterans Affairs in Lafayette, Louisiana, as the \"Rodney C. Hamilton Sr. VA Clinic\".",
+    "stage": "introduced",
+    "updated": "2026-01-27",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Bill Cassidy (R-LA), Jan 27, 2026.",
+     "committee": "Referred to the Committee on Veterans' Affairs, Jan 27, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3689",
+    "status": "Introduced in the Senate by Sen. Bill Cassidy (R-LA).",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 6963
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    [
+     "2026-01-27",
+     "Read twice and referred to the Committee on Veterans' Affairs."
+    ]
+   ]
+  },
+  {
+   "id": "hr7273",
+   "congress": 119,
+   "number": "H.R. 7273",
+   "origin": "house",
+   "title": "NASA Authorization Act",
+   "summary": "This bill reauthorizes through FY2027 the programs and activities of the National Aeronautics and Space Administration (NASA). The bill also directs NASA to continue planning for the eventual deorbit of the International Space Station (ISS) and to continue lunar and Mars exploration missions. Sponsored by Rep. Brian Babin (R-TX).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Brian Babin (R-TX), Jan 30, 2026.",
+    "committee": "Committee voted to report the bill, 37-0, Feb 4, 2026.",
+    "first": "House passed the bill with an amendment, 413-10, Dec 16, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7273",
+   "events": [
+    {
+     "date": "2026-01-30",
+     "text": "Introduced in the House by Rep. Brian Babin (R-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7273/all-actions"
+     }
+    },
+    {
+     "date": "2026-02-04",
+     "text": "Committee voted to report the bill, 37-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7273/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Reported by the Committee on Science.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7273/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "House passed the bill with an amendment, 413-10.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7273/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7273/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 7273
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr7365",
+   "congress": 119,
+   "number": "H.R. 7365",
+   "origin": "house",
+   "title": "To designate the facility of the United States Postal Service located at 1225 Kempsville Road in Virginia Beach, Virginia, as the \"Colonel Edward Shames Post Office Building\".",
+   "summary": "This bill designates the facility of the United States Postal Service located at 1225 Kempsville Road in Virginia Beach, Virginia, as the \"Colonel Edward Shames Post Office Building\". Sponsored by Rep. Jennifer Kiggans (R-VA).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Jennifer Kiggans (R-VA), Feb 4, 2026.",
+    "committee": "Committee voted to report the bill by voice vote, Jul 22, 2026.",
+    "first": "House passed the bill by voice vote, Sep 16, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7365",
+   "events": [
+    {
+     "date": "2026-02-04",
+     "text": "Introduced in the House by Rep. Jennifer Kiggans (R-VA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7365/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-22",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7365/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-16",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7365/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Discharged from the Committee on Homeland Security and Governmental Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7365/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7365/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 7365
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr7448",
+   "congress": 119,
+   "number": "H.R. 7448",
+   "origin": "house",
+   "title": "Modernizing and Improving the National Terrorism Advisory System Act of 2026",
+   "summary": "This bill requires the Department of Homeland Security to submit to Congress a strategy to modernize the National Terrorism Advisory System (NTAS). The NTAS communicates information about terrorist threats by providing advisories to the American public. Sponsored by Rep. Nellie Pou (D-NJ).",
+   "stage": "committee",
+   "updated": "2026-12-21",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Nellie Pou (D-NJ), Feb 9, 2026.",
+    "committee": "Committee voted to report the bill, 30-0, Jun 24, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7448",
+   "events": [
+    {
+     "date": "2026-02-09",
+     "text": "Introduced in the House by Rep. Nellie Pou (D-NJ).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7448/all-actions"
+     }
+    },
+    {
+     "date": "2026-06-24",
+     "text": "Committee voted to report the bill, 30-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7448/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "Reported by the Committee on Homeland Security.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7448/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Homeland Security.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 7448
+    },
+    [
+     "2026-12-21",
+     "Placed on the Union Calendar, Calendar No. 826."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr8225",
+   "congress": 119,
+   "number": "H.R. 8225",
+   "origin": "house",
+   "title": "To designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\".",
+   "summary": "This bill designates the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\". Sponsored by Rep. Blake Moore (R-UT).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Blake Moore (R-UT), Apr 9, 2026.",
+    "committee": "Committee voted to report the bill by voice vote, Apr 29, 2026.",
+    "first": "House passed the bill by voice vote, Dec 8, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8225",
+   "events": [
+    {
+     "date": "2026-04-09",
+     "text": "Introduced in the House by Rep. Blake Moore (R-UT).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8225/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-29",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8225/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8225/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8225/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "twin": {
+    "id": "s4523",
+    "number": "S. 4523",
+    "origin": "senate",
+    "title": "A bill to designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\".",
+    "stage": "first",
+    "updated": "2026-12-08",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. John Curtis (R-UT), May 13, 2026.",
+     "committee": "Committee voted to report the bill, Aug 6, 2026.",
+     "first": "Senate passed the bill without amendment by unanimous consent, Dec 8, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4523",
+    "status": "Senate passed the bill without amendment by unanimous consent.",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 8225
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    [
+     "2026-12-09",
+     "Held at the desk."
+    ]
+   ]
+  },
+  {
+   "id": "hr8326",
+   "congress": 119,
+   "number": "H.R. 8326",
+   "origin": "house",
+   "title": "To designate the facility of the United States Postal Service located at 16 Rev Dr Martin Luther King Jr Drive in Willingboro, New Jersey, as the \"James A. Cotten Post Office\".",
+   "summary": "This bill designates the facility of the United States Postal Service located at 16 Rev Dr Martin Luther King Jr Drive in Willingboro, New Jersey, as the \"James A. Cotten Post Office\". Sponsored by Rep. Herbert Conaway (D-NJ).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Herbert Conaway (D-NJ), Apr 16, 2026.",
+    "committee": "Committee voted to report the bill by voice vote, Jul 22, 2026.",
+    "first": "House passed the bill by voice vote, Dec 8, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8326",
+   "events": [
+    {
+     "date": "2026-04-16",
+     "text": "Introduced in the House by Rep. Herbert Conaway (D-NJ).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8326/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-22",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8326/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8326/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8326/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "twin": {
+    "id": "s5149",
+    "number": "S. 5149",
+    "origin": "senate",
+    "title": "A bill to designate the facility of the United States Postal Service located at 16 Rev Dr Martin Luther King Drive in Willingboro, New Jersey, as the \"James A. Cotten Post Office\".",
+    "stage": "introduced",
+    "updated": "2026-07-28",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Cory Booker (D-NJ), Jul 28, 2026.",
+     "committee": "Referred to the Committee on Homeland Security and Governmental Affairs, Jul 28, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5149",
+    "status": "Introduced in the Senate by Sen. Cory Booker (D-NJ).",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 8326
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    [
+     "2026-07-28",
+     "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+    ]
    ]
   }
  ]
