@@ -22,11 +22,11 @@ const INDEX = {
 const browser = await chromium.launch();
 let failed = 0;
 const contexts = [];
-async function open({ index = INDEX, url = "" } = {}) {
+async function open({ index = INDEX, url = "", bills = BILLS } = {}) {
   const site = mkdtempSync(join(tmpdir(), "search-"));
   for (const part of ["index.html", "css", "js"]) cpSync(join(ROOT, part), join(site, part), { recursive: true });
   mkdirSync(join(site, "data"));
-  writeFileSync(join(site, "data", "bills.js"), "window.TRACKER = " + JSON.stringify(BILLS) + ";\n");
+  writeFileSync(join(site, "data", "bills.js"), "window.TRACKER = " + JSON.stringify(bills) + ";\n");
   const context = await browser.newContext({ viewport: { width: 1000, height: 900 } });
   contexts.push(context);
   await context.route(/^https:/, (route) => !route.request().url().includes("bill-index") ? route.abort()
@@ -41,8 +41,12 @@ async function test(name, fn) {
   catch (e) { failed++; console.log("FAIL " + name + "\n     " + String(e.message).split("\n").join("\n     ")); }
   finally { await Promise.all(contexts.splice(0).map((c) => c.close())); }
 }
-const other = (page) => page.$$eval("#more li", (rows) => rows.map((r) => r.innerText.replace(/\s+/g, " ")));
-const search = async (page, q) => { await page.fill("#q", q); await page.waitForSelector("#more:not([hidden])"); };
+const other = (page) => page.$$eval("#list li.card", (cards) => cards.map((c) => c.innerText.replace(/\s+/g, " ")));
+/* Search, and wait for the list of every bill to arrive: its matches are the best ones in these searches */
+const search = async (page, q) => {
+  await page.fill("#q", q);
+  await page.waitForFunction(() => /lighthouse|widget/i.test(document.querySelector("#list li.card h2")?.textContent || ""));
+};
 
 await test("the page opens on recently moved bills, with media buzz second", async () => {
   const page = await open();
@@ -59,45 +63,52 @@ await test("a bill that is not on the page is found by number, dots and spaces i
     await search(page, q);
     const rows = await other(page);
     assert.equal(rows.length, 1, q);
-    assert.match(rows[0], /H\.R\. 9999.*Lighthouse <b>Repair<\/b> Act.*Introduced/);  // shown as text, never as markup
+    assert.match(rows[0], /H\.R\. 9999.*Lighthouse <b>Repair<\/b> Act/);  // shown as text, never as markup
   }
-  assert.equal(await page.getAttribute("#more li a", "href"), "https://www.congress.gov/bill/119th-congress/house-bill/9999");
-  assert.equal(await page.$("#list .empty"), null);  // no "no match" beside a match
+  assert.equal(await page.getAttribute("#list li.card a.origin", "href"), "https://www.congress.gov/bill/119th-congress/house-bill/9999");
+  assert.equal(await page.$$eval("#list > li", (l) => l.length), 1);  // nothing else listed, no "no match"
+  assert.ok(await page.$("#list li.card .meter .node"), "drawn like any bill, with its progress line");
+  assert.equal(await page.$("#list .histtoggle"), null);
 });
 
-await test("a title search finds others, newest first, and follows the chamber filter", async () => {
+await test("a title search puts the closer match first, and follows the chamber filter", async () => {
   const page = await open();
   await search(page, "lighthouse");
-  assert.deepEqual((await other(page)).map((r) => r.match(/(H\.R\.|S\.Res\.) \d+/)[0]), ["S.Res. 9998", "H.R. 9999"]);
+  assert.deepEqual((await other(page)).map((r) => r.match(/(H\.R\.|S\.Res\.) \d+/)[0]), ["H.R. 9999", "S.Res. 9998"]);  // title starts with it, then title holds it
   await page.selectOption("#chamber", "house");
   assert.equal((await other(page)).length, 1);
 });
 
-await test("search results get no heading", async () => {
-  const page = await open();
+await test("a search is one list, best match first, whether or not the bill was on the page", async () => {
+  const bills = structuredClone(BILLS);
+  bills.bills[0].summary = "Also pays for a lighthouse.";  // on the page, but only its summary matches
+  const page = await open({ bills });
   await search(page, "lighthouse");
-  assert.equal(await page.$("#more h1, #more h2, #more h3"), null);
+  const order = await page.$$eval("#list > li", (l) => l.map((x) => x.id));
+  assert.deepEqual(order, ["hr9999", "sres9998", bills.bills[0].id]);
+  await page.fill("#q", "");
+  assert.equal((await page.$$("#list li.card")).length, bills.bills.length);
 });
 
-await test("only 50 other results are drawn, and the page says so", async () => {
+await test("only 50 results are drawn, and the page says so", async () => {
   const page = await open();
   await search(page, "widget");
   assert.equal((await other(page)).length, 50);
-  assert.match(await page.innerText("#more"), /50 of 60/);
+  assert.match(await page.innerText("#list"), /50 of 60/);
 });
 
 await test("a shared search link works once the list arrives", async () => {
   const page = await open({ url: "?q=lighthouse" });
-  await page.waitForSelector("#more li");
+  await page.waitForSelector("#hr9999");
 });
 
 await test("with no list, the page still searches its own bills and says what is missing", async () => {
   const page = await open({ index: null });
   await page.fill("#q", "zzzz");
-  await page.waitForFunction(() => /could not load/i.test(document.getElementById("more").innerText));
+  await page.waitForFunction(() => /could not load/i.test(document.getElementById("list").innerText));
   await page.fill("#q", "");
   assert.ok((await page.$$("#list li.card")).length > 0);
-  assert.equal(await page.isVisible("#more"), false);
+  assert.doesNotMatch(await page.innerText("#list"), /could not load/i);
 });
 
 await browser.close();
