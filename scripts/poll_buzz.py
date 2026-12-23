@@ -5,7 +5,8 @@ Reads the RSS/Atom feeds listed in data/feeds.json (news sites, including the AP
 downloads every feed once, matches the headlines against every bill in Congress (the list on the bill-index branch,
 scripts/update_index.py), and adds the matches to data/headlines.json, a rolling 7-day library. A bill's buzz is how
 many distinct headlines it has there.
-  1. Keyword match: a headline only counts if it contains the bill's short title as whole words, or its bill number.
+  1. Keyword match: a headline only counts if it contains the bill's short title as whole words, a nickname
+     (scripts/name_bills.py), or its bill number.
      A title that more than two bills share (more than a bill and its companion) counts for none of them. Numbers
      below 100 (like "H.R. 1") are too ambiguous and never count on their own.
   2. De-duplicate: the same headline for the same bill counts once, whichever outlet carried it
@@ -42,6 +43,7 @@ from datafiles import mirror_json, read_js  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 FEEDS = ROOT / "data" / "feeds.json"
+NAMES = ROOT / "data" / "names.json"
 LIBRARY = ROOT / "data" / "headlines.json"
 OUT = ROOT / "data" / "buzz.js"
 PREFIX = "window.BUZZ = "
@@ -132,8 +134,8 @@ NUMBERED = re.compile(r"(?<![\w.])(%s) (\d+)(?!\d)" % "|".join(map(re.escape, so
 class Matcher:
     """Finds the bills a headline names among all of them, built once: a headline is looked up, not compared with each bill."""
 
-    def __init__(self, bills):
-        titles = {}
+    def __init__(self, bills, nicknames=None):
+        titles, nicknames, called = {}, nicknames or {}, {}
         self.numbers = {}
         for b in bills:
             bid = entry_id(b)
@@ -142,10 +144,13 @@ class Matcher:
             name = words(short_title(b.get("title")))
             if len(name) > 1 and len(" ".join(name)) >= 8:
                 titles.setdefault(name, set()).add(bid)
-        self.starting = {}  # first word -> [(the title's words, ids)]
-        for name, ids in titles.items():
-            if len(ids) <= SHARED_MAX:
-                self.starting.setdefault(name[0], []).append((name, ids))
+            for name in nicknames.get(bid, ()):  # "farm bill" is also the farm act, the farm law and a farm veto
+                for kind in ("bill", "act", "law", "veto"):
+                    called.setdefault(words(name)[:-1] + (kind,), set()).add(bid)
+        self.starting = {}  # first word -> [(the name's words, ids)]
+        shared = [(n, ids) for n, ids in titles.items() if len(ids) <= SHARED_MAX]
+        for name, ids in shared + list(called.items()):  # nicknames were shared out by name_bills.py
+            self.starting.setdefault(name[0], []).append((name, ids))
 
     def match(self, headline):
         found = {self.numbers.get((LABELS[label], int(number))) for label, number in NUMBERED.findall(headline)}
@@ -156,6 +161,15 @@ class Matcher:
                 if said[i:i + len(name)] == name:
                     found |= ids
         return found
+
+
+def nicknames(today):
+    """{id: [names]} from scripts/name_bills.py, for this Congress only."""
+    try:
+        saved = json.loads(NAMES.read_text())
+    except (OSError, ValueError):
+        return {}
+    return {bid: e["names"] for bid, e in saved["bills"].items()} if saved.get("congress") == current_congress(today) else {}
 
 
 def read_buzz():
@@ -239,7 +253,7 @@ def run(argv):
         print("No list of bills yet, no changes made.")
         return 0
     library = read_library()
-    matcher = Matcher(bills)
+    matcher = Matcher(bills, nicknames(today))
     new_hits, readable = [], 0
     for i, feed in enumerate(feeds):
         if i and not offline:

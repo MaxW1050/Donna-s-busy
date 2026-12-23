@@ -69,17 +69,17 @@ export class Watcher {
     }
   }
 
-  /* The bills on the page and the feed list. Read from the repository hourly. */
+  /* The bills on the page, their nicknames and the feed list. Read from the repository hourly. */
   async settings() {
     const m = this.memory, now = this.now();
     if (m.bills.length && now - m.billsAt < HOUR) return;
-    const [bills, feeds] = await Promise.all(["bills.json", "feeds.json"].map(async (f) => {
+    const [bills, feeds, names] = await Promise.all(["bills.json", "feeds.json", "names.json"].map(async (f) => {
       const got = await this.get(DATA + f, f);
       try { return JSON.parse(got.text); } catch { return null; }
     }));
     if (bills?.bills) {
       m.bills = bills.bills.filter((b) => (b.congress || congressOn(now)) === congressOn(now))
-        .map(({ id, number, origin, stage, title }) => ({ id, number, origin, stage, title }));
+        .map(({ id, number, origin, stage, title }) => ({ id, number, origin, stage, title, names: names?.bills?.[id]?.names || [] }));
       m.billsAt = now;
     }
     if (feeds?.feeds) m.feeds = feeds.feeds;

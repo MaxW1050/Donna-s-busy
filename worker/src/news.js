@@ -17,11 +17,13 @@ export function parseFeed(xml) {
   }).filter((i) => i.title);
 }
 
-/* The same bill matching as scripts/poll_buzz.py: short title, or a bill number of 100 or more */
+/* The same bill matching as scripts/poll_buzz.py: short title or nickname, or a bill number of 100 or more */
 export function matcher(bills) {
   return bills.map((b) => ({
     id: b.id,
-    names: [(b.title || "").replace(/\s+of\s+(fiscal year\s+)?\d{4}$/i, "")].filter((n) => n.length >= 8).map((n) => n.toLowerCase()),
+    names: [(b.title || "").replace(/\s+of\s+(fiscal year\s+)?\d{4}$/i, ""),
+      ...(b.names || []).flatMap((n) => ["bill", "act", "law"].map((kind) => n.replace(/(bill|act)$/, kind)))]
+      .filter((n) => n.length >= 8).map((n) => n.toLowerCase()),
     number: Number(b.number.match(/\d+$/)?.[0]) >= 100 ? labelRe(b.number) : null,
   }));
 }

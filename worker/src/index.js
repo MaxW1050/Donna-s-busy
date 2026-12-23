@@ -1,6 +1,7 @@
-/* The front door: anyone may read the live file, only this repository's GitHub job may send, and a timer every
-   minute restarts the watcher if it ever stopped and starts the GitHub jobs that are due. */
+/* The front door: anyone may read the live file, only this repository's GitHub jobs may send or ask
+   for nicknames, and a timer every minute restarts the watcher if it ever stopped and starts the GitHub jobs that are due. */
 import { allowed } from "./auth.js";
+import { suggest } from "./names.js";
 import { startDue } from "./timer.js";
 export { Watcher } from "./watcher.js";
 
@@ -16,9 +17,10 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (request.method === "GET" && pathname === "/live.json") return open(await watcher(env).fetch(request));
-    if (request.method === "POST" && pathname === "/ingest") {
+    if (request.method === "POST" && (pathname === "/ingest" || pathname === "/names")) {
       if (!(await allowed(request.headers.get("Authorization")))) return new Response("not allowed", { status: 401 });
-      return watcher(env).fetch(request);
+      if (pathname === "/ingest") return watcher(env).fetch(request);
+      return Response.json({ names: await suggest(env.AI, (await request.json()).bills || []) });
     }
     return new Response("not found", { status: 404 });
   },

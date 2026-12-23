@@ -62,3 +62,10 @@ test("headlines with CDATA and entities are read", () => {
   assert.equal(i.title, "House passes \u2018farm bill\u2019");
   assert.equal(i.url, "https://a.test/1");
 });
+
+test("a bill's nickname names it, as bill, act or law", () => {
+  const named = matcher([{ id: "hr11270", number: "H.R. 11270", title: "Farm, Food, and National Security Act of 2026", names: ["farm bill"] }]);
+  for (const title of ["House passes farm bill", "House passes farm act"]) {
+    assert.equal(claims({ title, url: "https://x.test/a" }, named)[0]?.bill, "hr11270", title);
+  }
+});

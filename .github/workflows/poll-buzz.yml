@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write  # so the watcher can check who is asking for nicknames
 
 concurrency:
   group: poll-buzz
@@ -24,6 +25,11 @@ jobs:
       - name: Check the tests still pass
         run: python3 -m unittest discover -s tests
 
+      - name: Name the new bills
+        env:
+          WATCHER_URL: https://donna-vote-watcher.mweiss1050.workers.dev
+        run: python3 scripts/name_bills.py
+
       - name: Count news headlines per bill
         run: python3 scripts/poll_buzz.py
 
@@ -32,8 +38,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain data/buzz.js data/buzz.json data/headlines.json)" ]; then
+          if [ -n "$(git status --porcelain data/buzz.js data/buzz.json data/headlines.json data/names.json)" ]; then
             git add data/buzz.js data/buzz.json data/headlines.json
+            [ ! -f data/names.json ] || git add data/names.json
             git commit -m "Update news buzz"
             pushed=""
             for i in 1 2 3; do git pull --rebase -q && git push && { pushed=1; break; }; sleep 5; done

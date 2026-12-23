@@ -55,6 +55,15 @@ class BuzzTests(unittest.TestCase):
         self.assertEqual(found("Senate debates the Protecting Children Act", *same), [])
         self.assertEqual(found("Senate debates the Protecting Children Act", *same[:2]), ["hr100", "hr200"])  # companions
 
+    def test_a_nickname_counts_as_bill_act_law_or_veto(self):
+        matcher = pb.Matcher([bill("hr", 11270, "Farm, Food, and National Security Act of 2026")], {"hr11270": ["farm bill"]})
+        for headline in ("Congress passes farm bill", "New farm law takes effect", "Farm Act signed", "Trump threatens farm veto"):
+            self.assertEqual(sorted(matcher.match(headline)), ["hr11270"], headline)
+        self.assertEqual(matcher.match("Farm prices fall"), set())
+
+    def test_a_nickname_for_a_bill_not_listed_is_ignored(self):
+        self.assertEqual(pb.Matcher([], {"hr9": ["farm bill"]}).match("farm bill"), set())
+
     def test_short_title(self):
         self.assertEqual(pb.short_title("Farm, Food, and National Security Act of 2026"), "Farm, Food, and National Security Act")
 
@@ -187,6 +196,9 @@ class MainTests(unittest.TestCase):
                                                   {"name": "Reuters", "url": "https://b.example/rss"},
                                                   {"name": "The Hill", "url": "https://c.example/rss"}]}))
         self.feeds = self.tmp / "xml"
+        names = mock.patch.object(pb, "NAMES", self.tmp / "names.json")
+        names.start()
+        self.addCleanup(names.stop)
         self.feeds.mkdir()
         write_list(self.feeds, SEQ, FARM)
         patch = mock.patch.object(pb, "current_congress", lambda day: 119)

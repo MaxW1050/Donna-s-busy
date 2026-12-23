@@ -169,3 +169,10 @@ test("the bills come from the page's file alone", async () => {
   assert.equal(w.asked("watchlist"), 0);
   assert.deepEqual(watcher.memory.bills.map((b) => b.id), ["hr11270"]);
 });
+
+test("the bills carry the nicknames in the repository's file", async () => {
+  const w = world(), watcher = w.watcher();
+  w.answer = (url) => url.endsWith("data/names.json") ? Response.json({ bills: { hr11270: { names: ["farm bill"] } } }) : null;
+  await watcher.alarm();
+  assert.deepEqual(watcher.memory.bills[0].names, ["farm bill"]);
+});

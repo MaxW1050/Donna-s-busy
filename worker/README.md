@@ -16,7 +16,9 @@ npx wrangler deploy      # starts watching at once (a cron restarts it every min
 | `src/state.js` | Reports, official results, pace, and the live file |
 | `src/watcher.js` | The checks themselves, one alarm after another |
 | `src/publish.js` | Uploads the live file to Cloudflare Pages |
-| `src/auth.js` | Only this repository's GitHub job (on `main`) may send to it |
+| `src/auth.js` | Only this repository's GitHub jobs (on `main`) may send to it |
+| `src/names.js` | Asks a Workers AI model what headlines would call a bill (the `AI` binding; free allowance) |
+| `../scripts/name_bills.py` | Sends it new bills and checks the answers, run by `.github/workflows/poll-buzz.yml` |
 | `src/timer.js` | Starts the other GitHub jobs on time, from the same minute timer (uses `GH_TOKEN`) |
 | `../scripts/poll_wires.py` | AP, Reuters and the Senate, run by `.github/workflows/watcher-read.yml` |
 

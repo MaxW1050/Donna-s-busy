@@ -94,7 +94,7 @@ Five GitHub Actions keep the data fresh. Three of them each rewrite a `.js` file
 - **Cloudflare copy.** When a job changes data, `publish-data.yml` uploads the whole set to Cloudflare Pages (`donna-data`, `scripts/publish_data.py`), which updates within seconds. The page and app use whichever copy is newer, and fall back to GitHub's. The page draws from GitHub's copy at once and takes in anything newer when it arrives: a small circle turns beside "Last update" meanwhile, and a note there says when Cloudflare can't be reached. It needs two repository secrets, `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`; without them nothing is uploaded. If the list of every bill or the full cards on Cloudflare stop updating, the run fails and GitHub emails you.
 - Run any of them on demand: repository → Actions → pick the workflow → Run workflow.
 - **Popup text.** A recent action reads like "Senate cloture agreed 92-7, Dec 17". Otherwise it shows "Next session Dec 21, 9 AM ET". "In session" (orange) means a chamber is sitting, not that this bill is being voted on. The feeds report votes that have happened, not ones under way, and give no times for committees. A "Vote scheduled" time needs a `voteAt` on the bill.
-- **Buzz matching.** A headline counts when it contains a bill's official title (without the year) or its bill number (numbers under 100 are never matched alone). A title that more than two bills share counts for none of them. A press nickname that isn't the official title, such as "farm bill", is not counted. Bills with equal buzz sort by progress. To add or drop a source, edit `data/feeds.json`. Each run's log prints one line per feed, and one failing feed never stops the others.
+- **Buzz matching.** A headline counts when it contains a bill's official title (without the year), a nickname, or its bill number (numbers under 100 are never matched alone). A title that more than two bills share counts for none of them. Nicknames such as "farm bill" are filled in automatically: once for each bill with a full card, an AI model on Cloudflare suggests what headlines would call it (`scripts/name_bills.py`). A suggestion is kept only if it is built from the bill's own words and says which bill it is, and a name several bills claim goes to the one furthest along. They are stored in `data/names.json`; some will be missed. Bills with equal buzz sort by progress. To add or drop a source, edit `data/feeds.json`. Each run's log prints one line per feed, and one failing feed never stops the others.
 - **When a Congress ends** (the 119th on Jan 3, 2027), the live and buzz pollers stop collecting for its bills, so a new bill with the same number in the next Congress is never credited to them.
 
 </details>
@@ -178,7 +178,7 @@ This site runs on GitHub Pages. Any static host works for the pages, but the 30-
 index.html, css/, js/         The page (no build step)
 data/feeds.json               News feeds for the buzz count
 data/                         Everything else here is generated. Do not edit by hand.
-scripts/                      The three data scripts, plus twins.py and datafiles.py
+scripts/                      The data scripts and their helpers
 tests/                        Offline checks using saved responses
 .github/workflows/            The three scheduled Actions
 ios/                          The iPhone app (see ios/README.md)
