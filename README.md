@@ -123,21 +123,36 @@ Cloudflare starts these jobs at the times above (`worker/src/timer.js`), because
 
 Run any of the data jobs on demand: repository → Actions → pick the workflow → Run workflow.
 
-The diagram below shows what starts each of these, and what happens when a job finishes.
+The diagram below shows what starts each job and how often. When a job changes data, the new files are copied to Cloudflare.
 
 ```mermaid
-flowchart TD
-  accTitle: Who starts what
-  accDescr: A Cloudflare timer starts the data jobs, with GitHub's own timer as backup, and restarts the vote watcher if it stops. When data changes it is copied to Cloudflare. The watcher starts the AP, Reuters and Senate job, which sends back what it read.
-  T(["Cloudflare timer, every minute<br/>(GitHub's own timer is the backup)"])
-  J["<b>Data jobs</b><br/>Floor activity: every 5 min, 15 on weekends,<br/>8 a.m. to midnight Eastern<br/>Recently moved bills: every 30 min<br/>News buzz and full cards: hourly<br/>All bills list: every 4 hours"]
+flowchart LR
+  accTitle: Who starts what, and how often
+  accDescr: A Cloudflare timer runs every minute. It starts floor activity every 5 minutes on weekdays and 15 on weekends from 8 a.m. to midnight Eastern, recently moved bills every 30 minutes, full cards and news buzz hourly, and the all bills list every 4 hours. It restarts the vote watcher if it stops. GitHub's own timer backs up the five data jobs. Each job copies to Cloudflare when data changes. The watcher starts the AP, Reuters and Senate reads often during a vote and hourly when quiet.
+  G(["GitHub's own timer"])
+  T(["Cloudflare timer<br/>every minute"])
+  live["Floor activity"]
+  bills["Recently moved bills"]
+  cards["Full cards for search"]
+  buzz["News buzz"]
+  index["All bills list"]
   W(["Vote watcher"])
-  R["AP, Reuters and Senate job"]
-  T -->|starts| J
+  R["AP, Reuters, Senate reads"]
+  C["Copy to Cloudflare"]
+  G -.->|backup for the five data jobs| live
+  T -->|every 5 min weekdays, 15 weekends<br/>8 a.m. to midnight ET| live
+  T -->|every 30 min| bills
+  T -->|hourly| cards
+  T -->|hourly| buzz
+  T -->|every 4 hours| index
   T -->|restarts if stopped| W
-  W -->|starts| R
-  R -->|what it read| W
-  J -->|when data changes| C["Copy to Cloudflare"]
+  live --> C
+  bills --> C
+  cards --> C
+  buzz --> C
+  index --> C
+  W -->|often during a vote,<br/>hourly when quiet| R
+  R -->|sends what it read| W
 ```
 
 ### Loading the page
