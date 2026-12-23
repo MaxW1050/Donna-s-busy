@@ -1,6 +1,7 @@
 /* The front door: anyone may read the live file, only this repository's GitHub job may send, and a timer every
-   minute restarts the watcher if it ever stopped. */
+   minute restarts the watcher if it ever stopped and starts the GitHub jobs that are due. */
 import { allowed } from "./auth.js";
+import { startDue } from "./timer.js";
 export { Watcher } from "./watcher.js";
 
 const watcher = (env) => env.WATCHER.get(env.WATCHER.idFromName("only"));  // one watcher, ever
@@ -22,6 +23,9 @@ export default {
     return new Response("not found", { status: 404 });
   },
   async scheduled(event, env) {
-    await watcher(env).fetch("https://watcher/ensure", { method: "POST" });
+    await Promise.all([
+      startDue(env, event.scheduledTime),
+      watcher(env).fetch("https://watcher/ensure", { method: "POST" }),
+    ]);
   },
 };

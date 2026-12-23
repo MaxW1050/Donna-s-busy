@@ -3,9 +3,9 @@ import { parseHouse } from "./house.js";
 import { parseFeed } from "./news.js";
 import { empty, update, pace, liveFile } from "./state.js";
 import { publish } from "./publish.js";
+import { dispatch } from "./github.js";
 
 const DATA = "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/main/data/";
-const JOB = "https://api.github.com/repos/MaxW1050/Donna-s-busy/actions/workflows/watcher-read.yml/dispatches";
 const UA = "bill-tracker-vote-watcher";
 const FAST = new Set(["The Hill", "Roll Call", "NBC News Politics", "CBS News Politics", "Fox News Politics", "The Guardian US Politics"]);
 const HOUR = 3600e3;
@@ -126,13 +126,7 @@ export class Watcher {
     const m = this.memory, now = this.now();
     if (!this.env.GH_TOKEN || now - m.jobAt < every * 1000 - 5e3) return;
     m.jobAt = now;
-    try {
-      const res = await this.fetcher(JOB, { method: "POST", body: JSON.stringify({ ref: "main" }), signal: AbortSignal.timeout(10e3),
-        headers: { Authorization: "Bearer " + this.env.GH_TOKEN, Accept: "application/vnd.github+json", "User-Agent": UA } });
-      if (!res.ok) console.log("GitHub job not started: " + res.status);
-    } catch (e) {
-      console.log("GitHub job not started: " + e.message);
-    }
+    await dispatch(this.env, "watcher-read.yml", this.fetcher);
   }
 
   /* No awaits between reading and writing the memory, so a send that arrives mid-check is not lost */
