@@ -1,7 +1,306 @@
 {
- "generatedAt": "2026-12-23T13:51:45Z",
+ "generatedAt": "2026-12-23T18:33:25Z",
  "source": "Congress.gov API",
  "bills": [
+  {
+   "id": "hr185",
+   "congress": 119,
+   "number": "H.R. 185",
+   "origin": "house",
+   "title": "Epstein Files Transparency Act II",
+   "summary": "This bill strengthens the disclosure requirements under the Epstein Files Transparency Act (EFTA) and establishes a mechanism to enforce the requirements. Sponsored by Rep. James McGovern (D-MA).",
+   "stage": "law",
+   "updated": "2026-12-17",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. James McGovern (D-MA), Jan 3, 2025.",
+    "first": "House passed the bill over the veto, 415-5, Dec 17, 2026.",
+    "second": "Senate passed the bill over the veto, 98-1, Dec 17, 2026.",
+    "law": "President signed the bill. It became Public Law 119-164, Dec 17, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/185",
+   "events": [
+    {
+     "date": "2025-01-03",
+     "text": "Introduced in the House by Rep. James McGovern (D-MA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "text": "House passed the bill with an amendment, 419-4.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-04",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "President vetoed the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "House passed the bill over the veto, 415-5.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Senate passed the bill over the veto, 98-1.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "President signed the bill. It became Public Law 119-164.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "status": "President signed the bill. It became Public Law 119-164.",
+   "twin": {
+    "id": "s5005",
+    "number": "S. 5005",
+    "origin": "senate",
+    "title": "Epstein Files Transparency Act II",
+    "stage": "introduced",
+    "updated": "2026-07-15",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Jeff Merkley (D-OR), Jul 15, 2026.",
+     "committee": "Referred to the Committee on the Judiciary, Jul 15, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5005",
+    "status": "Introduced in the Senate by Sen. Jeff Merkley (D-OR).",
+    "how": "text"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 185
+    },
+    [
+     "2026-12-17",
+     "Became Public Law No: 119-164."
+    ],
+    [
+     "2026-07-15",
+     "Read twice and referred to the Committee on the Judiciary."
+    ]
+   ]
+  },
+  {
+   "id": "hr11270",
+   "congress": 119,
+   "number": "H.R. 11270",
+   "origin": "house",
+   "title": "Farm, Food, and National Security Act of 2026",
+   "summary": "This bill (commonly known as the farm bill) reauthorizes through FY2031 and modifies Department of Agriculture programs that address commodity support, conservation, trade and international food aid, nutrition assistance, farm credit, rural development, research and extension activities, forestry,... Sponsored by Rep. Glenn Thompson (R-PA).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Glenn Thompson (R-PA), Dec 9, 2026.",
+    "first": "House passed the bill, 376-43, Dec 11, 2026.",
+    "second": "Senate passed the bill without amendment, 88-9, Dec 18, 2026.",
+    "law": "Presented to the President, Dec 18, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+   "events": [
+    {
+     "date": "2026-12-09",
+     "text": "Introduced in the House by Rep. Glenn Thompson (R-PA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-11",
+     "text": "House passed the bill, 376-43.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment, 88-9.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11270
+    },
+    [
+     "2026-12-18",
+     "Presented to President."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr4405",
+   "congress": 119,
+   "number": "H.R. 4405",
+   "origin": "house",
+   "title": "Epstein Files Transparency Act",
+   "summary": "Epstein Files Transparency Act This act requires the Department of Justice (DOJ) to publish (in a searchable and downloadable format) all unclassified records, documents, communications, and investigative materials in DOJ's possession that relate to the investigation and prosecution of Jeffrey... Sponsored by Rep. Ro Khanna (D-CA).",
+   "stage": "law",
+   "updated": "2025-11-19",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Ro Khanna (D-CA), Jul 15, 2025.",
+    "first": "House passed the bill, 427-1, Nov 18, 2025.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Nov 19, 2025.",
+    "law": "President signed the bill. It became Public Law 119-38, Nov 19, 2025.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4405",
+   "events": [
+    {
+     "date": "2025-07-15",
+     "text": "Introduced in the House by Rep. Ro Khanna (D-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4405/all-actions"
+     }
+    },
+    {
+     "date": "2025-11-18",
+     "text": "House passed the bill, 427-1.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4405/all-actions"
+     }
+    },
+    {
+     "date": "2025-11-19",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4405/all-actions"
+     }
+    },
+    {
+     "date": "2025-11-19",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4405/all-actions"
+     }
+    },
+    {
+     "date": "2025-11-19",
+     "text": "President signed the bill. It became Public Law 119-38.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4405/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "status": "President signed the bill. It became Public Law 119-38.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 4405
+    },
+    [
+     "2025-11-19",
+     "Became Public Law No: 119-38."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "s2557",
+   "congress": 119,
+   "number": "S. 2557",
+   "origin": "senate",
+   "title": "Epstein Files Transparency Act",
+   "summary": "This bill requires the Department of Justice (DOJ) to publish (in a searchable and downloadable format) all unclassified records, documents, communications, and investigative materials in DOJ's possession that relate to the investigation and prosecution of Jeffrey Epstein. Sponsored by Sen. Jeff Merkley (D-OR).",
+   "stage": "introduced",
+   "updated": "2025-07-30",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Jeff Merkley (D-OR), Jul 30, 2025.",
+    "committee": "Referred to the Committee on the Judiciary, Jul 30, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2557",
+   "events": [
+    {
+     "date": "2025-07-30",
+     "text": "Introduced in the Senate by Sen. Jeff Merkley (D-OR).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2557/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the Senate by Sen. Jeff Merkley (D-OR).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "s",
+     "number": 2557
+    },
+    [
+     "2025-07-30",
+     "Read twice and referred to the Committee on the Judiciary."
+    ],
+    null
+   ]
+  },
   {
    "id": "hjres223",
    "congress": 119,
@@ -2021,8 +2320,8 @@
    "congress": 119,
    "number": "H.R. 2625",
    "origin": "house",
-   "title": "Veterans Employment Readiness Yield Act of 2025",
-   "summary": "Replaces the term \"employment handicap\" with \"employment barrier\" in the VA's Veteran Readiness and Employment program. Sponsored by Rep. Donald Davis (D-NC).",
+   "title": "VERY Act of 2025",
+   "summary": "This bill revises terminology used under the Veteran Readiness and Employment program, specifically by replacing the use of employment handicap with employment barrier . Sponsored by Rep. Donald Davis (D-NC).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -2099,9 +2398,7 @@
     {
      "congress": 119,
      "type": "hr",
-     "number": 2625,
-     "title": "Veterans Employment Readiness Yield Act of 2025",
-     "summary": "Replaces the term \"employment handicap\" with \"employment barrier\" in the VA's Veteran Readiness and Employment program."
+     "number": 2625
     },
     [
      "2026-12-22",
