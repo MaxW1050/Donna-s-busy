@@ -1,0 +1,317 @@
+{
+ "bills": {
+  "hjres223": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Providing for the appointment of Christine Udvar-Hazy as a citizen regent of the Board of Regents of the Smithsonian Institution."
+  },
+  "hjres224": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Providing for the appointment of Rachel Brand as a citizen regent of the Board of Regents of the Smithsonian Institution."
+  },
+  "hjres225": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Providing for the appointment of James Dicke II as a citizen regent of the Board of Regents of the Smithsonian Institution."
+  },
+  "hjres226": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Providing for the appointment of Hope Eccles as a citizen regent of the Board of Regents of the Smithsonian Institution."
+  },
+  "hjres227": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Providing for the reappointment of Franklin D. Raines as a citizen Regent of the Board of Regents of the Smithsonian Institution."
+  },
+  "hjres228": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Providing for the reappointment of Denise O\u2019Leary as a citizen Regent of the Board of Regents of the Smithsonian Institution."
+  },
+  "hr1045": {
+   "names": [
+    "utah wildfire act",
+    "utah wildfire research act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "utah wildfire act",
+    "utah wildfire research act"
+   ],
+   "title": "Utah Wildfire Research Institute Act of 2025"
+  },
+  "hr1628": {
+   "names": [
+    "761st tank battalion bill",
+    "761st tank battalion congressional bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "761st tank battalion bill",
+    "761st tank battalion congressional bill"
+   ],
+   "title": "761st Tank Battalion Congressional Gold Medal Act"
+  },
+  "hr1729": {
+   "names": [
+    "bolts ditch act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "bolts ditch act"
+   ],
+   "title": "Bolts Ditch Act"
+  },
+  "hr1964": {
+   "names": [
+    "bataan memorial clinic act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "bataan memorial clinic act"
+   ],
+   "title": "Las Cruces Bataan Memorial Clinic Act"
+  },
+  "hr197": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Lake Winnibigoshish Land Exchange Act of 2025"
+  },
+  "hr2071": {
+   "names": [
+    "shrimp act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "shrimp act"
+   ],
+   "title": "Save Our Shrimpers Act"
+  },
+  "hr2159": {
+   "names": [
+    "crime database act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "crime database act"
+   ],
+   "title": "Count the Crimes to Cut Act"
+  },
+  "hr2290": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "World War II Women's Memorial Location Act"
+  },
+  "hr2306": {
+   "names": [
+    "adams memorial act",
+    "adams memorial great act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "adams memorial act",
+    "adams memorial great act"
+   ],
+   "title": "Adams Memorial-Great American Heroes Act"
+  },
+  "hr2317": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Northern Nevada Economic Development and Conservation Act of 2026"
+  },
+  "hr2332": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "SHARE Act of 2026"
+  },
+  "hr2488": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 3817 Marysville Boulevard in Sacramento, California, as the \"Grantland Johnson Post Office\"."
+  },
+  "hr255": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To name the Department of Veterans Affairs community-based outpatient clinic in Lubbock, Texas, as the \"Lieutenant General Bernie Mittemeyer VA Clinic\"."
+  },
+  "hr2625": {
+   "names": [
+    "veterans employment act",
+    "veterans employment readiness act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "veterans employment act",
+    "veterans employment readiness act"
+   ],
+   "title": "Veterans Employment Readiness Yield Act of 2025"
+  },
+  "hr2709": {
+   "names": [
+    "sequoia bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "sequoia bill"
+   ],
+   "title": "Save Our Sequoias Act"
+  },
+  "hr2768": {
+   "names": [
+    "benton mackaye trail act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "benton mackaye trail act"
+   ],
+   "title": "Benton MacKaye National Scenic Trail Feasibility Study Act of 2026"
+  },
+  "hr2805": {
+   "names": [
+    "broadband act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "broadband act"
+   ],
+   "title": "PLAN for Broadband Act"
+  },
+  "hr3100": {
+   "names": [
+    "child act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "child act"
+   ],
+   "title": "CHILD Act of 2026"
+  },
+  "hr3187": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To require the Secretary of Agriculture to convey a parcel of property of the Forest Service to Perry County, Arkansas, and for other purposes."
+  },
+  "hr3286": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Mammoth Cave National Park Boundary Adjustment Act of 2026"
+  },
+  "hr3307": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Eastern Mediterranean Gateway Act"
+  },
+  "hr331": {
+   "names": [
+    "aquifer recharge bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "aquifer recharge bill"
+   ],
+   "title": "To amend the Aquifer Recharge Flexibility Act to clarify a provision relating to conveyances for aquifer recharge purposes."
+  },
+  "hr375": {
+   "names": [
+    "ohia death bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "ohia death bill"
+   ],
+   "title": "Continued Rapid Ohia Death Response Act of 2025"
+  },
+  "hr3922": {
+   "names": [
+    "wildfire mitigation act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "wildfire mitigation act"
+   ],
+   "title": "Cross-Boundary Wildfire Solutions Act"
+  },
+  "hr4283": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 1157 West Mission Avenue in Escondido, California, as the \"Captain E. Royce Williams Post Office Building\"."
+  },
+  "hr4288": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To name the Department of Veterans Affairs community-based outpatient clinic in San Jose, California, as the \"Corporal Patrick D. Tillman VA Clinic\"."
+  },
+  "hr4465": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To amend chapters 4, 10, and 131 of title 5, United States Code, as necessary to keep those chapters current and to correct related technical errors."
+  },
+  "hr4490": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "PARTNER Act"
+  },
+  "hr4499": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To make technical amendments to update statutory references to provisions reclassified to title 34, United States Code, and to correct related technical errors."
+  },
+  "hr4523": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To make technical amendments to title 49, United States Code, as necessary to improve the Code."
+  },
+  "hr4584": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To make technical amendments to update statutory references to certain provisions which were formerly classified to chapters 14 and 19 of title 25, United States Code, and to correct related technical errors."
+  },
+  "hr4684": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Star-Spangled Summit Act of 2026"
+  },
+  "hr831": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Lower Colorado River Multi-Species Conservation Program Amendment Act of 2025"
+  },
+  "hr900": {
+   "names": [
+    "sinkhole mapping act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "sinkhole mapping act"
+   ],
+   "title": "Sinkhole Mapping Act of 2025"
+  }
+ },
+ "congress": 119
+}
