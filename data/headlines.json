@@ -1,6 +1,12 @@
 {
  "hits": [
   {
+   "bill": "hr185",
+   "date": "2026-12-23",
+   "source": "NPR Politics",
+   "title": "Reporter who broke the Epstein story discusses the Epstein Files Transparency Act II"
+  },
+  {
    "bill": "hr11270",
    "date": "2026-12-23",
    "source": "Reuters",
@@ -11,6 +17,12 @@
    "date": "2026-12-23",
    "source": "The Hill",
    "title": "Live updates: Trump slated to sign farm bill, signals opposition to chip export controls"
+  },
+  {
+   "bill": "hr11270",
+   "date": "2026-12-23",
+   "source": "AP News",
+   "title": "A 5-year farm bill to expand ethanol in gasoline and delay SNAP changes is soon to become law"
   },
   {
    "bill": "hr11270",
