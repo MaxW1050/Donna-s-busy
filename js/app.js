@@ -98,7 +98,7 @@
       cl.remove("play");
       cl.toggle("arm", below);
     });
-  }, { threshold: 0.35, rootMargin: "0px 0px -12% 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px -14px 0px" });  // 14px: the line sits that far down its box, so it starts the moment it shows
   const watchLines = (root) => { if (lineObserver) root.querySelectorAll(".meter[data-key]").forEach((m) => lineObserver.observe(m)); };
 
   const stepOf = (b) => STAGES.findIndex((s) => s.key === b.stage) + 1;
@@ -254,6 +254,23 @@
   const srcLink = (e) => e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "";
 
   /* The progress line for one bill: stations, labels and hover areas. A bill's twin is drawn with the same function. */
+  /* Where a bill's line runs to, how it ended and how long it takes to draw: the line and the History arrow share these */
+  function route(b) {
+    const N = STAGES.length, step = stepOf(b), isGone = gone(b);
+    const stopped = b.vetoed || b.rejected;  // vetoed, or voted down for good in a chamber
+    /* How it ended: green once signed into law (or the veto was overridden), red only when nothing can change any more
+       (voted down, or a veto that stands). A veto Congress can still override is not final: the whole line and the ring are orange. */
+    const dead = b.rejected || b.vetoFinal;
+    const result = dead ? "bad" : b.stage === "law" ? "ok" : b.vetoed ? "veto" : "";  // a vetoed bill is never at "law"; an open veto is orange, since it can still be overridden
+    /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
+       where the bill is waiting to be passed, has a purple ring, a hollow center, and radiates. */
+    const waiting = step < N && !stopped && !isGone;  // a bill that is waiting on its next station
+    /* The line runs to the waiting station, or to the ring where a vetoed or rejected bill was stopped,
+       or to the last station reached. */
+    const reach = isGone ? step - 1 : preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
+    const dur = Math.max(0.2, 0.125 * reach);  // the whole line, Introduced to President, takes half a second
+    return { stopped, dead, result, waiting, reach, dur };
+  }
   function meter(b, isTwin) {
     const pct = pctOf(b);
     const N = STAGES.length;
@@ -267,23 +284,12 @@
     /* The popup over the station a bill waits on shows on the bill's own line and on its partner's line, but not on a
        superseded line, and not over the President station of a joined partner line, where the joining line rises. */
     const withPop = !isGone && (!joined || step < N - 1);
-    const stopped = b.vetoed || b.rejected;  // vetoed, or voted down for good in a chamber
-    /* How it ended: green once signed into law (or the veto was overridden), red only when nothing can change any more
-       (voted down, or a veto that stands). A veto Congress can still override is not final: the whole line and the ring are orange. */
-    const dead = b.rejected || b.vetoFinal;
-    const result = dead ? "bad" : b.stage === "law" ? "ok" : b.vetoed ? "veto" : "";  // a vetoed bill is never at "law"; an open veto is orange, since it can still be overridden
+    const { stopped, dead, result, waiting, reach, dur } = route(b);
     const stageName = (b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared)) + (isGone ? ", superseded" : "");
-    /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
-       where the bill is waiting to be passed, has a purple ring, a hollow center, and radiates. */
-    const waiting = step < N && !stopped && !isGone;  // a bill that is waiting on its next station
-    /* The line runs to the waiting station, or to the ring where a vetoed or rejected bill was stopped,
-       or to the last station reached. */
-    const reach = isGone ? step - 1 : preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     /* Timing of the scroll-in: the line takes longer the further it goes (same speed for every bill), and a station lights up when the line reaches it */
     const key = (isTwin ? "t:" : "") + b.id;
     const arm = canAnimate && !onScreen.has(key);
-    const dur = Math.max(0.2, 0.125 * reach);  // the whole line, Introduced to President, takes half a second
     const at = (i) => "--at:" + (i / Math.max(reach, 1)).toFixed(3);
     const nodes = shown.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && isGone ? " gone-stop" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" + (dead ? " dead" : "") : "") + (i === N - 1 && result === "ok" ? " fin" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
     const spark = reach > 0 ? '<i class="spark" style="--end:' + (10 + reach / N * 100).toFixed(2) + '%"></i>' : "";
@@ -377,7 +383,7 @@
       (b.summary ? '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" : "") +
       (b.short && cardsLoading ? '<p class="sum"><span class="spinner" aria-hidden="true"></span>Loading additional information</p>' : "") +
       meter(b, false) + twinBlock(b) +
-      (hist ? '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' : "") +
+      (hist ? '<button type="button" class="histtoggle" style="--dur:' + route(b).dur.toFixed(2) + 's" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' : "") +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + rich(b.status) + (latest ? srcLink(latest) : "") + "</p>" : "") + "</div>" +
       (hist ? '<div class="histwrap" id="h-' + esc(b.id) + '" hidden><ol class="hist">' + hist + "</ol></div>" : "") +

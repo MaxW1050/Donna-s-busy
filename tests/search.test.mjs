@@ -315,5 +315,34 @@ await test("tapping the total of bills on the page brings the whole page back", 
   assert.equal((await shownIds(page)).length, BILLS.bills.length);
 });
 
+await test("a line starts drawing as soon as it shows at the bottom of the screen", async () => {
+  const page = await open();
+  await page.setViewportSize({ width: 375, height: 700 });
+  const meter = page.locator("#list li.card .meter").nth(5);
+  /* scroll so the top of the line itself sits `gap` pixels above the bottom edge (negative: still below it) */
+  const scrollLineTo = async (gap) => {
+    await meter.evaluate((m, gap) => {
+      const t = m.querySelector(".track").getBoundingClientRect();
+      scrollBy({ top: t.top + t.height / 2 - 2 - (innerHeight - gap), behavior: "instant" });
+    }, gap);
+    await page.waitForTimeout(300);
+    return meter.getAttribute("class");
+  };
+  assert.match(await scrollLineTo(-3), /\barm\b/);  // not on screen yet: waiting
+  assert.match(await scrollLineTo(6), /\bplay\b/);  // only just showing: drawing
+});
+
+await test("the History arrow changes color along with its bill's line", async () => {
+  const page = await open({ url: "?show=law" });
+  await page.setViewportSize({ width: 800, height: 400 });  // every line starts below the screen
+  const card = page.locator("#list li.card:has(> .main > .meter.ok):has(.histtoggle)").last();
+  const arrow = () => card.locator(".histtoggle").evaluate((b) => getComputedStyle(b, "::before").color);
+  await card.locator(".main > .meter").evaluate((m) => m.scrollIntoView({ block: "center", behavior: "instant" }));
+  await page.waitForTimeout(100);
+  assert.equal(await arrow(), "rgb(149, 117, 220)");  // --law: the line is still running purple
+  await page.waitForTimeout(2500);
+  assert.equal(await arrow(), "rgb(61, 214, 160)");  // --ok: signed into law
+});
+
 await browser.close();
 process.exit(failed ? 1 : 0);
