@@ -24,7 +24,7 @@ No build, lint or install step. `index.html` opens straight from disk. The scrip
 
 ## Gotchas
 
-- `worker/` is the vote watcher (Cloudflare Durable Object, not yet deployed). See `worker/README.md`.
+- `worker/` is the vote watcher (Cloudflare Durable Object, running since December 23, 2026). See `worker/README.md`.
 - Scheduled workflows commit generated data straight to `main` all day. Everything in `data/` except `watchlist.json` and `feeds.json` is generated, so edit `data/watchlist.json` to add or change a bill.
 - The list of every bill is not in `data/`: `scripts/update_index.py` replaces the single commit on the `bill-index` branch. Full cards for search results work the same way (`scripts/update_cards.py`, `bill-cards` branch).
 - Each generated `data/*.js` file (what the page loads) has a `.json` twin (what the iPhone app downloads). `scripts/datafiles.py` keeps them in step.

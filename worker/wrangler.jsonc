@@ -8,5 +8,5 @@
   "triggers": { "crons": ["* * * * *"] },  // restarts the watcher if it ever stops
   "durable_objects": { "bindings": [{ "name": "WATCHER", "class_name": "Watcher" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Watcher"] }],
-  "vars": { "PAGES_PROJECT": "", "CF_ACCOUNT_ID": "" }
+  "keep_vars": true  // PAGES_PROJECT and CF_ACCOUNT_ID are set on Cloudflare
 }

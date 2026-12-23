@@ -628,8 +628,8 @@
   $("q").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(() => { writeParams(); render(); }, TYPING_MS); });
 
   /* The vote watcher's file (worker/). An open page reads it every 10 seconds while a vote is on, otherwise once a
-     minute, and falls back to the GitHub copy. Set the address here once the watcher is deployed; empty: off. */
-  const LIVE_URL = window.LIVE_URL || "";
+     minute, and falls back to the GitHub copy. A test can set another address first; empty: off. */
+  const LIVE_URL = window.LIVE_URL ?? "https://donna-live.pages.dev/live.json";
   const FALLBACK_URL = "data/live.json";
   let github = window.LIVE || {}, watched = null, shown = "";
   const older = (copy, than) => !!than && !!than.checkedAt && !((copy.checkedAt || "") >= than.checkedAt);

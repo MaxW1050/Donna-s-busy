@@ -19,14 +19,19 @@ npx wrangler deploy      # starts watching at once (a cron restarts it every min
 | `src/auth.js` | Only this repository's GitHub job (on `main`) may send to it |
 | `../scripts/poll_wires.py` | AP, Reuters and the Senate, run by `.github/workflows/watcher-read.yml` |
 
-## To switch it on
+## How it is set up (switched on December 23, 2026)
 
-1. Secret `PAGES_TOKEN` (Cloudflare Pages: Edit), a Pages project, and `CF_ACCOUNT_ID` / `PAGES_PROJECT` in
-   `wrangler.jsonc`. Without these the file is served only by the watcher at `/live.json`.
+1. Secret `PAGES_TOKEN` (Cloudflare Pages: Edit), the Pages project `donna-live`, and the variables `CF_ACCOUNT_ID` /
+   `PAGES_PROJECT`, set on Cloudflare (`keep_vars` stops a deploy removing them). Without these the file is served only
+   by the watcher at `/live.json`.
 2. Secret `GH_TOKEN`: a fine-grained GitHub token for this repository with Actions: read and write. Without it the
-   AP, Reuters and Senate job is never started.
-3. Merge to `main` (the job and its sender check only work from `main`).
-4. Put the live file's address in `LIVE_URL` in `js/app.js`, and `watcherURL` in the app's `SnapshotLoader`.
+   AP, Reuters and Senate job is never started. It expires: after that the job stops without any sign on the page.
+3. The job and its sender check only work from `main`.
+4. The page reads `https://donna-live.pages.dev/live.json` (`LIVE_URL` in `js/app.js`). The iPhone app does not yet
+   (`watcherURL` in its `SnapshotLoader`).
+
+To switch it off, empty `LIVE_URL` and delete the Worker. Removing only the cron trigger does not stop it, because
+the watcher sets its own alarm.
 
 ## Known limits
 

@@ -33,6 +33,7 @@ async function open(edit = () => {}, options = {}) {
   contexts.push(context);
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date(NOW));
+  await page.addInitScript(() => { window.LIVE_URL = ""; });
   await page.goto("file://" + join(site, "index.html"));
   await page.waitForSelector("#list li.card");
   return page;
