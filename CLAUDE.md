@@ -61,3 +61,4 @@ No build, lint or install step. `index.html` opens straight from disk. The scrip
 - Before calling a change finished, run `simplify`; run `code-review` before a pull request. Avoid per-keystroke or per-frame work that could be done once (see `prep()` in `js/app.js`).
 - Use the superpowers skills: `superpowers:brainstorming` before building anything new, `superpowers:systematic-debugging` for bugs and failing tests, `superpowers:test-driven-development` for behavior changes, and `superpowers:verification-before-completion` before saying work is done.
 - Don't open a pull request unless asked.
+- Whenever you mention or ask about a merge, say exactly what is being merged (each change, not just the branch name) and into which branch.
