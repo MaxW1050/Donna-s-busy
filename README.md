@@ -203,18 +203,20 @@ The 119th Congress ends on Jan 3, 2027. After a Congress ends, the live and buzz
 
 ## Running it yourself
 
-The site needs nothing to view. The steps here are for updating the data or changing the code.
+You don't need a key or any installs to run the site: open `index.html`, and it shows the data already in the repository. The rest of this section is only for fetching new data or changing the code.
 
 ### Prerequisites
+
+Only for the task you are doing:
 
 - Python 3 for the data scripts.
 - Node.js for the vote watcher tests, plus Playwright for the browser checks.
 - Swift for the iPhone app's tests, or Xcode to run the app.
-- A free Congress.gov API key to fetch bill data.
+- A free Congress.gov API key, only to fetch new bill data.
 
-### API key
+### API key (only for fetching data)
 
-The bill data comes from Congress.gov, which asks for a key.
+Viewing the site never needs a key. Congress.gov asks for one when the data scripts fetch bills, so set it up if you run your own copy and want it to update.
 
 1. Get a free key at <https://api.congress.gov/sign-up/>. It is emailed to you.
 2. Save it as a repository secret. In a terminal, run the command below, then paste the key when asked (it does not show on screen):
