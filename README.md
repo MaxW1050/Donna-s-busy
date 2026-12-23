@@ -22,7 +22,6 @@ It updates itself through the day and follows floor votes as they happen. The pa
 - [Using the site](#using-the-site)
 - [How it works](#how-it-works)
 - [Running it yourself](#running-it-yourself)
-- [Deployment](#deployment)
 - [Project structure](#project-structure)
 - [Contributing](#contributing)
 
@@ -250,27 +249,6 @@ The page has four browser checks, which need Playwright:
 ```bash
 for t in tests/*.test.mjs; do node "$t"; done
 ```
-
----
-
-## Deployment
-
-The site runs on GitHub Pages. Any static host works for the pages, but the scheduled updates rely on GitHub Actions.
-
-### GitHub Pages
-
-1. Create a new repository on GitHub and upload these files (keep the folders).
-2. Go to Settings → Pages, set Source to "Deploy from a branch", pick `main` and `/ (root)`, then save.
-3. Your site appears at `https://<your-username>.github.io/<repo-name>/` within a minute or two.
-
-### Running your own copy
-
-The code still points at this project, so change these or your copy shows this project's data:
-
-- `js/data.js`: the Cloudflare data copy. Replace its `donna-data` address with `""` to turn it off.
-- `js/app.js`: `LIVE_URL` (`""` turns live votes off), and `INDEX_URL` and `CARDS_URL` (name your repository).
-- The iPhone app: the three addresses in `ios/DonnaCore/Sources/DonnaCore/SnapshotLoader.swift`.
-- To run your own vote watcher, see [worker/README.md](worker/README.md). The repository name is also written into `worker/src/` and two workflows.
 
 ---
 
