@@ -82,6 +82,12 @@
    ],
    "title": "Crossett Experimental Forest Act of 2026"
   },
+  "hr10234": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "CLEAR Forms Act"
+  },
   "hr10305": {
    "names": [],
    "stage": "committee",
@@ -271,6 +277,12 @@
    "suggested": [],
    "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027"
   },
+  "hr1550": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Strengthening America\u2019s Turning Point Act"
+  },
   "hr1612": {
    "names": [
     "flatside wilderness act",
@@ -294,6 +306,16 @@
     "761st tank battalion congressional bill"
    ],
    "title": "761st Tank Battalion Congressional Gold Medal Act"
+  },
+  "hr1653": {
+   "names": [
+    "cfpb reform act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "cfpb reform act"
+   ],
+   "title": "Civil Investigative Demand Reform Act of 2026"
   },
   "hr1669": {
    "names": [
@@ -853,6 +875,24 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1019 Avenue H in Fort Madison, Iowa, as the \"Martin L. Graber Post Office\"."
   },
+  "hr4930": {
+   "names": [
+    "intellectual property bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "intellectual property bill"
+   ],
+   "title": "To expand the sharing of information with respect to suspected violations of intellectual property rights in trade."
+  },
+  "hr4936": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "traps act"
+   ],
+   "title": "TRAPS Act"
+  },
   "hr5058": {
    "names": [],
    "stage": "second",
@@ -997,6 +1037,18 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 306 South Main Street in Waupaca, Wisconsin, as the \"Master Sergeant Melvin O. Handrich Post Office Building\"."
   },
+  "hr5889": {
+   "names": [
+    "eviction act",
+    "eviction helpline act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "eviction act",
+    "eviction helpline act"
+   ],
+   "title": "Eviction Helpline Act"
+  },
   "hr6006": {
    "names": [],
    "stage": "second",
@@ -1135,6 +1187,14 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 825 Highway 198 in Beaumont, Mississippi, as the \"Jeremy Malone Post Office\"."
   },
+  "hr7030": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "mental health act"
+   ],
+   "title": "Securing Facilities for Mental Health Services Act"
+  },
   "hr7031": {
    "names": [],
    "stage": "second",
@@ -1234,6 +1294,12 @@
     "cloud storage act"
    ],
    "title": "Safe Cloud Storage Act"
+  },
+  "hr7866": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "American Lending Fairness Act of 2026"
   },
   "hr7882": {
    "names": [],
@@ -1357,6 +1423,18 @@
    ],
    "title": "Pechanga Band of Indians Water Rights Settlement Technical Amendments Act"
   },
+  "hr8552": {
+   "names": [
+    "veterans compensation bill",
+    "veterans compensation cost bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "veterans compensation bill",
+    "veterans compensation cost bill"
+   ],
+   "title": "Veterans\u2019 Compensation Cost-of-Living Adjustment Act of 2026"
+  },
   "hr8597": {
    "names": [
     "air traffic bill",
@@ -1434,6 +1512,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 86\u2013014 Farrington Highway in Wai'anae, Hawai'i, as the \"U.S. Representative Colleen Hanabusa Post Office Building\"."
+  },
+  "hr8957": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "American Reserve Modernization Act of 2026"
   },
   "hr8999": {
    "names": [],
@@ -1803,12 +1887,14 @@
   "s1433": {
    "names": [
     "northwest straits act",
-    "northwest straits marine act"
+    "northwest straits marine act",
+    "northwest straits marine conservation act"
    ],
    "stage": "first",
    "suggested": [
     "northwest straits act",
-    "northwest straits marine act"
+    "northwest straits marine act",
+    "northwest straits marine conservation act"
    ],
    "title": "Northwest Straits Marine Conservation Initiative Reauthorization Act of 2026"
   },
@@ -2448,6 +2534,16 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 46164 Westlake Drive in Sterling, Virginia, as the \"Firefighter Trevor Brown Post Office Building\"."
   },
+  "s3639": {
+   "names": [
+    "telecommunications act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "telecommunications act"
+   ],
+   "title": "Satellite and Telecommunications Streamlining Act"
+  },
   "s3791": {
    "names": [
     "ocean partnerships act"
@@ -2713,12 +2809,14 @@
   "s4595": {
    "names": [
     "mullica river bill",
-    "mullica river watershed bill"
+    "mullica river watershed bill",
+    "mullica river watershed wild bill"
    ],
    "stage": "committee",
    "suggested": [
     "mullica river bill",
-    "mullica river watershed bill"
+    "mullica river watershed bill",
+    "mullica river watershed wild bill"
    ],
    "title": "Mullica River Watershed Wild and Scenic River Study Act of 2026"
   },
@@ -2866,6 +2964,14 @@
    "suggested": [],
    "title": "Children's Artificial Intelligence Toy Safety Act of 2026"
   },
+  "s5188": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "boxing act"
+   ],
+   "title": "Muhammad Ali American Boxing Revival Act of 2026"
+  },
   "s5224": {
    "names": [],
    "stage": "first",
@@ -2900,6 +3006,16 @@
    ],
    "title": "Prescription Pricing for the People Act of 2025"
   },
+  "s5289": {
+   "names": [
+    "right to worship act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "right to worship act"
+   ],
+   "title": "Right to Worship Act"
+  },
   "s5354": {
    "names": [
     "native american housing act",
@@ -2929,6 +3045,16 @@
    "stage": "first",
    "suggested": [],
    "title": "National American History and Founders Month Act"
+  },
+  "s5508": {
+   "names": [
+    "telecommunications cybersecurity act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "telecommunications cybersecurity act"
+   ],
+   "title": "Telecommunications Cybersecurity and Resilience Act"
   },
   "s5691": {
    "names": [],
@@ -3169,11 +3295,23 @@
    "suggested": [],
    "title": "A resolution recognizing the service and sacrifice of women veterans."
   },
+  "sres972": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 2026 as \"American Diabetes Month\"."
+  },
   "sres973": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating November 2026 as \"National Hospice and Palliative Care Month\"."
+  },
+  "sres974": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 29, 2026, as \"Drive Safer Sunday\"."
   },
   "sres977": {
    "names": [],

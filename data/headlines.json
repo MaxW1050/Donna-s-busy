@@ -45,6 +45,12 @@
   {
    "bill": "hr11270",
    "date": "2026-12-23",
+   "source": "UPI",
+   "title": "Trump signs farm bill into law"
+  },
+  {
+   "bill": "hr11270",
+   "date": "2026-12-23",
    "source": "NYT Politics",
    "title": "Trump Will Sign Sweeping Farm Bill Into Law With SNAP Cuts Delayed"
   },
@@ -65,6 +71,12 @@
    "date": "2026-12-23",
    "source": "The Hill",
    "title": "Live updates: Trump set to sign farm bill; judge pauses Somali refugee deportation plan"
+  },
+  {
+   "bill": "hr11270",
+   "date": "2026-12-23",
+   "source": "The Hill",
+   "title": "Live updates: Trump courts farmers as he signs farm bill; judge pauses Somali refugee deportation plan"
   },
   {
    "bill": "hr11270",
