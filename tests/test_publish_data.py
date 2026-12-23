@@ -40,14 +40,20 @@ class PublishTests(unittest.TestCase):
         (self.root / "data").mkdir()
         for name in pd.DATA_FILES:
             (self.root / "data" / name).write_text("contents of " + name)
+        for name, stamp in (("bills.json", "generatedAt"), ("live.json", "checkedAt"), ("buzz.json", "checkedAt")):
+            (self.root / "data" / name).write_text(json.dumps({stamp: "2026-12-20T0%d:00:00Z" % len(name.split(".")[0]), "file": name}))
         self.branches = {"bill-index": b'{"list":1}', "bill-cards": b'{"cards":1}'}
 
     def files(self):
         return pd.collect(self.root, lambda branch, name: self.branches[branch])
 
     def test_the_set_is_the_page_files_plus_the_two_branch_files(self):
-        self.assertEqual(sorted(self.files()), sorted("/data/" + n for n in pd.DATA_FILES + ("index.json", "cards.json")))
+        self.assertEqual(sorted(self.files()), sorted("/data/" + n for n in pd.DATA_FILES + ("index.json", "cards.json", "stamps.json")))
         self.assertEqual(self.files()["/data/index.json"], b'{"list":1}')
+
+    def test_the_dates_are_listed_so_the_page_downloads_only_what_is_newer(self):
+        self.assertEqual(json.loads(self.files()["/data/stamps.json"]),
+                         {"bills": "2026-12-20T05:00:00Z", "live": "2026-12-20T04:00:00Z", "buzz": "2026-12-20T04:00:00Z"})
 
     def test_a_missing_file_means_nothing_is_published(self):
         (self.root / "data" / "bills.json").unlink()

@@ -14,8 +14,8 @@
      A station takes the color of whoever controls that chamber or office. Edit this line when control changes. */
   const CONTROL = { house: "R", senate: "R", president: "R" };
 
-  const TRACKER = window.TRACKER || { bills: [] };
-  const BILLS = TRACKER.bills;
+  let TRACKER = window.TRACKER || { bills: [] };
+  let BILLS = TRACKER.bills;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   /* Work out progress and search text once, not on every keystroke */
   const squash = (s) => s.toLowerCase().replace(/[.\s]/g, "");  // "H.R. 2347" and "hr 2347" read alike
@@ -27,12 +27,11 @@
     b._words = " " + b._title;  // " veterans" finds the start of a word
     b._hay = (b.number + " " + b._code + " " + b.title + " " + (b.summary || "")).toLowerCase();
   }
-  BILLS.forEach(prep);
   /* News buzz: headlines about each bill in the past 7 days (data/buzz.js, from scripts/poll_buzz.py) */
-  const BUZZ = (window.BUZZ && window.BUZZ.counts) || {};
+  let BUZZ = (window.BUZZ && window.BUZZ.counts) || {};
   const buzzOf = (b) => BUZZ[b.id] || 0;
-  const BY_ID = new Map(BILLS.map((b) => [b.id, b]));
-  const TRACKED = new Set(BILLS.map((b) => b.id));  // bills that have a card of their own
+  const BY_ID = new Map();
+  const TRACKED = new Set();  // bills that have a card of their own
   /* A bill's companion is drawn like a bill, so its tooltips need to find it by id. A twin that is also
      tracked keeps its own, fuller record.
      PARTNER is the bill each bill is paired with: a bill's own twin, and the bill for a twin that has no card. */
@@ -45,7 +44,6 @@
     PARTNER.set(b.id, b.twin);
     if (!PARTNER.has(b.twin.id)) PARTNER.set(b.twin.id, b);
   }
-  BILLS.forEach(pair);
   /* A bill is superseded once its partner has been presented to the President or has become law. Both chambers have
      then passed identical text, so there is nothing left to vote on, and a veto would be fought on the vetoed bill, not
      its twin. Its line is drawn grey, ends at the first station it never reached (dashed), and shows nothing after it.
@@ -73,7 +71,14 @@
     const names = [...partyOf.keys()].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
     nameRe = names.length ? new RegExp("\\b(Rep\\.|Sen\\.|Del\\.) (" + names.join("|") + ")", "g") : null;
   }
-  learnNames(BILLS);
+  /* Everything worked out from the page's bills: at the start, and again when a newer copy of them arrives */
+  function indexBills() {
+    BY_ID.clear(); TRACKED.clear(); PARTNER.clear();
+    BILLS.forEach((b) => { prep(b); BY_ID.set(b.id, b); TRACKED.add(b.id); });
+    BILLS.forEach(pair);
+    learnNames(BILLS);
+  }
+  indexBills();
   /* Escape text for HTML and color any known member name in it */
   const rich = (raw) => !nameRe ? esc(raw) : esc(raw).replace(nameRe, (m, title, name) => title + ' <span class="who p-' + partyOf.get(name) + '">' + name + "</span>");
   const $ = (id) => document.getElementById(id);
@@ -397,8 +402,9 @@
   const byNewest = (a, b) => a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0;  // ISO dates
   const newestFirst = (bills) => bills.slice().sort(byNewest);
   let listState = "loading", pool = newestFirst(BILLS), drawn = "";
-  let cards = null, cardsAsked = false, carded = 0, listCongress = 0;
+  let cards = null, cardsAsked = false, carded = 0, listCongress = 0, listData = null;
   function prepList(data) {
+    listData = data;
     const at = Object.fromEntries(data.fields.map((f, i) => [f, i]));
     const others = data.bills.filter((r) => !TRACKED.has(r[at.type] + r[at.number]) && KINDS[r[at.type]]).map((r) => {
       const [prefix, slug, origin] = KINDS[r[at.type]];
@@ -661,8 +667,9 @@
       prep(b);
     });
   }
+  const contents = (live) => JSON.stringify([live.bills, live.houseNext, live.senateNext, live.reports, live.results]);
   function update() {
-    const live = combined(), now = JSON.stringify([live.bills, live.houseNext, live.senateNext, live.reports, live.results]);
+    const live = combined(), now = contents(live);
     if (now === shown) return;
     shown = now;
     window.LIVE = live;
@@ -688,10 +695,33 @@
       });
   }
 
-  if (TRACKER.generatedAt) {
+  function showAsOf() {
+    if (!TRACKER.generatedAt) return;
     const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
     $("asof").textContent = "Last update: " + when + ".";
   }
+  /* Newer files from Cloudflare (js/data.js), taken into the page that is already drawn */
+  function refresh({ TRACKER: tracker, LIVE: live, BUZZ: buzz }) {
+    if (live && !older(live, github)) github = live;
+    if (buzz) BUZZ = buzz.counts || {};
+    if (tracker) {
+      TRACKER = tracker;
+      BILLS = tracker.bills;
+      indexBills();
+      if (listData) prepList(listData); else pool = newestFirst(BILLS);
+      showAsOf();
+    }
+    if (tracker || buzz) shown = "";  // draw again even with the same floor notes
+    update();
+    if (!jumped) jumped = jump();
+  }
+  /* Jump to a bill when the page opens with #billid. False: the bill is not on the page (yet). */
+  function jump() {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el) requestAnimationFrame(() => el.scrollIntoView());
+    return !!el;
+  }
+  showAsOf();
   /* Size a bubble to the text it shows (plus slack), using the font the browser really loaded */
   const measure = document.createElement("canvas").getContext("2d");
   const fitPill = (el, text, slack) => {
@@ -717,15 +747,12 @@
   key();
   render();
   loadList();
+  shown = contents(github);
   if (LIVE_URL) {
-    shown = JSON.stringify([github.bills, github.houseNext, github.senateNext, github.reports, github.results]);
     readLive();
     document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(liveTimer); else readLive(); });
   }
 
-  /* Jump to a bill when the page opens with #billid */
-  if (location.hash) {
-    const el = document.getElementById(location.hash.slice(1));
-    if (el) requestAnimationFrame(() => el.scrollIntoView());
-  }
+  let jumped = jump();
+  (window.DATA_NEWER || Promise.resolve({})).then(refresh);
 })();

@@ -1,4 +1,4 @@
-// Checks that the page takes whichever copy of the data is newer: GitHub's or Cloudflare's.
+// Checks that the page draws at once, then takes whichever copy of the data is newer: GitHub's or Cloudflare's.
 //   node tests/data.test.mjs
 // Serves the site from the iPhone app's saved fixtures to made-up addresses, so it needs no network.
 import { createRequire } from "node:module";
@@ -24,16 +24,22 @@ const browser = await chromium.launch();
 let failed = 0;
 const contexts = [];
 
-/* cloud: what Cloudflare has, by file name; a name it lacks does not answer */
-async function open(cloud, asked = []) {
+/* The dates of what Cloudflare has, as scripts/publish_data.py lists them */
+const stamps = (cloud) => Object.fromEntries(["bills", "live", "buzz"].filter((n) => cloud[n + ".json"])
+  .map((n) => [n, cloud[n + ".json"].generatedAt || cloud[n + ".json"].checkedAt]));
+
+/* cloud: what Cloudflare has, by file name; a name it lacks does not answer. hold: Cloudflare answers only once this resolves */
+async function open(cloud, asked = [], { hold, settle = true, path = "" } = {}) {
   const context = await browser.newContext({ viewport: { width: 1000, height: 900 } });
   contexts.push(context);
   const page = await context.newPage();
-  await page.route("**/*", (route) => {
+  await page.route("**/*", async (route) => {
     const url = new URL(route.request().url()), headers = { "Access-Control-Allow-Origin": "*" };
     if (url.host === "data.test" || url.host === "raw.githubusercontent.com") {
       const name = url.pathname.split("/").pop();
-      const from = url.host === "data.test" ? cloud : { "index.json": LIST };
+      const up = Object.keys(cloud).length > 0;  // nothing there: Cloudflare does not answer at all
+      const from = url.host === "data.test" ? (up ? { "stamps.json": stamps(cloud), ...cloud } : {}) : { "index.json": LIST };
+      if (url.host === "data.test") await hold;
       asked.push(url.host + " " + name);
       return from[name] ? route.fulfill({ json: from[name], headers }) : route.abort();
     }
@@ -44,8 +50,9 @@ async function open(cloud, asked = []) {
     return route.fulfill({ body, contentType: TYPES[extname(path)] });
   });
   await page.addInitScript(() => { window.DATA_URL = "http://data.test/data/"; window.LIVE_URL = ""; });
-  await page.goto("http://site.test/");
+  await page.goto("http://site.test/" + path);
   await page.waitForSelector("#list li.card");
+  if (settle) await page.evaluate(() => window.DATA_NEWER);
   return page;
 }
 const title = (page) => page.textContent(`#${FIRST}`);
@@ -60,6 +67,39 @@ await test("a newer copy on Cloudflare is used", async () => {
   assert.match(await title(page), /Cloudflare copy/);
 });
 
+await test("the page is drawn before Cloudflare answers, then takes its newer copy", async () => {
+  let release;
+  const hold = new Promise((r) => { release = r; });
+  const newer = bills("13:00:00", "Cloudflare copy");
+  newer.bills.pop();
+  const page = await open({ "bills.json": newer }, [], { hold, settle: false });
+  assert.match(await title(page), /GitHub copy/);
+  assert.ok(await page.isVisible("#checking"), "a spinner shows while waiting");
+  const before = await page.textContent("#tally .total b");
+  await page.click(`#${FIRST} .histtoggle`);
+  release();
+  await page.evaluate(() => window.DATA_NEWER);
+  assert.match(await title(page), /Cloudflare copy/);
+  assert.ok(await page.isHidden("#checking"), "and goes once the answer is in");
+  assert.equal(Number(await page.textContent("#tally .total b")), Number(before) - 1);
+  assert.equal(await page.getAttribute(`#${FIRST} .histtoggle`, "aria-expanded"), "true", "what was opened stays open");
+});
+
+await test("only files Cloudflare has newer are downloaded", async () => {
+  const asked = [];
+  await open({ "bills.json": bills("12:00:00", "Cloudflare copy"), "live.json": data("live"), "buzz.json": data("buzz") }, asked);
+  assert.deepEqual(asked.filter((a) => a.startsWith("data.test") && !a.endsWith("index.json")), ["data.test stamps.json"]);
+});
+
+await test("a search already on screen is redrawn from the newer copy", async () => {
+  let release;
+  const hold = new Promise((r) => { release = r; });
+  const page = await open({ "bills.json": bills("13:00:00", "Zebra Cloudflare copy") }, [], { hold, settle: false, path: "?q=2347" });
+  release();
+  await page.evaluate(() => window.DATA_NEWER);
+  assert.match(await title(page), /Zebra Cloudflare copy/);
+});
+
 await test("an older copy on Cloudflare is ignored", async () => {
   const page = await open({ "bills.json": bills("11:00:00", "Cloudflare copy") });
   assert.match(await title(page), /GitHub copy/);
@@ -68,6 +108,19 @@ await test("an older copy on Cloudflare is ignored", async () => {
 await test("with Cloudflare unreachable the page shows the GitHub copy", async () => {
   const page = await open({});
   assert.match(await title(page), /GitHub copy/);
+  assert.ok(await page.isHidden("#checking"));
+  assert.equal((await page.textContent("#unreached")).trim(), "New data can\u2019t be reached.");
+});
+
+await test("a newer file that does not arrive says so too", async () => {
+  const page = await open({ "stamps.json": { bills: "2026-12-20T13:00:00Z" } });
+  assert.match(await title(page), /GitHub copy/);
+  assert.match(await page.textContent("#unreached"), /reached/);
+});
+
+await test("with Cloudflare answering, nothing is said", async () => {
+  const page = await open({ "bills.json": bills("11:00:00", "Cloudflare copy") });
+  assert.equal(await page.textContent("#unreached"), "");
 });
 
 await test("an empty list from Cloudflare is never used", async () => {

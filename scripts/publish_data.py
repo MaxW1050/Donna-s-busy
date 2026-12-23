@@ -22,6 +22,7 @@ API = "https://api.cloudflare.com/client/v4"
 PROJECT = "donna-data"
 DATA_FILES = ("bills.js", "bills.json", "live.js", "live.json", "buzz.js", "buzz.json")
 BRANCH_FILES = (("bill-index", "index.json"), ("bill-cards", "cards.json"))
+STAMPS = (("bills", "generatedAt"), ("live", "checkedAt"), ("buzz", "checkedAt"))
 HEADERS = "/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-cache\n"
 
 
@@ -38,6 +39,9 @@ def collect(root=ROOT, from_branch=branch_file):
     files = {"/data/" + name: (root / "data" / name).read_bytes() for name in DATA_FILES}
     for branch, name in BRANCH_FILES:
         files["/data/" + name] = from_branch(branch, name)
+    # The page reads this small file first, and downloads only what is newer than its own copy
+    dates = {name: json.loads(files["/data/%s.json" % name]).get(stamp, "") for name, stamp in STAMPS}
+    files["/data/stamps.json"] = json.dumps(dates).encode()
     return files
 
 
