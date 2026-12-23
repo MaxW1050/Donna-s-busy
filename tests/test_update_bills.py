@@ -121,12 +121,6 @@ class StageTests(unittest.TestCase):
         self.assertEqual(b["status"], "Senate agreed to the House amendment by unanimous consent.")
         self.assertEqual(b["updated"], "2026-12-15")
 
-    def test_manual_overrides_win(self):
-        b = build("hr", 2347, tipOverrides={"first": "Pinned text."},
-                  extraEvents=[{"date": "2025-01-01", "text": "Note.", "source": {"label": "x", "url": "https://x"}}])
-        self.assertEqual(b["tips"]["first"], "Pinned text.")
-        self.assertEqual(b["events"][0]["text"], "Note.")
-
     def test_events_are_in_date_order(self):
         for args in (("hr", 2347), ("s", 4631), ("hr", 11270)):
             dates = [e["date"] for e in build(*args)["events"]]
@@ -163,11 +157,6 @@ class VetoTests(unittest.TestCase):
         self.assertTrue(b["vetoed"])
         self.assertNotIn("vetoFinal", b)
 
-    def test_a_veto_is_final_when_the_watchlist_says_so(self):
-        b = build("hr", 185, vetoFinal=True)
-        self.assertTrue(b["vetoFinal"])
-        self.assertNotIn("two-thirds", b["next"])
-
     def test_a_veto_is_final_once_the_congress_has_ended(self):
         entry = {"congress": 119, "type": "hr", "number": 185}
         self.assertNotIn("vetoFinal", ub.build_bill(entry, today=date(2027, 1, 2)))
@@ -176,17 +165,38 @@ class VetoTests(unittest.TestCase):
     def test_a_signed_bill_is_never_marked_final(self):
         self.assertNotIn("vetoFinal", ub.build_bill({"congress": 119, "type": "hr", "number": 2347}, today=date(2030, 1, 1)))
 
-    def test_a_bill_the_watchlist_marks_voted_down_is_rejected(self):
-        b = build("hr", 11270, rejected=True)
+    def test_a_failed_vote_whose_reconsideration_was_tabled_is_rejected(self):
+        b = build("sjres", 49)
         self.assertTrue(b["rejected"])
         self.assertIn("voted down", b["next"])
+        self.assertIn("49-49", b["tips"]["first"])
 
-    def test_a_bill_is_not_rejected_unless_the_watchlist_says_so(self):
-        self.assertNotIn("rejected", build("hr", 11270))
+    def test_a_failed_vote_alone_can_be_retried(self):
+        failed = [{"actionDate": "2026-05-01", "text": "Failed of passage/not agreed to in Senate: Failed of passage in Senate by Yea-Nay Vote. 49 - 49."}]
+        tabled = {"actionDate": "2026-05-01", "text": "Motion to table the motion to reconsider the vote by which S.J. Res. 49 failed of passage agreed to in Senate."}
+        self.assertFalse(ub.voted_down(failed, "committee", "Senate"))
+        self.assertTrue(ub.voted_down([tabled] + failed, "committee", "Senate"))
+
+    def test_a_suspension_vote_is_never_final(self):
+        actions = [{"actionDate": "2026-05-01", "text": "Motion to reconsider laid on the table Agreed to without objection."},
+                   {"actionDate": "2026-05-01", "text": "Failed of passage/not agreed to in House: On motion to suspend the rules and pass the bill Failed."}]
+        self.assertFalse(ub.voted_down(actions, "committee", "House"))
+
+    def test_a_chamber_that_later_passed_it_is_not_a_rejection(self):
+        actions = [{"actionDate": "2026-05-01", "text": "Motion to reconsider laid on the table Agreed to without objection."},
+                   {"actionDate": "2026-05-01", "text": "Failed of passage/not agreed to in House: On passage Failed."}]
+        self.assertTrue(ub.voted_down(actions, "committee", "House"))
+        self.assertFalse(ub.voted_down(actions, "first", "House"))
+
+    def test_a_hand_written_summary_from_before_is_not_kept(self):
+        entry = {"congress": 119, "type": "hr", "number": 185}
+        old = {"summary": "Typed by hand.", "listed": [{**entry, "summary": "Typed by hand."}, None, None]}
+        self.assertNotIn("Typed by hand", ub.build_bill(entry, old)["summary"])
+        old["listed"] = [entry, None, None]
+        self.assertIn("Typed by hand", ub.build_bill(entry, old)["summary"])
 
     def test_a_companion_keeps_its_rejected_flag(self):
-        twin = ub.slim_twin({**build("hr", 11270, rejected=True)}, "identical")
-        self.assertTrue(twin["rejected"])
+        self.assertTrue(ub.slim_twin(build("sjres", 49), "identical")["rejected"])
 
     def test_the_end_of_each_congress(self):
         self.assertEqual(ub.congress_end(119), date(2027, 1, 3))
@@ -202,15 +212,17 @@ class SummaryTests(unittest.TestCase):
 
 class SponsorTests(unittest.TestCase):
     def test_every_summary_names_its_sponsor(self):
-        b = build("hr", 11270, summary="A farm bill.")
+        b = ub.build_bill({"congress": 119, "type": "hr", "number": 11270}, {"summary": "A farm bill."})
         self.assertEqual(b["summary"], "A farm bill. Sponsored by Rep. Glenn Thompson (R-PA).")
 
     def test_sponsor_not_added_twice(self):
-        b = build("hr", 11270, summary="A farm bill. Sponsored by Rep. Glenn Thompson (R-PA).")
+        b = ub.build_bill({"congress": 119, "type": "hr", "number": 11270},
+                          {"summary": "A farm bill. Sponsored by Rep. Glenn Thompson (R-PA)."})
         self.assertEqual(b["summary"].count("Sponsored by"), 1)
 
-    def test_hand_written_sponsor_line_is_kept(self):
-        b = build("s", 4631, summary="Protects whistleblowers. Sponsored by Sen. Gary Peters (D-MI) with Sen. Chuck Grassley (R-IA).")
+    def test_a_fuller_sponsor_line_is_kept(self):
+        b = ub.build_bill({"congress": 119, "type": "s", "number": 4631},
+                          {"summary": "Protects whistleblowers. Sponsored by Sen. Gary Peters (D-MI) with Sen. Chuck Grassley (R-IA)."})
         self.assertTrue(b["summary"].endswith("with Sen. Chuck Grassley (R-IA)."))
 
 
@@ -330,7 +342,7 @@ class RejectedTests(unittest.TestCase):
     """S.J.Res. 49 failed 49-49 in the Senate and the motion to reconsider was tabled: voted down for good."""
 
     def setUp(self):
-        self.b = build("sjres", 49, rejected=True)
+        self.b = build("sjres", 49)
         self.texts = [e["text"] for e in self.b["events"]]
 
     def test_the_failed_vote_is_in_the_history_once(self):
@@ -346,11 +358,6 @@ class RejectedTests(unittest.TestCase):
     def test_a_discharged_committee_reads_as_discharged(self):
         self.assertIn("Discharged from the Committee on Finance.", self.texts)
         self.assertEqual(self.b["tips"]["committee"], "Discharged from the Committee on Finance, Apr 30, 2025.")
-
-    def test_a_failed_vote_alone_does_not_mark_a_bill_rejected(self):
-        b = build("sjres", 49)
-        self.assertNotIn("rejected", b)
-        self.assertNotIn("first", b["tips"])  # no red station, so nothing claims it failed there
 
     def test_a_failed_suspension_vote_says_two_thirds_were_needed(self):
         bill = {"originChamber": "House", "introducedDate": "2026-01-01"}

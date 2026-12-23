@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Refresh data/bills.js from the Congress.gov API.
 
-Reads the bills to track from data/watchlist.json, asks the Congress.gov API for
-each bill's details and full action history, works out which of the five tracker
+Picks bills from the list of every bill (the bill-index branch), asks the Congress.gov API for
+each one's details and full action history, works out which of the five tracker
 steps the bill has reached, and writes data/bills.js (which the website loads).
 
 Needs only the Python standard library. The API key comes from the
@@ -35,10 +35,10 @@ import twins
 from datafiles import mirror_json, read_js
 
 ROOT = Path(__file__).resolve().parent.parent
-WATCHLIST = ROOT / "data" / "watchlist.json"
 OUT = ROOT / "data" / "bills.js"
 TWINS = ROOT / "data" / "twins.json"
 HOME_COUNT = 100  # recently moved bills on the home screen
+HOME_BUZZ = 20  # most bills added to them for being in the news
 HOME_BUILDS = 20  # most of them built in one run: a fresh request can take 10 seconds
 DESCRIBE_PER_RUN = 10  # missing descriptions asked for again in one run
 MAX_COMPARISONS_PER_RUN = 5  # new text comparisons per run; any more wait for the next run
@@ -65,8 +65,8 @@ OFFLINE_DIR = None
 
 
 def entry_id(entry):
-    """The id a watchlist entry's bill goes by: its own "id", else type and number ("hr2347")."""
-    return entry.get("id") or f"{entry['type'].lower()}{entry['number']}"
+    """The id a bill goes by: type and number ("hr2347")."""
+    return f"{entry['type'].lower()}{entry['number']}"
 
 
 def parse_ref(text):
@@ -176,15 +176,12 @@ class Deferred(Exception):
 def find_twin(entry, cache, today, budget, title=None):
     """The bill's companion (its twin with the same text) in the other chamber, as {type, number, how}, or None.
 
-    In order: the watchlist's "companion" field; Congress.gov's "Identical bill" link; a text match of at least
+    In order: Congress.gov's "Identical bill" link; a text match of at least
     twins.THRESHOLD against a same-title bill in the other chamber that Congress.gov lists as related.
     cache["pairs"] remembers text scores (a match is final; a miss is trusted for the rest of the day).
     budget[0] is how many new text comparisons this run may still make; raises Deferred when it ran out before
     every candidate was checked. `title` is the bill's official title when the caller already has it."""
     congress, btype, number = entry["congress"], entry["type"].lower(), entry["number"]
-    forced = parse_ref(entry.get("companion", ""))
-    if forced:
-        return {"type": forced[0], "number": forced[1], "how": "watchlist"}
     # Only bills of this Congress in the other chamber can be a twin. Parallel lines need two chambers.
     others = [r for r in related_bills(congress, btype, number)
               if r["congress"] == congress and r["type"] in TYPES and TYPES[r["type"]][2] != TYPES[btype][2]]
@@ -385,8 +382,8 @@ def analyze(bill, actions, default_origin):
 
         m = re.match(r"Failed of passage(?:/not agreed to)? in (House|Senate)", t)
         if m:
-            # A floor vote that failed. It only goes in the history: whether the bill is dead for good is the
-            # watchlist's call ("rejected": true), since a failed vote can be retried.
+            # A floor vote that failed. It only goes in the history here: a failed vote can be retried, and
+            # voted_down() says whether this one cannot.
             how = " under suspension of the rules (two-thirds needed)" if re.search(r"suspend the rules", t, re.I) else ""
             add("failed-" + m.group(1), day, f"{m.group(1)} voted the bill down{how}{vote_phrase(t)}.")
             continue
@@ -494,7 +491,7 @@ def session_of(day):
 
 
 def sitting(bills, day):
-    """The watchlist entries of the Congress sitting on `day`. Floor feeds and headlines about later bills that share a
+    """The bills of the Congress sitting on `day`. Floor feeds and headlines about later bills that share a
     number must not be credited to a bill whose Congress has ended. An entry without "congress" counts as sitting."""
     now = current_congress(day)
     return [b for b in bills if b.get("congress", now) == now]
@@ -503,6 +500,24 @@ def sitting(bills, day):
 def congress_end(congress):
     """The day a Congress ends (noon on January 3 of the year its successor begins): a veto can no longer be overridden after it."""
     return date(1789 + 2 * congress, 1, 3)
+
+
+# A motion that ends any second vote: the Senate tables the motion to reconsider, the House lays it on the table
+TABLED = re.compile(r"table the motion to reconsider\b.*\bfailed of passage.*\bagreed to|motion to reconsider laid on the table", re.I)
+
+
+def voted_down(actions, stage, origin):
+    """A chamber voted the bill down and then tabled the motion to reconsider, so it cannot vote on it again. A failed
+    vote alone can be retried, as can one under suspension of the rules (two-thirds needed)."""
+    for chamber in ("House", "Senate"):
+        if STAGES.index(stage) >= STAGES.index("first" if chamber == origin else "second"):
+            continue  # it passed this chamber in the end
+        failed = [a["actionDate"] for a in actions
+                  if re.match(rf"Failed of passage(?:/not agreed to)? in {chamber}", a["text"])
+                  and not re.search("suspend the rules", a["text"], re.I)]
+        if failed and any(a["actionDate"] >= max(failed) and TABLED.search(a["text"]) for a in actions):
+            return True
+    return False
 
 
 def build_bill(entry, old=None, with_summary=True, today=None):
@@ -515,9 +530,7 @@ def build_bill(entry, old=None, with_summary=True, today=None):
     actions_url = f"https://www.congress.gov/bill/{congress}th-congress/{slug}/{number}/all-actions"
     for e in events:
         e["source"] = {"label": "Congress.gov", "url": actions_url}
-    events += entry.get("extraEvents", [])
     events.sort(key=lambda e: e["date"])
-    tips.update(entry.get("tipOverrides", {}))
 
     latest = bill.get("latestAction") or {}
     # The "latest update" is the last step in plain language, not Congress.gov's raw last entry, which is often
@@ -525,16 +538,17 @@ def build_bill(entry, old=None, with_summary=True, today=None):
     last = events[-1] if events else None
     veto = next((e for e in events if e["text"].startswith("President vetoed")), None)
     kept_summary = (old or {}).get("summary", "")
-    if undescribed(kept_summary):
+    by_hand = "summary" in ((old or {}).get("listed") or [{}])[0]  # one typed in, from before there were none
+    if by_hand or undescribed(kept_summary):
         kept_summary = ""
     out = {
         "id": entry_id(entry),
         "congress": congress,
         "number": f"{label} {number}",
         "origin": origin.lower(),
-        "title": entry.get("title") or bill.get("title", f"{label} {number}"),
+        "title": bill.get("title", f"{label} {number}"),
         "summary": with_sponsor(
-            entry.get("summary") or kept_summary or (summary_from_api(congress, btype, number) if with_summary else ""),
+            kept_summary or (summary_from_api(congress, btype, number) if with_summary else ""),
             sponsor_name(bill)),
         "stage": stage,
         "updated": last["date"] if last else latest.get("actionDate", ""),
@@ -555,13 +569,12 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         # Vetoed and not (yet) overridden: it is not waiting on a signature any more
         out["vetoed"] = True
         out["next"] = "Congress can override a veto with a two-thirds vote in both chambers."
-        # The veto is final when this Congress has ended, or when the watchlist says the override failed ("vetoFinal": true)
-        if entry.get("vetoFinal") or (today or date.today()) >= congress_end(entry["congress"]):
+        # The veto is final when this Congress has ended
+        if (today or date.today()) >= congress_end(entry["congress"]):
             out["vetoFinal"] = True
             out["next"] = "The veto stands: Congress can no longer override it."
         out["tips"]["law"] = f"President vetoed the bill, {nice_date(veto['date'])}."
-    if entry.get("rejected"):
-        # Voted down for good (say, a failed passage vote whose reconsideration was tabled): set by hand in the watchlist.
+    if voted_down(actions, stage, origin):
         # The station it failed to reach (drawn as the solid red station) shows the vote that stopped it.
         out["rejected"] = True
         out["next"] = "It was voted down and can't move forward."
@@ -583,10 +596,9 @@ def slim_twin(b, how):
     return {**{k: b[k] for k in keys if k in b}, "how": how}
 
 
-def known_ref(old, entry):
-    """The companion a bill already has, to refresh instead of searching again. None when it must be searched for:
-    it has none, or it came from a watchlist field that is still there (or was, and is gone)."""
-    found = old and old.get("how") != "watchlist" and "companion" not in entry and parse_ref(old["id"])
+def known_ref(old):
+    """The companion a bill already has, to refresh instead of searching again. None when it must be searched for."""
+    found = old and parse_ref(old["id"])
     return {"type": found[0], "number": found[1], "how": old["how"]} if found else None
 
 
@@ -612,8 +624,7 @@ def attach_twins(watch, bills, cache, old_by_id, today, stale=()):
             continue
         keep_old = False
         try:
-            # the bill's title is the official one unless the watchlist renamed it
-            ref = known_ref(old, entry) or find_twin(entry, cache, today, budget, None if entry.get("title") else bill["title"])
+            ref = known_ref(old) or find_twin(entry, cache, today, budget, bill["title"])
             if ref:
                 tid = f"{ref['type']}{ref['number']}"
                 if old and old["id"] == tid and is_settled(old):
@@ -636,7 +647,7 @@ def attach_twins(watch, bills, cache, old_by_id, today, stale=()):
 
 
 def prune_cache(cache, watch, bills):
-    """Forget scores for pairs where no tracked bill is still in play, and frozen ids that left the watchlist."""
+    """Forget scores for pairs where no tracked bill is still in play, and frozen ids of bills no longer built."""
     ids = {entry_id(e): f"{e['type'].lower()}{e['number']}" for e in watch}  # bill id -> the name pair keys use
     live = {ids[b["id"]] for b in bills if b["id"] in ids and not is_settled(b)}
     cache["pairs"] = {k: v for k, v in cache["pairs"].items() if live & set(k.split("|"))}
@@ -662,22 +673,25 @@ def list_rows(listed):
     return [dict(zip(listed["fields"], r)) for r in listed["bills"]]
 
 
-def home_entries(watch, listed):
-    """The bills to build: the HOME_COUNT that moved past introduction most recently, from `listed` (the list of every
-    bill), topped up with the newest introductions while fewer have moved (early in a Congress). A watchlist entry for one of them is used in its place, so hand corrections still apply. With no list
-    published yet, the watchlist itself."""
-    if listed is None:
-        return watch
+def home_entries(listed, counts):
+    """The bills to build, from `listed` (the list of every bill): the HOME_COUNT that moved past introduction most
+    recently, topped up with the newest introductions while fewer have moved (early in a Congress), plus up to HOME_BUZZ
+    others that are in the news. `counts` is {id: headlines this week}."""
     rows = sorted(list_rows(listed), key=lambda r: r["actionDate"], reverse=True)  # stable: a day's bills keep the list's order
     rows.sort(key=lambda r: r["stage"] == STAGES[0])  # bills that moved first
-    return entries_for(rows[:HOME_COUNT], listed["congress"], watch)
+    home, rest = rows[:HOME_COUNT], rows[HOME_COUNT:]
+    news = sorted((r for r in rest if counts.get(entry_id(r))), key=lambda r: counts[entry_id(r)], reverse=True)
+    return entries_for(news[:HOME_BUZZ] + home, listed["congress"])  # those in the news first, so they are built first
 
 
-def entries_for(rows, congress, watch):
-    """The entries to build for rows of the list: the watchlist's own where it has one."""
-    own = {(e["congress"], e["type"].lower(), e["number"]): e for e in watch}
-    keys = [(congress, r["type"], r["number"]) for r in rows]
-    return [own.get(k) or {"congress": k[0], "type": k[1], "number": k[2]} for k in keys]
+def buzz_counts():
+    """{id: headlines this week}, as scripts/poll_buzz.py last wrote them."""
+    return (read_js(ROOT / "data" / "buzz.js", "window.BUZZ = ") or {}).get("counts", {})
+
+
+def entries_for(rows, congress):
+    """What to build for rows of the list."""
+    return [{"congress": congress, "type": r["type"], "number": r["number"]} for r in rows]
 
 
 def list_lines(listed):
@@ -685,26 +699,21 @@ def list_lines(listed):
     return {entry_id(r): [r["actionDate"], r["action"]] for r in list_rows(listed)}
 
 
-def followed(watch):
-    """The bills the pollers watch: those on the page (data/bills.js) and the watchlist, whose entry adds to or
-    replaces what the page says."""
-    out = {}
+def followed():
+    """The bills the floor pollers watch: those on the page (data/bills.js)."""
+    out = []
     for b in (read_js(OUT, PREFIX) or {}).get("bills", []):
         ref = parse_ref(b.get("id"))
         if ref and ref[0] in TYPES:
-            out[b["id"]] = {"type": ref[0], "number": ref[1], **{k: b[k] for k in ("congress", "title") if k in b}}
-    for e in watch:
-        name = f"{e['type']}{e['number']}"
-        out[name] = {**out.get(name, {}), **e}
-    return list(out.values())
+            out.append({"type": ref[0], "number": ref[1], **{k: b[k] for k in ("congress", "title") if k in b}})
+    return out
 
 
 def list_mark(entry, bill, lines):
-    """What a bill was built from: its watchlist entry, and what the list said about it and its companion. While
+    """What a bill was built from: which bill, and what the list said about it and its companion. While
     this holds, the bill is not built again."""
     twin = bill.get("twin")
-    name = f"{entry['type'].lower()}{entry['number']}"  # the list's name for it, whatever "id" the watchlist gave
-    return [entry, lines.get(name), lines.get(twin["id"]) if twin else None]
+    return [entry, lines.get(entry_id(entry)), lines.get(twin["id"]) if twin else None]
 
 
 def to_build(entries, old_by_id, lines, limit=None):
@@ -815,23 +824,24 @@ def run(argv):
         print("CONGRESS_API_KEY is not set. Get a free key at https://api.congress.gov/sign-up/", file=sys.stderr)
         return 1
 
-    watch = json.loads(WATCHLIST.read_text())["bills"]
+    previous = load_previous()
     listed = None
-    if not OFFLINE_DIR:
+    if OFFLINE_DIR:  # the saved responses cover the bills already on the page
+        entries = followed()
+    else:
         import update_index  # here, since it imports this module
         try:
             listed = update_index.read_published("origin")
-            watch = home_entries(watch, listed)
         except (subprocess.CalledProcessError, ValueError) as err:  # keep the page as it is
             print(f"::error::Could not read the list of bills ({type(err).__name__})", file=sys.stderr)
             return 1
-        if listed is not None and not watch:  # the first days of a Congress
+        entries = home_entries(listed, buzz_counts()) if listed else []
+        if not entries:  # no list yet, or the first days of a Congress
             print("No bills in the list yet; the page is left as it is.")
             return 0
-    previous = load_previous()
     cache = load_twins()
     lines = list_lines(listed) if listed else None
-    bills = refresh(watch, previous.get("bills", []), lines, cache)
+    bills = refresh(entries, previous.get("bills", []), lines, cache)
     if bills is None:
         print("Every bill failed to update, so nothing was written.", file=sys.stderr)
         return 1
@@ -846,8 +856,7 @@ def run(argv):
         "source": "Congress.gov API",
         "bills": bills,
     }
-    header = ("/* AUTO-GENERATED by scripts/update_bills.py. Do not edit by hand:\n"
-              "   change data/watchlist.json instead. */\n")
+    header = "/* AUTO-GENERATED by scripts/update_bills.py. Do not edit by hand. */\n"
     OUT.write_text(header + PREFIX + json.dumps(data, indent=2, ensure_ascii=True) + ";\n")
     print(f"Wrote {OUT.relative_to(ROOT)} with {len(bills)} bills.")
     return 0

@@ -8,7 +8,6 @@ import { act, day, at } from "./util.js";
 
 const ORDERED = "At the conclusion of debate, the Yeas and Nays were demanded and ordered. Pursuant to the provisions of clause 8, rule XX, the Chair announced that further proceedings on the motion would be postponed.";
 const BILLS = { bills: [{ id: "hr11270", number: "H.R. 11270", origin: "house", stage: "committee", title: "Farm Act of 2026", congress: 119 }] };
-const WATCHLIST = { bills: [{ type: "hr", number: 11270, aliases: ["farm bill"] }] };
 const FEEDS = { feeds: ["The Hill", "UPI"].map((name) => ({ name, url: "https://feed.test/" + name.replace(" ", "") })).concat({ name: "Reuters", url: "https://news.google.com/x" }) };
 const rss = (title) => `<rss><item><title>${title}</title><pubDate>Wed, 16 Dec 2026 19:10:00 GMT</pubDate></item></rss>`;
 
@@ -20,11 +19,10 @@ function world(over = {}) {
     const answer = w.answer?.(url);
     if (answer) return answer;
     if (url.endsWith("data/bills.json")) return Response.json(BILLS);
-    if (url.endsWith("data/watchlist.json")) return Response.json(WATCHLIST);
     if (url.endsWith("data/feeds.json")) return Response.json(FEEDS);
     if (url.includes("/floor/20261216.xml")) return new Response(day([act("14:00:00", ORDERED, "H.R. 11270")]), { headers: { etag: '"a"' } });
     if (url.includes("/floor/")) return new Response("", { status: 404 });
-    if (url.startsWith("https://feed.test/")) return new Response(rss("House passes farm bill"));
+    if (url.startsWith("https://feed.test/")) return new Response(rss("House passes Farm Act"));
     return new Response("{}");
   };
   w.ctx = { storage: {
@@ -91,7 +89,7 @@ test("what the GitHub job sends is added", async () => {
   w.now += 600e3;
   const res = await watcher.fetch(new Request("https://w/ingest", { method: "POST", body: JSON.stringify({
     senate: { next: "2026-12-17T10:00:00-05:00", notes: {}, results: {} },
-    wires: [{ feed: "Associated Press", title: "House passes farm bill", url: "u", published: "Wed, 16 Dec 2026 19:12:00 GMT" }],
+    wires: [{ feed: "Associated Press", title: "House passes Farm Act", url: "u", published: "Wed, 16 Dec 2026 19:12:00 GMT" }],
   }) }));
   assert.equal(res.status, 200);
   const live = await liveOf(watcher);
@@ -165,11 +163,9 @@ test("while the House is out, its record is read at most every 5 minutes, even w
   assert.equal(w.asked("/floor/"), first * 2);
 });
 
-test("a watchlist that cannot be read does not drop its bills and names", async () => {
+test("the bills come from the page's file alone", async () => {
   const w = world(), watcher = w.watcher();
   await watcher.alarm();
-  w.answer = (url) => url.endsWith("watchlist.json") ? new Response("", { status: 500 }) : null;
-  w.now += 3700e3;
-  await watcher.alarm();
-  assert.deepEqual(watcher.memory.bills[0].aliases, ["farm bill"]);
+  assert.equal(w.asked("watchlist"), 0);
+  assert.deepEqual(watcher.memory.bills.map((b) => b.id), ["hr11270"]);
 });

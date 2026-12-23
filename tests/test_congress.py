@@ -16,9 +16,9 @@ sys.path.insert(0, str(HERE.parent / "scripts"))
 import update_bills as ub  # noqa: E402
 import poll_live as pl  # noqa: E402
 import poll_buzz as pb  # noqa: E402
+import update_index as ui  # noqa: E402
 
 LIVE = HERE / "fixtures" / "live"
-OLD = {"congress": 119, "type": "hr", "number": 11270, "title": "Farm, Food, and National Security Act of 2026", "aliases": ["farm bill"]}
 
 
 class CongressDates(unittest.TestCase):
@@ -48,16 +48,11 @@ class CongressDates(unittest.TestCase):
 class LivePollerAfterTheCongressEnds(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        self.saved = pl.WATCHLIST
-        pl.WATCHLIST = self.tmp / "watchlist.json"
-        no_page = mock.patch.object(ub, "OUT", self.tmp / "bills.js")  # only the watchlist
-        no_page.start()
-        self.addCleanup(no_page.stop)
-        pl.WATCHLIST.write_text(json.dumps({"bills": [{"congress": 119, "type": "hr", "number": 11270},
-                                                      {"congress": 119, "type": "hr", "number": 185}]}))
-
-    def tearDown(self):
-        pl.WATCHLIST = self.saved
+        page = self.tmp / "bills.js"
+        page.write_text(ub.PREFIX + json.dumps({"bills": [{"id": "hr11270", "congress": 119}, {"id": "hr185", "congress": 119}]}) + ";")
+        patch = mock.patch.object(ub, "OUT", page)
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def serve_fixtures(self, urls):
         def fake_get(url, offline_name=None):
@@ -89,18 +84,16 @@ class LivePollerAfterTheCongressEnds(unittest.TestCase):
 class BuzzPollerAfterTheCongressEnds(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        self.saved = (pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS)
-        pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS = (self.tmp / n for n in ("watchlist.json", "buzz.js", "headlines.json", "feeds.json"))
-        pb.WATCHLIST.write_text(json.dumps({"bills": [OLD]}))
-        no_page = mock.patch.object(ub, "OUT", self.tmp / "bills.js")
-        no_page.start()
-        self.addCleanup(no_page.stop)
+        self.saved = (pb.OUT, pb.LIBRARY, pb.FEEDS)
+        pb.OUT, pb.LIBRARY, pb.FEEDS = (self.tmp / n for n in ("buzz.js", "headlines.json", "feeds.json"))
+        (self.tmp / "index.json").write_text(json.dumps({"congress": 119, "fields": ui.FIELDS, "bills": [
+            ["hr", 11270, "Farm, Food, and National Security Act of 2026", "2026-12-18", "Presented to President.", "second"]]}))
         pb.FEEDS.write_text(json.dumps({"feeds": [{"name": "Wire", "url": "https://example.invalid/feed"}]}))
         (self.tmp / "wire.xml").write_text(
-            "<rss><channel><item><title>Senate passes the farm bill</title><pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate></item></channel></rss>")
+            "<rss><channel><item><title>Senate passes the Farm, Food, and National Security Act</title><pubDate>Fri, 01 Jan 2027 12:00:00 GMT</pubDate></item></channel></rss>")
 
     def tearDown(self):
-        pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS = self.saved
+        pb.OUT, pb.LIBRARY, pb.FEEDS = self.saved
 
     def run_on(self, day):
         with mock.patch.object(pb, "today_eastern", lambda: day):
@@ -114,9 +107,9 @@ class BuzzPollerAfterTheCongressEnds(unittest.TestCase):
         self.assertEqual(json.loads(pb.OUT.with_suffix(".json").read_text())["counts"], {"hr11270": 1})
 
     def test_ended_congress_bill_gets_no_new_headlines(self):
-        self.assertEqual(self.run_on(date(2027, 1, 10)), {"hr11270": 0})
+        self.assertEqual(self.run_on(date(2027, 1, 10)), {})
 
-    def test_sitting_congress_bill_still_counts(self):
+    def test_a_bill_on_no_page_still_counts(self):
         self.assertEqual(self.run_on(date(2027, 1, 2)), {"hr11270": 1})
 
 

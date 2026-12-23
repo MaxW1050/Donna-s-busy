@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh data/live.js from the official House and Senate floor feeds.
 
-Takes the bills on the page (data/bills.js) and the watchlist, then checks three free public feeds for each:
+Takes the bills on the page (data/bills.js), then checks three free public feeds for each:
   * House Clerk floor XML        https://clerk.house.gov/floor/YYYYMMDD.xml
   * Senate roll call vote list   https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.xml
   * Senate floor schedule JSON   https://www.senate.gov/legislative/schedule/floor_schedule.json
@@ -37,7 +37,6 @@ from update_bills import TYPES, current_congress, followed, session_of, session_
 from datafiles import mirror_json, read_js  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-WATCHLIST = ROOT / "data" / "watchlist.json"
 OUT = ROOT / "data" / "live.js"
 PREFIX = "window.LIVE = "
 
@@ -72,7 +71,7 @@ def get(url, offline_name=None):
 
 
 def tracked(bills):
-    """[(bill id, label like 'H.R. 11270')] from the watchlist entries."""
+    """[(bill id, label like 'H.R. 11270')] from the followed bills."""
     return [(b["type"] + str(b["number"]), TYPES[b["type"]][0] + " " + str(b["number"])) for b in bills]
 
 
@@ -172,7 +171,7 @@ def parse_senate_schedule(json_bytes):
 # ---------------------------------------------------------------- main
 def collect(now):
     day = now.date()
-    ids = tracked(sitting(followed(json.loads(WATCHLIST.read_text())["bills"]), day))  # a bill whose Congress ended gets no notes
+    ids = tracked(sitting(followed(), day))  # a bill whose Congress ended gets no notes
     notes = {}
     congress, session = current_congress(day), session_of(day)
 

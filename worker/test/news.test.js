@@ -4,49 +4,49 @@ import { parseFeed, matcher, claims } from "../src/news.js";
 import { fixture } from "./util.js";
 
 const BILLS = [
-  { id: "hr11270", number: "H.R. 11270", title: "Farm, Food, and National Security Act of 2026", aliases: ["farm bill"] },
+  { id: "hr11270", number: "H.R. 11270", title: "Farm Act of 2026" },
   { id: "hr1", number: "H.R. 1", title: "A Big Act of 2026" },
 ];
 const m = matcher(BILLS);
 const read = (title, url = "https://x.test/news/a") => claims({ title, url }, m).map((c) => `${c.bill} ${c.chamber} ${c.outcome}`);
 
 test("a plain report of final passage counts", () => {
-  assert.deepEqual(read("House passes farm bill"), ["hr11270 house passed"]);
+  assert.deepEqual(read("House passes Farm Act"), ["hr11270 house passed"]);
   assert.deepEqual(read("Senate Republicans approve H.R. 11270 in late vote"), ["hr11270 senate passed"]);
-  assert.deepEqual(read("Farm bill clears Senate"), ["hr11270 senate passed"]);
-  assert.deepEqual(read("Farm bill passed by the House, 220-210"), ["hr11270 house passed"]);
-  assert.deepEqual(read("House easily passes farm bill, sends it to the White House"), ["hr11270 house passed"]);
+  assert.deepEqual(read("Farm Act clears Senate"), ["hr11270 senate passed"]);
+  assert.deepEqual(read("Farm Act passed by the House, 220-210"), ["hr11270 house passed"]);
+  assert.deepEqual(read("House easily passes Farm Act, sends it to the White House"), ["hr11270 house passed"]);
 });
 
 test("a plain report of defeat counts", () => {
-  assert.deepEqual(read("Senate rejects farm bill"), ["hr11270 senate rejected"]);
-  assert.deepEqual(read("House fails to pass farm bill"), ["hr11270 house rejected"]);
-  assert.deepEqual(read("House votes down farm bill"), ["hr11270 house rejected"]);
+  assert.deepEqual(read("Senate rejects Farm Act"), ["hr11270 senate rejected"]);
+  assert.deepEqual(read("House fails to pass Farm Act"), ["hr11270 house rejected"]);
+  assert.deepEqual(read("House votes down Farm Act"), ["hr11270 house rejected"]);
 });
 
 test("talk about a vote to come does not count", () => {
-  for (const t of ["House expected to pass farm bill", "House set to pass farm bill today", "Senate may pass farm bill",
-    "Senate will pass farm bill, Thune says", "House votes to pass farm bill?", "Before House passes farm bill, a fight",
-    "Speaker wants the House to pass farm bill", "If Senate passes farm bill, what next"]) assert.deepEqual(read(t), [], t);
+  for (const t of ["House expected to pass Farm Act", "House set to pass Farm Act today", "Senate may pass Farm Act",
+    "Senate will pass Farm Act, Thune says", "House votes to pass Farm Act?", "Before House passes Farm Act, a fight",
+    "Speaker wants the House to pass Farm Act", "If Senate passes Farm Act, what next"]) assert.deepEqual(read(t), [], t);
 });
 
 test("procedural votes, committees and opinion do not count", () => {
-  for (const t of ["Senate passes cloture on farm bill", "Senate advances farm bill", "House passes rule for farm bill",
-    "House committee passes farm bill", "Senate passes motion to proceed to farm bill", "Senate passes amendment to farm bill",
-    "Opinion: House passes farm bill and shames itself", "Why the House passed the farm bill", "Analysis: Senate rejects farm bill"]) assert.deepEqual(read(t), [], t);
-  assert.deepEqual(read("House passes farm bill", "https://x.test/opinion/a"), []);
+  for (const t of ["Senate passes cloture on Farm Act", "Senate advances Farm Act", "House passes rule for Farm Act",
+    "House committee passes Farm Act", "Senate passes motion to proceed to Farm Act", "Senate passes amendment to Farm Act",
+    "Opinion: House passes Farm Act and shames itself", "Why the House passed the Farm Act", "Analysis: Senate rejects Farm Act"]) assert.deepEqual(read(t), [], t);
+  assert.deepEqual(read("House passes Farm Act", "https://x.test/opinion/a"), []);
 });
 
 test("the headline must name the bill, the chamber and the outcome", () => {
   assert.deepEqual(read("House passes budget"), []);
-  assert.deepEqual(read("Congress passes farm bill"), []);
-  assert.deepEqual(read("White House approves of farm bill"), []);
-  assert.deepEqual(read("House debates farm bill"), []);
+  assert.deepEqual(read("Congress passes Farm Act"), []);
+  assert.deepEqual(read("White House approves of Farm Act"), []);
+  assert.deepEqual(read("House debates Farm Act"), []);
   assert.deepEqual(read("House passes H.R. 1"), [], "low numbers match too much");
 });
 
 test("an outcome about the other chamber is not credited to this one", () => {
-  assert.deepEqual(read("Senate takes up farm bill the House passed in June"), []);
+  assert.deepEqual(read("Senate takes up Farm Act the House passed in June"), []);
 });
 
 test("feeds: RSS with Google's outlet ending, Atom, and dates", () => {

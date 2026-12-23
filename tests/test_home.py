@@ -30,26 +30,28 @@ class HomeEntriesTests(unittest.TestCase):
     def test_only_bills_that_moved_newest_first(self):
         listed = index(row("hr", 1, "2026-12-01"), row("hr", 2, "2026-12-03", "law"),
                        row("s", 3, "2026-12-09", "introduced"), row("s", 4, "2026-12-02", "first"))
-        self.assertEqual(self.names(ub.home_entries([], listed)), ["hr2", "s4", "hr1", "s3"])  # just filed ones fill up
+        self.assertEqual(self.names(ub.home_entries(listed, {})), ["hr2", "s4", "hr1", "s3"])  # just filed ones fill up
 
     def test_introduced_bills_only_fill_what_moved_ones_leave(self):
         listed = index(*[row("hr", n, "2026-12-01") for n in range(1, 101)], row("s", 1, "2026-12-09", "introduced"))
-        self.assertNotIn("s1", self.names(ub.home_entries([], listed)))
+        self.assertNotIn("s1", self.names(ub.home_entries(listed, {})))
 
-    def test_no_more_than_a_hundred(self):
+    def test_no_more_than_a_hundred_without_news(self):
         listed = index(*[row("hr", n, "2026-12-01") for n in range(1, 151)])
-        self.assertEqual(len(ub.home_entries([], listed)), 100)
+        self.assertEqual(len(ub.home_entries(listed, {})), 100)
 
-    def test_hand_corrections_still_apply_but_picks_add_nothing(self):
-        watch = [{"congress": 119, "type": "HR", "number": 1, "title": "My title"},
-                 {"congress": 119, "type": "hr", "number": 99},
-                 {"congress": 118, "type": "s", "number": 4, "title": "Old Congress"}]
-        entries = ub.home_entries(watch, index(row("hr", 1, "2026-12-01"), row("s", 4, "2026-11-01")))
-        self.assertEqual(entries, [watch[0], {"congress": 119, "type": "s", "number": 4}])
+    def test_bills_in_the_news_are_added_however_long_ago_they_moved(self):
+        listed = index(*[row("hr", n, "2026-12-01") for n in range(1, 101)],
+                       row("s", 1, "2026-01-09", "introduced"), row("s", 2, "2026-01-09"), row("s", 3, "2026-01-09"))
+        names = self.names(ub.home_entries(listed, {"s1": 2, "s2": 9, "s3": 0, "hr5": 4, "s77": 3}))
+        self.assertEqual(names[:2], ["s2", "s1"])  # most talked about first, so they are built first
+        self.assertEqual(len(names), 102)
+        self.assertEqual(names.count("hr5"), 1)
 
-    def test_before_there_is_a_list_the_picked_bills_stay(self):
-        watch = [{"congress": 119, "type": "hr", "number": 99}]
-        self.assertEqual(ub.home_entries(watch, None), watch)
+    def test_only_the_most_talked_about_are_added(self):
+        listed = index(*[row("hr", n, "2026-12-01") for n in range(1, 151)])
+        counts = {f"hr{n}": n for n in range(101, 151)}
+        self.assertEqual(len(ub.home_entries(listed, counts)), ub.HOME_COUNT + ub.HOME_BUZZ)
 
 
 class RunTests(unittest.TestCase):
@@ -59,12 +61,9 @@ class RunTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        self.watchlist = root / "watchlist.json"
-        self.watchlist.write_text(json.dumps({"bills": []}))
         self.out, self.built, self.listed = root / "bills.js", [], None
         for patch in (mock.patch.object(ub, "ROOT", root), mock.patch.object(ub, "OUT", self.out),
                       mock.patch.object(ub, "TWINS", root / "twins.json"), mock.patch.object(ub, "OFFLINE_DIR", None),
-                      mock.patch.object(ub, "WATCHLIST", root / "watchlist.json"),
                       mock.patch.object(ub, "build_bill", self.build_bill),
                       mock.patch.object(ub, "find_twin", lambda *a, **k: None),
                       mock.patch.object(ub, "summary_from_api", lambda *a: ""),
@@ -122,16 +121,6 @@ class RunTests(unittest.TestCase):
             self.run_once()
             self.assertEqual(looked, [1])  # and once it has run, not again
 
-    def test_a_hand_correction_is_built_only_when_it_changes(self):
-        self.listed = index(row("hr", 1, "2026-12-02"))
-        entry = {"congress": 119, "type": "hr", "number": 1, "title": "Mine"}
-        self.watchlist.write_text(json.dumps({"bills": [entry]}))
-        self.assertEqual(self.run_once(), ["hr1"])
-        self.assertEqual(self.run_once(), [])
-        self.watchlist.write_text(json.dumps({"bills": [dict(entry, title="Mine now")]}))
-        self.assertEqual(self.run_once(), ["hr1"])
-
-
     def test_a_changed_bill_past_the_limit_is_still_built_later(self):
         self.listed = index(row("hr", 1, "2026-10-01"))
         with mock.patch.object(ub, "find_twin", side_effect=ub.Deferred()):
@@ -187,15 +176,6 @@ class RunTests(unittest.TestCase):
             self.run_once()
             self.assertEqual(asked.call_count, 15)
 
-    def test_a_correction_with_its_own_id_still_follows_the_list(self):
-        self.listed = index(row("hr", 1, "2026-12-02"))
-        self.watchlist.write_text(json.dumps({"bills": [{"congress": 119, "type": "hr", "number": 1, "id": "mine"}]}))
-        build = lambda e, *a, **k: self.built.append("hr1") or {"id": "mine", "title": "t", "stage": "committee"}
-        with mock.patch.object(ub, "build_bill", build):
-            self.run_once()
-            self.listed["bills"][0][4] = "something new"
-            self.assertEqual(self.run_once(), ["hr1"])
-
 
 class NewCongressTests(unittest.TestCase):
     def test_nothing_is_carried_over_to_a_bill_with_the_same_number(self):
@@ -220,13 +200,10 @@ class FollowedTests(unittest.TestCase):
             out = Path(tmp, "bills.js")
             out.write_text(ub.PREFIX + json.dumps({"bills": [
                 {"id": "hr1", "congress": 119, "title": "Page Act"}, {"id": "s2", "congress": 119, "title": "Old name"}]}) + ";")
-            watch = [{"congress": 119, "type": "s", "number": 2, "aliases": ["The Two"]},
-                     {"congress": 119, "type": "s", "number": 3}]
             with mock.patch.object(ub, "OUT", out):
-                got = ub.followed(watch)
+                got = ub.followed()
         self.assertEqual(got, [{"congress": 119, "type": "hr", "number": 1, "title": "Page Act"},
-                               {"congress": 119, "type": "s", "number": 2, "title": "Old name", "aliases": ["The Two"]},
-                               {"congress": 119, "type": "s", "number": 3}])
+                               {"congress": 119, "type": "s", "number": 2, "title": "Old name"}])
 
 
 class UnreadableListTests(unittest.TestCase):

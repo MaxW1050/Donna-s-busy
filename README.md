@@ -45,29 +45,13 @@ Orange also marks the "In session" popup, which says a chamber is sitting, not t
 Everything below is for running and editing the site. The sections open and close.
 
 <details>
-<summary><b>Add a bill</b></summary>
+<summary><b>Which bills show</b></summary>
 
 <br>
 
-Once the bill list is published, the page shows the most recently moved bills and a `data/watchlist.json` entry only changes how one of those reads. Before that, the watchlist is what shows. An entry in `bills`:
+Every bill in Congress is listed and searchable. The page shows the 100 bills that moved most recently, plus up to 20 others that are in the news this week. Nothing is picked, renamed or corrected by hand: titles, summaries, steps and history all come from the official record.
 
-```json
-{ "congress": 119, "type": "hr", "number": 1234 }
-```
-
-`type` is `hr`, `s`, `hjres`, `sjres`, `hconres`, `sconres`, `hres` or `sres`. The title, summary, steps, history and tooltips are filled in automatically. Commit the change on github.com and the next run picks it up (or run the workflow by hand).
-
-Optional fields:
-
-| Field | What it does |
-|---|---|
-| `title`, `summary` | Your own text instead of Congress.gov's |
-| `aliases` | Nicknames the press uses, for example `["Epstein files bill"]`, so the buzz poller catches them |
-| `tipOverrides` | Pin the tooltip for a step, for example `{ "first": "My text." }` |
-| `extraEvents` | History items the API doesn't have (`date`, `text`, and optionally `source`) |
-| `rejected` | `true` once a bill is voted down for good (for example, a failed passage vote whose motion to reconsider was tabled). Its line turns red. A failed vote alone is not enough, since a vote can be retried. |
-| `vetoFinal` | `true` once a veto can no longer be overridden (the override vote failed). It also turns on by itself when the 119th Congress ends on Jan 3, 2027. |
-| `companion` | Name the bill's companion yourself, for example `"companion": "hr5578"`. It wins over the automatic search and is not checked. |
+A bill shows as **voted down** (red line) once a chamber fails to pass it and then tables the motion to reconsider, so it cannot vote again. A failed vote alone can be retried, and a failed vote under suspension of the rules never counts. A veto turns final when its Congress ends.
 
 **Where a bill waits in committee.** A bill still at Introduced gets a Committee tooltip from the latest referral to a full committee in its action log, for example "Referred to the Committee on Finance, May 11". A subcommittee never replaces the committee, and a bill sent to several committees names the first.
 
@@ -100,9 +84,9 @@ Five GitHub Actions keep the data fresh. Three of them each rewrite a `.js` file
 
 | Action | Runs | What it does |
 |---|---|---|
-| Recently moved bills (`update-bills.yml`) | every 30 minutes | Takes the 100 most recently moved bills from the bill list (the watchlist until a list is published), asks Congress.gov for each one's details and action history, works out which of the five steps it has reached, and rewrites `data/bills.js`. Only bills whose line in the list changed are fetched again, at most 20 a run, so a first fill takes a few hours. A missing description is asked for again once a day. While fewer than 100 bills have moved (the start of a Congress), newly introduced ones fill the page. A bill that fails to load keeps its previous data. If every bill fails, the run fails and GitHub emails you. |
-| Floor activity (`poll-live.yml`) | every 5 minutes on weekdays, every 15 on weekends, 8 a.m. to midnight Eastern | For the bills on the page and the watchlist, reads the House Clerk floor XML and the Senate roll call and schedule feeds, and writes the popup line over a bill's next station (`data/live.js`). |
-| News buzz (`poll-buzz.yml`) | hourly | Counts distinct news headlines for each bill on the page or the watchlist over a rolling 7 days from the 17 feeds in `data/feeds.json`, and writes `data/buzz.js`. |
+| Recently moved bills (`update-bills.yml`) | every 30 minutes | Takes the 100 most recently moved bills from the bill list, and up to 20 more that are in the news, asks Congress.gov for each one's details and action history, works out which of the five steps it has reached, and rewrites `data/bills.js`. Only bills whose line in the list changed are fetched again, at most 20 a run, so a first fill takes a few hours. A missing description is asked for again once a day. While fewer than 100 bills have moved (the start of a Congress), newly introduced ones fill the page. A bill that fails to load keeps its previous data. If every bill fails, the run fails and GitHub emails you. |
+| Floor activity (`poll-live.yml`) | every 5 minutes on weekdays, every 15 on weekends, 8 a.m. to midnight Eastern | For the bills on the page, reads the House Clerk floor XML and the Senate roll call and schedule feeds, and writes the popup line over a bill's next station (`data/live.js`). |
+| News buzz (`poll-buzz.yml`) | hourly | Counts distinct news headlines for every bill in Congress over a rolling 7 days from the 17 feeds in `data/feeds.json`, and writes `data/buzz.js`. |
 | All bills download (`update-index.yml`) | every 4 hours | Lists every bill in Congress (number, title, latest action, stage) in `index.json` on the `bill-index` branch, which holds one commit that each update replaces. |
 | Full cards for search (`update-cards.yml`) | every hour | Builds the same full card for every other bill past introduction with action in the last 30 days, at most 60 a run, into `cards.json` on the `bill-cards` branch (also one replaced commit). The page fetches it when someone first searches, and shows a short card for a bill that has moved since its card was built. |
 
@@ -110,7 +94,7 @@ Five GitHub Actions keep the data fresh. Three of them each rewrite a `.js` file
 - **Cloudflare copy.** When a job changes data, `publish-data.yml` uploads the whole set to Cloudflare Pages (`donna-data`, `scripts/publish_data.py`), which updates within seconds. The page and app use whichever copy is newer, and fall back to GitHub's. The page draws from GitHub's copy at once and takes in anything newer when it arrives: a small circle turns beside "Last update" meanwhile, and a note there says when Cloudflare can't be reached. It needs two repository secrets, `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`; without them nothing is uploaded. If the list of every bill or the full cards on Cloudflare stop updating, the run fails and GitHub emails you.
 - Run any of them on demand: repository → Actions → pick the workflow → Run workflow.
 - **Popup text.** A recent action reads like "Senate cloture agreed 92-7, Dec 17". Otherwise it shows "Next session Dec 21, 9 AM ET". "In session" (orange) means a chamber is sitting, not that this bill is being voted on. The feeds report votes that have happened, not ones under way, and give no times for committees. A "Vote scheduled" time needs a `voteAt` on the bill.
-- **Buzz matching.** A headline counts when it contains a tracked bill's short title, an alias, or its bill number (numbers under 100 are never matched alone). A newly added bill starts at 0. Bills with equal buzz sort by progress. To add or drop a source, edit `data/feeds.json`. Each run's log prints one line per feed, and one failing feed never stops the others.
+- **Buzz matching.** A headline counts when it contains a bill's official title (without the year) or its bill number (numbers under 100 are never matched alone). A title that more than two bills share counts for none of them. A press nickname that isn't the official title, such as "farm bill", is not counted. Bills with equal buzz sort by progress. To add or drop a source, edit `data/feeds.json`. Each run's log prints one line per feed, and one failing feed never stops the others.
 - **When a Congress ends** (the 119th on Jan 3, 2027), the live and buzz pollers stop collecting for its bills, so a new bill with the same number in the next Congress is never credited to them.
 
 </details>
@@ -143,9 +127,8 @@ When the House and Senate each hold a bill with the same text, either one can be
 
 **How the updater finds a companion**, in order:
 
-1. The `companion` field in `data/watchlist.json`, if you set one.
-2. Congress.gov's own "Identical bill" link.
-3. A text match for bills Congress.gov only calls "Related": same title, other chamber, same Congress, compared word by word. At 95% or more they are companions. A run makes at most 5 new comparisons, so many new pairs take several runs. No bill text is stored, only each pair's score in `data/twins.json`.
+1. Congress.gov's own "Identical bill" link.
+2. A text match for bills Congress.gov only calls "Related": same title, other chamber, same Congress, compared word by word. At 95% or more they are companions. A run makes at most 5 new comparisons, so many new pairs take several runs. No bill text is stored, only each pair's score in `data/twins.json`.
 
 **Superseded bills.** Once a bill's partner has been presented to the President or has become law, the bill can no longer usefully be voted on. Its line turns grey up to the last station it reached, then one dashed station, with nothing after it. Tapping the dashed station says, for example, "Superseded / H.R. 8552 became law, Nov 23". Either bill of a pair is treated the same way; there is no "main" bill. A bill on the President's desk is never grey, and a bill voted down stays red. Nothing in the data says a chamber has quietly given up on a bill, so that is never guessed.
 
@@ -193,7 +176,6 @@ This site runs on GitHub Pages. Any static host works for the pages, but the 30-
 
 ```
 index.html, css/, js/         The page (no build step)
-data/watchlist.json           Which bills to track. This is the file you edit.
 data/feeds.json               News feeds for the buzz count
 data/                         Everything else here is generated. Do not edit by hand.
 scripts/                      The three data scripts, plus twins.py and datafiles.py

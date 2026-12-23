@@ -9,7 +9,6 @@ const DATA = "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/main/data/
 const UA = "bill-tracker-vote-watcher";
 const FAST = new Set(["The Hill", "Roll Call", "NBC News Politics", "CBS News Politics", "Fox News Politics", "The Guardian US Politics"]);
 const HOUR = 3600e3;
-const LABELS = { hr: "H.R.", s: "S.", hjres: "H.J.Res.", sjres: "S.J.Res.", hconres: "H.Con.Res.", sconres: "S.Con.Res.", hres: "H.Res.", sres: "S.Res." };
 const congressOn = (ms) => Math.floor((new Date(ms - 3.5 * 86400e3).getUTCFullYear() - 1789) / 2) + 1;  // a new one sits from Jan 3
 const stamp = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(ms).replace(/-/g, "");
 
@@ -70,23 +69,17 @@ export class Watcher {
     }
   }
 
-  /* The followed bills, with the watchlist's extra names; and the feed list. Read from the repository hourly. */
+  /* The bills on the page and the feed list. Read from the repository hourly. */
   async settings() {
     const m = this.memory, now = this.now();
     if (m.bills.length && now - m.billsAt < HOUR) return;
-    const [bills, watch, feeds] = await Promise.all(["bills.json", "watchlist.json", "feeds.json"].map(async (f) => {
+    const [bills, feeds] = await Promise.all(["bills.json", "feeds.json"].map(async (f) => {
       const got = await this.get(DATA + f, f);
       try { return JSON.parse(got.text); } catch { return null; }
     }));
-    if (bills?.bills && watch?.bills) {  // one without the other would drop bills or their extra names
-      const byId = new Map(bills.bills.map((b) => [b.id, b]));
-      for (const e of watch.bills) {
-        const id = e.type + e.number;
-        const b = byId.get(id) || { id, number: LABELS[e.type] + " " + e.number, origin: e.type.startsWith("h") ? "house" : "senate", stage: "introduced" };
-        byId.set(id, { ...b, ...(e.title ? { title: e.title } : {}), ...(e.congress ? { congress: e.congress } : {}), aliases: e.aliases || [] });
-      }
-      m.bills = [...byId.values()].filter((b) => (b.congress || congressOn(now)) === congressOn(now))
-        .map(({ id, number, origin, stage, title, aliases }) => ({ id, number, origin, stage, title, aliases }));
+    if (bills?.bills) {
+      m.bills = bills.bills.filter((b) => (b.congress || congressOn(now)) === congressOn(now))
+        .map(({ id, number, origin, stage, title }) => ({ id, number, origin, stage, title }));
       m.billsAt = now;
     }
     if (feeds?.feeds) m.feeds = feeds.feeds;
