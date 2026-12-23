@@ -82,7 +82,7 @@ public struct Rules: Sendable {
     private let partners: [String: Bill]
     private let trackedIDs: Set<String>
     private let members: [Member]
-    private let haystacks: [String]
+    private let searchKeys: [SearchKey]
     private let yearPatterns: YearPatterns
 
     private struct Member: Sendable {
@@ -130,10 +130,7 @@ public struct Rules: Sendable {
             )
         }
 
-        haystacks = bills.map { bill in
-            let squeezed = bill.number.filter { $0 != "." && !$0.isWhitespace }
-            return "\(bill.number) \(squeezed) \(bill.title) \(bill.summary ?? "")".lowercased()
-        }
+        searchKeys = bills.map(SearchKey.init)
 
         yearPatterns = YearPatterns.forYear(String(Rules.easternCalendar.component(.year, from: now)))
     }
@@ -284,6 +281,7 @@ public struct Rules: Sendable {
 
     private enum Patterns {
         static let who = Text.regex(#"\b(?:Rep|Sen|Del)\.\s+([A-Z][A-Za-z.'\u2019 -]*?)\s+\(([RD])-[A-Z]{2}\)"#)
+        static let billCode = Text.regex(#"^(h|s)[a-z]*[0-9]+\z"#)
         static let glue = Text.regex(#"\b([A-Z][a-z]{2}) (\d{1,2})\b"#)
         static let signed = Text.regex(#"signed the bill\. It became "#)
         static let sentenceBreak = Text.regex(#"(?<=\.)\s+(?=[A-Z])"#)
@@ -568,14 +566,69 @@ public struct Rules: Sendable {
         return Tally(total: bills.count, parts: parts)
     }
 
-    /// The bills the list shows: filtered by chamber and search text, then sorted (stable).
-    public func bills(query: String, chamber: Chamber, sort: BillSort) -> [Bill] {
-        let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        let buzz = snapshot.buzz?.counts ?? [:]
-        let rows = snapshot.tracker.bills.enumerated().filter { index, bill in
-            (chamber == .all || bill.origin == chamber.rawValue)
-                && (q.isEmpty || haystacks[index].range(of: q, options: .literal) != nil)
+    /// What a search reads of one bill, worked out once (`prep()` in js/app.js).
+    private struct SearchKey: Sendable {
+        let code: String
+        let digits: String
+        let title: String
+        let text: String
+
+        init(_ bill: Bill) {
+            code = Rules.squash(bill.number)
+            digits = String(bill.number.drop { !("0"..."9").contains($0) })
+            title = bill.title.lowercased()
+            text = "\(bill.number) \(code) \(bill.title) \(bill.summary ?? "")".lowercased()
         }
+
+        /// How well the bill answers a search: its own number first, then numbers that start that way, then its
+        /// title, then only its summary. 0 is no match. `code` is the squashed query, and `isCode` says it reads as
+        /// a bill number.
+        func relevance(to query: String, code wanted: String, isCode: Bool) -> Int {
+            func has(_ haystack: String, _ needle: String) -> Bool { haystack.range(of: needle, options: .literal) != nil }
+            if !has(text, query) && !(isCode && has(text, wanted)) { return 0 }
+            if code == wanted || digits == wanted { return 6 }
+            if isCode && code.hasPrefix(wanted) { return 5 }
+            if title.hasPrefix(query) { return 4 }
+            if has(" " + title, " " + query) { return 3 }
+            if has(title, query) { return 2 }
+            return 1
+        }
+    }
+
+    /// "H.R. 2347" and "hr 2347" read alike.
+    private static func squash(_ text: String) -> String {
+        text.lowercased().filter { $0 != "." && !$0.isWhitespace }
+    }
+
+    /// The text to search for, or "" for none: one or two letters match nearly everything, so words are searched from
+    /// the third character, a bill number at once.
+    private static func searchText(_ query: String) -> String {
+        let typed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        return typed.utf16.count >= 3 || typed.contains { ("0"..."9").contains($0) } ? typed : ""
+    }
+
+    /// True when the list shows search results, which the chosen sort order does not apply to.
+    public static func isSearch(_ query: String) -> Bool { !searchText(query).isEmpty }
+
+    /// The bills the list shows, filtered by chamber. A search lists the best match first and the newest first among
+    /// equals; otherwise the bills are in the chosen order. Ties keep the data's order.
+    public func bills(query: String, chamber: Chamber, sort: BillSort) -> [Bill] {
+        let q = Rules.searchText(query)
+        let rows = snapshot.tracker.bills.enumerated().filter { _, bill in chamber == .all || bill.origin == chamber.rawValue }
+        if !q.isEmpty {
+            let code = Rules.squash(q)
+            let isCode = Text.matches(code, Patterns.billCode)
+            return rows.compactMap { index, bill in
+                let score = searchKeys[index].relevance(to: q, code: code, isCode: isCode)
+                return score == 0 ? nil : (bill: bill, score: score, offset: index)
+            }
+            .sorted { a, b in
+                if a.score != b.score { return a.score > b.score }
+                return a.bill.updated != b.bill.updated ? a.bill.updated > b.bill.updated : a.offset < b.offset
+            }
+            .map(\.bill)
+        }
+        let buzz = snapshot.buzz?.counts ?? [:]
         let sorted = rows.sorted { a, b in
             let order: Int = switch sort {
             case .buzz:

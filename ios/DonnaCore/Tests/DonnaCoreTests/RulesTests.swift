@@ -232,15 +232,41 @@ final class RulesTests: XCTestCase {
     }
 
     func testAPartnerLineHasNoPopupOverThePresidentStation() {
-        let bill = waiting { $0.stage = "second"; $0.presented = true; $0.tips = ["law": "Presented to the President, Dec 18, 2025."] }
-        XCTAssertNotNil(rules(bill).meter(bill, withPopup: true).popup)
-        XCTAssertNil(rules(bill).meter(bill, withPopup: true, isCompanion: true).popup)
+        // Both bills are active, so the line joining them rises where S. 2's popup would be.
+        let twin = Bill(id: "s2", number: "S. 2", origin: "senate", title: "A bill", stage: "second")
+        let bill = waiting { $0.twin = twin }
+        let r = rules(bill, live: LiveData(bills: ["s2": LiveNote(note: "cloture agreed")]))
+        XCTAssertNotNil(r.meter(twin, withPopup: true).popup)
+        XCTAssertNil(r.meter(twin, withPopup: true, isCompanion: true).popup)
+    }
+
+    func testASearchListsTheBestMatchFirstThenTheNewest() {
+        func bill(_ n: Int, _ title: String, updated: String = "2026-01-01", summary: String? = nil) -> Bill {
+            Bill(id: "hr\(n)", number: "H.R. \(n)", origin: "house", title: title, summary: summary, stage: "law", updated: updated)
+        }
+        let bills = [
+            bill(1, "A bill", summary: "About a farm."),
+            bill(2, "Antifarm Act"),
+            bill(3, "Family Farm Act"),
+            bill(4, "Farm Act"),
+            bill(5, "Farm Bill", updated: "2026-02-01"),
+        ]
+        let r = Rules(snapshot: Snapshot(tracker: TrackerData(bills: bills)), now: now)
+        func search(_ q: String) -> [String] { r.bills(query: q, chamber: .all, sort: .progressAsc).map(\.id) }
+        XCTAssertEqual(search("farm"), ["hr5", "hr4", "hr3", "hr2", "hr1"])
+        XCTAssertEqual(search("H.R. 3").first, "hr3")
+    }
+
+    func testOneOrTwoLettersDoNotSearch() {
+        let r = rules(waiting())
+        XCTAssertEqual(r.bills(query: "zz", chamber: .all, sort: .buzz).count, 1)
+        XCTAssertEqual(r.bills(query: "z9", chamber: .all, sort: .buzz).count, 0, "a number is searched at once")
     }
 
     func testAPartnerLineWithNoJoiningLineKeepsItsPresidentStation() throws {
         // H.R. 1 is superseded (its twin was presented), so S. 2's line does not join it.
-        let twin = Bill(id: "s2", number: "S. 2", origin: "senate", title: "A bill", stage: "second", presented: true,
-                        tips: ["law": "Presented to the President, Dec 18, 2025."])
+        let twin = Bill(id: "s2", number: "S. 2", origin: "senate", title: "A bill", stage: "second",
+                        tips: ["law": "Presented to the President, Dec 18, 2025."], presented: true)
         let bill = waiting { $0.twin = twin }
         let r = rules(bill)
         XCTAssertTrue(r.isSuperseded(bill))

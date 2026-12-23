@@ -23,6 +23,7 @@ struct FilterSortMenu: View {
                 }
                 .pickerStyle(.inline)
             }
+            .disabled(Rules.isSearch(model.query))  // a search is ordered by how well bills match
         }
         .accessibilityValue("\(model.chamber.title), \(model.sort.title)")
     }

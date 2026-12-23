@@ -183,7 +183,8 @@ final class ParityTests: XCTestCase {
                 let twin = try XCTUnwrap(bill.twin, "\(g.id): the page shows a companion")
                 check(twin.number, expected.number, "\(g.id) twin: number")
                 check(rules.isTracked(twin.id), expected.linked, "\(g.id) twin: linked")
-                check(rules.twinReachedPresident(twin), expected.reached, "\(g.id) twin: reached")
+                // The page shows this as the joining line's colour, so it is false wherever no line is drawn.
+                check(rules.joinsPartner(twin) && rules.twinReachedPresident(twin), expected.reached, "\(g.id) twin: reached")
                 compare(rules.meter(twin, withPopup: true, isCompanion: true), tipsFor: twin.id, to: expected.meter, "\(g.id) twin meter")
             }
         }
