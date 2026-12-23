@@ -197,12 +197,13 @@ await test("a card older than the bill's latest action is not used", async () =>
   assert.equal(await page.$("#sres9998 .sum"), null);
 });
 
-await test("a short card shows a spinner only while descriptions are downloading", async () => {
+await test("a short card shows a spinner only while additional information is downloading", async () => {
   for (const cards of [CARDS, null]) {  // arriving, or failing
     let release;
     const page = await open({ cards, hold: new Promise((r) => { release = r; }) });
     await search(page, "lighthouse");
     assert.ok(await page.isVisible("#hr9999 .spinner"));
+    assert.match(await page.innerText("#hr9999"), /Loading additional information/);
     assert.equal(await page.$(`#list li.card[id="${BILLS.bills[0].id}"] .spinner`), null);
     release();
     await page.waitForFunction(() => !document.querySelector("#list .spinner"));

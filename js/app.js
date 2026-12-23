@@ -375,7 +375,7 @@
       '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(b.number) + ' on Congress.gov">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
       '<div class="main"><h2 title="' + esc(b.title) + '">' + esc(b.title) + "</h2>" +
       (b.summary ? '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" : "") +
-      (b.short && cardsLoading ? '<p class="sum"><span class="spinner" aria-hidden="true"></span>Loading description</p>' : "") +
+      (b.short && cardsLoading ? '<p class="sum"><span class="spinner" aria-hidden="true"></span>Loading additional information</p>' : "") +
       meter(b, false) + twinBlock(b) +
       (hist ? '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' : "") +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
