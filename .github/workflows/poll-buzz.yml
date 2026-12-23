@@ -26,6 +26,7 @@ jobs:
         run: python3 -m unittest discover -s tests
 
       - name: Name the new bills
+        continue-on-error: true  # headlines are still counted without them
         env:
           WATCHER_URL: https://donna-vote-watcher.mweiss1050.workers.dev
         run: python3 scripts/name_bills.py

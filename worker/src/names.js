@@ -21,9 +21,11 @@ function list(answer) {
   }
 }
 
-/* One at a time; the first failure (say, the day's allowance is spent) leaves the rest for a later run. */
+/* One at a time. A bill that fails is left for a later run; three failures in a row (say, the day's allowance is
+   spent) end this one. */
 export async function suggest(ai, bills) {
   const names = {};
+  let failed = 0;
   for (const b of bills.slice(0, MAX_BILLS)) {
     try {
       const out = await ai.run(MODEL, { max_tokens: 60, temperature: 0, messages: [
@@ -31,9 +33,10 @@ export async function suggest(ai, bills) {
         { role: "user", content: `Title: ${String(b.title).slice(0, 300)}\nSummary: ${String(b.summary || "").slice(0, 600)}` },
       ] });
       names[b.id] = list(out.response);
+      failed = 0;
     } catch (err) {
       console.log("no names:", err.message);
-      break;
+      if (++failed === 3) break;
     }
   }
   return names;

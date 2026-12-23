@@ -33,3 +33,8 @@ test("only the repository's job may ask for names", async () => {
   assert.equal(res.status, 401);
   assert.equal(env.AI.calls.length, 0);
 });
+
+test("one bill the model fails on does not block the rest", async () => {
+  const ai = model(["farm bill"], new Error("bad input"), ["defense bill"]);
+  assert.deepEqual(await suggest(ai, bills(3)), { hr0: ["farm bill"], hr2: ["defense bill"] });
+});
