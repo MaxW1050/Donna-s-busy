@@ -114,6 +114,18 @@
    ],
    "title": "Sam Graves Water Resources Development Act of 2026"
   },
+  "hr1144": {
+   "names": [
+    "frederick douglass act",
+    "frederick douglass trafficking act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "frederick douglass act",
+    "frederick douglass trafficking act"
+   ],
+   "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act of 2025"
+  },
   "hr1372": {
    "names": [],
    "stage": "second",
@@ -438,6 +450,16 @@
    ],
    "title": "To amend the Aquifer Recharge Flexibility Act to clarify a provision relating to conveyances for aquifer recharge purposes."
   },
+  "hr3334": {
+   "names": [
+    "drone security act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "drone security act"
+   ],
+   "title": "USCP Empowerment Act of 2026"
+  },
   "hr3350": {
    "names": [],
    "stage": "second",
@@ -489,6 +511,16 @@
     "wabeno economic development act"
    ],
    "title": "Wabeno Economic Development Act"
+  },
+  "hr4122": {
+   "names": [
+    "energy workers act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "energy workers act"
+   ],
+   "title": "Health Care for Energy Workers Act of 2025"
   },
   "hr4283": {
    "names": [],
@@ -1034,6 +1066,14 @@
    "suggested": [],
    "title": "Major Richard Star Take Care of America\u2019s Veterans Act"
   },
+  "hr9250": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "america the beautiful act"
+   ],
+   "title": "America the Beautiful Act"
+  },
   "hr9327": {
    "names": [
     "support canine act"
@@ -1082,6 +1122,12 @@
    "suggested": [],
    "title": "Common Sense 250 Act of 2026"
   },
+  "hr9602": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Less Bureaucracy, Better Foreign Gift Transparency Act"
+  },
   "hr9604": {
    "names": [
     "tribal education act"
@@ -1091,6 +1137,16 @@
     "tribal education act"
    ],
    "title": "Less Bureaucracy, Better Tribal Education Act"
+  },
+  "hr9606": {
+   "names": [
+    "child care act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "child care act"
+   ],
+   "title": "Less Bureaucracy, Better Child Care for Student Parents Act"
   },
   "hr9785": {
    "names": [
@@ -1190,12 +1246,14 @@
    "names": [
     "civil rights act",
     "civil rights cold act",
+    "civil rights cold case act",
     "cold case bill"
    ],
    "stage": "second",
    "suggested": [
     "civil rights act",
     "civil rights cold act",
+    "civil rights cold case act",
     "cold case bill"
    ],
    "title": "Civil Rights Cold Case Records Collection Reauthorization Act"
@@ -1290,6 +1348,18 @@
    ],
    "title": "TRAPS Act"
   },
+  "s2220": {
+   "names": [
+    "nevada toxic exposure bill",
+    "forgotten act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "nevada toxic exposure bill",
+    "forgotten act"
+   ],
+   "title": "Fighting for the Overlooked Recognition of Groups Operating in Toxic Test Environments in Nevada (FORGOTTEN) Veterans Act of 2025"
+  },
   "s2245": {
    "names": [
     "digital coast act"
@@ -1299,6 +1369,38 @@
     "digital coast act"
    ],
    "title": "A bill to amend the Digital Coast Act to improve the acquisition, integration, and accessibility of data of the Digital Coast program and to extend the program."
+  },
+  "s2273": {
+   "names": [
+    "wyoming education act",
+    "wyoming education trust act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "wyoming education act",
+    "wyoming education trust act"
+   ],
+   "title": "Wyoming Education Trust Modernization Act"
+  },
+  "s2339": {
+   "names": [
+    "breast health act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "breast health act"
+   ],
+   "title": "EARLY Act Reauthorization of 2025"
+  },
+  "s2437": {
+   "names": [
+    "snow forecasting bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "snow forecasting bill"
+   ],
+   "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026"
   },
   "s252": {
    "names": [
@@ -1319,11 +1421,49 @@
    ],
    "title": "Epstein Files Transparency Act"
   },
+  "s2563": {
+   "names": [
+    "foreign investment bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "foreign investment bill"
+   ],
+   "title": "Global Investment in American Jobs Act of 2025"
+  },
+  "s2666": {
+   "names": [
+    "robocall act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "robocall act"
+   ],
+   "title": "Foreign Robocall Elimination Act"
+  },
+  "s2682": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Captain Paul W. 'Bud' Bucha VA Medical Center Act of 2025"
+  },
+  "s2754": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Crystal Reservoir Conveyance Act"
+  },
   "s277": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "A bill to release a Federal reversionary interest and convey mineral interests in Chester County, Tennessee, and for other purposes."
+  },
+  "s2807": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "RESPECT Act of 2026"
   },
   "s282": {
    "names": [
@@ -1337,6 +1477,16 @@
    ],
    "title": "Katahdin Woods and Waters National Monument Access Act"
   },
+  "s2887": {
+   "names": [
+    "route 66 bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "route 66 bill"
+   ],
+   "title": "Route 66 National Historic Trail Designation Act"
+  },
   "s289": {
    "names": [
     "poisoning protection act"
@@ -1346,6 +1496,22 @@
     "poisoning protection act"
    ],
    "title": "Youth Poisoning Protection Act"
+  },
+  "s2933": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A bill to redesignate a playground in the New River Gorge National Park and Preserve in the State of West Virginia as the \"Hearts of Gold Playground: In Honor of West Virginia Children and Families Impacted by Childhood Cancer\"."
+  },
+  "s2934": {
+   "names": [
+    "russian litigation act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "russian litigation act"
+   ],
+   "title": "Protecting Americans from Russian Litigation Act of 2025"
   },
   "s296": {
    "names": [
@@ -1357,6 +1523,66 @@
    ],
    "title": "Finish the Arkansas Valley Conduit Act"
   },
+  "s3175": {
+   "names": [
+    "zip code act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "zip code act"
+   ],
+   "title": "CIPZIP Act of 2025"
+  },
+  "s3219": {
+   "names": [
+    "pueblo lands act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "pueblo lands act"
+   ],
+   "title": "Albuquerque Indian School Act of 2026"
+  },
+  "s3257": {
+   "names": [
+    "aviation mental health act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "aviation mental health act"
+   ],
+   "title": "John A. Hauser Mental Health in Aviation Act"
+  },
+  "s3258": {
+   "names": [
+    "pilot medication bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "pilot medication bill"
+   ],
+   "title": "Aviation Medication Transparency Act of 2026"
+  },
+  "s3296": {
+   "names": [
+    "federal workers compensation bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "federal workers compensation bill"
+   ],
+   "title": "Improving Access to Workers\u2019 Compensation for Injured Federal Workers Act of 2025"
+  },
+  "s3321": {
+   "names": [
+    "family leave act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "family leave act"
+   ],
+   "title": "FAIR Leave Act"
+  },
   "s3467": {
    "names": [
     "pool safety act"
@@ -1366,6 +1592,16 @@
     "pool safety act"
    ],
    "title": "Virginia Graeme Baker Pool and Spa Safety Reauthorization Act"
+  },
+  "s3798": {
+   "names": [
+    "atm bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "atm bill"
+   ],
+   "title": "Safe Access to Cash Act of 2026"
   },
   "s380": {
    "names": [],
@@ -1383,6 +1619,16 @@
    ],
    "title": "Promoting Resilient Buildings Act"
   },
+  "s3897": {
+   "names": [
+    "public safety officers bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "public safety officers bill"
+   ],
+   "title": "Officer John Barnes and Chief Michael Ansbro Public Safety Officers' Benefit Program Expansion Act of 2026"
+  },
   "s3923": {
    "names": [
     "weather bill"
@@ -1392,6 +1638,16 @@
     "weather bill"
    ],
    "title": "Weather Research and Forecasting Innovation Reauthorization Act of 2026"
+  },
+  "s4009": {
+   "names": [
+    "forced organ harvesting act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "forced organ harvesting act"
+   ],
+   "title": "Falun Gong and Victims of Forced Organ Harvesting Protection Act"
   },
   "s4035": {
    "names": [
@@ -1416,14 +1672,56 @@
   "s432": {
    "names": [
     "fort ontario bill",
-    "fort ontario holocaust bill"
+    "fort ontario holocaust bill",
+    "fort ontario holocaust refugee bill"
    ],
    "stage": "second",
    "suggested": [
     "fort ontario bill",
-    "fort ontario holocaust bill"
+    "fort ontario holocaust bill",
+    "fort ontario holocaust refugee bill"
    ],
    "title": "Fort Ontario Holocaust Refugee Shelter National Historical Park Establishment Act"
+  },
+  "s4394": {
+   "names": [
+    "police leadership act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "police leadership act"
+   ],
+   "title": "Promoting Police Leadership Act"
+  },
+  "s4395": {
+   "names": [
+    "terrorism insurance bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "terrorism insurance bill"
+   ],
+   "title": "Terrorism Risk Insurance Program Reauthorization Act of 2026"
+  },
+  "s4460": {
+   "names": [
+    "rural hospital bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "rural hospital bill"
+   ],
+   "title": "Rural Community Hospital Demonstration Program Reauthorization"
+  },
+  "s4631": {
+   "names": [
+    "whistleblower protection act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "whistleblower protection act"
+   ],
+   "title": "Expanding Whistleblower Protections for Contractors Act of 2026"
   },
   "s4668": {
    "names": [
@@ -1440,6 +1738,18 @@
    "stage": "first",
    "suggested": [],
    "title": "TAAP Act"
+  },
+  "s4850": {
+   "names": [
+    "diversity jurisdiction act",
+    "diversity jurisdiction inflation act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "diversity jurisdiction act",
+    "diversity jurisdiction inflation act"
+   ],
+   "title": "Diversity Jurisdiction Inflation Adjustment Act"
   },
   "s494": {
    "names": [
@@ -1487,6 +1797,34 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 501 West Memorial Drive in Muncie, Indiana, as the \"Officer Blake A. Reynolds Post Office Building\"."
   },
+  "s5848": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A bill to make technical changes to the Bipartisan American Affordability and Jobs Act of 2026 and the amendments made by that Act, and for other purposes."
+  },
+  "s5948": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A bill to amend the Toxic Substances Control Act to extend the fee authority, and for other purposes."
+  },
+  "s5985": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A bill to extend the authority of the Export-Import Bank of the United States, and for other purposes."
+  },
+  "s6019": {
+   "names": [
+    "online exploitation act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "online exploitation act"
+   ],
+   "title": "James T. Woods Act"
+  },
   "s6084": {
    "names": [],
    "stage": "first",
@@ -1514,6 +1852,12 @@
     "veterinary services act"
    ],
    "title": "Veterinary Services to Improve Public Health in Rural Communities Act"
+  },
+  "s638": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to amend the Act of June 22, 1948."
   },
   "s645": {
    "names": [
@@ -1574,6 +1918,18 @@
    ],
    "title": "Tyler\u2019s Law"
   },
+  "sres1005": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending and congratulating the Golden State Valkyries for winning the 2026 Women's National Basketball Association Finals."
+  },
+  "sres1006": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating Adams State University's men's and women's cross country teams for winning the 2026 National Collegiate Athletic Association Division II Cross Country Championships."
+  },
   "sres1011": {
    "names": [],
    "stage": "first",
@@ -1597,6 +1953,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the 85th anniversary of the Civil Air Patrol."
+  },
+  "sres983": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution remembering the December 6, 2019, terrorist attack at Naval Air Station Pensacola and commemorating those who lost their lives, and those who were injured, in the line of duty."
   }
  },
  "congress": 119
