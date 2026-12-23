@@ -315,5 +315,22 @@ await test("tapping the total of bills on the page brings the whole page back", 
   assert.equal((await shownIds(page)).length, BILLS.bills.length);
 });
 
+await test("a line starts drawing as soon as it shows at the bottom of the screen", async () => {
+  const page = await open();
+  await page.setViewportSize({ width: 375, height: 700 });
+  const meter = page.locator("#list li.card .meter").nth(5);
+  /* scroll so the top of the line itself sits `gap` pixels above the bottom edge (negative: still below it) */
+  const scrollLineTo = async (gap) => {
+    await meter.evaluate((m, gap) => {
+      const t = m.querySelector(".track").getBoundingClientRect();
+      scrollBy({ top: t.top + t.height / 2 - 2 - (innerHeight - gap), behavior: "instant" });
+    }, gap);
+    await page.waitForTimeout(300);
+    return meter.getAttribute("class");
+  };
+  assert.match(await scrollLineTo(-3), /\barm\b/);  // not on screen yet: waiting
+  assert.match(await scrollLineTo(6), /\bplay\b/);  // only just showing: drawing
+});
+
 await browser.close();
 process.exit(failed ? 1 : 0);

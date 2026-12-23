@@ -98,7 +98,7 @@
       cl.remove("play");
       cl.toggle("arm", below);
     });
-  }, { threshold: 0.35, rootMargin: "0px 0px -12% 0px" });
+  }, { threshold: 0, rootMargin: "0px 0px -14px 0px" });  // 14px: the line sits that far down its box, so it starts the moment it shows
   const watchLines = (root) => { if (lineObserver) root.querySelectorAll(".meter[data-key]").forEach((m) => lineObserver.observe(m)); };
 
   const stepOf = (b) => STAGES.findIndex((s) => s.key === b.stage) + 1;
