@@ -263,10 +263,6 @@ The site runs on GitHub Pages. Any static host works for the pages, but the sche
 2. Go to Settings → Pages, set Source to "Deploy from a branch", pick `main` and `/ (root)`, then save.
 3. Your site appears at `https://<your-username>.github.io/<repo-name>/` within a minute or two.
 
-### Netlify
-
-Go to app.netlify.com/drop and drag the folder onto the page.
-
 ### Running your own copy
 
 The code still points at this project, so change these or your copy shows this project's data:
