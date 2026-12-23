@@ -192,7 +192,7 @@ This site runs on GitHub Pages. Any static host works for the pages, but the 30-
 <br>
 
 ```
-index.html, css/, js/app.js   The page (no build step)
+index.html, css/, js/         The page (no build step)
 data/watchlist.json           Which bills to track. This is the file you edit.
 data/feeds.json               News feeds for the buzz count
 data/                         Everything else here is generated. Do not edit by hand.
