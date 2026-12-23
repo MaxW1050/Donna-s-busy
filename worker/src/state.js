@@ -65,9 +65,16 @@ export function update(prev, input, bills, now) {
       const chamber = c.chamber === "house" ? "House" : "Senate", key = c.bill + "|" + chamber;
       const window = s.windows[key], bill = byId.get(c.bill);
       if (!window || item.published <= window.since || item.published > now + 5 * 60e3 || s.official[key] || covered(bill, chamber)) continue;
-      const report = s.reports[key] ||= { bill: c.bill, chamber, outcome: c.outcome, outlets: [], at: iso(item.published), seen: now };
+      /* The newest word wins: a later headline saying the opposite starts the report again */
+      let report = s.reports[key];
+      if (report) report.latest ??= Date.parse(report.at);  // saved before reports kept it
+      if (!report || (report.outcome !== c.outcome && item.published > report.latest)) {
+        report = s.reports[key] = { bill: c.bill, chamber, outcome: c.outcome, outlets: [], at: iso(item.published), latest: item.published, seen: now };
+      }
+      if (report.outcome !== c.outcome) continue;
+      report.latest = Math.max(report.latest, item.published);
       const name = outlet(item.feed);
-      if (report.outcome === c.outcome && !report.outlets.includes(name)) report.outlets.push(name);
+      if (!report.outlets.includes(name)) report.outlets.push(name);
     }
   }
 
@@ -113,7 +120,7 @@ export function liveFile(s, bills, now, previous = null) {
   const votes = (houseSitting(s.house, now) ? s.house.votes : []).map(({ bill, chamber, state }) => ({ bill, chamber, state }))
     .concat(stillUp(s, now).map((bill) => ({ bill, chamber: "Senate", state: "underway" })));
   const results = Object.values(s.official).filter((r) => byId.has(r.bill) && !covered(byId.get(r.bill), r.chamber));
-  const held = Object.values(s.reports), reports = held.map(({ seen, ...r }) => r);
+  const held = Object.values(s.reports), reports = held.map(({ seen, latest, ...r }) => r);
   const fresh = held.some((r) => now - r.seen < FRESH_MS);
   const content = {
     bills: Object.fromEntries(Object.entries(notes).sort()),
