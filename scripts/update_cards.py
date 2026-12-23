@@ -24,13 +24,13 @@ CARD_BUILDS = 60  # most built in one run, about 25 minutes of requests
 CARD_BATCH = 20  # published after each, so a run that times out keeps what it did
 
 
-def wanted(listed, on_home, watch, today):
+def wanted(listed, on_home, today):
     """Entries for the bills that get a card, newest action first."""
     since = (today - timedelta(days=CARD_DAYS)).isoformat()
     rows = [r for r in ub.list_rows(listed)
             if r["stage"] != ub.STAGES[0] and r["actionDate"] >= since and ub.entry_id(r) not in on_home]
     rows.sort(key=lambda r: r["actionDate"], reverse=True)
-    return ub.entries_for(rows, listed["congress"], watch)
+    return ub.entries_for(rows, listed["congress"])
 
 
 def main():
@@ -46,8 +46,7 @@ def main():
         return 1
     congress = listed["congress"] if listed else None
     on_home = {b["id"] for b in (ub.read_js(ub.OUT, ub.PREFIX) or {}).get("bills", []) if b.get("congress", congress) == congress}
-    watch = json.loads(ub.WATCHLIST.read_text())["bills"]
-    entries = wanted(listed, on_home, watch, date.today()) if listed else []
+    entries = wanted(listed, on_home, date.today()) if listed else []
     if not entries:  # no list yet, or the first days of a Congress
         print("No bills need a card.")
         return 0

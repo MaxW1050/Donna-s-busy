@@ -4,7 +4,7 @@ import { empty, update, pace, liveFile } from "../src/state.js";
 import { at } from "./util.js";
 
 const BILLS = [
-  { id: "hr11270", number: "H.R. 11270", origin: "house", stage: "committee", title: "Farm Act of 2026", aliases: ["farm bill"] },
+  { id: "hr11270", number: "H.R. 11270", origin: "house", stage: "committee", title: "Farm Act of 2026" },
   { id: "s4103", number: "S. 4103", origin: "senate", stage: "committee", title: "Save Our Sequoias Act" },
 ];
 const house = (over = {}) => ({ votes: [], pending: 0, series: false, dueAt: 0, results: {}, notes: {}, last: at("14:00:00"), finished: false, next: "", ...over });
@@ -14,30 +14,30 @@ const result = (over) => ({ chamber: "House", passed: true, final: true, at: "20
 const run = (steps) => steps.reduce((s, [now, input]) => update(s, input, BILLS, at(now)), empty());
 
 test("a report during an expected vote is shown, naming each outlet once", () => {
-  const s = run([["14:11:00", { house: ordered(), news: [item("House passes farm bill")] }],
-    ["14:12:00", { news: [item("House passes farm bill"), item("House approves farm bill", at("14:11:00"), "Reuters")] }]]);
+  const s = run([["14:11:00", { house: ordered(), news: [item("House passes Farm Act")] }],
+    ["14:12:00", { news: [item("House passes Farm Act"), item("House approves Farm Act", at("14:11:00"), "Reuters")] }]]);
   const live = liveFile(s, BILLS, at("14:12:00"));
   assert.deepEqual(live.reports, [{ bill: "hr11270", chamber: "House", outcome: "passed", outlets: ["AP", "Reuters"], at: "2026-12-16T19:10:00Z" }]);
   assert.equal(live.voteOn, true);
 });
 
 test("a story from before the vote, or with no vote expected, does not count", () => {
-  assert.deepEqual(liveFile(run([["14:11:00", { house: ordered(), news: [item("House passes farm bill", at("13:00:00"))] }]]), BILLS, at("14:11:00")).reports, []);
-  assert.deepEqual(liveFile(run([["14:11:00", { house: house(), news: [item("House passes farm bill")] }]]), BILLS, at("14:11:00")).reports, []);
+  assert.deepEqual(liveFile(run([["14:11:00", { house: ordered(), news: [item("House passes Farm Act", at("13:00:00"))] }]]), BILLS, at("14:11:00")).reports, []);
+  assert.deepEqual(liveFile(run([["14:11:00", { house: house(), news: [item("House passes Farm Act")] }]]), BILLS, at("14:11:00")).reports, []);
 });
 
 test("the official result replaces the report, and it does not come back", () => {
-  const s = run([["14:11:00", { house: ordered(), news: [item("House passes farm bill")] }],
-    ["18:01:00", { house: house({ results: { hr11270: result() } }), news: [item("House passes farm bill")] }]]);
+  const s = run([["14:11:00", { house: ordered(), news: [item("House passes Farm Act")] }],
+    ["18:01:00", { house: house({ results: { hr11270: result() } }), news: [item("House passes Farm Act")] }]]);
   const live = liveFile(s, BILLS, at("18:01:00"));
   assert.deepEqual(live.reports, []);
   assert.deepEqual(live.results, [{ bill: "hr11270", ...result() }]);
 });
 
 test("a report with nothing official after 3 hours is removed for good", () => {
-  const s = run([["14:11:00", { house: ordered(), news: [item("House passes farm bill")] }],
-    ["17:12:00", { house: ordered(), news: [item("House passes farm bill")] }],
-    ["17:13:00", { house: ordered(), news: [item("House passes farm bill")] }]]);
+  const s = run([["14:11:00", { house: ordered(), news: [item("House passes Farm Act")] }],
+    ["17:12:00", { house: ordered(), news: [item("House passes Farm Act")] }],
+    ["17:13:00", { house: ordered(), news: [item("House passes Farm Act")] }]]);
   assert.deepEqual(liveFile(s, BILLS, at("17:13:00")).reports, []);
 });
 
@@ -88,7 +88,7 @@ test("the file's time moves only when its content does, and always forward", () 
 
 test("a bill that fell short can be reported on again when it is voted on again", () => {
   const failed = { hr11270: result({ passed: false, final: false, at: "2026-12-16T13:00:00-05:00" }) };
-  const s = run([["14:11:00", { house: ordered({ results: failed }), news: [item("House passes farm bill")] }]]);
+  const s = run([["14:11:00", { house: ordered({ results: failed }), news: [item("House passes Farm Act")] }]]);
   assert.equal(liveFile(s, BILLS, at("14:11:00")).reports.length, 1);
 });
 

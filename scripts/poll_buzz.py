@@ -1,44 +1,46 @@
 #!/usr/bin/env python3
 """Refresh data/buzz.js: how much news coverage each tracked bill got in the past 7 days.
 
-Reads the RSS/Atom feeds listed in data/feeds.json (about ten news sites, including the AP and Reuters wires).
-Each run downloads every feed once, matches the headlines against the bills on the page (data/bills.js) and in data/watchlist.json, and adds the
-matches to data/headlines.json, a rolling 7-day library. A bill's buzz is how many distinct headlines it has there.
-  1. Keyword match: a headline only counts if it contains the bill's short title, an alias from the watchlist
-     ("aliases": ["Epstein files bill"]), or its bill number. Numbers below 100 (like "H.R. 1") are too ambiguous
-     and never count on their own.
+Reads the RSS/Atom feeds listed in data/feeds.json (news sites, including the AP and Reuters wires). Each run
+downloads every feed once, matches the headlines against every bill in Congress (the list on the bill-index branch,
+scripts/update_index.py), and adds the matches to data/headlines.json, a rolling 7-day library. A bill's buzz is how
+many distinct headlines it has there.
+  1. Keyword match: a headline only counts if it contains the bill's short title as whole words, or its bill number.
+     A title that more than two bills share (more than a bill and its companion) counts for none of them. Numbers
+     below 100 (like "H.R. 1") are too ambiguous and never count on their own.
   2. De-duplicate: the same headline for the same bill counts once, whichever outlet carried it
      (Google News style " - Reuters" endings are stripped first).
-Feeds only show recent items, so a bill added to the watchlist builds up its count from that day.
+Feeds only show recent items, so a count builds up from the day a headline is first seen.
 
-Writes data/buzz.js (window.BUZZ = {...}) with a count per bill id. Both data files are rewritten only when they change.
+Writes data/buzz.js (window.BUZZ = {...}) with a count per bill id that has any. Both data files are rewritten only when they change.
 One request per feed, 2 seconds apart. A feed that fails is skipped and named in the log; the run exits with an error
 (so GitHub shows it as failed) only if no feed could be read.
 
 Usage:
   python3 scripts/poll_buzz.py                 # live
-  python3 scripts/poll_buzz.py --offline DIR   # read DIR/<feed name, lower-case, underscores>.xml instead of the web
+  python3 scripts/poll_buzz.py --offline DIR   # read DIR/index.json and DIR/<feed name, underscores>.xml
 """
 import email.utils
 import http.client
 import json
 import re
+import subprocess
 import sys
 import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from update_bills import TYPES, followed, sitting  # noqa: E402
-from poll_live import label_re  # noqa: E402
+import update_index  # noqa: E402
+from update_bills import TYPES, current_congress, entry_id, list_rows  # noqa: E402
 from datafiles import mirror_json, read_js  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-WATCHLIST = ROOT / "data" / "watchlist.json"
 FEEDS = ROOT / "data" / "feeds.json"
 LIBRARY = ROOT / "data" / "headlines.json"
 OUT = ROOT / "data" / "buzz.js"
@@ -49,7 +51,8 @@ PAUSE = 2  # seconds between feed requests
 WINDOW = "7d"
 FEED_NAMESPACES = ("", "http://www.w3.org/2005/Atom", "http://purl.org/rss/1.0/")  # RSS 2.0, Atom, RSS 1.0
 FEED_DAYS = 7  # headlines older than this are ignored and dropped from the library
-MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title or alias match
+MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title match
+SHARED_MAX = 2  # bills that may share a title and still count: a bill and its companion
 
 
 def today_eastern():
@@ -61,22 +64,13 @@ class FeedError(Exception):
     """One feed could not be read. The others carry on."""
 
 
-def bill_id(b):
-    return "%s%d" % (b["type"], b["number"])
-
-
 def short_title(title):
     """'Save Our Sequoias Act of 2026' -> 'Save Our Sequoias Act'."""
     return re.sub(r"\s+of\s+(?:fiscal year\s+)?\d{4}$", "", title or "", flags=re.I).strip()
 
 
-def names(b):
-    """Phrases that identify the bill in a headline (not the number)."""
-    out = []
-    for n in [short_title(b.get("title"))] + list(b.get("aliases", [])):
-        if n and len(n) >= 8 and n.lower() not in [o.lower() for o in out]:
-            out.append(n)
-    return out
+def words(text):
+    return tuple(re.findall(r"\w+", text.lower()))
 
 
 def norm(title):
@@ -130,21 +124,38 @@ def parse_feed(xml, today):
     return items
 
 
-def label(b):
-    return "%s %d" % (TYPES[b["type"]][0], b["number"])
+# "H.R. 11270", never the "S. 100" inside "U.S. 100"
+LABELS = {label: btype for btype, (label, _slug, _chamber) in TYPES.items()}
+NUMBERED = re.compile(r"(?<![\w.])(%s) (\d+)(?!\d)" % "|".join(map(re.escape, sorted(LABELS, key=len, reverse=True))))
 
 
-def matches(headline, b, lowered=None, number_re=None):
-    """lowered and number_re: the bill's lower-cased names and bill-number pattern, already built (see build_matchers)."""
-    h = headline.lower()
-    if any(n in h for n in (lowered if lowered is not None else [n.lower() for n in names(b)])):
-        return True
-    return b["number"] >= MIN_NUMBER and bool((number_re or label_re(label(b))).search(headline))
+class Matcher:
+    """Finds the bills a headline names among all of them, built once: a headline is looked up, not compared with each bill."""
 
+    def __init__(self, bills):
+        titles = {}
+        self.numbers = {}
+        for b in bills:
+            bid = entry_id(b)
+            if b["number"] >= MIN_NUMBER:
+                self.numbers[(b["type"], b["number"])] = bid
+            name = words(short_title(b.get("title")))
+            if len(name) > 1 and len(" ".join(name)) >= 8:
+                titles.setdefault(name, set()).add(bid)
+        self.starting = {}  # first word -> [(the title's words, ids)]
+        for name, ids in titles.items():
+            if len(ids) <= SHARED_MAX:
+                self.starting.setdefault(name[0], []).append((name, ids))
 
-def build_matchers(bills):
-    """(bill, lower-cased names, bill-number pattern) for each bill, built once so matching a headline does no setup work."""
-    return [(b, [n.lower() for n in names(b)], label_re(label(b)) if b["number"] >= MIN_NUMBER else None) for b in bills]
+    def match(self, headline):
+        found = {self.numbers.get((LABELS[label], int(number))) for label, number in NUMBERED.findall(headline)}
+        found.discard(None)
+        said = words(headline)
+        for i, word in enumerate(said):
+            for name, ids in self.starting.get(word, ()):
+                if said[i:i + len(name)] == name:
+                    found |= ids
+        return found
 
 
 def read_buzz():
@@ -152,22 +163,14 @@ def read_buzz():
     return read_js(OUT, PREFIX) or {}
 
 
-def hits_from(items, feed_name, bills, matchers=None):
-    """Library entries for the items that match a bill: {"bill", "title", "source", "date"}. One item can match several bills.
-
-    matchers: build_matchers(bills), when the caller has it already (main builds it once for all feeds)."""
-    matchers = matchers or build_matchers(bills)
-    hits = []
-    for it in items:
-        for b, lowered, number_re in matchers:
-            if matches(it["title"], b, lowered, number_re):
-                hits.append({"bill": bill_id(b), "title": it["title"], "source": it["source"] or feed_name, "date": it["date"]})
-    return hits
+def hits_from(items, feed_name, matcher):
+    """Library entries for the items that name a bill: {"bill", "title", "source", "date"}. One item can name several."""
+    return [{"bill": bid, "title": it["title"], "source": it["source"] or feed_name, "date": it["date"]}
+            for it in items for bid in sorted(matcher.match(it["title"]))]
 
 
-def update_library(library, hits, bills, today):
-    """The library plus the new hits, minus duplicates (same bill and headline), old hits and hits for bills no longer tracked."""
-    ids = {bill_id(b) for b in bills}
+def update_library(library, hits, ids, today):
+    """The library plus the new hits, minus duplicates (same bill and headline), old hits and hits for bills not listed."""
     cutoff = (today - timedelta(days=FEED_DAYS)).isoformat()
     seen, out = set(), []
     for h in list(library) + list(hits):
@@ -178,12 +181,16 @@ def update_library(library, hits, bills, today):
     return sorted(out, key=lambda h: (h["date"], h["bill"], h["title"]), reverse=True)
 
 
-def counts_from(library, bills):
-    counts = {bill_id(b): 0 for b in bills}
-    for h in library:
-        if h["bill"] in counts:
-            counts[h["bill"]] += 1
-    return counts
+def counts_from(library):
+    return dict(Counter(h["bill"] for h in library))
+
+
+def every_bill(offline, today):
+    """Every bill of the sitting Congress, or None before there is a list. A bill whose Congress ended collects nothing."""
+    listed = json.loads((Path(offline) / "index.json").read_text()) if offline else update_index.read_published("origin")
+    if listed is None:
+        return None
+    return list_rows(listed) if listed["congress"] == current_congress(today) else []
 
 
 def fetch_feed(feed, offline):
@@ -222,10 +229,17 @@ def run(argv):
     except (OSError, ValueError, KeyError) as e:
         print("Cannot read the feeds list %s: %s" % (FEEDS, e))
         return 1
-    bills = followed(json.loads(WATCHLIST.read_text())["bills"])
     today = today_eastern()
+    try:
+        bills = every_bill(offline, today)
+    except (subprocess.CalledProcessError, OSError, ValueError) as e:
+        print("Cannot read the list of bills (%s), no changes made." % type(e).__name__)
+        return 1
+    if bills is None:
+        print("No list of bills yet, no changes made.")
+        return 0
     library = read_library()
-    matchers = build_matchers(sitting(bills, today))  # a bill whose Congress ended collects no new headlines
+    matcher = Matcher(bills)
     new_hits, readable = [], 0
     for i, feed in enumerate(feeds):
         if i and not offline:
@@ -235,17 +249,17 @@ def run(argv):
         except (FeedError, ValueError) as e:
             print("%s: FAILED (%s)" % (feed["name"], e))
             continue
-        hits = hits_from(items, feed["name"], bills, matchers)
+        hits = hits_from(items, feed["name"], matcher)
         new_hits += hits
         readable += 1
         print("%s: ok, %d item(s), %d match(es)" % (feed["name"], len(items), len(hits)))
     if not readable:
         print("No feed could be read, no changes made.")
         return 1  # a run that learned nothing shows red in GitHub instead of passing quietly
-    updated = update_library(library, new_hits, bills, today)
+    updated = update_library(library, new_hits, {entry_id(b) for b in bills}, today)
     if updated != library:
         LIBRARY.write_text(json.dumps({"hits": updated}, indent=1, sort_keys=True) + "\n")
-    data = {"window": WINDOW, "counts": counts_from(updated, bills)}
+    data = {"window": WINDOW, "counts": counts_from(updated)}
     old = read_buzz()
     old.pop("checkedAt", None)
     if old == data:

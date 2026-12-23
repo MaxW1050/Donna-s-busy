@@ -35,10 +35,9 @@ class CardTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        self.watchlist, self.home, self.twins = root / "watchlist.json", root / "bills.js", root / "twins.json"
-        self.watchlist.write_text(json.dumps({"bills": []}))
+        self.home, self.twins = root / "bills.js", root / "twins.json"
         self.listed, self.cards, self.built, self.published = index(), None, [], 0
-        for patch in (mock.patch.object(ub, "WATCHLIST", self.watchlist), mock.patch.object(ub, "OUT", self.home),
+        for patch in (mock.patch.object(ub, "OUT", self.home),
                       mock.patch.object(ub, "TWINS", self.twins),
                       mock.patch.object(ub, "build_bill", self.build_bill),
                       mock.patch.object(ub, "find_twin", lambda *a, **k: None),
@@ -101,12 +100,6 @@ class CardTests(unittest.TestCase):
         self.listed["bills"][1][3] = ago(31)
         self.run_once()
         self.assertEqual(self.shown(), ["hr1"])
-
-    def test_hand_corrections_apply(self):
-        self.listed = index(row("hr", 1, 2))
-        self.watchlist.write_text(json.dumps({"bills": [{"congress": 119, "type": "hr", "number": 1, "title": "Mine"}]}))
-        self.run_once()
-        self.assertEqual(self.cards["bills"][0]["title"], "Mine")
 
     def test_text_comparisons_already_made_for_the_home_page_are_reused(self):
         self.twins.write_text(json.dumps({"pairs": {"hr1|s2": {"sim": 1.0}}, "done": ["hr1"]}))

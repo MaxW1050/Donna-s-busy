@@ -267,7 +267,7 @@
     /* The popup over the station a bill waits on shows on the bill's own line and on its partner's line, but not on a
        superseded line, and not over the President station of a joined partner line, where the joining line rises. */
     const withPop = !isGone && (!joined || step < N - 1);
-    const stopped = b.vetoed || b.rejected;  // vetoed, or voted down in a chamber (the watchlist's "rejected": true)
+    const stopped = b.vetoed || b.rejected;  // vetoed, or voted down for good in a chamber
     /* How it ended: green once signed into law (or the veto was overridden), red only when nothing can change any more
        (voted down, or a veto that stands). A veto Congress can still override is not final: the whole line and the ring are orange. */
     const dead = b.rejected || b.vetoFinal;

@@ -5,36 +5,55 @@ import io
 import json
 import sys
 import tempfile
+import time
 import unittest
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 import poll_buzz as pb  # noqa: E402
+import update_index as ui  # noqa: E402
 import update_bills as ub  # noqa: E402  (its OUT is the data/bills.js that pb.read_stages reads)
 
 BILL = {"congress": 119, "type": "s", "number": 4103, "title": "Save Our Sequoias Act"}
 ARTICLES = json.loads((HERE / "fixtures" / "buzz" / "gdelt_sequoias.json").read_text())["articles"]
 
 
+def found(headline, *bills):
+    return sorted(pb.Matcher(list(bills)).match(headline))
+
+
+def bill(btype, number, title):
+    return {"type": btype, "number": number, "title": title}
+
+
 class BuzzTests(unittest.TestCase):
     def test_counts_title_and_number_dedupes_and_drops_noise(self):
-        bill = dict(BILL, type="hr")
+        hr = dict(BILL, type="hr")
         # 2 syndicated copies count once, "H.R. 4103" counts, the unrelated hikers headline and H.R. 41030 do not
         day = pb.date(2026, 12, 20)
         items = [{"title": a["title"], "source": None, "date": day.isoformat()} for a in ARTICLES]
-        library = pb.update_library([], pb.hits_from(items, "Wire", [bill]), [bill], day)
-        self.assertEqual(pb.counts_from(library, [bill])[pb.bill_id(bill)], 2)
+        library = pb.update_library([], pb.hits_from(items, "Wire", pb.Matcher([hr])), {"hr4103"}, day)
+        self.assertEqual(pb.counts_from(library), {"hr4103": 2})
 
     def test_low_numbers_need_a_name(self):
-        b = {"type": "hr", "number": 1, "title": "One Big Beautiful Bill Act"}
-        self.assertFalse(pb.matches("H.R. 1 vote today", b))
-        self.assertTrue(pb.matches("One Big Beautiful Bill Act passes", b))
+        b = bill("hr", 1, "One Big Beautiful Bill Act")
+        self.assertEqual(found("H.R. 1 vote today", b), [])
+        self.assertEqual(found("One Big Beautiful Bill Act passes", b), ["hr1"])
 
-    def test_alias_matches(self):
-        b = {"type": "hr", "number": 4405, "title": "Epstein Files Transparency Act", "aliases": ["Epstein bill"]}
-        self.assertTrue(pb.matches("House votes on the Epstein bill", b))
+    def test_the_official_title_without_its_year(self):
+        b = bill("hr", 11270, "Farm, Food, and National Security Act of 2026")
+        self.assertEqual(found("Trump signs the Farm, Food and National Security Act", b), ["hr11270"])
+
+    def test_a_title_is_matched_as_whole_words(self):
+        self.assertEqual(found("Unsafe actors in the news", bill("s", 5, "SAFE Act")), [])
+
+    def test_a_title_many_bills_share_counts_for_none_of_them(self):
+        same = [bill("hr", n, "Protecting Children Act") for n in (100, 200, 300)]
+        self.assertEqual(found("Senate debates the Protecting Children Act", *same), [])
+        self.assertEqual(found("Senate debates the Protecting Children Act", *same[:2]), ["hr100", "hr200"])  # companions
 
     def test_short_title(self):
         self.assertEqual(pb.short_title("Farm, Food, and National Security Act of 2026"), "Farm, Food, and National Security Act")
@@ -84,7 +103,7 @@ class ParseFeedTests(unittest.TestCase):
         self.assertEqual(pb.norm("Senate Passes Farm Bill!"), "senatepassesfarmbill")
 
 
-SEQ = {"congress": 119, "type": "hr", "number": 4103, "title": "Save Our Sequoias Act of 2026", "aliases": ["Sequoia Bill"]}
+SEQ = {"congress": 119, "type": "hr", "number": 4103, "title": "Save Our Sequoias Act of 2026"}
 FARM = {"congress": 119, "type": "s", "number": 777, "title": "Bipartisan Farm Act of 2026"}
 ONE = {"congress": 119, "type": "hr", "number": 1, "title": "One Big Beautiful Bill Act"}
 TODAY = date(2026, 12, 19)
@@ -95,21 +114,21 @@ def item(title, source=None, day="2026-12-18"):
 
 
 class HitsTests(unittest.TestCase):
-    def test_title_alias_and_number_match(self):
-        items = [item("Senate passes Save Our Sequoias Act"), item("Fans love the Sequoia Bill"), item("H.R. 4103 explained"), item("Unrelated story")]
-        hits = pb.hits_from(items, "Roll Call", [SEQ])
-        self.assertEqual([h["title"] for h in hits], ["Senate passes Save Our Sequoias Act", "Fans love the Sequoia Bill", "H.R. 4103 explained"])
+    def test_title_and_number_match(self):
+        items = [item("Senate passes Save Our Sequoias Act"), item("H.R. 4103 explained"), item("U.S. 4103 road closed"), item("Unrelated story")]
+        hits = pb.hits_from(items, "Roll Call", pb.Matcher([SEQ]))
+        self.assertEqual([h["title"] for h in hits], ["Senate passes Save Our Sequoias Act", "H.R. 4103 explained"])
         self.assertEqual(hits[0], {"bill": "hr4103", "title": "Senate passes Save Our Sequoias Act", "source": "Roll Call", "date": "2026-12-18"})
 
     def test_low_number_alone_does_not_match(self):
-        self.assertEqual(pb.hits_from([item("H.R. 1 vote today")], "Roll Call", [ONE]), [])
+        self.assertEqual(pb.hits_from([item("H.R. 1 vote today")], "Roll Call", pb.Matcher([ONE])), [])
 
     def test_item_source_overrides_feed_name(self):
-        hits = pb.hits_from([item("Senate passes Save Our Sequoias Act", source="Reuters")], "Google News", [SEQ])
+        hits = pb.hits_from([item("Senate passes Save Our Sequoias Act", source="Reuters")], "Google News", pb.Matcher([SEQ]))
         self.assertEqual(hits[0]["source"], "Reuters")
 
     def test_one_item_can_hit_two_bills(self):
-        hits = pb.hits_from([item("Save Our Sequoias Act and Bipartisan Farm Act head to the floor")], "The Hill", [SEQ, FARM])
+        hits = pb.hits_from([item("Save Our Sequoias Act and Bipartisan Farm Act head to the floor")], "The Hill", pb.Matcher([SEQ, FARM]))
         self.assertEqual(sorted(h["bill"] for h in hits), ["hr4103", "s777"])
 
 
@@ -119,30 +138,29 @@ def hit(bill, title, source="Roll Call", day="2026-12-18"):
 
 class LibraryTests(unittest.TestCase):
     def test_adds_new_hits(self):
-        lib = pb.update_library([], [hit("hr4103", "Story A")], [SEQ], TODAY)
+        lib = pb.update_library([], [hit("hr4103", "Story A")], {"hr4103"}, TODAY)
         self.assertEqual(lib, [hit("hr4103", "Story A")])
 
     def test_same_title_from_two_sources_counts_once(self):
-        lib = pb.update_library([hit("hr4103", "Senate passes it!")], [hit("hr4103", "senate passes it", source="Reuters")], [SEQ], TODAY)
+        lib = pb.update_library([hit("hr4103", "Senate passes it!")], [hit("hr4103", "senate passes it", source="Reuters")], {"hr4103"}, TODAY)
         self.assertEqual(len(lib), 1)
         self.assertEqual(lib[0]["source"], "Roll Call")  # the first one stays
 
     def test_same_title_for_two_bills_is_two_hits(self):
-        lib = pb.update_library([], [hit("hr4103", "Both bills"), hit("s777", "Both bills")], [SEQ, FARM], TODAY)
+        lib = pb.update_library([], [hit("hr4103", "Both bills"), hit("s777", "Both bills")], {"hr4103", "s777"}, TODAY)
         self.assertEqual(len(lib), 2)
 
     def test_drops_hits_older_than_seven_days(self):
         old = hit("hr4103", "Eight days", day="2026-12-11")
         edge = hit("hr4103", "Seven days", day="2026-12-12")
-        self.assertEqual(pb.update_library([old, edge], [], [SEQ], TODAY), [edge])
+        self.assertEqual(pb.update_library([old, edge], [], {"hr4103"}, TODAY), [edge])
 
-    def test_drops_hits_for_bills_not_on_watchlist(self):
-        lib = pb.update_library([hit("hr999", "Gone bill"), hit("hr4103", "Kept")], [], [SEQ], TODAY)
+    def test_drops_hits_for_bills_not_listed(self):
+        lib = pb.update_library([hit("hr999", "Gone bill"), hit("hr4103", "Kept")], [], {"hr4103"}, TODAY)
         self.assertEqual([h["bill"] for h in lib], ["hr4103"])
 
-    def test_counts_from_zero_for_quiet_bills(self):
-        lib = [hit("hr4103", "A"), hit("hr4103", "B")]
-        self.assertEqual(pb.counts_from(lib, [SEQ, FARM]), {"hr4103": 2, "s777": 0})
+    def test_only_bills_with_headlines_are_counted(self):
+        self.assertEqual(pb.counts_from([hit("hr4103", "A"), hit("hr4103", "B")]), {"hr4103": 2})
 
 
 def rss(*titles, source=None, when=None):
@@ -153,23 +171,31 @@ def rss(*titles, source=None, when=None):
     return ("<rss><channel>%s</channel></rss>" % body).encode()
 
 
+def write_list(folder, *bills):
+    """The list of every bill, as scripts/update_index.py publishes it."""
+    (folder / "index.json").write_text(json.dumps({"congress": 119, "fields": ui.FIELDS, "bills": [
+        [b["type"], b["number"], b["title"], "2026-12-18", "text", "committee"] for b in bills]}))
+
+
 class MainTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
-        self.saved = (pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS, pb.time.sleep)
-        self.addCleanup(setattr, ub, "OUT", ub.OUT)
-        ub.OUT = self.tmp / "bills.js"  # no page bills: only the watchlist
-        pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS = (self.tmp / n for n in ("watchlist.json", "buzz.js", "headlines.json", "feeds.json"))
-        pb.WATCHLIST.write_text(json.dumps({"bills": [SEQ, FARM]}))
+        self.saved = (pb.OUT, pb.LIBRARY, pb.FEEDS, pb.time.sleep, pb.today_eastern)
+        pb.today_eastern = lambda: datetime.now(timezone.utc).date()
+        pb.OUT, pb.LIBRARY, pb.FEEDS = (self.tmp / n for n in ("buzz.js", "headlines.json", "feeds.json"))
         pb.FEEDS.write_text(json.dumps({"feeds": [{"name": "Roll Call", "url": "https://a.example/rss"},
                                                   {"name": "Reuters", "url": "https://b.example/rss"},
                                                   {"name": "The Hill", "url": "https://c.example/rss"}]}))
         self.feeds = self.tmp / "xml"
         self.feeds.mkdir()
+        write_list(self.feeds, SEQ, FARM)
+        patch = mock.patch.object(pb, "current_congress", lambda day: 119)
+        patch.start()
+        self.addCleanup(patch.stop)
         pb.time.sleep = lambda s: None
 
     def tearDown(self):
-        pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS, pb.time.sleep = self.saved
+        pb.OUT, pb.LIBRARY, pb.FEEDS, pb.time.sleep, pb.today_eastern = self.saved
 
     def put(self, name, data):
         (self.feeds / (name + ".xml")).write_bytes(data)
@@ -184,7 +210,7 @@ class MainTests(unittest.TestCase):
         return json.loads(pb.OUT.read_text()[len(pb.PREFIX):].rsplit(";", 1)[0])["counts"]
 
     def test_counts_written_from_feeds(self):
-        self.put("roll_call", rss("Senate passes Save Our Sequoias Act", "Fans love the Sequoia Bill"))
+        self.put("roll_call", rss("Senate passes Save Our Sequoias Act", "H.R. 4103 explained"))
         self.put("the_hill", rss("Bipartisan Farm Act stalls"))
         self.put("reuters", rss("Nothing relevant here"))
         code, log = self.run_main()
@@ -198,7 +224,7 @@ class MainTests(unittest.TestCase):
         code, log = self.run_main()
         self.assertEqual(code, 0)
         self.assertIn("Reuters: FAILED", log)
-        self.assertEqual(self.counts(), {"hr4103": 1, "s777": 0})
+        self.assertEqual(self.counts(), {"hr4103": 1})
 
     def test_all_feeds_missing_exit_1_and_nothing_written(self):
         code, log = self.run_main()
@@ -211,7 +237,7 @@ class MainTests(unittest.TestCase):
         self.run_main()
         self.put("roll_call", rss("Save Our Sequoias Act hearing set"))
         self.run_main()
-        self.assertEqual(self.counts(), {"hr4103": 2, "s777": 0})
+        self.assertEqual(self.counts(), {"hr4103": 2})
         before = (pb.OUT.read_text(), pb.LIBRARY.read_text())
         code, log = self.run_main()
         self.assertEqual(code, 0)
@@ -276,30 +302,13 @@ class FixPassTests(unittest.TestCase):
 
 
 class EfficiencyTests(unittest.TestCase):
-    def test_bill_number_pattern_is_built_once_per_bill_not_per_headline(self):
-        calls = []
-        real = pb.label_re
-        pb.label_re = lambda label: calls.append(label) or real(label)
-        self.addCleanup(setattr, pb, "label_re", real)
-        items = [item("Unrelated story number %d" % n) for n in range(50)]
-        pb.hits_from(items, "Roll Call", [SEQ, FARM])
-        self.assertLessEqual(len(calls), 2)
+    def test_a_headline_is_looked_up_not_compared_with_every_bill(self):
+        matcher = pb.Matcher([{"type": "hr", "number": 1000 + n, "title": "Act number %d of many" % n} for n in range(20000)])
+        began = time.perf_counter()
+        for n in range(2000):
+            matcher.match("Senate passes an unrelated story about number %d and H.R. 1005" % n)
+        self.assertLess(time.perf_counter() - began, 1.0)
 
-    def test_matchers_are_built_once_per_run_not_once_per_feed(self):
-        tmp = Path(tempfile.mkdtemp())
-        saved = (pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS, pb.time.sleep, pb.build_matchers)
-        self.addCleanup(setattr, ub, "OUT", ub.OUT)
-        ub.OUT = tmp / "bills.js"
-        self.addCleanup(lambda: (setattr(pb, "WATCHLIST", saved[0]), setattr(pb, "OUT", saved[1]), setattr(pb, "LIBRARY", saved[2]),
-                                 setattr(pb, "FEEDS", saved[3]), setattr(pb.time, "sleep", saved[4]), setattr(pb, "build_matchers", saved[5])))
-        pb.WATCHLIST, pb.OUT, pb.LIBRARY, pb.FEEDS = (tmp / n for n in ("w.json", "buzz.js", "h.json", "f.json"))
-        pb.WATCHLIST.write_text(json.dumps({"bills": [SEQ, FARM]}))
-        pb.FEEDS.write_text(json.dumps({"feeds": [{"name": n, "url": "https://x.example"} for n in ("A", "B", "C")]}))
-        for n in ("a", "b", "c"):
-            (tmp / (n + ".xml")).write_bytes(rss("Senate passes Save Our Sequoias Act %s" % n))
-        pb.time.sleep = lambda s: None
-        built = []
-        pb.build_matchers = lambda bills: built.append(1) or saved[5](bills)
-        with contextlib.redirect_stdout(io.StringIO()):
-            pb.main(["--offline", str(tmp)])
-        self.assertEqual(len(built), 1)
+
+if __name__ == "__main__":
+    unittest.main()

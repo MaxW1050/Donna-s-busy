@@ -95,9 +95,8 @@ def github_token():
 
 def main(argv):
     now = datetime.now(poll_live.EASTERN_TZ)
-    watch = json.loads((ROOT / "data" / "watchlist.json").read_text())["bills"]
     feeds = json.loads((ROOT / "data" / "feeds.json").read_text())["feeds"]
-    sent = collect(now, feeds, poll_live.tracked(sitting(followed(watch), now.date())))
+    sent = collect(now, feeds, poll_live.tracked(sitting(followed(), now.date())))
     print("Read %d wire headlines; Senate %s." % (len(sent["wires"]), "read" if "senate" in sent else "not read"))
     if "--print" in argv:
         print(json.dumps(sent.get("senate"), indent=1))

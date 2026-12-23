@@ -77,11 +77,6 @@ class FindTwinTests(unittest.TestCase):
         self.assertIsNone(twin)
         self.assertEqual(urls, [])  # H.R. 80 is from another Congress, H.R. 91 has another title, H.R. 90 has no text
 
-    def test_watchlist_override_wins(self):
-        with mock.patch.object(ub, "fetch", side_effect=AssertionError("no requests")):
-            twin = ub.find_twin({**S4631, "companion": "hr5578"}, fresh(), TODAY, [5])
-        self.assertEqual(twin, {"type": "hr", "number": 5578, "how": "watchlist"})
-
     def test_cached_scores_make_no_text_requests(self):
         urls, patched = recording_fetch_text()
         with patched:
