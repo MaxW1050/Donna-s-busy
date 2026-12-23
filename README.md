@@ -13,7 +13,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 - **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
 - **Media buzz.** Bills are sorted by how many news headlines mention them this week.
 - **Companion bills.** When the House and Senate hold identical bills, the page shows both lines and makes clear only one can be signed.
-- **Search, filter and sort.** By bill number or title, by chamber, by buzz or progress.
+- **Search, filter and sort.** By bill number or title, by chamber, by buzz or progress. On the website, tap a count above the list (signed into law, cleared for the President, and so on) to see only those bills; tap it again, or the total, to see them all.
 - **Shareable links.** `#s4631` jumps to a bill, and `?chamber=senate` keeps a filtered view.
 - **An iPhone app** that shows the same bills. See [ios/README.md](ios/README.md).
 
