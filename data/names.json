@@ -137,9 +137,7 @@
    "title": "Dennis John Benigno Traumatic Brain Injury Program Reauthorization Act of 2026"
   },
   "hr152": {
-   "names": [
-    "disaster assistance act"
-   ],
+   "names": [],
    "stage": "second",
    "suggested": [
     "disaster assistance act"
@@ -676,11 +674,29 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service at 1300 East Northwest Highway in Palatine, Illinois, as the \"Bernie Bluestein Post Office Building\"."
   },
+  "hr5831": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 306 South Main Street in Waupaca, Wisconsin, as the \"Master Sergeant Melvin O. Handrich Post Office Building\"."
+  },
   "hr6006": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 401 North Elm Street in Tuskegee, Alabama, as the \"Tuskegee Airmen Memorial Post Office\"."
+  },
+  "hr6007": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To name the Department of Veterans Affairs community-based outpatient clinic in Newton, New Jersey, as the \"Anthony 'Tony' J. Gallopo VA Clinic\"."
+  },
+  "hr6020": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 14855 South Van Dyke Road in Plainfield, Illinois, as the \"Staff Sergeant Jose Due\u00f1ez Jr. Post Office Building\"."
   },
   "hr6099": {
    "names": [],
@@ -700,6 +716,24 @@
    ],
    "title": "Chip EQUIP Act"
   },
+  "hr6247": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 13355 North Lon Adams Road in Marana, Arizona, as the \"Mayor Ed Honea Memorial Post Office\"."
+  },
+  "hr6310": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 3570 Olney Laytonsville Road in Olney, Maryland, as the \"Edward L. Ramsey Olney Post Office Building\"."
+  },
+  "hr6317": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 12109 New Kent Highway in New Kent, Virginia, as the \"Patricia Paige Post Office\"."
+  },
   "hr6365": {
    "names": [
     "wintergreen bill"
@@ -709,6 +743,18 @@
     "wintergreen bill"
    ],
    "title": "Wintergreen Emergency Egress Act"
+  },
+  "hr6392": {
+   "names": [
+    "home school graduation act",
+    "home school graduation recognition act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "home school graduation act",
+    "home school graduation recognition act"
+   ],
+   "title": "Home School Graduation Recognition Act"
   },
   "hr6470": {
    "names": [
@@ -736,11 +782,29 @@
    ],
    "title": "America the Beautiful Act"
   },
+  "hr6808": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 417 West 7th Street in Columbia, Tennessee, as the \"Pharmacist\u2019s Mate First Class John Harlan Willis Post Office Building\"."
+  },
+  "hr6869": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To amend the Aamodt Litigation Settlement Act to modify a provision relating to the extension of certain dates for the completion of the Regional Water System, and for other purposes."
+  },
   "hr6963": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "To designate the community-based outpatient clinic of the Department of Veterans Affairs in Lafayette, Louisiana, as the \"Rodney C. Hamilton Sr. VA Clinic\"."
+  },
+  "hr6995": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 825 Highway 198 in Beaumont, Mississippi, as the \"Jeremy Malone Post Office\"."
   },
   "hr7031": {
    "names": [],
@@ -792,6 +856,44 @@
    ],
    "title": "ROTOR Act"
   },
+  "hr7618": {
+   "names": [
+    "battlefield preservation act",
+    "battlefield protection act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "battlefield preservation act",
+    "battlefield protection act"
+   ],
+   "title": "American Battlefield Protection Program Amendments Act of 2026"
+  },
+  "hr7809": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 201 East Grant Avenue in Georgetown, Ohio, as the \"Ulysses S. Grant Post Office Building\"."
+  },
+  "hr7934": {
+   "names": [
+    "settlement database act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "settlement database act"
+   ],
+   "title": "Settlement Agreement Information Database Act of 2026"
+  },
+  "hr7954": {
+   "names": [
+    "buffalo management act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "buffalo management act"
+   ],
+   "title": "Don Young Doug LaMalfa Indian Buffalo Management Act"
+  },
   "hr8195": {
    "names": [
     "cormorant management act"
@@ -821,9 +923,7 @@
    "title": "To designate the facility of the United States Postal Service located at 16 Rev Dr Martin Luther King Jr Drive in Willingboro, New Jersey, as the \"James A. Cotten Post Office\"."
   },
   "hr8409": {
-   "names": [
-    "disaster assistance bill"
-   ],
+   "names": [],
    "stage": "second",
    "suggested": [
     "disaster assistance bill"
@@ -836,6 +936,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 3255 Northwest 94th Avenue in Coral Springs, Florida, as the \"Nancy Metayer Post Office Building\"."
   },
+  "hr8463": {
+   "names": [
+    "do not pay act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "do not pay act"
+   ],
+   "title": "Pre-Payment Fraud Prevention and Treasury Data Access Act"
+  },
   "hr8481": {
    "names": [
     "no contact order act",
@@ -847,6 +957,16 @@
     "kayleigh s law act"
    ],
    "title": "Kayleigh\u2019s Law Act of 2026"
+  },
+  "hr8658": {
+   "names": [
+    "indian health parity act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "indian health parity act"
+   ],
+   "title": "Indian Health Service Emergency Claims Parity Act"
   },
   "hr8730": {
    "names": [
@@ -914,6 +1034,16 @@
    "suggested": [],
    "title": "Major Richard Star Take Care of America\u2019s Veterans Act"
   },
+  "hr9327": {
+   "names": [
+    "support canine act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "support canine act"
+   ],
+   "title": "PEARL Act"
+  },
   "hr9342": {
    "names": [
     "gpo modernization act"
@@ -923,6 +1053,22 @@
     "gpo modernization act"
    ],
    "title": "GPO Modernization Act of 2026"
+  },
+  "hr9416": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Ocmulgee Mounds National Park Redesignation Act"
+  },
+  "hr9489": {
+   "names": [
+    "military survivors act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "military survivors act"
+   ],
+   "title": "GRACE for Military Survivors Act"
   },
   "hr9570": {
    "names": [],
@@ -956,11 +1102,57 @@
    ],
    "title": "South Dakota Water Feasibility Studies Act"
   },
+  "s1051": {
+   "names": [
+    "black wall street act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "black wall street act"
+   ],
+   "title": "Historic Greenwood District\u2014Black Wall Street National Monument Establishment Act"
+  },
   "s1052": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A bill to amend the John D. Dingell, Jr. Conservation, Management, and Recreation Act to reauthorize the National Volcano Early Warning and Monitoring System, and for other purposes."
+  },
+  "s1092": {
+   "names": [
+    "wipe act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "wipe act"
+   ],
+   "title": "WIPPES Act"
+  },
+  "s1112": {
+   "names": [
+    "big bend bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "big bend bill"
+   ],
+   "title": "Big Bend National Park Boundary Adjustment Act"
+  },
+  "s1135": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A bill to amend the National Trails System Act to direct the Secretary of Agriculture to conduct a study on the feasibility of designating the Bonneville Shoreline Trail."
+  },
+  "s1157": {
+   "names": [
+    "lung cancer research act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "lung cancer research act"
+   ],
+   "title": "Women and Lung Cancer Research and Preventive Services Act of 2025"
   },
   "s1262": {
    "names": [],
@@ -984,11 +1176,57 @@
    "suggested": [],
    "title": "A bill to extend the authority for modifications to the Second Division Memorial in the District of Columbia."
   },
+  "s1377": {
+   "names": [
+    "wild horse act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "wild horse act"
+   ],
+   "title": "Theodore Roosevelt National Park Wild Horses Protection Act"
+  },
+  "s1510": {
+   "names": [
+    "civil rights act",
+    "civil rights cold act",
+    "cold case bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "civil rights act",
+    "civil rights cold act",
+    "cold case bill"
+   ],
+   "title": "Civil Rights Cold Case Records Collection Reauthorization Act"
+  },
   "s1514": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "Quinault Indian Nation Land Transfer Act"
+  },
+  "s1744": {
+   "names": [
+    "taiwan defense bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "taiwan defense bill"
+   ],
+   "title": "PORCUPINE Act"
+  },
+  "s1759": {
+   "names": [
+    "supersonic act",
+    "supersonic aviation act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "supersonic act",
+    "supersonic aviation act"
+   ],
+   "title": "Supersonic Aviation Modernization Act"
   },
   "s1784": {
    "names": [
@@ -1032,6 +1270,16 @@
    ],
    "title": "Improving Mental Health Access for Students Act"
   },
+  "s1939": {
+   "names": [
+    "pet food bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "pet food bill"
+   ],
+   "title": "BARK Act of 2025"
+  },
   "s2019": {
    "names": [
     "traps act"
@@ -1041,6 +1289,26 @@
     "traps act"
    ],
    "title": "TRAPS Act"
+  },
+  "s2245": {
+   "names": [
+    "digital coast act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "digital coast act"
+   ],
+   "title": "A bill to amend the Digital Coast Act to improve the acquisition, integration, and accessibility of data of the Digital Coast program and to extend the program."
+  },
+  "s252": {
+   "names": [
+    "guidance act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "guidance act"
+   ],
+   "title": "GOOD Act"
   },
   "s2557": {
    "names": [],
@@ -1069,6 +1337,16 @@
    ],
    "title": "Katahdin Woods and Waters National Monument Access Act"
   },
+  "s289": {
+   "names": [
+    "poisoning protection act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "poisoning protection act"
+   ],
+   "title": "Youth Poisoning Protection Act"
+  },
   "s296": {
    "names": [
     "arkansas valley conduit act"
@@ -1088,6 +1366,22 @@
     "pool safety act"
    ],
    "title": "Virginia Graeme Baker Pool and Spa Safety Reauthorization Act"
+  },
+  "s380": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Rural Obstetrics Readiness Act"
+  },
+  "s388": {
+   "names": [
+    "resilient buildings act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "resilient buildings act"
+   ],
+   "title": "Promoting Resilient Buildings Act"
   },
   "s3923": {
    "names": [
@@ -1119,6 +1413,18 @@
    ],
    "title": "EMPOWER for Health Act"
   },
+  "s432": {
+   "names": [
+    "fort ontario bill",
+    "fort ontario holocaust bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "fort ontario bill",
+    "fort ontario holocaust bill"
+   ],
+   "title": "Fort Ontario Holocaust Refugee Shelter National Historical Park Establishment Act"
+  },
   "s4668": {
    "names": [
     "college sports act"
@@ -1134,6 +1440,16 @@
    "stage": "first",
    "suggested": [],
    "title": "TAAP Act"
+  },
+  "s494": {
+   "names": [
+    "epilepsy act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "epilepsy act"
+   ],
+   "title": "National Plan for Epilepsy Act"
   },
   "s5241": {
    "names": [],
@@ -1199,6 +1515,24 @@
    ],
    "title": "Veterinary Services to Improve Public Health in Rural Communities Act"
   },
+  "s645": {
+   "names": [
+    "north platte canteen act",
+    "north platte canteen congressional act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "north platte canteen act",
+    "north platte canteen congressional act"
+   ],
+   "title": "North Platte Canteen Congressional Gold Medal Act"
+  },
+  "s675": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Theodore Roosevelt Presidential Library Act"
+  },
   "s71": {
    "names": [
     "baby changing act"
@@ -1218,6 +1552,27 @@
     "american glove act"
    ],
    "title": "American Glove Act of 2026"
+  },
+  "s861": {
+   "names": [
+    "disaster assistance simplification act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "disaster assistance act",
+    "disaster assistance simplification act"
+   ],
+   "title": "Disaster Assistance Simplification Act"
+  },
+  "s921": {
+   "names": [
+    "fentanyl testing bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "fentanyl testing bill"
+   ],
+   "title": "Tyler\u2019s Law"
   },
   "sres1011": {
    "names": [],
