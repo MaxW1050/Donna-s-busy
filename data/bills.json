@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T12:48:20Z",
+ "generatedAt": "2026-12-23T13:51:45Z",
  "source": "Congress.gov API",
  "bills": [
   {
@@ -6460,6 +6460,96 @@
    ]
   },
   {
+   "id": "s282",
+   "congress": 119,
+   "number": "S. 282",
+   "origin": "senate",
+   "title": "Katahdin Woods and Waters National Monument Access Act",
+   "summary": "This bill permits the Department of the Interior to acquire specified land to expand the boundaries of the Katahdin Woods and Waters National Monument in Maine. Interior may not use eminent domain to acquire such land. Sponsored by Sen. Angus King (I-ME).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Angus King (I-ME), Jan 28, 2025.",
+    "committee": "Discharged from the Committee on Energy and Natural Resources, Jun 18, 2025.",
+    "first": "Senate agreed to the House amendment by unanimous consent, Dec 22, 2026.",
+    "second": "House passed the bill with an amendment by voice vote, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/282",
+   "events": [
+    {
+     "date": "2025-01-28",
+     "text": "Introduced in the Senate by Sen. Angus King (I-ME).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2025-06-18",
+     "text": "Discharged from the Committee on Energy and Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2025-06-18",
+     "text": "Senate passed the bill without amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Senate agreed to the House amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate agreed to the House amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "s",
+     "number": 282
+    },
+    [
+     "2026-12-22",
+     "Senate agreed to the House amendment to S. 282, under the order of 12/19/26, by Unanimous Consent."
+    ],
+    null
+   ]
+  },
+  {
    "id": "hr1829",
    "congress": 119,
    "number": "H.R. 1829",
@@ -7439,87 +7529,6 @@
      "congress": 119,
      "type": "s",
      "number": 277
-    },
-    [
-     "2026-12-21",
-     "Motion to reconsider laid on the table Agreed to without objection."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "s282",
-   "congress": 119,
-   "number": "S. 282",
-   "origin": "senate",
-   "title": "Katahdin Woods and Waters National Monument Access Act",
-   "summary": "This bill permits the Department of the Interior to acquire specified land to expand the boundaries of the Katahdin Woods and Waters National Monument in Maine. Interior may not use eminent domain to acquire such land. Sponsored by Sen. Angus King (I-ME).",
-   "stage": "second",
-   "updated": "2026-12-21",
-   "next": "The two chambers must now agree on identical text.",
-   "tips": {
-    "introduced": "Introduced in the Senate by Sen. Angus King (I-ME), Jan 28, 2025.",
-    "committee": "Discharged from the Committee on Energy and Natural Resources, Jun 18, 2025.",
-    "first": "Senate passed the bill without amendment by voice vote, Jun 18, 2025.",
-    "second": "House passed the bill with an amendment by voice vote, Dec 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/282",
-   "events": [
-    {
-     "date": "2025-01-28",
-     "text": "Introduced in the Senate by Sen. Angus King (I-ME).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
-     }
-    },
-    {
-     "date": "2025-06-18",
-     "text": "Discharged from the Committee on Energy and Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
-     }
-    },
-    {
-     "date": "2025-06-18",
-     "text": "Senate passed the bill without amendment by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-18",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-21",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-21",
-     "text": "House passed the bill with an amendment by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
-     }
-    }
-   ],
-   "status": "House passed the bill with an amendment by voice vote.",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "s",
-     "number": 282
     },
     [
      "2026-12-21",
