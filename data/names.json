@@ -1,5 +1,17 @@
 {
  "bills": {
+  "hconres126": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran."
+  },
+  "hconres128": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Providing for corrections in the enrollment of H.R. 1520."
+  },
   "hjres210": {
    "names": [],
    "stage": "second",
@@ -84,6 +96,16 @@
    ],
    "title": "Utah Wildfire Research Institute Act of 2025"
   },
+  "hr11245": {
+   "names": [
+    "fisa bill"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "fisa bill"
+   ],
+   "title": "Foreign Intelligence Accountability Act"
+  },
   "hr11270": {
    "names": [
     "farm bill"
@@ -93,6 +115,16 @@
     "farm bill"
    ],
    "title": "Farm, Food, and National Security Act of 2026"
+  },
+  "hr11333": {
+   "names": [
+    "glyphosate bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "glyphosate bill"
+   ],
+   "title": "Registration Review of Glyphosate Act of 2026"
   },
   "hr11373": {
    "names": [
@@ -117,12 +149,14 @@
   "hr1144": {
    "names": [
     "frederick douglass act",
-    "frederick douglass trafficking act"
+    "frederick douglass trafficking act",
+    "frederick douglass trafficking victims act"
    ],
    "stage": "first",
    "suggested": [
     "frederick douglass act",
-    "frederick douglass trafficking act"
+    "frederick douglass trafficking act",
+    "frederick douglass trafficking victims act"
    ],
    "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act of 2025"
   },
@@ -155,6 +189,12 @@
     "disaster assistance act"
    ],
    "title": "Federal Disaster Assistance Coordination Act"
+  },
+  "hr1520": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027"
   },
   "hr1612": {
    "names": [
@@ -331,6 +371,16 @@
    "stage": "second",
    "suggested": [],
    "title": "SHARE Act of 2026"
+  },
+  "hr2385": {
+   "names": [
+    "create ai act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "create ai act"
+   ],
+   "title": "CREATE AI Act of 2026"
   },
   "hr2466": {
    "names": [],
@@ -668,6 +718,20 @@
    ],
    "title": "Northern Border Security Enhancement and Review Act"
   },
+  "hr5584": {
+   "names": [
+    "ai literacy act",
+    "lift act",
+    "lift ai act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ai literacy act",
+    "lift act",
+    "lift ai act"
+   ],
+   "title": "LIFT AI Act"
+  },
   "hr5645": {
    "names": [
     "faith security act"
@@ -868,6 +932,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1225 Kempsville Road in Virginia Beach, Virginia, as the \"Colonel Edward Shames Post Office Building\"."
   },
+  "hr7432": {
+   "names": [
+    "foster care bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "foster care bill"
+   ],
+   "title": "Fostering the Future Act"
+  },
   "hr7448": {
    "names": [
     "terrorism advisory act"
@@ -1011,9 +1085,7 @@
    "title": "Connected Vehicle Security Act of 2026"
   },
   "hr8747": {
-   "names": [
-    "ai literacy act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "ai literacy act"
@@ -1148,6 +1220,16 @@
    ],
    "title": "Less Bureaucracy, Better Child Care for Student Parents Act"
   },
+  "hr9611": {
+   "names": [
+    "higher education act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "higher education act"
+   ],
+   "title": "Less Bureaucracy, Better Higher Education Act"
+  },
   "hr9785": {
    "names": [
     "missouri river water bill"
@@ -1157,6 +1239,42 @@
     "missouri river water bill"
    ],
    "title": "South Dakota Water Feasibility Studies Act"
+  },
+  "hres1697": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for the concurrence by the House in the Senate amendments to H.R. 2290, with amendments."
+  },
+  "hres1698": {
+   "names": [
+    "name image likeness act",
+    "student athlete bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "name image likeness act",
+    "student athlete bill"
+   ],
+   "title": "Providing for consideration of the bill (S. 4668) to protect the name, image, and likeness rights of, and provide protections for, student athletes and to promote fair competition among intercollegiate athletics, and for other purposes."
+  },
+  "hres1699": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 11244) to authorize appropriations for fiscal year 2027 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, to prescribe military personnel strengths for such fiscal year, and for other purposes, and providing for disposition of the Senate amendment to the bill (H.R. 2306) to reauthorize the Adams Memorial Commission, and for other purposes."
+  },
+  "hres1700": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 11245) to reauthorize title VII of the Foreign Intelligence Surveillance Act of 1978, and for other purposes; and for other purposes."
+  },
+  "hres1703": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 2317, with an amendment."
   },
   "s1051": {
    "names": [
@@ -1194,6 +1312,16 @@
    ],
    "title": "Big Bend National Park Boundary Adjustment Act"
   },
+  "s1116": {
+   "names": [
+    "veterans burial act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans burial act"
+   ],
+   "title": "Ensuring Veterans\u2019 Final Resting Place Act of 2026"
+  },
   "s1135": {
    "names": [],
    "stage": "second",
@@ -1225,6 +1353,12 @@
     "community policing bill"
    ],
    "title": "Strong Communities Act of 2025"
+  },
+  "s1350": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to modify the boundaries of the Talladega National Forest, and for other purposes."
   },
   "s1353": {
    "names": [],
@@ -1263,6 +1397,28 @@
    "stage": "second",
    "suggested": [],
    "title": "Quinault Indian Nation Land Transfer Act"
+  },
+  "s1680": {
+   "names": [
+    "virginia wilderness act",
+    "virginia wilderness additions act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "virginia wilderness act",
+    "virginia wilderness additions act"
+   ],
+   "title": "Virginia Wilderness Additions Act of 2025"
+  },
+  "s1681": {
+   "names": [
+    "shenandoah mountain act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "shenandoah mountain act"
+   ],
+   "title": "Shenandoah Mountain Act"
   },
   "s1744": {
    "names": [
@@ -1318,6 +1474,16 @@
    ],
    "title": "Title VIII Nursing Workforce Reauthorization Act of 2026"
   },
+  "s1876": {
+   "names": [
+    "stratton ridge memorial act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "stratton ridge memorial act"
+   ],
+   "title": "Stratton Ridge Air Force Memorial Act"
+  },
   "s1924": {
    "names": [
     "mental health act"
@@ -1338,6 +1504,18 @@
    ],
    "title": "BARK Act of 2025"
   },
+  "s1954": {
+   "names": [
+    "biosimilar act",
+    "biosimilar red act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "biosimilar act",
+    "biosimilar red act"
+   ],
+   "title": "Biosimilar Red Tape Elimination Act"
+  },
   "s2019": {
    "names": [
     "traps act"
@@ -1347,6 +1525,18 @@
     "traps act"
    ],
    "title": "TRAPS Act"
+  },
+  "s2184": {
+   "names": [
+    "srebrenica genocide act",
+    "srebrenica genocide remembrance act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "srebrenica genocide act",
+    "srebrenica genocide remembrance act"
+   ],
+   "title": "Srebrenica Genocide Remembrance Act of 2025"
   },
   "s2220": {
    "names": [
@@ -1382,6 +1572,24 @@
    ],
    "title": "Wyoming Education Trust Modernization Act"
   },
+  "s2309": {
+   "names": [
+    "veteran burial act",
+    "veteran burial timeliness act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veteran burial act",
+    "veteran burial timeliness act"
+   ],
+   "title": "Veteran Burial Timeliness and Death Certificate Accountability Act"
+  },
+  "s2333": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Health Records Enhancement Act"
+  },
   "s2339": {
    "names": [
     "breast health act"
@@ -1402,6 +1610,16 @@
    ],
    "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026"
   },
+  "s2511": {
+   "names": [
+    "college transparency act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "college transparency act"
+   ],
+   "title": "College Transparency Act"
+  },
   "s252": {
    "names": [
     "guidance act"
@@ -1411,6 +1629,18 @@
     "guidance act"
    ],
    "title": "GOOD Act"
+  },
+  "s2548": {
+   "names": [
+    "shawnee national forest act",
+    "shawnee national forest conservation act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "shawnee national forest act",
+    "shawnee national forest conservation act"
+   ],
+   "title": "Shawnee National Forest Conservation Act of 2025"
   },
   "s2557": {
    "names": [],
@@ -1431,6 +1661,12 @@
    ],
    "title": "Global Investment in American Jobs Act of 2025"
   },
+  "s2644": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Camden National Battlefield Park Study Act"
+  },
   "s2666": {
    "names": [
     "robocall act"
@@ -1447,11 +1683,27 @@
    "suggested": [],
    "title": "Captain Paul W. 'Bud' Bucha VA Medical Center Act of 2025"
   },
+  "s2732": {
+   "names": [
+    "cost cutters act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "cost cutters act"
+   ],
+   "title": "Bonuses for Cost-Cutters Act of 2026"
+  },
   "s2754": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "Crystal Reservoir Conveyance Act"
+  },
+  "s2765": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Advisory Committee on the Records of Congress Sunset Act"
   },
   "s277": {
    "names": [],
@@ -1593,6 +1845,26 @@
    ],
    "title": "Virginia Graeme Baker Pool and Spa Safety Reauthorization Act"
   },
+  "s3618": {
+   "names": [
+    "fentanyl act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "fentanyl act"
+   ],
+   "title": "No Fentanyl on Social Media Act of 2026"
+  },
+  "s3791": {
+   "names": [
+    "ocean partnerships act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ocean partnerships act"
+   ],
+   "title": "Regional Ocean Partnerships Reauthorization Act"
+  },
   "s3798": {
    "names": [
     "atm bill"
@@ -1659,6 +1931,18 @@
    ],
    "title": "DEATH BETS Act"
   },
+  "s4109": {
+   "names": [
+    "stem cell act",
+    "stem cell therapeutic act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "stem cell act",
+    "stem cell therapeutic act"
+   ],
+   "title": "Stem Cell Therapeutic and Research Reauthorization Act of 2025"
+  },
   "s4110": {
    "names": [
     "health professions act"
@@ -1703,6 +1987,26 @@
    ],
    "title": "Terrorism Risk Insurance Program Reauthorization Act of 2026"
   },
+  "s443": {
+   "names": [
+    "tribal fire management act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "tribal fire management act"
+   ],
+   "title": "Fire Management Assistance Grants for Tribal Governments Act"
+  },
+  "s444": {
+   "names": [
+    "fema workforce act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "fema workforce act"
+   ],
+   "title": "Federal Emergency Mobilization Accountability (FEMA) Workforce Planning Act"
+  },
   "s4460": {
    "names": [
     "rural hospital bill"
@@ -1733,6 +2037,28 @@
    ],
    "title": "Protect College Sports Act of 2026"
   },
+  "s4689": {
+   "names": [
+    "read act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "read act"
+   ],
+   "title": "READ Act"
+  },
+  "s4802": {
+   "names": [
+    "hurricane hunter act",
+    "hurricane hunter aircraft act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "hurricane hunter act",
+    "hurricane hunter aircraft act"
+   ],
+   "title": "Hurricane Hunter Aircraft Recapitalization Act"
+  },
   "s4846": {
    "names": [],
    "stage": "first",
@@ -1742,14 +2068,26 @@
   "s4850": {
    "names": [
     "diversity jurisdiction act",
-    "diversity jurisdiction inflation act"
+    "diversity jurisdiction inflation act",
+    "diversity jurisdiction inflation adjustment act"
    ],
    "stage": "second",
    "suggested": [
     "diversity jurisdiction act",
-    "diversity jurisdiction inflation act"
+    "diversity jurisdiction inflation act",
+    "diversity jurisdiction inflation adjustment act"
    ],
    "title": "Diversity Jurisdiction Inflation Adjustment Act"
+  },
+  "s4938": {
+   "names": [
+    "bycatch reduction act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "bycatch reduction act"
+   ],
+   "title": "Bycatch Reduction Act"
   },
   "s494": {
    "names": [
@@ -1778,6 +2116,18 @@
     "drug pricing bill"
    ],
    "title": "Prescription Pricing for the People Act of 2025"
+  },
+  "s5354": {
+   "names": [
+    "native american housing act",
+    "native american housing assistance act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "native american housing act",
+    "native american housing assistance act"
+   ],
+   "title": "Native American Housing Assistance and Self-Determination Modernization Act of 2026"
   },
   "s5416": {
    "names": [],
@@ -1897,6 +2247,12 @@
    ],
    "title": "American Glove Act of 2026"
   },
+  "s855": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Royalty Transparency Act"
+  },
   "s861": {
    "names": [
     "disaster assistance simplification act"
@@ -1917,6 +2273,18 @@
     "fentanyl testing bill"
    ],
    "title": "Tyler\u2019s Law"
+  },
+  "sjres222": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A joint resolution providing for the appointment of Rachel Brand, James F. Dicke II, Hope Eccles, and Christine Udvar-Hazy, and the reappointment of Denise O'Leary and Franklin D. Raines, as citizen regents of the Board of Regents of the Smithsonian Institution."
+  },
+  "sres1001": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to authorize the production of records by the Secretary of the Senate."
   },
   "sres1005": {
    "names": [],
