@@ -60,6 +60,16 @@
    ],
    "title": "Utah Wildfire Research Institute Act of 2025"
   },
+  "hr11270": {
+   "names": [
+    "farm bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "farm bill"
+   ],
+   "title": "Farm, Food, and National Security Act of 2026"
+  },
   "hr11373": {
    "names": [
     "secure 2 0 act"
@@ -107,6 +117,18 @@
    "stage": "second",
    "suggested": [],
    "title": "Apache County and Navajo County Conveyance Act of 2026"
+  },
+  "hr185": {
+   "names": [
+    "epstein bill",
+    "epstein files bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "epstein bill",
+    "epstein files bill"
+   ],
+   "title": "Epstein Files Transparency Act II"
   },
   "hr1964": {
    "names": [
@@ -192,7 +214,7 @@
    "names": [],
    "stage": "second",
    "suggested": [],
-   "title": "Veterans Employment Readiness Yield Act of 2025"
+   "title": "VERY Act of 2025"
   },
   "hr2709": {
    "names": [
@@ -273,12 +295,14 @@
   "hr3937": {
    "names": [
     "wabeno act",
-    "wabeno economic act"
+    "wabeno economic act",
+    "wabeno economic development act"
    ],
    "stage": "second",
    "suggested": [
     "wabeno act",
-    "wabeno economic act"
+    "wabeno economic act",
+    "wabeno economic development act"
    ],
    "title": "Wabeno Economic Development Act"
   },
@@ -293,6 +317,18 @@
    "stage": "second",
    "suggested": [],
    "title": "To name the Department of Veterans Affairs community-based outpatient clinic in San Jose, California, as the \"Corporal Patrick D. Tillman VA Clinic\"."
+  },
+  "hr4405": {
+   "names": [
+    "epstein act",
+    "epstein files act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "epstein act",
+    "epstein files act"
+   ],
+   "title": "Epstein Files Transparency Act"
   },
   "hr4465": {
    "names": [],
@@ -534,6 +570,18 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 3255 Northwest 94th Avenue in Coral Springs, Florida, as the \"Nancy Metayer Post Office Building\"."
   },
+  "hr8481": {
+   "names": [
+    "no contact order act",
+    "kayleigh s law act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "no contact order act",
+    "kayleigh s law act"
+   ],
+   "title": "Kayleigh\u2019s Law Act of 2026"
+  },
   "hr8730": {
    "names": [
     "connected vehicle security act"
@@ -543,6 +591,16 @@
     "connected vehicle security act"
    ],
    "title": "Connected Vehicle Security Act of 2026"
+  },
+  "hr8747": {
+   "names": [
+    "ai literacy act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ai literacy act"
+   ],
+   "title": "K\u201312 AI Literacy and Readiness Act of 2026"
   },
   "hr8770": {
    "names": [
@@ -584,6 +642,12 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 80 Atlantic Avenue in Oceanside, New York, as the \"Detective Luis G. Alvarez Post Office\"."
   },
+  "hr9237": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Major Richard Star Take Care of America\u2019s Veterans Act"
+  },
   "hr9342": {
    "names": [
     "gpo modernization act"
@@ -600,6 +664,22 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 117 West Lovett Street in Charlotte, Michigan, as the \"Francis C. Flaherty Post Office Building\"."
   },
+  "hr9600": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Common Sense 250 Act of 2026"
+  },
+  "hr9604": {
+   "names": [
+    "tribal education act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "tribal education act"
+   ],
+   "title": "Less Bureaucracy, Better Tribal Education Act"
+  },
   "hr9785": {
    "names": [
     "missouri river water bill"
@@ -609,6 +689,107 @@
     "missouri river water bill"
    ],
    "title": "South Dakota Water Feasibility Studies Act"
+  },
+  "s1052": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to amend the John D. Dingell, Jr. Conservation, Management, and Recreation Act to reauthorize the National Volcano Early Warning and Monitoring System, and for other purposes."
+  },
+  "s1262": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A bill to require the Secretary of Agriculture to release a reversionary interest in certain land in the Black River State Forest in Millston, Wisconsin, and for other purposes."
+  },
+  "s1316": {
+   "names": [
+    "community policing bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "community policing bill"
+   ],
+   "title": "Strong Communities Act of 2025"
+  },
+  "s1353": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A bill to extend the authority for modifications to the Second Division Memorial in the District of Columbia."
+  },
+  "s1514": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Quinault Indian Nation Land Transfer Act"
+  },
+  "s1784": {
+   "names": [
+    "medicine supply chain act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "medicine supply chain act"
+   ],
+   "title": "MAPS Act"
+  },
+  "s1787": {
+   "names": [
+    "dolores river bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "dolores river bill"
+   ],
+   "title": "Dolores River National Conservation Area and Special Management Area Act"
+  },
+  "s1874": {
+   "names": [
+    "nursing workforce act",
+    "nurse act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "nursing workforce act",
+    "nurse act"
+   ],
+   "title": "Title VIII Nursing Workforce Reauthorization Act of 2026"
+  },
+  "s1924": {
+   "names": [
+    "mental health act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "mental health act"
+   ],
+   "title": "Improving Mental Health Access for Students Act"
+  },
+  "s2019": {
+   "names": [
+    "traps act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "traps act"
+   ],
+   "title": "TRAPS Act"
+  },
+  "s2557": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "epstein bill",
+    "epstein files bill"
+   ],
+   "title": "Epstein Files Transparency Act"
+  },
+  "s277": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A bill to release a Federal reversionary interest and convey mineral interests in Chester County, Tennessee, and for other purposes."
   },
   "s282": {
    "names": [
@@ -621,6 +802,162 @@
     "katahdin woods bill"
    ],
    "title": "Katahdin Woods and Waters National Monument Access Act"
+  },
+  "s296": {
+   "names": [
+    "arkansas valley conduit act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "arkansas valley conduit act"
+   ],
+   "title": "Finish the Arkansas Valley Conduit Act"
+  },
+  "s3467": {
+   "names": [
+    "pool safety act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "pool safety act"
+   ],
+   "title": "Virginia Graeme Baker Pool and Spa Safety Reauthorization Act"
+  },
+  "s3923": {
+   "names": [
+    "weather bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "weather bill"
+   ],
+   "title": "Weather Research and Forecasting Innovation Reauthorization Act of 2026"
+  },
+  "s4035": {
+   "names": [
+    "death bets act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "death bets act"
+   ],
+   "title": "DEATH BETS Act"
+  },
+  "s4110": {
+   "names": [
+    "health professions act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "health professions act"
+   ],
+   "title": "EMPOWER for Health Act"
+  },
+  "s4668": {
+   "names": [
+    "college sports act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "college sports act"
+   ],
+   "title": "Protect College Sports Act of 2026"
+  },
+  "s4846": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "TAAP Act"
+  },
+  "s5241": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 200 1st Avenue Southeast in Austin, Minnesota, as the \"John Madden Memorial Post Office\"."
+  },
+  "s527": {
+   "names": [
+    "prescription pricing act",
+    "drug pricing bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "prescription pricing act",
+    "drug pricing bill"
+   ],
+   "title": "Prescription Pricing for the People Act of 2025"
+  },
+  "s5416": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 901 Lake Street in Oak Park, Illinois, as the \"Detective Allan Reddins Post Office Building\"."
+  },
+  "s5691": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Memorializing Peace Corps Service Act"
+  },
+  "s5780": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 501 West Memorial Drive in Muncie, Indiana, as the \"Officer Blake A. Reynolds Post Office Building\"."
+  },
+  "s6084": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Space Ready Let's Go Act"
+  },
+  "s6085": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "NDO Fairness Act"
+  },
+  "s6088": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Export Controls Modernization Act of 2026"
+  },
+  "s620": {
+   "names": [
+    "veterinary services act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "veterinary services act"
+   ],
+   "title": "Veterinary Services to Improve Public Health in Rural Communities Act"
+  },
+  "s71": {
+   "names": [
+    "baby changing act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "baby changing act"
+   ],
+   "title": "Baby Changing on Board Act"
+  },
+  "s8": {
+   "names": [
+    "american glove act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "american glove act"
+   ],
+   "title": "American Glove Act of 2026"
+  },
+  "sres763": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the strategic importance of the Arctic region and supporting continued congressional engagement with Arctic allies and partners."
   }
  },
  "congress": 119
