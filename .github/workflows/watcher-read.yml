@@ -1,0 +1,28 @@
+name: Vote watcher's reads (AP, Reuters, Senate)
+
+# No timer: the vote watcher on Cloudflare (worker/) starts this while a vote is expected or the Senate sits.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write  # so the watcher can check the sender
+
+concurrency:
+  group: watcher-read
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the tests still pass
+        run: python3 -m unittest discover -s tests
+
+      - name: Read and send
+        env:
+          WATCHER_URL: https://donna-vote-watcher.mweiss1050.workers.dev
+        run: python3 scripts/poll_wires.py

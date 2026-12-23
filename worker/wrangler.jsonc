@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "donna-vote-watcher",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["* * * * *"] },  // restarts the watcher if it ever stops
+  "durable_objects": { "bindings": [{ "name": "WATCHER", "class_name": "Watcher" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Watcher"] }],
+  "vars": { "PAGES_PROJECT": "", "CF_ACCOUNT_ID": "" }
+}

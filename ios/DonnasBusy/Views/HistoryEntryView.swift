@@ -9,10 +9,10 @@ struct HistoryEntryView: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(item.date)
                 .font(Theme.font(12, .semibold, relativeTo: .caption))
-                .foregroundStyle(Theme.muted)
+                .foregroundStyle(item.unofficial ? Theme.session : Theme.muted)
             RunsText(runs: item.runs, size: 14, textStyle: .subheadline, link: item.source)
                 .lineSpacing(4.5)
-                .foregroundStyle(Theme.ink)
+                .foregroundStyle(item.unofficial ? Theme.session : Theme.ink)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

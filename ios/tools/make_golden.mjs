@@ -41,6 +41,7 @@ for (const [name, prefix] of Object.entries(FILES)) {
 
 const browser = await chromium.launch();
 const context = await browser.newContext({ timezoneId: "America/New_York", locale: "en-US", viewport: { width: 1000, height: 900 } });
+await context.route(/^https?:/, (route) => route.abort());  // no full bill list: a search covers the fixtures' bills only
 const page = await context.newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
@@ -48,7 +49,7 @@ await page.clock.setFixedTime(new Date(NOW));
 await page.goto("file://" + join(site, "index.html"));
 await page.waitForSelector("#list li.card");
 
-const golden = await page.evaluate(({ NOW, SEARCHES }) => {
+const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
   const nb = (s) => s.replace(/\u202f/g, "\u00a0");
   const num = (s) => Number(String(s).replace(/[^\d.]/g, ""));
 
@@ -148,7 +149,7 @@ const golden = await page.evaluate(({ NOW, SEARCHES }) => {
         const time = li.querySelector("time");
         const clone = li.cloneNode(true);
         clone.querySelector("time").remove();
-        return { date: time.textContent, ...item(clone) };
+        return { date: time.textContent, ...item(clone), ...(li.classList.contains("unofficial") && { unofficial: true }) };
       }),
     };
   });
@@ -158,7 +159,12 @@ const golden = await page.evaluate(({ NOW, SEARCHES }) => {
   const order = {};
   for (const o of document.getElementById("sort").options) { set("sort", o.value); order[o.value] = ids(); }
   set("sort", "buzz");
-  const searches = SEARCHES.map((s) => { set("chamber", s.chamber); set("q", s.q); return { ...s, ids: ids() }; });
+  const searches = [];
+  for (const s of SEARCHES) {
+    set("chamber", s.chamber); set("q", s.q);
+    await new Promise((done) => setTimeout(done, 200));  // the page searches once typing pauses
+    searches.push({ ...s, ids: ids() });
+  }
 
   const TALLY_KEYS = { "voted down": "rejected", "vetoed by the President": "vetoed", "signed into law": "law", "cleared for the President": "cleared",
     "passed both chambers": "second", "passed one chamber": "first", "reported by committee": "committee", "introduced": "introduced" };

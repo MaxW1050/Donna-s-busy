@@ -78,6 +78,32 @@ final class LoaderTests: XCTestCase {
         XCTAssertEqual(saved("buzz"), files["buzz"])
     }
 
+    func testAnOlderLiveCopyIsIgnored() async throws {
+        var files = try fixtures()
+        files["live"] = Data(#"{"bills":{},"checkedAt":"2026-12-20T20:05:00Z","senateNext":"new"}"#.utf8)
+        _ = try await loader(files).refresh()
+        let newer = files["live"]
+        files["live"] = Data(#"{"bills":{},"checkedAt":"2026-12-20T20:00:00Z","senateNext":"old"}"#.utf8)
+        let snapshot = try await loader(files).refresh()
+        XCTAssertEqual(snapshot.live?.senateNext, "new")
+        XCTAssertEqual(saved("live"), newer)
+    }
+
+    func testTheWatchersCopyIsAddedToGitHubs() async throws {
+        let watcher = URL(string: "https://watch.test/live.json")!
+        var files = try fixtures()
+        files["live"] = Data(#"{"bills":{"a":{"note":"old","at":"2026-12-20T10:00"},"b":{"note":"g","at":"2026-12-20T10:00"}},"checkedAt":"2026-12-20T10:00:00Z","houseNext":"g"}"#.utf8)
+        var mapped = Dictionary(uniqueKeysWithValues: files.map { (url($0.key), $0.value) })
+        mapped[watcher] = Data(#"{"bills":{"a":{"note":"new","at":"2026-12-20T11:00"}},"checkedAt":"2026-12-20T11:00:00Z","houseNext":"w","reports":[{"bill":"a","chamber":"House","outcome":"passed","outlets":["AP"],"at":"2026-12-20T11:00:00Z"}]}"#.utf8)
+        let loader = SnapshotLoader(baseURL: base, watcherURL: watcher, cacheDirectory: directory, bundled: nil, fetcher: FakeFetcher(responses: mapped))
+        let live = try await loader.refresh().live
+        XCTAssertEqual(live?.bills["a"]?.note, "new")
+        XCTAssertEqual(live?.bills["b"]?.note, "g")
+        XCTAssertEqual(live?.houseNext, "w")
+        XCTAssertEqual(live?.reports.count, 1)
+        XCTAssertEqual(loader.cached()?.live, live)
+    }
+
     func testLiveFailureWithNoCacheFallsBackToBundled() async throws {
         let bundled = try Snapshot.decode(bills: Fixture.data("bills"), live: Fixture.data("live"), buzz: Fixture.data("buzz"))
         var files = try fixtures()

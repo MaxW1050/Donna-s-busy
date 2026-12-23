@@ -1,0 +1,123 @@
+/* What the watcher remembers between checks, how soon to check again, and the live file it writes. */
+import { matcher, claims } from "./news.js";
+
+const HOUR = 3600e3, DAY = 24 * HOUR;
+const REPORT_MS = 3 * HOUR;  // a report nothing official has confirmed by now is removed
+const SESSION_MS = 12 * HOUR;
+const KEEP_MS = 3 * DAY;
+const STAGES = ["introduced", "committee", "first", "second", "law"];
+const OUTLETS = { "Associated Press": "AP", "The Guardian US Politics": "The Guardian" };
+const outlet = (feed) => OUTLETS[feed] || feed.replace(/ (Politics|Congress)$/, "");
+const iso = (ms) => new Date(ms).toISOString().slice(0, 19) + "Z";
+
+export const empty = () => ({ house: null, senate: null, windows: {}, reports: {}, dropped: {}, official: {} });
+
+const houseSitting = (h, now) => !!h && ((!h.finished && now - h.last < 20 * HOUR) ||
+  (!!h.next && now >= Date.parse(h.next) && now - Date.parse(h.next) < SESSION_MS));
+const senateSitting = (s, now) => !!s?.next && now >= Date.parse(s.next) && now - Date.parse(s.next) < SESSION_MS;
+/* The Senate's feeds show no ordered votes: a followed bill is "up" when it had Senate action since yesterday */
+function senateUp(s, now) {
+  if (!senateSitting(s, now)) return [];
+  const since = new Date(now - DAY - 5 * HOUR).toISOString().slice(0, 10);
+  return Object.entries(s.notes || {}).filter(([, n]) => n.at.slice(0, 10) >= since).map(([id]) => id);
+}
+
+/* Whether the bill's history on the page already shows this chamber's vote */
+function covered(bill, chamber) {
+  const station = chamber.toLowerCase() === bill.origin ? "first" : "second";
+  return STAGES.indexOf(bill.stage) >= STAGES.indexOf(station);
+}
+
+/* input: any of {house (parseHouse), senate ({next, notes, results}), news ([{feed, title, url, published}])} */
+export function update(prev, input, bills, now) {
+  const s = structuredClone(prev);
+  if (input.house) s.house = input.house;
+  if (input.senate) s.senate = input.senate;
+  const byId = new Map(bills.map((b) => [b.id, b]));
+
+  /* A window is the time during which a report about that bill in that chamber can count */
+  const open = (bill, chamber, since) => {
+    const key = bill + "|" + chamber;
+    s.windows[key] = { since: Math.min(since, s.windows[key]?.since ?? since), seen: now };
+  };
+  for (const v of s.house?.votes || []) open(v.bill, "House", v.since);
+  for (const id of senateUp(s.senate, now)) open(id, "Senate", Date.parse(s.senate.next));
+
+  for (const source of [s.house, s.senate]) {
+    for (const [bill, r] of Object.entries(source?.results || {})) {
+      if (now - Date.parse(r.at) > KEEP_MS) continue;
+      const key = bill + "|" + r.chamber;
+      if (s.windows[key]?.since > Date.parse(r.at)) { delete s.official[key]; continue; }  // voted on again since
+      s.official[key] = { bill, ...r };
+      delete s.reports[key];
+      delete s.windows[key];
+    }
+  }
+
+  const known = matcher(bills);
+  for (const item of input.news || []) {
+    for (const c of claims(item, known)) {
+      const chamber = c.chamber === "house" ? "House" : "Senate", key = c.bill + "|" + chamber;
+      const window = s.windows[key], bill = byId.get(c.bill);
+      if (!window || item.published <= window.since || item.published > now + 5 * 60e3 || s.official[key] || s.dropped[key] || covered(bill, chamber)) continue;
+      const report = s.reports[key] ||= { bill: c.bill, chamber, outcome: c.outcome, outlets: [], at: iso(item.published), seen: now };
+      const name = outlet(item.feed);
+      if (report.outcome === c.outcome && !report.outlets.includes(name)) report.outlets.push(name);
+    }
+  }
+
+  for (const [key, r] of Object.entries(s.reports)) {
+    if (now - r.seen > REPORT_MS) { delete s.reports[key]; s.dropped[key] = now + DAY; }
+  }
+  for (const [key, until] of Object.entries(s.dropped)) if (now > until) delete s.dropped[key];
+  for (const [key, w] of Object.entries(s.windows)) if (now - w.seen > SESSION_MS) delete s.windows[key];
+  for (const [key, r] of Object.entries(s.official)) if (now - Date.parse(r.at) > KEEP_MS) delete s.official[key];
+  return s;
+}
+
+/* Seconds: house (0 = do not read), tick (until the next check), news and wires (at most this often; 0 = not at all) */
+export function pace(s, now) {
+  const h = s.house, inHouse = houseSitting(h, now), inSenate = senateSitting(s.senate, now);
+  const up = senateUp(s.senate, now);
+  const due = inHouse && h.series && now >= h.dueAt - 45e3;
+  const house = !inHouse ? 0 : due ? 25 : h.series ? 60 : h.pending ? 120 : 300;
+  const votes = inHouse ? h.votes : [];
+  let news = 0;
+  if (votes.length) news = due ? 45 : h.series || votes.some((v) => v.state === "underway") ? 120 : 300;
+  if (up.length) news = Math.min(news || 90, 90);
+  const wires = news ? Math.max(news, 60) : inSenate ? 300 : 3600;
+  let tick = Math.min(house || Infinity, up.length ? 60 : Infinity, inSenate ? 300 : Infinity);
+  if (tick === Infinity) {
+    const starts = [h?.next, s.senate?.next].map((t) => (Date.parse(t) - now) / 1000 - 120).filter((secs) => secs > 0);
+    tick = Math.max(60, Math.min(3600, ...starts));
+  }
+  return { house, tick: Math.round(tick), news, wires };
+}
+
+/* The file the page and app read. Returns `previous` itself when nothing changed, so it is only published on change. */
+export function liveFile(s, bills, now, previous = null) {
+  const byId = new Map(bills.map((b) => [b.id, b]));
+  const notes = {};
+  const cutoff = new Date(now - KEEP_MS - 5 * HOUR).toISOString().slice(0, 16);
+  for (const source of [s.house, s.senate]) {
+    for (const [id, n] of Object.entries(source?.notes || {})) {
+      if (n.at >= cutoff && (!notes[id] || n.at > notes[id].at)) notes[id] = n;
+    }
+  }
+  const votes = (houseSitting(s.house, now) ? s.house.votes : []).map(({ bill, chamber, state }) => ({ bill, chamber, state }))
+    .concat(senateUp(s.senate, now).map((bill) => ({ bill, chamber: "Senate", state: "underway" })));
+  const results = Object.values(s.official).filter((r) => byId.has(r.bill) && !covered(byId.get(r.bill), r.chamber));
+  const reports = Object.values(s.reports).map(({ seen, ...r }) => r);
+  const content = {
+    bills: Object.fromEntries(Object.entries(notes).sort()),
+    houseNext: s.house?.next || "", senateNext: s.senate?.next || "",
+    voteOn: votes.length > 0 || reports.length > 0,
+    votes, results, reports,
+  };
+  if (previous) {
+    const { checkedAt, ...old } = previous;
+    if (JSON.stringify(old) === JSON.stringify(content)) return previous;
+  }
+  const after = previous ? Date.parse(previous.checkedAt) + 1000 : 0;
+  return { ...content, checkedAt: iso(Math.max(now, after)) };
+}

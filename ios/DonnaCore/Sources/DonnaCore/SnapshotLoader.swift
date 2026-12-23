@@ -30,17 +30,21 @@ public struct SnapshotLoader: Sendable {
     public static let defaultBaseURL = URL(string: "https://maxw1050.github.io/Donna-s-busy/data/") ?? URL(fileURLWithPath: "/")
 
     public let baseURL: URL
+    /// The vote watcher's live file (worker/), added to GitHub's copy. Nil until the watcher is deployed.
+    public let watcherURL: URL?
     public let cacheDirectory: URL
     public let bundled: Snapshot?
     private let fetcher: DataFetching
 
     public init(
         baseURL: URL = SnapshotLoader.defaultBaseURL,
+        watcherURL: URL? = nil,
         cacheDirectory: URL,
         bundled: Snapshot?,
         fetcher: DataFetching = URLSessionFetcher()
     ) {
         self.baseURL = baseURL
+        self.watcherURL = watcherURL
         self.cacheDirectory = cacheDirectory
         self.bundled = bundled
         self.fetcher = fetcher
@@ -67,7 +71,8 @@ public struct SnapshotLoader: Sendable {
         async let billsResult = download("bills")
         async let liveResult = download("live")
         async let buzzResult = download("buzz")
-        let (bills, live, buzz) = await (billsResult, liveResult, buzzResult)
+        async let watcherResult = downloadWatcher()
+        let (bills, live, buzz, watcher) = await (billsResult, liveResult, buzzResult, watcherResult)
 
         let billsData = try bills.get()
         let tracker = try JSONDecoder().decode(TrackerData.self, from: billsData)
@@ -77,7 +82,12 @@ public struct SnapshotLoader: Sendable {
             throw EmptyBillList()
         }
 
-        let freshLive = Self.decoded(LiveData.self, from: live)
+        var freshLive = Self.decoded(LiveData.self, from: live)
+        if let watched = watcher.flatMap({ Self.decoded(LiveData.self, from: $0) })?.value {
+            let both = freshLive.map { LiveData.combined(github: $0.value, watcher: watched) } ?? watched
+            freshLive = (try? JSONEncoder().encode(both)).map { ($0, both) }
+        }
+        if freshLive?.value.isOlder(than: previous?.live) == true { freshLive = nil }
         let freshBuzz = Self.decoded(BuzzData.self, from: buzz)
 
         let snapshot = Snapshot(
@@ -91,6 +101,15 @@ public struct SnapshotLoader: Sendable {
         if let freshLive { try save(freshLive.data, as: "live") }
         if let freshBuzz { try save(freshBuzz.data, as: "buzz") }
         return snapshot
+    }
+
+    private func downloadWatcher() async -> Result<Data, Error>? {
+        guard let watcherURL else { return nil }
+        do {
+            return .success(try await fetcher.data(from: watcherURL))
+        } catch {
+            return .failure(error)
+        }
     }
 
     /// The raw bytes and their decoded value, or nil if the download failed or does not decode.

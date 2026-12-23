@@ -197,21 +197,26 @@ public struct Source: Codable, Equatable, Sendable {
     }
 }
 
-/// The contents of `live.json`: the latest floor note per bill.
+/// The contents of `live.json`: the latest floor note per bill, and what the vote watcher adds (worker/).
 public struct LiveData: Codable, Equatable, Sendable {
     public var bills: [String: LiveNote]
     public var checkedAt: String?
     public var houseNext: String?
     public var senateNext: String?
+    public var results: [LiveResult]
+    public var reports: [LiveReport]
 
-    public init(bills: [String: LiveNote] = [:], checkedAt: String? = nil, houseNext: String? = nil, senateNext: String? = nil) {
+    public init(bills: [String: LiveNote] = [:], checkedAt: String? = nil, houseNext: String? = nil, senateNext: String? = nil,
+                results: [LiveResult] = [], reports: [LiveReport] = []) {
         self.bills = bills
         self.checkedAt = checkedAt
         self.houseNext = houseNext
         self.senateNext = senateNext
+        self.results = results
+        self.reports = reports
     }
 
-    private enum CodingKeys: String, CodingKey { case bills, checkedAt, houseNext, senateNext }
+    private enum CodingKeys: String, CodingKey { case bills, checkedAt, houseNext, senateNext, results, reports }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -219,6 +224,57 @@ public struct LiveData: Codable, Equatable, Sendable {
         checkedAt = try c.decodeIfPresent(String.self, forKey: .checkedAt)
         houseNext = try c.decodeIfPresent(String.self, forKey: .houseNext)
         senateNext = try c.decodeIfPresent(String.self, forKey: .senateNext)
+        results = try c.decodeIfPresent([LiveResult].self, forKey: .results) ?? []
+        reports = try c.decodeIfPresent([LiveReport].self, forKey: .reports) ?? []
+    }
+
+    /// Whether this copy is older than `other`. A server can hand out an older copy for a while after a newer one.
+    func isOlder(than other: LiveData?) -> Bool {
+        guard let theirs = other?.checkedAt else { return false }
+        return (checkedAt ?? "") < theirs
+    }
+
+    /// GitHub's copy and the watcher's: the newer note wins for each bill, and the newer file says when a chamber
+    /// meets. Only the watcher has results and reports.
+    static func combined(github: LiveData, watcher: LiveData) -> LiveData {
+        let newest = watcher.isOlder(than: github) ? github : watcher
+        return LiveData(
+            bills: github.bills.merging(watcher.bills) { old, new in (old.at ?? "") > (new.at ?? "") ? old : new },
+            checkedAt: newest.checkedAt, houseNext: newest.houseNext, senateNext: newest.senateNext,
+            results: watcher.results, reports: watcher.reports
+        )
+    }
+}
+
+/// A passage vote the official record shows and the bill's history may not yet.
+public struct LiveResult: Codable, Equatable, Sendable {
+    public var bill: String
+    public var chamber: String
+    public var passed: Bool
+    public var note: String
+
+    public init(bill: String, chamber: String, passed: Bool, note: String) {
+        self.bill = bill
+        self.chamber = chamber
+        self.passed = passed
+        self.note = note
+    }
+}
+
+/// A result the news reports and the official record does not show yet.
+public struct LiveReport: Codable, Equatable, Sendable {
+    public var bill: String
+    public var chamber: String
+    public var outcome: String
+    public var outlets: [String]
+    public var at: String
+
+    public init(bill: String, chamber: String, outcome: String, outlets: [String], at: String) {
+        self.bill = bill
+        self.chamber = chamber
+        self.outcome = outcome
+        self.outlets = outlets
+        self.at = at
     }
 }
 

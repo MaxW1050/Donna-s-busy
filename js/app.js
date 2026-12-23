@@ -347,10 +347,21 @@
       '<path class="' + (reached ? "on" : "") + '" d="' + (above > station ? "M" + x + " " + station + " V" + above + " " : "") + "M" + x + " " + below + " V" + h + '"/></svg>';
   }
 
+  /* What the news reports and the official record does not show yet: its own line in the history, in orange */
+  const nameList = (names) => names.length < 3 ? names.join(" and ") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  function unofficial(b) {
+    return ((window.LIVE && window.LIVE.reports) || [])
+      .filter((r) => r.bill === b.id && waitingFor(b, r.chamber))
+      .map((r) => '<li class="unofficial"><time datetime="' + esc(r.at) + '">' + fmt(easternDay(r.at)) + "</time><span>" +
+        esc(nameList(r.outlets) + (r.outlets.length > 1 ? " report the " : " reports the ") + r.chamber + " " + r.outcome + " this bill. Not yet official.") + "</span></li>")
+      .join("");
+  }
+  const easternDay = (iso) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+
   function card(b) {
     /* The newest event is already shown as the latest update (with its link), so History leaves it out */
     const latest = b.status ? b.events.filter((e) => e.text === b.status && e.date === b.updated).pop() : null;
-    const hist = b.events.filter((e) => e !== latest).reverse().map((e) =>
+    const hist = unofficial(b) + b.events.filter((e) => e !== latest).reverse().map((e) =>
       '<li><time datetime="' + esc(e.date) + '">' + fmt(e.date) + "</time>" + rich(e.text) +
       srcLink(e) + "</li>"
     ).join("");
@@ -423,7 +434,11 @@
   }
   /* Redraw a search because a download arrived: what was opened stays open */
   function redraw() {
-    if (!$("q").value.trim()) return;
+    if ($("q").value.trim()) repaint(false);
+  }
+  /* Draw the list again, keeping what was opened. `changed`: the bills themselves changed, so the same view is redrawn. */
+  function repaint(changed = true) {
+    if (changed) drawn = "";
     const open = [...$("list").querySelectorAll('[aria-expanded="true"]')].map((b) => b.getAttribute("aria-controls"));
     render();
     open.forEach((id) => { const b = $("list").querySelector('[aria-controls="' + id + '"][aria-expanded="false"]'); if (b) b.click(); });
@@ -612,6 +627,64 @@
   let typing = 0;
   $("q").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(() => { writeParams(); render(); }, TYPING_MS); });
 
+  /* The vote watcher's file (worker/). An open page reads it every 10 seconds while a vote is on, otherwise once a
+     minute, and falls back to the GitHub copy. Set the address here once the watcher is deployed; empty: off. */
+  const LIVE_URL = window.LIVE_URL || "";
+  const FALLBACK_URL = "data/live.json";
+  let github = window.LIVE || {}, watched = null, shown = "";
+  const older = (copy, than) => !!than && !!than.checkedAt && !((copy.checkedAt || "") >= than.checkedAt);
+
+  /* The stage an official vote in this chamber would move the bill to, or "" if the bill is not waiting on it */
+  function waitingFor(b, chamber) {
+    const station = String(chamber).toLowerCase() === b.origin ? "first" : "second";
+    const ready = station === "first" ? b.stage === "introduced" || b.stage === "committee" : b.stage === "first";
+    return ready && !b.vetoed && !b.rejected ? station : "";
+  }
+  /* The GitHub copy and the watcher's: the newer note wins for each bill, and the newer file says when a chamber meets */
+  function combined() {
+    if (!watched) return github;
+    const bills = Object.assign({}, github.bills);
+    Object.entries(watched.bills || {}).forEach(([id, n]) => { if (!bills[id] || !(bills[id].at > n.at)) bills[id] = n; });
+    const newest = older(watched, github) ? github : watched;
+    return { bills, houseNext: newest.houseNext, senateNext: newest.senateNext, reports: watched.reports || [], results: watched.results || [] };
+  }
+  /* An official passage vote moves the line without waiting for Congress.gov. News never does. */
+  function applyResults(results) {
+    results.filter((r) => r.passed).forEach((r) => {
+      const b = BY_ID.get(r.bill), station = b && waitingFor(b, r.chamber);
+      if (!station) return;
+      b.stage = station;
+      b.tips = Object.assign({}, b.tips, { [station]: r.note });
+      prep(b);
+    });
+  }
+  function update() {
+    const live = combined(), now = JSON.stringify([live.bills, live.houseNext, live.senateNext, live.reports, live.results]);
+    if (now === shown) return;
+    shown = now;
+    window.LIVE = live;
+    applyResults(live.results || []);
+    tally();
+    repaint();
+  }
+  const read = (url) => fetch(url, { cache: "no-store", signal: AbortSignal.timeout && AbortSignal.timeout(8000) }).then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status)));
+  let liveTimer = 0, reading = false;
+  function readLive() {
+    if (reading) return;
+    reading = true;
+    clearTimeout(liveTimer);
+    /* A server can hand out an older copy for a while after a newer one: those are ignored */
+    read(LIVE_URL)
+      .then((copy) => { if (copy.checkedAt && !older(copy, watched)) watched = copy; })
+      .catch(() => read(FALLBACK_URL).then((copy) => { if (!older(copy, github)) github = copy; }))
+      .then(update)
+      .catch(() => {})  // neither answered: keep what is on screen
+      .then(() => {
+        reading = false;
+        if (!document.hidden) liveTimer = setTimeout(readLive, watched && watched.voteOn ? 10e3 : 60e3);
+      });
+  }
+
   if (TRACKER.generatedAt) {
     const when = new Date(TRACKER.generatedAt).toLocaleString("en-US", { month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
     $("asof").textContent = "Last update: " + when + ".";
@@ -635,11 +708,17 @@
   window.addEventListener("resize", () => { popWidths.clear(); cancelAnimationFrame(frame); frame = requestAnimationFrame(relayout); });  // once per frame
   $("sort").addEventListener("change", fitPills);
   if (document.fonts) { document.fonts.ready.then(refit); document.fonts.addEventListener("loadingdone", refit); }
+  applyResults((window.LIVE && window.LIVE.results) || []);
   readParams();
   tally();
   key();
   render();
   loadList();
+  if (LIVE_URL) {
+    shown = JSON.stringify([github.bills, github.houseNext, github.senateNext, github.reports, github.results]);
+    readLive();
+    document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(liveTimer); else readLive(); });
+  }
 
   /* Jump to a bill when the page opens with #billid */
   if (location.hash) {

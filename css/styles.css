@@ -194,6 +194,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .mergesvg path.on { stroke: var(--law); }
 .hist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
 .hist li { font-size: 14px; }
+.hist li.unofficial, .hist li.unofficial time { color: var(--session); }  /* reported by the news, not yet official */
 .now time, .hist time { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
 .empty { text-align: center; color: var(--muted); padding: 40px 0; border-top: 2px solid var(--ink); }
 

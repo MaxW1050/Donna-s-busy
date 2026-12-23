@@ -5,7 +5,7 @@ import XCTest
 /// The expected values recorded from the real web page by ios/tools/make_golden.mjs.
 private struct Golden: Decodable {
     struct GRun: Decodable { var text: String; var party: String?; var bold: Bool; var live: Bool }
-    struct GItem: Decodable { var date: String; var runs: [GRun]; var source: Source? }
+    struct GItem: Decodable { var unofficial: Bool?; var date: String; var runs: [GRun]; var source: Source? }
     struct GStation: Decodable {
         var state: String; var final: Bool; var label: String; var labelDone: Bool; var labelCurrent: Bool
         var hasTip: Bool; var a11y: String; var at: Double; var tip: [[GRun]]?
@@ -199,6 +199,7 @@ final class ParityTests: XCTestCase {
                 check(history.count, g.history.count, "\(g.id): history count")
                 for (i, (item, expected)) in zip(history, g.history).enumerated() {
                     compare(item, to: expected, "\(g.id) history \(i)")
+                    check(item.unofficial, expected.unofficial ?? false, "\(g.id) history \(i) unofficial")
                 }
             }
         }

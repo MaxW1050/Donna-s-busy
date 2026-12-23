@@ -58,6 +58,8 @@ public struct HistoryItem: Equatable, Sendable {
     public var date: String
     public var runs: [Run]
     public var source: Source?
+    /// Reported by the news and not yet in the official record: shown in orange.
+    public var unofficial = false
 }
 
 public struct TallyPart: Equatable, Sendable {
@@ -91,7 +93,29 @@ public struct Rules: Sendable {
         let name: String
     }
 
-    public init(snapshot: Snapshot, now: Date, control: Control = .current) {
+    /// The stage an official vote in this chamber would move the bill to, or nil if the bill is not waiting on it.
+    private static func waitingStage(_ bill: Bill, chamber: String) -> String? {
+        let station = chamber.lowercased() == bill.origin ? "first" : "second"
+        let ready = station == "first" ? bill.stage == "introduced" || bill.stage == "committee" : bill.stage == "first"
+        return ready && bill.vetoed != true && bill.rejected != true ? station : nil
+    }
+
+    /// An official passage vote moves the line without waiting for Congress.gov. News never does.
+    private static func applying(_ results: [LiveResult], to bill: Bill) -> Bill {
+        var bill = bill
+        for result in results where result.passed && result.bill == bill.id {
+            guard let station = waitingStage(bill, chamber: result.chamber) else { continue }
+            bill.stage = station
+            bill.tips[station] = result.note
+        }
+        return bill
+    }
+
+    public init(snapshot original: Snapshot, now: Date, control: Control = .current) {
+        var snapshot = original
+        if let results = snapshot.live?.results, !results.isEmpty {
+            snapshot.tracker.bills = snapshot.tracker.bills.map { Rules.applying(results, to: $0) }
+        }
         self.snapshot = snapshot
         self.now = now
         self.control = control
@@ -536,13 +560,32 @@ public struct Rules: Sendable {
 
     /// Whether `history(_:)` has anything in it, without building it.
     public func hasHistory(_ bill: Bill) -> Bool {
-        bill.events.count - (latestIndex(bill) == nil ? 0 : 1) > 0
+        bill.events.count - (latestIndex(bill) == nil ? 0 : 1) > 0 || !reports(bill).isEmpty
     }
 
-    /// Every event except the one shown as the latest update, newest first.
+    /// What the news reports for this bill, while the bill still waits on that chamber.
+    private func reports(_ bill: Bill) -> [LiveReport] {
+        // The bill as the rules hold it, so an official result already applied hides the report.
+        let current = byID[bill.id] ?? bill
+        return (snapshot.live?.reports ?? []).filter { $0.bill == bill.id && Rules.waitingStage(current, chamber: $0.chamber) != nil }
+    }
+
+    private func unofficial(_ report: LiveReport) -> HistoryItem {
+        let names = report.outlets.count < 3 ? report.outlets.joined(separator: " and ")
+            : report.outlets.dropLast().joined(separator: ", ") + " and " + (report.outlets.last ?? "")
+        let verb = report.outlets.count > 1 ? " report the " : " reports the "
+        let text = names + verb + report.chamber + " " + report.outcome + " this bill. Not yet official."
+        let day = Rules.parseDate(report.at).map { date in
+            let parts = Rules.easternCalendar.dateComponents([.year, .month, .day], from: date)
+            return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+        } ?? ""
+        return HistoryItem(date: Rules.formatDate(day), runs: [Run(text: text)], source: nil, unofficial: true)
+    }
+
+    /// What the news reports, then every event except the one shown as the latest update, newest first.
     public func history(_ bill: Bill) -> [HistoryItem] {
         let skip = latestIndex(bill)
-        return bill.events.enumerated().reversed().compactMap { index, event in
+        return reports(bill).map(unofficial) + bill.events.enumerated().reversed().compactMap { index, event in
             index == skip ? nil : item(date: event.date, text: event.text, source: event.source)
         }
     }

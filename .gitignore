@@ -5,3 +5,5 @@ xcuserdata/
 *.xcuserstate
 .build/
 .swiftpm/
+worker/.wrangler/
+worker/node_modules/

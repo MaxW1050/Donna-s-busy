@@ -239,8 +239,8 @@ final class RulesTests: XCTestCase {
 
     func testAPartnerLineWithNoJoiningLineKeepsItsPresidentStation() throws {
         // H.R. 1 is superseded (its twin was presented), so S. 2's line does not join it.
-        let twin = Bill(id: "s2", number: "S. 2", origin: "senate", title: "A bill", stage: "second", presented: true,
-                        tips: ["law": "Presented to the President, Dec 18, 2025."])
+        let twin = Bill(id: "s2", number: "S. 2", origin: "senate", title: "A bill", stage: "second",
+                        tips: ["law": "Presented to the President, Dec 18, 2025."], presented: true)
         let bill = waiting { $0.twin = twin }
         let r = rules(bill)
         XCTAssertTrue(r.isSuperseded(bill))
@@ -267,5 +267,23 @@ final class RulesTests: XCTestCase {
             let deadBill = waiting { $0.twin = liveTwin; $0.vetoed = vetoed; $0.rejected = rejected }
             XCTAssertFalse(rules(deadBill).joinsPartner(liveTwin), "a dead bill's partner does not join it")
         }
+    }
+
+    func testAnOfficialPassageMovesTheLineAndNewsDoesNot() {
+        let bill = Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "A bill", stage: "committee")
+        let report = LiveReport(bill: "hr1", chamber: "House", outcome: "passed", outlets: ["AP"], at: "2026-12-20T19:59:00Z")
+        let reported = rules(bill, live: LiveData(reports: [report]))
+        XCTAssertEqual(reported.meter(reported.snapshot.tracker.bills[0], withPopup: true).step, 2)
+        XCTAssertTrue(reported.hasHistory(bill))
+        XCTAssertEqual(reported.history(bill).map { $0.runs.map(\.text).joined() }, ["AP reports the House passed this bill. Not yet official."])
+        XCTAssertEqual(reported.history(bill).first?.unofficial, true)
+
+        let result = LiveResult(bill: "hr1", chamber: "House", passed: true, note: "House passed 300-100, Dec 20")
+        let official = rules(bill, live: LiveData(results: [result], reports: [report]))
+        XCTAssertEqual(official.meter(official.snapshot.tracker.bills[0], withPopup: true).step, 3)
+        XCTAssertFalse(official.hasHistory(official.snapshot.tracker.bills[0]), "the report is gone once the line has moved")
+
+        let failed = rules(bill, live: LiveData(results: [LiveResult(bill: "hr1", chamber: "House", passed: false, note: "n")]))
+        XCTAssertEqual(failed.snapshot.tracker.bills[0].stage, "committee")
     }
 }
