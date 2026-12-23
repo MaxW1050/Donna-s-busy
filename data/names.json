@@ -36,17 +36,49 @@
    "suggested": [],
    "title": "Providing for the reappointment of Denise O\u2019Leary as a citizen Regent of the Board of Regents of the Smithsonian Institution."
   },
+  "hr10136": {
+   "names": [
+    "crossett experimental forest act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "crossett experimental forest act"
+   ],
+   "title": "Crossett Experimental Forest Act of 2026"
+  },
   "hr1045": {
    "names": [
     "utah wildfire act",
-    "utah wildfire research act"
+    "utah wildfire research act",
+    "utah wildfire research institute act"
    ],
    "stage": "second",
    "suggested": [
     "utah wildfire act",
-    "utah wildfire research act"
+    "utah wildfire research act",
+    "utah wildfire research institute act"
    ],
    "title": "Utah Wildfire Research Institute Act of 2025"
+  },
+  "hr11373": {
+   "names": [
+    "secure 2 0 act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "secure 2 0 act"
+   ],
+   "title": "To amend the Internal Revenue Code of 1986 to make corrections and clarifications relating to the SECURE 2.0 Act of 2022."
+  },
+  "hr11424": {
+   "names": [
+    "water resources development act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "water resources development act"
+   ],
+   "title": "Sam Graves Water Resources Development Act of 2026"
   },
   "hr1628": {
    "names": [
@@ -69,6 +101,12 @@
     "bolts ditch act"
    ],
    "title": "Bolts Ditch Act"
+  },
+  "hr1829": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Apache County and Navajo County Conveyance Act of 2026"
   },
   "hr1964": {
    "names": [
@@ -97,14 +135,16 @@
    "title": "Save Our Shrimpers Act"
   },
   "hr2159": {
-   "names": [
-    "crime database act"
-   ],
+   "names": [],
    "stage": "second",
-   "suggested": [
-    "crime database act"
-   ],
+   "suggested": [],
    "title": "Count the Crimes to Cut Act"
+  },
+  "hr2252": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "North Dakota Trust Lands Completion Act of 2026"
   },
   "hr2290": {
    "names": [],
@@ -149,15 +189,9 @@
    "title": "To name the Department of Veterans Affairs community-based outpatient clinic in Lubbock, Texas, as the \"Lieutenant General Bernie Mittemeyer VA Clinic\"."
   },
   "hr2625": {
-   "names": [
-    "veterans employment act",
-    "veterans employment readiness act"
-   ],
+   "names": [],
    "stage": "second",
-   "suggested": [
-    "veterans employment act",
-    "veterans employment readiness act"
-   ],
+   "suggested": [],
    "title": "Veterans Employment Readiness Yield Act of 2025"
   },
   "hr2709": {
@@ -181,23 +215,15 @@
    "title": "Benton MacKaye National Scenic Trail Feasibility Study Act of 2026"
   },
   "hr2805": {
-   "names": [
-    "broadband act"
-   ],
+   "names": [],
    "stage": "second",
-   "suggested": [
-    "broadband act"
-   ],
+   "suggested": [],
    "title": "PLAN for Broadband Act"
   },
   "hr3100": {
-   "names": [
-    "child act"
-   ],
+   "names": [],
    "stage": "second",
-   "suggested": [
-    "child act"
-   ],
+   "suggested": [],
    "title": "CHILD Act of 2026"
   },
   "hr3187": {
@@ -239,14 +265,22 @@
    "title": "Continued Rapid Ohia Death Response Act of 2025"
   },
   "hr3922": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Cross-Boundary Wildfire Solutions Act"
+  },
+  "hr3937": {
    "names": [
-    "wildfire mitigation act"
+    "wabeno act",
+    "wabeno economic act"
    ],
    "stage": "second",
    "suggested": [
-    "wildfire mitigation act"
+    "wabeno act",
+    "wabeno economic act"
    ],
-   "title": "Cross-Boundary Wildfire Solutions Act"
+   "title": "Wabeno Economic Development Act"
   },
   "hr4283": {
    "names": [],
@@ -296,11 +330,243 @@
    "suggested": [],
    "title": "Star-Spangled Summit Act of 2026"
   },
+  "hr5174": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To make revisions in title 51, United States Code, as necessary to keep the title current, and to make technical amendments to improve the United States Code."
+  },
+  "hr5182": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To make improvements in the enactment of title 54, United States Code, into a positive law title and to correct related technical errors."
+  },
+  "hr5210": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To make technical amendments to update statutory references to certain provisions classified to title 2, United States Code, title 50, United States Code, and title 52, United States Code, and to correct related technical errors."
+  },
+  "hr5645": {
+   "names": [
+    "faith security act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "faith security act"
+   ],
+   "title": "Pray Safe Act of 2025"
+  },
+  "hr5688": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Non-Domiciled CDL Integrity Act"
+  },
+  "hr5729": {
+   "names": [
+    "grand canyon restoration act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "grand canyon restoration act"
+   ],
+   "title": "North Rim Restoration Act"
+  },
+  "hr6006": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 401 North Elm Street in Tuskegee, Alabama, as the \"Tuskegee Airmen Memorial Post Office\"."
+  },
+  "hr6099": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 2200 South Salina Street in Syracuse, New York, as the \"Wallie Howard Jr. Post Office Building\"."
+  },
+  "hr6207": {
+   "names": [
+    "chip act",
+    "chip equip act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "chip act",
+    "chip equip act"
+   ],
+   "title": "Chip EQUIP Act"
+  },
+  "hr6365": {
+   "names": [
+    "wintergreen bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "wintergreen bill"
+   ],
+   "title": "Wintergreen Emergency Egress Act"
+  },
+  "hr6470": {
+   "names": [
+    "baseline updates act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "baseline updates act"
+   ],
+   "title": "Increasing Baseline Updates Act"
+  },
+  "hr6685": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To amend the Internal Revenue Code of 1986 to establish an exception for multiemployer plan participants to the requirements for automatic enrollment."
+  },
+  "hr6703": {
+   "names": [
+    "america the beautiful act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "america the beautiful act"
+   ],
+   "title": "America the Beautiful Act"
+  },
+  "hr6963": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the community-based outpatient clinic of the Department of Veterans Affairs in Lafayette, Louisiana, as the \"Rodney C. Hamilton Sr. VA Clinic\"."
+  },
+  "hr7031": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Making National Parks Safer Act"
+  },
+  "hr7254": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To amend the National Trails System Act to direct the Secretary of the Interior to conduct a study on the feasibility of designating the Bay Area Ridge National Scenic Trail, and for other purposes."
+  },
+  "hr7273": {
+   "names": [
+    "nasa bill",
+    "nasa authorization bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "nasa bill",
+    "nasa authorization bill"
+   ],
+   "title": "NASA Authorization Act"
+  },
+  "hr7365": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 1225 Kempsville Road in Virginia Beach, Virginia, as the \"Colonel Edward Shames Post Office Building\"."
+  },
+  "hr7448": {
+   "names": [
+    "terrorism advisory act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "terrorism advisory act"
+   ],
+   "title": "Modernizing and Improving the National Terrorism Advisory System Act of 2026"
+  },
+  "hr7613": {
+   "names": [
+    "rotor act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "rotor act"
+   ],
+   "title": "ROTOR Act"
+  },
+  "hr8195": {
+   "names": [
+    "cormorant management act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "cormorant management act"
+   ],
+   "title": "Responsible Cormorant Management and Control Act of 2026"
+  },
+  "hr8225": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\"."
+  },
   "hr831": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "Lower Colorado River Multi-Species Conservation Program Amendment Act of 2025"
+  },
+  "hr8326": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 16 Rev Dr Martin Luther King Jr Drive in Willingboro, New Jersey, as the \"James A. Cotten Post Office\"."
+  },
+  "hr8409": {
+   "names": [
+    "disaster assistance bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "disaster assistance bill"
+   ],
+   "title": "Post-Disaster Protection Act"
+  },
+  "hr8419": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 3255 Northwest 94th Avenue in Coral Springs, Florida, as the \"Nancy Metayer Post Office Building\"."
+  },
+  "hr8730": {
+   "names": [
+    "connected vehicle security act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "connected vehicle security act"
+   ],
+   "title": "Connected Vehicle Security Act of 2026"
+  },
+  "hr8770": {
+   "names": [
+    "aviation security act",
+    "tsa bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "aviation security act",
+    "tsa bill"
+   ],
+   "title": "SAFEGUARDS Act of 2026"
+  },
+  "hr8945": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 86\u2013014 Farrington Highway in Wai'anae, Hawai'i, as the \"U.S. Representative Colleen Hanabusa Post Office Building\"."
+  },
+  "hr8999": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 324 Washington Avenue, Suite 1 in Grand Haven, Michigan, as the \"Ell Thomas Simantz Post Office Building\"."
   },
   "hr900": {
    "names": [
@@ -311,6 +577,50 @@
     "sinkhole mapping act"
    ],
    "title": "Sinkhole Mapping Act of 2025"
+  },
+  "hr9026": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 80 Atlantic Avenue in Oceanside, New York, as the \"Detective Luis G. Alvarez Post Office\"."
+  },
+  "hr9342": {
+   "names": [
+    "gpo modernization act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "gpo modernization act"
+   ],
+   "title": "GPO Modernization Act of 2026"
+  },
+  "hr9570": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 117 West Lovett Street in Charlotte, Michigan, as the \"Francis C. Flaherty Post Office Building\"."
+  },
+  "hr9785": {
+   "names": [
+    "missouri river water bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "missouri river water bill"
+   ],
+   "title": "South Dakota Water Feasibility Studies Act"
+  },
+  "s282": {
+   "names": [
+    "katahdin bill",
+    "katahdin woods bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "katahdin bill",
+    "katahdin woods bill"
+   ],
+   "title": "Katahdin Woods and Waters National Monument Access Act"
   }
  },
  "congress": 119
