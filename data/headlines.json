@@ -63,8 +63,20 @@
   {
    "bill": "hr11270",
    "date": "2026-12-23",
+   "source": "Reuters",
+   "title": "Trump signs first US farm bill since 2018 as growers struggle with high costs"
+  },
+  {
+   "bill": "hr11270",
+   "date": "2026-12-23",
    "source": "The Hill",
    "title": "Trump signs farm bill, food stamp fraud executive order"
+  },
+  {
+   "bill": "hr11270",
+   "date": "2026-12-23",
+   "source": "Washington Examiner",
+   "title": "Trump signs farm bill, delaying SNAP cuts for two years"
   },
   {
    "bill": "hr11270",
@@ -119,6 +131,12 @@
    "date": "2026-12-23",
    "source": "AP News",
    "title": "A 5-year farm bill to expand ethanol in gasoline and delay SNAP changes is soon to become law"
+  },
+  {
+   "bill": "hr11270",
+   "date": "2026-12-23",
+   "source": "AP News",
+   "title": "A 5-year farm bill to expand ethanol in gasoline and delay SNAP changes becomes law"
   },
   {
    "bill": "hr11270",

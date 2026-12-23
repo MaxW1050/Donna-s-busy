@@ -82,6 +82,22 @@
    ],
    "title": "Crossett Experimental Forest Act of 2026"
   },
+  "hr10159": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "To authorize the Secretary of the Army to convey to the State of North Carolina a certain parcel of real property located at Fort Bragg, North Carolina, on which the State shall construct a veterans\u2019 State home, and for other purposes."
+  },
+  "hr10167": {
+   "names": [
+    "penny act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "penny act"
+   ],
+   "title": "Common Cents Act"
+  },
   "hr10234": {
    "names": [],
    "stage": "committee",
@@ -811,6 +827,12 @@
    "suggested": [],
    "title": "To amend the Catawba Indian Tribe of South Carolina Land Claims Settlement Act of 1993."
   },
+  "hr4464": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Preventive Health Savings Act"
+  },
   "hr4465": {
    "names": [],
    "stage": "second",
@@ -943,6 +965,16 @@
    ],
    "title": "American Franchise Act"
   },
+  "hr5284": {
+   "names": [
+    "social security retirement bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "social security retirement bill"
+   ],
+   "title": "Claiming Age Clarity Act"
+  },
   "hr5349": {
    "names": [
     "tax court bill"
@@ -966,6 +998,12 @@
     "route 66 bill"
    ],
    "title": "Route 66 National Historic Trail Designation Act"
+  },
+  "hr5490": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Dismantle Foreign Scam Syndicates Act"
   },
   "hr5517": {
    "names": [
@@ -1084,6 +1122,18 @@
     "chip equip act"
    ],
    "title": "Chip EQUIP Act"
+  },
+  "hr6213": {
+   "names": [
+    "heat bill",
+    "heat workforce bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "heat bill",
+    "heat workforce bill"
+   ],
+   "title": "Heat Workforce Standards Act of 2026"
   },
   "hr6247": {
    "names": [],
@@ -1213,6 +1263,12 @@
    "suggested": [],
    "title": "SECURE Grid Act"
   },
+  "hr7269": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Helping Our People Act of 2026"
+  },
   "hr7273": {
    "names": [
     "nasa bill",
@@ -1250,6 +1306,16 @@
     "terrorism advisory act"
    ],
    "title": "Modernizing and Improving the National Terrorism Advisory System Act of 2026"
+  },
+  "hr7466": {
+   "names": [
+    "safe cattle act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "safe cattle act"
+   ],
+   "title": "SAFE CATTLE Act"
   },
   "hr7495": {
    "names": [],
@@ -1365,6 +1431,18 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 16 Rev Dr Martin Luther King Jr Drive in Willingboro, New Jersey, as the \"James A. Cotten Post Office\"."
   },
+  "hr8352": {
+   "names": [
+    "criminal history act",
+    "criminal history access act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "criminal history act",
+    "criminal history access act"
+   ],
+   "title": "Criminal History Access Act of 2026"
+  },
   "hr8359": {
    "names": [],
    "stage": "first",
@@ -1401,6 +1479,14 @@
    ],
    "title": "Pre-Payment Fraud Prevention and Treasury Data Access Act"
   },
+  "hr8473": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "veterinary services act"
+   ],
+   "title": "Veterinary Services to Improve Public Health in Rural Communities Act"
+  },
   "hr8481": {
    "names": [
     "no contact order act",
@@ -1412,6 +1498,12 @@
     "kayleigh s law act"
    ],
    "title": "Kayleigh\u2019s Law Act of 2026"
+  },
+  "hr8483": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Barona Group of Capitan Grande Band of Mission Indians Land Transfer Act of 2026"
   },
   "hr8546": {
    "names": [
@@ -1465,6 +1557,16 @@
    "suggested": [],
    "title": "Geese House Site Conveyance Act"
   },
+  "hr8705": {
+   "names": [
+    "charlie act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "charlie act"
+   ],
+   "title": "CHARLIE Act"
+  },
   "hr8730": {
    "names": [
     "connected vehicle security act"
@@ -1512,6 +1614,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 86\u2013014 Farrington Highway in Wai'anae, Hawai'i, as the \"U.S. Representative Colleen Hanabusa Post Office Building\"."
+  },
+  "hr8954": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Tribal Regulatory Reform Implementation Act of 2026"
   },
   "hr8957": {
    "names": [],
@@ -1566,6 +1674,16 @@
     "america the beautiful act"
    ],
    "title": "America the Beautiful Act"
+  },
+  "hr9269": {
+   "names": [
+    "civil rights network act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "civil rights network act"
+   ],
+   "title": "Renewing the African American Civil Rights Network Act"
   },
   "hr9327": {
    "names": [
@@ -1670,6 +1788,18 @@
     "higher education act"
    ],
    "title": "Less Bureaucracy, Better Higher Education Act"
+  },
+  "hr9640": {
+   "names": [
+    "earth mri act",
+    "earth mri reauthorization act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "earth mri act",
+    "earth mri reauthorization act"
+   ],
+   "title": "Earth MRI Reauthorization Act of 2026"
   },
   "hr973": {
    "names": [],
@@ -1851,6 +1981,12 @@
    "stage": "second",
    "suggested": [],
    "title": "A bill to require the Secretary of Agriculture to release a reversionary interest in certain land in the Black River State Forest in Millston, Wisconsin, and for other purposes."
+  },
+  "s1288": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Finger Lakes National Heritage Area Act"
   },
   "s1316": {
    "names": [
@@ -2211,6 +2347,12 @@
    ],
    "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026"
   },
+  "s2479": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Reserve Organization of America Charter Amendments Act of 2026"
+  },
   "s2511": {
    "names": [
     "college transparency act"
@@ -2271,6 +2413,12 @@
     "supply chain act"
    ],
    "title": "Promoting Resilient Supply Chains Act of 2025"
+  },
+  "s2586": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "MARA Act of 2026"
   },
   "s2644": {
    "names": [],
@@ -2339,6 +2487,16 @@
     "katahdin woods bill"
    ],
    "title": "Katahdin Woods and Waters National Monument Access Act"
+  },
+  "s2883": {
+   "names": [
+    "shellfish act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "shellfish act"
+   ],
+   "title": "Quantifying Uncertainty and Action to Help Optimize Growth of Shellfish Act of 2025"
   },
   "s2887": {
    "names": [
@@ -2464,6 +2622,17 @@
    ],
    "title": "Improving Access to Workers\u2019 Compensation for Injured Federal Workers Act of 2025"
   },
+  "s3301": {
+   "names": [
+    "chip equipment act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "chip act",
+    "chip equipment act"
+   ],
+   "title": "Chip Equipment Quality, Usefulness, and Integrity Protection Act of 2026"
+  },
   "s3321": {
    "names": [
     "family leave act"
@@ -2543,6 +2712,12 @@
     "telecommunications act"
    ],
    "title": "Satellite and Telecommunications Streamlining Act"
+  },
+  "s3741": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Biosecurity Modernization and Innovation Act of 2026"
   },
   "s3791": {
    "names": [
@@ -2636,6 +2811,12 @@
    "suggested": [],
    "title": "Air Traffic Situational Awareness Enhancement Act"
   },
+  "s3954": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "No Lifeline for Dead People Act"
+  },
   "s4009": {
    "names": [
     "forced organ harvesting act"
@@ -2710,6 +2891,24 @@
    "suggested": [],
    "title": "Youth AI Privacy Act"
   },
+  "s4238": {
+   "names": [
+    "endless mountains act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "endless mountains act"
+   ],
+   "title": "Endless Mountains National Heritage Area Act"
+  },
+  "s4256": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "pilot bill"
+   ],
+   "title": "Airmen Certificate Accessibility Act"
+  },
   "s432": {
    "names": [
     "fort ontario bill",
@@ -2774,6 +2973,26 @@
    ],
    "title": "Federal Emergency Mobilization Accountability (FEMA) Workforce Planning Act"
   },
+  "s4445": {
+   "names": [
+    "veterans fraud act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "veterans fraud act"
+   ],
+   "title": "Veterans Protection from Fraud Act of 2026"
+  },
+  "s4448": {
+   "names": [
+    "broadband permits act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "broadband permits act"
+   ],
+   "title": "Accelerating Broadband Permits Act of 2026"
+  },
   "s4460": {
    "names": [
     "rural hospital bill"
@@ -2795,6 +3014,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\"."
+  },
+  "s4538": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Washington\u2019s Trail\u20141753 National Historic Trail Feasibility Study Act of 2026"
   },
   "s4573": {
    "names": [
@@ -2994,6 +3219,12 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 200 1st Avenue Southeast in Austin, Minnesota, as the \"John Madden Memorial Post Office\"."
   },
+  "s5251": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "ACPAC Modernization Act"
+  },
   "s527": {
    "names": [
     "prescription pricing act",
@@ -3056,11 +3287,27 @@
    ],
    "title": "Telecommunications Cybersecurity and Resilience Act"
   },
+  "s5663": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "PROOF Act"
+  },
   "s5691": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "Memorializing Peace Corps Service Act"
+  },
+  "s5718": {
+   "names": [
+    "trucker bathroom access act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "trucker bathroom access act"
+   ],
+   "title": "Trucker Bathroom Access Act"
   },
   "s572": {
    "names": [
@@ -3083,6 +3330,16 @@
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 107 North Hoyne Avenue in Fritch, Texas, as the \"Chief Zeb Smith Post Office\"."
+  },
+  "s580": {
+   "names": [
+    "ccp labor bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ccp labor bill"
+   ],
+   "title": "Combating CCP Labor Abuses Act of 2026"
   },
   "s5848": {
    "names": [],
@@ -3163,6 +3420,16 @@
    "stage": "second",
    "suggested": [],
    "title": "Theodore Roosevelt Presidential Library Act"
+  },
+  "s69": {
+   "names": [
+    "section 230 bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "section 230 bill"
+   ],
+   "title": "COLLUDE Act"
   },
   "s71": {
    "names": [
@@ -3289,11 +3556,59 @@
    "suggested": [],
    "title": "A resolution recognizing the strategic importance of the Arctic region and supporting continued congressional engagement with Arctic allies and partners."
   },
+  "sres858": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life and legacy of the late Constance Benjamin Clery."
+  },
   "sres954": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the service and sacrifice of women veterans."
+  },
+  "sres964": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 21, 2026, as National Adoption Day and November 2026 as National Adoption Month to promote national awareness of adoption and the children awaiting families, celebrating children and families involved in adoption, and encouraging the people of the United States to secure safety, permanency, and well-being for all children."
+  },
+  "sres965": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Milwaukee Brewers on winning the 2026 Major League Baseball World Series."
+  },
+  "sres966": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 19, 2026, as \"National Rural Health Day\"."
+  },
+  "sres967": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life and legacy of Fiona the hippopotamus of the Cincinnati Zoo and Botanical Garden, and expressing the gratitude of the Senate to the staff of the Cincinnati Zoo for their extraordinary care and dedication."
+  },
+  "sres969": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing National Native American Heritage Month and celebrating the heritages and cultures of Native Americans and the contributions of Native Americans to the United States."
+  },
+  "sres970": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending and congratulating Texas Southmost College for 100 years of service to the State of Texas and the United States."
+  },
+  "sres971": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of November 8, 2026, as \"National First-Generation College Celebration Day\"."
   },
   "sres972": {
    "names": [],
