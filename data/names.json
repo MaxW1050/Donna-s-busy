@@ -1,5 +1,17 @@
 {
  "bills": {
+  "hjres210": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Nonroad Engine Pollution Control Standards; Ocean-Going Vessels At-Berth; Notice of Decision\"."
+  },
+  "hjres213": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule issued by the Environmental Protection Agency relating to the \"California State Nonroad Engine Pollution Control Standards; Commercial Harbor Craft Regulations; Notice of Decision\"."
+  },
   "hjres223": {
    "names": [],
    "stage": "second",
@@ -35,6 +47,18 @@
    "stage": "second",
    "suggested": [],
    "title": "Providing for the reappointment of Denise O\u2019Leary as a citizen Regent of the Board of Regents of the Smithsonian Institution."
+  },
+  "hr1008": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 298 Route 292 in Holmes, New York, as the \"Sheriff Adrian 'Butch' Anderson Post Office Building\"."
+  },
+  "hr1009": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 86 Main Street in Haverstraw, New York, as the \"Paul Piperato Post Office Building\"."
   },
   "hr10136": {
    "names": [
@@ -90,6 +114,50 @@
    ],
    "title": "Sam Graves Water Resources Development Act of 2026"
   },
+  "hr1372": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 300 Macedonia Lane in Knoxville, Tennessee, as the \"Reverend Harold Middlebrook Post Office Building\"."
+  },
+  "hr1431": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 2407 State Route 71, Suite 1, in Spring Lake, New Jersey, as the \"James J. Howard Post Office\"."
+  },
+  "hr1493": {
+   "names": [
+    "traumatic brain injury act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "traumatic brain injury act"
+   ],
+   "title": "Dennis John Benigno Traumatic Brain Injury Program Reauthorization Act of 2026"
+  },
+  "hr152": {
+   "names": [
+    "disaster assistance act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "disaster assistance act"
+   ],
+   "title": "Federal Disaster Assistance Coordination Act"
+  },
+  "hr1612": {
+   "names": [
+    "flatside wilderness act",
+    "flatside wilderness additions act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "flatside wilderness act",
+    "flatside wilderness additions act"
+   ],
+   "title": "Flatside Wilderness Additions Act"
+  },
   "hr1628": {
    "names": [
     "761st tank battalion bill",
@@ -101,6 +169,18 @@
     "761st tank battalion congressional bill"
    ],
    "title": "761st Tank Battalion Congressional Gold Medal Act"
+  },
+  "hr1681": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Expediting Federal Broadband Deployment Reviews Act"
+  },
+  "hr1706": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 1200 William Street, Room 200, in Buffalo, New York, as the \"William J. Donovan Post Office Building\"."
   },
   "hr1729": {
    "names": [
@@ -118,6 +198,12 @@
    "suggested": [],
    "title": "Apache County and Navajo County Conveyance Act of 2026"
   },
+  "hr1830": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 840 Front Street in Casselton, North Dakota, as the \"Commander Delbert Austin Olson Post Office\"."
+  },
   "hr185": {
    "names": [
     "epstein bill",
@@ -129,6 +215,12 @@
     "epstein files bill"
    ],
    "title": "Epstein Files Transparency Act II"
+  },
+  "hr1919": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Anti-CBDC Surveillance State Act"
   },
   "hr1964": {
    "names": [
@@ -146,6 +238,12 @@
    "suggested": [],
    "title": "Lake Winnibigoshish Land Exchange Act of 2025"
   },
+  "hr1993": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "25th Anniversary of 9/11 Commemorative Coin Act"
+  },
   "hr2071": {
    "names": [
     "shrimp act"
@@ -162,11 +260,37 @@
    "suggested": [],
    "title": "Count the Crimes to Cut Act"
   },
+  "hr2175": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 130 South Patterson Avenue in Santa Barbara, California, as the \"Brigadier General Frederick R. Lopez Post Office Building\"."
+  },
+  "hr2247": {
+   "names": [
+    "pilot bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "pilot bill"
+   ],
+   "title": "Airmen Certificate Accessibility Act"
+  },
   "hr2252": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "North Dakota Trust Lands Completion Act of 2026"
+  },
+  "hr226": {
+   "names": [
+    "cherokee lands act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "cherokee lands act"
+   ],
+   "title": "Eastern Band of Cherokee Historic Lands Reacquisition Act"
   },
   "hr2290": {
    "names": [],
@@ -198,11 +322,33 @@
    "suggested": [],
    "title": "SHARE Act of 2026"
   },
+  "hr2466": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 5225 Harrison Avenue in Rockford, Illinois, as the \"Jay P. Larson Post Office Building\"."
+  },
+  "hr2480": {
+   "names": [
+    "semiconductor act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "semiconductor act"
+   ],
+   "title": "Securing Semiconductor Supply Chains Act of 2025"
+  },
   "hr2488": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 3817 Marysville Boulevard in Sacramento, California, as the \"Grantland Johnson Post Office\"."
+  },
+  "hr2493": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Improving Care in Rural America Reauthorization Act of 2025"
   },
   "hr255": {
    "names": [],
@@ -236,11 +382,23 @@
    ],
    "title": "Benton MacKaye National Scenic Trail Feasibility Study Act of 2026"
   },
+  "hr2785": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "New Mexico Land Grant-Mercedes Historical or Traditional Use Cooperation and Coordination Act"
+  },
   "hr2805": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "PLAN for Broadband Act"
+  },
+  "hr2916": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To authorize, ratify, and confirm the Agreement of Settlement and Compromise to Resolve the Akwesasne Mohawk Land Claim in the State of New York, and for other purposes."
   },
   "hr3100": {
    "names": [],
@@ -253,6 +411,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To require the Secretary of Agriculture to convey a parcel of property of the Forest Service to Perry County, Arkansas, and for other purposes."
+  },
+  "hr323": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 80 Prospect Street in Avon, New York, as the \"Officer Anthony Mazurkiewicz Memorial Post Office Building\"."
   },
   "hr3286": {
    "names": [],
@@ -275,6 +439,28 @@
     "aquifer recharge bill"
    ],
    "title": "To amend the Aquifer Recharge Flexibility Act to clarify a provision relating to conveyances for aquifer recharge purposes."
+  },
+  "hr3350": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 340 East 1st Street in Tustin, California, as the \"Ursula Ellen Kennedy Post Office Building\"."
+  },
+  "hr3393": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 12208 North 19th Avenue in Phoenix, Arizona, as the \"Officer Zane T. Coolidge Post Office\"."
+  },
+  "hr3491": {
+   "names": [
+    "down syndrome act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "down syndrome act"
+   ],
+   "title": "DeOndra Dixon INCLUDE Project Act of 2025"
   },
   "hr375": {
    "names": [
@@ -312,11 +498,31 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1157 West Mission Avenue in Escondido, California, as the \"Captain E. Royce Williams Post Office Building\"."
   },
+  "hr4284": {
+   "names": [
+    "cemetery conveyance act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "cemetery conveyance act"
+   ],
+   "title": "Small Cemetery Conveyance Act"
+  },
   "hr4288": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "To name the Department of Veterans Affairs community-based outpatient clinic in San Jose, California, as the \"Corporal Patrick D. Tillman VA Clinic\"."
+  },
+  "hr4382": {
+   "names": [
+    "olympic coins act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "olympic coins act"
+   ],
+   "title": "America\u2019s Olympic and Paralympic Games Commemorative Coins Act"
   },
   "hr4405": {
    "names": [
@@ -329,6 +535,12 @@
     "epstein files act"
    ],
    "title": "Epstein Files Transparency Act"
+  },
+  "hr4463": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To amend the Catawba Indian Tribe of South Carolina Land Claims Settlement Act of 1993."
   },
   "hr4465": {
    "names": [],
@@ -360,11 +572,35 @@
    "suggested": [],
    "title": "To make technical amendments to update statutory references to certain provisions which were formerly classified to chapters 14 and 19 of title 25, United States Code, and to correct related technical errors."
   },
+  "hr4635": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 890 East 152nd Street in Cleveland, Ohio, as the \"Technical Sergeant Alma Gladys Minter Post Office Building\"."
+  },
+  "hr4662": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 6444 San Fernando Road in Glendale, California, as the \"Paul Ignatius Post Office\"."
+  },
   "hr4684": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "Star-Spangled Summit Act of 2026"
+  },
+  "hr4707": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 1019 Avenue H in Fort Madison, Iowa, as the \"Martin L. Graber Post Office\"."
+  },
+  "hr5058": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 46164 Westlake Drive in Sterling, Virginia, as the \"Firefighter Trevor Brown Post Office Building\"."
   },
   "hr5174": {
    "names": [],
@@ -384,6 +620,24 @@
    "suggested": [],
    "title": "To make technical amendments to update statutory references to certain provisions classified to title 2, United States Code, title 50, United States Code, and title 52, United States Code, and to correct related technical errors."
   },
+  "hr5362": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To name the Department of Veterans Affairs multispecialty clinic in Marietta, Georgia, as the \"Colonel Michael H. Boyce Department of Veterans Affairs Multispecialty Clinic\"."
+  },
+  "hr5517": {
+   "names": [
+    "northern border security act",
+    "northern border security enhancement act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "northern border security act",
+    "northern border security enhancement act"
+   ],
+   "title": "Northern Border Security Enhancement and Review Act"
+  },
   "hr5645": {
    "names": [
     "faith security act"
@@ -393,6 +647,12 @@
     "faith security act"
    ],
    "title": "Pray Safe Act of 2025"
+  },
+  "hr5682": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To take certain land in the State of California into trust for the benefit of the Pechanga Band of Indians, and for other purposes."
   },
   "hr5688": {
    "names": [],
@@ -409,6 +669,12 @@
     "grand canyon restoration act"
    ],
    "title": "North Rim Restoration Act"
+  },
+  "hr5773": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service at 1300 East Northwest Highway in Palatine, Illinois, as the \"Bernie Bluestein Post Office Building\"."
   },
   "hr6006": {
    "names": [],
@@ -953,11 +1219,29 @@
    ],
    "title": "American Glove Act of 2026"
   },
+  "sres1011": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution amending the Standing Rules of the Senate to ban sexual relationships between Senators and Senate employees."
+  },
+  "sres1012": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the courage and humanitarian legacy of Archbishop Damaskinos of Athens during the Holocaust."
+  },
   "sres763": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the strategic importance of the Arctic region and supporting continued congressional engagement with Arctic allies and partners."
+  },
+  "sres977": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 85th anniversary of the Civil Air Patrol."
   }
  },
  "congress": 119
