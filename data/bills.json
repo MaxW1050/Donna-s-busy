@@ -1,124 +1,7 @@
 {
- "generatedAt": "2026-12-23T19:02:43Z",
+ "generatedAt": "2026-12-23T19:15:50Z",
  "source": "Congress.gov API",
  "bills": [
-  {
-   "id": "hr185",
-   "congress": 119,
-   "number": "H.R. 185",
-   "origin": "house",
-   "title": "Epstein Files Transparency Act II",
-   "summary": "This bill strengthens the disclosure requirements under the Epstein Files Transparency Act (EFTA) and establishes a mechanism to enforce the requirements. Sponsored by Rep. James McGovern (D-MA).",
-   "stage": "law",
-   "updated": "2026-12-17",
-   "next": "",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. James McGovern (D-MA), Jan 3, 2025.",
-    "first": "House passed the bill over the veto, 415-5, Dec 17, 2026.",
-    "second": "Senate passed the bill over the veto, 98-1, Dec 17, 2026.",
-    "law": "President signed the bill. It became Public Law 119-164, Dec 17, 2026.",
-    "committee": "Skipped. No committee vote."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/185",
-   "events": [
-    {
-     "date": "2025-01-03",
-     "text": "Introduced in the House by Rep. James McGovern (D-MA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-01",
-     "text": "House passed the bill with an amendment, 419-4.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-02",
-     "text": "Senate passed the bill without amendment by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-04",
-     "text": "Presented to the President.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-16",
-     "text": "President vetoed the bill.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-17",
-     "text": "House passed the bill over the veto, 415-5.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-17",
-     "text": "Senate passed the bill over the veto, 98-1.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-17",
-     "text": "President signed the bill. It became Public Law 119-164.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
-     }
-    }
-   ],
-   "presented": true,
-   "status": "President signed the bill. It became Public Law 119-164.",
-   "twin": {
-    "id": "s5005",
-    "number": "S. 5005",
-    "origin": "senate",
-    "title": "Epstein Files Transparency Act II",
-    "stage": "introduced",
-    "updated": "2026-07-15",
-    "tips": {
-     "introduced": "Introduced in the Senate by Sen. Jeff Merkley (D-OR), Jul 15, 2026.",
-     "committee": "Referred to the Committee on the Judiciary, Jul 15, 2026."
-    },
-    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5005",
-    "status": "Introduced in the Senate by Sen. Jeff Merkley (D-OR).",
-    "how": "text"
-   },
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 185
-    },
-    [
-     "2026-12-17",
-     "Became Public Law No: 119-164."
-    ],
-    [
-     "2026-07-15",
-     "Read twice and referred to the Committee on the Judiciary."
-    ]
-   ]
-  },
   {
    "id": "hr11270",
    "congress": 119,
@@ -185,6 +68,123 @@
      "Presented to President."
     ],
     null
+   ]
+  },
+  {
+   "id": "hr185",
+   "congress": 119,
+   "number": "H.R. 185",
+   "origin": "house",
+   "title": "Epstein Files Transparency Act II",
+   "summary": "This bill strengthens the disclosure requirements under the Epstein Files Transparency Act (EFTA) and establishes a mechanism to enforce the requirements. Sponsored by Rep. James McGovern (D-MA).",
+   "stage": "law",
+   "updated": "2026-12-17",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. James McGovern (D-MA), Jan 3, 2025.",
+    "first": "House passed the bill over the veto, 415-5, Dec 17, 2026.",
+    "second": "Senate passed the bill over the veto, 98-1, Dec 17, 2026.",
+    "law": "President vetoed the bill, Dec 16, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/185",
+   "events": [
+    {
+     "date": "2025-01-03",
+     "text": "Introduced in the House by Rep. James McGovern (D-MA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "text": "House passed the bill with an amendment, 419-4.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-04",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "President vetoed the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "House passed the bill over the veto, 415-5.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Senate passed the bill over the veto, 98-1.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "It became Public Law 119-164 over the veto.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/185/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "status": "It became Public Law 119-164 over the veto.",
+   "twin": {
+    "id": "s5005",
+    "number": "S. 5005",
+    "origin": "senate",
+    "title": "Epstein Files Transparency Act II",
+    "stage": "introduced",
+    "updated": "2026-07-15",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Jeff Merkley (D-OR), Jul 15, 2026.",
+     "committee": "Referred to the Committee on the Judiciary, Jul 15, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5005",
+    "status": "Introduced in the Senate by Sen. Jeff Merkley (D-OR).",
+    "how": "text"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 185
+    },
+    [
+     "2026-12-17",
+     "Became Public Law No: 119-164."
+    ],
+    [
+     "2026-07-15",
+     "Read twice and referred to the Committee on the Judiciary."
+    ]
    ]
   },
   {
@@ -260,98 +260,6 @@
      "Became Public Law No: 119-38."
     ],
     null
-   ]
-  },
-  {
-   "id": "s4668",
-   "congress": 119,
-   "number": "S. 4668",
-   "origin": "senate",
-   "title": "Protect College Sports Act of 2026",
-   "summary": "The following analysis is based on draft bill text that was made available by the House of Representatives and may differ from the bill text as passed by the Senate. Sponsored by Sen. Ted Cruz (R-TX).",
-   "stage": "second",
-   "updated": "2026-12-20",
-   "next": "Next step is presentment to the President for signature.",
-   "tips": {
-    "introduced": "Introduced in the Senate by Sen. Ted Cruz (R-TX), Jun 2, 2026.",
-    "committee": "Committee voted to report the bill, Jun 18, 2026.",
-    "first": "Senate agreed to the House amendment, 71-27, Dec 20, 2026.",
-    "second": "House passed the bill, 218-205, Dec 15, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4668",
-   "events": [
-    {
-     "date": "2026-06-02",
-     "text": "Introduced in the Senate by Sen. Ted Cruz (R-TX).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4668/all-actions"
-     }
-    },
-    {
-     "date": "2026-06-18",
-     "text": "Committee voted to report the bill.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4668/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-28",
-     "text": "Senate passed the bill with an amendment, 77-22.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4668/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-15",
-     "text": "House passed the bill, 218-205.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4668/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-20",
-     "text": "Senate agreed to the House amendment, 71-27.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4668/all-actions"
-     }
-    }
-   ],
-   "cleared": true,
-   "status": "Senate agreed to the House amendment, 71-27.",
-   "twin": {
-    "id": "hr11170",
-    "number": "H.R. 11170",
-    "origin": "house",
-    "title": "Protect College Sports Act of 2026",
-    "stage": "introduced",
-    "updated": "2026-11-30",
-    "tips": {
-     "introduced": "Introduced in the House by Rep. August Pfluger (R-TX), Nov 30, 2026.",
-     "committee": "Referred to the Committee on the Judiciary, Nov 30, 2026."
-    },
-    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11170",
-    "status": "Introduced in the House by Rep. August Pfluger (R-TX).",
-    "how": "congress.gov"
-   },
-   "listed": [
-    {
-     "congress": 119,
-     "type": "s",
-     "number": 4668
-    },
-    [
-     "2026-12-21",
-     "Message on Senate action sent to the House."
-    ],
-    [
-     "2026-11-30",
-     "Referred to the Committee on the Judiciary, and in addition to the Committees on Education and Workforce, Energy and Commerce, and Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
-    ]
    ]
   },
   {
