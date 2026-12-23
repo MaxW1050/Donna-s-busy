@@ -39,7 +39,6 @@ the watcher sets its own alarm.
 ## Known limits
 
 - The Senate's feeds show no ordered votes, so a Senate report counts only for a bill with Senate action that day.
-- A news report stays, marked "Not yet official", until an official result or the bill's own history replaces it. A wrong
-  report, or a true "rejected" that never changes the bill's step, can stay until the Congress ends.
 - A passage by voice or unanimous consent in the Senate is not in its vote list; its report stays until the bill's history shows it.
+- How long a news report stays is described under "Live votes" in the main README.
 - Nothing has been timed on a real vote day.

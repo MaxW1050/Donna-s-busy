@@ -21,7 +21,7 @@ worker/ (Durable Object) -> donna-live/live.json ---------> page + iPhone app
   +- minute cron: restarts the watcher, starts the 5 data jobs (src/timer.js)
 ```
 
-`donna-data` and `donna-live` are Cloudflare Pages projects. Merging does not deploy `worker/`: run `npx wrangler deploy` there.
+`donna-data` and `donna-live` are Cloudflare Pages projects. Merging does not deploy `worker/`: run `npx wrangler deploy` there. `worker/README.md` has the watcher's setup, off switch and limits.
 
 ## Commands
 
@@ -31,16 +31,16 @@ python3 -m unittest discover -s tests -p "test_twins.py"  # one test file
 node tests/pairs.test.mjs                                 # browser check of paired/superseded drawing (needs Playwright)
 node tests/live.test.mjs                                  # browser check of the watcher's live file on the page
 node tests/data.test.mjs                                  # browser check of GitHub's copy against Cloudflare's
+node tests/search.test.mjs                                # browser check of page order and search
 (cd worker && npm test)                                   # vote watcher tests (Node only, no packages)
 cd ios/DonnaCore && swift test                            # iOS rules and parity tests (also builds on Linux)
 node ios/tools/make_golden.mjs [--refresh]                # rebuild ios golden.json from the web page (needs Playwright)
 ```
 
-No build, lint or install step. `index.html` opens straight from disk. The scripts in `scripts/` take `--offline DIR` to read saved responses, but they still write into `data/`, so run `git checkout data/` afterwards.
+No build, lint or install step. `index.html` opens straight from disk. `update_bills.py`, `poll_live.py` and `poll_buzz.py` take `--offline DIR` to read saved responses, but they still write into `data/`, so run `git checkout data/` afterwards.
 
 ## Gotchas
 
-- `worker/` is the vote watcher (Cloudflare Durable Object, running since December 23, 2026). See `worker/README.md`.
 - The page draws at once from GitHub's copy. `js/data.js` then asks Cloudflare for `stamps.json`, downloads only newer files, and `refresh()` in `js/app.js` takes them in. A new data file the page or app reads must be added to `scripts/publish_data.py`.
 - Scheduled workflows commit generated data straight to `main` all day. Everything in `data/` except `feeds.json` is generated. There is no hand-kept list of bills and no hand corrections: fix the rule in `scripts/`, not one bill.
 - The list of every bill is not in `data/`: `scripts/update_index.py` replaces the single commit on the `bill-index` branch. Full cards for search results work the same way (`scripts/update_cards.py`, `bill-cards` branch).
@@ -61,3 +61,4 @@ No build, lint or install step. `index.html` opens straight from disk. The scrip
 - Before calling a change finished, run `simplify`; run `code-review` before a pull request. Avoid per-keystroke or per-frame work that could be done once (see `prep()` in `js/app.js`).
 - Use the superpowers skills: `superpowers:brainstorming` before building anything new, `superpowers:systematic-debugging` for bugs and failing tests, `superpowers:test-driven-development` for behavior changes, and `superpowers:verification-before-completion` before saying work is done.
 - Don't open a pull request unless asked.
+- Whenever you mention or ask about a merge, say exactly what is being merged (each change, not just the branch name) and into which branch.

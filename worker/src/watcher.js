@@ -78,7 +78,7 @@ export class Watcher {
     }));
     if (bills?.bills) {
       m.bills = bills.bills.filter((b) => (b.congress || congressOn(now)) === congressOn(now))
-        .map(({ id, number, origin, stage, title }) => ({ id, number, origin, stage, title, names: names?.bills?.[id]?.names || [] }));
+        .map(({ id, number, origin, stage, rejected, title }) => ({ id, number, origin, stage, rejected, title, names: names?.bills?.[id]?.names || [] }));
       m.billsAt = now;
     }
     if (feeds?.feeds) m.feeds = feeds.feeds;
