@@ -27,6 +27,8 @@ A progress line for every bill in the 119th U.S. Congress, from introduction to 
 
 No build step, no server, no sign-in. Double-click `index.html` and it runs straight from disk.
 
+**Found a wrong bill or something broken?** [Open an issue](https://github.com/MaxW1050/Donna-s-busy/issues).
+
 ## What the colors mean
 
 | Line | Meaning |
