@@ -63,8 +63,6 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .tally .parts button:hover { border-color: var(--track); color: var(--ink); }
 .tally .parts button[aria-pressed="true"] { background: var(--law-soft); border-color: var(--law); color: var(--ink); }
 .tally .parts .bad[aria-pressed="true"] { background: var(--surface); }  /* the red number is too faint on purple */
-.tally .total button { border-bottom: 1px dashed color-mix(in srgb, var(--muted) 40%, transparent); }
-.tally .total button:hover { border-color: var(--law); }
 .tools { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin: 18px 0 26px; }
 .tools input, .tools select { font: 400 15px var(--font-ui); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; min-height: 42px; }
 .tools input { flex: none; width: 15.5em; max-width: 100%; }  /* just wide enough for its placeholder; never stretches */
@@ -187,10 +185,10 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 
 .now { margin: 10px 0 0; font-size: 14px; }  /* same look as a History entry */
 .nowhead, .act { margin: 0; }
-.histtoggle, .twintoggle { display: flex; align-items: center; gap: 6px; margin: 18px 0 0; padding: 0; background: none; border: 0; cursor: pointer; font: 600 14px var(--font-ui); color: var(--law); }
-.histtoggle::before, .twintoggle::before { content: ""; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; transition: transform .15s; }
+.histtoggle, .twintoggle { display: flex; align-items: center; gap: 6px; margin: 18px 0 0; padding: 0; background: none; border: 0; cursor: pointer; font: 600 14px var(--font-ui); color: var(--ink); }
+.histtoggle::before, .twintoggle::before { content: ""; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; transition: transform .15s; color: var(--law); }  /* white words; the arrow carries the color */
 .histtoggle[aria-expanded="true"]::before, .twintoggle[aria-expanded="true"]::before { transform: rotate(90deg); }
-/* The History arrow wears its line's color and changes with it: purple while the line runs, then the same blend and swell */
+/* The History arrow (not the word) wears its line's color and changes with it: purple while the line runs, then the same blend and swell */
 .meter.ok ~ .histtoggle::before { color: var(--ok); }
 .meter.bad ~ .histtoggle::before { color: var(--bad); }
 .meter.veto ~ .histtoggle::before { color: var(--session); }
@@ -205,6 +203,10 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
    aside: the card's are the ones both lines lead to. */
 /* One row: the toggle, then the companion's name set like the card's own header (.top), smaller */
 .twinhead { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin-top: 10px; margin-left: var(--align, 0px); max-width: calc(90% - 12px - var(--align, 0px)); }  /* wraps before it reaches the line that rises to the President station */
+.twinhead.ok .twintoggle::before { color: var(--ok); }
+.twinhead.bad .twintoggle::before { color: var(--bad); }
+.twinhead.veto .twintoggle::before { color: var(--session); }
+.twinhead.gone .twintoggle::before { color: var(--gone); }
 .twinhead .twintoggle { margin: 0; font-size: 12px; }  /* a step under the History toggle (14px), so the two read as different things */
 .twintop .num { font-size: 12px; }  /* the same size as the toggle beside it (the companion's number is a link when it has a card of its own) */
 .twin { position: relative; }
