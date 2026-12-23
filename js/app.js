@@ -491,6 +491,12 @@
     return 1;
   }
 
+  /* The counts above the list: each bill is counted once, and tapping a count shows just those bills */
+  const statusOf = (b) => b.rejected ? "rejected" : b.vetoed ? "vetoed" : b.cleared ? "cleared" : b.stage;
+  const LABELS = { law: "signed into law", cleared: "cleared for the President", vetoed: "vetoed by the President", rejected: "voted down",
+    second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };  // in the order shown
+  let show = "";  // the status picked, "" for the whole page
+
   /* Keep search, filter and sort in the URL so a filtered view can be shared */
   function readParams() {
     const p = new URLSearchParams(location.search);
@@ -499,12 +505,14 @@
     const pick = (id) => { const v = p.get(id); if ([...$(id).options].some((o) => o.value === v)) $(id).value = v; };
     pick("chamber");
     pick("sort");
+    if (Object.hasOwn(LABELS, p.get("show"))) show = p.get("show");
   }
   function writeParams() {
     const p = new URLSearchParams();
     if ($("q").value.trim()) p.set("q", $("q").value.trim());
     if ($("chamber").value !== "all") p.set("chamber", $("chamber").value);
     if ($("sort").value !== "updated") p.set("sort", $("sort").value);
+    if (show) p.set("show", show);
     const qs = p.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
   }
@@ -519,11 +527,13 @@
     const inChamber = (b) => chamber === "all" || b.origin === chamber;
     /* the same view as is already on screen (a second letter, say) is left alone */
     if (q && !cardsAsked) loadCards();
-    const view = [q, chamber, q ? listState + carded + cardsLoading : sort].join("|");
+    if (q && show) { show = ""; markShown(); writeParams(); }  // a search looks through every bill
+    const view = [q, chamber, show, q ? listState + carded + cardsLoading : sort].join("|");
     if (view === drawn) return;
     drawn = view;
-    let rows = BILLS.filter(inChamber), note = "", matches = "";
+    let rows = BILLS.filter((b) => inChamber(b) && (!show || statusOf(b) === show)), note = "", matches = "";
     $("sort").disabled = !!q;  // a search is ordered by how well bills match
+    if (show) matches = rows.length + (rows.length === 1 ? " bill shown" : " bills shown");
     if (!q) rows.sort((a, b) =>
       sort === "buzz" ? (buzzOf(b) - buzzOf(a)) || (pctOf(b) - pctOf(a)) :
       sort === "progress-asc" ? pctOf(a) - pctOf(b) :
@@ -539,7 +549,7 @@
     }
     $("found").textContent = matches;  // read out by screen readers
     if (lineObserver) lineObserver.disconnect();
-    $("list").innerHTML = rows.map(card).join("") + (note ? '<li class="empty">' + note + "</li>" : rows.length ? "" : '<li class="empty">No bills match that search.</li>');
+    $("list").innerHTML = rows.map(card).join("") + (note ? '<li class="empty">' + note + "</li>" : rows.length ? "" : '<li class="empty">No bills match that ' + (q ? "search" : "filter") + ".</li>");
     fitPops();
     alignTwinHeads();
     watchLines($("list"));
@@ -547,13 +557,28 @@
 
   function tally() {
     const counts = {};
-    BILLS.forEach((b) => { const k = b.rejected ? "rejected" : b.vetoed ? "vetoed" : b.cleared ? "cleared" : b.stage; counts[k] = (counts[k] || 0) + 1; });
-    const labels = { rejected: "voted down", vetoed: "vetoed by the President", law: "signed into law", cleared: "cleared for the President", second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };
-    const order = ["law", "cleared", "vetoed", "rejected", "second", "first", "committee", "introduced"];
-    const parts = order.filter((k) => counts[k]).map((k) =>
-      '<span class="' + (k === "law" ? "law" : k === "rejected" ? "bad" : "") + '"><b>' + counts[k] + "</b> " + labels[k] + "</span>");
-    $("tally").innerHTML = '<span class="total"><b>' + BILLS.length + "</b> bills on this page. Search finds the rest.</span>" + '<span class="parts">' + parts.join("") + "</span>";
+    BILLS.forEach((b) => { const k = statusOf(b); counts[k] = (counts[k] || 0) + 1; });
+    if (show && !counts[show]) { show = ""; writeParams(); }  // newer data moved the last one on
+    const parts = Object.keys(LABELS).filter((k) => counts[k]).map((k) =>
+      '<button type="button" data-show="' + k + '" class="' + (k === "law" ? "law" : k === "rejected" ? "bad" : "") + '"><b>' + counts[k] + "</b> " + LABELS[k] + "</button>");
+    const held = $("tally").contains(document.activeElement) && document.activeElement.dataset.show;
+    $("tally").innerHTML = '<span class="total"><button type="button" data-show=""><b>' + BILLS.length + "</b> bills on this page</button>. Search finds the rest.</span>" + '<span class="parts">' + parts.join("") + "</span>";
+    markShown();
+    if (typeof held === "string") { const b = $("tally").querySelector('[data-show="' + held + '"]'); if (b) b.focus(); }
   }
+  function markShown() {
+    $("tally").querySelectorAll(".parts button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.show === show));
+  }
+  /* A count shows its bills alone, so it clears the search and the chamber menu: as many are listed as it says.
+     Tapping it again, or the total, brings the whole page back. */
+  $("tally").addEventListener("click", (e) => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    show = t.dataset.show === show ? "" : t.dataset.show;
+    clearTimeout(typing);
+    $("q").value = ""; $("chamber").value = "all";
+    markShown(); writeParams(); render();
+  });
 
   function key() {
     $("key").innerHTML = STAGES.map((s, i) =>
@@ -625,8 +650,8 @@
     const id = a && a.getAttribute("href").slice(1);
     if (!a || document.getElementById(id)) return;
     e.preventDefault();
-    $("q").value = ""; $("chamber").value = "all";
-    writeParams(); render();
+    $("q").value = ""; $("chamber").value = "all"; show = "";
+    markShown(); writeParams(); render();
     location.hash = id;
   });
   document.addEventListener("click", (e) => { const h = e.target.closest && e.target.closest(".hit"); if (h) showTip(h); else hideTip(); });

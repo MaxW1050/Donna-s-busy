@@ -241,5 +241,79 @@ await test("with no list, the page still searches its own bills and says what is
   assert.doesNotMatch(await page.innerText("#list"), /could not load/i);
 });
 
+const statusOf = (b) => b.rejected ? "rejected" : b.vetoed ? "vetoed" : b.cleared ? "cleared" : b.stage;
+const shownIds = (page) => page.$$eval("#list li.card", (c) => c.map((x) => x.id).sort());
+const idsWith = (status) => BILLS.bills.filter((b) => statusOf(b) === status).map((b) => b.id).sort();
+const pressed = (page) => page.$$eval('#tally [aria-pressed="true"]', (b) => b.map((x) => x.dataset.show));
+
+await test("tapping a count shows only those bills, and tapping it again shows them all", async () => {
+  const page = await open();
+  const statuses = await page.$$eval("#tally .parts button", (b) => b.map((x) => x.dataset.show));
+  assert.ok(statuses.length > 1);
+  for (const status of statuses) {
+    await page.click(`#tally [data-show="${status}"] b`);  // the number itself
+    assert.deepEqual(await shownIds(page), idsWith(status), status);
+    assert.deepEqual(await pressed(page), [status]);
+    assert.equal(Number(await page.textContent(`#tally [data-show="${status}"] b`)), idsWith(status).length);
+  }
+  await page.click(`#tally [data-show="${statuses.at(-1)}"]`);
+  assert.equal((await shownIds(page)).length, BILLS.bills.length);
+  assert.deepEqual(await pressed(page), []);
+});
+
+await test("a count clears a search and the chamber filter, so it shows as many bills as it says", async () => {
+  const page = await open();
+  await page.selectOption("#chamber", "senate");
+  await search(page, "lighthouse");
+  await page.click('#tally [data-show="law"]');
+  assert.equal(await page.inputValue("#q"), "");
+  assert.equal(await page.inputValue("#chamber"), "all");
+  assert.deepEqual(await shownIds(page), idsWith("law"));
+});
+
+await test("starting a search drops the count filter", async () => {
+  const page = await open();
+  await page.click('#tally [data-show="law"]');
+  await search(page, "lighthouse");
+  assert.deepEqual(await pressed(page), []);
+  await page.fill("#q", "");
+  await page.waitForFunction((n) => document.querySelectorAll("#list li.card").length === n, BILLS.bills.length);
+});
+
+await test("the chosen count is kept in the address", async () => {
+  const page = await open({ url: "?show=law" });
+  assert.deepEqual(await shownIds(page), idsWith("law"));
+  assert.deepEqual(await pressed(page), ["law"]);
+  await page.click('#tally [data-show="law"]');
+  assert.doesNotMatch(page.url(), /show=/);
+  await page.click('#tally [data-show="cleared"]');
+  assert.match(page.url(), /\?show=cleared/);
+  const bad = await open({ url: "?show=nonsense" });
+  assert.equal((await shownIds(bad)).length, BILLS.bills.length);
+});
+
+await test("a count works from the keyboard and keeps the focus", async () => {
+  const page = await open();
+  await page.focus('#tally [data-show="law"]');
+  await page.keyboard.press("Enter");
+  assert.deepEqual(await shownIds(page), idsWith("law"));
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.show), "law");
+});
+
+await test("tapping the total of bills on the page brings the whole page back", async () => {
+  const page = await open();
+  await page.click('#tally [data-show="law"]');
+  await page.selectOption("#chamber", "house");
+  await page.click("#tally .total b");  // the number itself
+  assert.equal((await shownIds(page)).length, BILLS.bills.length);
+  assert.deepEqual(await pressed(page), []);
+  assert.equal(await page.inputValue("#chamber"), "all");
+  assert.doesNotMatch(page.url(), /\?/);
+  await search(page, "lighthouse");
+  await page.click("#tally .total button");
+  assert.equal(await page.inputValue("#q"), "");
+  assert.equal((await shownIds(page)).length, BILLS.bills.length);
+});
+
 await browser.close();
 process.exit(failed ? 1 : 0);
