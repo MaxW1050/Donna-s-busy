@@ -82,6 +82,21 @@
    ],
    "title": "Crossett Experimental Forest Act of 2026"
   },
+  "hr10305": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Strengthening Oversight in Public Buildings Act of 2026"
+  },
+  "hr1031": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "fort ontario act",
+    "fort ontario holocaust act"
+   ],
+   "title": "Fort Ontario Holocaust Refugee Shelter National Historical Park Establishment Act"
+  },
   "hr10443": {
    "names": [
     "abilityone bill"
@@ -276,6 +291,16 @@
    "suggested": [],
    "title": "Expediting Federal Broadband Deployment Reviews Act"
   },
+  "hr1682": {
+   "names": [
+    "belo s act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "belo s act"
+   ],
+   "title": "BELO\u2019S Act"
+  },
   "hr1706": {
    "names": [],
    "stage": "second",
@@ -426,6 +451,14 @@
    "suggested": [],
    "title": "Northern Nevada Economic Development and Conservation Act of 2026"
   },
+  "hr2323": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "big bend bill"
+   ],
+   "title": "Big Bend National Park Boundary Adjustment Act"
+  },
   "hr2332": {
    "names": [],
    "stage": "second",
@@ -523,6 +556,12 @@
    "stage": "second",
    "suggested": [],
    "title": "PLAN for Broadband Act"
+  },
+  "hr2846": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To amend title II of the Public Health Service Act to include as an additional right or privilege of commissioned officers of the Public Health Service (and their beneficiaries) certain leave provided under title 10, United States Code to commissioned officers of the Army (or their beneficiaries)."
   },
   "hr2916": {
    "names": [],
@@ -805,6 +844,14 @@
    "stage": "second",
    "suggested": [],
    "title": "To name the Department of Veterans Affairs multispecialty clinic in Marietta, Georgia, as the \"Colonel Michael H. Boyce Department of Veterans Affairs Multispecialty Clinic\"."
+  },
+  "hr5470": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "route 66 bill"
+   ],
+   "title": "Route 66 National Historic Trail Designation Act"
   },
   "hr5517": {
    "names": [
@@ -1211,12 +1258,14 @@
   "hr8597": {
    "names": [
     "air traffic bill",
-    "air traffic situational bill"
+    "air traffic situational bill",
+    "air traffic situational awareness bill"
    ],
    "stage": "first",
    "suggested": [
     "air traffic bill",
-    "air traffic situational bill"
+    "air traffic situational bill",
+    "air traffic situational awareness bill"
    ],
    "title": "Air Traffic Situational Awareness Enhancement Act"
   },
@@ -1251,6 +1300,12 @@
    "stage": "first",
    "suggested": [],
    "title": "American Sovereignty and Monterey Historic Military Site Study Act"
+  },
+  "hr8736": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Restoration of Employment Choice for Adults with Disabilities Act"
   },
   "hr8747": {
    "names": [],
@@ -1435,6 +1490,12 @@
     "missouri river water bill"
    ],
    "title": "South Dakota Water Feasibility Studies Act"
+  },
+  "hres1687": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
   },
   "hres1689": {
    "names": [],
@@ -1653,6 +1714,12 @@
    ],
    "title": "Shenandoah Mountain Act"
   },
+  "s1735": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Permitting Transparency and Accountability Act"
+  },
   "s1744": {
    "names": [
     "taiwan defense bill"
@@ -1741,13 +1808,15 @@
    "names": [
     "biosimilar act",
     "biosimilar red act",
-    "biosimilar red tape act"
+    "biosimilar red tape act",
+    "biosimilar red tape elimination act"
    ],
    "stage": "first",
    "suggested": [
     "biosimilar act",
     "biosimilar red act",
-    "biosimilar red tape act"
+    "biosimilar red tape act",
+    "biosimilar red tape elimination act"
    ],
    "title": "Biosimilar Red Tape Elimination Act"
   },
@@ -1819,6 +1888,12 @@
    ],
    "title": "Veteran Burial Timeliness and Death Certificate Accountability Act"
   },
+  "s233": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Restoring Confidence in the World Anti-Doping Agency Act of 2025"
+  },
   "s2333": {
    "names": [],
    "stage": "committee",
@@ -1849,6 +1924,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 154 First Avenue East in Jerome, Idaho, as the \"Representative Maxine Bell Post Office\"."
+  },
+  "s2432": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 6444 San Fernando Road in Glendale, California, as the \"Paul Ignatius Post Office\"."
   },
   "s2437": {
    "names": [
@@ -1910,6 +1991,16 @@
     "foreign investment bill"
    ],
    "title": "Global Investment in American Jobs Act of 2025"
+  },
+  "s257": {
+   "names": [
+    "supply chain act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "supply chain act"
+   ],
+   "title": "Promoting Resilient Supply Chains Act of 2025"
   },
   "s2644": {
    "names": [],
@@ -2035,6 +2126,12 @@
    ],
    "title": "CIPZIP Act of 2025"
   },
+  "s3194": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Monterey Bay National Heritage Area Study Act"
+  },
   "s3219": {
    "names": [
     "pueblo lands act"
@@ -2065,6 +2162,18 @@
    ],
    "title": "Aviation Medication Transparency Act of 2026"
   },
+  "s3270": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 3570 Olney Laytonsville Road in Olney, Maryland, as the \"Edward L. Ramsey Olney Post Office Building\"."
+  },
+  "s3294": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 10660 Page Avenue in Fairfax, Virginia, as the \"Congressman Gerald E. Connolly Post Office Building\"."
+  },
   "s3296": {
    "names": [
     "federal workers compensation bill"
@@ -2085,6 +2194,24 @@
    ],
    "title": "FAIR Leave Act"
   },
+  "s3331": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 50 East 100 North in Moab, Utah, as the \"2nd Lieutenant Mitch Williams Post Office\"."
+  },
+  "s3373": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 14855 South Van Dyke Road in Plainfield, Illinois, as the \"Staff Sergeant Jose Duenez Jr. Post Office Building\"."
+  },
+  "s3444": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service at 1300 East Northwest Highway in Palatine, Illinois, as the \"Bernie Bluestein Post Office Building\"."
+  },
   "s3467": {
    "names": [
     "pool safety act"
@@ -2104,6 +2231,12 @@
     "fentanyl act"
    ],
    "title": "No Fentanyl on Social Media Act of 2026"
+  },
+  "s3630": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 46164 Westlake Drive in Sterling, Virginia, as the \"Firefighter Trevor Brown Post Office Building\"."
   },
   "s3791": {
    "names": [
@@ -2143,6 +2276,18 @@
    "suggested": [],
    "title": "Rural Obstetrics Readiness Act"
   },
+  "s3835": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 10 East Main Street in Mahaffey, Pennsylvania, as the \"Robert Allen Bishop, Sr., Post Office Building\"."
+  },
+  "s3878": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to establish the Grand Village of the Natchez Indians and Jefferson College as affiliated areas of the National Park System, and for other purposes."
+  },
   "s388": {
    "names": [
     "resilient buildings act"
@@ -2152,6 +2297,12 @@
     "resilient buildings act"
    ],
    "title": "Promoting Resilient Buildings Act"
+  },
+  "s3885": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Aviation Innovation and Global Competitiveness Act"
   },
   "s3897": {
    "names": [
@@ -2192,6 +2343,12 @@
     "death bets act"
    ],
    "title": "DEATH BETS Act"
+  },
+  "s4052": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 203 North Clay Street in Marshfield, Missouri, shall be known and designated as the \"Edwin P. Hubble Post Office\"."
   },
   "s4109": {
    "names": [
@@ -2291,6 +2448,12 @@
    ],
    "title": "Rural Community Hospital Demonstration Program Reauthorization"
   },
+  "s4523": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\"."
+  },
   "s4573": {
    "names": [
     "great lakes act"
@@ -2300,6 +2463,12 @@
     "great lakes act"
    ],
    "title": "Regional Great Lakes Partnership Act of 2026"
+  },
+  "s4623": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 12109 New Kent Highway in New Kent, Virginia, as the \"Patricia Paige Post Office\"."
   },
   "s4631": {
    "names": [
@@ -2343,6 +2512,18 @@
    ],
    "title": "Disaster Communications Coordination and Preparedness Act"
   },
+  "s4745": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 201 East Grant Avenue in Georgetown, Ohio, as the \"Ulysses S. Grant Post Office Building\"."
+  },
+  "s4749": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "JAWBONE Act"
+  },
   "s4802": {
    "names": [
     "hurricane hunter act",
@@ -2356,6 +2537,12 @@
     "hurricane hunter aircraft recapitalization act"
    ],
    "title": "Hurricane Hunter Aircraft Recapitalization Act"
+  },
+  "s4830": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 86-014 Farrington Highway in Waianae, Hawaii, as the \"United States Representative Colleen Hanabusa Post Office Building\"."
   },
   "s4846": {
    "names": [],
@@ -2455,17 +2642,39 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 901 Lake Street in Oak Park, Illinois, as the \"Detective Allan Reddins Post Office Building\"."
   },
+  "s546": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Technical Correction to the Shoshone-Paiute Tribes of the Duck Valley Reservation Water Rights Settlement Act of 2025"
+  },
   "s5691": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "Memorializing Peace Corps Service Act"
   },
+  "s572": {
+   "names": [
+    "shadow wolves act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "shadow wolves act"
+   ],
+   "title": "Shadow Wolves Improvement Act"
+  },
   "s5780": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 501 West Memorial Drive in Muncie, Indiana, as the \"Officer Blake A. Reynolds Post Office Building\"."
+  },
+  "s58": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 107 North Hoyne Avenue in Fritch, Texas, as the \"Chief Zeb Smith Post Office\"."
   },
   "s5848": {
    "names": [],
@@ -2567,6 +2776,12 @@
    ],
    "title": "American Glove Act of 2026"
   },
+  "s829": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 840 Front Street in Casselton, North Dakota, as the \"Commander Delbert Austin Olson Post Office\"."
+  },
   "s855": {
    "names": [],
    "stage": "first",
@@ -2583,6 +2798,24 @@
     "disaster assistance simplification act"
    ],
    "title": "Disaster Assistance Simplification Act"
+  },
+  "s900": {
+   "names": [
+    "american flags act",
+    "american flag act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "american flags act",
+    "american flag act"
+   ],
+   "title": "Make American Flags in America Act of 2025"
+  },
+  "s917": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 620 East Pecan Boulevard in McAllen, Texas, as the \"Agent Raul H. Gonzalez Jr. Memorial Post Office\"."
   },
   "s921": {
    "names": [
@@ -2654,11 +2887,47 @@
    "suggested": [],
    "title": "A resolution recognizing the 85th anniversary of the Civil Air Patrol."
   },
+  "sres979": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar."
+  },
   "sres983": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution remembering the December 6, 2019, terrorist attack at Naval Air Station Pensacola and commemorating those who lost their lives, and those who were injured, in the line of duty."
+  },
+  "sres986": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating December 2026 as \"National Homeless Children and Youth Awareness Month\"."
+  },
+  "sres987": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week beginning on October 10, 2026, as \"National Wildlife Refuge Week\"."
+  },
+  "sres988": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution celebrating the 200th anniversary of Jefferson Barracks in Missouri and recognizing its contributions to the military history and national security of the United States."
+  },
+  "sres990": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating December 6, 2026, as \"National Miners Day\"."
+  },
+  "sres991": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing 30 years of partnership between the State of Iowa and the Region of Cherkasy."
   },
   "sres998": {
    "names": [],
