@@ -1,7 +1,7 @@
 /* The Durable Object. Each alarm reads what is due, updates the live file, and sets the next alarm. */
 import { parseHouse } from "./house.js";
 import { parseFeed } from "./news.js";
-import { empty, update, pace, liveFile } from "./state.js";
+import { empty, update, pace, liveFile, congressOn } from "./state.js";
 import { publish } from "./publish.js";
 import { dispatch } from "./github.js";
 
@@ -9,7 +9,6 @@ const DATA = "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/main/data/
 const UA = "bill-tracker-vote-watcher";
 const FAST = new Set(["The Hill", "Roll Call", "NBC News Politics", "CBS News Politics", "Fox News Politics", "The Guardian US Politics"]);
 const HOUR = 3600e3;
-const congressOn = (ms) => Math.floor((new Date(ms - 3.5 * 86400e3).getUTCFullYear() - 1789) / 2) + 1;  // a new one sits from Jan 3
 const stamp = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(ms).replace(/-/g, "");
 
 export class Watcher {

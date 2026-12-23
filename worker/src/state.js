@@ -2,7 +2,7 @@
 import { matcher, claims } from "./news.js";
 
 const HOUR = 3600e3, DAY = 24 * HOUR;
-const REPORT_MS = 3 * HOUR;  // a report nothing official has confirmed by now is removed
+const FRESH_MS = 3 * HOUR;  // how long a report keeps open pages checking often
 const SESSION_MS = 12 * HOUR;
 const KEEP_MS = 3 * DAY;
 const STAGES = ["introduced", "committee", "first", "second", "law"];
@@ -10,7 +10,9 @@ const OUTLETS = { "Associated Press": "AP", "The Guardian US Politics": "The Gua
 const outlet = (feed) => OUTLETS[feed] || feed.replace(/ (Politics|Congress)$/, "");
 const iso = (ms) => new Date(ms).toISOString().slice(0, 19) + "Z";
 
-export const empty = () => ({ house: null, senate: null, windows: {}, reports: {}, dropped: {}, official: {} });
+export const congressOn = (ms) => Math.floor((new Date(ms - 3.5 * 86400e3).getUTCFullYear() - 1789) / 2) + 1;  // a new one sits from Jan 3
+
+export const empty = () => ({ house: null, senate: null, windows: {}, reports: {}, official: {} });
 
 const houseSitting = (h, now) => !!h && ((!h.finished && now - h.last < 20 * HOUR) ||
   (!!h.next && now >= Date.parse(h.next) && now - Date.parse(h.next) < SESSION_MS));
@@ -62,17 +64,18 @@ export function update(prev, input, bills, now) {
     for (const c of claims(item, known)) {
       const chamber = c.chamber === "house" ? "House" : "Senate", key = c.bill + "|" + chamber;
       const window = s.windows[key], bill = byId.get(c.bill);
-      if (!window || item.published <= window.since || item.published > now + 5 * 60e3 || s.official[key] || s.dropped[key] || covered(bill, chamber)) continue;
+      if (!window || item.published <= window.since || item.published > now + 5 * 60e3 || s.official[key] || covered(bill, chamber)) continue;
       const report = s.reports[key] ||= { bill: c.bill, chamber, outcome: c.outcome, outlets: [], at: iso(item.published), seen: now };
       const name = outlet(item.feed);
       if (report.outcome === c.outcome && !report.outlets.includes(name)) report.outlets.push(name);
     }
   }
 
+  /* Otherwise a report stays: it goes once the bill's history has that vote, or with its Congress */
   for (const [key, r] of Object.entries(s.reports)) {
-    if (now - r.seen > REPORT_MS) { delete s.reports[key]; s.dropped[key] = now + DAY; }
+    const bill = byId.get(r.bill);
+    if ((bill && covered(bill, r.chamber)) || congressOn(Date.parse(r.at)) !== congressOn(now)) delete s.reports[key];
   }
-  for (const [key, until] of Object.entries(s.dropped)) if (now > until) delete s.dropped[key];
   for (const [key, w] of Object.entries(s.windows)) if (now - w.seen > SESSION_MS) delete s.windows[key];
   for (const [key, r] of Object.entries(s.official)) if (now - Date.parse(r.at) > KEEP_MS) delete s.official[key];
   return s;
@@ -110,11 +113,12 @@ export function liveFile(s, bills, now, previous = null) {
   const votes = (houseSitting(s.house, now) ? s.house.votes : []).map(({ bill, chamber, state }) => ({ bill, chamber, state }))
     .concat(stillUp(s, now).map((bill) => ({ bill, chamber: "Senate", state: "underway" })));
   const results = Object.values(s.official).filter((r) => byId.has(r.bill) && !covered(byId.get(r.bill), r.chamber));
-  const reports = Object.values(s.reports).map(({ seen, ...r }) => r);
+  const held = Object.values(s.reports), reports = held.map(({ seen, ...r }) => r);
+  const fresh = held.some((r) => now - r.seen < FRESH_MS);
   const content = {
     bills: Object.fromEntries(Object.entries(notes).sort()),
     houseNext: s.house?.next || "", senateNext: s.senate?.next || "",
-    voteOn: votes.length > 0 || reports.length > 0,
+    voteOn: votes.length > 0 || fresh,
     votes, results, reports,
   };
   if (previous) {

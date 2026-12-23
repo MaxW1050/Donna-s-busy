@@ -34,11 +34,29 @@ test("the official result replaces the report, and it does not come back", () =>
   assert.deepEqual(live.results, [{ bill: "hr11270", ...result() }]);
 });
 
-test("a report with nothing official after 3 hours is removed for good", () => {
-  const s = run([["14:11:00", { house: ordered(), news: [item("House passes Farm Act")] }],
-    ["17:12:00", { house: ordered(), news: [item("House passes Farm Act")] }],
-    ["17:13:00", { house: ordered(), news: [item("House passes Farm Act")] }]]);
-  assert.deepEqual(liveFile(s, BILLS, at("17:13:00")).reports, []);
+const reported = () => run([["14:11:00", { house: ordered(), news: [item("House passes Farm Act")] }]]);
+const after = (hours) => at("14:11:00") + hours * 3600e3;
+
+test("a report stays until something official replaces it", () => {
+  const s = update(reported(), { house: house() }, BILLS, after(48));
+  assert.equal(liveFile(s, BILLS, after(48)).reports.length, 1);
+});
+
+test("only a report under 3 hours old keeps pages checking fast", () => {
+  const s = update(reported(), { house: house() }, BILLS, after(2));
+  assert.equal(liveFile(s, BILLS, after(2)).voteOn, true);
+  assert.equal(liveFile(s, BILLS, after(4)).voteOn, false);
+});
+
+test("a report goes once the bill history has that vote", () => {
+  const caught = BILLS.map((b) => ({ ...b, stage: "first" }));
+  const s = update(reported(), {}, caught, after(20));
+  assert.deepEqual(liveFile(s, caught, after(20)).reports, []);
+});
+
+test("a report does not carry into the next Congress, where bill numbers start over", () => {
+  const january = Date.parse("2027-01-04T15:00:00Z");
+  assert.deepEqual(liveFile(update(reported(), {}, BILLS, january), BILLS, january).reports, []);
 });
 
 test("a result the bill history already has is dropped", () => {
