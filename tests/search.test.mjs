@@ -332,5 +332,17 @@ await test("a line starts drawing as soon as it shows at the bottom of the scree
   assert.match(await scrollLineTo(6), /\bplay\b/);  // only just showing: drawing
 });
 
+await test("the History arrow changes color along with its bill's line", async () => {
+  const page = await open({ url: "?show=law" });
+  await page.setViewportSize({ width: 800, height: 400 });  // every line starts below the screen
+  const card = page.locator("#list li.card:has(> .main > .meter.ok):has(.histtoggle)").last();
+  const arrow = () => card.locator(".histtoggle").evaluate((b) => getComputedStyle(b, "::before").color);
+  await card.locator(".main > .meter").evaluate((m) => m.scrollIntoView({ block: "center", behavior: "instant" }));
+  await page.waitForTimeout(100);
+  assert.equal(await arrow(), "rgb(149, 117, 220)");  // --law: the line is still running purple
+  await page.waitForTimeout(2500);
+  assert.equal(await arrow(), "rgb(61, 214, 160)");  // --ok: signed into law
+});
+
 await browser.close();
 process.exit(failed ? 1 : 0);

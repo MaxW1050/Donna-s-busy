@@ -190,6 +190,15 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .histtoggle, .twintoggle { display: flex; align-items: center; gap: 6px; margin: 18px 0 0; padding: 0; background: none; border: 0; cursor: pointer; font: 600 14px var(--font-ui); color: var(--law); }
 .histtoggle::before, .twintoggle::before { content: ""; border: 5px solid transparent; border-left: 7px solid currentColor; border-right: 0; transition: transform .15s; }
 .histtoggle[aria-expanded="true"]::before, .twintoggle[aria-expanded="true"]::before { transform: rotate(90deg); }
+/* The History arrow wears its line's color and changes with it: purple while the line runs, then the same blend and swell */
+.meter.ok ~ .histtoggle::before { color: var(--ok); }
+.meter.bad ~ .histtoggle::before { color: var(--bad); }
+.meter.veto ~ .histtoggle::before { color: var(--session); }
+.meter.gone ~ .histtoggle::before { color: var(--gone); }
+.meter.arm ~ .histtoggle::before { color: var(--law); }
+.meter.play:is(.ok, .bad, .veto) ~ .histtoggle::before { animation: arrowtone .9s cubic-bezier(.35,0,.25,1) calc(var(--dur) + .1s) backwards, arrowswell .9s ease-in-out calc(var(--dur) + .1s); }
+@keyframes arrowtone { from { color: var(--law); } }
+@keyframes arrowswell { 40% { scale: 1.6; filter: drop-shadow(0 0 4px currentColor); } }  /* "scale", not "transform", which turns the arrow when History is open */
 /* A companion's line, opened under the card's own. The card's own line is left as it is. The companion's line runs
    to the same column as the President station, then a perpendicular line (drawn by layoutTwin in app.js) rises to that
    station, broken where the label "President" sits. The companion's own President station, label and hover area step
