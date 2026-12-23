@@ -26,10 +26,10 @@ function senateUp(s, now) {
 /* ...and still waits for its result */
 const stillUp = (s, now) => senateUp(s.senate, now).filter((id) => !s.official[id + "|Senate"]);
 
-/* Whether the bill's history on the page already shows this chamber's vote */
+/* Whether the bill's history on the page already shows this chamber's vote, or that no vote can change anything */
 function covered(bill, chamber) {
   const station = chamber.toLowerCase() === bill.origin ? "first" : "second";
-  return STAGES.indexOf(bill.stage) >= STAGES.indexOf(station);
+  return !!bill.rejected || STAGES.indexOf(bill.stage) >= STAGES.indexOf(station);
 }
 
 /* input: any of {house (parseHouse), senate ({next, notes, results}), news ([{feed, title, url, published}])} */
@@ -39,7 +39,7 @@ export function update(prev, input, bills, now) {
   if (input.senate) s.senate = input.senate;
   const byId = new Map(bills.map((b) => [b.id, b]));
 
-  /* A window is the time during which a report about that bill in that chamber can count */
+  /* A window is the time during which a news story can start a report about that bill in that chamber */
   const open = (bill, chamber, since) => {
     const key = bill + "|" + chamber;
     s.windows[key] = { since: Math.min(since, s.windows[key]?.since ?? since), seen: now };
@@ -64,11 +64,13 @@ export function update(prev, input, bills, now) {
     for (const c of claims(item, known)) {
       const chamber = c.chamber === "house" ? "House" : "Senate", key = c.bill + "|" + chamber;
       const window = s.windows[key], bill = byId.get(c.bill);
-      if (!window || item.published <= window.since || item.published > now + 5 * 60e3 || s.official[key] || covered(bill, chamber)) continue;
-      /* The newest word wins: a later headline saying the opposite starts the report again */
       let report = s.reports[key];
+      /* A report already held can still be added to or corrected after its window has gone */
+      const since = window ? window.since : report && Date.parse(report.at);
+      if (since === undefined || item.published <= since || item.published > now + 5 * 60e3 || s.official[key] || covered(bill, chamber)) continue;
       if (report) report.latest ??= Date.parse(report.at);  // saved before reports kept it
-      if (!report || (report.outcome !== c.outcome && item.published > report.latest)) {
+      /* Start again for a later vote, or when a newer headline says the opposite */
+      if (!report || report.latest <= window?.since || (report.outcome !== c.outcome && item.published > report.latest)) {
         report = s.reports[key] = { bill: c.bill, chamber, outcome: c.outcome, outlets: [], at: iso(item.published), latest: item.published, seen: now };
       }
       if (report.outcome !== c.outcome) continue;

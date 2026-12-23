@@ -52,6 +52,27 @@ test("an opposite headline older than the latest agreeing one does not replace t
   assert.deepEqual(liveFile(s, BILLS, at("14:31:00")).reports.map((r) => [r.outcome, r.outlets]), [["passed", ["AP", "Reuters"]]]);
 });
 
+/* 13 hours on, the time in which news could open a report has run out */
+const nextDay = () => update(reported(), { house: house() }, BILLS, after(13));
+const reportsAt = (s, hours) => liveFile(s, BILLS, after(hours)).reports.map((r) => [r.outcome, r.outlets, r.at]);
+
+test("an opposite headline still replaces the report after the vote is over", () => {
+  const s = update(nextDay(), { news: [item("House rejects Farm Act", after(14), "Reuters")] }, BILLS, after(14));
+  assert.deepEqual(reportsAt(s, 14), [["rejected", ["Reuters"], "2026-12-17T09:11:00Z"]]);
+});
+
+test("a later vote on the same bill starts a new report instead of adding to the old one", () => {
+  const votes = [{ bill: "hr11270", chamber: "House", state: "ordered", since: after(48) }];
+  const s = update(nextDay(), { house: house({ votes }), news: [item("House passes Farm Act", after(49), "Reuters")] }, BILLS, after(49));
+  assert.deepEqual(reportsAt(s, 49), [["passed", ["Reuters"], "2026-12-18T20:11:00Z"]]);
+});
+
+test("a report goes once the bill history has the bill voted down for good", () => {
+  const failed = BILLS.map((b) => ({ ...b, rejected: true }));
+  const s = update(reported(), {}, failed, after(20));
+  assert.deepEqual(liveFile(s, failed, after(20)).reports, []);
+});
+
 test("a report stays until something official replaces it", () => {
   const s = update(reported(), { house: house() }, BILLS, after(48));
   assert.equal(liveFile(s, BILLS, after(48)).reports.length, 1);

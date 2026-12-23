@@ -46,6 +46,13 @@ test("a check reads the record and the news, writes the file and sets the next c
   assert.equal(w.asked("dispatches"), 0, "no token, no job");
 });
 
+test("a bill the history shows as voted down for good is known to be", async () => {
+  const w = world({ answer: (url) => url.endsWith("data/bills.json") ? Response.json({ bills: [{ ...BILLS.bills[0], rejected: true }] }) : undefined });
+  const watcher = w.watcher();
+  await watcher.alarm();
+  assert.deepEqual((await liveOf(watcher)).reports, []);
+});
+
 test("news feeds are read at their own pace, not every check", async () => {
   const w = world(), watcher = w.watcher();
   await watcher.alarm();
