@@ -128,9 +128,9 @@ The diagram below shows what starts each job and how often. When a job changes d
 ```mermaid
 flowchart LR
   accTitle: Who starts what, and how often
-  accDescr: A Cloudflare timer runs every minute. It starts floor activity every 5 minutes on weekdays and 15 on weekends from 8 a.m. to midnight Eastern, recently moved bills every 30 minutes, full cards and news buzz hourly, and the all bills list every 4 hours. It restarts the vote watcher if it stops. GitHub's own timer backs up the five data jobs. Each job copies to Cloudflare when data changes. The watcher starts the AP, Reuters and Senate reads often during a vote and hourly when quiet.
+  accDescr: A Cloudflare timer starts floor activity every 5 minutes on weekdays and 15 on weekends from 8 a.m. to midnight Eastern, recently moved bills every 30 minutes, full cards and news buzz hourly, and the all bills list every 4 hours. Every minute it checks that the vote watcher is running and restarts it if it stopped. GitHub's own timer backs up the five data jobs. Each job copies to Cloudflare when data changes. The watcher starts the AP, Reuters and Senate reads often during a vote and hourly when quiet.
   G(["GitHub's own timer"])
-  T(["Cloudflare timer<br/>every minute"])
+  T(["Cloudflare timer"])
   live["Floor activity"]
   bills["Recently moved bills"]
   cards["Full cards for search"]
@@ -145,7 +145,7 @@ flowchart LR
   T -->|hourly| cards
   T -->|hourly| buzz
   T -->|every 4 hours| index
-  T -->|restarts if stopped| W
+  T -->|every minute<br/>restarts it if stopped| W
   live --> C
   bills --> C
   cards --> C
