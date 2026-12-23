@@ -144,9 +144,13 @@ class Matcher:
             name = words(short_title(b.get("title")))
             if len(name) > 1 and len(" ".join(name)) >= 8:
                 titles.setdefault(name, set()).add(bid)
-            for name in nicknames.get(bid, ()):  # "farm bill" is also the farm act, the farm law and a farm veto
-                for kind in ("bill", "act", "law", "veto"):
-                    called.setdefault(words(name)[:-1] + (kind,), set()).add(bid)
+            for name in nicknames.get(bid, ()):
+                # "farm bill" is also the farm act, law and veto. A name ending "act" is a cut-down title and counts
+                # only as written: "chip act" is not every "chip bill".
+                said = words(name)
+                kinds = ("bill", "act", "law", "veto") if said[-1] == "bill" else said[-1:]
+                for kind in kinds:
+                    called.setdefault(said[:-1] + (kind,), set()).add(bid)
         self.starting = {}  # first word -> [(the name's words, ids)]
         shared = [(n, ids) for n, ids in titles.items() if len(ids) <= SHARED_MAX]
         for name, ids in shared + list(called.items()):  # nicknames were shared out by name_bills.py
@@ -270,7 +274,8 @@ def run(argv):
     if not readable:
         print("No feed could be read, no changes made.")
         return 1  # a run that learned nothing shows red in GitHub instead of passing quietly
-    updated = update_library(library, new_hits, {entry_id(b) for b in bills}, today)
+    kept = [h for h in library if h["bill"] in matcher.match(h["title"])]  # a tightened rule applies to old hits too
+    updated = update_library(kept, new_hits, {entry_id(b) for b in bills}, today)
     if updated != library:
         LIBRARY.write_text(json.dumps({"hits": updated}, indent=1, sort_keys=True) + "\n")
     data = {"window": WINDOW, "counts": counts_from(updated)}

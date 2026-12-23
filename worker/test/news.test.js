@@ -63,7 +63,13 @@ test("headlines with CDATA and entities are read", () => {
   assert.equal(i.url, "https://a.test/1");
 });
 
-test("a bill's nickname names it, as bill, act or law", () => {
+test("a nickname ending act names it only as written", () => {
+  const named = matcher([{ id: "hr6207", number: "H.R. 6207", title: "Chip EQUIP Act", names: ["chip act"] }]);
+  assert.equal(claims({ title: "House passes chip act", url: "https://x.test/a" }, named)[0]?.bill, "hr6207");
+  assert.deepEqual(claims({ title: "House passes chip bill", url: "https://x.test/a" }, named), []);
+});
+
+test("a nickname ending bill names it, as bill, act or law", () => {
   const named = matcher([{ id: "hr11270", number: "H.R. 11270", title: "Farm, Food, and National Security Act of 2026", names: ["farm bill"] }]);
   for (const title of ["House passes farm bill", "House passes farm act"]) {
     assert.equal(claims({ title, url: "https://x.test/a" }, named)[0]?.bill, "hr11270", title);

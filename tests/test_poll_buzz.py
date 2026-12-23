@@ -55,11 +55,17 @@ class BuzzTests(unittest.TestCase):
         self.assertEqual(found("Senate debates the Protecting Children Act", *same), [])
         self.assertEqual(found("Senate debates the Protecting Children Act", *same[:2]), ["hr100", "hr200"])  # companions
 
-    def test_a_nickname_counts_as_bill_act_law_or_veto(self):
+    def test_a_nickname_ending_bill_counts_as_act_law_or_veto_too(self):
         matcher = pb.Matcher([bill("hr", 11270, "Farm, Food, and National Security Act of 2026")], {"hr11270": ["farm bill"]})
         for headline in ("Congress passes farm bill", "New farm law takes effect", "Farm Act signed", "Trump threatens farm veto"):
             self.assertEqual(sorted(matcher.match(headline)), ["hr11270"], headline)
         self.assertEqual(matcher.match("Farm prices fall"), set())
+
+    def test_a_nickname_ending_act_counts_only_as_written(self):
+        matcher = pb.Matcher([bill("hr", 6207, "Chip EQUIP Act")], {"hr6207": ["chip act"]})
+        self.assertEqual(sorted(matcher.match("Chip act clears Congress")), ["hr6207"])
+        for headline in ("US chip bill angers allies", "New chip law bites", "Chip veto looms"):
+            self.assertEqual(matcher.match(headline), set(), headline)
 
     def test_a_nickname_for_a_bill_not_listed_is_ignored(self):
         self.assertEqual(pb.Matcher([], {"hr9": ["farm bill"]}).match("farm bill"), set())
@@ -254,6 +260,14 @@ class MainTests(unittest.TestCase):
         code, log = self.run_main()
         self.assertEqual(code, 0)
         self.assertEqual((pb.OUT.read_text(), pb.LIBRARY.read_text()), before)
+
+    def test_stored_headlines_are_held_to_todays_rules(self):
+        kept = hit("hr4103", "Senate passes Save Our Sequoias Act", day=pb.today_eastern().isoformat())
+        gone = dict(kept, title="Sequoia visitors up this year")
+        pb.LIBRARY.write_text(json.dumps({"hits": [kept, gone]}))
+        self.put("roll_call", rss("Nothing relevant here"))
+        self.run_main()
+        self.assertEqual(self.counts(), {"hr4103": 1})
 
     def test_corrupt_library_starts_empty(self):
         pb.LIBRARY.write_text("{nope")

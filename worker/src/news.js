@@ -22,7 +22,7 @@ export function matcher(bills) {
   return bills.map((b) => ({
     id: b.id,
     names: [(b.title || "").replace(/\s+of\s+(fiscal year\s+)?\d{4}$/i, ""),
-      ...(b.names || []).flatMap((n) => ["bill", "act", "law"].map((kind) => n.replace(/(bill|act)$/, kind)))]
+      ...(b.names || []).flatMap((n) => n.endsWith(" bill") ? [n, n.replace(/bill$/, "act"), n.replace(/bill$/, "law")] : [n])]
       .filter((n) => n.length >= 8).map((n) => n.toLowerCase()),
     number: Number(b.number.match(/\d+$/)?.[0]) >= 100 ? labelRe(b.number) : null,
   }));
