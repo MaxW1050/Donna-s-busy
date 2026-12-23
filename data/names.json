@@ -82,6 +82,16 @@
    ],
    "title": "Crossett Experimental Forest Act of 2026"
   },
+  "hr10443": {
+   "names": [
+    "abilityone bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "abilityone bill"
+   ],
+   "title": "American Procurement Improvement Act of 2026"
+  },
   "hr1045": {
    "names": [
     "utah wildfire act",
@@ -95,6 +105,28 @@
     "utah wildfire research institute act"
    ],
    "title": "Utah Wildfire Research Institute Act of 2025"
+  },
+  "hr11235": {
+   "names": [
+    "insider trading act",
+    "stock act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "insider trading act",
+    "stock act"
+   ],
+   "title": "Stop Insider Trading Act"
+  },
+  "hr11242": {
+   "names": [
+    "coast guard bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "coast guard bill"
+   ],
+   "title": "Coast Guard Support and Marine Safety Improvement Act of 2026"
   },
   "hr11245": {
    "names": [
@@ -159,6 +191,24 @@
     "frederick douglass trafficking victims act"
    ],
    "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act of 2025"
+  },
+  "hr1155": {
+   "names": [
+    "stolen check act",
+    "tax refund act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "stolen check act",
+    "tax refund act"
+   ],
+   "title": "Recovery of Stolen Checks Act"
+  },
+  "hr1190": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Expanding Access to Capital for Rural Job Creators Act"
   },
   "hr1372": {
    "names": [],
@@ -294,6 +344,16 @@
    "suggested": [],
    "title": "25th Anniversary of 9/11 Commemorative Coin Act"
   },
+  "hr2001": {
+   "names": [
+    "dental health act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "dental health act"
+   ],
+   "title": "Action for Dental Health Act"
+  },
   "hr2071": {
    "names": [
     "shrimp act"
@@ -387,6 +447,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 5225 Harrison Avenue in Rockford, Illinois, as the \"Jay P. Larson Post Office Building\"."
+  },
+  "hr2478": {
+   "names": [
+    "financial exploitation prevention act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "financial exploitation prevention act"
+   ],
+   "title": "Financial Exploitation Prevention Act of 2025"
   },
   "hr2480": {
    "names": [
@@ -652,6 +722,16 @@
    "suggested": [],
    "title": "To make technical amendments to update statutory references to certain provisions which were formerly classified to chapters 14 and 19 of title 25, United States Code, and to correct related technical errors."
   },
+  "hr4624": {
+   "names": [
+    "boxing act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "boxing act"
+   ],
+   "title": "Muhammad Ali American Boxing Revival Act of 2026"
+  },
   "hr4635": {
    "names": [],
    "stage": "second",
@@ -699,6 +779,26 @@
    "stage": "second",
    "suggested": [],
    "title": "To make technical amendments to update statutory references to certain provisions classified to title 2, United States Code, title 50, United States Code, and title 52, United States Code, and to correct related technical errors."
+  },
+  "hr5235": {
+   "names": [
+    "federal contracting act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "federal contracting act"
+   ],
+   "title": "Skills-Based Federal Contracting Act of 2025"
+  },
+  "hr5349": {
+   "names": [
+    "tax court bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "tax court bill"
+   ],
+   "title": "TAS Act"
   },
   "hr5362": {
    "names": [],
@@ -830,6 +930,12 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 12109 New Kent Highway in New Kent, Virginia, as the \"Patricia Paige Post Office\"."
   },
+  "hr6332": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 10660 Page Avenue in Fairfax, Virginia, as the \"Congressman Gerald E. Connolly Post Office Building\"."
+  },
   "hr6365": {
    "names": [
     "wintergreen bill"
@@ -952,6 +1058,12 @@
    ],
    "title": "Modernizing and Improving the National Terrorism Advisory System Act of 2026"
   },
+  "hr7495": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To authorize the establishment of memorials to the Wisconsin infantry officers and enlisted men who fought in the Battle of Antietam and the Second Battle of Bull Run, and for other purposes."
+  },
   "hr7613": {
    "names": [
     "rotor act"
@@ -979,6 +1091,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 201 East Grant Avenue in Georgetown, Ohio, as the \"Ulysses S. Grant Post Office Building\"."
+  },
+  "hr7882": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To provide for the leasing of certain deposits of minerals located within the City of Carlsbad, New Mexico."
   },
   "hr7934": {
    "names": [
@@ -1016,6 +1134,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\"."
   },
+  "hr8276": {
+   "names": [
+    "quindaro townsite act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "quindaro townsite act"
+   ],
+   "title": "Quindaro Townsite National Historic Landmark Act"
+  },
   "hr831": {
    "names": [],
    "stage": "second",
@@ -1027,6 +1155,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 16 Rev Dr Martin Luther King Jr Drive in Willingboro, New Jersey, as the \"James A. Cotten Post Office\"."
+  },
+  "hr8359": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To change the address of the postal facility designated in honor of Specialist Jeffrey L. White, Jr."
   },
   "hr8409": {
    "names": [],
@@ -1064,6 +1198,28 @@
    ],
    "title": "Kayleigh\u2019s Law Act of 2026"
   },
+  "hr8546": {
+   "names": [
+    "pechanga water rights bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "pechanga water rights bill"
+   ],
+   "title": "Pechanga Band of Indians Water Rights Settlement Technical Amendments Act"
+  },
+  "hr8597": {
+   "names": [
+    "air traffic bill",
+    "air traffic situational bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "air traffic bill",
+    "air traffic situational bill"
+   ],
+   "title": "Air Traffic Situational Awareness Enhancement Act"
+  },
   "hr8658": {
    "names": [
     "indian health parity act"
@@ -1074,6 +1230,12 @@
    ],
    "title": "Indian Health Service Emergency Claims Parity Act"
   },
+  "hr8674": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Geese House Site Conveyance Act"
+  },
   "hr8730": {
    "names": [
     "connected vehicle security act"
@@ -1083,6 +1245,12 @@
     "connected vehicle security act"
    ],
    "title": "Connected Vehicle Security Act of 2026"
+  },
+  "hr8735": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "American Sovereignty and Monterey Historic Military Site Study Act"
   },
   "hr8747": {
    "names": [],
@@ -1131,6 +1299,18 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 80 Atlantic Avenue in Oceanside, New York, as the \"Detective Luis G. Alvarez Post Office\"."
+  },
+  "hr9148": {
+   "names": [
+    "scipio jones house act",
+    "scipio jones house assessment act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "scipio jones house act",
+    "scipio jones house assessment act"
+   ],
+   "title": "Scipio Jones House Assessment Act"
   },
   "hr9237": {
    "names": [],
@@ -1182,6 +1362,16 @@
    ],
    "title": "GRACE for Military Survivors Act"
   },
+  "hr9496": {
+   "names": [
+    "hostage tax bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "hostage tax bill"
+   ],
+   "title": "End Tax Penalties on American Hostages Act"
+  },
   "hr9570": {
    "names": [],
    "stage": "second",
@@ -1230,6 +1420,12 @@
    ],
    "title": "Less Bureaucracy, Better Higher Education Act"
   },
+  "hr973": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Setting Consumer Standards for Lithium-Ion Batteries Act"
+  },
   "hr9785": {
    "names": [
     "missouri river water bill"
@@ -1239,6 +1435,33 @@
     "missouri river water bill"
    ],
    "title": "South Dakota Water Feasibility Studies Act"
+  },
+  "hres1689": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 1520, with an amendment."
+  },
+  "hres1691": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 11244) to authorize appropriations for fiscal year 2027 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, to prescribe military personnel strengths for such fiscal year, and for other purposes; providing for consideration of the bill (H.R. 11245) to reauthorize title VII of the Foreign Intelligence Surveillance Act of 1978, and for other purposes; and for other purposes."
+  },
+  "hres1692": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "name image likeness act",
+    "student athlete bill"
+   ],
+   "title": "Providing for consideration of the bill (S. 4668) to protect the name, image, and likeness rights of, and provide protections for, student athletes and to promote fair competition among intercollegiate athletics, and for other purposes."
+  },
+  "hres1693": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 11270) to provide for the reform and continuation of agricultural and other programs of the Department of Agriculture through fiscal year 2031, and for other purposes."
   },
   "hres1697": {
    "names": [],
@@ -1337,6 +1560,16 @@
     "lung cancer research act"
    ],
    "title": "Women and Lung Cancer Research and Preventive Services Act of 2025"
+  },
+  "s1175": {
+   "names": [
+    "pilt parity act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "pilt parity act"
+   ],
+   "title": "Small County PILT Parity Act"
   },
   "s1262": {
    "names": [],
@@ -1507,12 +1740,14 @@
   "s1954": {
    "names": [
     "biosimilar act",
-    "biosimilar red act"
+    "biosimilar red act",
+    "biosimilar red tape act"
    ],
    "stage": "first",
    "suggested": [
     "biosimilar act",
-    "biosimilar red act"
+    "biosimilar red act",
+    "biosimilar red tape act"
    ],
    "title": "Biosimilar Red Tape Elimination Act"
   },
@@ -1599,6 +1834,21 @@
     "breast health act"
    ],
    "title": "EARLY Act Reauthorization of 2025"
+  },
+  "s2378": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "aviation security act",
+    "tsa bill"
+   ],
+   "title": "SAFEGUARDS Act of 2026"
+  },
+  "s24": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 154 First Avenue East in Jerome, Idaho, as the \"Representative Maxine Bell Post Office\"."
   },
   "s2437": {
    "names": [
@@ -1865,6 +2115,18 @@
    ],
    "title": "Regional Ocean Partnerships Reauthorization Act"
   },
+  "s3792": {
+   "names": [
+    "water project act",
+    "water project navigators act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "water project act",
+    "water project navigators act"
+   ],
+   "title": "Water Project Navigators Act"
+  },
   "s3798": {
    "names": [
     "atm bill"
@@ -1953,6 +2215,18 @@
    ],
    "title": "EMPOWER for Health Act"
   },
+  "s4167": {
+   "names": [
+    "hbcu research act",
+    "hbcu research capacity act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "hbcu research act",
+    "hbcu research capacity act"
+   ],
+   "title": "HBCU Research Capacity Act"
+  },
   "s432": {
    "names": [
     "fort ontario bill",
@@ -2017,6 +2291,16 @@
    ],
    "title": "Rural Community Hospital Demonstration Program Reauthorization"
   },
+  "s4573": {
+   "names": [
+    "great lakes act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "great lakes act"
+   ],
+   "title": "Regional Great Lakes Partnership Act of 2026"
+  },
   "s4631": {
    "names": [
     "whistleblower protection act"
@@ -2047,15 +2331,29 @@
    ],
    "title": "READ Act"
   },
+  "s4691": {
+   "names": [
+    "disaster communications act",
+    "disaster communications coordination act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "disaster communications act",
+    "disaster communications coordination act"
+   ],
+   "title": "Disaster Communications Coordination and Preparedness Act"
+  },
   "s4802": {
    "names": [
     "hurricane hunter act",
-    "hurricane hunter aircraft act"
+    "hurricane hunter aircraft act",
+    "hurricane hunter aircraft recapitalization act"
    ],
    "stage": "first",
    "suggested": [
     "hurricane hunter act",
-    "hurricane hunter aircraft act"
+    "hurricane hunter aircraft act",
+    "hurricane hunter aircraft recapitalization act"
    ],
    "title": "Hurricane Hunter Aircraft Recapitalization Act"
   },
@@ -2098,6 +2396,28 @@
     "epilepsy act"
    ],
    "title": "National Plan for Epilepsy Act"
+  },
+  "s5171": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Children's Artificial Intelligence Toy Safety Act of 2026"
+  },
+  "s5224": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Runway SAFE-T Act"
+  },
+  "s5239": {
+   "names": [
+    "american glove act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "american glove act"
+   ],
+   "title": "American Glove Act of 2026"
   },
   "s5241": {
    "names": [],
@@ -2280,6 +2600,12 @@
    "suggested": [],
    "title": "A joint resolution providing for the appointment of Rachel Brand, James F. Dicke II, Hope Eccles, and Christine Udvar-Hazy, and the reappointment of Denise O'Leary and Franklin D. Raines, as citizen regents of the Board of Regents of the Smithsonian Institution."
   },
+  "sres1000": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 17, 2026, as \"National Jackie the Bald Eagle Day\"."
+  },
   "sres1001": {
    "names": [],
    "stage": "first",
@@ -2316,6 +2642,12 @@
    "suggested": [],
    "title": "A resolution recognizing the strategic importance of the Arctic region and supporting continued congressional engagement with Arctic allies and partners."
   },
+  "sres954": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the service and sacrifice of women veterans."
+  },
   "sres977": {
    "names": [],
    "stage": "first",
@@ -2327,6 +2659,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution remembering the December 6, 2019, terrorist attack at Naval Air Station Pensacola and commemorating those who lost their lives, and those who were injured, in the line of duty."
+  },
+  "sres998": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending the Natchitoches Christmas Festival on the occasion of its 100th festival and recognizing a century of holiday tradition, community service, and cultural heritage in the State of Louisiana."
+  },
+  "sres999": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of October 18 through 24, 2026, as \"National Chemistry Week\"."
   }
  },
  "congress": 119
