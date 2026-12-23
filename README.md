@@ -140,7 +140,7 @@ flowchart LR
   R["AP, Reuters, Senate reads"]
   C["Copy to Cloudflare"]
   G -.->|backup for the five data jobs| live
-  T -->|every 5 min weekdays, 15 weekends<br/>8 a.m. to midnight ET| live
+  T -->|every 5 min<br/>15 on weekends| live
   T -->|every 30 min| bills
   T -->|hourly| cards
   T -->|hourly| buzz
