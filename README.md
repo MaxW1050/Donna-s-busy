@@ -128,31 +128,31 @@ The diagram below shows what starts each job and how often. When a job changes d
 ```mermaid
 flowchart LR
   accTitle: Who starts what, and how often
-  accDescr: A Cloudflare timer runs every minute. It starts floor activity every 5 minutes on weekdays and 15 on weekends from 8 a.m. to midnight Eastern, recently moved bills every 30 minutes, full cards and news buzz hourly, and the all bills list every 4 hours. It restarts the vote watcher if it stops. GitHub's own timer backs up the five data jobs. Each job copies to Cloudflare when data changes. The watcher starts the AP, Reuters and Senate reads often during a vote and hourly when quiet.
-  G(["GitHub's own timer"])
-  T(["Cloudflare timer<br/>every minute"])
+  accDescr: A Cloudflare timer starts floor activity every 5 minutes on weekdays and 15 on weekends from 8 a.m. to midnight Eastern, recently moved bills every 30 minutes, full cards and news buzz hourly, and the all bills list every 4 hours. Every minute it checks that the vote watcher is running and restarts it if it stopped. GitHub's own timer backs up the five data jobs. Each job copies to Cloudflare when data changes. The watcher starts the AP, Reuters and Senate reads often during a vote and hourly when quiet.
+  T(["Cloudflare timer"])
+  W(["Vote watcher"])
   live["Floor activity"]
   bills["Recently moved bills"]
   cards["Full cards for search"]
   buzz["News buzz"]
   index["All bills list"]
-  W(["Vote watcher"])
+  G(["GitHub's own timer"])
   R["AP, Reuters, Senate reads"]
   C["Copy to Cloudflare"]
-  G -.->|backup for the five data jobs| live
-  T -->|every 5 min weekdays, 15 weekends<br/>8 a.m. to midnight ET| live
+  T -->|every minute<br/>restarts it if stopped| W
+  T -->|every 5 min<br/>15 on weekends| live
   T -->|every 30 min| bills
   T -->|hourly| cards
   T -->|hourly| buzz
   T -->|every 4 hours| index
-  T -->|restarts if stopped| W
+  W -->|often during a vote,<br/>hourly when quiet| R
+  R -->|sends what it read| W
+  G -.->|backup for the five data jobs| live
   live --> C
   bills --> C
   cards --> C
   buzz --> C
   index --> C
-  W -->|often during a vote,<br/>hourly when quiet| R
-  R -->|sends what it read| W
 ```
 
 ### Loading the page
