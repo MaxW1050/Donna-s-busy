@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T11:40:48Z",
+ "generatedAt": "2026-12-23T12:48:20Z",
  "source": "Congress.gov API",
  "bills": [
   {
@@ -5362,6 +5362,116 @@
    ]
   },
   {
+   "id": "hr8409",
+   "congress": 119,
+   "number": "H.R. 8409",
+   "origin": "house",
+   "title": "Post-Disaster Protection Act",
+   "summary": "This bill extends from 60 days to 90 days the period during which an applicant for federal disaster assistance may appeal a decision relating to such assistance (e.g., eligibility or funding amounts). The period begins on the day the applicant receives notice of the decision. Sponsored by Rep. Maxwell Frost (D-FL).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Maxwell Frost (D-FL), Apr 21, 2026.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 15, 2026.",
+    "first": "House passed the bill by voice vote, Dec 9, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 17, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8409",
+   "events": [
+    {
+     "date": "2026-04-21",
+     "text": "Introduced in the House by Rep. Maxwell Frost (D-FL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8409/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-15",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8409/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Reported by the Committee on Transportation and Infrastructure.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8409/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8409/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Discharged from the Committee on Homeland Security and Governmental Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8409/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8409/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8409/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "twin": {
+    "id": "s5857",
+    "number": "S. 5857",
+    "origin": "senate",
+    "title": "Post-Disaster Protection Act",
+    "stage": "introduced",
+    "updated": "2026-12-03",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Jon Ossoff (D-GA), Dec 3, 2026.",
+     "committee": "Referred to the Committee on Homeland Security and Governmental Affairs, Dec 3, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5857",
+    "status": "Introduced in the Senate by Sen. Jon Ossoff (D-GA).",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 8409
+    },
+    [
+     "2026-12-22",
+     "Presented to President."
+    ],
+    [
+     "2026-12-03",
+     "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+    ]
+   ]
+  },
+  {
    "id": "hr8419",
    "congress": 119,
    "number": "H.R. 8419",
@@ -5369,13 +5479,14 @@
    "title": "To designate the facility of the United States Postal Service located at 3255 Northwest 94th Avenue in Coral Springs, Florida, as the \"Nancy Metayer Post Office Building\".",
    "summary": "This bill designates the facility of the United States Postal Service located at 3255 Northwest 94th Avenue in Coral Springs, Florida, as the \"Nancy Metayer Post Office Building\". Sponsored by Rep. Jared Moskowitz (D-FL).",
    "stage": "second",
-   "updated": "2026-12-18",
-   "next": "Next step is presentment to the President for signature.",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
    "tips": {
     "introduced": "Introduced in the House by Rep. Jared Moskowitz (D-FL), Apr 21, 2026.",
     "committee": "Committee voted to report the bill by voice vote, Jul 22, 2026.",
     "first": "House passed the bill by voice vote, Dec 8, 2026.",
-    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
    },
    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8419",
    "events": [
@@ -5410,10 +5521,19 @@
       "label": "Congress.gov",
       "url": "https://www.congress.gov/bill/119th-congress/house-bill/8419/all-actions"
      }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8419/all-actions"
+     }
     }
    ],
    "cleared": true,
-   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "presented": true,
+   "status": "Presented to the President.",
    "listed": [
     {
      "congress": 119,
@@ -5421,10 +5541,104 @@
      "number": 8419
     },
     [
-     "2026-12-21",
-     "Message on Senate action sent to the House."
+     "2026-12-22",
+     "Presented to President."
     ],
     null
+   ]
+  },
+  {
+   "id": "hr8730",
+   "congress": 119,
+   "number": "H.R. 8730",
+   "origin": "house",
+   "title": "Connected Vehicle Security Act of 2026",
+   "summary": "This bill prohibits the importation, manufacture, sale, resale, or introduction into U.S. interstate commerce of motor vehicles and related software and vehicle connectivity system hardware components associated with China, Russia, Iran, or North Korea. Sponsored by Rep. John Moolenaar (R-MI).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. John Moolenaar (R-MI), May 11, 2026.",
+    "first": "House agreed to the Senate amendment, 405-7, Dec 17, 2026.",
+    "second": "Senate passed the bill by unanimous consent, Dec 16, 2026.",
+    "law": "Presented to the President, Dec 22, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8730",
+   "events": [
+    {
+     "date": "2026-05-11",
+     "text": "Introduced in the House by Rep. John Moolenaar (R-MI).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8730/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8730/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Senate passed the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8730/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "House agreed to the Senate amendment, 405-7.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8730/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8730/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "twin": {
+    "id": "s4429",
+    "number": "S. 4429",
+    "origin": "senate",
+    "title": "Connected Vehicle Security Act of 2026",
+    "stage": "committee",
+    "updated": "2026-07-22",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Bernie Moreno (R-OH), Apr 29, 2026.",
+     "committee": "Committee voted to report the bill, Jul 22, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4429",
+    "status": "Committee voted to report the bill.",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 8730
+    },
+    [
+     "2026-12-22",
+     "Presented to President."
+    ],
+    [
+     "2026-09-22",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 671."
+    ]
    ]
   },
   {
@@ -5435,13 +5649,14 @@
    "title": "SAFEGUARDS Act of 2026",
    "summary": "This bill allocates additional funding for the Transportation Security Administration (TSA) for aviation security, including checked baggage explosives detection equipment and security checkpoint technology. Sponsored by Rep. Dale Strong (R-AL).",
    "stage": "second",
-   "updated": "2026-12-21",
-   "next": "Next step is presentment to the President for signature.",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
    "tips": {
     "introduced": "Introduced in the House by Rep. Dale Strong (R-AL), May 12, 2026.",
     "committee": "Committee voted to report the bill, 26-3, Jun 24, 2026.",
     "first": "House agreed to the Senate amendment by voice vote, Dec 21, 2026.",
-    "second": "Senate passed the bill with an amendment by voice vote, Dec 16, 2026."
+    "second": "Senate passed the bill with an amendment by voice vote, Dec 16, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
    },
    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8770",
    "events": [
@@ -5500,10 +5715,19 @@
       "label": "Congress.gov",
       "url": "https://www.congress.gov/bill/119th-congress/house-bill/8770/all-actions"
      }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8770/all-actions"
+     }
     }
    ],
    "cleared": true,
-   "status": "House agreed to the Senate amendment by voice vote.",
+   "presented": true,
+   "status": "Presented to the President.",
    "listed": [
     {
      "congress": 119,
@@ -5511,8 +5735,8 @@
      "number": 8770
     },
     [
-     "2026-12-21",
-     "Motion to reconsider laid on the table Agreed to without objection."
+     "2026-12-22",
+     "Presented to President."
     ],
     null
    ]
@@ -5525,13 +5749,14 @@
    "title": "To designate the facility of the United States Postal Service located at 86–014 Farrington Highway in Wai'anae, Hawai'i, as the \"U.S. Representative Colleen Hanabusa Post Office Building\".",
    "summary": "This bill designates the facility of the United States Postal Service located at 86-014 Farrington Highway in Wai'anae, Hawai'i, as the \"U.S Representative Colleen Hanabusa Post Office Building\". Sponsored by Rep. Jill Tokuda (D-HI).",
    "stage": "second",
-   "updated": "2026-12-18",
-   "next": "Next step is presentment to the President for signature.",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
    "tips": {
     "introduced": "Introduced in the House by Rep. Jill Tokuda (D-HI), May 20, 2026.",
     "committee": "Committee voted to report the bill by voice vote, Jul 22, 2026.",
     "first": "House passed the bill by voice vote, Dec 8, 2026.",
-    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
    },
    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8945",
    "events": [
@@ -5566,10 +5791,19 @@
       "label": "Congress.gov",
       "url": "https://www.congress.gov/bill/119th-congress/house-bill/8945/all-actions"
      }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8945/all-actions"
+     }
     }
    ],
    "cleared": true,
-   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "presented": true,
+   "status": "Presented to the President.",
    "listed": [
     {
      "congress": 119,
@@ -5577,8 +5811,8 @@
      "number": 8945
     },
     [
-     "2026-12-21",
-     "Message on Senate action sent to the House."
+     "2026-12-22",
+     "Presented to President."
     ],
     null
    ]
@@ -5591,13 +5825,14 @@
    "title": "To designate the facility of the United States Postal Service located at 324 Washington Avenue, Suite 1 in Grand Haven, Michigan, as the \"Ell Thomas Simantz Post Office Building\".",
    "summary": "This bill designates the facility of the United States Postal Service located at 324 Washington Avenue, Suite 1 in Grand Haven, Michigan, as the \"Ell Thomas Simantz Post Office Building\". Sponsored by Rep. Hillary Scholten (D-MI).",
    "stage": "second",
-   "updated": "2026-12-18",
-   "next": "Next step is presentment to the President for signature.",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
    "tips": {
     "introduced": "Introduced in the House by Rep. Hillary Scholten (D-MI), May 21, 2026.",
     "committee": "Committee voted to report the bill by voice vote, Jul 22, 2026.",
     "first": "House passed the bill by voice vote, Dec 8, 2026.",
-    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
    },
    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8999",
    "events": [
@@ -5632,10 +5867,19 @@
       "label": "Congress.gov",
       "url": "https://www.congress.gov/bill/119th-congress/house-bill/8999/all-actions"
      }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8999/all-actions"
+     }
     }
    ],
    "cleared": true,
-   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "presented": true,
+   "status": "Presented to the President.",
    "twin": {
     "id": "s5770",
     "number": "S. 5770",
@@ -5658,8 +5902,8 @@
      "number": 8999
     },
     [
-     "2026-12-21",
-     "Message on Senate action sent to the House."
+     "2026-12-22",
+     "Presented to President."
     ],
     [
      "2026-11-18",
@@ -5675,13 +5919,14 @@
    "title": "To designate the facility of the United States Postal Service located at 80 Atlantic Avenue in Oceanside, New York, as the \"Detective Luis G. Alvarez Post Office\".",
    "summary": "This bill designates the facility of the United States Postal Service located at 80 Atlantic Avenue in Oceanside, New York, as the \"Detective Luis G. Alvarez Post Office\". Sponsored by Rep. Laura Gillen (D-NY).",
    "stage": "second",
-   "updated": "2026-12-18",
-   "next": "Next step is presentment to the President for signature.",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
    "tips": {
     "introduced": "Introduced in the House by Rep. Laura Gillen (D-NY), May 26, 2026.",
     "committee": "Committee voted to report the bill by voice vote, Jul 22, 2026.",
     "first": "House passed the bill by voice vote, Dec 8, 2026.",
-    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
    },
    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9026",
    "events": [
@@ -5716,10 +5961,19 @@
       "label": "Congress.gov",
       "url": "https://www.congress.gov/bill/119th-congress/house-bill/9026/all-actions"
      }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9026/all-actions"
+     }
     }
    ],
    "cleared": true,
-   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "presented": true,
+   "status": "Presented to the President.",
    "listed": [
     {
      "congress": 119,
@@ -5727,8 +5981,92 @@
      "number": 9026
     },
     [
-     "2026-12-21",
-     "Message on Senate action sent to the House."
+     "2026-12-22",
+     "Presented to President."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr9342",
+   "congress": 119,
+   "number": "H.R. 9342",
+   "origin": "house",
+   "title": "GPO Modernization Act of 2026",
+   "summary": "This bill revises certain programs and operations of the Government Publishing Office (GPO). The bill also revises a Library of Congress (LOC) requirement related to the publication of the Constitution Annotated. Sponsored by Rep. Stephanie Bice (R-OK).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Stephanie Bice (R-OK), Jun 18, 2026.",
+    "committee": "Committee voted to report the bill by voice vote, Jun 24, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, Sep 14, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 17, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9342",
+   "events": [
+    {
+     "date": "2026-06-18",
+     "text": "Introduced in the House by Rep. Stephanie Bice (R-OK).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9342/all-actions"
+     }
+    },
+    {
+     "date": "2026-06-24",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9342/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-10",
+     "text": "Reported by the Committee on House Administration.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9342/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-14",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9342/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9342/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9342/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 9342
+    },
+    [
+     "2026-12-22",
+     "Presented to President."
     ],
     null
    ]
@@ -5741,13 +6079,14 @@
    "title": "To designate the facility of the United States Postal Service located at 117 West Lovett Street in Charlotte, Michigan, as the \"Francis C. Flaherty Post Office Building\".",
    "summary": "This bill designates the facility of the United States Postal Service located at 117 West Lovett Street in Charlotte, Michigan, as the \"Francis C. Flaherty Post Office Building\". Sponsored by Rep. Tom Barrett (R-MI).",
    "stage": "second",
-   "updated": "2026-12-18",
-   "next": "Next step is presentment to the President for signature.",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
    "tips": {
     "introduced": "Introduced in the House by Rep. Tom Barrett (R-MI), Jul 2, 2026.",
     "committee": "Committee voted to report the bill by voice vote, Jul 22, 2026.",
     "first": "House passed the bill by voice vote, Sep 16, 2026.",
-    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
    },
    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9570",
    "events": [
@@ -5782,10 +6121,19 @@
       "label": "Congress.gov",
       "url": "https://www.congress.gov/bill/119th-congress/house-bill/9570/all-actions"
      }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9570/all-actions"
+     }
     }
    ],
    "cleared": true,
-   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "presented": true,
+   "status": "Presented to the President.",
    "listed": [
     {
      "congress": 119,
@@ -5793,8 +6141,252 @@
      "number": 9570
     },
     [
-     "2026-12-21",
-     "Message on Senate action sent to the House."
+     "2026-12-22",
+     "Presented to President."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr9785",
+   "congress": 119,
+   "number": "H.R. 9785",
+   "origin": "house",
+   "title": "South Dakota Water Feasibility Studies Act",
+   "summary": "This bill directs the Department of the Interior to study the feasibility of constructing projects to supply municipal, rural, and industrial water from the Missouri River in Iowa, Minnesota, Nebraska, and South Dakota. Sponsored by Rep. Dusty Johnson (R-SD).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Dusty Johnson (R-SD), Jul 20, 2026.",
+    "committee": "Committee voted to report the bill by unanimous consent, Sep 15, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, Nov 17, 2026.",
+    "second": "Senate passed the bill without amendment by voice vote, Dec 16, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9785",
+   "events": [
+    {
+     "date": "2026-07-20",
+     "text": "Introduced in the House by Rep. Dusty Johnson (R-SD).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9785/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-15",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9785/all-actions"
+     }
+    },
+    {
+     "date": "2026-10-29",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9785/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-17",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9785/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Senate passed the bill without amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9785/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9785/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 9785
+    },
+    [
+     "2026-12-22",
+     "Presented to President."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr10136",
+   "congress": 119,
+   "number": "H.R. 10136",
+   "origin": "house",
+   "title": "Crossett Experimental Forest Act of 2026",
+   "summary": "This bill directs the Forest Service, upon the request of the State of Arkansas, to convey the Crossett Experimental Forest, the R.R. Reynolds Research Natural Area, and associated facilities to the state. Sponsored by Rep. Bruce Westerman (R-AR).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Bruce Westerman (R-AR), Aug 20, 2026.",
+    "committee": "Committee voted to report the bill by unanimous consent, Sep 15, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, Nov 17, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 17, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10136",
+   "events": [
+    {
+     "date": "2026-08-20",
+     "text": "Introduced in the House by Rep. Bruce Westerman (R-AR).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10136/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-15",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10136/all-actions"
+     }
+    },
+    {
+     "date": "2026-10-29",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10136/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-17",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10136/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Discharged from the Committee on Agriculture.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10136/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10136/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10136/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 10136
+    },
+    [
+     "2026-12-22",
+     "Presented to President."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11373",
+   "congress": 119,
+   "number": "H.R. 11373",
+   "origin": "house",
+   "title": "To amend the Internal Revenue Code of 1986 to make corrections and clarifications relating to the SECURE 2.0 Act of 2022.",
+   "summary": "This bill makes various changes to federal tax administration, services, and dispute resolution; extends the statute of limitations applicable to fraud claims involving certain unemployment insurance programs established during the COVID-19 pandemic; and makes technical corrections and other... Sponsored by Rep. Jason Smith (R-MO).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Jason Smith (R-MO), Dec 11, 2026.",
+    "first": "House passed the bill with an amendment, 355-9, Dec 14, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 16, 2026.",
+    "law": "Presented to the President, Dec 22, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11373",
+   "events": [
+    {
+     "date": "2026-12-11",
+     "text": "Introduced in the House by Rep. Jason Smith (R-MO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11373/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-14",
+     "text": "House passed the bill with an amendment, 355-9.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11373/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11373/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11373/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11373
+    },
+    [
+     "2026-12-22",
+     "Presented to President."
     ],
     null
    ]
@@ -5807,12 +6399,13 @@
    "title": "Sam Graves Water Resources Development Act of 2026",
    "summary": "This bill authorizes or modifies certain water resource infrastructure projects and programs of the U.S. Army Corps of Engineers and a variety of programs of the Environmental Protection Agency (EPA). It also addresses oversight of public buildings. Sponsored by Rep. Sam Graves (R-MO).",
    "stage": "second",
-   "updated": "2026-12-19",
-   "next": "Next step is presentment to the President for signature.",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
    "tips": {
     "introduced": "Introduced in the House by Rep. Sam Graves (R-MO), Dec 15, 2026.",
     "first": "House passed the bill with an amendment, 416-4, Dec 16, 2026.",
     "second": "Senate passed the bill without amendment by unanimous consent, Dec 19, 2026.",
+    "law": "Presented to the President, Dec 22, 2026.",
     "committee": "Skipped. No committee vote."
    },
    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11424",
@@ -5840,10 +6433,19 @@
       "label": "Congress.gov",
       "url": "https://www.congress.gov/bill/119th-congress/house-bill/11424/all-actions"
      }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11424/all-actions"
+     }
     }
    ],
    "cleared": true,
-   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "presented": true,
+   "status": "Presented to the President.",
    "listed": [
     {
      "congress": 119,
@@ -5851,8 +6453,8 @@
      "number": 11424
     },
     [
-     "2026-12-21",
-     "Message on Senate action sent to the House."
+     "2026-12-22",
+     "Presented to President."
     ],
     null
    ]
@@ -7361,13 +7963,14 @@
    "title": "A bill to extend the authority for modifications to the Second Division Memorial in the District of Columbia.",
    "summary": "This bill extends through September 30, 2032, the authority to modify the Second Division Memorial located in President’s Park in the District of Columbia. Sponsored by Sen. Lisa Murkowski (R-AK).",
    "stage": "second",
-   "updated": "2026-12-20",
-   "next": "Next step is presentment to the President for signature.",
+   "updated": "2026-12-21",
+   "next": "Presented to the President. Awaiting a signature.",
    "tips": {
     "introduced": "Introduced in the Senate by Sen. Lisa Murkowski (R-AK), Apr 8, 2025.",
     "committee": "Committee voted to report the bill, Feb 4, 2026.",
     "first": "Senate agreed to the House amendment, 73-25, Dec 20, 2026.",
-    "second": "House passed the bill with an amendment, 333-88, Dec 16, 2026."
+    "second": "House passed the bill with an amendment, 333-88, Dec 16, 2026.",
+    "law": "Presented to the President, Dec 21, 2026."
    },
    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1353",
    "events": [
@@ -7410,10 +8013,19 @@
       "label": "Congress.gov",
       "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1353/all-actions"
      }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1353/all-actions"
+     }
     }
    ],
    "cleared": true,
-   "status": "Senate agreed to the House amendment, 73-25.",
+   "presented": true,
+   "status": "Presented to the President.",
    "listed": [
     {
      "congress": 119,
@@ -7422,7 +8034,7 @@
     },
     [
      "2026-12-21",
-     "Message on Senate action sent to the House."
+     "Presented to President."
     ],
     null
    ]
