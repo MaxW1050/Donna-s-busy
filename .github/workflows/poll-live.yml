@@ -21,6 +21,8 @@ concurrency:
 jobs:
   poll:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v5
@@ -32,6 +34,7 @@ jobs:
         run: python3 scripts/poll_live.py
 
       - name: Commit and push if anything changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -42,6 +45,13 @@ jobs:
             pushed=""
             for i in 1 2 3; do git pull --rebase -q && git push && { pushed=1; break; }; sleep 5; done
             [ -n "$pushed" ] || { echo "::error::Could not push after 3 tries; the new data did not reach the site."; exit 1; }
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "No live changes to commit."
           fi
+
+  publish:
+    needs: poll
+    if: needs.poll.outputs.changed == 'true'
+    uses: ./.github/workflows/publish-data.yml
+    secrets: inherit

@@ -18,6 +18,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
@@ -31,6 +33,7 @@ jobs:
         run: python3 scripts/update_bills.py
 
       - name: Commit and push if anything changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,6 +44,7 @@ jobs:
             pushed=""
             for i in 1 2 3; do git pull --rebase -q && git push && { pushed=1; break; }; sleep 5; done
             [ -n "$pushed" ] || { echo "::error::Could not push after 3 tries; the new data did not reach the site."; exit 1; }
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "No bill changes to commit."
           fi
@@ -54,3 +58,9 @@ jobs:
             git commit --allow-empty -m "Keep scheduled updates active"
             git push
           fi
+
+  publish:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    uses: ./.github/workflows/publish-data.yml
+    secrets: inherit

@@ -40,6 +40,30 @@ final class LoaderTests: XCTestCase {
         try? Data(contentsOf: directory.appending(path: "\(name).json"))
     }
 
+    /// GitHub's copy plus a Cloudflare one whose `bills.json` carries `stamp`.
+    private func mirrored(_ stamp: String?) async throws -> (Snapshot, Data) {
+        let mirror = URL(string: "https://mirror.test/data/")!
+        var files = try fixtures()
+        files["bills"] = Data(#"{"generatedAt":"2026-12-20T12:00:00Z","source":"GitHub","bills":[]}"#.utf8)
+        var responses = Dictionary(uniqueKeysWithValues: files.map { (url($0.key), $0.value) })
+        let copy = Data(#"{"generatedAt":"\#(stamp ?? "")","source":"Cloudflare","bills":[]}"#.utf8)
+        if stamp != nil { responses[mirror.appending(path: "bills.json")] = copy }
+        let loader = SnapshotLoader(baseURL: base, mirrorURL: mirror, cacheDirectory: directory, bundled: nil,
+                                    fetcher: FakeFetcher(responses: responses))
+        let snapshot = try await loader.refresh()
+        return (snapshot, try XCTUnwrap(saved("bills")))
+    }
+
+    func testTheNewerOfTheTwoCopiesIsUsedAndSaved() async throws {
+        let newer = try await mirrored("2026-12-20T13:00:00Z")
+        XCTAssertEqual(newer.0.tracker.source, "Cloudflare")
+        XCTAssertTrue(String(decoding: newer.1, as: UTF8.self).contains("Cloudflare"))
+        let older = try await mirrored("2026-12-20T11:00:00Z")
+        XCTAssertEqual(older.0.tracker.source, "GitHub")
+        let missing = try await mirrored(nil)
+        XCTAssertEqual(missing.0.tracker.source, "GitHub")
+    }
+
     func testRefreshDownloadsAndSavesAllThree() async throws {
         let files = try fixtures()
         let snapshot = try await loader(files).refresh()

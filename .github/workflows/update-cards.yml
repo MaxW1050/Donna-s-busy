@@ -27,3 +27,8 @@ jobs:
         env:
           CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
         run: python3 scripts/update_cards.py
+
+  publish:
+    needs: update
+    uses: ./.github/workflows/publish-data.yml
+    secrets: inherit

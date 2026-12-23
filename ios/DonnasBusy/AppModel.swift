@@ -27,6 +27,7 @@ final class AppModel {
     init() {
         let bundled = Self.bundledSnapshot()
         let loader = SnapshotLoader(
+            mirrorURL: SnapshotLoader.cloudflareURL,
             watcherURL: SnapshotLoader.liveFileURL,
             cacheDirectory: URL.cachesDirectory.appending(path: "Snapshot", directoryHint: .isDirectory),
             bundled: bundled

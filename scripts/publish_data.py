@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Copy the data files to Cloudflare Pages (project donna-data), so the page and app get updates sooner.
+
+Each upload is the complete set, because a deployment replaces everything. The page and app still use GitHub's copy
+when it is newer. Does nothing without the Cloudflare key. Standard library only.
+
+    CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... python3 scripts/publish_data.py
+"""
+import base64
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+import uuid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+API = "https://api.cloudflare.com/client/v4"
+PROJECT = "donna-data"
+DATA_FILES = ("bills.js", "bills.json", "live.js", "live.json", "buzz.js", "buzz.json")
+BRANCH_FILES = (("bill-index", "index.json"), ("bill-cards", "cards.json"))
+HEADERS = "/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-cache\n"
+
+
+def branch_file(branch, name):
+    """A file as it is now on one of the single-commit branches."""
+    def git(*args):
+        return subprocess.run(("git",) + args, cwd=ROOT, check=True, capture_output=True).stdout
+    git("fetch", "-q", "--depth", "1", "origin", branch)
+    return git("show", "FETCH_HEAD:" + name)
+
+
+def collect(root=ROOT, from_branch=branch_file):
+    """{path on the site: bytes}. Raises if any file is missing: a part of the set must never be published."""
+    files = {"/data/" + name: (root / "data" / name).read_bytes() for name in DATA_FILES}
+    for branch, name in BRANCH_FILES:
+        files["/data/" + name] = from_branch(branch, name)
+    return files
+
+
+def content_type(path):
+    return "text/javascript" if path.endswith(".js") else "application/json"
+
+
+def digest(path, data):
+    return hashlib.sha256(content_type(path).encode() + b"\0" + data).hexdigest()[:32]
+
+
+def call(url, token, body=None, content_type=None):
+    """One request to Cloudflare, returning its `result`."""
+    headers = {"Authorization": "Bearer " + token, "User-Agent": "bill-tracker"}
+    if content_type:
+        headers["Content-Type"] = content_type
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, data=body, headers=headers), timeout=60) as res:
+            return json.load(res)["result"]
+    except urllib.error.HTTPError as e:
+        raise RuntimeError("Cloudflare answered %d to %s" % (e.code, url[len(API):])) from None
+
+
+def form(fields):
+    boundary = uuid.uuid4().hex
+    parts = []
+    for name, filename, value in fields:
+        disposition = 'form-data; name="%s"' % name + ('; filename="%s"' % filename if filename else "")
+        parts.append("--%s\r\nContent-Disposition: %s\r\n\r\n%s\r\n" % (boundary, disposition, value))
+    return ("".join(parts) + "--%s--\r\n" % boundary).encode(), "multipart/form-data; boundary=" + boundary
+
+
+def publish(files, env, send=call):
+    token, account = env.get("CLOUDFLARE_API_TOKEN"), env.get("CLOUDFLARE_ACCOUNT_ID")
+    if not token or not account:
+        return False
+    project = "%s/accounts/%s/pages/projects/%s" % (API, account, PROJECT)
+    hashes = {path: digest(path, data) for path, data in files.items()}
+    jwt = send(project + "/upload-token", token)["jwt"]
+
+    def post(path, payload):
+        return send(API + path, jwt, json.dumps(payload).encode(), "application/json")
+
+    missing = set(post("/pages/assets/check-missing", {"hashes": list(hashes.values())}))
+    batch = [{"key": hashes[p], "value": base64.b64encode(data).decode(), "base64": True,
+              "metadata": {"contentType": content_type(p)}} for p, data in files.items() if hashes[p] in missing]
+    if batch:
+        post("/pages/assets/upload", batch)
+    send(project + "/deployments", token, *form([("manifest", None, json.dumps(hashes)), ("_headers", "_headers", HEADERS)]))
+    return True
+
+
+def main():
+    if publish(collect(), os.environ):
+        print("Published the data files to Cloudflare.")
+    else:
+        print("No Cloudflare key: nothing published.")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

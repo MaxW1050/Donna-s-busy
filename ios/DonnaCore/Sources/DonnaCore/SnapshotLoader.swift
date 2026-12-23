@@ -30,7 +30,11 @@ public struct SnapshotLoader: Sendable {
     public static let defaultBaseURL = URL(string: "https://maxw1050.github.io/Donna-s-busy/data/") ?? URL(fileURLWithPath: "/")
     public static let liveFileURL = URL(string: "https://donna-live.pages.dev/live.json")
 
+    public static let cloudflareURL = URL(string: "https://donna-data.pages.dev/data/")
+
     public let baseURL: URL
+    /// Cloudflare's copy of the same files, which can be minutes newer. Nil: not read.
+    public let mirrorURL: URL?
     /// The vote watcher's live file (worker/), added to GitHub's copy. Nil: not read.
     public let watcherURL: URL?
     public let cacheDirectory: URL
@@ -39,12 +43,14 @@ public struct SnapshotLoader: Sendable {
 
     public init(
         baseURL: URL = SnapshotLoader.defaultBaseURL,
+        mirrorURL: URL? = nil,
         watcherURL: URL? = nil,
         cacheDirectory: URL,
         bundled: Snapshot?,
         fetcher: DataFetching = URLSessionFetcher()
     ) {
         self.baseURL = baseURL
+        self.mirrorURL = mirrorURL
         self.watcherURL = watcherURL
         self.cacheDirectory = cacheDirectory
         self.bundled = bundled
@@ -119,12 +125,31 @@ public struct SnapshotLoader: Sendable {
         return (data, value)
     }
 
+    /// The newer of GitHub's copy and Cloudflare's. A copy that does not download or has no date loses.
     private func download(_ name: String) async -> Result<Data, Error> {
+        async let mirrored = mirrorURL == nil ? nil : fetch(name, from: mirrorURL!)
+        let original = await fetch(name, from: baseURL)
+        guard let copy = try? await mirrored?.get() else { return original }
+        guard let data = try? original.get() else { return .success(copy) }
+        return Self.isNewer(Self.stamp(copy), than: Self.stamp(data)) ? .success(copy) : original
+    }
+
+    private func fetch(_ name: String, from base: URL) async -> Result<Data, Error> {
         do {
-            return .success(try await fetcher.data(from: baseURL.appending(path: "\(name).json")))
+            return .success(try await fetcher.data(from: base.appending(path: "\(name).json")))
         } catch {
             return .failure(error)
         }
+    }
+
+    /// When a data file was made: `bills.json` says `generatedAt`, the other two `checkedAt`.
+    private static func stamp(_ data: Data) -> String? {
+        struct Stamp: Decodable {
+            var generatedAt: String?
+            var checkedAt: String?
+        }
+        let found = try? JSONDecoder().decode(Stamp.self, from: data)
+        return found?.generatedAt ?? found?.checkedAt
     }
 
     /// Whether `a` is a later `generatedAt` than `b`. A missing one is older than any date.

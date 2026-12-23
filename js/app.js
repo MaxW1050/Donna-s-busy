@@ -432,6 +432,11 @@
     learnNames(used);  // once, when the cards arrive
     carded = used.length;
   }
+  /* One of the big files: Cloudflare's copy (js/data.js), or GitHub's when that does not answer */
+  function download(name, github) {
+    const get = (url) => fetch(url).then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status)));
+    return window.DATA_BASE ? get(window.DATA_BASE + name).catch(() => get(github)) : get(github);
+  }
   /* Redraw a search because a download arrived: what was opened stays open */
   function redraw() {
     if ($("q").value.trim()) repaint(false);
@@ -445,8 +450,7 @@
   }
   function loadCards() {
     cardsAsked = true;
-    fetch(CARDS_URL)
-      .then((r) => r.ok ? r.json() : null)
+    download("cards.json", CARDS_URL)
       .then((data) => { cards = data; useCards(); })
       .catch(() => {})  // without them a search still shows every bill
       .then(redraw);
@@ -462,8 +466,7 @@
     return buckets.reverse().flat();
   }
   function loadList() {
-    fetch(INDEX_URL)
-      .then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+    download("index.json", INDEX_URL)
       .then(prepList)
       .catch(() => { listState = "failed"; })
       .then(redraw);
