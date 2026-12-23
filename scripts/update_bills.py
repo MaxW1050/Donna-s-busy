@@ -397,8 +397,12 @@ def analyze(bill, actions, default_origin):
             continue
         m = re.match(r"Became (Public|Private) Law No: ?([\w-]+)", t)
         if m:
-            text = f"President signed the bill. It became {m.group(1)} Law {m.group(2).rstrip('.')}."
-            note("President", day, text)
+            law = f"It became {m.group(1)} Law {m.group(2).rstrip('.')}"
+            if any(re.match(r"Passed (House|Senate) over veto", a["text"]) for a in actions):
+                text = f"{law} over the veto."  # the President's own action stays the veto
+            else:
+                text = f"President signed the bill. {law}."
+                note("President", day, text)
             add("law", day, text, "law")
             continue
         if re.match(r"Vetoed by President", t):
@@ -716,6 +720,12 @@ def list_mark(entry, bill, lines):
     return [entry, lines.get(entry_id(entry)), lines.get(twin["id"]) if twin else None]
 
 
+def miswritten(card):
+    """A card from before a veto override read as a signature: built again although its bill has not moved."""
+    texts = [e.get("text", "") for e in card.get("events", [])]
+    return "President vetoed the bill." in texts and any(t.startswith("President signed the bill.") for t in texts)
+
+
 def to_build(entries, old_by_id, lines, limit=None):
     """(entries to build now, {id: earlier copy to keep}, ids kept although they changed). Unchanged bills are kept;
     past `limit` (HOME_BUILDS), a changed bill keeps its earlier copy and a new one waits for a later run."""
@@ -723,7 +733,7 @@ def to_build(entries, old_by_id, lines, limit=None):
     for entry in entries:
         name = entry_id(entry)
         old = old_by_id.get(name)
-        if old and old.get("listed") == list_mark(entry, old, lines):
+        if old and old.get("listed") == list_mark(entry, old, lines) and not miswritten(old):
             keep[name] = dict(old)  # a copy, so a repeated companion search cannot hide its change
         elif len(build) < (limit or HOME_BUILDS):
             build.append(entry)

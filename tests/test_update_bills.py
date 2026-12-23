@@ -165,6 +165,31 @@ class VetoTests(unittest.TestCase):
     def test_a_signed_bill_is_never_marked_final(self):
         self.assertNotIn("vetoFinal", ub.build_bill({"congress": 119, "type": "hr", "number": 2347}, today=date(2030, 1, 1)))
 
+    OVERRIDDEN = [  # newest first, as Congress.gov sends them (H.R. 185)
+        {"actionDate": "2026-12-17", "text": "Became Public Law No: 119-164."},
+        {"actionDate": "2026-12-17", "text": "Passed Senate over veto by Yea-Nay Vote. 98 - 1."},
+        {"actionDate": "2026-12-17", "text": "Passed House over veto: Passed by the Yeas and Nays: 415 - 5."},
+        {"actionDate": "2026-12-16", "text": "Vetoed by President."},
+        {"actionDate": "2026-12-04", "text": "Presented to President."}]
+
+    def test_an_overridden_veto_is_not_a_signature(self):
+        stage, events, tips, *_ = ub.analyze({"originChamber": "House", "introducedDate": "2025-01-03"}, self.OVERRIDDEN, "House")
+        self.assertEqual(stage, "law")
+        texts = [e["text"] for e in events]
+        self.assertIn("It became Public Law 119-164 over the veto.", texts)
+        self.assertFalse([t for t in texts if "signed" in t])
+        self.assertEqual(tips["law"], "President vetoed the bill, Dec 16, 2026.")
+
+    def test_a_card_that_calls_an_override_a_signature_is_built_again(self):
+        entry = {"congress": 119, "type": "hr", "number": 185}
+        lines = {"hr185": ["2026-12-17", "Became Public Law No: 119-164."]}
+        card = {"id": "hr185", "events": [{"text": "President vetoed the bill."},
+                                         {"text": "President signed the bill. It became Public Law 119-164."}]}
+        card["listed"] = ub.list_mark(entry, card, lines)
+        self.assertEqual(ub.to_build([entry], {"hr185": card}, lines)[0], [entry])
+        card["events"][1]["text"] = "It became Public Law 119-164 over the veto."
+        self.assertEqual(ub.to_build([entry], {"hr185": card}, lines)[0], [])
+
     def test_a_failed_vote_whose_reconsideration_was_tabled_is_rejected(self):
         b = build("sjres", 49)
         self.assertTrue(b["rejected"])
