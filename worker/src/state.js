@@ -21,6 +21,8 @@ function senateUp(s, now) {
   const since = new Date(now - DAY - 5 * HOUR).toISOString().slice(0, 10);
   return Object.entries(s.notes || {}).filter(([, n]) => n.at.slice(0, 10) >= since).map(([id]) => id);
 }
+/* ...and still waits for its result */
+const stillUp = (s, now) => senateUp(s.senate, now).filter((id) => !s.official[id + "|Senate"]);
 
 /* Whether the bill's history on the page already shows this chamber's vote */
 function covered(bill, chamber) {
@@ -41,13 +43,14 @@ export function update(prev, input, bills, now) {
     s.windows[key] = { since: Math.min(since, s.windows[key]?.since ?? since), seen: now };
   };
   for (const v of s.house?.votes || []) open(v.bill, "House", v.since);
-  for (const id of senateUp(s.senate, now)) open(id, "Senate", Date.parse(s.senate.next));
+  for (const id of stillUp(s, now)) open(id, "Senate", Date.parse(s.senate.next));
 
   for (const source of [s.house, s.senate]) {
     for (const [bill, r] of Object.entries(source?.results || {})) {
       if (now - Date.parse(r.at) > KEEP_MS) continue;
       const key = bill + "|" + r.chamber;
-      if (s.windows[key]?.since > Date.parse(r.at)) { delete s.official[key]; continue; }  // voted on again since
+      /* House only: the Senate's list gives a day and no time, so its results cannot be ordered against a window */
+      if (source === s.house && s.windows[key]?.since > Date.parse(r.at)) { delete s.official[key]; continue; }  // voted on again since
       s.official[key] = { bill, ...r };
       delete s.reports[key];
       delete s.windows[key];
@@ -78,7 +81,7 @@ export function update(prev, input, bills, now) {
 /* Seconds: house (0 = do not read), tick (until the next check), news and wires (at most this often; 0 = not at all) */
 export function pace(s, now) {
   const h = s.house, inHouse = houseSitting(h, now), inSenate = senateSitting(s.senate, now);
-  const up = senateUp(s.senate, now);
+  const up = stillUp(s, now);
   const due = inHouse && h.series && now >= h.dueAt - 45e3;
   const house = !inHouse ? 0 : due ? 25 : h.series ? 60 : h.pending ? 120 : 300;
   const votes = inHouse ? h.votes : [];
@@ -105,7 +108,7 @@ export function liveFile(s, bills, now, previous = null) {
     }
   }
   const votes = (houseSitting(s.house, now) ? s.house.votes : []).map(({ bill, chamber, state }) => ({ bill, chamber, state }))
-    .concat(senateUp(s.senate, now).map((bill) => ({ bill, chamber: "Senate", state: "underway" })));
+    .concat(stillUp(s, now).map((bill) => ({ bill, chamber: "Senate", state: "underway" })));
   const results = Object.values(s.official).filter((r) => byId.has(r.bill) && !covered(byId.get(r.bill), r.chamber));
   const reports = Object.values(s.reports).map(({ seen, ...r }) => r);
   const content = {

@@ -152,3 +152,24 @@ test("publishing uploads the one file and deploys it", async () => {
   assert.equal(await publish({}, "{}", fetcher), false, "not set up");
   await assert.rejects(publish(env, "{}", async () => new Response("no", { status: 403 })));
 });
+
+test("while the House is out, its record is read at most every 5 minutes, even with the Senate up", async () => {
+  const w = world({ answer: (url) => url.includes("/floor/") ? new Response("", { status: 404 }) : null }), watcher = w.watcher();
+  await watcher.alarm();
+  const first = w.asked("/floor/");
+  w.now += 60e3;
+  await watcher.alarm();
+  assert.equal(w.asked("/floor/"), first);
+  w.now += 240e3;
+  await watcher.alarm();
+  assert.equal(w.asked("/floor/"), first * 2);
+});
+
+test("a watchlist that cannot be read does not drop its bills and names", async () => {
+  const w = world(), watcher = w.watcher();
+  await watcher.alarm();
+  w.answer = (url) => url.endsWith("watchlist.json") ? new Response("", { status: 500 }) : null;
+  w.now += 3700e3;
+  await watcher.alarm();
+  assert.deepEqual(watcher.memory.bills[0].aliases, ["farm bill"]);
+});

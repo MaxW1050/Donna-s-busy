@@ -1,7 +1,7 @@
 # Vote watcher
 
 A Cloudflare Durable Object that checks the House floor record and the news, and writes a small live file the page
-and app read. Design and plan are kept in Claude Docs, not in this repository. **Not deployed yet.**
+and app read. Design and plan are kept in Claude Docs, not in this repository.
 
 ```bash
 npm test                 # offline, Node only

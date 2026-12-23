@@ -44,12 +44,9 @@ export function claims(item, bills) {
   const title = item.title.replace(/\bWhite House\b/gi, "the President");
   if (/\/(opinion|opinions|commentary|editorials?)\//i.test(item.url || "") || OPINION.test(title) || PROCEDURAL.test(title)) return [];
   if (NOT_YET.test(title.replace(/\bfail(s|ed)? to pass\b/gi, "rejects").replace(/\bsends? (it )?to\b/gi, "for"))) return [];
-  const lower = title.toLowerCase();
-  const named = bills.filter((b) => b.names.some((n) => lower.includes(n)) || b.number?.test(title));
-  if (!named.length) return [];
-  for (const [outcome, re] of SAYS) {
-    const m = title.match(re);
-    if (m) return named.map((b) => ({ bill: b.id, chamber: m[1].toLowerCase(), outcome }));
-  }
-  return [];
+  const said = SAYS.find(([, re]) => re.test(title));  // most headlines stop here, before any bill is looked for
+  if (!said) return [];
+  const [outcome, re] = said, chamber = title.match(re)[1].toLowerCase(), lower = title.toLowerCase();
+  return bills.filter((b) => b.names.some((n) => lower.includes(n)) || b.number?.test(title))
+    .map((b) => ({ bill: b.id, chamber, outcome }));
 }

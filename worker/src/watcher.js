@@ -78,9 +78,9 @@ export class Watcher {
       const got = await this.get(DATA + f, f);
       try { return JSON.parse(got.text); } catch { return null; }
     }));
-    if (bills?.bills) {
+    if (bills?.bills && watch?.bills) {  // one without the other would drop bills or their extra names
       const byId = new Map(bills.bills.map((b) => [b.id, b]));
-      for (const e of watch?.bills || []) {
+      for (const e of watch.bills) {
         const id = e.type + e.number;
         const b = byId.get(id) || { id, number: LABELS[e.type] + " " + e.number, origin: e.type.startsWith("h") ? "house" : "senate", stage: "introduced" };
         byId.set(id, { ...b, ...(e.title ? { title: e.title } : {}), ...(e.congress ? { congress: e.congress } : {}), aliases: e.aliases || [] });
@@ -92,17 +92,18 @@ export class Watcher {
     if (feeds?.feeds) m.feeds = feeds.feeds;
   }
 
-  /* The newest legislative day's file. Earlier days are only looked through every 5 minutes. */
+  /* The newest legislative day's file. The days are only looked through every 5 minutes. */
   async readHouse() {
     const m = this.memory, now = this.now(), ids = m.bills.map((b) => [b.id, b.number]);
-    const scan = !m.houseStamp || now - m.scannedAt >= 300e3;
+    const scan = now - m.scannedAt >= 300e3;
+    if (!scan && !m.houseStamp) return null;
+    if (scan) m.scannedAt = now;  // also when no day has a file, as in a recess
     const days = scan ? Array.from({ length: 10 }, (_, i) => stamp(now - i * 86400e3)) : [m.houseStamp];
     for (const day of days) {
       const got = await this.get(`https://clerk.house.gov/floor/${day}.xml`, "House");
       if (!got) return null;  // refused or failed: keep what we had
       if (got.text?.includes("<floor_action")) {
         m.houseStamp = day;
-        if (scan) m.scannedAt = now;
         return parseHouse(got.text, ids, now);
       }
       if (!got.missing) return null;
@@ -163,7 +164,7 @@ export class Watcher {
       const before = pace(m.state, this.now());
       const since = this.now() - (m.read.House || 0);
       let house;
-      if (since >= (before.house || 0) * 1000 - 5e3) {
+      if (since >= (before.house || 300) * 1000 - 5e3) {  // out: still look, to see it come back
         m.read.House = this.now();
         house = (await this.readHouse()) || undefined;
       }

@@ -1,6 +1,7 @@
 name: Vote watcher's reads (AP, Reuters, Senate)
 
-# No timer: the vote watcher on Cloudflare (worker/) starts this while a vote is expected or the Senate sits.
+# No timer: the vote watcher on Cloudflare (worker/) starts this. Often while a vote is expected or the Senate sits,
+# otherwise hourly to learn when the Senate next meets.
 on:
   workflow_dispatch: {}
 

@@ -91,3 +91,15 @@ test("a bill that fell short can be reported on again when it is voted on again"
   const s = run([["14:11:00", { house: ordered({ results: failed }), news: [item("House passes farm bill")] }]]);
   assert.equal(liveFile(s, BILLS, at("14:11:00")).reports.length, 1);
 });
+
+test("a Senate result stays when the Senate convened after noon, and the next morning", () => {
+  const notes = { s4103: { chamber: "Senate", note: "Senate passed 60-40, Dec 16", at: "2026-12-16T00:00" } };
+  const results = { s4103: { chamber: "Senate", passed: true, final: true, at: "2026-12-16T12:00:00-05:00", note: "Senate passed 60-40, Dec 16" } };
+  const monday = { next: "2026-12-16T15:00:00-05:00", notes, results };
+  const first = run([["17:30:00", { senate: monday }]]);
+  assert.equal(liveFile(first, BILLS, at("17:30:00")).results.length, 1);
+  assert.equal(liveFile(first, BILLS, at("17:30:00")).votes.length, 0, "a passed bill is no longer up");
+  const tomorrow = { ...monday, next: "2026-12-17T10:00:00-05:00" };
+  const later = update(first, { senate: tomorrow }, BILLS, at("17:30:00") + 17 * 3600e3);
+  assert.equal(liveFile(later, BILLS, at("17:30:00") + 17 * 3600e3).results.length, 1);
+});
