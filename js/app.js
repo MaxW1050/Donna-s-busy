@@ -269,7 +269,7 @@
        or to the last station reached. */
     const reach = isGone ? step - 1 : preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
     const dur = Math.max(0.2, 0.125 * reach);  // the whole line, Introduced to President, takes half a second
-    return { stopped, dead, result, waiting, reach, dur };
+    return { isGone, stopped, dead, result, waiting, reach, dur };
   }
   function meter(b, isTwin) {
     const pct = pctOf(b);
@@ -314,7 +314,9 @@
     const t = b.twin;
     if (!t) return "";
     const id = "tw-" + b.id;
-    return '<div class="twinhead">' +
+    const r = route(BY_ID.get(t.id) || t);  // a card of its own may be newer than the copy here
+    const tone = r.isGone ? "gone" : r.result;  // the companion line's color, worn by the toggle's arrow
+    return '<div class="twinhead' + (tone && " " + tone) + '">' +
         '<button type="button" class="twintoggle" aria-expanded="false" aria-controls="' + esc(id) + '">View companion</button>' +
         /* named like the bill's own header (number in bold). The number links to the companion's own card when it has one. */
         '<div class="top twintop">' + (TRACKED.has(t.id) ? '<a class="num twinlink" href="#' + esc(t.id) + '">' + esc(t.number) + "</a>" : '<span class="num">' + esc(t.number) + "</span>") + "</div>" +

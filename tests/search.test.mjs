@@ -304,6 +304,7 @@ await test("tapping the total of bills on the page brings the whole page back", 
   const page = await open();
   await page.click('#tally [data-show="law"]');
   await page.selectOption("#chamber", "house");
+  assert.equal(await page.$eval("#tally .total button", (b) => getComputedStyle(b).borderBottomWidth), "0px");  // no line under it
   await page.click("#tally .total b");  // the number itself
   assert.equal((await shownIds(page)).length, BILLS.bills.length);
   assert.deepEqual(await pressed(page), []);
@@ -336,12 +337,36 @@ await test("the History arrow changes color along with its bill's line", async (
   const page = await open({ url: "?show=law" });
   await page.setViewportSize({ width: 800, height: 400 });  // every line starts below the screen
   const card = page.locator("#list li.card:has(> .main > .meter.ok):has(.histtoggle)").last();
-  const arrow = () => card.locator(".histtoggle").evaluate((b) => getComputedStyle(b, "::before").color);
+  const arrow = () => card.locator(".histtoggle").evaluate((b) => getComputedStyle(b, "::before").color);  // the word stays white
   await card.locator(".main > .meter").evaluate((m) => m.scrollIntoView({ block: "center", behavior: "instant" }));
   await page.waitForTimeout(100);
   assert.equal(await arrow(), "rgb(149, 117, 220)");  // --law: the line is still running purple
   await page.waitForTimeout(2500);
   assert.equal(await arrow(), "rgb(61, 214, 160)");  // --ok: signed into law
+});
+
+await test("History and View companion are white; the companion's arrow wears its line's color", async () => {
+  const bills = structuredClone(BILLS);
+  const own = bills.bills.find((b) => b.twin);
+  const white = "rgb(236, 236, 237)";  // --ink
+  const cases = [
+    [{ stage: "law" }, "rgb(61, 214, 160)"],                        // --ok
+    [{ stage: "first", rejected: true }, "rgb(255, 42, 74)"],       // --bad
+    [{ stage: "second", vetoed: true }, "rgb(255, 154, 46)"],       // --session
+    [{ stage: "committee" }, "rgb(149, 117, 220)"],                 // --law: still going
+  ];
+  for (const [state, arrow] of cases) {
+    Object.assign(own, { stage: "committee", cleared: false, presented: false, vetoed: false, rejected: false });
+    own.twin = { id: "s9001", number: "S. 9001", origin: "senate", title: "Twin", updated: "2026-11-02", tips: {}, congressUrl: "https://www.congress.gov/y", how: "text", ...state };
+    const page = await open({ bills });
+    const got = await page.$eval(`[id="${own.id}"] .twintoggle`, (b) => [getComputedStyle(b).color, getComputedStyle(b, "::before").color]);  // the words, the arrow
+    assert.deepEqual(got, [white, arrow], JSON.stringify(state));
+    assert.equal(await page.$eval("#list .histtoggle", (b) => getComputedStyle(b).color), white);
+  }
+  /* this bill became law, so its companion can no longer move: grey */
+  Object.assign(own, { stage: "law" });
+  const page = await open({ bills });
+  assert.equal(await page.$eval(`[id="${own.id}"] .twintoggle`, (b) => getComputedStyle(b, "::before").color), "rgb(125, 128, 135)");  // --gone
 });
 
 await browser.close();
