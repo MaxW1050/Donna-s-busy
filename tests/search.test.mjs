@@ -202,8 +202,9 @@ await test("a short card shows a spinner only while additional information is do
     let release;
     const page = await open({ cards, hold: new Promise((r) => { release = r; }) });
     await search(page, "lighthouse");
-    assert.ok(await page.isVisible("#hr9999 .spinner"));
-    assert.match(await page.innerText("#hr9999"), /Loading additional information/);
+    assert.ok(await page.isVisible("#sres9998 .spinner"));
+    assert.match(await page.innerText("#sres9998"), /Loading additional information/);
+    assert.equal(await page.$("#hr9999 .spinner"), null);  // only introduced, so it never gets a full card
     assert.equal(await page.$(`#list li.card[id="${BILLS.bills[0].id}"] .spinner`), null);
     release();
     await page.waitForFunction(() => !document.querySelector("#list .spinner"));

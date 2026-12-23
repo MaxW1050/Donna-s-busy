@@ -1,4 +1,4 @@
-"""Full cards for bills that moved lately but are not on the home page (no network needed)."""
+"""Full cards for every bill past introduction that is not on the home page (no network needed)."""
 import contextlib
 import io
 import json
@@ -71,12 +71,12 @@ class CardTests(unittest.TestCase):
     def shown(self):
         return [b["id"] for b in self.cards["bills"]]
 
-    def test_only_bills_that_moved_lately_and_are_not_on_the_home_page(self):
+    def test_bills_past_introduction_that_are_not_on_the_home_page(self):
         self.listed = index(row("hr", 1, 2), row("hr", 2, 40), row("hr", 3, 2, "introduced"),
                             row("s", 4, 30, "law"), row("s", 5, 1))
         self.home.write_text(ub.PREFIX + json.dumps({"bills": [{"id": "s5"}]}) + ";")
-        self.assertEqual(self.run_once(), ["hr1", "s4"])
-        self.assertEqual(self.shown(), ["hr1", "s4"])  # newest first
+        self.assertEqual(self.run_once(), ["hr1", "hr2", "s4"])
+        self.assertEqual(self.shown(), ["hr1", "s4", "hr2"])  # newest first
 
     def test_only_changed_bills_are_built_again_and_nothing_else_is_published(self):
         self.listed = index(row("hr", 1, 2), row("hr", 2, 3))
@@ -94,12 +94,11 @@ class CardTests(unittest.TestCase):
         self.assertEqual(len(self.run_once()), 5)
         self.assertEqual(len(self.shown()), uc.CARD_BUILDS + 5)
 
-    def test_a_bill_that_goes_quiet_is_dropped(self):
-        self.listed = index(row("hr", 1, 2), row("hr", 2, 3))
+    def test_a_bill_quiet_for_months_keeps_its_card(self):
+        self.listed = index(row("hr", 1, 2), row("hr", 2, 200))
         self.run_once()
-        self.listed["bills"][1][3] = ago(31)
-        self.run_once()
-        self.assertEqual(self.shown(), ["hr1"])
+        self.assertEqual(self.run_once(), [])
+        self.assertEqual(self.shown(), ["hr1", "hr2"])
 
     def test_text_comparisons_already_made_for_the_home_page_are_reused(self):
         self.twins.write_text(json.dumps({"pairs": {"hr1|s2": {"sim": 1.0}}, "done": ["hr1"]}))

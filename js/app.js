@@ -383,7 +383,7 @@
       '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(b.number) + ' on Congress.gov">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
       '<div class="main"><h2 title="' + esc(b.title) + '">' + esc(b.title) + "</h2>" +
       (b.summary ? '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" : "") +
-      (b.short && cardsLoading ? '<p class="sum"><span class="spinner" aria-hidden="true"></span>Loading additional information</p>' : "") +
+      (b.short && cardsLoading && b.stage !== "introduced" ? '<p class="sum"><span class="spinner" aria-hidden="true"></span>Loading additional information</p>' : "") +
       meter(b, false) + twinBlock(b) +
       (hist ? '<button type="button" class="histtoggle" style="--dur:' + route(b).dur.toFixed(2) + 's" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' : "") +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
@@ -395,7 +395,7 @@
   /* Every other bill in the Congress, for search. The list is on its own branch (scripts/update_index.py) and is
      fetched after the page is drawn; this is the one place its address is set. */
   const INDEX_URL = "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/bill-index/index.json";
-  /* Full cards (description, history, companion) for bills that moved lately, from scripts/update_cards.py.
+  /* Full cards (description, history, companion) for bills past introduction, from scripts/update_cards.py.
      Fetched when someone first searches. */
   const CARDS_URL = "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/bill-cards/cards.json";
   const SHOWN_MAX = 20;  // search results drawn at once: drawing is what makes typing lag on a slow phone

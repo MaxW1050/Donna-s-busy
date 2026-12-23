@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Full cards for the bills search turns up: those past introduction with action in the last CARD_DAYS days that are
-not already on the home page.
+"""Full cards for the bills search turns up: every one past introduction that is not already on the home page.
 
 They are one file, cards.json, on the bill-cards branch, which holds a single commit that each change replaces. The
 page fetches it when someone first searches. Only bills whose line in the list changed are asked for again.
@@ -12,23 +11,21 @@ import json
 import os
 import subprocess
 import sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 import update_bills as ub
 import update_index as ui
 
 BRANCH = "bill-cards"
 NAME = "cards.json"
-CARD_DAYS = 30
 CARD_BUILDS = 60  # most built in one run, about 25 minutes of requests
 CARD_BATCH = 20  # published after each, so a run that times out keeps what it did
 
 
-def wanted(listed, on_home, today):
+def wanted(listed, on_home):
     """Entries for the bills that get a card, newest action first."""
-    since = (today - timedelta(days=CARD_DAYS)).isoformat()
     rows = [r for r in ub.list_rows(listed)
-            if r["stage"] != ub.STAGES[0] and r["actionDate"] >= since and ub.entry_id(r) not in on_home]
+            if r["stage"] != ub.STAGES[0] and ub.entry_id(r) not in on_home]
     rows.sort(key=lambda r: r["actionDate"], reverse=True)
     return ub.entries_for(rows, listed["congress"])
 
@@ -46,7 +43,7 @@ def main():
         return 1
     congress = listed["congress"] if listed else None
     on_home = {b["id"] for b in (ub.read_js(ub.OUT, ub.PREFIX) or {}).get("bills", []) if b.get("congress", congress) == congress}
-    entries = wanted(listed, on_home, date.today()) if listed else []
+    entries = wanted(listed, on_home) if listed else []
     if not entries:  # no list yet, or the first days of a Congress
         print("No bills need a card.")
         return 0
