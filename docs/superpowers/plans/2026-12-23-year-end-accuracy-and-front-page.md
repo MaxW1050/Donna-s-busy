@@ -150,5 +150,4 @@ The farm bill is 93rd of 104 in the default order.
 - [ ] Look up which party controls each chamber of the 120th Congress from an official source. Do not fill it from memory.
 - [ ] Test: a 119th bill keeps 119th colors when the data is from the 120th.
 - [ ] Take "119th", "2025 to 2027" and the end date in the page text from the bills' `congress`.
-- [ ] Check the Senate feed address in `scripts/poll_live.py`, which names `119_2`.
 - [ ] Commit: "Key party colors and page wording to the Congress".
