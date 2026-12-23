@@ -262,6 +262,15 @@ def sponsor_name(bill):
         return None
 
 
+def untitled(text):
+    """Congress.gov opens a description with the bill's title, which the page already shows: start at "This bill"
+    ("This act" once it is law). A title has no full stop before that, unlike an earlier sentence."""
+    m = re.search(r"\bThis (?:bill|[Aa]ct|resolution|joint resolution|concurrent resolution)\b", text)
+    if m and 0 < m.start() < 200 and not text[:m.start()].rstrip().endswith((".", "!", "?")):
+        return text[m.start():]
+    return text
+
+
 def summary_from_api(congress, btype, number):
     try:
         items = fetch(f"bill/{congress}/{btype}/{number}/summaries").get("summaries", [])
@@ -271,10 +280,7 @@ def summary_from_api(congress, btype, number):
         return ""
     text = re.sub(r"<[^>]+>", " ", items[-1].get("text", ""))
     text = re.sub(r"\s+", " ", html.unescape(text).replace("\xa0", " ")).strip()
-    # Congress.gov summaries open with the bill's title. The page already shows it, so start at "This bill".
-    m = re.search(r"\bThis (?:bill|resolution|joint resolution|concurrent resolution)\b", text)
-    if m and 0 < m.start() < 200:
-        text = text[m.start():]
+    text = untitled(text)
     if len(text) > 300:
         cut = text[:300]
         text = cut[: cut.rfind(". ") + 1] if ". " in cut else cut.rsplit(" ", 1)[0] + "..."
@@ -541,7 +547,7 @@ def build_bill(entry, old=None, with_summary=True, today=None):
     # paperwork such as "Message on Senate action sent to the House" or "Motion to reconsider laid on the table".
     last = events[-1] if events else None
     veto = next((e for e in events if e["text"].startswith("President vetoed")), None)
-    kept_summary = (old or {}).get("summary", "")
+    kept_summary = untitled((old or {}).get("summary", ""))
     by_hand = "summary" in ((old or {}).get("listed") or [{}])[0]  # one typed in, from before there were none
     if by_hand or undescribed(kept_summary):
         kept_summary = ""
@@ -721,7 +727,11 @@ def list_mark(entry, bill, lines):
 
 
 def miswritten(card):
-    """A card from before a veto override read as a signature: built again although its bill has not moved."""
+    """A card with a mistake since fixed (its title repeated in the description, a veto override read as a
+    signature): built again although its bill has not moved."""
+    summary = card.get("summary", "")
+    if untitled(summary) != summary:
+        return True
     texts = [e.get("text", "") for e in card.get("events", [])]
     return "President vetoed the bill." in texts and any(t.startswith("President signed the bill.") for t in texts)
 

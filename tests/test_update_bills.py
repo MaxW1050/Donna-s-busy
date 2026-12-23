@@ -4,6 +4,7 @@ Run: python3 -m unittest discover -s tests
 """
 import sys
 import unittest
+from unittest import mock
 from datetime import date
 from pathlib import Path
 
@@ -233,6 +234,28 @@ class SummaryTests(unittest.TestCase):
         text = ub.summary_from_api(119, "hr", 185)
         self.assertTrue(text.startswith("This bill strengthens"))
         self.assertNotIn("&nbsp;", text)
+
+
+class RepeatedTitleTests(unittest.TestCase):
+    TITLED = "Safe Cloud Storage Act This act limits the liability of vendors."
+
+    def test_the_title_over_an_acts_description_is_dropped(self):
+        with mock.patch.object(ub, "fetch", return_value={"summaries": [{"text": "<p><strong>Safe Cloud Storage Act</strong></p><p>This act limits it.</p>"}]}):
+            self.assertEqual(ub.summary_from_api(119, "hr", 7834), "This act limits it.")
+
+    def test_a_later_sentence_is_not_mistaken_for_the_start(self):
+        for text in ("This bill limits liability. This act takes effect later.", "A farm bill. This bill does more."):
+            self.assertEqual(ub.untitled(text), text)
+
+    def test_a_saved_description_that_repeats_the_title_is_cleaned(self):
+        b = ub.build_bill({"congress": 119, "type": "hr", "number": 11270}, {"summary": self.TITLED})
+        self.assertTrue(b["summary"].startswith("This act limits"), b["summary"])
+
+    def test_a_card_saved_that_way_is_built_again(self):
+        entry = {"congress": 119, "type": "hr", "number": 7834}
+        card = {"id": "hr7834", "summary": self.TITLED}
+        card["listed"] = ub.list_mark(entry, card, {})
+        self.assertEqual(ub.to_build([entry], {"hr7834": card}, {})[0], [entry])
 
 
 class SponsorTests(unittest.TestCase):
