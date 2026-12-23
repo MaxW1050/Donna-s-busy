@@ -28,9 +28,10 @@ public struct URLSessionFetcher: DataFetching {
 /// Downloads the three data files, keeps the last good copy on disk, and falls back to the copy bundled in the app.
 public struct SnapshotLoader: Sendable {
     public static let defaultBaseURL = URL(string: "https://maxw1050.github.io/Donna-s-busy/data/") ?? URL(fileURLWithPath: "/")
+    public static let liveFileURL = URL(string: "https://donna-live.pages.dev/live.json")
 
     public let baseURL: URL
-    /// The vote watcher's live file (worker/), added to GitHub's copy. Nil until the watcher is deployed.
+    /// The vote watcher's live file (worker/), added to GitHub's copy. Nil: not read.
     public let watcherURL: URL?
     public let cacheDirectory: URL
     public let bundled: Snapshot?

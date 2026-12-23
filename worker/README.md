@@ -27,8 +27,8 @@ npx wrangler deploy      # starts watching at once (a cron restarts it every min
 2. Secret `GH_TOKEN`: a fine-grained GitHub token for this repository with Actions: read and write. Without it the
    AP, Reuters and Senate job is never started. It expires: after that the job stops without any sign on the page.
 3. The job and its sender check only work from `main`.
-4. The page reads `https://donna-live.pages.dev/live.json` (`LIVE_URL` in `js/app.js`). The iPhone app does not yet
-   (`watcherURL` in its `SnapshotLoader`).
+4. The page reads `https://donna-live.pages.dev/live.json` (`LIVE_URL` in `js/app.js`), and so does the iPhone app
+   (`SnapshotLoader.liveFileURL`, passed in by `AppModel`).
 
 To switch it off, empty `LIVE_URL` and delete the Worker. Removing only the cron trigger does not stop it, because
 the watcher sets its own alarm.
