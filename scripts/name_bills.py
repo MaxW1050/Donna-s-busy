@@ -30,7 +30,9 @@ KINDS = ("bill", "act")
 # words that say what kind of bill, not which one: a name made only of these would count unrelated news
 BROAD = set("""a an and of for the to on in new national american federal public bipartisan bill act law jobs job
 affordability affordable permitting protection security funding spending reform health food safety relief support
-improvement modernization accountability transparency emergency energy""".split())
+improvement modernization accountability transparency emergency energy child children family crime database wildfire
+mitigation broadband internet veteran veterans employment readiness education school housing water land wildlife
+animal border immigration trade tax worker labor business science technology rural research memorial""".split())
 
 
 def stem(word):
@@ -111,6 +113,7 @@ def main():
         entry = entries.get(b["id"])
         if entry and entry["title"] == b["title"]:
             entry["stage"] = b["stage"]
+            entry["suggested"] = clean(entry["suggested"], b["title"], b.get("summary", ""))
         elif b["congress"] == congress:
             new.append(b)
     new = new[:PER_RUN]

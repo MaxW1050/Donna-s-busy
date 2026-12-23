@@ -46,6 +46,15 @@ class CleanTests(unittest.TestCase):
                          ["epstein bill", "epstein files bill"])
 
 
+    def test_a_subject_alone_does_not_say_which_bill(self):
+        for name, title in (("child act", "CHILD Act"), ("broadband act", "PLAN for Broadband Act"),
+                            ("crime database act", "Count the Crimes to Cut Act database"),
+                            ("wildfire mitigation act", "Wildfire Mitigation Solutions Act"),
+                            ("veterans employment act", "Veterans Employment Readiness Act")):
+            self.assertEqual(self.clean(name, title=title, summary=""), [], name)
+        self.assertEqual(self.clean("sequoia bill", title="Save Our Sequoias Act", summary=""), ["sequoia bill"])
+
+
 class ResolveTests(unittest.TestCase):
     def entries(self, *pairs):
         return {bid: {"suggested": ["farm bill"], "stage": stage} for bid, stage in pairs}
@@ -92,6 +101,13 @@ class RunTests(unittest.TestCase):
         self.bills = [dict(FARM, title="Farm Act of 2027")]
         nb.main()
         self.assertEqual(len(self.asked), 2)
+
+    def test_names_stored_earlier_are_held_to_todays_rules(self):
+        self.out.write_text(json.dumps({"congress": 119, "bills": {"hr11270": {
+            "title": FARM["title"], "stage": "second", "suggested": ["farm bill", "food bill"]}}}))
+        nb.main()
+        self.assertEqual(self.saved()["hr11270"]["names"], ["farm bill"])
+        self.assertEqual(self.asked, [])
 
     def test_a_run_asks_about_only_so_many(self):
         self.bills = [bill(f"hr{n}") for n in range(100)]
