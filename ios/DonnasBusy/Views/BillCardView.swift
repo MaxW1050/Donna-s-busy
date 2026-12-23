@@ -33,6 +33,7 @@ struct BillCardView: View {
                     .font(Theme.font(22, .bold, relativeTo: .title3))
                     .tracking(-0.22)
                     .foregroundStyle(Theme.ink)
+                    .lineLimit(3)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 14)
                     .accessibilityAddTraits(.isHeader)

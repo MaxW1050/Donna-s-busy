@@ -46,6 +46,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 /* Turns while a newer copy of the data is on its way (js/data.js) */
 .spinner { display: inline-block; width: 12px; height: 12px; margin-left: 8px; vertical-align: -1px; border: 2px solid var(--law-soft); border-top-color: var(--law); border-radius: 50%; animation: spin .8s linear infinite; }
 .spinner[hidden] { display: none; }
+.sum .spinner { margin: 0 8px 0 0; }
 @keyframes spin { to { transform: rotate(1turn); } }
 .unreached { font-size: 14px; }
 .tally { display: grid; gap: 6px; margin-top: 28px; font-size: 15px; color: var(--muted); }
@@ -73,6 +74,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .num { font: 700 24px/1 var(--font-display); letter-spacing: -.01em; font-variant-numeric: lining-nums tabular-nums; }
 .origin { font-size: 13px; font-weight: 600; line-height: 1; }  /* tight, so its underline hugs the letters like the numbers' */
 .card h2 { font: 700 clamp(22px, 3.4vw, 28px)/1.18 var(--font-display); letter-spacing: -.01em; }
+.card h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 .sum { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 
 /* The route: a line with five stations. Reached ones are filled; the one the bill is waiting on is hollow and radiates */

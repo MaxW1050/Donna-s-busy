@@ -197,6 +197,28 @@ await test("a card older than the bill's latest action is not used", async () =>
   assert.equal(await page.$("#sres9998 .sum"), null);
 });
 
+await test("a short card shows a spinner only while descriptions are downloading", async () => {
+  for (const cards of [CARDS, null]) {  // arriving, or failing
+    let release;
+    const page = await open({ cards, hold: new Promise((r) => { release = r; }) });
+    await search(page, "lighthouse");
+    assert.ok(await page.isVisible("#hr9999 .spinner"));
+    assert.equal(await page.$(`#list li.card[id="${BILLS.bills[0].id}"] .spinner`), null);
+    release();
+    await page.waitForFunction(() => !document.querySelector("#list .spinner"));
+  }
+});
+
+await test("a long title stops at three lines, and is there in full on hover", async () => {
+  const title = "Providing for consideration of the bill to amend the lighthouse act. ".repeat(12).trim();
+  const page = await open({ index: { ...INDEX, bills: [["hres", 1189, title, "2026-04-22", "Referred.", "committee"]] } });
+  await page.setViewportSize({ width: 375, height: 760 });
+  await search(page, "lighthouse");
+  const lines = await page.$eval("#hres1189 h2", (h) => Math.round(h.clientHeight / parseFloat(getComputedStyle(h).lineHeight)));
+  assert.equal(lines, 3);
+  assert.equal(await page.getAttribute("#hres1189 h2", "title"), title);
+});
+
 await test("on a phone the two menus share a row", async () => {
   const page = await open();
   await page.setViewportSize({ width: 375, height: 760 });

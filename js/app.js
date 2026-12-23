@@ -373,8 +373,9 @@
 
     return '<li class="card" id="' + esc(b.id) + '">' +
       '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(b.number) + ' on Congress.gov">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
-      '<div class="main"><h2>' + esc(b.title) + "</h2>" +
+      '<div class="main"><h2 title="' + esc(b.title) + '">' + esc(b.title) + "</h2>" +
       (b.summary ? '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" : "") +
+      (b.short && cardsLoading ? '<p class="sum"><span class="spinner" aria-hidden="true"></span>Loading description</p>' : "") +
       meter(b, false) + twinBlock(b) +
       (hist ? '<button type="button" class="histtoggle" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' : "") +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
@@ -402,7 +403,7 @@
   const byNewest = (a, b) => a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0;  // ISO dates
   const newestFirst = (bills) => bills.slice().sort(byNewest);
   let listState = "loading", pool = newestFirst(BILLS), drawn = "";
-  let cards = null, cardsAsked = false, carded = 0, listCongress = 0, listData = null;
+  let cards = null, cardsAsked = false, cardsLoading = false, carded = 0, listCongress = 0, listData = null;
   function prepList(data) {
     listData = data;
     const at = Object.fromEntries(data.fields.map((f, i) => [f, i]));
@@ -455,11 +456,11 @@
     open.forEach((id) => { const b = $("list").querySelector('[aria-controls="' + id + '"][aria-expanded="false"]'); if (b) b.click(); });
   }
   function loadCards() {
-    cardsAsked = true;
+    cardsAsked = cardsLoading = true;
     download("cards.json", CARDS_URL)
       .then((data) => { cards = data; useCards(); })
       .catch(() => {})  // without them a search still shows every bill
-      .then(redraw);
+      .then(() => { cardsLoading = false; redraw(); });
   }
   /* The matches, best first and newest first among equals: one pass over the pool, a bucket for each score */
   function search(q, inChamber) {
@@ -518,7 +519,7 @@
     const inChamber = (b) => chamber === "all" || b.origin === chamber;
     /* the same view as is already on screen (a second letter, say) is left alone */
     if (q && !cardsAsked) loadCards();
-    const view = [q, chamber, q ? listState + carded : sort].join("|");
+    const view = [q, chamber, q ? listState + carded + cardsLoading : sort].join("|");
     if (view === drawn) return;
     drawn = view;
     let rows = BILLS.filter(inChamber), note = "", matches = "";
