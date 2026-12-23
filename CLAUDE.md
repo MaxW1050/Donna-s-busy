@@ -61,4 +61,5 @@ No build, lint or install step. `index.html` opens straight from disk. `update_b
 - Before calling a change finished, run `simplify`; run `code-review` before a pull request. Avoid per-keystroke or per-frame work that could be done once (see `prep()` in `js/app.js`).
 - Use the superpowers skills: `superpowers:brainstorming` before building anything new, `superpowers:systematic-debugging` for bugs and failing tests, `superpowers:test-driven-development` for behavior changes, and `superpowers:verification-before-completion` before saying work is done.
 - Don't open a pull request unless asked.
+- Give everything you name a name that says what it is or what is being added, as far as possible: branches, commits, pull requests, files, functions, variables, tests and session titles. Rename a randomly generated one (such as a `claude/adjective-name-xyz` branch) before pushing to it.
 - Whenever you mention or ask about a merge, say exactly what is being merged (each change, not just the branch name) and into which branch.
