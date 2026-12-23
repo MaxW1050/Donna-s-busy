@@ -93,7 +93,8 @@
    "stage": "committee",
    "suggested": [
     "fort ontario act",
-    "fort ontario holocaust act"
+    "fort ontario holocaust act",
+    "fort ontario holocaust refugee act"
    ],
    "title": "Fort Ontario Holocaust Refugee Shelter National Historical Park Establishment Act"
   },
@@ -120,6 +121,15 @@
     "utah wildfire research institute act"
    ],
    "title": "Utah Wildfire Research Institute Act of 2025"
+  },
+  "hr11142": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "insider trading act",
+    "stock act"
+   ],
+   "title": "Stop Insider Trading Act"
   },
   "hr11235": {
    "names": [
@@ -285,6 +295,16 @@
    ],
    "title": "761st Tank Battalion Congressional Gold Medal Act"
   },
+  "hr1669": {
+   "names": [
+    "soar act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "soar act"
+   ],
+   "title": "To amend the Public Health Service Act to reauthorize the Stop, Observe, Ask, and Respond to Health and Wellness Training Program."
+  },
   "hr1681": {
    "names": [],
    "stage": "second",
@@ -433,6 +453,16 @@
    "suggested": [],
    "title": "World War II Women's Memorial Location Act"
   },
+  "hr2302": {
+   "names": [
+    "miwok land bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "miwok land bill"
+   ],
+   "title": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025"
+  },
   "hr2306": {
    "names": [
     "adams memorial act",
@@ -464,6 +494,12 @@
    "stage": "second",
    "suggested": [],
    "title": "SHARE Act of 2026"
+  },
+  "hr2347": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Bipartisan American Affordability and Jobs Act of 2026"
   },
   "hr2385": {
    "names": [
@@ -641,6 +677,18 @@
    ],
    "title": "DeOndra Dixon INCLUDE Project Act of 2025"
   },
+  "hr3495": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Direct Seller and Real Estate Agent Harmonization Act"
+  },
+  "hr3514": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Improving Seniors\u2019 Timely Access to Care Act of 2026"
+  },
   "hr375": {
    "names": [
     "ohia death bill"
@@ -724,6 +772,16 @@
     "epstein files act"
    ],
    "title": "Epstein Files Transparency Act"
+  },
+  "hr4449": {
+   "names": [
+    "small business act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "small business act"
+   ],
+   "title": "Advocating for Small Business Act"
   },
   "hr4463": {
    "names": [],
@@ -828,6 +886,22 @@
     "federal contracting act"
    ],
    "title": "Skills-Based Federal Contracting Act of 2025"
+  },
+  "hr5254": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Gateway Partnership Act"
+  },
+  "hr5267": {
+   "names": [
+    "franchise act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "franchise act"
+   ],
+   "title": "American Franchise Act"
   },
   "hr5349": {
    "names": [
@@ -1015,6 +1089,12 @@
    ],
    "title": "Increasing Baseline Updates Act"
   },
+  "hr6652": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "U.S. Vets of the FAS Act"
+  },
   "hr6685": {
    "names": [],
    "stage": "second",
@@ -1066,6 +1146,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To amend the National Trails System Act to direct the Secretary of the Interior to conduct a study on the feasibility of designating the Bay Area Ridge National Scenic Trail, and for other purposes."
+  },
+  "hr7257": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "SECURE Grid Act"
   },
   "hr7273": {
    "names": [
@@ -1138,6 +1224,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 201 East Grant Avenue in Georgetown, Ohio, as the \"Ulysses S. Grant Post Office Building\"."
+  },
+  "hr7834": {
+   "names": [
+    "cloud storage act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "cloud storage act"
+   ],
+   "title": "Safe Cloud Storage Act"
   },
   "hr7882": {
    "names": [],
@@ -1222,6 +1318,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 3255 Northwest 94th Avenue in Coral Springs, Florida, as the \"Nancy Metayer Post Office Building\"."
+  },
+  "hr8454": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "To provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes."
   },
   "hr8463": {
    "names": [
@@ -1427,6 +1529,16 @@
    ],
    "title": "End Tax Penalties on American Hostages Act"
   },
+  "hr9503": {
+   "names": [
+    "secret service police act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "secret service police act"
+   ],
+   "title": "Officer Leslie Coffelt U.S. Secret Service Police Act"
+  },
   "hr9570": {
    "names": [],
    "stage": "second",
@@ -1490,6 +1602,24 @@
     "missouri river water bill"
    ],
    "title": "South Dakota Water Feasibility Studies Act"
+  },
+  "hres1678": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the Senate amendment to the bill (H.R. 2347) to amend the Internal Revenue Code of 1986 to exclude from gross income any damages, other than punitive damages, received on account of any sexual acts or sexual contact."
+  },
+  "hres1679": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 11142) to amend chapter 131 of title 5 to require certain restrictions on stocks for Members of Congress and their spouses and dependents, and for other purposes; providing for consideration of the bill (H.R. 3495) to amend the Fair Labor Standards Act of 1938 to clarify the definition of employee as it relates to direct sellers and real estate agents, and for other purposes; providing for consideration of the bill (H.R. 5267) to preserve the franchise business model; and for other purposes."
+  },
+  "hres1680": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing a Member to certain standing committees of the House of Representatives."
   },
   "hres1687": {
    "names": [],
@@ -1670,6 +1800,18 @@
    ],
    "title": "Theodore Roosevelt National Park Wild Horses Protection Act"
   },
+  "s1433": {
+   "names": [
+    "northwest straits act",
+    "northwest straits marine act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "northwest straits act",
+    "northwest straits marine act"
+   ],
+   "title": "Northwest Straits Marine Conservation Initiative Reauthorization Act of 2026"
+  },
   "s1510": {
    "names": [
     "civil rights act",
@@ -1691,6 +1833,24 @@
    "stage": "second",
    "suggested": [],
    "title": "Quinault Indian Nation Land Transfer Act"
+  },
+  "s1552": {
+   "names": [
+    "living donor act",
+    "organ donor bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "living donor act",
+    "organ donor bill"
+   ],
+   "title": "Living Donor Protection Act of 2025"
+  },
+  "s162": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Recruiting Families Using Data Act of 2025"
   },
   "s1680": {
    "names": [
@@ -1729,6 +1889,16 @@
     "taiwan defense bill"
    ],
    "title": "PORCUPINE Act"
+  },
+  "s1748": {
+   "names": [
+    "kids online safety act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "kids online safety act"
+   ],
+   "title": "Kids Online Safety Act"
   },
   "s1759": {
    "names": [
@@ -1909,6 +2079,20 @@
     "breast health act"
    ],
    "title": "EARLY Act Reauthorization of 2025"
+  },
+  "s2357": {
+   "names": [
+    "young fishermen s act",
+    "young fishermen s development act",
+    "fishermen s development bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "young fishermen s act",
+    "young fishermen s development act",
+    "fishermen s development bill"
+   ],
+   "title": "Young Fishermen\u2019s Development Program Reauthorization Act"
   },
   "s2378": {
    "names": [],
@@ -2116,6 +2300,16 @@
    ],
    "title": "Finish the Arkansas Valley Conduit Act"
   },
+  "s2968": {
+   "names": [
+    "outdoor disabilities act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "outdoor disabilities act"
+   ],
+   "title": "Outdoor Americans with Disabilities Act"
+  },
   "s3175": {
    "names": [
     "zip code act"
@@ -2222,6 +2416,22 @@
    ],
    "title": "Virginia Graeme Baker Pool and Spa Safety Reauthorization Act"
   },
+  "s3501": {
+   "names": [
+    "calumet heritage act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "calumet heritage act"
+   ],
+   "title": "Calumet National Heritage Area Act"
+  },
+  "s3542": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Upper Raritan River Watershed Wild and Scenic River Study Act of 2025"
+  },
   "s3618": {
    "names": [
     "fentanyl act"
@@ -2324,6 +2534,12 @@
    ],
    "title": "Weather Research and Forecasting Innovation Reauthorization Act of 2026"
   },
+  "s3929": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Air Traffic Situational Awareness Enhancement Act"
+  },
   "s4009": {
    "names": [
     "forced organ harvesting act"
@@ -2349,6 +2565,14 @@
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 203 North Clay Street in Marshfield, Missouri, shall be known and designated as the \"Edwin P. Hubble Post Office\"."
+  },
+  "s4103": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "sequoia bill"
+   ],
+   "title": "Save Our Sequoias Act"
   },
   "s4109": {
    "names": [
@@ -2384,6 +2608,12 @@
    ],
    "title": "HBCU Research Capacity Act"
   },
+  "s4199": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Youth AI Privacy Act"
+  },
   "s432": {
    "names": [
     "fort ontario bill",
@@ -2418,6 +2648,16 @@
    ],
    "title": "Terrorism Risk Insurance Program Reauthorization Act of 2026"
   },
+  "s4407": {
+   "names": [
+    "chatbot act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "chatbot act"
+   ],
+   "title": "CHATBOT Act"
+  },
   "s443": {
    "names": [
     "tribal fire management act"
@@ -2448,6 +2688,12 @@
    ],
    "title": "Rural Community Hospital Demonstration Program Reauthorization"
   },
+  "s4489": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Dry-Redwater Regional Water Authorization Act"
+  },
   "s4523": {
    "names": [],
    "stage": "first",
@@ -2463,6 +2709,30 @@
     "great lakes act"
    ],
    "title": "Regional Great Lakes Partnership Act of 2026"
+  },
+  "s4595": {
+   "names": [
+    "mullica river bill",
+    "mullica river watershed bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "mullica river bill",
+    "mullica river watershed bill"
+   ],
+   "title": "Mullica River Watershed Wild and Scenic River Study Act of 2026"
+  },
+  "s4600": {
+   "names": [
+    "south china sea act",
+    "south china sea strategy act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "south china sea act",
+    "south china sea strategy act"
+   ],
+   "title": "South China Sea Strategy Act of 2026"
   },
   "s4623": {
    "names": [],
@@ -2523,6 +2793,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "JAWBONE Act"
+  },
+  "s4767": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Renewing the African American Civil Rights Network Act"
   },
   "s4802": {
    "names": [
@@ -2648,6 +2924,12 @@
    "suggested": [],
    "title": "Technical Correction to the Shoshone-Paiute Tribes of the Duck Valley Reservation Water Rights Settlement Act of 2025"
   },
+  "s5463": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "National American History and Founders Month Act"
+  },
   "s5691": {
    "names": [],
    "stage": "second",
@@ -2766,6 +3048,12 @@
    ],
    "title": "Baby Changing on Board Act"
   },
+  "s791": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Justice Thurgood Marshall School Affiliated Area Establishment Act of 2026"
+  },
   "s8": {
    "names": [
     "american glove act"
@@ -2881,6 +3169,12 @@
    "suggested": [],
    "title": "A resolution recognizing the service and sacrifice of women veterans."
   },
+  "sres973": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 2026 as \"National Hospice and Palliative Care Month\"."
+  },
   "sres977": {
    "names": [],
    "stage": "first",
@@ -2893,11 +3187,35 @@
    "suggested": [],
    "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar."
   },
+  "sres980": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 60th anniversary of the University of Missouri Research Reactor and its contributions to medicine, scientific research, education, national security, and the State of Missouri."
+  },
+  "sres981": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of September 2026 as \"National Prostate Cancer Awareness Month\"."
+  },
+  "sres982": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to constitute the majority party's membership on certain committees for the One Hundred Nineteenth Congress, or until their successors are chosen."
+  },
   "sres983": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution remembering the December 6, 2019, terrorist attack at Naval Air Station Pensacola and commemorating those who lost their lives, and those who were injured, in the line of duty."
+  },
+  "sres984": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating 1 year since the tragic act of violence on September 10, 2025, in Evergreen, Colorado, recognizing the victims, survivors, and responders, and expressing condolences and support to their families and their communities."
   },
   "sres986": {
    "names": [],
