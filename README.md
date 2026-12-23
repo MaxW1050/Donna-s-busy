@@ -2,7 +2,7 @@
 
 A website and iPhone app that follow every bill in the 119th U.S. Congress from introduction to the President's signature.
 
-<a href="https://maxw1050.github.io/Donna-s-busy/" target="_blank"><b>Open the live site</b></a>
+**[Open the live site](https://maxw1050.github.io/Donna-s-busy/)**
 
 It updates itself through the day and follows floor votes as they happen. The page is plain HTML, CSS and JavaScript, with no build step and no sign-in: double-click `index.html` and it runs straight from disk.
 
