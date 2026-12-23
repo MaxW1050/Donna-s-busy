@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T18:33:25Z",
+ "generatedAt": "2026-12-23T19:02:43Z",
  "source": "Congress.gov API",
  "bills": [
   {
@@ -260,6 +260,98 @@
      "Became Public Law No: 119-38."
     ],
     null
+   ]
+  },
+  {
+   "id": "s4668",
+   "congress": 119,
+   "number": "S. 4668",
+   "origin": "senate",
+   "title": "Protect College Sports Act of 2026",
+   "summary": "The following analysis is based on draft bill text that was made available by the House of Representatives and may differ from the bill text as passed by the Senate. Sponsored by Sen. Ted Cruz (R-TX).",
+   "stage": "second",
+   "updated": "2026-12-20",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Ted Cruz (R-TX), Jun 2, 2026.",
+    "committee": "Committee voted to report the bill, Jun 18, 2026.",
+    "first": "Senate agreed to the House amendment, 71-27, Dec 20, 2026.",
+    "second": "House passed the bill, 218-205, Dec 15, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4668",
+   "events": [
+    {
+     "date": "2026-06-02",
+     "text": "Introduced in the Senate by Sen. Ted Cruz (R-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4668/all-actions"
+     }
+    },
+    {
+     "date": "2026-06-18",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4668/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-28",
+     "text": "Senate passed the bill with an amendment, 77-22.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4668/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "text": "House passed the bill, 218-205.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4668/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate agreed to the House amendment, 71-27.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4668/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate agreed to the House amendment, 71-27.",
+   "twin": {
+    "id": "hr11170",
+    "number": "H.R. 11170",
+    "origin": "house",
+    "title": "Protect College Sports Act of 2026",
+    "stage": "introduced",
+    "updated": "2026-11-30",
+    "tips": {
+     "introduced": "Introduced in the House by Rep. August Pfluger (R-TX), Nov 30, 2026.",
+     "committee": "Referred to the Committee on the Judiciary, Nov 30, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11170",
+    "status": "Introduced in the House by Rep. August Pfluger (R-TX).",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "s",
+     "number": 4668
+    },
+    [
+     "2026-12-21",
+     "Message on Senate action sent to the House."
+    ],
+    [
+     "2026-11-30",
+     "Referred to the Committee on the Judiciary, and in addition to the Committees on Education and Workforce, Energy and Commerce, and Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+    ]
    ]
   },
   {
