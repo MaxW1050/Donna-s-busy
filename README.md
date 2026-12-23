@@ -4,7 +4,7 @@
 
 **Follow a bill from filing to law.**
 
-A progress line for every bill in the 119th U.S. Congress, from introduction to the President's signature. It updates itself every 30 minutes.
+A progress line for every bill in the 119th U.S. Congress, from introduction to the President's signature. It updates itself through the day and follows floor votes as they happen.
 
 ### [Open the live site →](https://maxw1050.github.io/Donna-s-busy/)
 
@@ -18,6 +18,7 @@ A progress line for every bill in the 119th U.S. Congress, from introduction to 
 
 - **A five-station progress line for every bill.** Introduced, Committee, First chamber, Second chamber, President. Hover or tap a station to see what happened there.
 - **A popup over the next step.** It shows the latest floor action ("Senate cloture agreed 92-7, Dec 17") or when the chamber votes next ("Next session Dec 21, 9 AM ET").
+- **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
 - **Media buzz.** Bills are sorted by how many news headlines mention them this week.
 - **Companion bills.** When the House and Senate hold identical bills, the page shows both lines and makes clear only one can be signed.
 - **Search, filter and sort.** By bill number or title, by chamber, by buzz or progress.
@@ -43,6 +44,35 @@ Orange also marks the "In session" popup, which says a chamber is sitting, not t
 ## For maintainers
 
 Everything below is for running and editing the site. The sections open and close.
+
+<details>
+<summary><b>How it fits together</b></summary>
+
+<br>
+
+GitHub builds the data and serves the site. Cloudflare keeps a fresher copy of the data and watches floor votes.
+
+```mermaid
+flowchart TD
+  S["Congress.gov, House and Senate feeds, news"]
+  subgraph gh[GitHub]
+    J["Data jobs"] --> P["GitHub Pages<br/>site and data"]
+  end
+  subgraph cf[Cloudflare]
+    D["donna-data<br/>fresher copy"]
+    W["Vote watcher"] --> L["donna-live<br/>live votes"]
+  end
+  V["Web page and iPhone app"]
+  S --> J
+  S --> W
+  J -->|copy| D
+  J -->|AP, Reuters, Senate| W
+  P -->|shown first| V
+  D -->|if newer| V
+  L --> V
+```
+
+</details>
 
 <details>
 <summary><b>Which bills show</b></summary>
@@ -80,7 +110,7 @@ Never put the key in a file in the repository. The repository is public.
 
 <br>
 
-Five GitHub Actions keep the data fresh. Three of them each rewrite a `.js` file the page loads (so it works from disk) and a `.json` copy the iPhone app downloads, then commits only if something changed.
+Five data jobs, run by GitHub Actions, keep the data fresh. Three of them each rewrite a `.js` file the page loads (so it works from disk) and a `.json` copy the iPhone app downloads, then commits only if something changed.
 
 | Action | Runs | What it does |
 |---|---|---|
@@ -90,12 +120,68 @@ Five GitHub Actions keep the data fresh. Three of them each rewrite a `.js` file
 | All bills download (`update-index.yml`) | every 4 hours | Lists every bill in Congress (number, title, latest action, stage) in `index.json` on the `bill-index` branch, which holds one commit that each update replaces. |
 | Full cards for search (`update-cards.yml`) | every hour | Builds the same full card for every other bill past introduction with action in the last 30 days, at most 60 a run, into `cards.json` on the `bill-cards` branch (also one replaced commit). The page fetches it when someone first searches, and shows a short card for a bill that has moved since its card was built. |
 
-- Cloudflare starts these jobs at the times above (`worker/src/timer.js`), because GitHub's own timer often starts them much later. Each workflow keeps its GitHub timer as well, in case Cloudflare's stops.
+- Cloudflare starts these jobs at the times above (`worker/src/timer.js`), because GitHub's own timer often starts them much later. Each workflow keeps its GitHub timer as well, in case Cloudflare's stops. Two more workflows support them: `publish-data.yml` (the Cloudflare copy) and `watcher-read.yml` (for the vote watcher).
 - **Cloudflare copy.** When a job changes data, `publish-data.yml` uploads the whole set to Cloudflare Pages (`donna-data`, `scripts/publish_data.py`), which updates within seconds. The page and app use whichever copy is newer, and fall back to GitHub's. The page draws from GitHub's copy at once and takes in anything newer when it arrives: a small circle turns beside "Last update" meanwhile, and a note there says when Cloudflare can't be reached. It needs two repository secrets, `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`; without them nothing is uploaded. If the list of every bill or the full cards on Cloudflare stop updating, the run fails and GitHub emails you.
-- Run any of them on demand: repository → Actions → pick the workflow → Run workflow.
+- Run any of the data jobs on demand: repository → Actions → pick the workflow → Run workflow.
 - **Popup text.** A recent action reads like "Senate cloture agreed 92-7, Dec 17". Otherwise it shows "Next session Dec 21, 9 AM ET". "In session" (orange) means a chamber is sitting, not that this bill is being voted on. The feeds report votes that have happened, not ones under way, and give no times for committees. A "Vote scheduled" time needs a `voteAt` on the bill.
 - **Buzz matching.** A headline counts when it contains a bill's official title (without the year), a nickname, or its bill number (numbers under 100 are never matched alone). A title that more than two bills share counts for none of them. Nicknames such as "farm bill" are filled in automatically: once for each bill with a full card, an AI model on Cloudflare suggests what headlines would call it (`scripts/name_bills.py`). A name ending in "bill" also counts as "act", "law" or "veto"; one ending in "act" counts only as written. A suggestion is kept only if it is built from the bill's own words and says which bill it is, and a name several bills claim goes to the one furthest along. They are stored in `data/names.json`; some will be missed. Bills with equal buzz sort by progress. To add or drop a source, edit `data/feeds.json`. Each run's log prints one line per feed, and one failing feed never stops the others.
 - **When a Congress ends** (the 119th on Jan 3, 2027), the live and buzz pollers stop collecting for its bills, so a new bill with the same number in the next Congress is never credited to them.
+
+**Who starts what**
+
+```mermaid
+flowchart TD
+  T(["Cloudflare timer, every minute<br/>(GitHub's own timer is the backup)"])
+  J["<b>Data jobs</b><br/>Floor activity: every 5 min, 15 on weekends,<br/>8 a.m. to midnight Eastern<br/>Recently moved bills: every 30 min<br/>News buzz and full cards: hourly<br/>All bills list: every 4 hours"]
+  W(["Vote watcher"])
+  R["AP, Reuters and Senate job"]
+  T -->|starts| J
+  T -->|restarts if stopped| W
+  W -->|starts| R
+  R -->|what it read| W
+  J -->|when done| C["Copy to Cloudflare"]
+```
+
+**How the page loads**
+
+```mermaid
+flowchart LR
+  A["<b>1. Draw at once</b><br/>GitHub's copy"]
+  B["<b>2. Catch up</b><br/>Cloudflare's files,<br/>only if newer"]
+  C["<b>3. Stay live</b><br/>live.json every<br/>10 or 60 seconds"]
+  A --> B --> C
+  B -.->|unreachable| B2["keep GitHub's copy<br/>and say so"]
+  C -.->|no answer| C2["read GitHub's<br/>live.json"]
+```
+
+</details>
+
+<details>
+<summary><b>Live votes</b></summary>
+
+<br>
+
+The vote watcher (a Cloudflare Worker, see [worker/README.md](worker/README.md)) reads the House Clerk's floor record and the news, and writes a small live file that the page and app read.
+
+```mermaid
+flowchart TD
+  A["<b>House orders a vote</b><br/>the watcher sees it in the floor record"]
+  B["<b>Open pages check every 10 seconds</b><br/>instead of every 60"]
+  C["<b>News reports a result</b><br/>the bill's history shows: <i>Not yet official</i>"]
+  Y["<b>Official result</b><br/>replaces the report<br/>if it passed, the line moves"]
+  A --> B
+  B --> C
+  B -->|no news first| Y
+  C -->|stays until the official record has it| Y
+  classDef news stroke:#ff9a2e,stroke-width:3px
+  classDef done stroke:#9575dc,stroke-width:3px
+  class C news
+  class Y done
+```
+
+- The Senate's feeds do not show when a vote is ordered, so a Senate report counts only for a bill with Senate action that day.
+- A report stays until the official record or the bill's own history replaces it. A wrong report, or a "rejected" that never changes the bill's step, can stay until the Congress ends.
+- A news report never moves a bill's line. Only an official result does.
 
 </details>
 
@@ -180,7 +266,9 @@ data/feeds.json               News feeds for the buzz count
 data/                         Everything else here is generated. Do not edit by hand.
 scripts/                      The data scripts and their helpers
 tests/                        Offline checks using saved responses
-.github/workflows/            The three scheduled Actions
+.github/workflows/            The data jobs and their two helpers
+worker/                       The vote watcher and job timer on Cloudflare (see worker/README.md)
+docs/                         Design notes and plans
 ios/                          The iPhone app (see ios/README.md)
 ```
 

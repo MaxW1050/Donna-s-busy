@@ -8,6 +8,21 @@ A static tracker for 119th Congress bills (GitHub Pages) plus a native iPhone ap
 
 **Design system:** dark theme, Figtree font. Every color is a CSS variable in `:root` at the top of `css/styles.css` (`--law` purple for progress, `--ok` green for law, `--bad` red for a final no, `--session` orange for "In session", `--gone` grey for superseded). Use these variables, not new hex values, and keep the iOS `Theme.swift` colors matching them.
 
+## How the pieces connect
+
+```
+GitHub Actions -> data/ on main -> GitHub Pages ------------------+
+      |                                                          |
+      +- publish_data.py -> donna-data (newer copy) -------------+
+                                                                 v
+worker/ (Durable Object) -> donna-live/live.json ---------> page + iPhone app
+  ^  reads: House Clerk, news feeds
+  +- watcher-read.yml sends it: AP, Reuters, Senate
+  +- minute cron: restarts the watcher, starts the 5 data jobs (src/timer.js)
+```
+
+`donna-data` and `donna-live` are Cloudflare Pages projects. Merging does not deploy `worker/`: run `npx wrangler deploy` there.
+
 ## Commands
 
 ```bash
