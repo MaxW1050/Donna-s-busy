@@ -1,5 +1,11 @@
 {
  "bills": {
+  "hconres108": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Directing the President pursuant to section 5(c) of the War Powers Resolution to remove United States Armed Forces from hostilities in Lebanon."
+  },
   "hconres113": {
    "names": [],
    "stage": "first",
@@ -1133,6 +1139,14 @@
    "suggested": [],
    "title": "New Mexico Land Grant-Mercedes Historical or Traditional Use Cooperation and Coordination Act"
   },
+  "hr2804": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "small business act"
+   ],
+   "title": "Protecting Small Business Competitions Act of 2026"
+  },
   "hr2805": {
    "names": [],
    "stage": "second",
@@ -1208,6 +1222,12 @@
    "stage": "second",
    "suggested": [],
    "title": "CHILD Act of 2026"
+  },
+  "hr3106": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Weatherizing Infrastructure in the North and Terrorism Emergency Readiness Act of 2025"
   },
   "hr3108": {
    "names": [],
@@ -1342,6 +1362,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Improving Seniors\u2019 Timely Access to Care Act of 2026"
+  },
+  "hr3535": {
+   "names": [
+    "foreign funds bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "foreign funds bill"
+   ],
+   "title": "Stop Foreign Funds in Elections Act"
   },
   "hr3620": {
    "names": [],
@@ -1807,6 +1837,12 @@
    ],
    "title": "Improving Social Security\u2019s Service to Victims of Identity Theft Act"
   },
+  "hr5347": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Health Care Efficiency Through Flexibility Act"
+  },
   "hr5349": {
    "names": [
     "tax court bill"
@@ -2024,6 +2060,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service at 1300 East Northwest Highway in Palatine, Illinois, as the \"Bernie Bluestein Post Office Building\"."
+  },
+  "hr5775": {
+   "names": [
+    "credit reporting act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "credit reporting act"
+   ],
+   "title": "FCRA Liability Harmonization Act"
   },
   "hr5831": {
    "names": [],
@@ -2291,6 +2337,12 @@
    ],
    "title": "High-Capacity Grid Act"
   },
+  "hr6644": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "21st Century ROAD to Housing Act"
+  },
   "hr6652": {
    "names": [],
    "stage": "committee",
@@ -2439,6 +2491,19 @@
    ],
    "title": "CRUISE Act"
   },
+  "hr7128": {
+   "names": [
+    "tria bill",
+    "tria program bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "terrorism insurance act",
+    "tria bill",
+    "tria program bill"
+   ],
+   "title": "TRIA Program Reauthorization Act of 2026"
+  },
   "hr7187": {
    "names": [
     "compensation act"
@@ -2467,6 +2532,12 @@
    "suggested": [],
    "title": "SECURE Grid Act"
   },
+  "hr7258": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Energy Emergency Leadership Act"
+  },
   "hr726": {
    "names": [],
    "stage": "committee",
@@ -2480,6 +2551,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "National Cemetery Administration Annual Report Act of 2026"
+  },
+  "hr7266": {
+   "names": [
+    "rural cybersecurity act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "rural cybersecurity act"
+   ],
+   "title": "Rural and Municipal Utility Cybersecurity Act"
   },
   "hr7269": {
    "names": [],
@@ -2515,11 +2596,35 @@
    ],
    "title": "AI for Secure Networks Act"
   },
+  "hr7305": {
+   "names": [
+    "cyber resilience act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "cyber resilience act"
+   ],
+   "title": "Energy Threat Analysis Center Act of 2026"
+  },
   "hr7365": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1225 Kempsville Road in Virginia Beach, Virginia, as the \"Colonel Edward Shames Post Office Building\"."
+  },
+  "hr7401": {
+   "names": [
+    "small business lending act",
+    "small business lending fraud act",
+    "sba lending bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "small business lending act",
+    "small business lending fraud act",
+    "sba lending bill"
+   ],
+   "title": "Small Business Lending Fraud Prevention Act"
   },
   "hr741": {
    "names": [
@@ -2615,6 +2720,12 @@
    "suggested": [],
    "title": "Aviation Innovation and Global Competitiveness Act"
   },
+  "hr7574": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "ELO Realignment and Strategic Engagement Reform Act of 2026"
+  },
   "hr7613": {
    "names": [
     "rotor act"
@@ -2653,6 +2764,12 @@
    ],
    "title": "Chloe Cole Act of 2026"
   },
+  "hr7661": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Stop the Sexualization of Children Act"
+  },
   "hr7683": {
    "names": [],
    "stage": "committee",
@@ -2672,6 +2789,16 @@
     "bankruptcy threshold adjustment act"
    ],
    "title": "Bankruptcy Threshold Adjustment Act"
+  },
+  "hr7757": {
+   "names": [
+    "kids act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "kids act"
+   ],
+   "title": "KIDS Act"
   },
   "hr7809": {
    "names": [],
@@ -2732,6 +2859,42 @@
     "reading bill"
    ],
    "title": "Science of Reading Act of 2026"
+  },
+  "hr7893": {
+   "names": [
+    "fafsa verification act",
+    "fafsa verification efficiency act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "fafsa verification act",
+    "fafsa verification efficiency act"
+   ],
+   "title": "FAFSA Verification Efficiency Act"
+  },
+  "hr7894": {
+   "names": [
+    "truman scholarship act",
+    "truman scholarship clean act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "truman scholarship act",
+    "truman scholarship clean act"
+   ],
+   "title": "Truman Scholarship Clean House Act"
+  },
+  "hr7895": {
+   "names": [
+    "pbm bill",
+    "pbm kickback bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "pbm bill",
+    "pbm kickback bill"
+   ],
+   "title": "PBM Kickback Prohibition Act"
   },
   "hr7934": {
    "names": [
@@ -2821,6 +2984,12 @@
    ],
    "title": "Fair Credit Reporting Reseller Accuracy Act"
   },
+  "hr8168": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Major Non-NATO Ally Terror Threat Assessment Act"
+  },
   "hr8183": {
    "names": [],
    "stage": "committee",
@@ -2848,6 +3017,12 @@
    "stage": "law",
    "suggested": [],
    "title": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026"
+  },
+  "hr8209": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To amend the Public Health Service Act to reauthorize the school-based health centers grant program."
   },
   "hr8225": {
    "names": [],
@@ -2995,6 +3170,16 @@
    "suggested": [],
    "title": "Barona Group of Capitan Grande Band of Mission Indians Land Transfer Act of 2026"
   },
+  "hr8535": {
+   "names": [
+    "fentanyl act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "fentanyl act"
+   ],
+   "title": "Measuring Illicit Fentanyl Trafficking Act"
+  },
   "hr8546": {
    "names": [
     "pechanga water rights bill"
@@ -3059,6 +3244,16 @@
    "suggested": [],
    "title": "Geese House Site Conveyance Act"
   },
+  "hr8684": {
+   "names": [
+    "transparency in billing act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "transparency in billing act"
+   ],
+   "title": "Transparency in Billing Act of 2026"
+  },
   "hr8705": {
    "names": [
     "charlie act"
@@ -3068,6 +3263,16 @@
     "charlie act"
    ],
    "title": "CHARLIE Act"
+  },
+  "hr8720": {
+   "names": [
+    "campaign finance bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "campaign finance bill"
+   ],
+   "title": "Campaign Finance Transparency Act"
   },
   "hr8730": {
    "names": [
@@ -3090,6 +3295,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "Restoration of Employment Choice for Adults with Disabilities Act"
+  },
+  "hr8738": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "FEC Administrative Improvements Act"
   },
   "hr8747": {
    "names": [],
@@ -3165,6 +3376,28 @@
    ],
    "title": "Putting Patients First by Strengthening Provider Accountability in FECA Act"
   },
+  "hr8873": {
+   "names": [
+    "covid unemployment fraud bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "covid unemployment fraud bill"
+   ],
+   "title": "Recover COVID Unemployment Fraud in Banks Act"
+  },
+  "hr8874": {
+   "names": [
+    "homeland security act",
+    "homeland security capabilities act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "homeland security act",
+    "homeland security capabilities act"
+   ],
+   "title": "Homeland Security Capabilities Preservation Reporting Act of 2026"
+  },
   "hr8884": {
    "names": [
     "disability insurance act"
@@ -3174,6 +3407,12 @@
     "disability insurance act"
    ],
    "title": "Removing Barriers to Work for Disabled Americans Act"
+  },
+  "hr8897": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Improving Travel for American Families Act"
   },
   "hr8945": {
    "names": [],
@@ -3267,6 +3506,18 @@
    ],
    "title": "Scipio Jones House Assessment Act"
   },
+  "hr915": {
+   "names": [
+    "small business act",
+    "small business technological act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "small business act",
+    "small business technological act"
+   ],
+   "title": "Small Business Technological Advancement Act"
+  },
   "hr9191": {
    "names": [
     "national fossil act"
@@ -3344,6 +3595,16 @@
     "support canine act"
    ],
    "title": "PEARL Act"
+  },
+  "hr9328": {
+   "names": [
+    "military expedite act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "military expedite act"
+   ],
+   "title": "Improving Travel for Military Members Act"
   },
   "hr9329": {
    "names": [
@@ -3467,11 +3728,33 @@
    "suggested": [],
    "title": "PROTECT USA Act of 2026"
   },
+  "hr9388": {
+   "names": [
+    "one stop act",
+    "one stop pilot act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "one stop act",
+    "one stop pilot act"
+   ],
+   "title": "One-Stop Pilot Program Extension Act"
+  },
   "hr9390": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "Prices on the Wall Act of 2026"
+  },
+  "hr9391": {
+   "names": [
+    "tsa screening bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "tsa screening bill"
+   ],
+   "title": "Reimbursable Screening Services Program Extension Act of 2026"
   },
   "hr9393": {
    "names": [],
@@ -3591,6 +3874,16 @@
     "secret service police act"
    ],
    "title": "Officer Leslie Coffelt U.S. Secret Service Police Act"
+  },
+  "hr9504": {
+   "names": [
+    "hospital transparency act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "hospital transparency act"
+   ],
+   "title": "Tax Exempt Hospital Transparency Act"
   },
   "hr952": {
    "names": [],
@@ -4001,6 +4294,18 @@
    "stage": "committee",
    "suggested": [],
    "title": "Condemning prosecution policies that give preferential treatment to foreign nationals over United States citizens."
+  },
+  "hres1423": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 139) to make daylight savings time permanent, and for other purposes; providing for consideration of the bill (H.R. 8595) making appropriations for national security, Department of State, and related programs for the fiscal year ending September 30, 2027, and for other purposes; providing for consideration of the bill (H.R. 9237) to amend titles 10 and 38, United States Code, and other Federal laws, to improve benefits for veterans and the administration of the Department of Veterans Affairs; providing for consideration of the bill (H.R. 1181) to prohibit payment card networks and covered entities from requiring the use of or assigning merchant category codes that distinguish a firearms retailer from general-merchandise retailer or sporting-goods retailer, and for other purposes; and for other purposes."
+  },
+  "hres1424": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing the profound sorrow of the House of Representatives on the death of the Honorable Lindsey Graham."
   },
   "hres1438": {
    "names": [],
@@ -5581,6 +5886,12 @@
    ],
    "title": "Virginia Graeme Baker Pool and Spa Safety Reauthorization Act"
   },
+  "s3468": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "National Programmable Cloud Laboratories Network Act of 2025"
+  },
   "s3475": {
    "names": [],
    "stage": "committee",
@@ -6741,9 +7052,7 @@
    "title": "Pennington County Land Conveyance Act"
   },
   "s5360": {
-   "names": [
-    "rural cybersecurity act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "rural cybersecurity act"
@@ -6931,6 +7240,18 @@
     "veterinary services act"
    ],
    "title": "Veterinary Services to Improve Public Health in Rural Communities Act"
+  },
+  "s629": {
+   "names": [
+    "emergency conservation act",
+    "emergency conservation program act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "emergency conservation act",
+    "emergency conservation program act"
+   ],
+   "title": "Emergency Conservation Program Improvement Act of 2025"
   },
   "s638": {
    "names": [],
@@ -7203,6 +7524,12 @@
    "suggested": [],
    "title": "A resolution honoring the life and service of United States Marine Corps veteran Nicholas Douglas Quets, expressing condolences to his family, and condemning cartel violence."
   },
+  "sres742": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the 70th anniversary of the United States Forest Service Institute of Pacific Islands Forestry."
+  },
   "sres763": {
    "names": [],
    "stage": "first",
@@ -7221,17 +7548,35 @@
    "suggested": [],
    "title": "A resolution commemorating June 19, 2026, as \"Juneteenth National Independence Day\" in recognition of June 19, 1865, the date on which news of the end of slavery reached the slaves in the Southwestern States."
   },
+  "sres798": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating June 2026 as \"Great Outdoors Month\"."
+  },
   "sres799": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution expressing the condolences of the Senate and honoring the memory of the victims on the fourth anniversary of the mass shooting at the Fourth of July parade in Highland Park, Illinois, on July 4, 2022."
   },
+  "sres803": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the 2025-2026 Carolina Hurricanes for winning the Stanley Cup."
+  },
   "sres804": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution commemorating the tenth anniversary of the 2016 West Virginia floods."
+  },
+  "sres805": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution celebrating the historic significance of the 2026 Federation Internationale de Football Association (FIFA) World Cup and welcoming the international community to North America for the first tournament hosted by 3 nations."
   },
   "sres809": {
    "names": [],
