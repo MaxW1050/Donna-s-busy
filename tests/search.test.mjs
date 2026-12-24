@@ -201,6 +201,14 @@ await test("an overridden veto is among the vetoed, and a concurrent resolution 
   assert.deepEqual(await drawnIds(page), ["hr1", "hr100"]);
 });
 
+await test("a concurrent resolution both chambers passed is finished, not headed to the President", async () => {
+  const conres = { ...made("hr1", "second", "2026-12-03"), number: "H.Con.Res. 1", cleared: true };
+  const page = await open({ bills: { bills: [conres] }, url: "?sort=updated" });
+  assert.equal(await page.getAttribute("#hr1 .main .track", "aria-valuetext"), "Passed the Senate");
+  assert.equal(await page.$("#hr1 .main .pop"), null);
+  assert.equal(await page.$("#hr1 .main .node.wait"), null);
+});
+
 await test("once the Congress has ended, desk bills and agreed resolutions are not counted as expired", async () => {
   const counts = [{ congress: 119, law: 60, desk: 7, vetoed: 0, second: 2, first: 10, agreed: 4, committee: 3, introduced: 100, rejected: 0 }];
   const page = await open({ bills: { ...LOTS, counts }, now: "2027-02-10T20:00:00Z" });

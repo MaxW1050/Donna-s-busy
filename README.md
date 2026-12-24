@@ -65,6 +65,8 @@ From the bill's recorded actions:
 
 When the second chamber passes a bill without changing it, or the first chamber agrees to its changes, the bill is *cleared for the President*: the page says so in the bill's heading, but it is not a station of its own. A vetoed bill that Congress has not overridden shows as *Vetoed by the President*.
 
+A concurrent resolution (H.Con.Res. or S.Con.Res.) never goes to the President. Once both chambers have passed it, its line stops at the second chamber and the heading says it passed.
+
 This is a reading of the action log, so unusual procedures can occasionally be misread. Check Congress.gov for the official record.
 
 ### Companion and superseded bills
