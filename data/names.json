@@ -42,6 +42,12 @@
    "suggested": [],
    "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran."
   },
+  "hconres58": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Denouncing the horrors of socialism."
+  },
   "hconres61": {
    "names": [],
    "stage": "introduced",
@@ -798,6 +804,18 @@
    "suggested": [],
    "title": "Modern Worker Security Act"
   },
+  "hr1327": {
+   "names": [
+    "syria terrorism act",
+    "syria terrorism threat act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "syria terrorism act",
+    "syria terrorism threat act"
+   ],
+   "title": "Syria Terrorism Threat Assessment Act"
+  },
   "hr1329": {
    "names": [],
    "stage": "committee",
@@ -978,12 +996,14 @@
   "hr1512": {
    "names": [
     "taiwan bill",
-    "taiwan assurance bill"
+    "taiwan assurance bill",
+    "taiwan assurance implementation bill"
    ],
    "stage": "law",
    "suggested": [
     "taiwan bill",
-    "taiwan assurance bill"
+    "taiwan assurance bill",
+    "taiwan assurance implementation bill"
    ],
    "title": "Taiwan Assurance Implementation Act"
   },
@@ -1237,6 +1257,16 @@
     "fees act"
    ],
    "title": "Standard FEES Act"
+  },
+  "hr1736": {
+   "names": [
+    "ai terrorism act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ai terrorism act"
+   ],
+   "title": "Generative AI Terrorism Risk Assessment Act"
   },
   "hr1744": {
    "names": [
@@ -1560,7 +1590,6 @@
   },
   "hr2145": {
    "names": [
-    "recycling act",
     "recycling infrastructure act"
    ],
    "stage": "committee",
@@ -1658,6 +1687,12 @@
    "stage": "second",
    "suggested": [],
    "title": "North Dakota Trust Lands Completion Act of 2026"
+  },
+  "hr2259": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "National Strategy for School Security Act of 2025"
   },
   "hr226": {
    "names": [
@@ -1776,6 +1811,16 @@
     "adams memorial great act"
    ],
    "title": "Adams Memorial-Great American Heroes Act"
+  },
+  "hr2316": {
+   "names": [
+    "wetlands conservation act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "wetlands conservation act"
+   ],
+   "title": "Wetlands Conservation and Access Improvement Act of 2025"
   },
   "hr2317": {
    "names": [],
@@ -1914,6 +1959,12 @@
     "romance scam prevention act"
    ],
    "title": "Romance Scam Prevention Act"
+  },
+  "hr2483": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "SUPPORT for Patients and Communities Reauthorization Act of 2025"
   },
   "hr2488": {
    "names": [],
@@ -2325,6 +2376,16 @@
    ],
    "title": "GEO Act"
   },
+  "hr302": {
+   "names": [
+    "water rights act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "water rights act"
+   ],
+   "title": "Water Rights Protection Act"
+  },
   "hr3029": {
    "names": [],
    "stage": "first",
@@ -2385,6 +2446,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "RPM Access Act"
+  },
+  "hr3109": {
+   "names": [
+    "refiner act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "refiner act"
+   ],
+   "title": "REFINER Act"
   },
   "hr3123": {
    "names": [
@@ -2602,6 +2673,16 @@
     "intellectual disability act"
    ],
    "title": "Words Matter Act of 2025"
+  },
+  "hr3426": {
+   "names": [
+    "courthouse bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "courthouse bill"
+   ],
+   "title": "Courthouse Affordability and Space Efficiency Act of 2025"
   },
   "hr3429": {
    "names": [
@@ -3043,6 +3124,16 @@
    ],
    "title": "ESTUARIES Act"
   },
+  "hr3965": {
+   "names": [
+    "support dog act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "support dog act"
+   ],
+   "title": "PEARL Act"
+  },
   "hr3978": {
    "names": [
     "nuclear fuel bill",
@@ -3081,6 +3172,24 @@
     "accreditation choice act"
    ],
    "title": "Accreditation Choice and Innovation Act"
+  },
+  "hr4058": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Enhancing Stakeholder Support and Outreach for Preparedness Grants Act"
+  },
+  "hr4070": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Tren de Aragua Border Security Threat Assessment Act"
+  },
+  "hr4071": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Combatting International Drug Trafficking and Human Smuggling Partnership Act of 2025"
   },
   "hr4093": {
    "names": [],
@@ -3280,6 +3389,14 @@
    ],
    "title": "Enhancing Detection of Human Trafficking Act"
   },
+  "hr4312": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "name image likeness act"
+   ],
+   "title": "SCORE Act"
+  },
   "hr4313": {
    "names": [
     "hospital at home act"
@@ -3366,12 +3483,14 @@
   "hr4397": {
    "names": [
     "muslim brotherhood bill",
-    "muslim brotherhood terrorist bill"
+    "muslim brotherhood terrorist bill",
+    "muslim brotherhood terrorist designation bill"
    ],
    "stage": "committee",
    "suggested": [
     "muslim brotherhood bill",
-    "muslim brotherhood terrorist bill"
+    "muslim brotherhood terrorist bill",
+    "muslim brotherhood terrorist designation bill"
    ],
    "title": "Muslim Brotherhood Terrorist Designation Act of 2025"
   },
@@ -3583,6 +3702,12 @@
    ],
    "title": "American Access to Banking Act"
   },
+  "hr4549": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Office of Rural Affairs Enhancement Act"
+  },
   "hr4584": {
    "names": [],
    "stage": "second",
@@ -3700,6 +3825,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1019 Avenue H in Fort Madison, Iowa, as the \"Martin L. Graber Post Office\"."
+  },
+  "hr4711": {
+   "names": [
+    "remove act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "remove act"
+   ],
+   "title": "REMOVE Act"
   },
   "hr4758": {
    "names": [
@@ -3835,6 +3970,16 @@
    "suggested": [],
    "title": "Make the District of Columbia Safe and Beautiful Act of 2025"
   },
+  "hr5107": {
+   "names": [
+    "dc policing bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "dc policing bill"
+   ],
+   "title": "Common-Sense Law Enforcement and Accountability Now in DC Act of 2025"
+  },
   "hr5109": {
    "names": [
     "twic act"
@@ -3866,6 +4011,12 @@
     "stem cell therapeutic act"
    ],
    "title": "Stem Cell Therapeutic and Research Reauthorization Act of 2025"
+  },
+  "hr5167": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Intelligence Authorization Act for Fiscal Year 2026"
   },
   "hr5169": {
    "names": [],
@@ -3949,6 +4100,16 @@
    ],
    "title": "No Federal Funds for Cashless Bail Act"
   },
+  "hr5214": {
+   "names": [
+    "dc cash bail bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "dc cash bail bill"
+   ],
+   "title": "District of Columbia Cash Bail Reform Act of 2025"
+  },
   "hr5235": {
    "names": [
     "federal contracting act"
@@ -4021,11 +4182,23 @@
    ],
    "title": "Improving Social Security\u2019s Service to Victims of Identity Theft Act"
   },
+  "hr5346": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Fair and Accountable IRS Reviews Act"
+  },
   "hr5347": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Health Care Efficiency Through Flexibility Act"
+  },
+  "hr5348": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Social Security Child Protection Act of 2025"
   },
   "hr5349": {
    "names": [
@@ -4400,6 +4573,12 @@
    ],
    "title": "Marine Fisheries Habitat Protection Act"
   },
+  "hr5749": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Official Time Reporting Act"
+  },
   "hr5750": {
    "names": [],
    "stage": "committee",
@@ -4586,6 +4765,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To name the Department of Veterans Affairs community-based outpatient clinic in Newton, New Jersey, as the \"Anthony 'Tony' J. Gallopo VA Clinic\"."
+  },
+  "hr6019": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To repeal certain provisions relating to notification to Senate offices regarding legal process on disclosure of Senate data, and for other purposes."
   },
   "hr6020": {
    "names": [],
@@ -5489,6 +5674,16 @@
     "pregnancy support act"
    ],
    "title": "Supporting Pregnant and Parenting Women and Families Act"
+  },
+  "hr695": {
+   "names": [
+    "medal of honor act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "medal of honor act"
+   ],
+   "title": "Medal of Honor Act"
   },
   "hr6955": {
    "names": [
@@ -8672,6 +8867,16 @@
    ],
    "title": "National Taxpayer Advocate Enhancement Act of 2025"
   },
+  "hr998": {
+   "names": [
+    "taxpayer help act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "taxpayer help act"
+   ],
+   "title": "Internal Revenue Service Math and Taxpayer Help Act"
+  },
   "hres1007": {
    "names": [],
    "stage": "committee",
@@ -9189,6 +9394,16 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 1834) to advance policy priorities that will break the gridlock."
   },
+  "hres916": {
+   "names": [
+    "name image likeness act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "name image likeness act"
+   ],
+   "title": "Providing for consideration of the bill (H.R. 4312) to protect the name, image, and likeness rights of student athletes and to promote fair competition with respect to intercollegiate athletics, and for other purposes; providing for consideration of the bill (H.R. 1005) to prohibit elementary and secondary schools from accepting funds from or entering into contracts with the Government of the People\u2019s Republic of China and the Chinese Communist Party, and for other purposes; providing for consideration of the bill (H.R. 1049) to ensure that parents are aware of foreign influence in their child\u2019s public school, and for other purposes; providing for consideration of the bill (H.R. 1069) to prohibit the availability of Federal education funds for elementary and secondary schools that receive direct or indirect support from the Government of the People\u2019s Republic of China; providing for consideration of the bill (H.R. 2965) to require the Administrator of the Small Business Administration to ensure that the small business regulatory budget for a small business concern in a fiscal year is not greater than zero, and for other purposes; and providing for consideration of the bill (H.R. 4305) to direct the Chief Counsel for Advocacy of the Small Business Administration to establish a Red Tape Hotline to receive notifications of burdensome agency rules, and for other purposes."
+  },
   "hres923": {
    "names": [],
    "stage": "first",
@@ -9538,6 +9753,16 @@
     "community policing bill"
    ],
    "title": "Strong Communities Act of 2025"
+  },
+  "s1320": {
+   "names": [
+    "menopause research act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "menopause research act"
+   ],
+   "title": "Servicewomen and Veterans Menopause Research Act"
   },
   "s1321": {
    "names": [],
@@ -10207,6 +10432,12 @@
    "suggested": [],
    "title": "Ralph David Abernathy, Sr., National Historic Site Act"
   },
+  "s2110": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "REUSE Act of 2025"
+  },
   "s2120": {
    "names": [
     "older americans act"
@@ -10472,6 +10703,12 @@
    ],
    "title": "SAFEGUARDS Act of 2026"
   },
+  "s2379": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Countering Threats and Attacks on Our Judges Act"
+  },
   "s239": {
    "names": [
     "crow revenue act",
@@ -10483,6 +10720,18 @@
     "crow revenue act"
    ],
    "title": "Crow Revenue Act"
+  },
+  "s2392": {
+   "names": [
+    "veterans compensation act",
+    "veterans compensation cost act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "veterans compensation act",
+    "veterans compensation cost act"
+   ],
+   "title": "Veterans\u2019 Compensation Cost-of-Living Adjustment Act of 2025"
   },
   "s2393": {
    "names": [],
@@ -10710,6 +10959,18 @@
    "suggested": [],
    "title": "MARA Act of 2026"
   },
+  "s260": {
+   "names": [
+    "breast milk bill",
+    "baby formula act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "breast milk bill",
+    "baby formula act"
+   ],
+   "title": "Bottles and Breastfeeding Equipment Screening Enhancement Act"
+  },
   "s2644": {
    "names": [],
    "stage": "first",
@@ -10811,6 +11072,18 @@
     "miwok land bill"
    ],
    "title": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025"
+  },
+  "s2741": {
+   "names": [
+    "legacy mine act",
+    "legacy mine cleanup act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "legacy mine act",
+    "legacy mine cleanup act"
+   ],
+   "title": "Legacy Mine Cleanup Act of 2025"
   },
   "s2753": {
    "names": [],
@@ -11085,6 +11358,15 @@
     "child pornography act"
    ],
    "title": "ENFORCE Act"
+  },
+  "s3022": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "save our seas act",
+    "save our seas 2 act"
+   ],
+   "title": "Save Our Seas 2.0 Marine Debris Infrastructure Programs Reauthorization Act"
   },
   "s3023": {
    "names": [],
@@ -11518,6 +11800,16 @@
     "calumet heritage act"
    ],
    "title": "Calumet National Heritage Area Act"
+  },
+  "s351": {
+   "names": [
+    "recycling bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "recycling bill"
+   ],
+   "title": "STEWARD Act of 2025"
   },
   "s3518": {
    "names": [],
@@ -13238,6 +13530,14 @@
    ],
    "title": "Guard and Reserve GI Bill Parity Act of 2025"
   },
+  "s654": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "veterans scheduling bill"
+   ],
+   "title": "A bill to amend title 38, United States Code, to establish an external provider scheduling program to assist the Department of Veterans Affairs in scheduling appointments for care and services under the Veterans Community Care Program, and for other purposes."
+  },
   "s675": {
    "names": [],
    "stage": "second",
@@ -13740,6 +14040,12 @@
    "suggested": [],
    "title": "A resolution honoring the extraordinary life, leadership, and legacy of Dr. Jane Goodall."
   },
+  "sres489": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending Delta State University in Cleveland, Mississippi, for 100 years of service to the State of Mississippi and the United States."
+  },
   "sres492": {
    "names": [],
    "stage": "first",
@@ -13751,6 +14057,30 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the third commemoration of the anti-LGBTQ+ attack that occurred on November 19-20, 2022, at Club Q, an LGBTQ+ bar in Colorado Springs, Colorado."
+  },
+  "sres512": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 30, 2025, as \"Drive Safer Sunday\"."
+  },
+  "sres513": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 22, 2025, as National Adoption Day and November 2025 as National Adoption Month to promote national awareness of adoption and the children awaiting families, celebrating children and families involved in adoption, and encouraging the people of the United States to secure safety, permanency, and well-being for all children."
+  },
+  "sres514": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 2025 as \"American Diabetes Month\"."
+  },
+  "sres515": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Los Angeles Dodgers for winning the 2025 Major League Baseball World Series."
   },
   "sres516": {
    "names": [],
