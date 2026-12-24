@@ -25,26 +25,27 @@
   }
  ],
  "tally": {
-  "total": 14,
+  "total": 21049,
+  "whole": true,
   "parts": [
    {
     "key": "first",
-    "count": 11,
+    "count": 1887,
     "label": "passed at least one chamber"
    },
    {
     "key": "second",
-    "count": 8,
+    "count": 397,
     "label": "passed both chambers"
    },
    {
     "key": "cleared",
-    "count": 8,
+    "count": 385,
     "label": "sent or cleared to the President"
    },
    {
     "key": "law",
-    "count": 3,
+    "count": 166,
     "label": "became law"
    },
    {
@@ -54,7 +55,7 @@
    },
    {
     "key": "rejected",
-    "count": 2,
+    "count": 3,
     "label": "voted down"
    }
   ]
