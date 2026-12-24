@@ -301,6 +301,13 @@ await test("a count works from the keyboard and keeps the focus", async () => {
   assert.equal(await page.evaluate(() => document.activeElement.dataset.show), "law");
 });
 
+await test("a law is counted and labeled as having become law, signed or not", async () => {
+  const page = await open();
+  assert.match(await page.textContent('#tally [data-show="law"]'), /^\d+\s*became law$/);
+  assert.equal(await page.getAttribute("#list li.card:has(> .main > .meter.ok) .main .track", "aria-valuetext"), "Became law");
+  assert.match(await page.textContent("#key li:last-child"), /signs it, or it becomes law without a signature/);
+});
+
 await test("tapping the total of bills on the page brings the whole page back", async () => {
   const page = await open();
   await page.click('#tally [data-show="law"]');
@@ -343,7 +350,7 @@ await test("the History arrow changes color along with its bill's line", async (
   await page.waitForTimeout(100);
   assert.equal(await arrow(), "rgb(149, 117, 220)");  // --law: the line is still running purple
   await page.waitForTimeout(2500);
-  assert.equal(await arrow(), "rgb(61, 214, 160)");  // --ok: signed into law
+  assert.equal(await arrow(), "rgb(61, 214, 160)");  // --ok: became law
 });
 
 await test("History and View companion are white; the companion's arrow wears its line's color", async () => {

@@ -98,6 +98,27 @@ class StageTests(unittest.TestCase):
         self.assertEqual(b["tips"]["second"], "Senate passed the bill with an amendment, 62-33, Nov 19, 2026.")
         self.assertNotIn("cleared", b["tips"])
         self.assertTrue(b["presented"])
+        self.assertIs(b["signed"], True)  # Congress.gov records "Signed by President."
+
+    def test_law_without_a_recorded_signature_claims_none(self):
+        actions = [{"actionDate": "2026-12-31", "text": "Became Public Law No: 119-200."},
+                   {"actionDate": "2026-12-18", "text": "Presented to President."}]
+        stage, events, tips, *_ = ub.analyze({"originChamber": "House", "introducedDate": "2025-01-03"}, actions, "House")
+        self.assertEqual(stage, "law")
+        self.assertIn("It became Public Law 119-200.", [e["text"] for e in events])
+        self.assertFalse([e for e in events if "signed" in e["text"]])
+        self.assertEqual(tips["law"], "It became Public Law 119-200, Dec 31, 2026.")
+
+    def test_a_card_claiming_a_signature_without_the_flag_is_built_again(self):
+        card = {"events": [{"text": "President signed the bill. It became Public Law 119-200."}]}
+        self.assertTrue(ub.miswritten(card))
+        self.assertFalse(ub.miswritten({**card, "signed": True}))
+
+    def test_a_companion_claiming_a_signature_without_the_flag_is_miswritten(self):
+        twin = ub.slim_twin({"id": "s9", "stage": "law", "status": "President signed the bill. It became Public Law 119-200."}, "identical")
+        self.assertTrue(ub.miswritten(twin))
+        signed = ub.slim_twin({"id": "s9", "stage": "law", "status": twin["status"], "signed": True}, "identical")
+        self.assertFalse(ub.miswritten(signed))
 
     def test_cleared_senate_bill_skipped_committee(self):
         b = build("s", 4631)
@@ -357,7 +378,8 @@ class PresentedWithoutSenateRecordTests(unittest.TestCase):
         self.assertEqual(tips["law"], "Presented to the President, Dec 18, 2026.")
 
     def test_a_signed_bill_keeps_its_signing_tip(self):
-        actions = [{"actionDate": "2026-12-19", "text": "Became Public Law No: 119-200."}] + self.ACTIONS
+        actions = [{"actionDate": "2026-12-19", "text": "Became Public Law No: 119-200."},
+                   {"actionDate": "2026-12-19", "text": "Signed by President."}] + self.ACTIONS
         tips = ub.analyze(self.BILL, actions, "House")[2]
         self.assertTrue(tips["law"].startswith("President signed the bill"))
 

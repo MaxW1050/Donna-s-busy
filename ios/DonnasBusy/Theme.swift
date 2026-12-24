@@ -21,7 +21,7 @@ enum Theme {
     static let dem = hex(0x2F8DFF)
     /// Purple: links, the progress line, the waiting station.
     static let law = hex(rawLaw)
-    /// Green: signed into law.
+    /// Green: became law.
     static let ok = hex(rawOk)
     /// Electric red: a final no.
     static let bad = hex(rawBad)

@@ -7,7 +7,7 @@
     { key: "committee",  name: "Committee",      desc: "A committee votes to send it to the full chamber." },
     { key: "first",      name: "First chamber",  desc: "The chamber where it started passes it, House or Senate." },
     { key: "second",     name: "Second chamber", desc: "The other chamber passes it. If it changes the text, the first chamber has to agree." },
-    { key: "law",        name: "President",      desc: "The President signs it into law." }
+    { key: "law",        name: "President",      desc: "The President signs it, or it becomes law without a signature." }
   ];
 
   /* Which party holds the majority in each chamber, and the presidency. "R" or "D".
@@ -113,7 +113,7 @@
       committee: "Reported by committee",
       first: "Passed the " + first,
       second: cleared ? "Cleared for the President" : "Passed the " + second,
-      law: "Signed into law"
+      law: "Became law"
     }[key];
   }
 
@@ -258,7 +258,7 @@
   function route(b) {
     const N = STAGES.length, step = stepOf(b), isGone = gone(b);
     const stopped = b.vetoed || b.rejected;  // vetoed, or voted down for good in a chamber
-    /* How it ended: green once signed into law (or the veto was overridden), red only when nothing can change any more
+    /* How it ended: green once it is law (a veto override included), red only when nothing can change any more
        (voted down, or a veto that stands). A veto Congress can still override is not final: the whole line and the ring are orange. */
     const dead = b.rejected || b.vetoFinal;
     const result = dead ? "bad" : b.stage === "law" ? "ok" : b.vetoed ? "veto" : "";  // a vetoed bill is never at "law"; an open veto is orange, since it can still be overridden
@@ -501,7 +501,7 @@
 
   /* The counts above the list: each bill is counted once, and tapping a count shows just those bills */
   const statusOf = (b) => b.rejected ? "rejected" : b.vetoed ? "vetoed" : b.cleared ? "cleared" : b.stage;
-  const LABELS = { law: "signed into law", cleared: "cleared for the President", vetoed: "vetoed by the President", rejected: "voted down",
+  const LABELS = { law: "became law", cleared: "cleared for the President", vetoed: "vetoed by the President", rejected: "voted down",
     second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };  // in the order shown
   let show = "";  // the status picked, "" for the whole page
 

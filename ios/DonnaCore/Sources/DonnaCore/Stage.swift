@@ -32,7 +32,7 @@ public enum Stage: Int, CaseIterable, Identifiable, Sendable {
         case .committee: "A committee votes to send it to the full chamber."
         case .first: "The chamber where it started passes it, House or Senate."
         case .second: "The other chamber passes it. If it changes the text, the first chamber has to agree."
-        case .law: "The President signs it into law."
+        case .law: "The President signs it, or it becomes law without a signature."
         }
     }
 
