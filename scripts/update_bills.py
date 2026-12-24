@@ -295,6 +295,11 @@ def undescribed(summary):
     return not summary or summary.startswith("Sponsored by ")
 
 
+def about_a_draft(summary):
+    """Written before the bill was introduced, about a draft that may differ from it."""
+    return summary.startswith("The following analysis is based on draft bill text")
+
+
 def with_sponsor(summary, who):
     """Brief description first, then who sponsored it. Skips bills that already say so."""
     summary = summary.strip()
@@ -627,6 +632,8 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         "congressUrl": f"https://www.congress.gov/bill/{congress}th-congress/{slug}/{number}",
         "events": events,
     }
+    if (old or {}).get("summaryTried"):
+        out["summaryTried"] = old["summaryTried"]  # still once a day for a bill that moves every run
     if cleared and stage == "second":
         out["cleared"] = True  # both chambers agree on identical text
     if presented:
@@ -851,16 +858,19 @@ def to_build(entries, old_by_id, lines, limit=None):
 
 
 def describe(bills, today):
-    """Ask again for the descriptions Congress.gov had not written yet: one request per such bill, once a day."""
+    """Ask again for the descriptions Congress.gov had not written yet, or wrote about an early draft: one request per
+    such bill, once a day. An early draft's stays until there is one about the bill."""
     asked = 0
     for bill in bills:
         ref = parse_ref(bill["id"])
-        if ref and asked < DESCRIBE_PER_RUN and undescribed(bill.get("summary")) and bill.get("summaryTried") != today:
+        summary = bill.get("summary", "")
+        wanted = undescribed(summary) or about_a_draft(summary)
+        if ref and asked < DESCRIBE_PER_RUN and wanted and bill.get("summaryTried") != today:
             asked += 1
             text = summary_from_api(bill.get("congress"), *ref)
-            if text:
-                sponsor = bill.get("summary", "")
-                bill["summary"] = f"{text} {sponsor}".strip()
+            if text and not about_a_draft(text):
+                _, mark, who = summary.partition("Sponsored by ")
+                bill["summary"] = f"{text} {mark}{who}".strip()
             bill["summaryTried"] = today
 
 
