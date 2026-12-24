@@ -4,6 +4,8 @@
 The list is one file, index.json, on the bill-index branch, which holds a single commit that each change replaces.
 Everything is downloaded once, when there is no list yet or a new Congress starts. After that a run asks Congress.gov
 only for bills updated since the last published list.
+When a new Congress starts, the finished list stays published on bill-index-119 (and so on), and keeps being updated
+until January 31, so a late signature or veto still reaches it.
 Nothing is published when the download fails or looks short. Standard library only.
 
     CONGRESS_API_KEY=... python3 scripts/update_index.py             # publish to origin
@@ -158,6 +160,52 @@ def publish(text, remote, branch=BRANCH, name=NAME):
     _git("push", "-q", "--force", remote, f"{commit}:refs/heads/{branch}")
 
 
+def older_branch(branch, congress):
+    """Where a finished Congress's file stays published."""
+    return f"{branch}-{congress}"
+
+
+def late_actions_due(older, day):
+    """Whether Congress `older` is still updated on `day`: through January 31 after it ends, while bills it sent to
+    the President can still be signed or vetoed."""
+    return day <= date(ub.congress_end(older).year, 1, 31)
+
+
+def read_lists(remote):
+    """The published lists, the sitting Congress's first and then the last one's when there is one; [] before any."""
+    current = read_published(remote)
+    if current is None:
+        return []
+    older = read_published(remote, older_branch(BRANCH, current["congress"] - 1))
+    return [current, older] if older else [current]
+
+
+def update(day, now, remote, fetch, pause=PAUSE):
+    """Bring the published lists up to date. Returns how many bills each published list holds."""
+    congress = ub.current_congress(day)
+    listed = read_published(remote)
+    done = []
+
+    def put(index, branch):
+        publish(render(index), remote, branch)
+        done.append(len(index["bills"]))
+
+    index = build(listed, congress, now, fetch, pause=pause)
+    if index is not None:
+        if listed and listed["congress"] < congress:
+            put(listed, older_branch(BRANCH, listed["congress"]))  # saved before it is replaced
+        put(index, BRANCH)
+    older = congress - 1
+    if late_actions_due(older, day):
+        # until the new Congress has a bill, the old list is still the one in place
+        branch = BRANCH if index is None and listed and listed["congress"] == older else older_branch(BRANCH, older)
+        previous = listed if branch == BRANCH else read_published(remote, branch)
+        late = previous and build(previous, older, now, fetch, pause=pause)
+        if late:
+            put(late, branch)
+    return done
+
+
 def main(argv):
     if not os.environ.get("CONGRESS_API_KEY", "").strip():
         print("CONGRESS_API_KEY is not set. Get a free key at https://api.congress.gov/sign-up/", file=sys.stderr)
@@ -166,21 +214,20 @@ def main(argv):
     try:
         if out:
             previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
+            index = build(previous, ub.current_congress(date.today()), datetime.now(timezone.utc), ub.fetch)
+            done = [] if index is None else [len(index["bills"])]
+            if index is not None:
+                out.write_text(render(index), encoding="utf-8")
         else:
-            previous = read_published("origin")
-        index = build(previous, ub.current_congress(date.today()), datetime.now(timezone.utc), ub.fetch)
-        if index is None:
-            print("No changes.")
-            return 0
-        if out:
-            out.write_text(render(index), encoding="utf-8")
-        else:
-            publish(render(index), "origin")
+            done = update(date.today(), datetime.now(timezone.utc), "origin", ub.fetch)
     except Exception as err:  # the published list stays as it was
         detail = err.stderr.strip() if isinstance(err, subprocess.CalledProcessError) else err
         print(f"::error::The bill list was not updated ({type(err).__name__}: {detail})", file=sys.stderr)
         return 1
-    print(f"{'Wrote' if out else 'Published'} {len(index['bills'])} bills.")
+    if not done:
+        print("No changes.")
+    for count in done:
+        print(f"{'Wrote' if out else 'Published'} {count} bills.")
     return 0
 
 

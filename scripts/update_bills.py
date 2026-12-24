@@ -63,16 +63,20 @@ TYPES = {
 }
 
 OFFLINE_DIR = None
+FIRST_CONGRESS = 119  # the first one tracked: its ids carry no number, so links shared during it keep working
 
 
 def entry_id(entry):
-    """The id a bill goes by: type and number ("hr2347")."""
-    return f"{entry['type'].lower()}{entry['number']}"
+    """The id a bill goes by: type and number ("hr2347"). Numbers start over each Congress, so a Congress after the
+    first one tracked puts its number in front ("120-hr1"). An entry without "congress" reads as the first one."""
+    congress = entry.get("congress") or FIRST_CONGRESS
+    prefix = "" if congress == FIRST_CONGRESS else f"{congress}-"
+    return f"{prefix}{entry['type'].lower()}{entry['number']}"
 
 
 def parse_ref(text):
-    """("hr", 5578) from "hr5578", or None when it does not read that way."""
-    m = re.fullmatch(r"([a-z]+)(\d+)", str(text))
+    """("hr", 5578) from "hr5578" or "120-hr5578", or None when it does not read that way."""
+    m = re.fullmatch(r"(?:\d+-)?([a-z]+)(\d+)", str(text))
     return (m[1], int(m[2])) if m else None
 
 
@@ -199,7 +203,7 @@ def find_twin(entry, cache, today, budget, title=None):
     for r in others:
         if twins.normalize_title(r["title"]) != title:
             continue
-        key = "|".join(sorted([f"{btype}{number}", f"{r['type']}{r['number']}"]))
+        key = "|".join(sorted([entry_id(entry), entry_id(r)]))
         seen = cache["pairs"].get(key)
         if seen is None or (seen["sim"] < twins.THRESHOLD and seen.get("day") != today):
             if budget[0] <= 0:
@@ -712,11 +716,12 @@ def attach_twins(watch, bills, cache, old_by_id, today, stale=()):
         try:
             ref = known_ref(old) or find_twin(entry, cache, today, budget, bill["title"])
             if ref:
-                tid = f"{ref['type']}{ref['number']}"
+                other = {"congress": entry["congress"], "type": ref["type"], "number": ref["number"]}
+                tid = entry_id(other)
                 if old and old["id"] == tid and is_settled(old) and not miswritten(old):
                     bill["twin"] = old
                 else:
-                    twin = (None if tid in stale else by_id.get(tid)) or build_bill({"congress": entry["congress"], "type": ref["type"], "number": ref["number"]}, None, False)
+                    twin = (None if tid in stale else by_id.get(tid)) or build_bill(other, None, False)
                     bill["twin"] = slim_twin(twin, ref["how"])
             if is_settled(bill):
                 cache["done"].append(bid)
@@ -734,8 +739,8 @@ def attach_twins(watch, bills, cache, old_by_id, today, stale=()):
 
 def prune_cache(cache, watch, bills):
     """Forget scores for pairs where no tracked bill is still in play, and frozen ids of bills no longer built."""
-    ids = {entry_id(e): f"{e['type'].lower()}{e['number']}" for e in watch}  # bill id -> the name pair keys use
-    live = {ids[b["id"]] for b in bills if b["id"] in ids and not is_settled(b)}
+    ids = {entry_id(e) for e in watch}
+    live = {b["id"] for b in bills if b["id"] in ids and not is_settled(b)}
     cache["pairs"] = {k: v for k, v in cache["pairs"].items() if live & set(k.split("|"))}
     cache["done"] = sorted(set(cache["done"]) & set(ids))
 
@@ -755,19 +760,21 @@ def save_twins(cache):
 
 # ------------------------------------------------------------- which bills
 def list_rows(listed):
-    """The rows of the list of every bill, by field name."""
-    return [dict(zip(listed["fields"], r)) for r in listed["bills"]]
+    """The rows of the list of every bill, by field name, each with the list's Congress."""
+    return [{"congress": listed["congress"], **dict(zip(listed["fields"], r))} for r in listed["bills"]]
 
 
-def home_entries(listed, counts):
-    """The bills to build, from `listed` (the list of every bill): the HOME_COUNT that moved past introduction most
+def home_entries(listed, counts, older=None):
+    """The bills to build, from `listed` (the list of every bill) and `older` (the last Congress's, once there is one),
+    taken together: the HOME_COUNT that moved past introduction most
     recently, topped up with the newest introductions while fewer have moved (early in a Congress), plus up to HOME_BUZZ
     others that are in the news. `counts` is {id: headlines this week}."""
-    rows = sorted(list_rows(listed), key=lambda r: r["actionDate"], reverse=True)  # stable: a day's bills keep the list's order
+    rows = list_rows(listed) + (list_rows(older) if older else [])
+    rows.sort(key=lambda r: r["actionDate"], reverse=True)  # stable: a day's bills keep the list's order
     rows.sort(key=lambda r: r["stage"] == STAGES[0])  # bills that moved first
     home, rest = rows[:HOME_COUNT], rows[HOME_COUNT:]
     news = sorted((r for r in rest if counts.get(entry_id(r))), key=lambda r: counts[entry_id(r)], reverse=True)
-    return entries_for(news[:HOME_BUZZ] + home, listed["congress"])  # those in the news first, so they are built first
+    return entries_for(news[:HOME_BUZZ] + home)  # those in the news first, so they are built first
 
 
 def buzz_counts():
@@ -775,9 +782,9 @@ def buzz_counts():
     return (read_js(ROOT / "data" / "buzz.js", "window.BUZZ = ") or {}).get("counts", {})
 
 
-def entries_for(rows, congress):
+def entries_for(rows):
     """What to build for rows of the list."""
-    return [{"congress": congress, "type": r["type"], "number": r["number"]} for r in rows]
+    return [{"congress": r["congress"], "type": r["type"], "number": r["number"]} for r in rows]
 
 
 def list_lines(listed):
@@ -879,16 +886,11 @@ def refresh(entries, previous, lines, cache, limit=None):
     """The bills for `entries`, in their order, or None when building them failed across the board. `previous` is the
     last run's bills and `lines` what the list says now (None without a list: everything is built). `cache` is the
     companion cache, updated in place."""
-    # ids repeat every Congress: an earlier Congress's "hr1", and what the cache says about it, is another bill
-    congresses = {e["congress"] for e in entries}
-    same = [b for b in previous if b.get("congress") is None or b["congress"] in congresses]
-    if previous and not same:
-        cache["pairs"], cache["done"] = {}, []
-    old_by_id = {b["id"]: b for b in same}
+    old_by_id = {b["id"]: b for b in previous}
 
     def load(entry):
-        name = f"{entry['type']}{entry['number']}"
-        old = old_by_id.get(entry_id(entry))
+        name = entry_id(entry)
+        old = old_by_id.get(name)
         try:
             bill = build_bill(entry, old)
             print(f"ok     {name}: {bill['stage']}")
@@ -952,22 +954,22 @@ def run(argv):
         return 1
 
     previous = load_previous()
-    listed = None
+    listed = older = None
     if OFFLINE_DIR:  # the saved responses cover the bills already on the page
         entries = followed()
     else:
         import update_index  # here, since it imports this module
         try:
-            listed = update_index.read_published("origin")
+            listed, older = (update_index.read_lists("origin") + [None, None])[:2]
         except (subprocess.CalledProcessError, ValueError) as err:  # keep the page as it is
             print(f"::error::Could not read the list of bills ({type(err).__name__})", file=sys.stderr)
             return 1
-        entries = home_entries(listed, buzz_counts()) if listed else []
+        entries = home_entries(listed, buzz_counts(), older) if listed else []
         if not entries:  # no list yet, or the first days of a Congress
             print("No bills in the list yet; the page is left as it is.")
             return 0
     cache = load_twins()
-    lines = list_lines(listed) if listed else None
+    lines = {**(list_lines(older) if older else {}), **list_lines(listed)} if listed else None
     bills = refresh(entries, previous.get("bills", []), lines, cache)
     if bills is None:
         print("Every bill failed to update, so nothing was written.", file=sys.stderr)

@@ -24,7 +24,7 @@ struct LineTrackView: View {
                         // The desk popup holds two facts, one to a line, so it is wider, as on the site.
                         let twoFacts = bubble.lines.joined().contains { $0.text.contains("\n") }
                         BubbleLayout(anchorFraction: fraction, maxWidth: twoFacts ? 240 : 180) {
-                            StationTip(lines: bubble.lines)
+                            StationTip(lines: bubble.lines, muted: bubble.muted)
                             BubblePointer()
                                 .fill(Theme.tipBackground)
                                 .overlay {

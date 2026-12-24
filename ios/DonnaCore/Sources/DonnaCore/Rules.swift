@@ -111,8 +111,32 @@ public struct Rules: Sendable {
         return bill
     }
 
+    /// Numbers start over each Congress; an entry without one is of the first Congress tracked.
+    private static let firstCongress = 119
+
+    private static func congress(of bill: Bill) -> Int {
+        bill.congress ?? firstCongress
+    }
+
+    private static func ordinal(_ n: Int) -> String {
+        let suffix = n % 100 > 10 && n % 100 < 14 ? "th" : [1: "st", 2: "nd", 3: "rd"][n % 10] ?? "th"
+        return "\(n)\(suffix)"
+    }
+
+    /// Whether bills of more than one Congress are shown, so each card has to name its own.
+    private let manyCongresses: Bool
+
     public init(snapshot original: Snapshot, now: Date, control: Control = .current) {
         var snapshot = original
+        // A companion is always of the same Congress as its bill.
+        snapshot.tracker.bills = snapshot.tracker.bills.map { bill in
+            var bill = bill
+            if var twin = bill.twin {
+                twin.congress = Rules.congress(of: bill)
+                bill.twin = twin
+            }
+            return bill
+        }
         if let results = snapshot.live?.results, !results.isEmpty {
             snapshot.tracker.bills = snapshot.tracker.bills.map { Rules.applying(results, to: $0) }
         }
@@ -120,6 +144,7 @@ public struct Rules: Sendable {
         self.now = now
         self.control = control
         let bills = snapshot.tracker.bills
+        manyCongresses = Set(bills.map(Rules.congress(of:))).count > 1
 
         var map: [String: Bill] = [:]
         for bill in bills { map[bill.id] = bill }
@@ -189,10 +214,37 @@ public struct Rules: Sendable {
             && bill.stage != "law" && bill.presented != true && bill.rejected != true && bill.vetoed != true
     }
 
-    /// The dashed stop's tooltip; `tipView` shortens it like any other (this year's date loses its year).
+    /// A Congress ends at noon Eastern on January 3 of the year its successor begins.
+    private func hasEnded(_ bill: Bill) -> Bool {
+        let end = DateComponents(year: 1789 + 2 * Rules.congress(of: bill), month: 1, day: 3, hour: 12)
+        return Rules.easternCalendar.date(from: end).map { now >= $0 } ?? false
+    }
+
+    /// A simple resolution is finished once its own chamber agrees to it: there is nothing further for it to become.
+    private func isAgreedResolution(_ bill: Bill) -> Bool {
+        (bill.number.hasPrefix("H.Res.") || bill.number.hasPrefix("S.Res."))
+            && bill.stage != "introduced" && bill.stage != "committee"
+    }
+
+    /// Its Congress ended with the bill still in Congress. One that is cleared for or on the President's desk can still
+    /// be signed, and one voted down or vetoed already says how it ended. Grey, like a superseded bill.
+    public func isExpired(_ bill: Bill) -> Bool {
+        hasEnded(bill) && bill.stage != "law" && bill.cleared != true && bill.presented != true
+            && bill.rejected != true && bill.vetoed != true && !isAgreedResolution(bill) && !isSuperseded(bill)
+    }
+
+    private func expiredText(_ bill: Bill) -> String {
+        "Expired when the \(Rules.ordinal(Rules.congress(of: bill))) Congress ended"
+    }
+
+    /// "119th Congress" once bills of two Congresses are shown together, otherwise nil.
+    public func congressLabel(_ bill: Bill) -> String? {
+        manyCongresses ? "\(Rules.ordinal(Rules.congress(of: bill))) Congress" : nil
+    }
+
     /// Still in play: not signed, not voted down, not vetoed, and not grey.
     private func isActive(_ bill: Bill) -> Bool {
-        bill.stage != "law" && bill.rejected != true && bill.vetoed != true && !isSuperseded(bill)
+        bill.stage != "law" && bill.rejected != true && bill.vetoed != true && !isSuperseded(bill) && !isExpired(bill)
     }
 
     /// Whether a partner's line is joined to its bill's President station by a rising line: only while both bills are
@@ -211,7 +263,7 @@ public struct Rules: Sendable {
 
     /// True once the companion has reached the President: signed, or waiting there and no longer being prepared.
     public func twinReachedPresident(_ twin: Bill) -> Bool {
-        twin.stage == "law" || (twin.stage == "second" && !preparing(twin) && twin.vetoed != true && twin.rejected != true)
+        twin.stage == "law" || (twin.stage == "second" && !preparing(twin) && twin.vetoed != true && twin.rejected != true && !isExpired(twin))
     }
 
     public static func originLabel(_ bill: Bill) -> String {
@@ -375,6 +427,7 @@ public struct Rules: Sendable {
     private func tipText(_ bill: Bill, _ i: Int) -> String {
         guard let stage = Stage(rawValue: i) else { return "" }
         if isSuperseded(bill), i == stepOf(bill) { return supersededText(bill) }  // the dashed stop says why the line ends
+        if i == stepOf(bill), isExpired(bill) { return expiredText(bill) }
         if let own = bill.tips[stage.key], !own.isEmpty { return own }
         if i >= stepOf(bill) { return "" }
         // A chamber that has voted but is not in the bill's history yet takes its note from the floor feed.
@@ -489,15 +542,16 @@ public struct Rules: Sendable {
     public func meter(_ bill: Bill, withPopup: Bool, isCompanion: Bool = false) -> MeterModel {
         let count = Stage.allCases.count
         let step = stepOf(bill)
-        let gone = isSuperseded(bill)
+        let expired = isExpired(bill)
+        let gone = expired || isSuperseded(bill)  // drawn grey
         let joins = isCompanion && joinsPartner(bill)
         let stopped = bill.vetoed == true || bill.rejected == true
-        let dead = bill.rejected == true || bill.vetoFinal == true
+        let dead = bill.rejected == true || bill.vetoFinal == true || (bill.vetoed == true && hasEnded(bill))
         let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : bill.vetoed == true ? .veto : .none
         let stageName = (bill.vetoed == true ? (bill.pocketVetoed == true ? "Pocket vetoed" : "Vetoed") + " by the President"
             : bill.rejected == true ? "Rejected"
-            : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true)) + (gone ? ", superseded" : "")
-        let waiting = step < count && !stopped && !gone
+            : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true)) + (expired ? ", expired" : gone ? ", superseded" : "")
+        let waiting = step < count && !stopped && !gone && !(hasEnded(bill) && isAgreedResolution(bill))
         let reach = gone ? step - 1 : preparing(bill) && waiting ? step - 1 : waiting || stopped ? step : step - 1
         let duration = (max(0.2, 0.125 * Double(reach)) * 100).rounded() / 100
 
@@ -530,7 +584,9 @@ public struct Rules: Sendable {
         }
 
         var popup: Popup?
-        if withPopup, waiting, !(joins && step >= count - 1) {
+        if withPopup, expired {
+            popup = Popup(station: step, runs: popRuns(expiredText(bill)))  // over the dashed stop
+        } else if withPopup, waiting, !(joins && step >= count - 1) {
             let text = popText(bill, step)
             if !text.isEmpty { popup = Popup(station: step, runs: popRuns(text)) }
         }
@@ -614,15 +670,15 @@ public struct Rules: Sendable {
         let bills = snapshot.tracker.bills
         var counts: [String: Int] = [:]
         for bill in bills {
-            let key = bill.rejected == true ? "rejected" : bill.vetoed == true ? "vetoed" : bill.cleared == true ? "cleared" : bill.stage
+            let key = bill.rejected == true ? "rejected" : bill.vetoed == true ? "vetoed" : isExpired(bill) ? "expired" : bill.cleared == true ? "cleared" : bill.stage
             counts[key, default: 0] += 1
         }
         let labels = [
-            "rejected": "voted down", "vetoed": "vetoed by the President", "law": "became law",
+            "rejected": "voted down", "vetoed": "vetoed by the President", "law": "became law", "expired": "expired",
             "cleared": "cleared for the President", "second": "passed both chambers", "first": "passed one chamber",
             "committee": "reported by committee", "introduced": "introduced",
         ]
-        let order = ["law", "cleared", "vetoed", "rejected", "second", "first", "committee", "introduced"]
+        let order = ["law", "cleared", "vetoed", "rejected", "expired", "second", "first", "committee", "introduced"]
         let parts = order.compactMap { key in
             counts[key].map { TallyPart(key: key, count: $0, label: labels[key] ?? key) }
         }

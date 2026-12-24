@@ -33,7 +33,7 @@ const CARD = {
   twin: { id: "hr9996", number: "H.R. 9996", origin: "house", title: "Twin", stage: "committee", updated: "2026-11-02", tips: {}, congressUrl: "https://www.congress.gov/y", how: "text" },
 };
 const CARDS = { congress: 119, bills: [CARD] };
-async function open({ index = INDEX, url = "", bills = BILLS, buzz = null, cards = null, asked = [], hold = null } = {}) {
+async function open({ index = INDEX, url = "", bills = BILLS, buzz = null, cards = null, older = null, olderCards = null, asked = [], hold = null, now = null } = {}) {
   const site = mkdtempSync(join(tmpdir(), "search-"));
   for (const part of ["index.html", "css", "js"]) cpSync(join(ROOT, part), join(site, part), { recursive: true });
   mkdirSync(join(site, "data"));
@@ -43,13 +43,15 @@ async function open({ index = INDEX, url = "", bills = BILLS, buzz = null, cards
   contexts.push(context);
   await context.route(/^https:/, async (route) => {
     const url = route.request().url(), headers = { "access-control-allow-origin": "*" };
-    const data = url.includes("bill-index") ? index : url.includes("bill-cards") ? cards : undefined;
+    const data = url.includes("bill-index-119") ? older : url.includes("bill-cards-119") ? olderCards
+      : url.includes("bill-index") ? index : url.includes("bill-cards") ? cards : undefined;
     if (data === undefined) return route.abort();
     asked.push(url.includes("bill-cards") ? "cards" : "index");
     if (url.includes("bill-cards")) await hold;
     return data ? route.fulfill({ json: data, headers }) : route.fulfill({ status: 404, headers });
   });
   const page = await context.newPage();
+  if (now) await page.clock.setFixedTime(new Date(now));
   await page.goto("file://" + join(site, "index.html") + url);
   await page.waitForSelector("#tally .total");  // drawn; a search link may match no bill of the page's own
   return page;
@@ -402,6 +404,117 @@ await test("History and View companion are white; the companion's arrow wears it
   Object.assign(own, { stage: "law" });
   const page = await open({ bills });
   assert.equal(await page.$eval(`[id="${own.id}"] .twintoggle`, (b) => getComputedStyle(b, "::before").color), "rgb(125, 128, 135)");  // --gone
+});
+
+/* After January 3, 2027: the 119th Congress stays up beside the 120th */
+const NEXT = "2027-02-10T12:00:00Z";
+const own = (id, stage, extra = {}) => ({
+  id, congress: id.startsWith("120-") ? 120 : 119, number: (id.includes("hres") ? "H.Res. " : id.includes("hr") ? "H.R. " : "S. ") + id.match(/\d+$/)[0],
+  origin: id.includes("h") ? "house" : "senate", title: "Own bill " + id, summary: "", stage, updated: "2026-12-01", tips: {}, events: [],
+  congressUrl: "https://www.congress.gov/x", ...extra,
+});
+const BOTH = { generatedAt: "2027-02-10T00:00:00Z", bills: [
+  own("120-hr1", "committee", { updated: "2027-02-01" }), own("120-s4631", "introduced", { updated: "2027-01-05" }),
+  own("hr1", "committee"), own("s4631", "first"), own("s2", "law"), own("hr3", "second", { cleared: true, presented: true, tips: { law: "Presented to the President, Dec 22, 2026." } }),
+  own("hr4", "second", { cleared: true }), own("hr5", "first", { vetoed: true }), own("hr6", "committee", { rejected: true }),
+  own("hres7", "first"), own("hres8", "committee"),
+] };
+const listOf = (congress, rows) => ({ ...INDEX, congress, bills: rows });
+const both = (extra = {}) => open({
+  now: NEXT, bills: BOTH,
+  index: listOf(120, [["hr", 2, "Lighthouse Next Act", "2027-01-05", "Referred.", "introduced"]]),
+  older: listOf(119, [["hr", 1, "Lighthouse Last Act", "2026-03-02", "Referred.", "introduced"],
+                      ["hr", 9996, "Lighthouse Desk Act", "2026-12-30", "Presented to President.", "second"]]),
+  ...extra,
+});
+const look = (page, id) => page.$eval(`[id="${id}"] .main > .meter`, (m) => ({
+  gone: m.classList.contains("gone"), bad: m.classList.contains("bad"), waiting: !!m.querySelector(".node.wait"),
+  pop: m.querySelector(".pop")?.textContent.replace(/\s/g, " ") || "", name: m.querySelector(".track").getAttribute("aria-valuetext"),
+}));
+const EXPIRED = "Expired when the 119th Congress ended";
+
+await test("a 119th bill that never became law turns grey and says it expired", async () => {
+  const page = await both();
+  for (const id of ["hr1", "s4631", "hres8"]) {
+    const got = await look(page, id);
+    assert.deepEqual([got.gone, got.waiting, got.pop], [true, false, EXPIRED], id);
+    assert.match(got.name, /, expired$/, id);
+  }
+  await page.hover('[id="hr1"] .main .hit[data-i="2"]');
+  assert.match(await page.innerText("#tip"), new RegExp(EXPIRED));
+});
+
+await test("law, the President's desk, a veto, a vote down and an agreed resolution are not called expired", async () => {
+  const page = await both();
+  for (const id of ["s2", "hr3", "hr4", "hr5", "hr6", "hres7", "120-hr1", "120-s4631"]) {
+    const got = await look(page, id);
+    assert.equal(got.gone, false, id);
+    assert.notEqual(got.pop, EXPIRED, id);
+  }
+  assert.equal((await look(page, "hr5")).bad, true);  // the veto can no longer be overridden
+  assert.equal((await look(page, "hres7")).waiting, false);
+  assert.equal((await look(page, "hr3")).waiting, true);
+});
+
+await test("before the Congress ends nothing has expired, and no Congress is named", async () => {
+  const page = await open();
+  assert.equal(await page.$("#list .congress"), null);
+  assert.doesNotMatch(await page.innerText("main"), /expired/i);
+});
+
+await test("expired bills have their own count", async () => {
+  const page = await both();
+  assert.equal(await page.textContent('#tally [data-show="expired"]'), "3 expired");
+  await page.click('#tally [data-show="expired"]');
+  assert.deepEqual(await shownIds(page), ["hr1", "hres8", "s4631"]);
+});
+
+await test("a search for a number finds it in both Congresses, each labeled", async () => {
+  const page = await both();
+  await page.fill("#q", "hr 1");
+  await page.waitForFunction(() => document.querySelectorAll("#list li.card").length === 2);
+  const rows = await page.$$eval("#list li.card", (c) => c.map((x) => [x.id, x.querySelector(".congress").textContent, x.querySelector("a.origin").getAttribute("href")]));
+  assert.deepEqual(rows.map((r) => r.slice(0, 2)).sort(), [["120-hr1", "120th Congress"], ["hr1", "119th Congress"]]);
+});
+
+await test("the last Congress's list and cards are searched too, shaped for their Congress", async () => {
+  const card = { ...CARD, id: "hr9996", number: "H.R. 9996", origin: "house", title: "Lighthouse Desk Act", stage: "second", cleared: true, presented: true,
+    status: "Presented to the President.", updated: "2026-12-30", listed: [{}, ["2026-12-30", "Presented to President."], null], twin: undefined };
+  const page = await both({ cards: { congress: 120, bills: [] }, olderCards: { congress: 119, bills: [card] } });
+  await page.fill("#q", "lighthouse");
+  await page.waitForSelector("#hr9996 .sum");
+  assert.equal((await look(page, "hr9996")).gone, false);
+  assert.equal(await page.getAttribute("#hr9996 a.origin", "href"), "https://www.congress.gov/x");
+});
+
+await test("a bill on the President's desk that has no card yet is not expired", async () => {
+  const page = await both();
+  await page.fill("#q", "lighthouse desk");
+  await page.waitForSelector("#hr9996");
+  assert.equal((await look(page, "hr9996")).gone, false);
+});
+
+await test("when the last Congress's list cannot be loaded, the search says so", async () => {
+  const page = await both({ older: null });
+  await page.fill("#q", "lighthouse");
+  await page.waitForFunction(() => /could not load the 119th/i.test(document.getElementById("list").innerText));
+  assert.ok(await page.$('[id="120-hr2"]'));
+});
+
+await test("a shared link still opens the 119th bill", async () => {
+  const page = await both({ url: "#s4631" });
+  await page.waitForFunction(() => {
+    const top = document.getElementById("s4631").getBoundingClientRect().top;
+    return top > -20 && top < 200;
+  });
+});
+
+await test("an expired companion says so too", async () => {
+  const bills = structuredClone(BOTH);
+  bills.bills.find((b) => b.id === "hr1").twin = { id: "s9", number: "S. 9", origin: "senate", title: "Twin", stage: "committee", updated: "2026-11-02", tips: {}, congressUrl: "https://www.congress.gov/y", how: "text" };
+  const page = await both({ bills });
+  await page.click('[id="hr1"] .twintoggle');
+  assert.equal((await page.textContent('[id="hr1"] .twin .pop')).replace(/\s/g, " "), EXPIRED);
 });
 
 await browser.close();

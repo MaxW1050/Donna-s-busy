@@ -45,7 +45,7 @@ class PublishTests(unittest.TestCase):
         self.branches = {"bill-index": b'{"list":1}', "bill-cards": b'{"cards":1}'}
 
     def files(self):
-        return pd.collect(self.root, lambda branch, name: self.branches[branch])
+        return pd.collect(self.root, lambda branch, name: self.branches[branch], lambda branch: branch in self.branches)
 
     def test_the_set_is_the_page_files_plus_the_two_branch_files(self):
         self.assertEqual(sorted(self.files()), sorted("/data/" + n for n in pd.DATA_FILES + ("index.json", "cards.json", "stamps.json")))
