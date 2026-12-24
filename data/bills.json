@@ -1,12 +1,12 @@
 {
- "generatedAt": "2026-12-24T16:39:58Z",
+ "generatedAt": "2026-12-24T17:00:49Z",
  "source": "Congress.gov API",
  "counts": [
   {
    "congress": 119,
-   "law": 164,
+   "law": 166,
    "desk": 196,
-   "vetoed": 0
+   "vetoed": 2
   }
  ],
  "bills": [
