@@ -42,6 +42,12 @@
    "suggested": [],
    "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran."
   },
+  "hconres68": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To direct the removal of United States Armed Forces from Venezuela that have not been authorized by Congress."
+  },
   "hconres72": {
    "names": [],
    "stage": "second",
@@ -764,7 +770,6 @@
   },
   "hr1458": {
    "names": [
-    "vets act",
     "vets opportunity act"
    ],
    "stage": "first",
@@ -934,6 +939,16 @@
    ],
    "title": "Civil Investigative Demand Reform Act of 2026"
   },
+  "hr1663": {
+   "names": [
+    "vsafe act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "vsafe act"
+   ],
+   "title": "VSAFE Act of 2025"
+  },
   "hr1669": {
    "names": [
     "soar act"
@@ -1004,6 +1019,18 @@
    "suggested": [],
    "title": "Billion Dollar Boondoggle Act"
   },
+  "hr1723": {
+   "names": [
+    "tribal labor act",
+    "tribal labor sovereignty act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "tribal labor act",
+    "tribal labor sovereignty act"
+   ],
+   "title": "Tribal Labor Sovereignty Act of 2025"
+  },
   "hr1729": {
    "names": [
     "bolts ditch act"
@@ -1065,6 +1092,18 @@
     "endangered species act"
    ],
    "title": "To amend the Endangered Species Act of 1973 to provide that artificially propagated animals shall be treated the same under that Act as naturally propagated animals, and for other purposes."
+  },
+  "hr1823": {
+   "names": [
+    "va budget bill",
+    "va budget shortfall bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "va budget bill",
+    "va budget shortfall bill"
+   ],
+   "title": "VA Budget Shortfall Accountability Act"
   },
   "hr1829": {
    "names": [],
@@ -1319,6 +1358,16 @@
    "stage": "law",
    "suggested": [],
    "title": "National Emergency Medical Services Memorial Extension Act"
+  },
+  "hr224": {
+   "names": [
+    "disabled veterans housing act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "disabled veterans housing act"
+   ],
+   "title": "Disabled Veterans Housing Support Act"
   },
   "hr2247": {
    "names": [
@@ -1846,6 +1895,16 @@
    "suggested": [],
    "title": "Modernizing Government Technology Reform Act"
   },
+  "hr2988": {
+   "names": [
+    "retirement savings act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "retirement savings act"
+   ],
+   "title": "Protecting Prudent Investment of Retirement Savings Act"
+  },
   "hr301": {
    "names": [],
    "stage": "committee",
@@ -2183,6 +2242,18 @@
    "stage": "first",
    "suggested": [],
    "title": "Direct Seller and Real Estate Agent Harmonization Act"
+  },
+  "hr3496": {
+   "names": [
+    "northern mariana islands bill",
+    "northern mariana islands small bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "northern mariana islands bill",
+    "northern mariana islands small bill"
+   ],
+   "title": "Northern Mariana Islands Small Business Access Act"
   },
   "hr3497": {
    "names": [
@@ -2529,6 +2600,12 @@
    ],
    "title": "Clean Air and Building Infrastructure Improvement Act"
   },
+  "hr4218": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "CLEAR Act"
+  },
   "hr4219": {
    "names": [
     "invasive species act"
@@ -2560,6 +2637,12 @@
     "big brother overreach act"
    ],
    "title": "Repealing Big Brother Overreach Act"
+  },
+  "hr4255": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Enhancing Safety for Animals Act of 2025"
   },
   "hr428": {
    "names": [],
@@ -2621,6 +2704,18 @@
    ],
    "title": "Enhancing Detection of Human Trafficking Act"
   },
+  "hr4323": {
+   "names": [
+    "trafficking victims relief act",
+    "trafficking relief act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "trafficking victims relief act",
+    "trafficking relief act"
+   ],
+   "title": "Trafficking Survivors Relief Act"
+  },
   "hr4332": {
    "names": [],
    "stage": "committee",
@@ -2634,6 +2729,12 @@
     "tick act"
    ],
    "title": "To reauthorize the Kay Hagan Tick Act, and for other purposes."
+  },
+  "hr4368": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Caribbean Basin Security Initiative Authorization Act"
   },
   "hr4382": {
    "names": [
@@ -2677,6 +2778,16 @@
     "smart act"
    ],
    "title": "SMART Act of 2025"
+  },
+  "hr4446": {
+   "names": [
+    "vets act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "vets act"
+   ],
+   "title": "FAST VETS Act"
   },
   "hr4449": {
    "names": [],
@@ -2748,6 +2859,12 @@
    "suggested": [],
    "title": "To make technical amendments to title 49, United States Code, as necessary to improve the Code."
   },
+  "hr4532": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "American Cooperation with Our Neighbors Act"
+  },
   "hr4544": {
    "names": [
     "banking act"
@@ -2763,6 +2880,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To make technical amendments to update statutory references to certain provisions which were formerly classified to chapters 14 and 19 of title 25, United States Code, and to correct related technical errors."
+  },
+  "hr4593": {
+   "names": [
+    "showerhead bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "showerhead bill"
+   ],
+   "title": "SHOWER Act"
   },
   "hr4598": {
    "names": [],
@@ -3318,6 +3445,12 @@
    ],
    "title": "Enhancing Geothermal Production on Federal Lands Act"
   },
+  "hr5577": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "NFIP Extension Act of 2026"
+  },
   "hr5578": {
    "names": [],
    "stage": "first",
@@ -3487,6 +3620,20 @@
    "suggested": [],
    "title": "EQUALS Act of 2025"
   },
+  "hr5763": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "small business act"
+   ],
+   "title": "Main Street Parity Act"
+  },
+  "hr5764": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "AI for Main Street Act"
+  },
   "hr5773": {
    "names": [],
    "stage": "second",
@@ -3502,6 +3649,22 @@
     "credit reporting act"
    ],
    "title": "FCRA Liability Harmonization Act"
+  },
+  "hr5784": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "AI\u2013WISE Act"
+  },
+  "hr5788": {
+   "names": [
+    "504 loan program act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "504 loan program act"
+   ],
+   "title": "504 Program Risk Oversight Act"
   },
   "hr5831": {
    "names": [],
@@ -3798,6 +3961,18 @@
    ],
    "title": "Aviation Supply Chain Safety and Security Digitization Act of 2025"
   },
+  "hr6275": {
+   "names": [
+    "china ai bill",
+    "china ai power bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "china ai bill",
+    "china ai power bill"
+   ],
+   "title": "China AI Power Report Act"
+  },
   "hr6297": {
    "names": [
     "antisemitism bill"
@@ -3880,6 +4055,18 @@
    ],
    "title": "Stop Illegal Fishing Act"
   },
+  "hr6359": {
+   "names": [
+    "pregnant students act",
+    "pregnant students rights act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "pregnant students act",
+    "pregnant students rights act"
+   ],
+   "title": "Pregnant Students\u2019 Rights Act"
+  },
   "hr6365": {
    "names": [
     "wintergreen bill"
@@ -3949,6 +4136,12 @@
     "fences act"
    ],
    "title": "FENCES Act"
+  },
+  "hr6411": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Preshevo Valley Discrimination Assessment Act"
   },
   "hr6422": {
    "names": [],
@@ -4071,6 +4264,16 @@
    ],
    "title": "Taxpayer Notification and Privacy Act"
   },
+  "hr6498": {
+   "names": [
+    "financial aid bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "financial aid bill"
+   ],
+   "title": "Student Financial Clarity Act of 2025"
+  },
   "hr6500": {
    "names": [
     "continuing appropriations act"
@@ -4080,6 +4283,16 @@
     "continuing appropriations act"
    ],
    "title": "Continuing Appropriations and Extensions Act, 2027"
+  },
+  "hr6502": {
+   "names": [
+    "financial aid bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "financial aid bill"
+   ],
+   "title": "College Financial Aid Clarity Act of 2025"
   },
   "hr6506": {
    "names": [
@@ -4209,6 +4422,18 @@
    "suggested": [],
    "title": "To amend title 38, United States Code, to establish qualifications for the appointment of a person as a marriage and family therapist, qualified to provide clinical supervision, in the Veterans Health Administration."
   },
+  "hr659": {
+   "names": [
+    "veterans law judge bill",
+    "veterans law judge experience bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "veterans law judge bill",
+    "veterans law judge experience bill"
+   ],
+   "title": "Veterans Law Judge Experience Act of 2025"
+  },
   "hr6610": {
    "names": [],
    "stage": "committee",
@@ -4283,6 +4508,16 @@
    ],
    "title": "James T. Woods Act"
   },
+  "hr6744": {
+   "names": [
+    "air traffic control act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "air traffic control act"
+   ],
+   "title": "Military Air Traffic Control Transition Act"
+  },
   "hr677": {
    "names": [],
    "stage": "first",
@@ -4323,6 +4558,16 @@
    "suggested": [],
    "title": "To amend the Aamodt Litigation Settlement Act to modify a provision relating to the extension of certain dates for the completion of the Regional Water System, and for other purposes."
   },
+  "hr6875": {
+   "names": [
+    "ai overwatch act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ai overwatch act"
+   ],
+   "title": "AI OVERWATCH Act"
+  },
   "hr6893": {
    "names": [
     "chesapeake bay bill",
@@ -4348,6 +4593,22 @@
    "stage": "first",
    "suggested": [],
    "title": "Federal Program Integrity and Fraud Prevention Act of 2026"
+  },
+  "hr6938": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Commerce, Justice, Science; Energy and Water Development; and Interior and Environment Appropriations Act, 2026"
+  },
+  "hr6945": {
+   "names": [
+    "pregnancy support act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "pregnancy support act"
+   ],
+   "title": "Supporting Pregnant and Parenting Women and Families Act"
   },
   "hr6955": {
    "names": [
@@ -4423,6 +4684,12 @@
    "suggested": [],
    "title": "BIS STRENGTH Act"
   },
+  "hr7006": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Financial Services and General Government and National Security, Department of State, and Related Programs Appropriations Act, 2026"
+  },
   "hr7022": {
    "names": [
     "mystic alerts act"
@@ -4432,6 +4699,12 @@
     "mystic alerts act"
    ],
    "title": "Mystic Alerts Act"
+  },
+  "hr7028": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To require the Secretary of State to submit a notification to Congress prior to obligating funds for certain art-related purchases, and for other purposes."
   },
   "hr7030": {
    "names": [],
@@ -4447,11 +4720,29 @@
    "suggested": [],
    "title": "Making National Parks Safer Act"
   },
+  "hr7036": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Data Driven Diplomacy Act"
+  },
   "hr7037": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Developing Overseas Mineral Investments and New Allied Networks for Critical Energies Act"
+  },
+  "hr7052": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Conflict Prevention Act"
+  },
+  "hr7054": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To require the Secretary of State to submit to Congress a notification of certain construction projects using nonstandard designs."
   },
   "hr7056": {
    "names": [
@@ -5738,9 +6029,7 @@
    "title": "Protecting American Competition Act of 2026"
   },
   "hr8286": {
-   "names": [
-    "retirement savings act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "retirement savings act"
@@ -7441,6 +7730,24 @@
    "suggested": [],
    "title": "Expressing the sense of the House of Representatives with respect to the use of artificial intelligence in the financial services and housing industries."
   },
+  "hres1009": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 6945) to amend part A of title IV of the Social Security Act to clarify the authority of States to use funds for pregnancy centers, and for other purposes; providing for consideration of the bill (H.R. 6359) to require institutions of higher education to disseminate information on the rights of, and accommodations and resources for, pregnant students, and for other purposes; and providing for consideration of the joint resolution (H.J. Res. 140) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to Public Land Order No. 7917 for Withdrawal of Federal Lands; Cook, Lake, and Saint Louis Counties, MN."
+  },
+  "hres1014": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 7148) making further consolidated appropriations for the fiscal year ending September 30, 2026, and for other purposes; providing for consideration of the bill (H.R. 7147) making further consolidated appropriations for the fiscal year ending September 30, 2026, and for other purposes; and for other purposes."
+  },
+  "hres1016": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Directing the Clerk of the House of Representatives to make a correction in the engrossment of H.R. 7147."
+  },
   "hres1032": {
    "names": [],
    "stage": "first",
@@ -7867,6 +8174,18 @@
    "stage": "first",
    "suggested": [],
    "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 2317, with an amendment."
+  },
+  "hres375": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Expressing support for the designation of May 2025 as Renewable Fuels Month to recognize the important role that renewable fuels play in reducing carbon impacts, lowering fuel prices for consumers, supporting rural communities, and lessening reliance on foreign adversaries."
+  },
+  "hres515": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Commemorating the 90th birthday of His Holiness the Dalai Lama on July 6, 2025, as \"A Day of Compassion\", and expressing support for the human rights, religious freedom, and cultural and linguistic protection of the Tibetan people."
   },
   "hres518": {
    "names": [],
@@ -9232,9 +9551,7 @@
    "title": "Captain Paul W. 'Bud' Bucha VA Medical Center Act of 2025"
   },
   "s2683": {
-   "names": [
-    "vsafe act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "vsafe act"
@@ -11944,6 +12261,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution raising awareness and encouraging the prevention of stalking by designating January 2026 as \"National Stalking Awareness Month\"."
+  },
+  "sres589": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Montana State University football team for winning the 2025 Division I Football Championship Subdivision Championship."
   },
   "sres591": {
    "names": [],
