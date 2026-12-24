@@ -64,6 +64,12 @@
    "suggested": [],
    "title": "Expressing support for law enforcement officers."
   },
+  "hjres140": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to Public Land Order No. 7917 for Withdrawal of Federal Lands; Cook, Lake, and Saint Louis Counties, MN."
+  },
   "hjres210": {
    "names": [],
    "stage": "second",
@@ -1139,6 +1145,14 @@
    "suggested": [],
    "title": "Northern Nevada Economic Development and Conservation Act of 2026"
   },
+  "hr2319": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "lung cancer research act"
+   ],
+   "title": "Women and Lung Cancer Research and Preventive Services Act of 2025"
+  },
   "hr2323": {
    "names": [],
    "stage": "committee",
@@ -1626,6 +1640,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 12208 North 19th Avenue in Phoenix, Arizona, as the \"Officer Zane T. Coolidge Post Office\"."
   },
+  "hr3419": {
+   "names": [
+    "telehealth bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "telehealth bill"
+   ],
+   "title": "To amend the Public Health Service Act to reauthorize the telehealth network and telehealth resource centers grant programs."
+  },
   "hr3429": {
    "names": [
     "trilateral cooperation act"
@@ -2069,6 +2093,12 @@
    "suggested": [],
    "title": "To make technical amendments to update statutory references to provisions reclassified to title 34, United States Code, and to correct related technical errors."
   },
+  "hr4505": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Export Controls Enforcement Act"
+  },
   "hr4523": {
    "names": [],
    "stage": "second",
@@ -2145,6 +2175,16 @@
    "suggested": [],
    "title": "Star-Spangled Summit Act of 2026"
   },
+  "hr4690": {
+   "names": [
+    "federal infrastructure act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "federal infrastructure act"
+   ],
+   "title": "Reliable Federal Infrastructure Act"
+  },
   "hr4707": {
    "names": [],
    "stage": "second",
@@ -2166,6 +2206,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "Unleashing AI Innovation in Financial Services Act"
+  },
+  "hr4920": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "BIS IT Modernization Act"
   },
   "hr4930": {
    "names": [
@@ -2263,6 +2309,18 @@
    "stage": "first",
    "suggested": [],
    "title": "To make improvements in the enactment of title 41, United States Code, into a positive law title and to improve the Code."
+  },
+  "hr5201": {
+   "names": [
+    "kari s law act",
+    "kari s law reporting act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "kari s law act",
+    "kari s law reporting act"
+   ],
+   "title": "Kari's Law Reporting Act"
   },
   "hr5210": {
    "names": [],
@@ -2486,6 +2544,18 @@
    ],
    "title": "Stop DC CAMERA Act"
   },
+  "hr5543": {
+   "names": [
+    "baltic security act",
+    "baltic security assessment act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "baltic security act",
+    "baltic security assessment act"
+   ],
+   "title": "Baltic Security Assessment Act of 2025"
+  },
   "hr5549": {
    "names": [
     "nuclear licensing act"
@@ -2667,6 +2737,14 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 306 South Main Street in Waupaca, Wisconsin, as the \"Master Sergeant Melvin O. Handrich Post Office Building\"."
   },
+  "hr5853": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "export control bill"
+   ],
+   "title": "To amend the Export Control Reform Act of 2018 to increase the civil penalties that may be imposed under such Act."
+  },
   "hr5889": {
    "names": [
     "eviction act",
@@ -2767,6 +2845,16 @@
     "ndo fairness act"
    ],
    "title": "NDO Fairness Act of 2025"
+  },
+  "hr6058": {
+   "names": [
+    "stride act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "stride act"
+   ],
+   "title": "STRIDE Act"
   },
   "hr6099": {
    "names": [],
@@ -2898,6 +2986,14 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 12109 New Kent Highway in New Kent, Virginia, as the \"Patricia Paige Post Office\"."
   },
+  "hr6322": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "chip act"
+   ],
+   "title": "Stop Stealing our Chips Act"
+  },
   "hr6330": {
    "names": [
     "relocation pay bill"
@@ -2907,6 +3003,12 @@
     "relocation pay bill"
    ],
    "title": "Federal Relocation Payment Improvement Act"
+  },
+  "hr6331": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "ADVERSARIES Act"
   },
   "hr6332": {
    "names": [],
@@ -2950,6 +3052,12 @@
    ],
    "title": "Chiricahua National Park Act"
   },
+  "hr6387": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "FIRE Act"
+  },
   "hr6392": {
    "names": [
     "home school graduation act",
@@ -2961,6 +3069,16 @@
     "home school graduation recognition act"
    ],
    "title": "Home School Graduation Recognition Act"
+  },
+  "hr6431": {
+   "names": [
+    "self employment act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "self employment act"
+   ],
+   "title": "New Opportunities for Business Ownership and Self-Sufficiency Act"
   },
   "hr6444": {
    "names": [],
@@ -2998,6 +3116,16 @@
     "baseline updates act"
    ],
    "title": "Increasing Baseline Updates Act"
+  },
+  "hr6495": {
+   "names": [
+    "taxpayer privacy act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "taxpayer privacy act"
+   ],
+   "title": "Taxpayer Notification and Privacy Act"
   },
   "hr6500": {
    "names": [
@@ -3050,6 +3178,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "Pharmacists Fight Back [in Federal Employee Health Benefit Plans Act]"
+  },
+  "hr6624": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Biological Intellectual Property Protection Act of 2025"
   },
   "hr6633": {
    "names": [
@@ -3153,6 +3287,12 @@
    ],
    "title": "Chesapeake Bay Watershed Advancement for Training, Education, Restoration, and Science (WATERS) Act"
   },
+  "hr6903": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Ensuring Children Receive Support Act"
+  },
   "hr6916": {
    "names": [],
    "stage": "first",
@@ -3168,6 +3308,20 @@
     "banking regulation bill"
    ],
    "title": "Main Street Capital Access Act"
+  },
+  "hr6956": {
+   "names": [
+    "barcode act",
+    "barcode efficiency act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "barcode act",
+    "barcode efficiency act",
+    "barcode bill",
+    "barcode efficiency bill"
+   ],
+   "title": "BARCODE Efficiency Act"
   },
   "hr6963": {
    "names": [],
@@ -3186,6 +3340,22 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 825 Highway 198 in Beaumont, Mississippi, as the \"Jeremy Malone Post Office\"."
+  },
+  "hr6996": {
+   "names": [
+    "ai export act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ai export act"
+   ],
+   "title": "Full AI Stack Export Promotion Act"
+  },
+  "hr7003": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "BIS STRENGTH Act"
   },
   "hr7022": {
    "names": [
@@ -3848,6 +4018,28 @@
    ],
    "title": "Don Young Doug LaMalfa Indian Buffalo Management Act"
   },
+  "hr7959": {
+   "names": [
+    "whistleblower act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "whistleblower act"
+   ],
+   "title": "IRS Whistleblower Program Improvement Act"
+  },
+  "hr7962": {
+   "names": [
+    "export act",
+    "export dispute act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "export act",
+    "export dispute act"
+   ],
+   "title": "Export Dispute Resolution Act"
+  },
   "hr7970": {
    "names": [
     "stop nitazenes act"
@@ -3857,6 +4049,16 @@
     "stop nitazenes act"
    ],
    "title": "STOP Nitazenes Act"
+  },
+  "hr7971": {
+   "names": [
+    "taxpayer experience act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "taxpayer experience act"
+   ],
+   "title": "Taxpayer Experience Improvement Act"
   },
   "hr7972": {
    "names": [],
@@ -3895,6 +4097,12 @@
     "greece defense act"
    ],
    "title": "U.S.-Greece Defense Cooperation Advancement Act"
+  },
+  "hr8036": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Interagency Coordination in Export Controls Act of 2026"
   },
   "hr8052": {
    "names": [
@@ -3952,6 +4160,27 @@
    "suggested": [],
    "title": "Major Non-NATO Ally Terror Threat Assessment Act"
   },
+  "hr8169": {
+   "names": [
+    "export control enforcement act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "export control act",
+    "export control enforcement act"
+   ],
+   "title": "Export Control Enforcement and Enhancement Act"
+  },
+  "hr8170": {
+   "names": [
+    "match act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "match act"
+   ],
+   "title": "MATCH Act"
+  },
   "hr8183": {
    "names": [],
    "stage": "committee",
@@ -3973,6 +4202,14 @@
     "cormorant management act"
    ],
    "title": "Responsible Cormorant Management and Control Act of 2026"
+  },
+  "hr8202": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "export control bill"
+   ],
+   "title": "To amend the Export Control Reform Act of 2018 to provide for a ten-year statute of limitations for export control violations."
   },
   "hr8205": {
    "names": [],
@@ -4023,6 +4260,38 @@
    "stage": "first",
    "suggested": [],
    "title": "Fostering the Use of Technology to Uphold Regulatory Effectiveness in Supervision Act"
+  },
+  "hr8283": {
+   "names": [
+    "ai model theft act",
+    "ai theft act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ai model theft act",
+    "ai theft act"
+   ],
+   "title": "Deterring American AI Model Theft Act of 2026"
+  },
+  "hr8284": {
+   "names": [
+    "export license bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "export license bill"
+   ],
+   "title": "Bureau of Industry and Security License Administration Enhancement Act"
+  },
+  "hr8285": {
+   "names": [
+    "competition act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "competition act"
+   ],
+   "title": "Protecting American Competition Act of 2026"
   },
   "hr8286": {
    "names": [
@@ -4091,6 +4360,12 @@
    "stage": "first",
    "suggested": [],
    "title": "To change the address of the postal facility designated in honor of Specialist Jeffrey L. White, Jr."
+  },
+  "hr8364": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To amend title 5, United States Code, to authorize the increase of the retirement age in the United States Capitol Police."
   },
   "hr8365": {
    "names": [
@@ -4225,6 +4500,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Barona Group of Capitan Grande Band of Mission Indians Land Transfer Act of 2026"
+  },
+  "hr8495": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Financial Services and General Government Appropriations Act, 2027"
   },
   "hr8535": {
    "names": [
@@ -6102,12 +6383,14 @@
   "s1199": {
    "names": [
     "sba fraud bill",
-    "sba fraud enforcement bill"
+    "sba fraud enforcement bill",
+    "sba fraud enforcement extension bill"
    ],
    "stage": "first",
    "suggested": [
     "sba fraud bill",
-    "sba fraud enforcement bill"
+    "sba fraud enforcement bill",
+    "sba fraud enforcement extension bill"
    ],
    "title": "SBA Fraud Enforcement Extension Act"
   },
@@ -9428,6 +9711,12 @@
    "suggested": [],
    "title": "A resolution honoring the life and service of United States Marine Corps veteran Nicholas Douglas Quets, expressing condolences to his family, and condemning cartel violence."
   },
+  "sres668": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating April 2026 as \"Second Chance Month\"."
+  },
   "sres676": {
    "names": [],
    "stage": "first",
@@ -9440,11 +9729,53 @@
    "suggested": [],
    "title": "A resolution commemorating the 10th anniversary of the Columbine Day of Service and honoring the memories of the victims, survivors, and their families."
   },
+  "sres689": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the University of South Carolina Aiken women's polo team on winning the 2026 United States Polo Association Division I Women's National Intercollegiate Championship."
+  },
   "sres690": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar."
+  },
+  "sres692": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of April 20 through April 24, 2026, as \"National Home Visiting Week\"."
+  },
+  "sres693": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing and supporting the goals and ideals of National Sexual Assault Awareness and Prevention Month."
+  },
+  "sres694": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating April 2026 as \"Financial Literacy Month\"."
+  },
+  "sres695": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating April 6, 2026, as the day the Artemis II crew surpassed the record for the farthest distance traveled by astronauts into deep space and celebrating the success of the Artemis II mission."
+  },
+  "sres696": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of the month of April 2026 as \"Parkinson's Awareness Month\"."
+  },
+  "sres697": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution welcoming Their Majesties King Charles III and Queen Camilla of the United Kingdom to the United States on the occasion of His Majesty's address to a joint meeting of Congress, and recognizing the historic global significance of the United States-United Kingdom relationship."
   },
   "sres701": {
    "names": [],
