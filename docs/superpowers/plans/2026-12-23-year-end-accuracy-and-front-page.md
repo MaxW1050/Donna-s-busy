@@ -35,13 +35,14 @@ Do the tasks in order. Tasks 1 to 4 are time-bound; 5 to 9 are not, except that 
 - Pollers stay gentle: few requests, stop quietly on errors.
 - Before each push: `python3 -m unittest discover -s tests` and `git pull --rebase`.
 - A news report never moves a bill's line.
-- Visual tasks (3, 8) start with `frontend-design:frontend-design` and end with `design:design-critique`; 8 also gets `design:accessibility-review`.
+- Visual tasks (3, 5, 8) start with `frontend-design:frontend-design` and end with `design:design-critique`; 8 also gets `design:accessibility-review`.
 
 ## Review Focus
 
 - An enacted bill with no "Signed by President." action: no signature is claimed (Task 1).
 - A presentment whose ten days cross Sundays and New Year: the date is right (Task 3).
 - "Trump set to sign farm bill" and "Trump signs order on food stamps under farm bill": neither is a signing (Task 4).
+- The bill list not loading: no Congress-wide line, rather than zeros (Task 5).
 - A day with no headlines at all: the default list still reads sensibly, ordered by progress (Task 6).
 - "hr1" exists in both Congresses: neither takes the other's history, buzz or companion (Task 2).
 
@@ -109,7 +110,17 @@ Decided Dec 24: the report shows in History only. It changes nothing on the prog
 
 ### Task 5: Count the whole Congress
 
-Skipped for now (decided Dec 24). Do not build it.
+Decided Dec 24: build it, from the list of every bill the page already downloads.
+
+"2 signed into law" counts only the 104 bills on the page; Congress.gov lists 166 public laws.
+
+**Files:** `js/app.js` (`tally`, `prepList`), `css/styles.css`, `TallyView.swift`; test `tests/search.test.mjs`.
+
+- [ ] Test: with a fixture list, the line reads "All of the 119th Congress: N became law · M on the President's desk · K vetoed." With the list blocked, there is no such line.
+- [ ] Count from `index.json`: law is `stage == "law"`; desk is latest action "Presented to President"; vetoed is latest action starting "Vetoed by President".
+- [ ] Label the existing chips "On this page". On iPhone, which has no full list, change only the label.
+- [ ] Check N against `api.congress.gov/v3/law/119` (`pagination.count`) and explain any gap before shipping.
+- [ ] Commit: "Show counts for the whole Congress".
 
 ### Task 6: Open the page sorted by media buzz
 
@@ -123,14 +134,16 @@ Decided Dec 24: the page starts sorted by "Media buzz", in place of "Recently mo
 - [ ] Update the README where it says recently moved comes first.
 - [ ] Regenerate golden, run all tests, commit: "Open the list sorted by media buzz".
 
-### Task 7: Refresh descriptions and say what is not tracked
+### Task 7: Replace early-draft descriptions and say what is not tracked
 
-**Files:** `scripts/update_bills.py` (`build_bill`), `index.html`; test `tests/test_update_bills.py`.
+Decided Dec 24: do not re-fetch descriptions every time a bill moves. Replace only those written about an early draft.
 
-- [ ] Test: a bill whose `updated` changed takes the new summary; if the request returns nothing, the old one stays; an unmoved bill asks for none.
-- [ ] Implement. This adds one request per moved bill, at most 20 a run.
+**Files:** `scripts/update_bills.py` (`describe`, `undescribed`), `index.html`; test `tests/test_update_bills.py`.
+
+- [ ] Test: a summary opening "The following analysis is based on draft bill text" is asked for again, at most once a day; it is replaced only by a description that is not about a draft. Any other summary is left alone.
+- [ ] Implement, using the existing once-a-day retry and `DESCRIBE_PER_RUN` limit.
 - [ ] Add to the footer: "A bill's text can pass inside a larger bill. The tracker does not show that."
-- [ ] Commit: "Refresh descriptions when a bill moves".
+- [ ] Commit: "Replace early-draft descriptions".
 
 ### Task 8: Quiet the companions that went nowhere
 
