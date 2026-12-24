@@ -30,6 +30,12 @@
    "suggested": [],
    "title": "Providing for corrections in the enrollment of H.R. 1520."
   },
+  "hconres40": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran."
+  },
   "hconres73": {
    "names": [],
    "stage": "second",
@@ -129,6 +135,15 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 86 Main Street in Haverstraw, New York, as the \"Paul Piperato Post Office Building\"."
+  },
+  "hr1011": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "emergency conservation bill",
+    "emergency conservation program bill"
+   ],
+   "title": "Emergency Conservation Program Improvement Act of 2025"
   },
   "hr1013": {
    "names": [
@@ -581,6 +596,12 @@
    ],
    "title": "Stopping Political Discrimination in Disaster Assistance Act"
   },
+  "hr1343": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Federal Broadband Deployment Tracking Act"
+  },
   "hr1346": {
    "names": [
     "ethanol waiver bill"
@@ -662,6 +683,12 @@
     "mining act"
    ],
    "title": "Protecting Domestic Mining Act of 2025"
+  },
+  "hr151": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Equal Representation Act of 2025"
   },
   "hr152": {
    "names": [],
@@ -783,6 +810,16 @@
    ],
    "title": "BELO\u2019S Act"
   },
+  "hr1689": {
+   "names": [
+    "haiti tps bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "haiti tps bill"
+   ],
+   "title": "To require the Secretary of Homeland Security to designate Haiti for temporary protected status."
+  },
   "hr1693": {
    "names": [],
    "stage": "committee",
@@ -902,6 +939,20 @@
     "trade crimes act"
    ],
    "title": "Protecting American Industry and Labor from International Trade Crimes Act of 2026"
+  },
+  "hr1897": {
+   "names": [
+    "endangered species act",
+    "esa bill",
+    "esa amendments bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "endangered species act",
+    "esa bill",
+    "esa amendments bill"
+   ],
+   "title": "ESA Amendments Act of 2025"
   },
   "hr1919": {
    "names": [],
@@ -1110,6 +1161,16 @@
     "veteran mental health act"
    ],
    "title": "Recognizing Community Organizations for Veteran Engagement and Recovery Act"
+  },
+  "hr2289": {
+   "names": [
+    "broadband deployment act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "broadband deployment act"
+   ],
+   "title": "American Broadband Deployment Act of 2025"
   },
   "hr2290": {
    "names": [],
@@ -1786,6 +1847,16 @@
    ],
    "title": "Continued Rapid Ohia Death Response Act of 2025"
   },
+  "hr3756": {
+   "names": [
+    "fish act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "fish act"
+   ],
+   "title": "FISH Act of 2025"
+  },
   "hr3766": {
    "names": [],
    "stage": "committee",
@@ -1976,6 +2047,18 @@
    "stage": "second",
    "suggested": [],
    "title": "To name the Department of Veterans Affairs community-based outpatient clinic in San Jose, California, as the \"Corporal Patrick D. Tillman VA Clinic\"."
+  },
+  "hr4290": {
+   "names": [
+    "downwinder act",
+    "downwinder commemoration act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "downwinder act",
+    "downwinder commemoration act"
+   ],
+   "title": "Downwinder Commemoration Act of 2025"
   },
   "hr4307": {
    "names": [
@@ -2309,6 +2392,16 @@
    "stage": "first",
    "suggested": [],
    "title": "To make improvements in the enactment of title 41, United States Code, into a positive law title and to improve the Code."
+  },
+  "hr5200": {
+   "names": [
+    "emergency reporting act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "emergency reporting act"
+   ],
+   "title": "Emergency Reporting Act"
   },
   "hr5201": {
    "names": [
@@ -2745,6 +2838,16 @@
    ],
    "title": "To amend the Export Control Reform Act of 2018 to increase the civil penalties that may be imposed under such Act."
   },
+  "hr5877": {
+   "names": [
+    "money laundering act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "money laundering act"
+   ],
+   "title": "Combatting Money Laundering in Cyber Crime Act of 2025"
+  },
   "hr5889": {
    "names": [
     "eviction act",
@@ -3069,6 +3172,26 @@
     "home school graduation recognition act"
    ],
    "title": "Home School Graduation Recognition Act"
+  },
+  "hr6398": {
+   "names": [
+    "red tape act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "red tape act"
+   ],
+   "title": "RED Tape Act"
+  },
+  "hr6409": {
+   "names": [
+    "fences act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "fences act"
+   ],
+   "title": "FENCES Act"
   },
   "hr6431": {
    "names": [
@@ -3582,6 +3705,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1225 Kempsville Road in Virginia Beach, Virginia, as the \"Colonel Edward Shames Post Office Building\"."
   },
+  "hr7386": {
+   "names": [
+    "firstnet bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "firstnet bill"
+   ],
+   "title": "First Responder Network Authority Reauthorization Act of 2026"
+  },
   "hr7389": {
    "names": [],
    "stage": "committee",
@@ -3824,6 +3957,12 @@
    "suggested": [],
    "title": "VA Fiscal Management Modernization Act"
   },
+  "hr7688": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "DPA Modernization Act of 2026"
+  },
   "hr7726": {
    "names": [
     "child care scam act"
@@ -4031,12 +4170,14 @@
   "hr7962": {
    "names": [
     "export act",
-    "export dispute act"
+    "export dispute act",
+    "export dispute resolution act"
    ],
    "stage": "committee",
    "suggested": [
     "export act",
-    "export dispute act"
+    "export dispute act",
+    "export dispute resolution act"
    ],
    "title": "Export Dispute Resolution Act"
   },
@@ -4223,6 +4364,12 @@
    "suggested": [],
    "title": "To amend the Public Health Service Act to reauthorize the school-based health centers grant program."
   },
+  "hr8210": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A Stronger Workforce for America Act of 2026"
+  },
   "hr8225": {
    "names": [],
    "stage": "second",
@@ -4303,6 +4450,35 @@
    ],
    "title": "Protecting Americans\u2019 Retirement Savings From Politics Act"
   },
+  "hr8287": {
+   "names": [
+    "semiconductor controls act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "semiconductor act",
+    "semiconductor controls act"
+   ],
+   "title": "Semiconductor Controls Effectiveness Act of 2026"
+  },
+  "hr8288": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "export control act"
+   ],
+   "title": "Strengthening Export Controls Compliance Act"
+  },
+  "hr8289": {
+   "names": [
+    "export license bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "export license bill"
+   ],
+   "title": "BIS Licensing Efficiency Act of 2026"
+  },
   "hr8290": {
    "names": [],
    "stage": "committee",
@@ -4324,6 +4500,18 @@
     "fraud prevention act"
    ],
    "title": "Fraud Prevention and Accountability Act"
+  },
+  "hr8320": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "USA 6G Global Leadership Act"
+  },
+  "hr8322": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "To amend the FISA Amendments Act of 2008 to extend the authorities of title VII of the Foreign Intelligence Surveillance Act of 1978 through April 30, 2026, and for other purposes."
   },
   "hr8326": {
    "names": [],
@@ -5866,9 +6054,7 @@
    "title": "Continuing Appropriations Act, 2027"
   },
   "hr9771": {
-   "names": [
-    "foreign influence act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "foreign influence act"
@@ -5947,11 +6133,65 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 5408) to accelerate workplace time-to-contract under the National Labor Relations Act."
   },
+  "hres1156": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing support for tax policies that support working families."
+  },
+  "hres1174": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 6387) to amend the Clean Air Act to require revisions to regulations governing the review and handling of air quality monitoring data influenced by exceptional events or actions to mitigate wildfire risk; providing for consideration of the bill (H.R. 6398) to amend the Clean Air Act relating to review by the Environmental Protection Agency of proposed legislation; providing for consideration of the bill (H.R. 6409) to amend the Clean Air Act to clarify standards for emissions emanating from outside of the United States, and for other purposes; and providing for consideration of the resolution (H. Res. 1156) expressing support for tax policies that support working families."
+  },
+  "hres1175": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 8035) to amend the FISA Amendments Act of 2008 to extend the authorities of title VII of the Foreign Intelligence Surveillance Act of 1978 through October 20, 2027, and for other purposes."
+  },
+  "hres1176": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
   "hres1179": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "Condemning attacks on civilians in Sudan and calling for an end to external support to the warring parties and for efforts to promote a negotiated settlement of the war."
+  },
+  "hres1182": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing support for rural communities across the United States as stewards of the environment, major suppliers of United States energy resources, critical providers of food production and manufacturing capacity, and drivers of national economic stability, and recognizing the work of the House of Representatives in the 119th Congress in support of those vital communities."
+  },
+  "hres1189": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 4690) to amend the Energy Conservation and Production Act to repeal certain Federal building energy efficiency performance standards, and for other purposes; providing for consideration of the resolution (H. Res. 1182) expressing support for rural communities across the United States as stewards of the environment, major suppliers of United States energy resources, critical providers of food production and manufacturing capacity, and drivers of national economic stability, and recognizing the work of the House of Representatives in the 119th Congress in support of those vital communities; providing for consideration of the bill (H.R. 1897) to amend the Endangered Species Act of 1973 to optimize conservation through resource prioritization, incentivize wildlife conservation on private lands, provide for greater incentives to recover listed species, create greater transparency and accountability in recovering listed species, streamline the permitting process, eliminate barriers to conservation, and restore congressional intent; and providing for consideration of the bill (H.R. 5587) to amend the Geothermal Steam Act of 1970 to waive the requirement for a Federal drilling permit for certain activities, to exempt certain activities from the requirements of the National Environmental Policy Act of 1969, and for other purposes."
+  },
+  "hres1201": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
+  "hres1202": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing a Member to a certain standing committee of the House of Representatives."
+  },
+  "hres1206": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing the profound sorrow of the House of Representatives on the death of the Honorable David Scott."
   },
   "hres1224": {
    "names": [],
@@ -6247,6 +6487,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "Affirming the alliance between the United States and the Republic of Korea."
+  },
+  "hres965": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 1689) to require the Secretary of Homeland Security to designate Haiti for temporary protected status."
   },
   "s1003": {
    "names": [
@@ -6567,6 +6813,12 @@
     "penny act"
    ],
    "title": "Common Cents Act"
+  },
+  "s1528": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "CHILD Act of 2025"
   },
   "s1542": {
    "names": [
@@ -6961,6 +7213,16 @@
     "ocean observation act"
    ],
    "title": "Integrated Ocean Observation System Reauthorization Act of 2025"
+  },
+  "s2132": {
+   "names": [
+    "foreign influence act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "foreign influence act"
+   ],
+   "title": "CLEAR Path Act"
   },
   "s2184": {
    "names": [
@@ -9158,6 +9420,14 @@
    ],
    "title": "TAS Act"
   },
+  "s545": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "tranq bill"
+   ],
+   "title": "Combating Illicit Xylazine Act"
+  },
   "s546": {
    "names": [],
    "stage": "second",
@@ -9603,6 +9873,12 @@
    "suggested": [],
    "title": "Rural Broadband Protection Act of 2025"
   },
+  "sconres29": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A concurrent resolution authorizing the use of Emancipation Hall in the Capitol Visitor Center for an event to celebrate the birthday of King Kamehameha I."
+  },
   "sconres33": {
    "names": [],
    "stage": "second",
@@ -9705,6 +9981,12 @@
    "suggested": [],
    "title": "A resolution expressing the sense of the Senate that Ghislaine Maxwell should not be granted a Presidential pardon or any form of clemency for her crimes with Jeffrey Epstein relating to the sexual exploitation and abuse of minors."
   },
+  "sres627": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating March 5, 2026, as \"National Slam the Scam Day\" to raise awareness about pervasive scams and to prevent government imposter scams and other types of scams by promoting education about such scams."
+  },
   "sres662": {
    "names": [],
    "stage": "first",
@@ -9723,11 +10005,35 @@
    "suggested": [],
    "title": "A resolution recognizing and honoring National Mushroom Day and the contributions of Chester and Berks Counties to the national mushroom industry and to healthy diets."
   },
+  "sres679": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing April 14, 2026, as \"World Quantum Day\", and commemorating and supporting the goals of World Quantum Day."
+  },
   "sres680": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution commemorating the 10th anniversary of the Columbine Day of Service and honoring the memories of the victims, survivors, and their families."
+  },
+  "sres681": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution relating to the life and death of Chuck Norris."
+  },
+  "sres685": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating April 22, 2026, as \"National Assistive Technology Awareness Day\"."
+  },
+  "sres686": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the significance of Community College Month in April as a celebration of more than 1,000 institutions throughout the United States supporting access to higher education, workforce training, and more broadly sustaining and advancing the economic prosperity of the United States."
   },
   "sres689": {
    "names": [],
