@@ -638,6 +638,12 @@
    "suggested": [],
    "title": "To remove restrictions from a parcel of land in Paducah, Kentucky."
   },
+  "hr1295": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Reorganizing Government Act of 2025"
+  },
   "hr1319": {
    "names": [
     "independent contractor bill"
@@ -689,6 +695,18 @@
    "stage": "first",
    "suggested": [],
    "title": "To designate the General George C. Marshall House, in the Commonwealth of Virginia, as an affiliated area of the National Park System, and for other purposes."
+  },
+  "hr1355": {
+   "names": [
+    "weatherization act",
+    "weatherization enhancement act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "weatherization act",
+    "weatherization enhancement act"
+   ],
+   "title": "Weatherization Enhancement and Readiness Act of 2025"
   },
   "hr1366": {
    "names": [
@@ -743,6 +761,18 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 2407 State Route 71, Suite 1, in Spring Lake, New Jersey, as the \"James J. Howard Post Office\"."
+  },
+  "hr1458": {
+   "names": [
+    "vets act",
+    "vets opportunity act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "vets act",
+    "vets opportunity act"
+   ],
+   "title": "VETS Opportunity Act of 2025"
   },
   "hr1468": {
    "names": [
@@ -839,6 +869,16 @@
     "fentanyl test strip act"
    ],
    "title": "ALERT Communities Act"
+  },
+  "hr1588": {
+   "names": [
+    "digital act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "digital act"
+   ],
+   "title": "Facilitating DIGITAL Applications Act"
   },
   "hr161": {
    "names": [
@@ -973,6 +1013,16 @@
     "bolts ditch act"
    ],
    "title": "Bolts Ditch Act"
+  },
+  "hr1731": {
+   "names": [
+    "fees act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "fees act"
+   ],
+   "title": "Standard FEES Act"
   },
   "hr1744": {
    "names": [
@@ -1167,6 +1217,12 @@
     "shrimp act"
    ],
    "title": "Save Our Shrimpers Act"
+  },
+  "hr2072": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To require the Federal Energy Regulatory Commission to extend the time period during which licensees are required to commence construction of certain hydropower projects."
   },
   "hr2076": {
    "names": [],
@@ -1784,6 +1840,12 @@
    ],
    "title": "GUARD Act"
   },
+  "hr2985": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Modernizing Government Technology Reform Act"
+  },
   "hr301": {
    "names": [],
    "stage": "committee",
@@ -1852,6 +1914,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "RPM Access Act"
+  },
+  "hr3123": {
+   "names": [
+    "veterans benefits act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "veterans benefits act"
+   ],
+   "title": "Ernest Peltz Accrued Veterans Benefits Act"
   },
   "hr3159": {
    "names": [
@@ -2066,6 +2138,16 @@
    ],
    "title": "Chip Security Act"
   },
+  "hr3474": {
+   "names": [
+    "mechanical insulation act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "mechanical insulation act"
+   ],
+   "title": "Federal Mechanical Insulation Act"
+  },
   "hr3482": {
    "names": [
     "veterans scheduling bill"
@@ -2185,12 +2267,14 @@
   "hr3682": {
    "names": [
     "financial stability act",
-    "financial stability oversight act"
+    "financial stability oversight act",
+    "financial stability oversight council act"
    ],
    "stage": "first",
    "suggested": [
     "financial stability act",
-    "financial stability oversight act"
+    "financial stability oversight act",
+    "financial stability oversight council act"
    ],
    "title": "Financial Stability Oversight Council Improvement Act of 2025"
   },
@@ -2203,6 +2287,16 @@
     "young fishermen s bill"
    ],
    "title": "Captain Accursio \u201cGus\u201d Sanfilippo Young Fishermen\u2019s Development Act"
+  },
+  "hr3699": {
+   "names": [
+    "energy choice act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "energy choice act"
+   ],
+   "title": "Energy Choice Act"
   },
   "hr3706": {
    "names": [
@@ -2450,6 +2544,12 @@
    "stage": "first",
    "suggested": [],
    "title": "DLARA"
+  },
+  "hr4242": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Innovate Less Lethal to De-Escalate Tax Modernization Act"
   },
   "hr425": {
    "names": [
@@ -2837,6 +2937,17 @@
    ],
    "title": "Parents Opt-in Protection Act"
   },
+  "hr5000": {
+   "names": [
+    "cybersecurity hiring act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "cybersecurity act",
+    "cybersecurity hiring act"
+   ],
+   "title": "Cybersecurity Hiring Modernization Act"
+  },
   "hr5058": {
    "names": [],
    "stage": "second",
@@ -2888,6 +2999,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To make improvements in the enactment of title 54, United States Code, into a positive law title and to correct related technical errors."
+  },
+  "hr5183": {
+   "names": [
+    "dc home rule act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "dc home rule act"
+   ],
+   "title": "District of Columbia Home Rule Improvement Act of 2025"
   },
   "hr5185": {
    "names": [],
@@ -3092,6 +3213,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "Protection of Lawful Commerce in Stone Slab Products Act"
+  },
+  "hr5438": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Incentivize Savings Act"
   },
   "hr5439": {
    "names": [
@@ -3980,6 +4107,12 @@
    ],
    "title": "Protecting Families from AI Data Center Energy Costs Act"
   },
+  "hr6536": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Rural Depositories Revitalization Study Act"
+  },
   "hr6541": {
    "names": [
     "regulation a bill"
@@ -4001,6 +4134,18 @@
    "stage": "committee",
    "suggested": [],
    "title": "Merger Process Review Act"
+  },
+  "hr6547": {
+   "names": [
+    "least cost bill",
+    "least cost exception bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "least cost bill",
+    "least cost exception bill"
+   ],
+   "title": "Least Cost Exception Act"
   },
   "hr6550": {
    "names": [],
@@ -4057,6 +4202,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "Merger Agreement Approvals Clarity and Predictability Act"
+  },
+  "hr658": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To amend title 38, United States Code, to establish qualifications for the appointment of a person as a marriage and family therapist, qualified to provide clinical supervision, in the Veterans Health Administration."
   },
   "hr6610": {
    "names": [],
@@ -4234,6 +4385,16 @@
    "suggested": [],
    "title": "Public Company Advisory Committee Act of 2026"
   },
+  "hr6978": {
+   "names": [
+    "integrity act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "integrity act"
+   ],
+   "title": "Preserving Integrity in Immigration Benefits Act"
+  },
   "hr6993": {
    "names": [],
    "stage": "committee",
@@ -4409,6 +4570,16 @@
    ],
    "title": "Homeland Security and Further Additional Continuing Appropriations Act, 2026."
   },
+  "hr7148": {
+   "names": [
+    "appropriations bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "appropriations bill"
+   ],
+   "title": "Consolidated Appropriations Act, 2026"
+  },
   "hr7182": {
    "names": [
     "vote act"
@@ -4457,6 +4628,12 @@
    "suggested": [],
    "title": "To amend the National Trails System Act to direct the Secretary of the Interior to conduct a study on the feasibility of designating the Bay Area Ridge National Scenic Trail, and for other purposes."
   },
+  "hr7256": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Federal Workforce Early Separation Incentives Act"
+  },
   "hr7257": {
    "names": [],
    "stage": "first",
@@ -4482,6 +4659,18 @@
    "stage": "committee",
    "suggested": [],
    "title": "National Cemetery Administration Annual Report Act of 2026"
+  },
+  "hr7265": {
+   "names": [
+    "vote by mail act",
+    "vote by mail tracking act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "vote by mail act",
+    "vote by mail tracking act"
+   ],
+   "title": "Vote by Mail Tracking Act"
   },
   "hr7266": {
    "names": [
@@ -4510,6 +4699,12 @@
     "nasa authorization bill"
    ],
    "title": "NASA Authorization Act"
+  },
+  "hr7274": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Federal Acquisition Security Council Improvement Act of 2026"
   },
   "hr7283": {
    "names": [],
@@ -7208,6 +7403,12 @@
    ],
    "title": "AM Radio for Every Vehicle Act of 2025"
   },
+  "hr980": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Veterans Readiness and Employment Improvement Act of 2025"
+  },
   "hr9834": {
    "names": [
     "no racketeers act"
@@ -7217,6 +7418,12 @@
     "no racketeers act"
    ],
    "title": "No Racketeers on our Shores Act"
+  },
+  "hr988": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To amend title 36, United States Code, to move the place of incorporation and domicile of the National Woman\u2019s Relief Corps to Illinois, to move the principal office of such Corps to Murphysboro, Illinois, and for other purposes."
   },
   "hr997": {
    "names": [
@@ -7233,6 +7440,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "Expressing the sense of the House of Representatives with respect to the use of artificial intelligence in the financial services and housing industries."
+  },
+  "hres1032": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the Senate amendments to the bill (H.R. 7148) making further consolidated appropriations for the fiscal year ending September 30, 2026, and for other purposes; providing for consideration of the joint resolution (H.J. Res. 142) disapproving the action of the District of Columbia Council in approving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025; and providing for consideration of the bill (H.R. 4090) to codify certain provisions of certain Executive Orders relating to domestic mining and hardrock mineral resources, and for other purposes."
   },
   "hres1042": {
    "names": [],
@@ -8539,6 +8752,18 @@
    ],
    "title": "CLEAR Path Act"
   },
+  "s2169": {
+   "names": [
+    "rural hospital cybersecurity act",
+    "rural hospital cybersecurity enhancement act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "rural hospital cybersecurity act",
+    "rural hospital cybersecurity enhancement act"
+   ],
+   "title": "Rural Hospital Cybersecurity Enhancement Act"
+  },
   "s2184": {
    "names": [
     "srebrenica genocide act",
@@ -9187,12 +9412,14 @@
   "s2904": {
    "names": [
     "shadow act",
-    "shadow fleet act"
+    "shadow fleet act",
+    "shadow fleet sanctions act"
    ],
    "stage": "committee",
    "suggested": [
     "shadow act",
-    "shadow fleet act"
+    "shadow fleet act",
+    "shadow fleet sanctions act"
    ],
    "title": "SHADOW Fleet Sanctions Act of 2026"
   },
@@ -9637,6 +9864,18 @@
    ],
    "title": "Purple Heart Veterans Education Act of 2025"
   },
+  "s3424": {
+   "names": [
+    "bankruptcy act",
+    "bankruptcy administration act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "bankruptcy act",
+    "bankruptcy administration act"
+   ],
+   "title": "Bankruptcy Administration Improvement Act of 2025"
+  },
   "s3444": {
    "names": [],
    "stage": "first",
@@ -9899,6 +10138,12 @@
     "home school graduation recognition act"
    ],
    "title": "Home School Graduation Recognition Act"
+  },
+  "s3755": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Digital Commodity Intermediaries Act"
   },
   "s3758": {
    "names": [
@@ -10446,6 +10691,16 @@
     "broadband permits act"
    ],
    "title": "Accelerating Broadband Permits Act of 2026"
+  },
+  "s446": {
+   "names": [
+    "big cypress bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "big cypress bill"
+   ],
+   "title": "A bill to prohibit Big Cypress National Preserve from being designated as wilderness or as a component of the National Wilderness Preservation System, and for other purposes."
   },
   "s4460": {
    "names": [
@@ -11013,7 +11268,8 @@
    "stage": "committee",
    "suggested": [
     "mining act",
-    "mining regulatory act"
+    "mining regulatory act",
+    "mining regulatory clarity act"
    ],
    "title": "Mining Regulatory Clarity Act"
   },
@@ -11587,6 +11843,12 @@
    "suggested": [],
    "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036."
   },
+  "sjres102": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution disapproving the action of the District of Columbia Council in approving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025."
+  },
   "sjres112": {
    "names": [],
    "stage": "introduced",
@@ -11670,6 +11932,66 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution withholding the pay of Senators if a Government shutdown occurs."
+  },
+  "sres581": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life of Corporal Grade One Matthew T. \"Ty\" Snook of the Delaware State Police."
+  },
+  "sres586": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution raising awareness and encouraging the prevention of stalking by designating January 2026 as \"National Stalking Awareness Month\"."
+  },
+  "sres591": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 30th anniversary of the first flight of the F/A-18 E1 Super Hornet from Lambert Field in St. Louis, Missouri, and the 30 years of service of the F/A-18E/F Super Hornet to the United States Navy and to allies of the United States."
+  },
+  "sres592": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the designation of 2026 as the \"International Year of the Woman Farmer\" to recognize and honor the critical role of women in agriculture."
+  },
+  "sres593": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the victims of the 2025 Potomac River mid-air collision."
+  },
+  "sres594": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the contributions of Catholic schools in the United States and celebrating the 52nd annual National Catholic Schools Week."
+  },
+  "sres595": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Indiana University Hoosiers football team for winning the 2026 College Football Playoff National Championship and completing an undefeated 16-0 season."
+  },
+  "sres596": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of February 2 through 6, 2026, as \"National School Counseling Week\"."
+  },
+  "sres600": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing January 2026 as \"National Mentoring Month\"."
+  },
+  "sres601": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week beginning February 2, 2026, as \"National Tribal Colleges and Universities Week\"."
   },
   "sres602": {
    "names": [],
