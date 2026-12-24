@@ -30,11 +30,35 @@
    "suggested": [],
    "title": "Providing for corrections in the enrollment of H.R. 1520."
   },
+  "hconres130": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Expressing the sense of Congress that the public disclosure of confidential national security information by members and staff of Congress should result in a criminal referral to the Department of Justice or a referral to the appropriate ethics committee, and for other purposes."
+  },
+  "hconres22": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for a ceremony to present the Congressional Gold Medals awarded under the \u2018Six Triple Eight\u2019 Congressional Gold Medal Act of 2021."
+  },
+  "hconres24": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for an event to celebrate the birthday of King Kamehameha I."
+  },
   "hconres38": {
    "names": [],
    "stage": "introduced",
    "suggested": [],
    "title": "Directing the President pursuant to section 5(c) of the War Powers Resolution to remove United States Armed Forces from unauthorized hostilities in the Islamic Republic of Iran."
+  },
+  "hconres39": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for a ceremony to present the Congressional Gold Medals awarded under the Harlem Hellfighters Congressional Gold Medal Act."
   },
   "hconres40": {
    "names": [],
@@ -117,6 +141,12 @@
     "iran war bill"
    ],
    "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran."
+  },
+  "hconres9": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Authorizing the use of the Capitol Grounds for the National Peace Officers Memorial Service and the National Honor Guard and Pipe Band Exhibition."
   },
   "hconres96": {
    "names": [],
@@ -726,6 +756,54 @@
     "tax refund act"
    ],
    "title": "Recovery of Stolen Checks Act"
+  },
+  "hr11579": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To amend the Epstein Files Transparency Act to protect victims, witnesses, innocent individuals, and Federal law enforcement personnel, and for other purposes."
+  },
+  "hr11580": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To prevent foreign adversaries from threatening the national security of the United States by extracting key technical features of closed-source, American-owned artificial intelligence models, and for other purposes."
+  },
+  "hr11581": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To amend the Epstein Files Transparency Act with respect to victim access."
+  },
+  "hr11582": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To amend the Food and Nutrition Act of 2008 to allow the Secretary of Agriculture, at the request of a State agency, to carry out a demonstration project in that State regarding staffing flexibility under the supplemental nutrition assistance program, and for other purposes."
+  },
+  "hr11583": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To direct the Secretary of Veterans Affairs to establish a demonstration program to evaluate impact-absorbing flooring systems for reducing fall-related injuries among veterans residing in Department of Veterans Affairs Community Living Centers and State Veterans Homes, and for other purposes."
+  },
+  "hr11584": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To amend section 552 of title 5, United States Code, to require the public availability of certain information relating to certain speeches and meetings of the heads of agencies, and for other purposes."
+  },
+  "hr11585": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To address research on, and improve access to, supportive services for individuals with Long COVID."
+  },
+  "hr11586": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To amend the Public Health Service Act to establish within the National Institutes of Health the Office of Infection-Associated Chronic Conditions and Illnesses, and for other purposes."
   },
   "hr1163": {
    "names": [
@@ -3364,6 +3442,17 @@
    "suggested": [],
    "title": "Enhancing Safety for Animals Act of 2025"
   },
+  "hr4256": {
+   "names": [
+    "digital coast reauthorization act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "digital coast act",
+    "digital coast reauthorization act"
+   ],
+   "title": "Digital Coast Reauthorization Act of 2025"
+  },
   "hr428": {
    "names": [],
    "stage": "first",
@@ -4247,6 +4336,18 @@
    ],
    "title": "Stress Testing Accountability and Transparency Act"
   },
+  "hr5276": {
+   "names": [
+    "community bank act",
+    "community bank lift act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "community bank act",
+    "community bank lift act"
+   ],
+   "title": "Community Bank LIFT Act"
+  },
   "hr5284": {
    "names": [
     "social security retirement bill"
@@ -4256,6 +4357,16 @@
     "social security retirement bill"
    ],
    "title": "Claiming Age Clarity Act"
+  },
+  "hr5291": {
+   "names": [
+    "merchant banking act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "merchant banking act"
+   ],
+   "title": "Merchant Banking Modernization Act"
   },
   "hr5317": {
    "names": [
@@ -4276,6 +4387,18 @@
     "russia sanctions act"
    ],
    "title": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026"
+  },
+  "hr5344": {
+   "names": [
+    "kleptocracy act",
+    "kleptocracy asset act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "kleptocracy act",
+    "kleptocracy asset act"
+   ],
+   "title": "Kleptocracy Asset Recovery Rewards Program Act"
   },
   "hr5345": {
    "names": [
@@ -4344,12 +4467,14 @@
   "hr5371": {
    "names": [
     "continuing appropriations act",
-    "continuing appropriations agriculture act"
+    "continuing appropriations agriculture act",
+    "continuing appropriations agriculture legislative act"
    ],
    "stage": "law",
    "suggested": [
     "continuing appropriations act",
-    "continuing appropriations agriculture act"
+    "continuing appropriations agriculture act",
+    "continuing appropriations agriculture legislative act"
    ],
    "title": "Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026"
   },
@@ -5449,6 +5574,12 @@
     "financial aid bill"
    ],
    "title": "College Financial Aid Clarity Act of 2025"
+  },
+  "hr6504": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "An act to treat amounts received as a result of the Texas Smokehouse Creek Fire and the Texas Windy Deuce Fire as qualified wildfire relief payments."
   },
   "hr6506": {
    "names": [
@@ -9686,6 +9817,12 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 7006) making further consolidated appropriations for the fiscal year ending September 30, 2026, and for other purposes."
   },
+  "s1000": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to establish an Ambassador-at-Large for Arctic Affairs."
+  },
   "s1003": {
    "names": [
     "shark alert act"
@@ -10386,6 +10523,16 @@
    ],
    "title": "DeOndra Dixon INCLUDE Project Act of 2026"
   },
+  "s1854": {
+   "names": [
+    "haiti transparency act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "haiti transparency act"
+   ],
+   "title": "Haiti Criminal Collusion Transparency Act of 2025"
+  },
   "s1860": {
    "names": [],
    "stage": "committee",
@@ -10558,6 +10705,12 @@
    ],
    "title": "Chugach Alaska Land Exchange Oil Spill Recovery Act of 2025"
   },
+  "s2018": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to modify certain limitations and exclusions regarding defense articles and requirements regarding security assistance and sales with respect to the Republic of Cyprus."
+  },
   "s2019": {
    "names": [
     "traps act"
@@ -10634,6 +10787,16 @@
    ],
    "title": "Integrated Ocean Observation System Reauthorization Act of 2025"
   },
+  "s2130": {
+   "names": [
+    "aukus act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "aukus act"
+   ],
+   "title": "AUKUS Improvement Act of 2025"
+  },
   "s2132": {
    "names": [
     "foreign influence act"
@@ -10643,6 +10806,12 @@
     "foreign influence act"
    ],
    "title": "CLEAR Path Act"
+  },
+  "s2146": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "China Exchange Rate Transparency Act of 2025"
   },
   "s216": {
    "names": [
@@ -10707,6 +10876,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Critical Undersea Infrastructure Resilience Initiative Act"
+  },
+  "s2224": {
+   "names": [
+    "taiwan solidarity act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "taiwan solidarity act"
+   ],
+   "title": "Taiwan International Solidarity Act"
   },
   "s2232": {
    "names": [],
@@ -10971,6 +11150,12 @@
    ],
    "title": "Retire through Ownership Act"
   },
+  "s2424": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "THINK TWICE Act of 2025"
+  },
   "s2432": {
    "names": [],
    "stage": "first",
@@ -11085,6 +11270,17 @@
    ],
    "title": "Shawnee National Forest Conservation Act of 2025"
   },
+  "s2550": {
+   "names": [
+    "critical minerals partnership act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "critical minerals act",
+    "critical minerals partnership act"
+   ],
+   "title": "Critical Minerals Partnership Act of 2025"
+  },
   "s2554": {
    "names": [
     "alaska native recognition act"
@@ -11165,11 +11361,29 @@
    ],
    "title": "Bottles and Breastfeeding Equipment Screening Enhancement Act"
   },
+  "s2626": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Strengthening United States Leadership at the IDB Act"
+  },
   "s2644": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Camden National Battlefield Park Study Act"
+  },
+  "s2657": {
+   "names": [
+    "stop act",
+    "stop china act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "stop act",
+    "stop china act"
+   ],
+   "title": "STOP China and Russia Act of 2025"
   },
   "s2658": {
    "names": [
@@ -11212,6 +11426,16 @@
     "vsafe act"
    ],
    "title": "VSAFE Act of 2025"
+  },
+  "s2684": {
+   "names": [
+    "taiwan partnership act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "taiwan partnership act"
+   ],
+   "title": "United States - Taiwan Partnership in the Americas Act"
   },
   "s269": {
    "names": [
@@ -11441,6 +11665,12 @@
    ],
    "title": "Lower Colorado River Multi-Species Conservation Program Amendment Act of 2025"
   },
+  "s2918": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "REPO Implementation Act of 2025"
+  },
   "s2933": {
    "names": [],
    "stage": "second",
@@ -11607,6 +11837,12 @@
     "prison safety act"
    ],
    "title": "Prison Staff Safety Enhancement Act"
+  },
+  "s3095": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "An original bill to require the Secretary of Agriculture to convey a parcel of property of the Forest Service to Perry County, Arkansas, and for other purposes."
   },
   "s3097": {
    "names": [],
@@ -13917,6 +14153,16 @@
    ],
    "title": "American Glove Act of 2026"
   },
+  "s81": {
+   "names": [
+    "guidance clarity act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "guidance clarity act"
+   ],
+   "title": "Guidance Clarity Act of 2025"
+  },
   "s815": {
    "names": [],
    "stage": "committee",
@@ -13958,6 +14204,16 @@
     "sea turtle rescue assistance act"
    ],
    "title": "Sea Turtle Rescue Assistance and Rehabilitation Act of 2025"
+  },
+  "s848": {
+   "names": [
+    "report act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "report act"
+   ],
+   "title": "REPORT Act"
   },
   "s850": {
    "names": [],
@@ -14104,6 +14360,12 @@
    "suggested": [],
    "title": "Rural Broadband Protection Act of 2025"
   },
+  "sconres12": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A concurrent resolution authorizing the use of Emancipation Hall in the Capitol Visitor Center for a ceremony to present the Congressional Gold Medal, collectively, to the United States Army Rangers Veterans of World War II."
+  },
   "sconres25": {
    "names": [],
    "stage": "first",
@@ -14164,6 +14426,16 @@
    "suggested": [],
    "title": "A joint resolution providing for the appointment of Rachel Brand, James F. Dicke II, Hope Eccles, and Christine Udvar-Hazy, and the reappointment of Denise O'Leary and Franklin D. Raines, as citizen regents of the Board of Regents of the Smithsonian Institution."
   },
+  "sjres77": {
+   "names": [
+    "canada tariff bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "canada tariff bill"
+   ],
+   "title": "A joint resolution terminating the national emergency declared to impose duties on articles imported from Canada."
+  },
   "sjres80": {
    "names": [
     "alaska oil leasing bill"
@@ -14173,6 +14445,22 @@
     "alaska oil leasing bill"
    ],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"National Petroleum Reserve in Alaska Integrated Activity Plan Record of Decision\"."
+  },
+  "sjres81": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A joint resolution terminating the national emergency declared to impose duties on articles imported from Brazil."
+  },
+  "sjres88": {
+   "names": [
+    "tariff emergency act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "tariff emergency act"
+   ],
+   "title": "A joint resolution terminating the national emergency declared to impose global tariffs."
   },
   "sres1000": {
    "names": [],
@@ -14234,6 +14522,12 @@
    "suggested": [],
    "title": "A resolution honoring the life of Kansas City, Kansas police officer Hunter Simoncic."
   },
+  "sres399": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the people of North Macedonia on the 34th anniversary of their independence and celebrating the 30th anniversary of diplomatic relations between North Macedonia and the United States."
+  },
   "sres425": {
    "names": [],
    "stage": "first",
@@ -14246,6 +14540,12 @@
    "suggested": [],
    "title": "A resolution condemning the dictator of the People's Republic of China, Xi Jinping, for deceit, undermining prospects for peace and security, and orchestrating crimes against humanity."
   },
+  "sres459": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the strategic importance of the C5+1 diplomatic platform and recognizing the deepening partnership between the United States and the nations of Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, and Uzbekistan."
+  },
   "sres463": {
    "names": [],
    "stage": "first",
@@ -14257,6 +14557,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution supporting the designation of October 30 as the \"International Day of Political Prisoners\"."
+  },
+  "sres482": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the week of November 3 through November 7, 2025, as \"National Veterans Small Business Week\"."
   },
   "sres483": {
    "names": [],
