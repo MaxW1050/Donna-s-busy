@@ -132,6 +132,12 @@
    "suggested": [],
    "title": "Strengthening Oversight in Public Buildings Act of 2026"
   },
+  "hr10306": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Technical Correction to the Shoshone-Paiute Tribes of the Duck Valley Reservation Water Rights Settlement Act of 2025"
+  },
   "hr1031": {
    "names": [],
    "stage": "committee",
@@ -151,6 +157,12 @@
     "main street act"
    ],
    "title": "Combating Foreign Threats to Main Street Act of 2026"
+  },
+  "hr10352": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "504 Program Level Flexibility Act"
   },
   "hr10353": {
    "names": [
@@ -333,6 +345,12 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 300 Macedonia Lane in Knoxville, Tennessee, as the \"Reverend Harold Middlebrook Post Office Building\"."
   },
+  "hr1382": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To amend the Federal Water Pollution Control Act with respect to San Francisco Bay restoration, and for other purposes."
+  },
   "hr1431": {
    "names": [],
    "stage": "second",
@@ -444,6 +462,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1200 William Street, Room 200, in Buffalo, New York, as the \"William J. Donovan Post Office Building\"."
+  },
+  "hr1721": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Critical Infrastructure Manufacturing Feasibility Act"
   },
   "hr1729": {
    "names": [
@@ -595,6 +619,26 @@
    ],
    "title": "Eastern Band of Cherokee Historic Lands Reacquisition Act"
   },
+  "hr227": {
+   "names": [
+    "clergy act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "clergy act"
+   ],
+   "title": "Clergy Act"
+  },
+  "hr2283": {
+   "names": [
+    "veteran mental health act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veteran mental health act"
+   ],
+   "title": "Recognizing Community Organizations for Veteran Engagement and Recovery Act"
+  },
   "hr2290": {
    "names": [],
    "stage": "second",
@@ -659,6 +703,12 @@
    ],
    "title": "CREATE AI Act of 2026"
   },
+  "hr2388": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Lower Elwha Klallam Tribe Project Lands Restoration Act"
+  },
   "hr2466": {
    "names": [],
    "stage": "second",
@@ -684,6 +734,18 @@
     "semiconductor act"
    ],
    "title": "Securing Semiconductor Supply Chains Act of 2025"
+  },
+  "hr2481": {
+   "names": [
+    "romance scam act",
+    "romance scam prevention act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "romance scam act",
+    "romance scam prevention act"
+   ],
+   "title": "Romance Scam Prevention Act"
   },
   "hr2488": {
    "names": [],
@@ -855,6 +917,12 @@
    "suggested": [],
    "title": "Improving Seniors\u2019 Timely Access to Care Act of 2026"
   },
+  "hr3620": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Southcentral Foundation Land Transfer Act of 2025"
+  },
   "hr375": {
    "names": [
     "ohia death bill"
@@ -929,6 +997,16 @@
    "suggested": [],
    "title": "To name the Department of Veterans Affairs community-based outpatient clinic in San Jose, California, as the \"Corporal Patrick D. Tillman VA Clinic\"."
   },
+  "hr4307": {
+   "names": [
+    "human trafficking act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "human trafficking act"
+   ],
+   "title": "Enhancing Detection of Human Trafficking Act"
+  },
   "hr4382": {
    "names": [
     "olympic coins act"
@@ -979,6 +1057,16 @@
    "suggested": [],
    "title": "To amend chapters 4, 10, and 131 of title 5, United States Code, as necessary to keep those chapters current and to correct related technical errors."
   },
+  "hr4467": {
+   "names": [
+    "vicksburg park bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "vicksburg park bill"
+   ],
+   "title": "Vicksburg National Military Park Boundary Modification Act"
+  },
   "hr4490": {
    "names": [],
    "stage": "second",
@@ -1008,6 +1096,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "Technical Corrections to the Northwestern New Mexico Rural Water Projects Act, Taos Pueblo Indian Water Rights Settlement Act, and Aamodt Litigation Settlement Act"
+  },
+  "hr4615": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Small Business Payment for Performance Act of 2026"
   },
   "hr4624": {
    "names": [
@@ -1120,6 +1214,16 @@
     "social security retirement bill"
    ],
    "title": "Claiming Age Clarity Act"
+  },
+  "hr5345": {
+   "names": [
+    "identity theft act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "identity theft act"
+   ],
+   "title": "Improving Social Security\u2019s Service to Victims of Identity Theft Act"
   },
   "hr5349": {
    "names": [
@@ -1347,6 +1451,16 @@
    ],
    "title": "Wintergreen Emergency Egress Act"
   },
+  "hr6380": {
+   "names": [
+    "chiricahua national park act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "chiricahua national park act"
+   ],
+   "title": "Chiricahua National Park Act"
+  },
   "hr6392": {
    "names": [
     "home school graduation act",
@@ -1381,6 +1495,16 @@
    "suggested": [],
    "title": "To amend the Internal Revenue Code of 1986 to establish an exception for multiemployer plan participants to the requirements for automatic enrollment."
   },
+  "hr6698": {
+   "names": [
+    "veterans appeals act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans appeals act"
+   ],
+   "title": "Board of Veterans Appeals Annual Report Transparency Act of 2025"
+  },
   "hr6703": {
    "names": [
     "america the beautiful act"
@@ -1390,6 +1514,12 @@
     "america the beautiful act"
    ],
    "title": "America the Beautiful Act"
+  },
+  "hr677": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "EARA"
   },
   "hr6808": {
    "names": [],
@@ -1409,11 +1539,27 @@
    "suggested": [],
    "title": "To designate the community-based outpatient clinic of the Department of Veterans Affairs in Lafayette, Louisiana, as the \"Rodney C. Hamilton Sr. VA Clinic\"."
   },
+  "hr6993": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "BEACON Act of 2026"
+  },
   "hr6995": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 825 Highway 198 in Beaumont, Mississippi, as the \"Jeremy Malone Post Office\"."
+  },
+  "hr7022": {
+   "names": [
+    "mystic alerts act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "mystic alerts act"
+   ],
+   "title": "Mystic Alerts Act"
   },
   "hr7030": {
    "names": [],
@@ -1440,6 +1586,12 @@
    "stage": "first",
    "suggested": [],
    "title": "SECURE Grid Act"
+  },
+  "hr7260": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "National Cemetery Administration Annual Report Act of 2026"
   },
   "hr7269": {
    "names": [],
@@ -1523,15 +1675,23 @@
    ],
    "title": "American Battlefield Protection Program Amendments Act of 2026"
   },
+  "hr7683": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "VA Fiscal Management Modernization Act"
+  },
   "hr7730": {
    "names": [
     "bankruptcy act",
-    "bankruptcy threshold act"
+    "bankruptcy threshold act",
+    "bankruptcy threshold adjustment act"
    ],
    "stage": "law",
    "suggested": [
     "bankruptcy act",
-    "bankruptcy threshold act"
+    "bankruptcy threshold act",
+    "bankruptcy threshold adjustment act"
    ],
    "title": "Bankruptcy Threshold Adjustment Act"
   },
@@ -1540,6 +1700,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 201 East Grant Avenue in Georgetown, Ohio, as the \"Ulysses S. Grant Post Office Building\"."
+  },
+  "hr7831": {
+   "names": [
+    "drill act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "drill act"
+   ],
+   "title": "License to Drill Act"
   },
   "hr7834": {
    "names": [
@@ -1582,6 +1752,12 @@
     "buffalo management act"
    ],
    "title": "Don Young Doug LaMalfa Indian Buffalo Management Act"
+  },
+  "hr8183": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "MATCH Act of 2026"
   },
   "hr8195": {
    "names": [
@@ -1650,6 +1826,12 @@
    "stage": "first",
    "suggested": [],
    "title": "To change the address of the postal facility designated in honor of Specialist Jeffrey L. White, Jr."
+  },
+  "hr837": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "To require the Secretary of Agriculture to convey the Pleasant Valley Ranger District Administrative Site to Gila County, Arizona."
   },
   "hr8409": {
    "names": [],
@@ -1971,6 +2153,12 @@
    ],
    "title": "Officer Leslie Coffelt U.S. Secret Service Police Act"
   },
+  "hr952": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Reversionary Interest Conveyance Act"
+  },
   "hr9570": {
    "names": [],
    "stage": "second",
@@ -2278,6 +2466,14 @@
    "suggested": [],
    "title": "A bill to amend the John D. Dingell, Jr. Conservation, Management, and Recreation Act to reauthorize the National Volcano Early Warning and Monitoring System, and for other purposes."
   },
+  "s1055": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "indian health parity act"
+   ],
+   "title": "Indian Health Service Emergency Claims Parity Act"
+  },
   "s1092": {
    "names": [
     "wipe act"
@@ -2442,6 +2638,28 @@
    ],
    "title": "Living Donor Protection Act of 2025"
   },
+  "s1564": {
+   "names": [
+    "floodplain act",
+    "floodplain enhancement act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "floodplain act",
+    "floodplain enhancement act"
+   ],
+   "title": "Floodplain Enhancement and Recovery Act"
+  },
+  "s1574": {
+   "names": [
+    "tribal evidence act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "tribal evidence act"
+   ],
+   "title": "Tribal Access to Electronic Evidence Act"
+  },
   "s162": {
    "names": [],
    "stage": "second",
@@ -2590,6 +2808,16 @@
    ],
    "title": "BARK Act of 2025"
   },
+  "s195": {
+   "names": [
+    "music tourism act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "music tourism act"
+   ],
+   "title": "American Music Tourism Act of 2025"
+  },
   "s1954": {
    "names": [
     "biosimilar act",
@@ -2735,6 +2963,26 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 154 First Avenue East in Jerome, Idaho, as the \"Representative Maxine Bell Post Office\"."
   },
+  "s240": {
+   "names": [
+    "crow water rights bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "crow water rights bill"
+   ],
+   "title": "Crow Tribe Water Rights Settlement Amendments Act of 2025"
+  },
+  "s2403": {
+   "names": [
+    "esop act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "esop act"
+   ],
+   "title": "Retire through Ownership Act"
+  },
   "s2432": {
    "names": [],
    "stage": "first",
@@ -2762,6 +3010,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Reserve Organization of America Charter Amendments Act of 2026"
+  },
+  "s2498": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "National Park System Long-Term Lease Investment Act"
   },
   "s2511": {
    "names": [
@@ -2897,6 +3151,16 @@
     "katahdin woods bill"
    ],
    "title": "Katahdin Woods and Waters National Monument Access Act"
+  },
+  "s283": {
+   "names": [
+    "seafood enforcement act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "seafood enforcement act"
+   ],
+   "title": "Illegal Red Snapper and Tuna Enforcement Act"
   },
   "s2883": {
    "names": [
@@ -3059,6 +3323,16 @@
    ],
    "title": "Chip Equipment Quality, Usefulness, and Integrity Protection Act of 2026"
   },
+  "s3315": {
+   "names": [
+    "health care cybersecurity act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "health care cybersecurity act"
+   ],
+   "title": "Health Care Cybersecurity and Resiliency Act of 2026"
+  },
   "s3321": {
    "names": [
     "family leave act"
@@ -3086,6 +3360,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 14855 South Van Dyke Road in Plainfield, Illinois, as the \"Staff Sergeant Jose Duenez Jr. Post Office Building\"."
+  },
+  "s3383": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Unlocking Native Lands and Opportunities for Commerce and Key Economic Developments Act of 2025"
   },
   "s3444": {
    "names": [],
@@ -3732,6 +4012,18 @@
    "suggested": [],
    "title": "ITS Codification Act"
   },
+  "s4974": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Making America's Food Safer Act"
+  },
+  "s5045": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Wildfire Emissions Prevention Act of 2026"
+  },
   "s5171": {
    "names": [],
    "stage": "first",
@@ -3768,6 +4060,16 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 200 1st Avenue Southeast in Austin, Minnesota, as the \"John Madden Memorial Post Office\"."
   },
+  "s5249": {
+   "names": [
+    "american fuel act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "american fuel act"
+   ],
+   "title": "MORE American Fuel Act of 2026"
+  },
   "s5251": {
    "names": [],
    "stage": "committee",
@@ -3785,6 +4087,16 @@
     "drug pricing bill"
    ],
    "title": "Prescription Pricing for the People Act of 2025"
+  },
+  "s528": {
+   "names": [
+    "great lakes act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "great lakes act"
+   ],
+   "title": "GLRI Act of 2026"
   },
   "s5289": {
    "names": [
@@ -3853,6 +4165,14 @@
     "telecommunications cybersecurity act"
    ],
    "title": "Telecommunications Cybersecurity and Resilience Act"
+  },
+  "s5600": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "traumatic brain injury act"
+   ],
+   "title": "Dennis John Benigno Traumatic Brain Injury Program Reauthorization Act of 2026"
   },
   "s5663": {
    "names": [],
@@ -4007,6 +4327,12 @@
     "baby changing act"
    ],
    "title": "Baby Changing on Board Act"
+  },
+  "s766": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Billion Dollar Boondoggle Act of 2025"
   },
   "s789": {
    "names": [

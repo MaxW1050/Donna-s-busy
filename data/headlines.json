@@ -1,6 +1,12 @@
 {
  "hits": [
   {
+   "bill": "hr11270",
+   "date": "2026-12-24",
+   "source": "CBS News Politics",
+   "title": "Trump signs farm bill, thanking Democrats and Republicans for its passage"
+  },
+  {
    "bill": "s2557",
    "date": "2026-12-23",
    "source": "NPR Politics",
