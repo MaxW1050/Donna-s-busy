@@ -96,13 +96,15 @@ Decided Dec 24: show the deadline date. Label a bill "Pocket vetoed by the Presi
 
 ### Task 4: Report a signing or veto from the news as not yet official
 
-**Files:** `worker/src/news.js`, `state.js`, `watcher.js`; `js/app.js` (`waitingFor`, `unofficial`, `popText`); `Rules.swift`; tests `worker/test/news.test.js`, `state.test.js`.
+Decided Dec 24: the report shows in History only. It changes nothing on the progress line, including the popup over it.
+
+**Files:** `worker/src/news.js`, `state.js`, `watcher.js`; `js/app.js` (`waitingFor`, `unofficial`); `Rules.swift`; tests `worker/test/news.test.js`, `state.test.js`.
 
 **Interfaces:** `claims()` can return `{bill, chamber: "president", outcome: "signed"|"vetoed"}`. The watcher's bill records gain `presented`, `vetoed` and `updated`.
 
 - [ ] Tests, claimed: "Trump signs farm bill into law", "Trump vetoes Epstein bill". Not claimed: "Trump to sign farm bill", "Trump set to sign farm bill", "Will Trump sign the farm bill?", "Trump signs order on food stamps under farm bill".
 - [ ] Tests in `state.test.js`: a report opens only for a presented bill, for news published after presentment, and is dropped once the bill is law or vetoed.
-- [ ] Implement. History line: "AP and UPI report the President signed this bill. Not yet official." Popup: "Signing reported, not yet official".
+- [ ] Implement. History line: "AP and UPI report the President signed this bill. Not yet official."
 - [ ] `(cd worker && npm test)`, port, `swift test`, commit: "Report presidential action from the news as unofficial".
 - [ ] After merge, deploy the worker with `npx wrangler deploy` in `worker/`. Merging does not do it.
 
