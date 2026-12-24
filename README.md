@@ -9,7 +9,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 ### Features
 
 - **A five-station progress line for every bill.** Introduced, Committee, First chamber, Second chamber, President. Hover or tap a station to see what happened there.
-- **A popup over the next step.** It shows the latest floor action ("Senate cloture agreed 92-7, Dec 17") or when the chamber votes next ("Next session Dec 21, 9 AM ET").
+- **A popup over the next step.** It shows the latest floor action ("Senate cloture agreed 92-7, Dec 17") or when the chamber votes next ("Next session Dec 21, 9 AM ET"). A bill on the President's desk shows when it was presented and the last day to sign it ("Sign by Dec 30"): the tenth day after presentment, not counting Sundays. Once that passes, it says the outcome is awaited and names none.
 - **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
 - **Media buzz.** Bills are sorted by how many news headlines mention them this week.
 - **Companion bills.** When the House and Senate hold identical bills, the page shows both lines and makes clear only one can be signed.

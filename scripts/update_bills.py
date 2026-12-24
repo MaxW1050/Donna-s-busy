@@ -28,7 +28,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import twins
@@ -512,6 +512,15 @@ def congress_end(congress):
     return date(1789 + 2 * congress, 1, 3)
 
 
+def signing_deadline(presented):
+    """The President's last day to sign or veto: the tenth day after the bill was presented, not counting Sundays."""
+    day, left = presented, 10
+    while left:
+        day += timedelta(days=1)
+        left -= day.weekday() != 6
+    return day
+
+
 # A motion that ends any second vote: the Senate tables the motion to reconsider, the House lays it on the table
 TABLED = re.compile(r"table the motion to reconsider\b.*\bfailed of passage.*\bagreed to|motion to reconsider laid on the table", re.I)
 
@@ -584,6 +593,10 @@ def build_bill(entry, old=None, with_summary=True, today=None):
             out["vetoFinal"] = True
             out["next"] = "The veto stands: Congress can no longer override it."
         out["tips"]["law"] = f"President vetoed the bill, {nice_date(veto['date'])}."
+    sent = next((e["date"] for e in events if e["text"] == "Presented to the President."), None)
+    signed = any(a["text"].startswith("Signed by President") for a in actions)
+    if sent and stage != "law" and not veto and not signed:
+        out["signBy"] = signing_deadline(date.fromisoformat(sent)).isoformat()
     if voted_down(actions, stage, origin):
         # The station it failed to reach (drawn as the solid red station) shows the vote that stopped it.
         out["rejected"] = True
@@ -602,7 +615,7 @@ def is_settled(b):
 
 def slim_twin(b, how):
     """The part of a built bill the page needs to draw its twin's progress line."""
-    keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "vetoed", "vetoFinal", "rejected")
+    keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "signBy", "vetoed", "vetoFinal", "rejected")
     return {**{k: b[k] for k in keys if k in b}, "how": how}
 
 
@@ -726,9 +739,20 @@ def list_mark(entry, bill, lines):
     return [entry, lines.get(entry_id(entry)), lines.get(twin["id"]) if twin else None]
 
 
-def miswritten(card):
+def desk_stale(card, today):
+    """A bill on the President's desk with no signing deadline yet, or past it: what happened since can change it
+    although the list shows nothing new."""
+    if not card.get("presented") or card.get("stage") == "law" or card.get("vetoed"):
+        return False
+    return card.get("signBy", "") < today.isoformat()
+
+
+def miswritten(card, today=None):
     """A card with a mistake since fixed (its title repeated in the description, a veto override read as a
     signature): built again although its bill has not moved."""
+    today = today or date.today()
+    if desk_stale(card, today) or desk_stale(card.get("twin") or {}, today):
+        return True
     summary = card.get("summary", "")
     if untitled(summary) != summary:
         return True

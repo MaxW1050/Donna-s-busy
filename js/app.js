@@ -192,9 +192,17 @@
   /* Both chambers agree on the text but the bill has not been sent to the President yet. It is being "enrolled":
      the originating chamber prepares the final copy and its leaders sign it. */
   const preparing = (b) => b.cleared && !b.presented;
+  /* On the desk: when it was presented and the last day to sign or veto it (not counting Sundays, worked out by
+     scripts/update_bills.py). After that day the record decides the outcome, so none is named here. */
+  const monthDay = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  function deskText(b) {
+    if (!b.signBy) return concise(b.tips.law);
+    return easternDay(Date.now()) > b.signBy ? glue("Window ended " + monthDay(b.signBy) + ". Awaiting the record")
+      : concise(b.tips.law) + "\n" + glue("Sign by " + monthDay(b.signBy));
+  }
   function popText(b, i) {
     if (preparing(b)) return "Being prepared for the President";
-    if (b.presented && b.tips && b.tips.law && b.stage !== "law") return concise(b.tips.law);  // the bill is on the President's desk: say so, not what the floor did before
+    if (b.presented && b.tips && b.tips.law && b.stage !== "law") return deskText(b);  // the bill is on the President's desk: say so, not what the floor did before
     const live = window.LIVE && window.LIVE.bills && window.LIVE.bills[b.id];
     if (live && live.note) return glue(live.note.charAt(0).toUpperCase() + live.note.slice(1));
     const iso = convene(b, i);
@@ -294,7 +302,7 @@
     const nodes = shown.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && isGone ? " gone-stop" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" + (dead ? " dead" : "") : "") + (i === N - 1 && result === "ok" ? " fin" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
     const spark = reach > 0 ? '<i class="spark" style="--end:' + (10 + reach / N * 100).toFixed(2) + '%"></i>' : "";
     const text = withPop && waiting && popText(b, step);
-    const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
+    const pop = text ? '<span class="pop' + (text.includes("\n") ? " two" : "") + '" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
     const scale = shown.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '" style="' + at(i) + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + shown.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +

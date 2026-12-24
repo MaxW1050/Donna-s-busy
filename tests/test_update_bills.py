@@ -128,6 +128,49 @@ class StageTests(unittest.TestCase):
             self.assertEqual(dates, sorted(dates))
 
 
+def presented_bill(presented="2026-12-18", extra=(), today=date(2026, 12, 24)):
+    """A House bill on the President's desk, built from made-up API responses."""
+    actions = [{"actionDate": presented, "text": "Presented to President."}, *extra]
+    bill = {"title": "Desk Act", "originChamber": "House", "introducedDate": "2026-01-05"}
+
+    def fetch(path, **params):
+        return {"actions": actions[::-1]} if path.endswith("/actions") else {"bill": bill}
+
+    with mock.patch.object(ub, "fetch", fetch):
+        return ub.build_bill({"congress": 119, "type": "hr", "number": 1}, None, False, today)
+
+
+class SigningDeadlineTests(unittest.TestCase):
+    """The President has ten days, not counting Sundays, from the day a bill is presented."""
+
+    def test_the_tenth_day_after_skips_sundays(self):
+        self.assertEqual(ub.signing_deadline(date(2026, 12, 18)), date(2026, 12, 30))
+
+    def test_a_window_that_crosses_new_year(self):
+        self.assertEqual(ub.signing_deadline(date(2026, 12, 22)), date(2027, 1, 2))
+
+    def test_a_bill_on_the_desk_says_when_the_window_ends(self):
+        self.assertEqual(presented_bill()["signBy"], "2026-12-30")
+
+    def test_a_signed_or_vetoed_bill_has_no_deadline(self):
+        for text in ("Signed by President.", "Vetoed by President.", "Became Public Law No: 119-200."):
+            with self.subTest(text):
+                self.assertNotIn("signBy", presented_bill(extra=[{"actionDate": "2026-12-21", "text": text}]))
+
+    def test_a_companion_carries_its_deadline(self):
+        self.assertEqual(ub.slim_twin(presented_bill(), "text")["signBy"], "2026-12-30")
+
+    def test_a_card_on_the_desk_without_a_deadline_is_built_again(self):
+        card = presented_bill()
+        self.assertFalse(ub.miswritten(card, date(2026, 12, 24)))
+        del card["signBy"]
+        self.assertTrue(ub.miswritten(card, date(2026, 12, 24)))
+        self.assertTrue(ub.miswritten({"id": "s1", "twin": card}, date(2026, 12, 24)))
+
+    def test_a_card_past_its_deadline_is_built_again(self):
+        self.assertTrue(ub.miswritten(presented_bill(), date(2026, 12, 31)))
+
+
 class BriefTests(unittest.TestCase):
     def test_drops_filler_and_calendar_numbers(self):
         self.assertEqual(
