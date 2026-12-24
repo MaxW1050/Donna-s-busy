@@ -81,15 +81,15 @@ Decided Dec 24: no reset. The 119th Congress stays on the site and the 120th is 
 
 ### Task 3: Show the signing deadline and label a pocket veto
 
-Decided Dec 24: show the deadline date. Label a bill "Pocket vetoed by the President" only once the official record says so, never because the date passed.
+Decided Dec 24: show the deadline date. Label a bill "Pocket vetoed by the President" only once a pocket veto has actually happened, even if Congress.gov does not use those words: its deadline passed, it was not signed, and Congress had adjourned for good before the deadline. A passed date alone is not enough, since with Congress still meeting the bill becomes law. Congress.gov recorded the 2007 pocket veto of H.R. 1585 only as "Vetoed by President."
 
 **Files:** `scripts/update_bills.py`, `scripts/update_index.py` (`stage_of`), `js/app.js` (`popText`, `prepList`, `stageLabel`, footer), `index.html`, `Models.swift`, `Rules.swift`; tests `tests/test_update_bills.py`.
 
 **Interfaces:** Produces `signing_deadline(presented: date) -> date` (tenth day after, Sundays not counted) and `bill["signBy"]` (ISO date) on presented bills that are neither law nor vetoed.
 
-- [ ] Tests: Dec 18, 2026 gives Dec 30, 2026; Dec 22, 2026 gives Jan 2, 2027. A recorded pocket veto gives `vetoed`, `vetoFinal` and `pocketVetoed`; a passed deadline alone gives none of them.
-- [ ] Confirm Congress.gov's wording for a pocket veto from a past one through the API, and use it in the test.
-- [ ] Label a recorded pocket veto "Pocket vetoed by the President", with the red line of a veto that stands.
+- [ ] Tests: Dec 18, 2026 gives Dec 30, 2026; Dec 22, 2026 gives Jan 2, 2027. Deadline passed, no law and Congress adjourned for good gives `vetoed`, `vetoFinal` and `pocketVetoed`; a passed deadline alone, or an adjournment not known, gives none of them.
+- [ ] Find an official source that says when Congress has adjourned for good, and test against a saved response. If none can be read, stop and ask before going further.
+- [ ] Label it "Pocket vetoed by the President", with the red line of a veto that stands.
 - [ ] Popup on the desk: "Presented to the President, Dec 18" then "Sign by Dec 30". Once the date passes: "Window ended Dec 30. Awaiting the record". Never guess the outcome.
 - [ ] Footer copy: "The 119th Congress ends on January 3, 2027. Bills still in Congress then expire. A bill on the President's desk has ten days, not counting Sundays: unsigned, it becomes law, unless Congress has adjourned and so cannot take it back (a pocket veto)."
 - [ ] Port, regenerate golden, test, commit: "Show the signing deadline and label pocket vetoes".
