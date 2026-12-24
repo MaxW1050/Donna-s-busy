@@ -800,6 +800,20 @@
    "suggested": [],
    "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027"
   },
+  "hr1531": {
+   "names": [
+    "taiwan act",
+    "protect act",
+    "protect taiwan act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "taiwan act",
+    "protect act",
+    "protect taiwan act"
+   ],
+   "title": "PROTECT Taiwan Act"
+  },
   "hr1550": {
    "names": [],
    "stage": "law",
@@ -1014,6 +1028,12 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 840 Front Street in Casselton, North Dakota, as the \"Commander Delbert Austin Olson Post Office\"."
   },
+  "hr1834": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To advance policy priorities that will break the gridlock."
+  },
   "hr184": {
    "names": [],
    "stage": "committee",
@@ -1203,6 +1223,16 @@
     "recycling infrastructure act"
    ],
    "title": "Recycling Infrastructure and Accessibility Act of 2025"
+  },
+  "hr2148": {
+   "names": [
+    "caregiver act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "caregiver act"
+   ],
+   "title": "Veteran Caregiver Reeducation, Reemployment, and Retirement Act"
   },
   "hr2152": {
    "names": [],
@@ -1518,6 +1548,12 @@
    ],
    "title": "Aviation Medication Transparency Act of 2025"
   },
+  "hr260": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "No Tax Dollars for Terrorists Act"
+  },
   "hr2600": {
    "names": [
     "smallsat bill"
@@ -1694,6 +1730,26 @@
    ],
    "title": "Northwest Straits Marine Conservation Initiative Reauthorization Act of 2025"
   },
+  "hr2869": {
+   "names": [
+    "ebsa transparency act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ebsa transparency act"
+   ],
+   "title": "EBSA Investigations Transparency Act"
+  },
+  "hr2870": {
+   "names": [
+    "working families flexibility act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "working families flexibility act"
+   ],
+   "title": "Working Families Flexibility Act of 2025"
+  },
   "hr2876": {
    "names": [],
    "stage": "first",
@@ -1833,6 +1889,16 @@
    "suggested": [],
    "title": "To require the Secretary of Agriculture to convey a parcel of property of the Forest Service to Perry County, Arkansas, and for other purposes."
   },
+  "hr3190": {
+   "names": [
+    "burma act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "burma act"
+   ],
+   "title": "BRAVE Burma Act"
+  },
   "hr3194": {
    "names": [
     "locomotives act"
@@ -1940,6 +2006,12 @@
    "stage": "law",
    "suggested": [],
    "title": "To authorize the President to award the Medal of Honor to James Capers, Jr., for acts of valor as a member of the Marine Corps during the Vietnam War."
+  },
+  "hr3390": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Bringing the Discount Window into the 21st Century Act"
   },
   "hr3393": {
    "names": [],
@@ -2078,6 +2150,16 @@
    ],
    "title": "Taiwan PLUS Act"
   },
+  "hr3617": {
+   "names": [
+    "critical minerals act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "critical minerals act"
+   ],
+   "title": "Securing America\u2019s Critical Minerals Supply Act"
+  },
   "hr3620": {
    "names": [],
    "stage": "law",
@@ -2100,6 +2182,18 @@
    "suggested": [],
    "title": "Small Business Artificial Intelligence Advancement Act"
   },
+  "hr3682": {
+   "names": [
+    "financial stability act",
+    "financial stability oversight act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "financial stability act",
+    "financial stability oversight act"
+   ],
+   "title": "Financial Stability Oversight Council Improvement Act of 2025"
+  },
   "hr3692": {
    "names": [
     "young fishermen s bill"
@@ -2109,6 +2203,16 @@
     "young fishermen s bill"
    ],
    "title": "Captain Accursio \u201cGus\u201d Sanfilippo Young Fishermen\u2019s Development Act"
+  },
+  "hr3706": {
+   "names": [
+    "sushi act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "sushi act"
+   ],
+   "title": "SUSHI Act"
   },
   "hr3709": {
    "names": [],
@@ -2630,6 +2734,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 6444 San Fernando Road in Glendale, California, as the \"Paul Ignatius Post Office\"."
   },
+  "hr4671": {
+   "names": [
+    "firefighter assistance act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "firefighter assistance act"
+   ],
+   "title": "Ensuring Casualty Assistance for our Firefighters Act"
+  },
   "hr4684": {
    "names": [],
    "stage": "second",
@@ -3003,6 +3117,12 @@
    "suggested": [],
    "title": "Dismantle Foreign Scam Syndicates Act"
   },
+  "hr5497": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Apostle Islands National Park and Preserve Act"
+  },
   "hr5505": {
    "names": [
     "equal access act"
@@ -3092,6 +3212,12 @@
     "lift ai act"
    ],
    "title": "LIFT AI Act"
+  },
+  "hr5616": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "$2.50 for America\u2019s 250th Act"
   },
   "hr5617": {
    "names": [
@@ -3554,6 +3680,14 @@
     "antisemitism bill"
    ],
    "title": "PEACE Act"
+  },
+  "hr6300": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "grazing act"
+   ],
+   "title": "Grasslands Grazing Act of 2025"
   },
   "hr6310": {
    "names": [],
@@ -7100,6 +7234,24 @@
    "suggested": [],
    "title": "Expressing the sense of the House of Representatives with respect to the use of artificial intelligence in the financial services and housing industries."
   },
+  "hres1042": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 2189) to modernize Federal firearms laws to account for advancements in technology and less-than-lethal weapons, and for other purposes; providing for consideration of the bill (H.R. 261) to amend the National Marine Sanctuaries Act to prohibit requiring an authorization for the installation, continued presence, operation, maintenance, repair, or recovery of undersea fiber optic cables in a national marine sanctuary if such activities have previously been authorized by a Federal or State agency; providing for consideration of the bill (H.R. 3617) to amend the Department of Energy Organization Act to secure the supply of critical energy resources, including critical minerals and other materials, and for other purposes; and for other purposes."
+  },
+  "hres1048": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing a Member to a certain standing committee of the House of Representatives."
+  },
+  "hres1057": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (S. 1383) to establish the Veterans Advisory Committee on Equal Access, and for other purposes; providing for consideration of the bill (H.R. 2189) to modernize Federal firearms laws to account for advancements in technology and less-than-lethal weapons, and for other purposes; providing for consideration of the bill (H.R. 261) to amend the National Marine Sanctuaries Act to prohibit requiring an authorization for the installation, continued presence, operation, maintenance, repair, or recovery of undersea fiber optic cables in a national marine sanctuary if such activities have previously been authorized by a Federal or State agency; providing for consideration of the bill (H.R. 3617) to amend the Department of Energy Organization Act to secure the supply of critical energy resources, including critical minerals and other materials, and for other purposes; and waiving a requirement of clause 6(a) of rule XIII with respect to consideration of certain resolutions reported from the Committee on Rules."
+  },
   "hres1075": {
    "names": [],
    "stage": "first",
@@ -7689,6 +7841,18 @@
    ],
    "title": "SBA Fraud Enforcement Extension Act"
   },
+  "s1216": {
+   "names": [
+    "taiwan allies act",
+    "taiwan allies fund act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "taiwan allies act",
+    "taiwan allies fund act"
+   ],
+   "title": "Taiwan Allies Fund Act"
+  },
   "s1254": {
    "names": [],
    "stage": "committee",
@@ -7746,6 +7910,16 @@
    "stage": "first",
    "suggested": [],
    "title": "New Mexico Land Grant-Mercedes Historical or Traditional Use Cooperation and Coordination Act"
+  },
+  "s1369": {
+   "names": [
+    "global fisheries act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "global fisheries act"
+   ],
+   "title": "Protecting Global Fisheries Act of 2026"
   },
   "s1377": {
    "names": [
@@ -7806,6 +7980,12 @@
     "service dog act"
    ],
    "title": "SAVES Act of 2025"
+  },
+  "s1453": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "University of Utah Research Park Act"
   },
   "s1470": {
    "names": [
@@ -8093,6 +8273,16 @@
    ],
    "title": "Dolores River National Conservation Area and Special Management Area Act"
   },
+  "s1809": {
+   "names": [
+    "drone espionage act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "drone espionage act"
+   ],
+   "title": "Drone Espionage Act"
+  },
   "s1838": {
    "names": [
     "include act"
@@ -8238,9 +8428,7 @@
    "title": "Secure Space Act of 2026"
   },
   "s1981": {
-   "names": [
-    "grazing act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "grazing act"
@@ -8375,11 +8563,23 @@
    ],
    "title": "Fighting for the Overlooked Recognition of Groups Operating in Toxic Test Environments in Nevada (FORGOTTEN) Veterans Act of 2025"
   },
+  "s2222": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Critical Undersea Infrastructure Resilience Initiative Act"
+  },
   "s2232": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Expanding the Surety Bond Program Act of 2025"
+  },
+  "s2236": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "YALI Act of 2026"
   },
   "s2245": {
    "names": [
@@ -8678,6 +8878,14 @@
    ],
    "title": "Federal Building Threat Notification Act"
   },
+  "s2544": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "guard act"
+   ],
+   "title": "GUARD Act"
+  },
   "s2546": {
    "names": [],
    "stage": "committee",
@@ -8808,6 +9016,16 @@
    ],
    "title": "VSAFE Act of 2025"
   },
+  "s269": {
+   "names": [
+    "deceased payments act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "deceased payments act"
+   ],
+   "title": "Ending Improper Payments to Deceased People Act"
+  },
   "s272": {
    "names": [
     "infant formula act"
@@ -8817,6 +9035,16 @@
     "infant formula act"
    ],
    "title": "Protect Infant Formula from Contamination Act"
+  },
+  "s2722": {
+   "names": [
+    "taiwan energy security act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "taiwan energy security act"
+   ],
+   "title": "Taiwan Energy Security and Anti-Embargo Act of 2026"
   },
   "s2732": {
    "names": [
@@ -8873,9 +9101,7 @@
    "title": "A bill to release a Federal reversionary interest and convey mineral interests in Chester County, Tennessee, and for other purposes."
   },
   "s2787": {
-   "names": [
-    "grazing act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "grazing act"
@@ -8957,6 +9183,18 @@
    "stage": "committee",
    "suggested": [],
    "title": "Making National Parks Safer Act"
+  },
+  "s2904": {
+   "names": [
+    "shadow act",
+    "shadow fleet act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "shadow act",
+    "shadow fleet act"
+   ],
+   "title": "SHADOW Fleet Sanctions Act of 2026"
   },
   "s291": {
    "names": [
@@ -9195,6 +9433,16 @@
    "suggested": [],
    "title": "Bring Our Heroes Home Act"
   },
+  "s3249": {
+   "names": [
+    "subsea cables act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "subsea cables act"
+   ],
+   "title": "Strategic Subsea Cables Act of 2026"
+  },
   "s3257": {
    "names": [
     "aviation mental health act"
@@ -9334,6 +9582,16 @@
    ],
    "title": "Emergency Savings Enhancement Act of 2025"
   },
+  "s3360": {
+   "names": [
+    "freedom act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "freedom act"
+   ],
+   "title": "FREEDOM Act"
+  },
   "s337": {
    "names": [],
    "stage": "committee",
@@ -9412,6 +9670,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Carson City Public Land Correction Act"
+  },
+  "s3496": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "United States Legal Gold and Mining Partnership Act"
   },
   "s3500": {
    "names": [],
@@ -9492,6 +9756,12 @@
     "fentanyl act"
    ],
    "title": "No Fentanyl on Social Media Act of 2026"
+  },
+  "s362": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to allow certain Federal minerals to be mined consistent with the Bull Mountains Mining Plan Modification, and for other purposes."
   },
   "s3630": {
    "names": [],
@@ -10030,7 +10300,6 @@
   },
   "s4259": {
    "names": [
-    "taiwan act",
     "blue skies act"
    ],
    "stage": "committee",
@@ -10398,6 +10667,16 @@
    ],
    "title": "UNLOCK AUKUS Act"
   },
+  "s472": {
+   "names": [
+    "ski area bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ski area bill"
+   ],
+   "title": "Ski Hill Resources for Economic Development Act"
+  },
   "s4723": {
    "names": [],
    "stage": "committee",
@@ -10729,6 +11008,15 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 901 Lake Street in Oak Park, Illinois, as the \"Detective Allan Reddins Post Office Building\"."
   },
+  "s544": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "mining act",
+    "mining regulatory act"
+   ],
+   "title": "Mining Regulatory Clarity Act"
+  },
   "s5441": {
    "names": [
     "tax administration act"
@@ -11025,6 +11313,15 @@
    ],
    "title": "Baby Changing on Board Act"
   },
+  "s714": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "critical mineral act",
+    "critical mineral consistency act"
+   ],
+   "title": "Critical Mineral Consistency Act of 2025"
+  },
   "s723": {
    "names": [
     "tribal trust land act",
@@ -11205,6 +11502,18 @@
    ],
    "title": "Make American Flags in America Act of 2025"
   },
+  "s909": {
+   "names": [
+    "la paz county bill",
+    "la paz county solar bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "la paz county bill",
+    "la paz county solar bill"
+   ],
+   "title": "La Paz County Solar Energy and Job Creation Act"
+  },
   "s91": {
    "names": [],
    "stage": "committee",
@@ -11368,11 +11677,35 @@
    "suggested": [],
    "title": "A resolution supporting the United States Olympic and Paralympic Teams in the 2026 Olympic and Paralympic Winter Games."
   },
+  "sres603": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the observation of National Trafficking and Modern Slavery Prevention Month during the period beginning on January 1, 2026, and ending on February 1, 2026, to raise awareness of, and opposition to, human trafficking and modern slavery."
+  },
   "sres608": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution expressing the sense of the Senate that Ghislaine Maxwell should not be granted a Presidential pardon or any form of clemency for her crimes with Jeffrey Epstein relating to the sexual exploitation and abuse of minors."
+  },
+  "sres609": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to authorize testimony and representation in United States v. Crouse."
+  },
+  "sres610": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Seattle Seahawks for winning Super Bowl LX."
+  },
+  "sres611": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution authorizing the use of the atrium in the Philip A. Hart Senate Office Building for a Bipawtisan Doggi Gras Pawrade on February 25, 2026, from 4:00pm to 6:00pm."
   },
   "sres613": {
    "names": [],
