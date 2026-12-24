@@ -54,6 +54,12 @@
    "suggested": [],
    "title": "Authorizing the use of the Capitol Grounds for the National Peace Officers\u2019 Memorial Service and the National Honor Guard and Pipe Band Exhibition."
   },
+  "hconres74": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Providing for a joint session of Congress to receive a message from the President."
+  },
   "hconres75": {
    "names": [],
    "stage": "introduced",
@@ -87,6 +93,12 @@
    "stage": "law",
    "suggested": [],
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to Public Land Order No. 7917 for Withdrawal of Federal Lands; Cook, Lake, and Saint Louis Counties, MN."
+  },
+  "hjres142": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Disapproving the action of the District of Columbia Council in approving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025."
   },
   "hjres210": {
    "names": [],
@@ -135,6 +147,12 @@
    "stage": "second",
    "suggested": [],
    "title": "Providing for the reappointment of Denise O\u2019Leary as a citizen Regent of the Board of Regents of the Smithsonian Institution."
+  },
+  "hjres72": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Relating to a national emergency by the President on February 1, 2025."
   },
   "hr1008": {
    "names": [],
@@ -258,6 +276,12 @@
     "small business cybersecurity bill"
    ],
    "title": "Cybersecurity for Small Businesses Act of 2026"
+  },
+  "hr1028": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Protection of Women in Olympic and Amateur Sports Act of 2026"
   },
   "hr10304": {
    "names": [
@@ -453,6 +477,16 @@
    ],
    "title": "STEAM Act"
   },
+  "hr1078": {
+   "names": [
+    "eviction act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "eviction act"
+   ],
+   "title": "Respect State Housing Laws Act"
+  },
   "hr11142": {
    "names": [],
    "stage": "introduced",
@@ -603,6 +637,22 @@
    "stage": "law",
    "suggested": [],
    "title": "To remove restrictions from a parcel of land in Paducah, Kentucky."
+  },
+  "hr1319": {
+   "names": [
+    "independent contractor bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "independent contractor bill"
+   ],
+   "title": "Modern Worker Empowerment Act"
+  },
+  "hr1320": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Modern Worker Security Act"
   },
   "hr1329": {
    "names": [],
@@ -1116,6 +1166,12 @@
    ],
    "title": "Major Richard Star Act"
   },
+  "hr2130": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Tribal Trust Land Homeownership Act of 2025"
+  },
   "hr2137": {
    "names": [
     "veterans claim act"
@@ -1165,6 +1221,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 130 South Patterson Avenue in Santa Barbara, California, as the \"Brigadier General Frederick R. Lopez Post Office Building\"."
+  },
+  "hr2189": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To modernize Federal firearms laws to account for advancements in technology and less-than-lethal weapons, and for other purposes."
   },
   "hr2196": {
    "names": [],
@@ -1456,6 +1518,26 @@
    ],
    "title": "Aviation Medication Transparency Act of 2025"
   },
+  "hr2600": {
+   "names": [
+    "smallsat bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "smallsat bill"
+   ],
+   "title": "ASCEND Act"
+  },
+  "hr261": {
+   "names": [
+    "undersea cable act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "undersea cable act"
+   ],
+   "title": "Undersea Cable Protection Act of 2025"
+  },
   "hr2616": {
    "names": [],
    "stage": "first",
@@ -1629,6 +1711,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Veterans\u2019 Transition to Trucking Act of 2025"
+  },
+  "hr2958": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Balance the Scales Act"
   },
   "hr2978": {
    "names": [
@@ -1821,6 +1909,14 @@
    ],
    "title": "USCP Empowerment Act of 2026"
   },
+  "hr3340": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "ocean act"
+   ],
+   "title": "Modernizing Access to Our Public Oceans Act"
+  },
   "hr3342": {
    "names": [
     "bop direct hire act",
@@ -1998,6 +2094,12 @@
    ],
    "title": "Hydropower Licensing Transparency Act"
   },
+  "hr3679": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Small Business Artificial Intelligence Advancement Act"
+  },
   "hr3692": {
    "names": [
     "young fishermen s bill"
@@ -2092,6 +2194,12 @@
    ],
    "title": "To amend the Mineral Leasing Act for Acquired Lands to make that Act applicable to hardrock minerals."
   },
+  "hr390": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "ACERO Act"
+  },
   "hr3903": {
    "names": [
     "chugach land exchange act"
@@ -2133,6 +2241,12 @@
     "wabeno economic development act"
    ],
    "title": "Wabeno Economic Development Act"
+  },
+  "hr3959": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Protecting Private Job Creators Act"
   },
   "hr3978": {
    "names": [
@@ -2192,6 +2306,14 @@
    "stage": "first",
    "suggested": [],
    "title": "FIT Procurement Act"
+  },
+  "hr4130": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "small business act"
+   ],
+   "title": "Small Business Relief Act"
   },
   "hr4171": {
    "names": [],
@@ -2460,6 +2582,16 @@
    ],
    "title": "Muhammad Ali American Boxing Revival Act of 2026"
   },
+  "hr4626": {
+   "names": [
+    "appliance affordability act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "appliance affordability act"
+   ],
+   "title": "Home Appliance Protection and Affordability Act"
+  },
   "hr4635": {
    "names": [],
    "stage": "second",
@@ -2519,6 +2651,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1019 Avenue H in Fort Madison, Iowa, as the \"Martin L. Graber Post Office\"."
+  },
+  "hr4758": {
+   "names": [
+    "home energy freedom act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "home energy freedom act"
+   ],
+   "title": "Homeowner Energy Freedom Act"
   },
   "hr4795": {
    "names": [
@@ -3433,6 +3575,18 @@
    ],
    "title": "Stop Stealing our Chips Act"
   },
+  "hr6329": {
+   "names": [
+    "information quality act",
+    "information quality assurance act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "information quality act",
+    "information quality assurance act"
+   ],
+   "title": "Information Quality Assurance Act of 2025"
+  },
   "hr6330": {
    "names": [
     "relocation pay bill"
@@ -3692,6 +3846,68 @@
    ],
    "title": "Protecting Families from AI Data Center Energy Costs Act"
   },
+  "hr6541": {
+   "names": [
+    "regulation a bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "regulation a bill"
+   ],
+   "title": "Regulation A+ Improvement Act of 2025"
+  },
+  "hr6544": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "REVIEW Act of 2025"
+  },
+  "hr6546": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Merger Process Review Act"
+  },
+  "hr6550": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "American FIRST Act of 2025"
+  },
+  "hr6551": {
+   "names": [
+    "bank act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "bank act"
+   ],
+   "title": "New BANK Act of 2025"
+  },
+  "hr6552": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Bank-Fintech Partnership Enhancement Act"
+  },
+  "hr6553": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "TIER Act of 2025"
+  },
+  "hr6554": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Community Bank Representation Act"
+  },
+  "hr6555": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Enhancing Bank Resolution Participation Act"
+  },
   "hr6556": {
    "names": [
     "bank acquisition act"
@@ -3701,6 +3917,12 @@
     "bank acquisition act"
    ],
    "title": "Failing Bank Acquisition Fairness Act"
+  },
+  "hr6570": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Merger Agreement Approvals Clarity and Predictability Act"
   },
   "hr6610": {
    "names": [],
@@ -4272,6 +4494,12 @@
     "indian health act"
    ],
    "title": "Stronger Engagement for Indian Health Needs Act of 2025"
+  },
+  "hr7412": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Put America on Commission Act of 2026"
   },
   "hr7418": {
    "names": [],
@@ -6872,6 +7100,12 @@
    "suggested": [],
    "title": "Expressing the sense of the House of Representatives with respect to the use of artificial intelligence in the financial services and housing industries."
   },
+  "hres1075": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 4626) to amend the Energy Policy and Conservation Act to prohibit the Secretary of Energy from prescribing any new or amended energy conservation standard for a product that is not technologically feasible and economically justified, and for other purposes, and providing for consideration of the bill (H.R. 4758) to repeal provisions of Public Law 117\u2013169 relating to taxpayer subsidies for home electrification, and for other purposes."
+  },
   "hres1095": {
    "names": [],
    "stage": "first",
@@ -7562,6 +7796,16 @@
     "northwest straits marine conservation act"
    ],
    "title": "Northwest Straits Marine Conservation Initiative Reauthorization Act of 2026"
+  },
+  "s1441": {
+   "names": [
+    "service dog act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "service dog act"
+   ],
+   "title": "SAVES Act of 2025"
   },
   "s1470": {
    "names": [
@@ -9090,6 +9334,12 @@
    ],
    "title": "Emergency Savings Enhancement Act of 2025"
   },
+  "s337": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Household Goods Shipping Consumer Protection Act"
+  },
   "s3371": {
    "names": [],
    "stage": "committee",
@@ -9286,6 +9536,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "FAA SMS Compliance Review Act of 2026"
+  },
+  "s3705": {
+   "names": [
+    "time capsule act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "time capsule act"
+   ],
+   "title": "Semiquincentennial Congressional Time Capsule Act"
   },
   "s3715": {
    "names": [],
@@ -10982,6 +11242,12 @@
    "suggested": [],
    "title": "Rural Broadband Protection Act of 2025"
   },
+  "sconres25": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A concurrent resolution recognizing the 15th anniversary of the January 8, 2011, Tucson, Arizona, shooting and honoring the survivors and victims, including former Congresswoman Gabby Giffords, a gun violence survivor and one of the most influential voices of courage in the United States in the fight to end gun violence."
+  },
   "sconres29": {
    "names": [],
    "stage": "second",
@@ -11096,11 +11362,35 @@
    "suggested": [],
    "title": "A resolution withholding the pay of Senators if a Government shutdown occurs."
   },
+  "sres602": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the United States Olympic and Paralympic Teams in the 2026 Olympic and Paralympic Winter Games."
+  },
   "sres608": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution expressing the sense of the Senate that Ghislaine Maxwell should not be granted a Presidential pardon or any form of clemency for her crimes with Jeffrey Epstein relating to the sexual exploitation and abuse of minors."
+  },
+  "sres613": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the Army-Navy football game as America's Game."
+  },
+  "sres614": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating February 2026 as \"American Heart Month\"."
+  },
+  "sres615": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution celebrating Black History Month."
   },
   "sres617": {
    "names": [],
