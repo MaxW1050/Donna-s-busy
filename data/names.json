@@ -167,12 +167,14 @@
   "hr10355": {
    "names": [
     "disaster loan act",
-    "disaster loan outreach act"
+    "disaster loan outreach act",
+    "disaster loan outreach consistency act"
    ],
    "stage": "first",
    "suggested": [
     "disaster loan act",
-    "disaster loan outreach act"
+    "disaster loan outreach act",
+    "disaster loan outreach consistency act"
    ],
    "title": "Disaster Loan Outreach Consistency Act"
   },
@@ -427,6 +429,16 @@
    ],
    "title": "BELO\u2019S Act"
   },
+  "hr1703": {
+   "names": [
+    "wheelchair bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "wheelchair bill"
+   ],
+   "title": "Choices for Increased Mobility Act of 2026"
+  },
   "hr1706": {
    "names": [],
    "stage": "second",
@@ -442,6 +454,16 @@
     "bolts ditch act"
    ],
    "title": "Bolts Ditch Act"
+  },
+  "hr1744": {
+   "names": [
+    "religious freedom act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "religious freedom act"
+   ],
+   "title": "United States Commission on International Religious Freedom Reauthorization Act of 2026"
   },
   "hr1829": {
    "names": [],
@@ -472,6 +494,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Anti-CBDC Surveillance State Act"
+  },
+  "hr1945": {
+   "names": [
+    "churchill museum act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "churchill museum act"
+   ],
+   "title": "America's National Churchill Museum National Historic Landmark Act"
   },
   "hr1964": {
    "names": [
@@ -767,6 +799,18 @@
    ],
    "title": "To amend the Aquifer Recharge Flexibility Act to clarify a provision relating to conveyances for aquifer recharge purposes."
   },
+  "hr3331": {
+   "names": [
+    "mariner act",
+    "mariner exam act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "mariner act",
+    "mariner exam act"
+   ],
+   "title": "Mariner Exam Modernization Act"
+  },
   "hr3334": {
    "names": [
     "drone security act"
@@ -840,6 +884,18 @@
     "wabeno economic development act"
    ],
    "title": "Wabeno Economic Development Act"
+  },
+  "hr3978": {
+   "names": [
+    "nuclear fuel bill",
+    "refuel act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "nuclear fuel bill",
+    "refuel act"
+   ],
+   "title": "Nuclear REFUEL (Recycling Efficient Fuels Utilizing Expedited Licensing) Act"
   },
   "hr4122": {
    "names": [
@@ -946,6 +1002,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To make technical amendments to update statutory references to certain provisions which were formerly classified to chapters 14 and 19 of title 25, United States Code, and to correct related technical errors."
+  },
+  "hr4598": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Technical Corrections to the Northwestern New Mexico Rural Water Projects Act, Taos Pueblo Indian Water Rights Settlement Act, and Aamodt Litigation Settlement Act"
   },
   "hr4624": {
    "names": [
@@ -1156,6 +1218,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Non-Domiciled CDL Integrity Act"
+  },
+  "hr5723": {
+   "names": [
+    "va disability exams act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "va disability exams act"
+   ],
+   "title": "FRAUD in VA Disability Exams Act"
   },
   "hr5729": {
    "names": [
@@ -1451,6 +1523,18 @@
    ],
    "title": "American Battlefield Protection Program Amendments Act of 2026"
   },
+  "hr7730": {
+   "names": [
+    "bankruptcy act",
+    "bankruptcy threshold act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "bankruptcy act",
+    "bankruptcy threshold act"
+   ],
+   "title": "Bankruptcy Threshold Adjustment Act"
+  },
   "hr7809": {
    "names": [],
    "stage": "second",
@@ -1509,6 +1593,12 @@
    ],
    "title": "Responsible Cormorant Management and Control Act of 2026"
   },
+  "hr8205": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026"
+  },
   "hr8225": {
    "names": [],
    "stage": "second",
@@ -1536,6 +1626,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 16 Rev Dr Martin Luther King Jr Drive in Willingboro, New Jersey, as the \"James A. Cotten Post Office\"."
+  },
+  "hr8347": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "RURAL Healthcare Act"
   },
   "hr8352": {
    "names": [
@@ -1656,6 +1752,12 @@
     "indian health parity act"
    ],
    "title": "Indian Health Service Emergency Claims Parity Act"
+  },
+  "hr8660": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "VEST Act"
   },
   "hr8674": {
    "names": [],
@@ -1907,6 +2009,16 @@
    ],
    "title": "Less Bureaucracy, Better Tribal Education Act"
   },
+  "hr9605": {
+   "names": [
+    "foreign medical accreditation act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "foreign medical accreditation act"
+   ],
+   "title": "Less Bureaucracy, Better Foreign Medical Accreditation Act"
+  },
   "hr9606": {
    "names": [
     "child care act"
@@ -1946,6 +2058,36 @@
     "higher education act"
    ],
    "title": "Less Bureaucracy, Better Higher Education Act"
+  },
+  "hr9612": {
+   "names": [
+    "uranium enrichment bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "uranium enrichment bill"
+   ],
+   "title": "American Enrichment Deployment Act"
+  },
+  "hr9613": {
+   "names": [
+    "nuclear advisory committee act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "nuclear advisory committee act"
+   ],
+   "title": "Nuclear Advisory Committee Reform Act"
+  },
+  "hr9614": {
+   "names": [
+    "nrc pay act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "nrc pay act"
+   ],
+   "title": "NRC Staff Pay Alignment Act"
   },
   "hr9624": {
    "names": [],
@@ -2001,6 +2143,16 @@
    ],
    "title": "South Dakota Water Feasibility Studies Act"
   },
+  "hr997": {
+   "names": [
+    "taxpayer advocate act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "taxpayer advocate act"
+   ],
+   "title": "National Taxpayer Advocate Enhancement Act of 2025"
+  },
   "hres1247": {
    "names": [
     "concurrent receipt act"
@@ -2010,6 +2162,18 @@
     "concurrent receipt act"
    ],
    "title": "Providing for consideration of the bill (H.R. 2102) to amend title 10, United States Code, to provide for concurrent receipt of veterans' disability compensation and retired pay for disability retirees with combat-related disabilities, and for other purposes."
+  },
+  "hres1650": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 1013) to amend the Federal securities laws to enhance 403(b) plans, and for other purposes."
+  },
+  "hres1655": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Impeaching Peter Brian Hegseth, Secretary of Defense, for high crimes and misdemeanors."
   },
   "hres1678": {
    "names": [],
@@ -2800,6 +2964,12 @@
    ],
    "title": "Outdoor Americans with Disabilities Act"
   },
+  "s2970": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to authorize the use of off-highway vehicles in certain areas of the Capitol Reef National Park, Utah."
+  },
   "s3175": {
    "names": [
     "zip code act"
@@ -2825,6 +2995,12 @@
     "pueblo lands act"
    ],
    "title": "Albuquerque Indian School Act of 2026"
+  },
+  "s3226": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Bring Our Heroes Home Act"
   },
   "s3257": {
    "names": [
@@ -2871,13 +3047,15 @@
   "s3301": {
    "names": [
     "chip equipment act",
-    "chip equipment quality act"
+    "chip equipment quality act",
+    "chip equipment quality usefulness act"
    ],
    "stage": "committee",
    "suggested": [
     "chip act",
     "chip equipment act",
-    "chip equipment quality act"
+    "chip equipment quality act",
+    "chip equipment quality usefulness act"
    ],
    "title": "Chip Equipment Quality, Usefulness, and Integrity Protection Act of 2026"
   },
@@ -2896,6 +3074,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 50 East 100 North in Moab, Utah, as the \"2nd Lieutenant Mitch Williams Post Office\"."
+  },
+  "s3371": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "National Museum of the Blind People\u2019s Movement Act"
   },
   "s3373": {
    "names": [],
@@ -2941,6 +3125,22 @@
    ],
    "title": "Calumet National Heritage Area Act"
   },
+  "s3524": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "American Battlefield Protection Program Amendments Act of 2026"
+  },
+  "s3527": {
+   "names": [
+    "montana conservation act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "montana conservation act"
+   ],
+   "title": "Montana Sportsmen Conservation Act"
+  },
   "s3542": {
    "names": [],
    "stage": "committee",
@@ -2952,6 +3152,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "A bill to amend the Aamodt Litigation Settlement Act to modify a provision relating to the extension of certain dates for the completion of the Regional Water System, and for other purposes."
+  },
+  "s3589": {
+   "names": [
+    "rise act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "rise act"
+   ],
+   "title": "RISE Act"
   },
   "s3597": {
    "names": [
@@ -2988,6 +3198,12 @@
     "telecommunications act"
    ],
    "title": "Satellite and Telecommunications Streamlining Act"
+  },
+  "s3720": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Bay Area Ridge National Scenic Trail Feasibility Study Act"
   },
   "s3741": {
    "names": [],
@@ -3165,6 +3381,16 @@
    ],
    "title": "EMPOWER for Health Act"
   },
+  "s4116": {
+   "names": [
+    "geo power act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "geo power act"
+   ],
+   "title": "Geo POWER Act"
+  },
   "s4167": {
    "names": [
     "hbcu research act",
@@ -3244,6 +3470,12 @@
     "chatbot act"
    ],
    "title": "CHATBOT Act"
+  },
+  "s4410": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to amend the Mineral Leasing Act to provide for the payment of bonus payments of certain coal leases issued under that Act."
   },
   "s443": {
    "names": [
@@ -3465,6 +3697,15 @@
    ],
    "title": "Diversity Jurisdiction Inflation Adjustment Act"
   },
+  "s4870": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "earth mri act",
+    "earth mri reauthorization act"
+   ],
+   "title": "Earth MRI Reauthorization Act of 2026"
+  },
   "s4938": {
    "names": [
     "bycatch reduction act"
@@ -3555,6 +3796,18 @@
    ],
    "title": "Right to Worship Act"
   },
+  "s5352": {
+   "names": [
+    "desalination act",
+    "desalination reauthorization act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "desalination act",
+    "desalination reauthorization act"
+   ],
+   "title": "Desalination Reauthorization Act"
+  },
   "s5354": {
    "names": [
     "native american housing act",
@@ -3566,6 +3819,12 @@
     "native american housing assistance act"
    ],
    "title": "Native American Housing Assistance and Self-Determination Modernization Act of 2026"
+  },
+  "s5359": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Pennington County Land Conveyance Act"
   },
   "s5416": {
    "names": [],
@@ -3836,6 +4095,15 @@
    ],
    "title": "Tyler\u2019s Law"
   },
+  "s933": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "nasa bill",
+    "nasa authorization bill"
+   ],
+   "title": "NASA Authorization Act of 2026"
+  },
   "sjres222": {
    "names": [],
    "stage": "first",
@@ -3878,11 +4146,23 @@
    "suggested": [],
    "title": "A resolution honoring the courage and humanitarian legacy of Archbishop Damaskinos of Athens during the Holocaust."
   },
+  "sres472": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the designation of October 30 as the \"International Day of Political Prisoners\"."
+  },
   "sres763": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the strategic importance of the Arctic region and supporting continued congressional engagement with Arctic allies and partners."
+  },
+  "sres834": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring and commending the 100th anniversary of the Golf Course Superintendents Association of America."
   },
   "sres858": {
    "names": [],
@@ -3902,11 +4182,53 @@
    "suggested": [],
    "title": "A resolution designating October 12, 2026, as \"National Loggers Day\"."
   },
+  "sres950": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of September 14 through September 18, 2026, as \"National Clean Energy Week\"."
+  },
+  "sres951": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2026 as \"National Infant Mortality Awareness Month\", raising awareness of infant mortality, and increasing efforts to reduce infant mortality."
+  },
+  "sres952": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution authorizing the use of the atrium in the Philip A. Hart Senate Office Building for the commemoration and reunification of Alexander Calder's Mountains and Clouds on November 18, 2026."
+  },
   "sres954": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the service and sacrifice of women veterans."
+  },
+  "sres955": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution permitting the collection of clothing, toys, food, and housewares during the holiday season for charitable purposes in Senate buildings."
+  },
+  "sres956": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the service and sacrifice of the veterans of the United States on Veterans Day, 2026."
+  },
+  "sres957": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of November 15, 2026, as \"National Warrior Call Day\" and recognizing the importance of connecting members of the Armed Forces and veterans in the United States to support structures necessary to transition from the battlefield, especially peer-to-peer connection."
+  },
+  "sres958": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the week of November 9 through November 13, 2026, as \"National Veterans Small Business Week\"."
   },
   "sres959": {
    "names": [],
