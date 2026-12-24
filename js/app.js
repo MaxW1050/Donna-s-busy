@@ -518,7 +518,7 @@
   }
   /* Redraw a search because a download arrived: what was opened stays open */
   function redraw() {
-    if ($("q").value.trim()) repaint(false);
+    if ($("q").value.trim() || show) repaint(false);
   }
   /* Draw the list again, keeping what was opened. `changed`: the bills themselves changed, so the same view is redrawn. */
   function repaint(changed = true) {
@@ -553,7 +553,7 @@
         prepList(both.filter(Boolean));
       })
       .catch(() => { listState = "failed"; })
-      .then(() => manyCongresses !== had && !$("q").value.trim() ? repaint() : redraw());  // cards on screen now name their Congress
+      .then(() => manyCongresses !== had && !$("q").value.trim() && !show ? repaint() : redraw());  // cards on screen now name their Congress
   }
 
   /* How well a bill answers a search: its own number first, then numbers that start that way, then its title, then
@@ -573,6 +573,27 @@
   const LABELS = { law: "became law", cleared: "cleared for the President", vetoed: "vetoed by the President", rejected: "voted down", expired: "expired",
     second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };  // in the order shown
   let show = "";  // the status picked, "" for the whole page
+  const PAGE_SIZE = 25;  // bills a status or "Recently moved" draws; the data job preloads as many (HOME_COUNT)
+  let limit = PAGE_SIZE;  // how many of a status are drawn: "Show more" adds to it
+  const figure = (n) => n.toLocaleString("en-US");
+  /* {status: bills} for the whole Congress, as scripts/update_bills.py counted them, or null from older data */
+  function wholeCounts() {
+    const sets = TRACKER.counts || [];
+    if (!sets.length || !sets.every((set) => "introduced" in set)) return null;
+    const counts = {};
+    for (const set of sets) {
+      const over = ended(set);
+      for (const key of ["law", "desk", "vetoed", "rejected", "second", "first", "committee", "introduced"]) {
+        /* Once its Congress has ended, what had not finished has expired. A bill cleared for the President can still
+           be signed, and a simple resolution its chamber agreed to is done, so neither has. */
+        const as = key === "desk" ? "cleared" : key, agreed = key === "first" ? set.agreed || 0 : 0;
+        const gone = over && ["second", "first", "committee", "introduced"].includes(key) ? (set[key] || 0) - agreed : 0;
+        if (gone) counts.expired = (counts.expired || 0) + gone;
+        if (set[key] - gone) counts[as] = (counts[as] || 0) + set[key] - gone;
+      }
+    }
+    return counts;
+  }
 
   /* Keep search, filter and sort in the URL so a filtered view can be shared */
   function readParams() {
@@ -607,17 +628,33 @@
     if (q && !listAsked) loadList();
     if (q && !cardsAsked) loadCards();
     if (q && show) { show = ""; markShown(); writeParams(); }  // a search looks through every bill
-    const view = [q, chamber, show, q ? listState + carded + cardsLoading : sort].join("|");
+    const view = [q, chamber, show, limit, q || show ? listState + carded + cardsLoading : sort].join("|");
     if (view === drawn) return;
     drawn = view;
-    let rows = BILLS.filter((b) => inChamber(b) && (!show || statusOf(b) === show)), note = "", matches = "";
+    let rows, note = "", matches = "", more = false;
     $("sort").disabled = !!q;  // a search is ordered by how well bills match
-    if (show) matches = rows.length + (rows.length === 1 ? " bill shown" : " bills shown");
-    if (!q) rows.sort((a, b) =>
-      sort === "buzz" ? (buzzOf(b) - buzzOf(a)) || (pctOf(b) - pctOf(a)) :
-      sort === "progress-asc" ? pctOf(a) - pctOf(b) :
-      sort === "updated" ? byNewest(a, b) :
-      pctOf(b) - pctOf(a));
+    if (show) {
+      /* the newest of the status: from the preloaded bills, and from every bill once the list is here */
+      const found = (listState === "ready" ? pool : newestFirst(BILLS)).filter((b) => inChamber(b) && statusOf(b) === show);
+      rows = found.slice(0, limit);
+      const all = listState === "ready" ? found.length : (wholeCounts() || {})[show] || found.length;
+      more = listState === "ready" ? found.length > rows.length : all > rows.length;
+      matches = rows.length + (rows.length === 1 ? " bill shown" : " bills shown");
+      if (more && limit > PAGE_SIZE && listState !== "ready") {
+        more = false;
+        note = listState === "failed" ? "Could not load the rest of these bills. Reload the page to try again." : "Loading more bills\u2026";
+      }
+    } else if (!q) {
+      if (sort === "buzz") {
+        rows = BILLS.filter((b) => inChamber(b) && buzzOf(b)).sort((a, b) => (buzzOf(b) - buzzOf(a)) || (pctOf(b) - pctOf(a)));
+        note = rows.length ? "Search to find any other bill." : "No bills in the news this past week. Choose Recently moved, or search.";
+      } else {
+        /* the newest of the whole page, then filtered: an older bill preloaded for its status is not "recent" */
+        const moved = newestFirst(BILLS).sort((a, b) => (a.stage === "introduced") - (b.stage === "introduced"));
+        rows = moved.slice(0, PAGE_SIZE).filter(inChamber);
+        note = "Search to find any other bill.";
+      }
+    }
     else {
       /* A search looks through every bill, on the page or not, and lists the best match first */
       const found = search(q, inChamber);
@@ -628,32 +665,44 @@
     }
     $("found").textContent = matches;  // read out by screen readers
     if (lineObserver) lineObserver.disconnect();
-    $("list").innerHTML = rows.map(card).join("") + (note ? '<li class="empty">' + note + "</li>" : rows.length ? "" : '<li class="empty">No bills match that ' + (q ? "search" : "filter") + ".</li>");
+    const held = document.activeElement && document.activeElement.classList.contains("more");
+    $("list").innerHTML = rows.map(card).join("") + (more ? '<li class="morerow"><button type="button" class="more">Show more</button></li>' : "") +
+      (note ? '<li class="empty">' + note + "</li>" : rows.length || more ? "" : '<li class="empty">No bills match that ' + (q ? "search" : "filter") + ".</li>");
+    if (held && more) $("list").querySelector(".more").focus({ preventScroll: true });  // stay at the first new card
     fitPops();
     alignTwinHeads();
     watchLines($("list"));
   }
 
   function tally() {
-    const counts = {};
-    BILLS.forEach((b) => { const k = statusOf(b); counts[k] = (counts[k] || 0) + 1; });
+    const whole = wholeCounts(), counts = whole || {};
+    if (!whole) BILLS.forEach((b) => { const k = statusOf(b); counts[k] = (counts[k] || 0) + 1; });
+    const total = whole ? Object.values(whole).reduce((a, n) => a + n, 0) : BILLS.length;
     if (show && !counts[show]) { show = ""; writeParams(); }  // newer data moved the last one on
     const parts = Object.keys(LABELS).filter((k) => counts[k]).map((k) =>
-      '<button type="button" data-show="' + k + '" class="' + (k === "law" ? "law" : k === "rejected" ? "bad" : "") + '"><b>' + counts[k] + "</b> " + LABELS[k] + "</button>");
+      '<button type="button" data-show="' + k + '" class="' + (k === "law" ? "law" : k === "rejected" ? "bad" : "") + '"><b>' + figure(counts[k]) + "</b> " + LABELS[k] + "</button>");
     const held = $("tally").contains(document.activeElement) && document.activeElement.dataset.show;
-    $("tally").innerHTML = '<span class="total"><button type="button" data-show=""><b>' + BILLS.length + "</b> bills loaded</button>. Search to load more.</span>" + '<span class="parts">' + parts.join("") + "</span>";
+    $("tally").innerHTML = '<span class="total"><button type="button" data-show=""><b>' + figure(total) + "</b> bills" + (whole ? "</button>. Search to find any of them.</span>" : " loaded</button>. Search to load more.</span>") + '<span class="parts">' + parts.join("") + "</span>";
     markShown();
     if (typeof held === "string") { const b = $("tally").querySelector('[data-show="' + held + '"]'); if (b) b.focus(); }
   }
   function markShown() {
     $("tally").querySelectorAll(".parts button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.show === show));
   }
+  $("list").addEventListener("click", (e) => {
+    if (!e.target.closest(".more")) return;
+    limit += PAGE_SIZE;
+    if (!listAsked) loadList();
+    if (!cardsAsked) loadCards();
+    repaint(false);
+  });
   /* A count shows its bills alone, so it clears the search and the chamber menu: as many are listed as it says.
      Tapping it again, or the total, brings the whole page back. */
   $("tally").addEventListener("click", (e) => {
     const t = e.target.closest("button");
     if (!t) return;
     show = t.dataset.show === show ? "" : t.dataset.show;
+    limit = PAGE_SIZE;
     clearTimeout(typing);
     $("q").value = ""; $("chamber").value = "all";
     markShown(); writeParams(); render();
@@ -723,7 +772,15 @@
     box.hidden = !open;
     if (open) { fitPops(); layoutTwin(box); }  // fit once the box is visible: a hidden popup has no width to measure
   });
-  /* The companion's number goes to its own card. If the current search or filter hides that card, clear them first. */
+  /* A short list leaves most bills out: one that a link names is searched for, which draws its card */
+  function searchFor(id) {
+    const b = BY_ID.get(id);
+    if (!b || $("q").value.trim() || document.getElementById(id)) return;  // never over what is being searched
+    $("q").value = b.number;
+    writeParams(); render();
+  }
+  /* The companion's number goes to its own card. If the current search or filter hides that card, clear them first,
+     and search for it when the list without them leaves it out too. */
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest(".twinlink");
     const id = a && a.getAttribute("href").slice(1);
@@ -731,6 +788,7 @@
     e.preventDefault();
     $("q").value = ""; $("chamber").value = "all"; show = "";
     markShown(); writeParams(); render();
+    searchFor(id);
     location.hash = id;
   });
   document.addEventListener("click", (e) => { const h = e.target.closest && e.target.closest(".hit"); if (h) showTip(h); else hideTip(); });
@@ -822,6 +880,7 @@
   }
   /* Jump to a bill when the page opens with #billid. False: the bill is not on the page (yet). */
   function jump() {
+    if (location.hash) searchFor(location.hash.slice(1));
     const el = location.hash && document.getElementById(location.hash.slice(1));
     if (el) requestAnimationFrame(() => el.scrollIntoView());
     return !!el;

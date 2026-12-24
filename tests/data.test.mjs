@@ -12,7 +12,9 @@ const { chromium } = require("playwright");
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FIX = join(ROOT, "ios", "DonnaCore", "Tests", "DonnaCoreTests", "Fixtures");
 const PREFIX = { bills: "window.TRACKER = ", live: "window.LIVE = ", buzz: "window.BUZZ = " };
-const data = (name) => JSON.parse(readFileSync(join(FIX, name + ".json"), "utf8"));
+const read = (name) => JSON.parse(readFileSync(join(FIX, name + ".json"), "utf8"));
+/* One headline for every bill, so media buzz, which the page opens on, lists them all */
+const data = (name) => name === "buzz" ? { ...read(name), counts: Object.fromEntries(read("bills").bills.map((b) => [b.id, 1])) } : read(name);
 const TYPES = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html" };
 const FIRST = data("bills").bills[0].id;
 
@@ -83,6 +85,17 @@ await test("the page is drawn before Cloudflare answers, then takes its newer co
   assert.ok(await page.isHidden("#checking"), "and goes once the answer is in");
   assert.equal(Number(await page.textContent("#tally .total b")), Number(before) - 1);
   assert.equal(await page.getAttribute(`#${FIRST} .histtoggle`, "aria-expanded"), "true", "what was opened stays open");
+});
+
+await test("a newer copy does not replace a search typed while a link's bill was missing", async () => {
+  let release;
+  const newer = bills("13:00:00", "Cloudflare copy");
+  newer.bills.push({ ...newer.bills[0], id: "hr8888", number: "H.R. 8888", twin: undefined });
+  const page = await open({ "bills.json": newer }, [], { hold: new Promise((r) => { release = r; }), settle: false, path: "#hr8888" });
+  await page.fill("#q", "2347");
+  release();
+  await page.evaluate(() => window.DATA_NEWER);
+  assert.equal(await page.inputValue("#q"), "2347");
 });
 
 await test("only files Cloudflare has newer are downloaded", async () => {

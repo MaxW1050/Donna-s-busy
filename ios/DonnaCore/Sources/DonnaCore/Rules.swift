@@ -708,14 +708,26 @@ public struct Rules: Sendable {
         return Tally(total: bills.count, parts: parts)
     }
 
-    /// The bills the list shows: filtered by chamber, then sorted (stable). A search is ordered by how well each bill
-    /// matches, newest first among equals, whatever the sort.
+    /// The bills the list shows, sorted (stable). Media buzz is only the bills with headlines; Recently moved is the 25
+    /// newest that moved past introduction (topped up with introductions), then filtered by chamber. A search looks
+    /// through every bill and is ordered by how well each matches, newest first among equals, whatever the sort.
     public func bills(query: String, chamber: Chamber, sort: BillSort) -> [Bill] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let buzz = snapshot.buzz?.counts ?? [:]
         let code = Rules.squash(q)
         let isCode = code.range(of: "^[hs][a-z]*[0-9]+$", options: .regularExpression) != nil
+        var listed: Set<Int>?
+        if q.isEmpty && sort == .updated {
+            let newest = snapshot.tracker.bills.enumerated().sorted { a, b in
+                let early = (a.element.stage == "introduced", b.element.stage == "introduced")
+                if early.0 != early.1 { return early.1 }
+                return a.element.updated == b.element.updated ? a.offset < b.offset : a.element.updated > b.element.updated
+            }
+            listed = Set(newest.prefix(25).map(\.offset))
+        }
         let rows: [(offset: Int, bill: Bill, score: Int)] = snapshot.tracker.bills.enumerated().compactMap { index, bill in
+            if let listed, !listed.contains(index) { return nil }
+            if q.isEmpty && sort == .buzz && (buzz[bill.id] ?? 0) == 0 { return nil }
             guard chamber == .all || bill.origin == chamber.rawValue else { return nil }
             let score = q.isEmpty ? 0 : relevance(bill, haystacks[index], q, code: code, isCode: isCode)
             return q.isEmpty || score > 0 ? (index, bill, score) : nil
@@ -730,9 +742,9 @@ public struct Rules: Sendable {
                     (buzz[b.bill.id] ?? 0) != (buzz[a.bill.id] ?? 0)
                         ? (buzz[b.bill.id] ?? 0) - (buzz[a.bill.id] ?? 0)
                         : compare(percentValue(b.bill), percentValue(a.bill))
-                case .progressAsc: compare(percentValue(a.bill), percentValue(b.bill))
-                case .updated: newest
-                case .progressDesc: compare(percentValue(b.bill), percentValue(a.bill))
+                case .updated:
+                    (a.bill.stage == "introduced") != (b.bill.stage == "introduced")
+                        ? (a.bill.stage == "introduced" ? 1 : -1) : newest
                 }
             }
             return order != 0 ? order < 0 : a.offset < b.offset

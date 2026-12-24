@@ -120,7 +120,7 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
     };
   }
 
-  const bills = [...document.querySelectorAll("#list li.card")].map((card) => {
+  const read = (card) => {
     const toggle = card.querySelector(".twintoggle");
     let twin = null;
     if (toggle) {
@@ -155,7 +155,18 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
         return { date: time.textContent, ...item(clone), ...(li.classList.contains("unofficial") && { unofficial: true }) };
       }),
     };
-  });
+  };
+  /* The page opens on a short list, so every card is read through the counts, one status at a time */
+  const byId = new Map();
+  for (const key of [...document.querySelectorAll("#tally .parts button")].map((b) => b.dataset.show)) {
+    document.querySelector(`#tally [data-show="${key}"]`).click();
+    for (const card of document.querySelectorAll("#list li.card")) byId.set(card.id, read(card));
+  }
+  document.querySelector("#tally .total button").click();
+  /* by headlines, then progress, so the file does not reshuffle with the order the counts were read in */
+  const heard = window.BUZZ?.counts || {};
+  const bills = window.TRACKER.bills.filter((b) => byId.has(b.id)).map((b) => byId.get(b.id))
+    .sort((a, b) => (heard[b.id] || 0) - (heard[a.id] || 0) || b.meter.percent - a.meter.percent);
 
   const ids = () => [...document.querySelectorAll("#list li.card")].map((c) => c.id);
   const set = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event(id === "q" ? "input" : "change")); };
