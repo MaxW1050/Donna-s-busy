@@ -166,7 +166,7 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
     searches.push({ ...s, ids: ids() });
   }
 
-  const TALLY_KEYS = { "voted down": "rejected", "vetoed by the President": "vetoed", "signed into law": "law", "cleared for the President": "cleared",
+  const TALLY_KEYS = { "voted down": "rejected", "vetoed by the President": "vetoed", "became law": "law", "cleared for the President": "cleared",
     "passed both chambers": "second", "passed one chamber": "first", "reported by committee": "committee", "introduced": "introduced" };
   const tally = document.getElementById("tally");
   return {

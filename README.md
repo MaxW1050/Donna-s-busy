@@ -13,7 +13,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 - **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
 - **Media buzz.** Bills are sorted by how many news headlines mention them this week.
 - **Companion bills.** When the House and Senate hold identical bills, the page shows both lines and makes clear only one can be signed.
-- **Search, filter and sort.** By bill number or title, by chamber, by buzz or progress. On the website, tap a count above the list (signed into law, cleared for the President, and so on) to see only those bills; tap it again, or the total, to see them all.
+- **Search, filter and sort.** By bill number or title, by chamber, by buzz or progress. On the website, tap a count above the list (became law, cleared for the President, and so on) to see only those bills; tap it again, or the total, to see them all.
 - **Shareable links.** `#s4631` jumps to a bill, and `?chamber=senate` keeps a filtered view.
 - **An iPhone app** that shows the same bills. See [ios/README.md](ios/README.md).
 
@@ -38,7 +38,7 @@ The color of a line says where the bill stands at a glance.
 | Line | Meaning |
 |---|---|
 | 🟣 **Purple** | In progress |
-| 🟢 **Green** | Signed into law, or a veto overridden |
+| 🟢 **Green** | Became law, including over a veto |
 | 🔴 **Red** | Final no: voted down, or a veto that stands |
 | 🟠 **Orange** | A veto Congress can still override. The President station is a hollow, pulsing ring. |
 | ⚪ **Grey** | Superseded: the bill's partner was presented to the President or became law |
@@ -61,7 +61,7 @@ From the bill's recorded actions:
 - **Committee** once it is reported or discharged.
 - **First chamber** when the chamber it started in passes it.
 - **Second chamber** when the other one does.
-- **President** once it becomes law.
+- **President** once it becomes law. The page says the President signed it only when Congress.gov records a signature; otherwise it says "It became Public Law".
 
 When the second chamber passes a bill without changing it, or the first chamber agrees to its changes, the bill is *cleared for the President*: the page says so in the bill's heading, but it is not a station of its own. A vetoed bill that Congress has not overridden shows as *Vetoed by the President*.
 

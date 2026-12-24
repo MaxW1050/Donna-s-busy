@@ -108,6 +108,12 @@ class AttachTests(unittest.TestCase):
             self.attach([S4631], [bill], {"s4631": {"twin": signed}})
         self.assertEqual(bill["twin"], signed)
 
+    def test_a_settled_twin_claiming_an_unrecorded_signature_is_built_again(self):
+        bill = build(S4631)
+        claims = {**STALE_TWIN, "stage": "law", "status": "President signed the bill. It became Public Law 119-200."}
+        self.attach([S4631], [bill], {"s4631": {"twin": claims}})
+        self.assertNotEqual(bill["twin"].get("status"), claims["status"])
+
     def test_vetoed_bill_and_vetoed_twin_keep_updating(self):
         bill = build(S4631)
         bill["vetoed"] = True  # a veto can still be overridden, so the bill is not settled

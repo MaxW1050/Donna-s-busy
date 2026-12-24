@@ -303,6 +303,11 @@ def with_sponsor(summary, who):
 
 
 # ----------------------------------------------------- stage and event logic
+def signature_recorded(actions):
+    """Whether Congress.gov records that the President signed. A bill can become law without a signature."""
+    return any(a["text"].startswith("Signed by President") for a in actions)
+
+
 def analyze(bill, actions, default_origin):
     """Return (stage, events, tips, has_presented) worked out from the action history.
 
@@ -330,6 +335,7 @@ def analyze(bill, actions, default_origin):
         if stage and stage not in stage_info:
             stage_info[stage] = (day, text)
 
+    signed = signature_recorded(actions)
     who = sponsor_name(bill)
     if bill.get("introducedDate"):
         add("intro", bill["introducedDate"], f"Introduced in the {origin}" + (f" by {who}." if who else "."), "introduced")
@@ -406,9 +412,11 @@ def analyze(bill, actions, default_origin):
             law = f"It became {m.group(1)} Law {m.group(2).rstrip('.')}"
             if any(re.match(r"Passed (House|Senate) over veto", a["text"]) for a in actions):
                 text = f"{law} over the veto."  # the President's own action stays the veto
-            else:
+            elif signed:
                 text = f"President signed the bill. {law}."
                 note("President", day, text)
+            else:
+                text = f"{law}."  # no signature recorded: claim none
             add("law", day, text, "law")
             continue
         if re.match(r"Vetoed by President", t):
@@ -571,6 +579,8 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         out["cleared"] = True  # both chambers agree on identical text
     if presented:
         out["presented"] = True  # the enrolled bill has reached the President's desk
+    if signature_recorded(actions):
+        out["signed"] = True
     if last:
         out["status"] = last["text"]
     elif latest.get("text"):
@@ -602,7 +612,7 @@ def is_settled(b):
 
 def slim_twin(b, how):
     """The part of a built bill the page needs to draw its twin's progress line."""
-    keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "vetoed", "vetoFinal", "rejected")
+    keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "signed", "vetoed", "vetoFinal", "rejected")
     return {**{k: b[k] for k in keys if k in b}, "how": how}
 
 
@@ -637,7 +647,7 @@ def attach_twins(watch, bills, cache, old_by_id, today, stale=()):
             ref = known_ref(old) or find_twin(entry, cache, today, budget, bill["title"])
             if ref:
                 tid = f"{ref['type']}{ref['number']}"
-                if old and old["id"] == tid and is_settled(old):
+                if old and old["id"] == tid and is_settled(old) and not miswritten(old):
                     bill["twin"] = old
                 else:
                     twin = (None if tid in stale else by_id.get(tid)) or build_bill({"congress": entry["congress"], "type": ref["type"], "number": ref["number"]}, None, False)
@@ -727,13 +737,14 @@ def list_mark(entry, bill, lines):
 
 
 def miswritten(card):
-    """A card with a mistake since fixed (its title repeated in the description, a veto override read as a
-    signature): built again although its bill has not moved."""
+    """A card or companion with a mistake since fixed (its title repeated in the description, a veto override
+    or an unrecorded signature worded as a signature): built again although its bill has not moved."""
     summary = card.get("summary", "")
     if untitled(summary) != summary:
         return True
     texts = [e.get("text", "") for e in card.get("events", [])]
-    return "President vetoed the bill." in texts and any(t.startswith("President signed the bill.") for t in texts)
+    claims = any(t.startswith("President signed the bill.") for t in texts + [card.get("status", "")])  # a companion has only its status
+    return claims and (not card.get("signed") or "President vetoed the bill." in texts)
 
 
 def to_build(entries, old_by_id, lines, limit=None):

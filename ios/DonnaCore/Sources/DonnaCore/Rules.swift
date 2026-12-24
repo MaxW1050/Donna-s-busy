@@ -344,7 +344,7 @@ public struct Rules: Sendable {
         case "committee": "Reported by committee"
         case "first": "Passed the \(first)"
         case "second": cleared ? "Cleared for the President" : "Passed the \(second)"
-        default: "Signed into law"
+        default: "Became law"
         }
     }
 
@@ -600,7 +600,7 @@ public struct Rules: Sendable {
             counts[key, default: 0] += 1
         }
         let labels = [
-            "rejected": "voted down", "vetoed": "vetoed by the President", "law": "signed into law",
+            "rejected": "voted down", "vetoed": "vetoed by the President", "law": "became law",
             "cleared": "cleared for the President", "second": "passed both chambers", "first": "passed one chamber",
             "committee": "reported by committee", "introduced": "introduced",
         ]
