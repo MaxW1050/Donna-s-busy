@@ -423,6 +423,16 @@
    ],
    "title": "Utah Wildfire Research Institute Act of 2025"
   },
+  "hr1071": {
+   "names": [
+    "first amendment act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "first amendment act"
+   ],
+   "title": "No Censors on our Shores Act of 2025"
+  },
   "hr1077": {
    "names": [],
    "stage": "committee",
@@ -1040,6 +1050,14 @@
    ],
    "title": "Save Our Shrimpers Act"
   },
+  "hr2076": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "shark alert bill"
+   ],
+   "title": "Lulu\u2019s Law"
+  },
   "hr2102": {
    "names": [
     "major richard star act"
@@ -1309,6 +1327,16 @@
    "stage": "second",
    "suggested": [],
    "title": "Improving Care in Rural America Reauthorization Act of 2025"
+  },
+  "hr2504": {
+   "names": [
+    "nuclear energy act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "nuclear energy act"
+   ],
+   "title": "The U.S.-European Nuclear Energy Cooperation Act of 2025"
   },
   "hr2505": {
    "names": [
@@ -1695,6 +1723,12 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 340 East 1st Street in Tustin, California, as the \"Ursula Ellen Kennedy Post Office Building\"."
   },
+  "hr3377": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "To authorize the President to award the Medal of Honor to James Capers, Jr., for acts of valor as a member of the Marine Corps during the Vietnam War."
+  },
   "hr3393": {
    "names": [],
    "stage": "second",
@@ -1711,6 +1745,16 @@
    ],
    "title": "To amend the Public Health Service Act to reauthorize the telehealth network and telehealth resource centers grant programs."
   },
+  "hr3420": {
+   "names": [
+    "intellectual disability act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "intellectual disability act"
+   ],
+   "title": "Words Matter Act of 2025"
+  },
   "hr3429": {
    "names": [
     "trilateral cooperation act"
@@ -1720,6 +1764,14 @@
     "trilateral cooperation act"
    ],
    "title": "US-Japan-ROK Trilateral Cooperation Act"
+  },
+  "hr3447": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "chip act"
+   ],
+   "title": "Chip Security Act"
   },
   "hr3482": {
    "names": [
@@ -2117,9 +2169,7 @@
    "title": "SMART Act of 2025"
   },
   "hr4449": {
-   "names": [
-    "small business act"
-   ],
+   "names": [],
    "stage": "first",
    "suggested": [
     "small business act"
@@ -2808,6 +2858,12 @@
    ],
    "title": "Marine Fisheries Habitat Protection Act"
   },
+  "hr5750": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "EQUALS Act of 2025"
+  },
   "hr5773": {
    "names": [],
    "stage": "second",
@@ -2990,6 +3046,20 @@
     "pueblo lands act"
    ],
    "title": "Albuquerque Indian School Act of 2025"
+  },
+  "hr6194": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "russian litigation act"
+   ],
+   "title": "Protecting Americans from Russian Litigation Act of 2025"
+  },
+  "hr6196": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Locally Led Development and Humanitarian Response Act"
   },
   "hr6207": {
    "names": [
@@ -3193,6 +3263,12 @@
    ],
    "title": "FENCES Act"
   },
+  "hr6428": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To require the Secretary of State to submit a report on participation in educational and cultural exchange programs."
+  },
   "hr6431": {
    "names": [
     "self employment act"
@@ -3214,6 +3290,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "TASA Act of 2025"
+  },
+  "hr6453": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "ADA 30 Days to Comply Act"
   },
   "hr6461": {
    "names": [
@@ -3510,6 +3592,16 @@
    "suggested": [],
    "title": "Developing Overseas Mineral Investments and New Allied Networks for Critical Energies Act"
   },
+  "hr7058": {
+   "names": [
+    "ai risk assessment act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ai risk assessment act"
+   ],
+   "title": "Foreign Adversary AI Risk Assessment and Diplomacy Act"
+  },
   "hr7082": {
    "names": [
     "charter school act"
@@ -3529,6 +3621,16 @@
     "cruise act"
    ],
    "title": "CRUISE Act"
+  },
+  "hr7084": {
+   "names": [
+    "american property act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "american property act"
+   ],
+   "title": "Defending American Property Abroad Act of 2026"
   },
   "hr7086": {
    "names": [],
@@ -3596,6 +3698,22 @@
     "compensation act"
    ],
    "title": "Clarity for Compensation Act"
+  },
+  "hr7194": {
+   "names": [
+    "medal of honor act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "medal of honor act"
+   ],
+   "title": "Nicholas Dockery Medal of Honor Act"
+  },
+  "hr7211": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "To authorize the President to award the Medal of Honor to John W. Ripley for acts of valor during the Vietnam War, and for other purposes."
   },
   "hr7250": {
    "names": [],
@@ -3887,6 +4005,12 @@
    "suggested": [],
    "title": "ELO Realignment and Strategic Engagement Reform Act of 2026"
   },
+  "hr7605": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "African Development Foundation Termination Act of 2026"
+  },
   "hr7613": {
    "names": [
     "rotor act"
@@ -3896,6 +4020,12 @@
     "rotor act"
    ],
    "title": "ROTOR Act"
+  },
+  "hr7616": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Transatlantic Academic Security and Risk Mitigation Act"
   },
   "hr7618": {
    "names": [
@@ -3914,6 +4044,28 @@
    "stage": "committee",
    "suggested": [],
    "title": "MTS CYBER Act of 2026"
+  },
+  "hr7630": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Republic of Georgia Sovereignty Act"
+  },
+  "hr7632": {
+   "names": [
+    "shadow act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "shadow act"
+   ],
+   "title": "SHADOW Act"
+  },
+  "hr7633": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "American Assistance Visibility Act"
   },
   "hr7651": {
    "names": [
@@ -3951,6 +4103,16 @@
    ],
    "title": "Countering China\u2019s Control of the Caucasus Act"
   },
+  "hr7677": {
+   "names": [
+    "provider fraud bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "provider fraud bill"
+   ],
+   "title": "Closing the Provider Fraud Gap Act"
+  },
   "hr7683": {
    "names": [],
    "stage": "committee",
@@ -3962,6 +4124,62 @@
    "stage": "committee",
    "suggested": [],
    "title": "DPA Modernization Act of 2026"
+  },
+  "hr7720": {
+   "names": [
+    "child care payment act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "child care act",
+    "child care payment act"
+   ],
+   "title": "Child Care Payment Integrity and Fraud Accountability Act of 2026"
+  },
+  "hr7721": {
+   "names": [
+    "crackdown act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "crackdown act"
+   ],
+   "title": "CRACKDOWN Act of 2026"
+  },
+  "hr7722": {
+   "names": [
+    "child care integrity act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "child care act",
+    "child care integrity act"
+   ],
+   "title": "Child Care Integrity Monitoring Act of 2026"
+  },
+  "hr7723": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "child care act"
+   ],
+   "title": "Safeguarding Taxpayer Dollars in Child Care Act of 2026"
+  },
+  "hr7724": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "No Waivers for Fraud Act of 2026"
+  },
+  "hr7725": {
+   "names": [
+    "child care fraud act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "child care fraud act"
+   ],
+   "title": "Stop Child Care Fraud Act of 2026"
   },
   "hr7726": {
    "names": [
@@ -4022,6 +4240,16 @@
     "cloud storage act"
    ],
    "title": "Safe Cloud Storage Act"
+  },
+  "hr785": {
+   "names": [
+    "va seniors act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "va seniors act"
+   ],
+   "title": "Representing our Seniors at VA Act of 2026"
   },
   "hr7866": {
    "names": [],
@@ -4239,6 +4467,14 @@
    ],
    "title": "U.S.-Greece Defense Cooperation Advancement Act"
   },
+  "hr8029": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "homeland security bill"
+   ],
+   "title": "Pay Our Homeland Defenders Act"
+  },
   "hr8036": {
    "names": [],
    "stage": "committee",
@@ -4452,12 +4688,14 @@
   },
   "hr8287": {
    "names": [
-    "semiconductor controls act"
+    "semiconductor controls act",
+    "semiconductor controls effectiveness act"
    ],
    "stage": "committee",
    "suggested": [
     "semiconductor act",
-    "semiconductor controls act"
+    "semiconductor controls act",
+    "semiconductor controls effectiveness act"
    ],
    "title": "Semiconductor Controls Effectiveness Act of 2026"
   },
@@ -5240,7 +5478,6 @@
   },
   "hr915": {
    "names": [
-    "small business act",
     "small business technological act",
     "small business technological advancement act"
    ],
@@ -5804,9 +6041,7 @@
    "title": "Less Bureaucracy, Better Foreign Medical Accreditation Act"
   },
   "hr9606": {
-   "names": [
-    "child care act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "child care act"
@@ -6132,6 +6367,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 5408) to accelerate workplace time-to-contract under the National Labor Relations Act."
+  },
+  "hres1142": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for disposition of the Senate amendment to the bill (H.R. 7147) making further consolidated appropriations for the fiscal year ending September 30, 2026, and for other purposes."
   },
   "hres1156": {
    "names": [],
@@ -6594,6 +6835,12 @@
    "suggested": [],
    "title": "A bill to amend the National Trails System Act to direct the Secretary of Agriculture to conduct a study on the feasibility of designating the Bonneville Shoreline Trail."
   },
+  "s1142": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Scarper Ridge Golden Gate National Recreation Area Boundary Adjustment Act"
+  },
   "s1146": {
    "names": [
     "cameras in courtroom act",
@@ -7044,6 +7291,16 @@
    ],
    "title": "Stratton Ridge Air Force Memorial Act"
   },
+  "s1884": {
+   "names": [
+    "holocaust art recovery act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "holocaust art recovery act"
+   ],
+   "title": "Holocaust Expropriated Art Recovery Act of 2025"
+  },
   "s1885": {
    "names": [
     "stop the scroll act"
@@ -7331,6 +7588,16 @@
     "breast health act"
    ],
    "title": "EARLY Act Reauthorization of 2025"
+  },
+  "s2351": {
+   "names": [
+    "space research act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "space research act"
+   ],
+   "title": "Space Exploration Research Act"
   },
   "s2355": {
    "names": [],
@@ -8522,6 +8789,18 @@
     "trey s act"
    ],
    "title": "TREY'S Law"
+  },
+  "s3971": {
+   "names": [
+    "small business act",
+    "small business innovation act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "small business act",
+    "small business innovation act"
+   ],
+   "title": "Small Business Innovation and Economic Security Act"
   },
   "s3977": {
    "names": [],
@@ -9987,17 +10266,53 @@
    "suggested": [],
    "title": "A resolution designating March 5, 2026, as \"National Slam the Scam Day\" to raise awareness about pervasive scams and to prevent government imposter scams and other types of scams by promoting education about such scams."
   },
+  "sres647": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating March 21, 2026, as \"National Osceola Turkey Day\"."
+  },
   "sres662": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the life and service of United States Marine Corps veteran Nicholas Douglas Quets, expressing condolences to his family, and condemning cartel violence."
   },
+  "sres664": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to constitute the majority party's membership on certain committees for the One Hundred Nineteenth Congress, or until their successors are chosen."
+  },
+  "sres665": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating April 2026 as \"National Native Plant Month\"."
+  },
+  "sres666": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the first week of April as \"National Asbestos Awareness Week\"."
+  },
   "sres668": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating April 2026 as \"Second Chance Month\"."
+  },
+  "sres669": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the goals and ideals of \"Deep Vein Thrombosis and Pulmonary Embolism Awareness Month\"."
+  },
+  "sres673": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the goals and ideals of National Safe Digging Month."
   },
   "sres676": {
    "names": [],
