@@ -1,5 +1,11 @@
 {
  "bills": {
+  "hconres113": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Establishing the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036."
+  },
   "hconres126": {
    "names": [],
    "stage": "first",
@@ -2757,6 +2763,12 @@
    ],
    "title": "Veterans\u2019 Compensation Cost-of-Living Adjustment Act of 2026"
   },
+  "hr8595": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Making appropriations for national security, Department of State, and related programs for the fiscal year ending September 30, 2027, and for other purposes."
+  },
   "hr8597": {
    "names": [
     "air traffic bill",
@@ -3859,6 +3871,16 @@
    "suggested": [],
    "title": "A bill to authorize additional funding for the San Joaquin River Restoration Settlement Act."
   },
+  "s1414": {
+   "names": [
+    "biosimilars act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "biosimilars act"
+   ],
+   "title": "Expedited Access to Biosimilars Act"
+  },
   "s1433": {
    "names": [
     "northwest straits act",
@@ -3908,6 +3930,18 @@
     "penny act"
    ],
    "title": "Common Cents Act"
+  },
+  "s1542": {
+   "names": [
+    "uyghur act",
+    "uyghur policy act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "uyghur act",
+    "uyghur policy act"
+   ],
+   "title": "Uyghur Policy Act of 2026"
   },
   "s1552": {
    "names": [
@@ -4223,6 +4257,12 @@
    ],
    "title": "A bill to amend the Digital Coast Act to improve the acquisition, integration, and accessibility of data of the Digital Coast program and to extend the program."
   },
+  "s2252": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Saving Lives and Taxpayer Dollars Act"
+  },
   "s2262": {
    "names": [
     "federal lands act"
@@ -4278,6 +4318,12 @@
     "breast health act"
    ],
    "title": "EARLY Act Reauthorization of 2025"
+  },
+  "s2355": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Patients Deserve Price Tags Act"
   },
   "s2357": {
    "names": [
@@ -4481,6 +4527,12 @@
    ],
    "title": "Promoting Resilient Supply Chains Act of 2025"
   },
+  "s2578": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Strengthening the Rule of Law in the Brazilian Amazon Act"
+  },
   "s2586": {
    "names": [],
    "stage": "committee",
@@ -4492,6 +4544,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Camden National Battlefield Park Study Act"
+  },
+  "s2658": {
+   "names": [
+    "patent integrity act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "patent integrity act"
+   ],
+   "title": "Medication Affordability and Patent Integrity Act"
   },
   "s2666": {
    "names": [
@@ -4697,6 +4759,26 @@
    ],
    "title": "21st Century Dyslexia Act"
   },
+  "s3018": {
+   "names": [
+    "taiwan flag bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "taiwan flag bill"
+   ],
+   "title": "A bill to permit visiting dignitaries and service members from Taiwan to display the flag of the Republic of China."
+  },
+  "s3050": {
+   "names": [
+    "paid off act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "paid off act"
+   ],
+   "title": "PAID OFF Act of 2025"
+  },
   "s307": {
    "names": [
     "prison safety act"
@@ -4722,6 +4804,12 @@
     "diesel act"
    ],
    "title": "Cold Weather Diesel Reliability Act of 2026"
+  },
+  "s3172": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to repeal certain Acts that impose sanctions upon Syria."
   },
   "s3175": {
    "names": [
@@ -5011,6 +5099,12 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 46164 Westlake Drive in Sterling, Virginia, as the \"Firefighter Trevor Brown Post Office Building\"."
   },
+  "s3635": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Fort Peck Water System Reauthorization Act"
+  },
   "s3639": {
    "names": [
     "telecommunications act"
@@ -5020,6 +5114,12 @@
     "telecommunications act"
    ],
    "title": "Satellite and Telecommunications Streamlining Act"
+  },
+  "s3676": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "American Decade of Sports Act"
   },
   "s3693": {
    "names": [
@@ -5073,6 +5173,12 @@
    ],
    "title": "Water Security and Drought Resilience Act"
   },
+  "s3733": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to amend the Passport Act of June 4, 1920, to authorize certain public libraries to collect and retain a fee for the execution of a passport application."
+  },
   "s3736": {
    "names": [
     "dakota water bill"
@@ -5105,6 +5211,18 @@
    "suggested": [],
    "title": "A bill to direct the Secretary of the Interior to carry out a feasibility study on a selective water withdrawal system at Glen Canyon Dam, and for other purposes."
   },
+  "s3788": {
+   "names": [
+    "clear act",
+    "clear labels act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "clear act",
+    "clear labels act"
+   ],
+   "title": "CLEAR LABELS Act"
+  },
   "s3791": {
    "names": [
     "ocean partnerships act"
@@ -5126,6 +5244,16 @@
     "water project navigators act"
    ],
    "title": "Water Project Navigators Act"
+  },
+  "s3794": {
+   "names": [
+    "compounding bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "compounding bill"
+   ],
+   "title": "SAFE Drugs Act of 2026"
   },
   "s3798": {
    "names": [
@@ -5191,6 +5319,16 @@
    ],
    "title": "Officer John Barnes and Chief Michael Ansbro Public Safety Officers' Benefit Program Expansion Act of 2026"
   },
+  "s3900": {
+   "names": [
+    "iran human rights act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "iran human rights act"
+   ],
+   "title": "Iran Human Rights, Internet Freedom, and Accountability Act of 2026"
+  },
   "s3923": {
    "names": [
     "weather bill"
@@ -5218,9 +5356,20 @@
    "stage": "first",
    "suggested": [
     "bankruptcy bill",
-    "bankruptcy threshold bill"
+    "bankruptcy threshold bill",
+    "bankruptcy threshold adjustment bill"
    ],
    "title": "Bankruptcy Threshold Adjustment Act of 2026"
+  },
+  "s3984": {
+   "names": [
+    "international religious freedom act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "international religious freedom act"
+   ],
+   "title": "United States Commission on International Religious Freedom Reauthorization Act of 2026"
   },
   "s4009": {
    "names": [
@@ -5382,6 +5531,18 @@
    ],
    "title": "Airmen Certificate Accessibility Act"
   },
+  "s4259": {
+   "names": [
+    "taiwan act",
+    "blue skies act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "taiwan act",
+    "blue skies act"
+   ],
+   "title": "Blue Skies for Taiwan Act of 2026"
+  },
   "s432": {
    "names": [
     "fort ontario bill",
@@ -5399,14 +5560,22 @@
   "s434": {
    "names": [
     "space commerce act",
-    "space commerce advisory act"
+    "space commerce advisory act",
+    "space commerce advisory committee act"
    ],
    "stage": "first",
    "suggested": [
     "space commerce act",
-    "space commerce advisory act"
+    "space commerce advisory act",
+    "space commerce advisory committee act"
    ],
    "title": "Space Commerce Advisory Committee Act"
+  },
+  "s4392": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Energy Security Pacts Act"
   },
   "s4394": {
    "names": [
@@ -5427,6 +5596,12 @@
     "terrorism insurance bill"
    ],
    "title": "Terrorism Risk Insurance Program Reauthorization Act of 2026"
+  },
+  "s4399": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Geese House Site Conveyance Act"
   },
   "s4406": {
    "names": [],
@@ -5479,6 +5654,12 @@
     "fema workforce act"
    ],
    "title": "Federal Emergency Mobilization Accountability (FEMA) Workforce Planning Act"
+  },
+  "s4443": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Eastern Mediterranean Gateway Act"
   },
   "s4445": {
    "names": [
@@ -5544,6 +5725,16 @@
    "suggested": [],
    "title": "Washington\u2019s Trail\u20141753 National Historic Trail Feasibility Study Act of 2026"
   },
+  "s4570": {
+   "names": [
+    "tech path act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "tech path act"
+   ],
+   "title": "U.S. Tech PATH Act"
+  },
   "s4573": {
    "names": [
     "great lakes act"
@@ -5553,6 +5744,12 @@
     "great lakes act"
    ],
    "title": "Regional Great Lakes Partnership Act of 2026"
+  },
+  "s4577": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Reassessing the United States-Tanzania Bilateral Relationship Act"
   },
   "s4595": {
    "names": [
@@ -5580,6 +5777,16 @@
    ],
    "title": "South China Sea Strategy Act of 2026"
   },
+  "s4610": {
+   "names": [
+    "pacific power act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "pacific power act"
+   ],
+   "title": "Pacific POWER Act"
+  },
   "s4623": {
    "names": [],
    "stage": "first",
@@ -5606,6 +5813,16 @@
    ],
    "title": "GRID Power Act"
   },
+  "s4665": {
+   "names": [
+    "banned act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "banned act"
+   ],
+   "title": "BANNED in Latin America Act"
+  },
   "s4668": {
    "names": [
     "college sports act"
@@ -5615,6 +5832,12 @@
     "college sports act"
    ],
    "title": "Protect College Sports Act of 2026"
+  },
+  "s4680": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Expanded Consular Fellows Act of 2026"
   },
   "s4689": {
    "names": [
@@ -5637,6 +5860,38 @@
     "disaster communications coordination act"
    ],
    "title": "Disaster Communications Coordination and Preparedness Act"
+  },
+  "s4708": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Arctic Security and Diplomacy Act"
+  },
+  "s4709": {
+   "names": [
+    "aukus act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "aukus act"
+   ],
+   "title": "UNLOCK AUKUS Act"
+  },
+  "s4723": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Eliminate PRC Organized Crime Act"
+  },
+  "s4726": {
+   "names": [
+    "sudan peace act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "sudan peace act"
+   ],
+   "title": "PEACE in Sudan Act"
   },
   "s4745": {
    "names": [],
@@ -5734,12 +5989,14 @@
   "s4965": {
    "names": [
     "railroad retirement act",
-    "railroad retirement board act"
+    "railroad retirement board act",
+    "railroad retirement board stability act"
    ],
    "stage": "committee",
    "suggested": [
     "railroad retirement act",
-    "railroad retirement board act"
+    "railroad retirement board act",
+    "railroad retirement board stability act"
    ],
    "title": "Railroad Retirement Board Stability Act"
   },
@@ -5748,6 +6005,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Making America's Food Safer Act"
+  },
+  "s5026": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Childhood Diabetes Reduction Act of 2026"
   },
   "s5039": {
    "names": [],
@@ -6336,6 +6599,12 @@
    "suggested": [],
    "title": "A resolution supporting the designation of October 30 as the \"International Day of Political Prisoners\"."
   },
+  "sres608": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing the sense of the Senate that Ghislaine Maxwell should not be granted a Presidential pardon or any form of clemency for her crimes with Jeffrey Epstein relating to the sexual exploitation and abuse of minors."
+  },
   "sres662": {
    "names": [],
    "stage": "first",
@@ -6347,6 +6616,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the strategic importance of the Arctic region and supporting continued congressional engagement with Arctic allies and partners."
+  },
+  "sres781": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating June 19, 2026, as \"Juneteenth National Independence Day\" in recognition of June 19, 1865, the date on which news of the end of slavery reached the slaves in the Southwestern States."
   },
   "sres815": {
    "names": [],
@@ -6366,11 +6641,47 @@
    "suggested": [],
    "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar."
   },
+  "sres818": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the importance of trademarks in the economy and the role of trademarks in protecting consumer safety by designating the month of July as \"National Anti-Counterfeiting and Consumer Education and Awareness Month\"."
+  },
   "sres820": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating August 7, 2026, as \"National Lighthouse Day\"."
+  },
+  "sres821": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating July 30, 2026, as \"National Whistleblower Appreciation Day\"."
+  },
+  "sres822": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating July 2026 as \"American Grown Flower and Foliage Month\"."
+  },
+  "sres823": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of August 2 through August 8, 2026, as \"National Farmers Market Week\"."
+  },
+  "sres824": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating August 1, 2026, as \"Gold Star Children's Day\"."
+  },
+  "sres825": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending Mississippi Christian University for 200 years of service to the State of Mississippi and the United States."
   },
   "sres830": {
    "names": [],
