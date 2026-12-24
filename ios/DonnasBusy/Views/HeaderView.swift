@@ -5,6 +5,8 @@ import SwiftUI
 struct HeaderView: View {
     let generatedAt: String?
     let tally: Tally
+    /// "the 119th Congress (2025 to 2027)", with every Congress shown.
+    let congresses: String
     /// True while a refresh that started by itself (launch, returning to the app) runs; pull-to-refresh has its own spinner.
     let isUpdating: Bool
     let refreshFailed: Bool
@@ -24,7 +26,7 @@ struct HeaderView: View {
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Text("Each line shows how far a bill in the 119th Congress (2025 to 2027) has travelled. Tap a station to see what happened.")
+            Text("Each line shows how far a bill in \(congresses) has travelled. Tap a station to see what happened.")
                 .font(Theme.font(16, .regular, relativeTo: .callout))
                 .lineSpacing(5.5)
                 .foregroundStyle(Theme.muted)

@@ -28,6 +28,8 @@ private struct Golden: Decodable {
     var now: String
     var steps: [GStep]
     var tally: GTally
+    var congresses: String
+    var congressEnds: String
     var order: [String: [String]]
     var searches: [GSearch]
     var bills: [GBill]
@@ -85,6 +87,13 @@ final class ParityTests: XCTestCase {
     private func check<T: Equatable>(_ actual: T, _ expected: T, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
         if actual != expected {
             XCTFail("[\(caseName)] \(what)\n  swift: \(actual)\n  page:  \(expected)", file: file, line: line)
+        }
+    }
+
+    func testThePageNamesTheSameCongresses() throws {
+        try eachCase {
+            check(rules.congressNames, golden.congresses, "congresses")
+            check(rules.congressEnds, golden.congressEnds, "congress ends")
         }
     }
 

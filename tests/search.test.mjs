@@ -33,11 +33,12 @@ const CARD = {
   twin: { id: "hr9996", number: "H.R. 9996", origin: "house", title: "Twin", stage: "committee", updated: "2026-11-02", tips: {}, congressUrl: "https://www.congress.gov/y", how: "text" },
 };
 const CARDS = { congress: 119, bills: [CARD] };
-async function open({ index = INDEX, url = "", bills = BILLS, buzz = null, cards = null, older = null, olderCards = null, asked = [], hold = null, now = null } = {}) {
+async function open({ index = INDEX, url = "", bills = BILLS, buzz = null, cards = null, older = null, olderCards = null, live = null, asked = [], hold = null, now = null } = {}) {
   const site = mkdtempSync(join(tmpdir(), "search-"));
   for (const part of ["index.html", "css", "js"]) cpSync(join(ROOT, part), join(site, part), { recursive: true });
   mkdirSync(join(site, "data"));
   writeFileSync(join(site, "data", "bills.js"), "window.TRACKER = " + JSON.stringify(bills) + ";\n");
+  if (live) writeFileSync(join(site, "data", "live.js"), "window.LIVE = " + JSON.stringify(live) + ";\n");
   if (buzz) writeFileSync(join(site, "data", "buzz.js"), "window.BUZZ = " + JSON.stringify(buzz) + ";\n");
   const context = await browser.newContext({ viewport: { width: 1000, height: 900 } });
   contexts.push(context);
@@ -517,6 +518,15 @@ await test("an expired companion says so too", async () => {
   assert.equal((await page.textContent('[id="hr1"] .twin .pop')).replace(/\s/g, " "), EXPIRED);
 });
 
+await test("the list of every bill is downloaded only when someone searches", async () => {
+  const asked = [];
+  const page = await open({ asked });
+  await page.waitForTimeout(300);
+  assert.deepEqual(asked, []);
+  await search(page, "lighthouse");
+  assert.ok(asked.includes("index"));
+});
+
 await test("a search draws a bill the list marks as vetoed or law that way, whatever its latest action says", async () => {
   const note = "The Chair directed the Clerk to notify the Senate of the action of the House.";
   const page = await open({ index: { ...INDEX, fields: [...INDEX.fields, "veto"], bills: [
@@ -529,10 +539,52 @@ await test("a search draws a bill the list marks as vetoed or law that way, what
   assert.equal(await stage("hr9994"), "Became law");
 });
 
+const intro = async (page) => (await page.textContent("main .asof")).replace(/\s+/g, " ");
+
+await test("the page knows of a second Congress from the counts alone", async () => {
+  const page = await open({ bills: { ...BILLS, counts: [{ congress: 120, law: 0, desk: 0, vetoed: 0 }, { congress: 119, law: 1, desk: 0, vetoed: 0 }] } });
+  assert.match(await intro(page), /or the 120th Congress/);
+});
+
 await test("the counts on the page say they are of the page", async () => {
-  const page = await open();
+  const page = await open({ bills: { ...BILLS, counts: [{ congress: 119, law: 166, desk: 196, vetoed: 2 }] } });
   assert.match(await page.textContent("#tally .total"), /^On this page: \d+ bills\. Search finds the rest\.$/);
   assert.doesNotMatch(await page.innerText("main"), /All of the/);
+});
+
+/* Party colors follow the bill's own Congress: Republicans held both chambers in the 119th, Democrats the 120th */
+const partyWord = (loc) => loc.evaluate((el) => { const b = el.querySelector("b"); return b && [b.textContent, b.className]; });
+const passedBoth = (id) => own(id, "law", { tips: { first: "House passed the bill, Mar 2.", second: "Senate passed the bill, Mar 9.", law: "President signed, Mar 10." } });
+
+await test("a 119th bill keeps 119th party colors when the data is from the 120th", async () => {
+  const bills = { ...BOTH, bills: [passedBoth("hr1"), passedBoth("120-hr1")] };
+  const page = await both({ bills });
+  for (const [id, chamber] of [["hr1", "p-r"], ["120-hr1", "p-d"]]) {
+    for (const [i, word, party] of [[2, "House", chamber], [3, "Senate", chamber], [4, "President", "p-r"]]) {
+      await page.hover(`[id="${id}"] .main .hit[data-i="${i}"]`);
+      assert.deepEqual(await partyWord(page.locator("#tip")), [word, party], `${id} station ${i}`);
+    }
+  }
+});
+
+await test("a popup's chamber takes the color of the party in control of the bill's Congress", async () => {
+  const page = await both({ live: { checkedAt: "2027-02-10T00:00:00Z", results: [], bills: { "120-hr1": { note: "house vote expected" } } } });
+  assert.deepEqual(await partyWord(page.locator('[id="120-hr1"] .main .pop')), ["House", "p-d"]);
+});
+
+const footer = async (page) => (await page.textContent("footer")).replace(/\s+/g, " ");
+
+await test("the page names both Congresses once both are shown", async () => {
+  const page = await both();
+  assert.match(await intro(page), /a bill in the 119th Congress \(2025 to 2027\) or the 120th Congress \(2027 to 2029\) has travelled\./);
+  assert.match(await footer(page), /The 119th Congress ended on January 3, 2027\. Its bills still in Congress then expired\. The 120th Congress ends on January 3, 2029\. Bills still in Congress then expire\. A bill on the President's desk/);
+});
+
+await test("with one Congress the page names only that one", async () => {
+  const page = await open();
+  assert.match(await intro(page), /a bill in the 119th Congress \(2025 to 2027\) has travelled\./);
+  assert.match(await footer(page), /The 119th Congress ends on January 3, 2027\. Bills still in Congress then expire\. A bill on/);
+  assert.doesNotMatch(await footer(page), /120th/);
 });
 
 await browser.close();

@@ -46,7 +46,7 @@ public enum Party: String, Sendable {
     case r, d
 }
 
-/// Which party holds each chamber and the presidency (`CONTROL` in js/app.js).
+/// Which party held each chamber and the presidency in one Congress (`CONTROL` in js/app.js).
 public struct Control: Equatable, Sendable {
     public var house: Party
     public var senate: Party
@@ -58,5 +58,9 @@ public struct Control: Equatable, Sendable {
         self.president = president
     }
 
-    public static let current = Control(house: .r, senate: .r, president: .r)
+    /// Add a line for each new Congress; one without a line gets no color.
+    public static let byCongress: [Int: Control] = [
+        119: Control(house: .r, senate: .r, president: .r),
+        120: Control(house: .d, senate: .d, president: .r),
+    ]
 }

@@ -21,6 +21,12 @@
   {
    "bill": "hr11270",
    "date": "2026-12-24",
+   "source": "The Hill",
+   "title": "Trump orders EPA to finish 4 pesticide reviews by early 2029 amid MAHA ire over farm bill deadline extension"
+  },
+  {
+   "bill": "hr11270",
+   "date": "2026-12-24",
    "source": "Washington Post Politics",
    "title": "Italian authorities say U.S. farm bill allows food identity theft"
   },
@@ -169,7 +175,7 @@
    "title": "A 5-year farm bill to expand ethanol in gasoline and delay SNAP changes becomes law"
   },
   {
-   "bill": "hr8800",
+   "bill": "s1071",
    "date": "2026-12-22",
    "source": "Federal News Network",
    "title": "Contractors are heading into the new year with a delayed defense bill and another funding deadline"
@@ -187,13 +193,13 @@
    "title": "Trump to sign farm bill on Wednesday, White House official says"
   },
   {
-   "bill": "hr8800",
+   "bill": "s1071",
    "date": "2026-12-20",
    "source": "NBC News Politics",
    "title": "U.S. spy powers set for temporary extension, but defense bill fails to advance"
   },
   {
-   "bill": "hr8800",
+   "bill": "s1071",
    "date": "2026-12-20",
    "source": "Politico Congress",
    "title": "Senate wraps up votes for the year, leaving defense bill behind"
