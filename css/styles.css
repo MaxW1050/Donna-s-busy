@@ -49,13 +49,6 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .sum .spinner { margin: 0 8px 0 0; }
 @keyframes spin { to { transform: rotate(1turn); } }
 .unreached { font-size: 14px; }
-/* The whole Congress, counted from the list of every bill; the page's own counts follow it */
-.allcongress { margin: 28px 0 0; font-size: 17px; }
-.allcongress .congressline { display: block; }
-.allcongress b { font: 800 18px var(--font-display); font-variant-numeric: tabular-nums; }
-.allcongress .law b { color: var(--ok); }
-.allcongress .nowrap { white-space: nowrap; }
-.allcongress:not([hidden]) + .tally { margin-top: 12px; }
 .tally { display: grid; gap: 6px; margin-top: 28px; font-size: 15px; color: var(--muted); }
 .tally .total { font-size: 17px; color: var(--ink); }
 .tally .parts { display: flex; flex-wrap: wrap; gap: 8px; }
