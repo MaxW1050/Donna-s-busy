@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T19:06:45Z",
+ "generatedAt": "2026-12-24T19:35:30Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -5864,6 +5864,1808 @@
     ],
     null
    ]
+  },
+  {
+   "id": "hr4624",
+   "congress": 119,
+   "number": "H.R. 4624",
+   "origin": "house",
+   "title": "Muhammad Ali American Boxing Revival Act of 2026",
+   "summary": "This bill authorizes the establishment of private-sector Unified Boxing Organizations (UBOs) and otherwise expands the regulatory framework for professional boxing. Sponsored by Rep. Brian Jack (R-GA).",
+   "stage": "law",
+   "updated": "2026-12-10",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Brian Jack (R-GA), Jul 23, 2025.",
+    "committee": "Committee voted to report the bill, 30-4, Jan 21, 2026.",
+    "first": "House agreed to the Senate amendment by voice vote, Nov 30, 2026.",
+    "second": "Senate passed the bill with an amendment by unanimous consent, Nov 19, 2026.",
+    "law": "President signed the bill. It became Public Law 119-162, Dec 10, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4624",
+   "events": [
+    {
+     "date": "2025-07-23",
+     "text": "Introduced in the House by Rep. Brian Jack (R-GA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4624/all-actions"
+     }
+    },
+    {
+     "date": "2026-01-21",
+     "text": "Committee voted to report the bill, 30-4.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4624/all-actions"
+     }
+    },
+    {
+     "date": "2026-02-25",
+     "text": "Reported by the Committee on Education and Workforce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4624/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-24",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4624/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-19",
+     "text": "Discharged from the Committee on Commerce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4624/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-19",
+     "text": "Senate passed the bill with an amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4624/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-30",
+     "text": "House agreed to the Senate amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4624/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-03",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4624/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "text": "President signed the bill. It became Public Law 119-162.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4624/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-162.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 4624
+    },
+    [
+     "2026-12-10",
+     "Became Public Law No: 119-162."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11242",
+   "congress": 119,
+   "number": "H.R. 11242",
+   "origin": "house",
+   "title": "Coast Guard Support and Marine Safety Improvement Act of 2026",
+   "summary": "Sponsored by Rep. Sam Graves (R-MO).",
+   "stage": "committee",
+   "updated": "2026-12-10",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Sam Graves (R-MO), Dec 8, 2026.",
+    "committee": "Committee voted to report the bill by voice vote, Dec 10, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11242",
+   "events": [
+    {
+     "date": "2026-12-08",
+     "text": "Introduced in the House by Rep. Sam Graves (R-MO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11242/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11242/all-actions"
+     }
+    }
+   ],
+   "status": "Committee voted to report the bill by voice vote.",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11242
+    },
+    [
+     "2026-12-10",
+     "Ordered to be Reported by Voice Vote."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr973",
+   "congress": 119,
+   "number": "H.R. 973",
+   "origin": "house",
+   "title": "Setting Consumer Standards for Lithium-Ion Batteries Act",
+   "summary": "This act requires the Consumer Product Safety Commission to issue a final consumer product safety rule for rechargeable lithium-ion batteries used in micromobility devices, such as electric bikes and electric scooters. Sponsored by Rep. Ritchie Torres (D-NY).",
+   "stage": "law",
+   "updated": "2026-12-09",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Ritchie Torres (D-NY), Feb 4, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Apr 8, 2025.",
+    "first": "House passed the bill, 365-42, Apr 28, 2025.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Nov 19, 2026.",
+    "law": "President signed the bill. It became Public Law 119-156, Dec 9, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/973",
+   "events": [
+    {
+     "date": "2025-02-04",
+     "text": "Introduced in the House by Rep. Ritchie Torres (D-NY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/973/all-actions"
+     }
+    },
+    {
+     "date": "2025-04-08",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/973/all-actions"
+     }
+    },
+    {
+     "date": "2025-04-24",
+     "text": "Reported by the Committee on Energy and Commerce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/973/all-actions"
+     }
+    },
+    {
+     "date": "2025-04-28",
+     "text": "House passed the bill, 365-42.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/973/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-19",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/973/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/973/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "text": "President signed the bill. It became Public Law 119-156.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/973/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-156.",
+   "twin": {
+    "id": "s389",
+    "number": "S. 389",
+    "origin": "senate",
+    "title": "Setting Consumer Standards for Lithium-Ion Batteries Act",
+    "stage": "committee",
+    "updated": "2025-03-12",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Kirsten Gillibrand (D-NY), Feb 4, 2025.",
+     "committee": "Committee voted to report the bill, Mar 12, 2025."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/389",
+    "status": "Committee voted to report the bill.",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 973
+    },
+    [
+     "2026-12-09",
+     "Became Public Law No: 119-156."
+    ],
+    [
+     "2025-07-29",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 133."
+    ]
+   ]
+  },
+  {
+   "id": "hr1155",
+   "congress": 119,
+   "number": "H.R. 1155",
+   "origin": "house",
+   "title": "Recovery of Stolen Checks Act",
+   "summary": "This bill requires the Department of the Treasury to establish procedures that allow an eligible taxpayer to elect to receive by direct deposit a replacement of a federal tax refund amount that was originally issued as a paper check and was lost or stolen. Sponsored by Rep. Nicole Malliotakis (R-NY).",
+   "stage": "law",
+   "updated": "2026-12-09",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Nicole Malliotakis (R-NY), Feb 10, 2025.",
+    "committee": "Committee voted to report the bill, 41-0, Feb 12, 2025.",
+    "first": "House passed the bill with an amendment by voice vote, Mar 31, 2025.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 1, 2026.",
+    "law": "President signed the bill. It became Public Law 119-157, Dec 9, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1155",
+   "events": [
+    {
+     "date": "2025-02-10",
+     "text": "Introduced in the House by Rep. Nicole Malliotakis (R-NY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1155/all-actions"
+     }
+    },
+    {
+     "date": "2025-02-12",
+     "text": "Committee voted to report the bill, 41-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1155/all-actions"
+     }
+    },
+    {
+     "date": "2025-03-27",
+     "text": "Reported by the Committee on Ways and Means.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1155/all-actions"
+     }
+    },
+    {
+     "date": "2025-03-31",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1155/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "text": "Discharged from the Committee on Finance.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1155/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1155/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-04",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1155/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "text": "President signed the bill. It became Public Law 119-157.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1155/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-157.",
+   "twin": {
+    "id": "s2449",
+    "number": "S. 2449",
+    "origin": "senate",
+    "title": "Recovery of Stolen Checks Act",
+    "stage": "introduced",
+    "updated": "2025-07-24",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Marsha Blackburn (R-TN), Jul 24, 2025.",
+     "committee": "Referred to the Committee on Finance, Jul 24, 2025."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2449",
+    "status": "Introduced in the Senate by Sen. Marsha Blackburn (R-TN).",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 1155
+    },
+    [
+     "2026-12-09",
+     "Became Public Law No: 119-157."
+    ],
+    [
+     "2025-07-24",
+     "Read twice and referred to the Committee on Finance."
+    ]
+   ]
+  },
+  {
+   "id": "hr1190",
+   "congress": 119,
+   "number": "H.R. 1190",
+   "origin": "house",
+   "title": "Expanding Access to Capital for Rural Job Creators Act",
+   "summary": "This act requires the Office of the Advocate for Small Business Capital Formation within the Securities and Exchange Commission to report on issues encountered by rural-area small businesses. Sponsored by Rep. Troy Downing (R-MT).",
+   "stage": "law",
+   "updated": "2026-12-09",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Troy Downing (R-MT), Feb 11, 2025.",
+    "committee": "Committee voted to report the bill, 51-0, May 20, 2025.",
+    "first": "House passed the bill with an amendment by voice vote, Jun 23, 2025.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Sep 29, 2026.",
+    "law": "President signed the bill. It became Public Law 119-158, Dec 9, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1190",
+   "events": [
+    {
+     "date": "2025-02-11",
+     "text": "Introduced in the House by Rep. Troy Downing (R-MT).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1190/all-actions"
+     }
+    },
+    {
+     "date": "2025-05-20",
+     "text": "Committee voted to report the bill, 51-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1190/all-actions"
+     }
+    },
+    {
+     "date": "2025-06-03",
+     "text": "Reported by the Committee on Financial Services.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1190/all-actions"
+     }
+    },
+    {
+     "date": "2025-06-23",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1190/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-29",
+     "text": "Discharged from the Committee on Banking.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1190/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-29",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1190/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1190/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "text": "President signed the bill. It became Public Law 119-158.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1190/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-158.",
+   "twin": {
+    "id": "s577",
+    "number": "S. 577",
+    "origin": "senate",
+    "title": "Expanding Access to Capital for Rural Job Creators Act",
+    "stage": "introduced",
+    "updated": "2025-02-13",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. John Kennedy (R-LA), Feb 13, 2025.",
+     "committee": "Referred to the Committee on Banking, Housing, and Urban Affairs, Feb 13, 2025."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/577",
+    "status": "Introduced in the Senate by Sen. John Kennedy (R-LA).",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 1190
+    },
+    [
+     "2026-12-09",
+     "Became Public Law No: 119-158."
+    ],
+    [
+     "2025-02-13",
+     "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+    ]
+   ]
+  },
+  {
+   "id": "hr2400",
+   "congress": 119,
+   "number": "H.R. 2400",
+   "origin": "house",
+   "title": "Pit River Land Transfer Act of 2026",
+   "summary": "This bill takes approximately 557 acres of specified federal land in Shasta County, California, into trust for the benefit of the Pit River Tribe. The land, known as the Four Corners Property, is currently administered and managed by the Forest Service. Sponsored by Rep. Doug LaMalfa (R-CA).",
+   "stage": "law",
+   "updated": "2026-12-02",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Doug LaMalfa (R-CA), Mar 27, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Jul 23, 2025.",
+    "first": "House agreed to the Senate amendment by voice vote, Nov 17, 2026.",
+    "second": "Senate passed the bill with an amendment by unanimous consent, Sep 30, 2026.",
+    "law": "President signed the bill. It became Public Law 119-151, Dec 2, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2400",
+   "events": [
+    {
+     "date": "2025-03-27",
+     "text": "Introduced in the House by Rep. Doug LaMalfa (R-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400/all-actions"
+     }
+    },
+    {
+     "date": "2025-07-23",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-15",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400/all-actions"
+     }
+    },
+    {
+     "date": "2025-12-15",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-05",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-30",
+     "text": "Senate passed the bill with an amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-17",
+     "text": "House agreed to the Senate amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-24",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "text": "President signed the bill. It became Public Law 119-151.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-151.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2400
+    },
+    [
+     "2026-12-09",
+     "Star Print ordered on report 119-147."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr2478",
+   "congress": 119,
+   "number": "H.R. 2478",
+   "origin": "house",
+   "title": "Financial Exploitation Prevention Act of 2025",
+   "summary": "This act establishes procedures for delaying the redemption of certain securities if an investment company or agent believes that an older individual or an individual with certain impairments has been financially exploited. Sponsored by Rep. Ann Wagner (R-MO).",
+   "stage": "law",
+   "updated": "2026-12-09",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Ann Wagner (R-MO), Mar 27, 2025.",
+    "committee": "Committee voted to report the bill, 50-0, Sep 16, 2025.",
+    "first": "House passed the bill with an amendment, 414-2, Jun 25, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Nov 18, 2026.",
+    "law": "President signed the bill. It became Public Law 119-159, Dec 9, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2478",
+   "events": [
+    {
+     "date": "2025-03-27",
+     "text": "Introduced in the House by Rep. Ann Wagner (R-MO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2478/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-16",
+     "text": "Committee voted to report the bill, 50-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2478/all-actions"
+     }
+    },
+    {
+     "date": "2025-11-04",
+     "text": "Reported by the Committee on Financial Services.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2478/all-actions"
+     }
+    },
+    {
+     "date": "2026-06-25",
+     "text": "House passed the bill with an amendment, 414-2.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2478/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "text": "Discharged from the Committee on Banking.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2478/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2478/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2478/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "text": "President signed the bill. It became Public Law 119-159.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2478/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-159.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2478
+    },
+    [
+     "2026-12-09",
+     "Became Public Law No: 119-159."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr5235",
+   "congress": 119,
+   "number": "H.R. 5235",
+   "origin": "house",
+   "title": "Skills-Based Federal Contracting Act of 2025",
+   "summary": "This bill prohibits federal contract bid solicitations for contractor personnel from including minimum educational requirements unless the contracting officer justifies the requirements. Sponsored by Rep. Nancy Mace (R-SC).",
+   "stage": "law",
+   "updated": "2026-12-09",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Nancy Mace (R-SC), Sep 9, 2025.",
+    "committee": "Committee voted to report the bill, 44-0, Dec 2, 2025.",
+    "first": "House passed the bill with an amendment by voice vote, Feb 23, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Sep 30, 2026.",
+    "law": "President signed the bill. It became Public Law 119-160, Dec 9, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5235",
+   "events": [
+    {
+     "date": "2025-09-09",
+     "text": "Introduced in the House by Rep. Nancy Mace (R-SC).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5235/all-actions"
+     }
+    },
+    {
+     "date": "2025-12-02",
+     "text": "Committee voted to report the bill, 44-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5235/all-actions"
+     }
+    },
+    {
+     "date": "2026-02-23",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5235/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-06",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5235/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-30",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5235/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5235/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "text": "President signed the bill. It became Public Law 119-160.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5235/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-160.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5235
+    },
+    [
+     "2026-12-09",
+     "Became Public Law No: 119-160."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr5349",
+   "congress": 119,
+   "number": "H.R. 5349",
+   "origin": "house",
+   "title": "TAS Act",
+   "summary": "This bill expands the authority of the U.S. Tax Court to issue subpoenas, authorizes the Tax Court to extend certain petition deadlines, and makes other changes related to Tax Court procedures. Sponsored by Rep. Nathaniel Moran (R-TX).",
+   "stage": "second",
+   "updated": "2026-09-30",
+   "next": "The two chambers must now agree on identical text.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Nathaniel Moran (R-TX), Sep 15, 2025.",
+    "committee": "Committee voted to report the bill, 40-0, Sep 17, 2025.",
+    "first": "House passed the bill with an amendment by voice vote, Dec 1, 2025.",
+    "second": "Senate passed the bill with an amendment by unanimous consent, Sep 30, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5349",
+   "events": [
+    {
+     "date": "2025-09-15",
+     "text": "Introduced in the House by Rep. Nathaniel Moran (R-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5349/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-17",
+     "text": "Committee voted to report the bill, 40-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5349/all-actions"
+     }
+    },
+    {
+     "date": "2025-10-03",
+     "text": "Reported by the Committee on Ways and Means.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5349/all-actions"
+     }
+    },
+    {
+     "date": "2025-12-01",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5349/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-30",
+     "text": "Discharged from the Committee on Finance.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5349/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-30",
+     "text": "Senate passed the bill with an amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5349/all-actions"
+     }
+    }
+   ],
+   "status": "Senate passed the bill with an amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5349
+    },
+    [
+     "2026-12-09",
+     "Message on Senate action sent to the House."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr9496",
+   "congress": 119,
+   "number": "H.R. 9496",
+   "origin": "house",
+   "title": "End Tax Penalties on American Hostages Act",
+   "summary": "This bill extends certain federal tax deadlines for U.S. nationals who are unlawfully or wrongfully detained abroad or held hostage abroad and their spouses. Sponsored by Rep. Claudia Tenney (R-NY).",
+   "stage": "law",
+   "updated": "2026-12-09",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Claudia Tenney (R-NY), Jun 29, 2026.",
+    "committee": "Committee voted to report the bill, 40-0, Jul 1, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, Sep 15, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Sep 30, 2026.",
+    "law": "President signed the bill. It became Public Law 119-161, Dec 9, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9496",
+   "events": [
+    {
+     "date": "2026-06-29",
+     "text": "Introduced in the House by Rep. Claudia Tenney (R-NY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9496/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-01",
+     "text": "Committee voted to report the bill, 40-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9496/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-08",
+     "text": "Reported by the Committee on Ways and Means.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9496/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-15",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9496/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-30",
+     "text": "Discharged from the Committee on Finance.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9496/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-30",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9496/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9496/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "text": "President signed the bill. It became Public Law 119-161.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9496/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-161.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 9496
+    },
+    [
+     "2026-12-09",
+     "Became Public Law No: 119-161."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "s546",
+   "congress": 119,
+   "number": "S. 546",
+   "origin": "senate",
+   "title": "Technical Correction to the Shoshone-Paiute Tribes of the Duck Valley Reservation Water Rights Settlement Act of 2025",
+   "summary": "This bill authorizes for FY2027-FY2033 deposit of an amount into the Shoshone-Paiute Tribes Water Rights Development Fund. This fund was established in 2009 under the water rights settlement agreement for the Shoshone-Paiute Tribes of the Duck Valley Reservation. Sponsored by Sen. Catherine Cortez Masto (D-NV).",
+   "stage": "second",
+   "updated": "2026-12-08",
+   "next": "The two chambers must now agree on identical text.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Catherine Cortez Masto (D-NV), Feb 12, 2025.",
+    "committee": "Committee voted to report the bill, Mar 5, 2025.",
+    "first": "Senate passed the bill without amendment by unanimous consent, Dec 11, 2025.",
+    "second": "House passed the bill with an amendment by voice vote, Dec 8, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/546",
+   "events": [
+    {
+     "date": "2025-02-12",
+     "text": "Introduced in the Senate by Sen. Catherine Cortez Masto (D-NV).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/546/all-actions"
+     }
+    },
+    {
+     "date": "2025-03-05",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/546/all-actions"
+     }
+    },
+    {
+     "date": "2025-12-11",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/546/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/546/all-actions"
+     }
+    }
+   ],
+   "status": "House passed the bill with an amendment by voice vote.",
+   "twin": {
+    "id": "hr10306",
+    "number": "H.R. 10306",
+    "origin": "house",
+    "title": "Technical Correction to the Shoshone-Paiute Tribes of the Duck Valley Reservation Water Rights Settlement Act of 2025",
+    "stage": "committee",
+    "updated": "2026-10-29",
+    "tips": {
+     "introduced": "Introduced in the House by Rep. Mark Amodei (R-NV), Sep 8, 2026.",
+     "committee": "Committee voted to report the bill by unanimous consent, Sep 15, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10306",
+    "status": "Reported by the Committee on Natural Resources.",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "s",
+     "number": 546
+    },
+    [
+     "2026-12-09",
+     "Message on House action received in Senate and at desk: House amendment to Senate bill."
+    ],
+    [
+     "2026-10-29",
+     "Placed on the Union Calendar, Calendar No. 762."
+    ]
+   ]
+  },
+  {
+   "id": "s4749",
+   "congress": 119,
+   "number": "S. 4749",
+   "origin": "senate",
+   "title": "JAWBONE Act",
+   "summary": "Sponsored by Sen. Ted Cruz (R-TX).",
+   "stage": "committee",
+   "updated": "2026-09-16",
+   "next": "Next is a vote in the full Senate.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Ted Cruz (R-TX), Jun 11, 2026.",
+    "committee": "Committee voted to report the bill, Sep 16, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4749",
+   "events": [
+    {
+     "date": "2026-06-11",
+     "text": "Introduced in the Senate by Sen. Ted Cruz (R-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4749/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-16",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4749/all-actions"
+     }
+    }
+   ],
+   "status": "Committee voted to report the bill.",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "s",
+     "number": 4749
+    },
+    [
+     "2026-12-09",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 771."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr1031",
+   "congress": 119,
+   "number": "H.R. 1031",
+   "origin": "house",
+   "title": "Fort Ontario Holocaust Refugee Shelter National Historical Park Establishment Act",
+   "summary": "Sponsored by Rep. Claudia Tenney (R-NY).",
+   "stage": "committee",
+   "updated": "2026-12-08",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Claudia Tenney (R-NY), Feb 5, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Nov 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1031",
+   "events": [
+    {
+     "date": "2025-02-05",
+     "text": "Introduced in the House by Rep. Claudia Tenney (R-NY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1031/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1031/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1031/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Natural Resources.",
+   "twin": {
+    "id": "s432",
+    "number": "S. 432",
+    "origin": "senate",
+    "title": "Fort Ontario Holocaust Refugee Shelter National Historical Park Establishment Act",
+    "stage": "second",
+    "updated": "2026-12-18",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Kirsten Gillibrand (D-NY), Feb 5, 2025.",
+     "committee": "Discharged from the Committee on Energy and Natural Resources, Nov 12, 2026.",
+     "first": "Senate agreed to the House amendment by unanimous consent, Dec 16, 2026.",
+     "second": "House passed the bill with an amendment by voice vote, Dec 9, 2026.",
+     "law": "Presented to the President, Dec 18, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/432",
+    "status": "Presented to the President.",
+    "cleared": true,
+    "presented": true,
+    "signBy": "2026-12-30",
+    "how": "text"
+   },
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 1031
+    },
+    [
+     "2026-12-08",
+     "Placed on the Union Calendar, Calendar No. 796."
+    ],
+    [
+     "2026-12-18",
+     "Presented to President."
+    ]
+   ]
+  },
+  {
+   "id": "hr2323",
+   "congress": 119,
+   "number": "H.R. 2323",
+   "origin": "house",
+   "title": "Big Bend National Park Boundary Adjustment Act",
+   "summary": "Sponsored by Rep. Tony Gonzales (R-TX).",
+   "stage": "committee",
+   "updated": "2026-12-08",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Tony Gonzales (R-TX), Mar 25, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Nov 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2323",
+   "events": [
+    {
+     "date": "2025-03-25",
+     "text": "Introduced in the House by Rep. Tony Gonzales (R-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2323/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2323/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2323/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Natural Resources.",
+   "twin": {
+    "id": "s1112",
+    "number": "S. 1112",
+    "origin": "senate",
+    "title": "Big Bend National Park Boundary Adjustment Act",
+    "stage": "second",
+    "updated": "2026-12-18",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. John Cornyn (R-TX), Mar 25, 2025.",
+     "committee": "Discharged from the Committee on Energy and Natural Resources, Jun 18, 2025.",
+     "first": "Senate passed the bill without amendment by voice vote, Jun 18, 2025.",
+     "second": "House passed the bill by voice vote, Dec 9, 2026.",
+     "law": "Presented to the President, Dec 18, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1112",
+    "status": "Presented to the President.",
+    "cleared": true,
+    "presented": true,
+    "signBy": "2026-12-30",
+    "how": "congress.gov"
+   },
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2323
+    },
+    [
+     "2026-12-08",
+     "Placed on the Union Calendar, Calendar No. 797."
+    ],
+    [
+     "2026-12-18",
+     "Presented to President."
+    ]
+   ]
+  },
+  {
+   "id": "hr5470",
+   "congress": 119,
+   "number": "H.R. 5470",
+   "origin": "house",
+   "title": "Route 66 National Historic Trail Designation Act",
+   "summary": "Sponsored by Rep. Darin LaHood (R-IL).",
+   "stage": "committee",
+   "updated": "2026-12-08",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Darin LaHood (R-IL), Sep 18, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Nov 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5470",
+   "events": [
+    {
+     "date": "2025-09-18",
+     "text": "Introduced in the House by Rep. Darin LaHood (R-IL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5470/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5470/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5470/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Natural Resources.",
+   "twin": {
+    "id": "s2887",
+    "number": "S. 2887",
+    "origin": "senate",
+    "title": "Route 66 National Historic Trail Designation Act",
+    "stage": "second",
+    "updated": "2026-12-18",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Ted Cruz (R-TX), Sep 18, 2025.",
+     "committee": "Committee voted to report the bill, Jul 29, 2026.",
+     "first": "Senate passed the bill without amendment by unanimous consent, Nov 12, 2026.",
+     "second": "House passed the bill by voice vote, Dec 8, 2026.",
+     "law": "Presented to the President, Dec 18, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2887",
+    "status": "Presented to the President.",
+    "cleared": true,
+    "presented": true,
+    "signBy": "2026-12-30",
+    "how": "congress.gov"
+   },
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5470
+    },
+    [
+     "2026-12-08",
+     "Placed on the Union Calendar, Calendar No. 800."
+    ],
+    [
+     "2026-12-18",
+     "Presented to President."
+    ]
+   ]
+  },
+  {
+   "id": "hr8736",
+   "congress": 119,
+   "number": "H.R. 8736",
+   "origin": "house",
+   "title": "Restoration of Employment Choice for Adults with Disabilities Act",
+   "summary": "This bill relaxes requirements that allow entities with a special wage certificate to pay subminimum wages to individuals with disabilities. Sponsored by Rep. Glenn Grothman (R-WI).",
+   "stage": "committee",
+   "updated": "2026-12-08",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Glenn Grothman (R-WI), May 12, 2026.",
+    "committee": "Committee voted to report the bill, 18-15, May 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8736",
+   "events": [
+    {
+     "date": "2026-05-12",
+     "text": "Introduced in the House by Rep. Glenn Grothman (R-WI).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8736/all-actions"
+     }
+    },
+    {
+     "date": "2026-05-21",
+     "text": "Committee voted to report the bill, 18-15.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8736/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Reported by the Committee on Education and Workforce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8736/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Education and Workforce.",
+   "twin": {
+    "id": "s4984",
+    "number": "S. 4984",
+    "origin": "senate",
+    "title": "Restoration of Employment Choice for Adults with Disabilities Act",
+    "stage": "introduced",
+    "updated": "2026-07-15",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Tom Cotton (R-AR), Jul 15, 2026.",
+     "committee": "Referred to the Committee on Health, Education, Labor, and Pensions, Jul 15, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4984",
+    "status": "Introduced in the Senate by Sen. Tom Cotton (R-AR).",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 8736
+    },
+    [
+     "2026-12-08",
+     "Placed on the Union Calendar, Calendar No. 813."
+    ],
+    [
+     "2026-07-15",
+     "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+    ]
+   ]
+  },
+  {
+   "id": "hr10305",
+   "congress": 119,
+   "number": "H.R. 10305",
+   "origin": "house",
+   "title": "Strengthening Oversight in Public Buildings Act of 2026",
+   "summary": "Sponsored by Rep. Scott Perry (R-PA).",
+   "stage": "committee",
+   "updated": "2026-12-08",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Scott Perry (R-PA), Sep 8, 2026.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 15, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10305",
+   "events": [
+    {
+     "date": "2026-09-08",
+     "text": "Introduced in the House by Rep. Scott Perry (R-PA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10305/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-15",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10305/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Reported by the Committee on Transportation and Infrastructure.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10305/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Transportation and Infrastructure.",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 10305
+    },
+    [
+     "2026-12-08",
+     "Placed on the Union Calendar, Calendar No. 794."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr2347",
+   "congress": 119,
+   "number": "H.R. 2347",
+   "origin": "house",
+   "title": "Bipartisan American Affordability and Jobs Act of 2026",
+   "summary": "This bill modifies federal permitting processes to expedite a wide range of projects. It also excludes from federal income tax certain damages from lawsuits relating to sexual acts. Sponsored by Rep. Lloyd Smucker (R-PA).",
+   "stage": "law",
+   "updated": "2026-12-03",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Lloyd Smucker (R-PA), Mar 25, 2025.",
+    "committee": "Committee voted to report the bill, 41-0, Mar 25, 2026.",
+    "first": "House agreed to the Senate amendment, 249-176, Dec 1, 2026.",
+    "second": "Senate passed the bill with an amendment, 62-33, Nov 19, 2026.",
+    "law": "President signed the bill. It became Public Law 119-155, Dec 3, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2347",
+   "events": [
+    {
+     "date": "2025-03-25",
+     "text": "Introduced in the House by Rep. Lloyd Smucker (R-PA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-25",
+     "text": "Committee voted to report the bill, 41-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-09",
+     "text": "Reported by the Committee on Ways and Means.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-27",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-19",
+     "text": "Senate passed the bill with an amendment, 62-33.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-01",
+     "text": "House agreed to the Senate amendment, 249-176.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-03",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-03",
+     "text": "President signed the bill. It became Public Law 119-155.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2347/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-155.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2347
+    },
+    [
+     "2026-12-03",
+     "Became Public Law No: 119-155."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr2302",
+   "congress": 119,
+   "number": "H.R. 2302",
+   "origin": "house",
+   "title": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025",
+   "summary": "This act takes approximately 265 acres of specified lands in El Dorado County, California, into trust for the benefit of the Shingle Springs Band of Miwok Indians. Sponsored by Rep. Tom McClintock (R-CA).",
+   "stage": "law",
+   "updated": "2026-12-02",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Tom McClintock (R-CA), Mar 24, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Jul 23, 2025.",
+    "first": "House passed the bill with an amendment by voice vote, Dec 9, 2025.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Nov 16, 2026.",
+    "law": "President signed the bill. It became Public Law 119-150, Dec 2, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2302",
+   "events": [
+    {
+     "date": "2025-03-24",
+     "text": "Introduced in the House by Rep. Tom McClintock (R-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2302/all-actions"
+     }
+    },
+    {
+     "date": "2025-07-23",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2302/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-15",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2302/all-actions"
+     }
+    },
+    {
+     "date": "2025-12-09",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2302/all-actions"
+     }
+    },
+    {
+     "date": "2026-05-20",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2302/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-16",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2302/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-24",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2302/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "text": "President signed the bill. It became Public Law 119-150.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2302/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-150.",
+   "twin": {
+    "id": "s2735",
+    "number": "S. 2735",
+    "origin": "senate",
+    "title": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025",
+    "stage": "committee",
+    "updated": "2026-05-20",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Alex Padilla (D-CA), Sep 8, 2025.",
+     "committee": "Committee voted to report the bill, May 20, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2735",
+    "status": "Committee voted to report the bill.",
+    "how": "text"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2302
+    },
+    [
+     "2026-12-02",
+     "Became Public Law No: 119-150."
+    ],
+    [
+     "2026-09-22",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 674."
+    ]
+   ]
+  },
+  {
+   "id": "hr5254",
+   "congress": 119,
+   "number": "H.R. 5254",
+   "origin": "house",
+   "title": "Gateway Partnership Act",
+   "summary": "This act authorizes the National Park Service (NPS) to enter into a one-time agreement with the Gateway Arch Park Foundation to host private events at the Gateway Arch National Park and its buildings for a period of up to five years. The NPS manages the park, located in St. Sponsored by Rep. Wesley Bell (D-MO).",
+   "stage": "law",
+   "updated": "2026-12-02",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Wesley Bell (D-MO), Sep 10, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Jan 22, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, Mar 16, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Nov 17, 2026.",
+    "law": "President signed the bill. It became Public Law 119-152, Dec 2, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5254",
+   "events": [
+    {
+     "date": "2025-09-10",
+     "text": "Introduced in the House by Rep. Wesley Bell (D-MO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5254/all-actions"
+     }
+    },
+    {
+     "date": "2026-01-22",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5254/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-02",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5254/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-16",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5254/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-29",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5254/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-17",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5254/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-24",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5254/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "text": "President signed the bill. It became Public Law 119-152.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5254/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-152.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5254
+    },
+    [
+     "2026-12-02",
+     "Became Public Law No: 119-152."
+    ],
+    null
+   ],
+   "twinPending": true
   }
  ]
 }
