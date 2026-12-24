@@ -117,6 +117,23 @@ class EnactedAndVetoedTests(unittest.TestCase):
         later = build(listed, Api([bill(1, REPORT)]), now=NOW + timedelta(hours=1))
         self.assertEqual(later["bills"][0][5:], ["second", "veto"])
 
+    def test_a_veto_mark_becomes_an_override_once_the_bill_is_law(self):
+        listed = build(None, Api([bill(1, "Vetoed by President.")]))
+        later = build(listed, Api([bill(1, "Became Public Law No: 119-1.")], laws=[bill(1)]), now=NOW + timedelta(hours=1))
+        self.assertEqual(later["bills"][0][5:], ["law", "override"])
+
+    def test_each_law_is_checked_once_for_an_overridden_veto(self):
+        api = Api([bill(185, "Became Public Law No: 119-164.")], laws=[bill(185)], actions=["Passed House over veto: 415 - 5."])
+        listed = build(None, api)
+        self.assertEqual(listed["bills"][0][5:], ["law", "override"])
+        again = Api([], laws=[bill(185)])
+        build(listed, again, now=NOW + timedelta(days=2))
+        self.assertEqual([p for p, _ in again.calls if p.endswith("/actions")], [])
+
+    def test_a_law_never_vetoed_is_remembered_as_checked(self):
+        listed = build(None, Api([bill(1, "Became Public Law No: 119-1.")], laws=[bill(1)], actions=["Signed by President."]))
+        self.assertEqual(listed["bills"][0][5:], ["law", ""])
+
     def test_a_signed_bill_waiting_for_its_law_number_has_reached_the_president(self):
         self.assertEqual(build(None, Api([bill(1, "Signed by President.")]))["bills"][0][5], "second")
 

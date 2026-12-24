@@ -697,8 +697,12 @@ public struct Rules: Sendable {
         let whole = wholeCounts()
         var counts = whole?.counts ?? [:]
         for bill in whole == nil ? snapshot.tracker.bills : [] {
-            let reach = bill.stage == "law" || bill.cleared == true || bill.vetoed == true ? 3 : bill.stage == "second" ? 2 : bill.stage == "first" ? 1 : 0
+            // A concurrent resolution both chambers passed is done: it never goes to the President.
+            let concurrent = bill.number.hasPrefix("H.Con.Res.") || bill.number.hasPrefix("S.Con.Res.")
+            let cleared = bill.cleared == true
+            let reach = bill.stage == "law" || bill.vetoed == true || (cleared && !concurrent) ? 3 : bill.stage == "second" || cleared ? 2 : bill.stage == "first" ? 1 : 0
             for key in ["first", "second", "cleared"].prefix(reach) { counts[key, default: 0] += 1 }
+            if bill.overridden == true { counts["vetoed", default: 0] += 1 }
             if let end = bill.stage == "law" ? "law" : bill.vetoed == true ? "vetoed" : bill.rejected == true ? "rejected" : isExpired(bill) ? "expired" : nil {
                 counts[end, default: 0] += 1
             }
@@ -724,16 +728,17 @@ public struct Rules: Sendable {
         var total = 0
         for set in sets {
             let n = { (key: String) in set[key] ?? 0 }
-            let cleared = n("law") + n("desk") + n("vetoed"), second = cleared + n("second")
+            let cleared = n("law") + n("desk") - n("concurrent") + n("vetoed"), second = cleared + n("concurrent") + n("second")
             counts["first", default: 0] += second + n("first") + n("rejectedAfterPassing")
             counts["second", default: 0] += second
             counts["cleared", default: 0] += cleared
             for key in ["law", "vetoed", "rejected"] { counts[key, default: 0] += n(key) }
+            counts["vetoed", default: 0] += n("overridden")  // laws now, vetoed on the way
             // Once its Congress has ended, what had not finished has expired: not a cleared bill or an agreed resolution.
             if hasEnded(congress: n("congress")) {
                 counts["expired", default: 0] += n("second") + n("first") - n("agreed") + n("committee") + n("introduced")
             }
-            total += cleared + n("second") + n("first") + n("committee") + n("introduced") + n("rejected")
+            total += second + n("first") + n("committee") + n("introduced") + n("rejected")
         }
         return (total, counts)
     }

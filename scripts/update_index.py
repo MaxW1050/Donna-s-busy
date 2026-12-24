@@ -6,7 +6,8 @@ Everything is downloaded once, when there is no list yet or a new Congress start
 only for bills updated since the last published list.
 Two things a bill's latest action can hide are read separately: which bills became law (later paperwork, such as a
 report filed afterwards, becomes the latest action) and which were vetoed. A vetoed or pocket vetoed row carries a
-seventh value, "veto" or "pocket".
+seventh value, "veto" or "pocket". A law carries "override" if it was vetoed, or "" once checked and not: each law's
+history is read once for this, a few per run.
 When a new Congress starts, the finished list stays published on bill-index-119 (and so on), and keeps being updated
 until January 31, so a late signature or veto still reaches it.
 Nothing is published when the download fails or looks short. Standard library only.
@@ -30,6 +31,7 @@ NAME = "index.json"
 FIELDS = ["type", "number", "title", "actionDate", "action", "stage", "veto"]
 PAGE = 250  # the most the API gives at once
 PAUSE = 0.5  # seconds between pages
+LAW_CHECKS = 40  # the most laws a run reads the history of, looking for an overridden veto
 STAMP = "%Y-%m-%dT%H:%M:%SZ"
 REPO = ub.ROOT  # where git runs; its saved sign-in is what lets the job push
 
@@ -123,7 +125,9 @@ def mark_laws(rows, congress, fetch, page, pause):
         for bill in data["bills"]:
             key = (bill["type"].lower(), int(bill["number"]))
             if key in rows:
-                rows[key] = rows[key][:5] + ["law"]  # nothing else matters once it is law
+                mark = rows[key][6:]  # nothing else matters once it is law, but whether it was vetoed on the way
+                mark = ["override"] if mark == ["veto"] else mark if mark in (["override"], [""]) else []
+                rows[key] = rows[key][:5] + ["law"] + mark
         offset += page
         if not data["bills"] or offset >= data["pagination"]["count"]:
             return
@@ -149,6 +153,17 @@ def mark_vetoes(rows, congress, today, fetch, pause):
             rows[key] = row[:5] + ["second", veto]
 
 
+def mark_overrides(rows, congress, fetch, pause):
+    """Mark each law not yet checked: was it vetoed, and so passed over the veto? The newest are read first."""
+    unchecked = sorted((key for key, row in rows.items() if row[5] == "law" and not row[6:]),
+                       key=lambda key: rows[key][3], reverse=True)
+    for key in unchecked[:LAW_CHECKS]:
+        time.sleep(pause)
+        actions = fetch(f"bill/{congress}/{key[0]}/{key[1]}/actions", limit=250)["actions"]
+        vetoed = any(re.search(r"^Vetoed by President|over veto", a["text"], re.I) for a in actions)
+        rows[key] = rows[key][:6] + ["override" if vetoed else ""]
+
+
 def build(previous, congress, now, fetch, page=PAGE, pause=PAUSE):
     """The new list, or None when there is nothing to publish. `previous` is the published list, or None."""
     if previous and previous.get("congress") != congress:
@@ -166,7 +181,8 @@ def build(previous, congress, now, fetch, page=PAGE, pause=PAUSE):
             key = (bill["type"].lower(), int(bill["number"]))
             rows[key] = to_row(bill, old.get(key))
     for mark, args in ((mark_laws, (rows, congress, fetch, page, pause)),
-                       (mark_vetoes, (rows, congress, now.date(), fetch, pause))):
+                       (mark_vetoes, (rows, congress, now.date(), fetch, pause)),
+                       (mark_overrides, (rows, congress, fetch, pause))):
         try:
             mark(*args)
         except Exception as err:  # the list is still published; the next run tries again

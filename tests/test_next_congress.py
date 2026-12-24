@@ -124,7 +124,7 @@ class ListTests(Branches):
         """`changes`: {congress: [bills the API would send]}."""
         def fetch(path, **params):
             bills = (changes or {}).get(int(path.split("/")[1]), [])
-            return {"bills": bills, "pagination": {"count": len(bills)}}
+            return {"bills": bills, "pagination": {"count": len(bills)}, "actions": []}
 
         now = datetime(day.year, day.month, day.day, 12, tzinfo=timezone.utc)
         return ui.update(day, now, "origin", fetch, pause=0)

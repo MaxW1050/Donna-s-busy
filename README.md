@@ -13,7 +13,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 - **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
 - **Media buzz.** The page opens on the bills news headlines mentioned this past week, most mentioned first. **Recently moved** shows the 25 newest instead. Search finds any other bill.
 - **Companion bills.** When the House and Senate hold identical bills, the page shows both lines and makes clear only one can be signed.
-- **Search, filter and sort.** By bill number or title, and by chamber. On the website, the counts above the list cover every bill in Congress, as running totals: each includes every bill that got at least that far, so “passed both chambers” includes the laws. Tap one to see its 25 newest, then **Show more**; tap it again, or the total, to go back.
+- **Search, filter and sort.** By bill number or title, and by chamber. On the website, the counts above the list cover every bill in Congress, as running totals: each includes every bill that got at least that far, so “passed both chambers” includes the laws. “Vetoed” includes vetoes since overridden, and concurrent resolutions, which never go to the President, stop at “passed both chambers”. Tap one to see its 25 newest, then **Show more**; tap it again, or the total, to go back.
 - **Shareable links.** `#s4631` jumps to a bill, and `?chamber=senate` keeps a filtered view.
 - **An iPhone app** that shows the same bills. See [ios/README.md](ios/README.md).
 

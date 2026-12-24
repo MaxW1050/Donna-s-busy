@@ -475,7 +475,7 @@
         const presented = r[at.stage] !== "law" && /^(Presented to|Signed by) President/.test(action), pocket = r[at.veto] === "pocket" || /^Pocket Vetoed/i.test(action);
         /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
         const o = { id, congress: list.congress, number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
-          updated: r[at.actionDate], status: action, vetoed: pocket || !!r[at.veto] || /^Vetoed by President/.test(action), pocketVetoed: pocket, vetoFinal: pocket, presented,
+          updated: r[at.actionDate], status: action, vetoed: pocket || r[at.veto] === "veto" || /^Vetoed by President/.test(action), overridden: r[at.veto] === "override", pocketVetoed: pocket, vetoFinal: pocket, presented,
           cleared: presented || /^Cleared for White House/.test(action), summary: "", events: [], tips: {}, short: true,
           congressUrl: "https://www.congress.gov/bill/" + ordinal(list.congress) + "-congress/" + slug + "/" + r[at.number] };
         prep(o);
@@ -571,9 +571,10 @@
   /* The counts above the list are running totals: a bill is in every one it got to ("passed both chambers" includes
      the laws), and in one for how it ended, if it has. Tapping a count shows just those bills. */
   const RUNGS = ["first", "second", "cleared"];
-  const reach = (b) => b.stage === "law" || b.cleared || b.vetoed ? 3 : b.stage === "second" ? 2 : b.stage === "first" ? 1 : 0;
+  const concurrent = (b) => /^[HS]\.Con\.Res\./.test(b.number);  // passed by both chambers, it never goes to the President
+  const reach = (b) => b.stage === "law" || b.vetoed || (b.cleared && !concurrent(b)) ? 3 : b.stage === "second" || b.cleared ? 2 : b.stage === "first" ? 1 : 0;
   const endOf = (b) => b.stage === "law" ? "law" : b.vetoed ? "vetoed" : b.rejected ? "rejected" : expired(b) ? "expired" : "";
-  const countsOf = (b) => RUNGS.slice(0, reach(b)).concat(endOf(b) || []);
+  const countsOf = (b) => RUNGS.slice(0, reach(b)).concat(b.overridden ? "vetoed" : [], endOf(b) || []);
   const LABELS = { first: "passed at least one chamber", second: "passed both chambers", cleared: "sent or cleared to the President",
     law: "became law", vetoed: "vetoed by the President", rejected: "voted down", expired: "expired" };  // in the order shown
   let show = "";  // the status picked, "" for the whole page
@@ -590,15 +591,16 @@
     const add = (key, n) => { if (n) counts[key] = (counts[key] || 0) + n; };
     for (const set of sets) {
       const n = (key) => set[key] || 0;
-      const cleared = n("law") + n("desk") + n("vetoed"), second = cleared + n("second");
+      const cleared = n("law") + n("desk") - n("concurrent") + n("vetoed"), second = cleared + n("concurrent") + n("second");
       add("first", second + n("first") + n("rejectedAfterPassing"));
       add("second", second);
       add("cleared", cleared);
       for (const key of ["law", "vetoed", "rejected"]) add(key, n(key));
+      add("vetoed", n("overridden"));  // laws now, vetoed on the way
       /* Once its Congress has ended, what had not finished has expired. A bill cleared for the President can still
          be signed, and a simple resolution its chamber agreed to is done, so neither has. */
       if (ended(set)) add("expired", n("second") + n("first") - n("agreed") + n("committee") + n("introduced"));
-      total += cleared + n("second") + n("first") + n("committee") + n("introduced") + n("rejected");
+      total += second + n("first") + n("committee") + n("introduced") + n("rejected");
     }
     return { total, counts };
   }

@@ -1,7 +1,7 @@
 {
  "generatedAt": "2026-12-20T19:32:36Z",
  "source": "Congress.gov API",
- "counts": [{"congress": 119, "law": 166, "desk": 217, "vetoed": 2, "second": 12, "first": 1489, "committee": 936, "introduced": 18224, "rejected": 3, "agreed": 695, "rejectedAfterPassing": 1}],
+ "counts": [{"congress": 119, "law": 166, "desk": 217, "vetoed": 2, "second": 12, "first": 1489, "committee": 936, "introduced": 18224, "rejected": 3, "agreed": 695, "rejectedAfterPassing": 1, "overridden": 1, "concurrent": 16}],
  "bills": [
   {
    "id": "hr2347",

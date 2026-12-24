@@ -50,6 +50,8 @@ public struct Bill: Codable, Equatable, Sendable {
     /// The President's last day to sign or veto a bill on the desk ("2026-12-30").
     public var signBy: String?
     public var vetoed: Bool?
+    /// A law that was vetoed on the way.
+    public var overridden: Bool?
     public var vetoFinal: Bool?
     /// The window closed unsigned after Congress had adjourned for good: a veto that stands.
     public var pocketVetoed: Bool?
@@ -85,6 +87,7 @@ public struct Bill: Codable, Equatable, Sendable {
         presented: Bool? = nil,
         signBy: String? = nil,
         vetoed: Bool? = nil,
+        overridden: Bool? = nil,
         vetoFinal: Bool? = nil,
         pocketVetoed: Bool? = nil,
         rejected: Bool? = nil,
@@ -109,6 +112,7 @@ public struct Bill: Codable, Equatable, Sendable {
         self.presented = presented
         self.signBy = signBy
         self.vetoed = vetoed
+        self.overridden = overridden
         self.vetoFinal = vetoFinal
         self.pocketVetoed = pocketVetoed
         self.rejected = rejected
@@ -119,7 +123,7 @@ public struct Bill: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case id, congress, number, origin, title, summary, stage, updated, next, tips, congressUrl, events
-        case status, cleared, presented, signBy, vetoed, vetoFinal, pocketVetoed, rejected, voteAt, how, twin
+        case status, cleared, presented, signBy, vetoed, overridden, vetoFinal, pocketVetoed, rejected, voteAt, how, twin
     }
 
     public init(from decoder: Decoder) throws {
@@ -141,6 +145,7 @@ public struct Bill: Codable, Equatable, Sendable {
         presented = try c.decodeIfPresent(Bool.self, forKey: .presented)
         signBy = try c.decodeIfPresent(String.self, forKey: .signBy)
         vetoed = try c.decodeIfPresent(Bool.self, forKey: .vetoed)
+        overridden = try c.decodeIfPresent(Bool.self, forKey: .overridden)
         vetoFinal = try c.decodeIfPresent(Bool.self, forKey: .vetoFinal)
         pocketVetoed = try c.decodeIfPresent(Bool.self, forKey: .pocketVetoed)
         rejected = try c.decodeIfPresent(Bool.self, forKey: .rejected)
@@ -168,6 +173,7 @@ public struct Bill: Codable, Equatable, Sendable {
         try c.encodeIfPresent(presented, forKey: .presented)
         try c.encodeIfPresent(signBy, forKey: .signBy)
         try c.encodeIfPresent(vetoed, forKey: .vetoed)
+        try c.encodeIfPresent(overridden, forKey: .overridden)
         try c.encodeIfPresent(vetoFinal, forKey: .vetoFinal)
         try c.encodeIfPresent(pocketVetoed, forKey: .pocketVetoed)
         try c.encodeIfPresent(rejected, forKey: .rejected)
@@ -182,7 +188,7 @@ public struct Bill: Codable, Equatable, Sendable {
             && lhs.stage == rhs.stage && lhs.updated == rhs.updated && lhs.next == rhs.next
             && lhs.tips == rhs.tips && lhs.congressUrl == rhs.congressUrl && lhs.events == rhs.events
             && lhs.status == rhs.status && lhs.cleared == rhs.cleared && lhs.presented == rhs.presented && lhs.signBy == rhs.signBy
-            && lhs.vetoed == rhs.vetoed && lhs.vetoFinal == rhs.vetoFinal && lhs.pocketVetoed == rhs.pocketVetoed && lhs.rejected == rhs.rejected
+            && lhs.vetoed == rhs.vetoed && lhs.overridden == rhs.overridden && lhs.vetoFinal == rhs.vetoFinal && lhs.pocketVetoed == rhs.pocketVetoed && lhs.rejected == rhs.rejected
             && lhs.voteAt == rhs.voteAt && lhs.how == rhs.how && lhs.twin == rhs.twin
     }
 }
