@@ -355,6 +355,15 @@ class VetoTests(unittest.TestCase):
         self.assertFalse([t for t in texts if "signed" in t])
         self.assertEqual(tips["law"], "President vetoed the bill, Dec 16, 2026.")
 
+    def test_a_card_that_does_not_note_its_override_is_built_again(self):
+        entry = {"congress": 119, "type": "hr", "number": 185}
+        lines = {"hr185": ["2026-12-17", "Became Public Law No: 119-164."]}
+        card = {"id": "hr185", "stage": "law", "events": [{"text": "President vetoed the bill."}]}
+        card["listed"] = ub.list_mark(entry, card, lines)
+        self.assertEqual(ub.to_build([entry], {"hr185": card}, lines)[0], [entry])
+        card["overridden"] = True
+        self.assertEqual(ub.to_build([entry], {"hr185": card}, lines)[0], [])
+
     def test_a_card_that_calls_an_override_a_signature_is_built_again(self):
         entry = {"congress": 119, "type": "hr", "number": 185}
         lines = {"hr185": ["2026-12-17", "Became Public Law No: 119-164."]}

@@ -40,7 +40,7 @@
    },
    {
     "key": "cleared",
-    "count": 385,
+    "count": 369,
     "label": "sent or cleared to the President"
    },
    {
@@ -50,7 +50,7 @@
    },
    {
     "key": "vetoed",
-    "count": 2,
+    "count": 3,
     "label": "vetoed by the President"
    },
    {

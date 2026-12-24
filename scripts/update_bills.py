@@ -654,6 +654,8 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         out["status"] = last["text"]
     elif latest.get("text"):
         out["status"] = brief(latest["text"])
+    if veto and stage == "law":
+        out["overridden"] = True  # the only way a vetoed bill is law
     if veto and stage != "law":
         # Vetoed and not (yet) overridden: it is not waiting on a signature any more
         out["vetoed"] = True
@@ -688,7 +690,7 @@ def is_settled(b):
 def slim_twin(b, how):
     """The part of a built bill the page needs to draw its twin's progress line."""
     keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "signed",
-            "signBy", "vetoed", "vetoFinal", "pocketVetoed", "rejected")
+            "signBy", "vetoed", "vetoFinal", "pocketVetoed", "overridden", "rejected")
     return {**{k: b[k] for k in keys if k in b}, "how": how}
 
 
@@ -801,7 +803,7 @@ def home_entries(listed, counts, older=None):
     for r in rows:  # newest first within each status
         status = row_status(r)
         taken[status] = taken.get(status, 0) + 1
-        if taken[status] <= HOME_COUNT:
+        if taken[status] <= HOME_COUNT or r.get("veto") == "override":  # few, and counted among the vetoed
             home[entry_id(r)] = r
     news = sorted((r for r in rows if entry_id(r) not in home and counts.get(entry_id(r))),
                   key=lambda r: counts[entry_id(r)], reverse=True)
@@ -810,6 +812,7 @@ def home_entries(listed, counts, older=None):
 
 STATUSES = ("law", "desk", "vetoed", "second", "first", "committee", "introduced", "rejected")
 SIMPLE = ("hres", "sres")  # one chamber's own resolutions: agreeing to one finishes it
+CONCURRENT = ("hconres", "sconres")  # both chambers' own: they never go to the President
 
 
 def congress_counts(lists, bills):
@@ -818,13 +821,16 @@ def congress_counts(lists, bills):
     on_page = {b["id"]: b for b in bills}
     out = []
     for listed in lists:
-        count = {"congress": listed["congress"], **dict.fromkeys(STATUSES, 0), "agreed": 0, "rejectedAfterPassing": 0}
+        count = {"congress": listed["congress"], **dict.fromkeys(STATUSES, 0), "agreed": 0, "rejectedAfterPassing": 0, "overridden": 0, "concurrent": 0}
         for row in list_rows(listed):
             bill = on_page.get(entry_id(row))
             status = card_status(bill) if bill else row_status(row)
             count[status] += 1
             count["agreed"] += status == "first" and row["type"] in SIMPLE  # also in "first"
             count["rejectedAfterPassing"] += status == "rejected" and bill["stage"] == "first"  # also in "rejected"
+            overridden = (bill or {}).get("overridden") or row.get("veto") == "override"
+            count["overridden"] += bool(status == "law" and overridden)  # also in "law"
+            count["concurrent"] += status == "desk" and row["type"] in CONCURRENT  # also in "desk"
         out.append(count)
     return out
 
@@ -884,6 +890,8 @@ def miswritten(card, today=None):
     if untitled(summary) != summary:
         return True
     texts = [e.get("text", "") for e in card.get("events", [])]
+    if card.get("stage") == "law" and "President vetoed the bill." in texts and not card.get("overridden"):
+        return True
     claims = any(t.startswith("President signed the bill.") for t in texts + [card.get("status", "")])  # a companion has only its status
     return claims and (not card.get("signed") or "President vetoed the bill." in texts)
 

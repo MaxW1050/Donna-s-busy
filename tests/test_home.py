@@ -40,7 +40,7 @@ class CongressCountsTests(unittest.TestCase):
             self.counted(6, "The Chair directed the Clerk to notify the Senate.", "second", "veto"),
             self.counted(7, "Presented to President.", "second", "pocket"),
             self.counted(8, "Referred.", "introduced"))
-        self.assertEqual(ub.congress_counts([listed], []), [{"congress": 119, "law": 3, "desk": 1, "vetoed": 3, "second": 0, "first": 0, "committee": 0, "introduced": 1, "rejected": 0, "agreed": 0, "rejectedAfterPassing": 0}])
+        self.assertEqual(ub.congress_counts([listed], []), [{"congress": 119, "law": 3, "desk": 1, "vetoed": 3, "second": 0, "first": 0, "committee": 0, "introduced": 1, "rejected": 0, "agreed": 0, "rejectedAfterPassing": 0, "overridden": 0, "concurrent": 0}])
 
     def test_a_bill_on_the_page_counts_as_the_page_has_it(self):
         listed = self.listed(self.counted(8, "Referred.", "introduced"))
@@ -51,6 +51,20 @@ class CongressCountsTests(unittest.TestCase):
         page = [{"id": "hr1", "stage": "first", "rejected": True}, {"id": "hr2", "stage": "introduced", "rejected": True}]
         count = ub.congress_counts([listed], page)[0]
         self.assertEqual((count["rejected"], count["rejectedAfterPassing"]), (2, 1))
+
+    def test_an_overridden_veto_is_noted_among_the_laws(self):
+        listed = self.listed(self.counted(1, "Became Public Law No: 119-1.", "law", "override"),
+                             self.counted(2, "Became Public Law No: 119-2.", "law"),
+                             self.counted(3, "Became Public Law No: 119-3.", "law", ""))
+        count = ub.congress_counts([listed], [{"id": "hr2", "stage": "law", "overridden": True}])[0]
+        self.assertEqual((count["law"], count["overridden"], count["vetoed"]), (3, 2, 0))
+
+    def test_a_cleared_concurrent_resolution_is_noted_as_never_going_to_the_president(self):
+        listed = self.listed(["hconres", 1, "t", "2026-12-01", "Cleared for White House.", "second"],
+                             ["sconres", 2, "t", "2026-12-01", "Referred.", "introduced"],
+                             self.counted(3, "Presented to President.", "second"))
+        count = ub.congress_counts([listed], [])[0]
+        self.assertEqual((count["desk"], count["concurrent"]), (2, 1))
 
     def test_bills_still_moving_are_counted_by_the_station_reached(self):
         listed = self.listed(

@@ -179,14 +179,26 @@ await test("a count lists 25 with nothing downloaded, and Show more brings in th
 });
 
 await test("each count includes every bill that got at least that far", async () => {
-  const counts = [{ congress: 119, law: 60, desk: 7, vetoed: 1, second: 2, first: 10, agreed: 4, committee: 3, introduced: 100, rejected: 5, rejectedAfterPassing: 2 }];
+  const counts = [{ congress: 119, law: 60, desk: 7, vetoed: 1, second: 2, first: 10, agreed: 4, committee: 3, introduced: 100, rejected: 5, rejectedAfterPassing: 2, overridden: 1, concurrent: 4 }];
   const page = await open({ bills: { ...LOTS, counts } });
   assert.deepEqual(await page.$$eval("#tally .parts button", (b) => b.map((x) => x.textContent.trim())), [
-    "82 passed at least one chamber", "70 passed both chambers", "68 sent or cleared to the President",
-    "60 became law", "1 vetoed by the President", "5 voted down"]);
+    "82 passed at least one chamber", "70 passed both chambers", "64 sent or cleared to the President",
+    "60 became law", "2 vetoed by the President", "5 voted down"]);
   assert.equal(await page.textContent("#tally .total b"), "188");
   const color = (key) => page.$eval(`#tally [data-show="${key}"] b`, (b) => getComputedStyle(b).color);
   assert.equal(await color("vetoed"), await color("rejected"));  // both red
+});
+
+await test("an overridden veto is among the vetoed, and a concurrent resolution never reaches the President", async () => {
+  const over = { ...made("hr100", "law", "2026-11-25"), overridden: true };
+  const conres = { ...made("hr1", "second", "2026-12-03"), number: "H.Con.Res. 1", cleared: true };
+  const page = await open({ bills: { bills: [over, conres] } });
+  await page.click('#tally [data-show="vetoed"]');
+  assert.deepEqual(await drawnIds(page), ["hr100"]);
+  await page.click('#tally [data-show="cleared"]');
+  assert.deepEqual(await drawnIds(page), ["hr100"]);
+  await page.click('#tally [data-show="second"]');
+  assert.deepEqual(await drawnIds(page), ["hr1", "hr100"]);
 });
 
 await test("once the Congress has ended, desk bills and agreed resolutions are not counted as expired", async () => {
