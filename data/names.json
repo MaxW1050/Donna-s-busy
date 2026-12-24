@@ -6,6 +6,12 @@
    "suggested": [],
    "title": "Directing the President pursuant to section 5(c) of the War Powers Resolution to remove United States Armed Forces from hostilities in Lebanon."
   },
+  "hconres109": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Allowing Emancipation Hall to be used for a ceremony to dedicate the Semiquincentennial Congressional Time Capsule on Wednesday, June 24, 2026."
+  },
   "hconres113": {
    "names": [],
    "stage": "first",
@@ -542,6 +548,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 2407 State Route 71, Suite 1, in Spring Lake, New Jersey, as the \"James J. Howard Post Office\"."
+  },
+  "hr1468": {
+   "names": [
+    "ccp bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ccp bill"
+   ],
+   "title": "Protect America\u2019s Innovation and Economic Security from CCP Act"
   },
   "hr1483": {
    "names": [],
@@ -1109,6 +1125,16 @@
    "suggested": [],
    "title": "VERY Act of 2025"
   },
+  "hr2675": {
+   "names": [
+    "foreign manipulation act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "foreign manipulation act"
+   ],
+   "title": "Protecting Our Courts from Foreign Manipulation Act"
+  },
   "hr2709": {
    "names": [
     "sequoia bill"
@@ -1511,6 +1537,16 @@
    "suggested": [],
    "title": "DLARA"
   },
+  "hr425": {
+   "names": [
+    "big brother overreach act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "big brother overreach act"
+   ],
+   "title": "Repealing Big Brother Overreach Act"
+  },
   "hr4283": {
    "names": [],
    "stage": "second",
@@ -1762,6 +1798,12 @@
    "suggested": [],
    "title": "Safe Beaches, Safe Swimmers Act"
   },
+  "hr5103": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Make the District of Columbia Safe and Beautiful Act of 2025"
+  },
   "hr5109": {
    "names": [
     "twic act"
@@ -1921,6 +1963,16 @@
     "credit access act"
    ],
    "title": "Credit Access and Inclusion Act of 2026"
+  },
+  "hr5408": {
+   "names": [
+    "labor contract act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "labor contract act"
+   ],
+   "title": "Faster Labor Contracts Act"
   },
   "hr5436": {
    "names": [],
@@ -2327,13 +2379,15 @@
   "hr6461": {
    "names": [
     "ai models act",
-    "read ai act"
+    "read ai act",
+    "read ai models act"
    ],
    "stage": "committee",
    "suggested": [
     "ai models act",
     "read act",
-    "read ai act"
+    "read ai act",
+    "read ai models act"
    ],
    "title": "READ AI Models Act"
   },
@@ -2671,12 +2725,14 @@
   "hr7396": {
    "names": [
     "native american act",
-    "native american entrepreneurial act"
+    "native american entrepreneurial act",
+    "native american entrepreneurial opportunity act"
    ],
    "stage": "first",
    "suggested": [
     "native american act",
-    "native american entrepreneurial act"
+    "native american entrepreneurial act",
+    "native american entrepreneurial opportunity act"
    ],
    "title": "Native American Entrepreneurial Opportunity Act"
   },
@@ -2938,6 +2994,16 @@
    ],
    "title": "Science of Reading Act of 2026"
   },
+  "hr7892": {
+   "names": [
+    "ghost student act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ghost student act"
+   ],
+   "title": "No Aid for Ghost Students Act of 2026"
+  },
   "hr7893": {
    "names": [
     "fafsa verification act",
@@ -3154,17 +3220,39 @@
    ],
    "title": "Protecting Americans\u2019 Retirement Savings From Politics Act"
   },
+  "hr8290": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "China Exchange Rate Accountability Act of 2026"
+  },
   "hr831": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "Lower Colorado River Multi-Species Conservation Program Amendment Act of 2025"
   },
+  "hr8312": {
+   "names": [
+    "fraud prevention act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "fraud prevention act"
+   ],
+   "title": "Fraud Prevention and Accountability Act"
+  },
   "hr8326": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 16 Rev Dr Martin Luther King Jr Drive in Willingboro, New Jersey, as the \"James A. Cotten Post Office\"."
+  },
+  "hr8340": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Taxpayer Funds Oversight and Accountability Act"
   },
   "hr8347": {
    "names": [],
@@ -3235,6 +3323,26 @@
     "do not pay act"
    ],
    "title": "Pre-Payment Fraud Prevention and Treasury Data Access Act"
+  },
+  "hr8464": {
+   "names": [
+    "fraudulent payments act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "fraudulent payments act"
+   ],
+   "title": "Stopping Fraudulent Payments Act"
+  },
+  "hr8467": {
+   "names": [
+    "zombie act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "zombie act"
+   ],
+   "title": "ZOMBIE Act"
   },
   "hr8473": {
    "names": [],
@@ -3340,6 +3448,16 @@
    "suggested": [],
    "title": "VEST Act"
   },
+  "hr8671": {
+   "names": [
+    "bank fraud act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "bank fraud act"
+   ],
+   "title": "Bank Fraud Technology Advancement Act of 2026"
+  },
   "hr8674": {
    "names": [],
    "stage": "first",
@@ -3355,6 +3473,12 @@
     "transparency in billing act"
    ],
    "title": "Transparency in Billing Act of 2026"
+  },
+  "hr8686": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To amend the Military Land Withdrawals Act of 2013 to withdraw and reserve certain public land in the vicinity of Yuma Proving Ground, Arizona."
   },
   "hr8705": {
    "names": [
@@ -3728,6 +3852,12 @@
    ],
    "title": "America the Beautiful Act"
   },
+  "hr9260": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Departments of Labor, Health and Human Services, and Education, and Related Agencies Appropriations Act, 2027"
+  },
   "hr9269": {
    "names": [
     "civil rights network act"
@@ -3737,6 +3867,14 @@
     "civil rights network act"
    ],
    "title": "Renewing the African American Civil Rights Network Act"
+  },
+  "hr9310": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "homeland security bill"
+   ],
+   "title": "Department of Homeland Security Appropriations Act, 2027"
   },
   "hr9317": {
    "names": [
@@ -3989,6 +4127,16 @@
     "agroterrorism bill"
    ],
    "title": "Civil Preparedness for Agroterrorism Exercise Act of 2026"
+  },
+  "hr941": {
+   "names": [
+    "small lender act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "small lender act"
+   ],
+   "title": "Small LENDER Act"
   },
   "hr9416": {
    "names": [],
@@ -4518,6 +4666,12 @@
    ],
    "title": "Providing for consideration of the bill (H.R. 2102) to amend title 10, United States Code, to provide for concurrent receipt of veterans' disability compensation and retired pay for disability retirees with combat-related disabilities, and for other purposes."
   },
+  "hres1335": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Condemning actors seeking to defraud the United States Government, and expressing the sense of the House of Representatives that governmentwide fraud and improper payment prevention reforms will meaningfully improve the financial prosperity of the United States, and that Federal program eligibility should be verified before payment."
+  },
   "hres1381": {
    "names": [],
    "stage": "first",
@@ -5013,6 +5167,14 @@
    ],
    "title": "Uyghur Policy Act of 2026"
   },
+  "s1547": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "america the beautiful act"
+   ],
+   "title": "America the Beautiful Act"
+  },
   "s1552": {
    "names": [
     "living donor act",
@@ -5217,6 +5379,26 @@
    ],
    "title": "Stop the Scroll Act of 2026"
   },
+  "s1890": {
+   "names": [
+    "genetic genealogical bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "genetic genealogical bill"
+   ],
+   "title": "Carla Walker Act"
+  },
+  "s1898": {
+   "names": [
+    "orbits act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "orbits act"
+   ],
+   "title": "ORBITS Act of 2025"
+  },
   "s1924": {
    "names": [
     "mental health act"
@@ -5283,6 +5465,12 @@
    ],
    "title": "Strategic Grazing to Reduce Risk of Wildfire Act"
   },
+  "s2": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Secure America Act"
+  },
   "s2015": {
    "names": [
     "prescribed fire bill"
@@ -5312,6 +5500,12 @@
     "traps act"
    ],
    "title": "TRAPS Act"
+  },
+  "s2033": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Cross-Boundary Wildfire Solutions Act"
   },
   "s2098": {
    "names": [],
@@ -5573,6 +5767,18 @@
     "guidance act"
    ],
    "title": "GOOD Act"
+  },
+  "s254": {
+   "names": [
+    "alaska native act",
+    "marine mammal bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "alaska native act",
+    "marine mammal bill"
+   ],
+   "title": "ARTIST Act"
   },
   "s2542": {
    "names": [
@@ -5925,6 +6131,12 @@
    ],
    "title": "A bill to permit visiting dignitaries and service members from Taiwan to display the flag of the Republic of China."
   },
+  "s3041": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Tribal Warrant Fairness Act"
+  },
   "s3050": {
    "names": [
     "paid off act"
@@ -6197,6 +6409,14 @@
    "suggested": [],
    "title": "Carson City Public Land Correction Act"
   },
+  "s3500": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "hydropower licensing act"
+   ],
+   "title": "Hydropower Licensing Transparency Act"
+  },
   "s3501": {
    "names": [
     "calumet heritage act"
@@ -6436,6 +6656,18 @@
     "atm bill"
    ],
    "title": "Safe Access to Cash Act of 2026"
+  },
+  "s3799": {
+   "names": [
+    "healthy start act",
+    "healthy start reauthorization act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "healthy start act",
+    "healthy start reauthorization act"
+   ],
+   "title": "Healthy Start Reauthorization Act of 2026"
   },
   "s380": {
    "names": [],
@@ -7103,6 +7335,16 @@
    ],
    "title": "Hurricane Hunter Aircraft Recapitalization Act"
   },
+  "s4822": {
+   "names": [
+    "ocean observatories initiative act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ocean observatories initiative act"
+   ],
+   "title": "Saving the OOI Act of 2026"
+  },
   "s4828": {
    "names": [],
    "stage": "first",
@@ -7436,6 +7678,16 @@
    "suggested": [],
    "title": "PROOF Act"
   },
+  "s567": {
+   "names": [
+    "rhode island regiment bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "rhode island regiment bill"
+   ],
+   "title": "First Rhode Island Regiment Congressional Gold Medal Act"
+  },
   "s5691": {
    "names": [],
    "stage": "second",
@@ -7608,6 +7860,16 @@
    ],
    "title": "Baby Changing on Board Act"
   },
+  "s736": {
+   "names": [
+    "prison contraband act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "prison contraband act"
+   ],
+   "title": "Lieutenant Osvaldo Albarati Stopping Prison Contraband Act"
+  },
   "s759": {
    "names": [
     "ocean act"
@@ -7660,6 +7922,12 @@
    "suggested": [],
    "title": "A bill to designate the outdoor amphitheater at the Blue Ridge Music Center in Galax, Virginia, as the \"Rick Boucher Amphitheater\"."
   },
+  "s825": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Fighting Post-Traumatic Stress Disorder Act of 2025"
+  },
   "s829": {
    "names": [],
    "stage": "first",
@@ -7697,6 +7965,14 @@
     "disaster assistance simplification act"
    ],
    "title": "Disaster Assistance Simplification Act"
+  },
+  "s872": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "secret spending act"
+   ],
+   "title": "Stop Secret Spending Act of 2025"
   },
   "s90": {
    "names": [
@@ -7811,6 +8087,12 @@
    "suggested": [],
    "title": "A resolution honoring the courage and humanitarian legacy of Archbishop Damaskinos of Athens during the Holocaust."
   },
+  "sres444": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution condemning the dictator of the People's Republic of China, Xi Jinping, for deceit, undermining prospects for peace and security, and orchestrating crimes against humanity."
+  },
   "sres472": {
    "names": [],
    "stage": "first",
@@ -7841,11 +8123,35 @@
    "suggested": [],
    "title": "A resolution commemorating the 70th anniversary of the United States Forest Service Institute of Pacific Islands Forestry."
   },
+  "sres761": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating June 23, 2026, as \"Social Media Harms Victim Remembrance Day\"."
+  },
   "sres763": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the strategic importance of the Arctic region and supporting continued congressional engagement with Arctic allies and partners."
+  },
+  "sres768": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the anniversary of the antisemitic attack on participants in the Run for Their Lives walk in Boulder, Colorado on June 1, 2025."
+  },
+  "sres770": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating June 6, 2026, as National Naloxone Awareness Day."
+  },
+  "sres771": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the New York Knicks on winning the 2026 National Basketball Association Finals."
   },
   "sres772": {
    "names": [],
@@ -7853,11 +8159,29 @@
    "suggested": [],
    "title": "A resolution expressing the sense of the Senate that under no circumstances should Samuel Bankman-Fried receive executive clemency, including a pardon or commutation, and affirming the Senate's commitment to the rule of law and integrity of the United States financial system."
   },
+  "sres776": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life of Kyle Busch."
+  },
+  "sres777": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating May 1, 2026, as \"United States Foreign Service Day\" in recognition of the men and women who have served, or are presently serving, in the Foreign Service of the United States, and honoring the members of the Foreign Service who have given their lives in the line of duty."
+  },
   "sres781": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution commemorating June 19, 2026, as \"Juneteenth National Independence Day\" in recognition of June 19, 1865, the date on which news of the end of slavery reached the slaves in the Southwestern States."
+  },
+  "sres783": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of June 11, 2026, as \"Anti-Illicit Trade Awareness Day\"."
   },
   "sres786": {
    "names": [],
