@@ -48,6 +48,12 @@
    "suggested": [],
    "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with presidentially designated terrorist organizations in the Western Hemisphere."
   },
+  "hconres62": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for an event to unveil the statue of Barbara Rose Johns."
+  },
   "hconres64": {
    "names": [],
    "stage": "introduced",
@@ -146,6 +152,12 @@
    "suggested": [],
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to Coastal Plain Oil and Gas Leasing Program Record of Decision."
   },
+  "hjres133": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Requesting the Secretary of the Interior to authorize unique and one-time arrangements for displays on the National Mall and the Washington Monument during the period beginning on December 31, 2025, and ending on January 5, 2026."
+  },
   "hjres140": {
    "names": [],
    "stage": "law",
@@ -211,6 +223,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Relating to a national emergency by the President on February 1, 2025."
+  },
+  "hr1005": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Combating the Lies of Authoritarians in School Systems Act"
   },
   "hr1008": {
    "names": [],
@@ -523,6 +541,26 @@
    ],
    "title": "Utah Wildfire Research Institute Act of 2025"
   },
+  "hr1049": {
+   "names": [
+    "foreign influence transparency act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "foreign influence transparency act"
+   ],
+   "title": "Transparency in Reporting of Adversarial Contributions to Education Act"
+  },
+  "hr1069": {
+   "names": [
+    "protect our kids act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "protect our kids act"
+   ],
+   "title": "PROTECT Our Kids Act"
+  },
   "hr1071": {
    "names": [
     "first amendment act"
@@ -706,6 +744,12 @@
    "suggested": [],
    "title": "Expanding Access to Capital for Rural Job Creators Act"
   },
+  "hr1262": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Mikaela Naylon Give Kids a Chance Act"
+  },
   "hr1266": {
    "names": [
     "tranq bill"
@@ -850,6 +894,12 @@
    ],
    "title": "Enhanced Iran Sanctions Act of 2025"
   },
+  "hr143": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Unauthorized Spending Accountability Act"
+  },
   "hr1431": {
    "names": [],
    "stage": "second",
@@ -925,6 +975,18 @@
    "suggested": [],
    "title": "Equal Representation Act of 2025"
   },
+  "hr1512": {
+   "names": [
+    "taiwan bill",
+    "taiwan assurance bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "taiwan bill",
+    "taiwan assurance bill"
+   ],
+   "title": "Taiwan Assurance Implementation Act"
+  },
   "hr152": {
    "names": [],
    "stage": "second",
@@ -941,7 +1003,6 @@
   },
   "hr1531": {
    "names": [
-    "taiwan act",
     "protect act",
     "protect taiwan act"
    ],
@@ -1203,6 +1264,16 @@
    ],
    "title": "Timely and Accurate Benefits Act"
   },
+  "hr176": {
+   "names": [
+    "hamas bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "hamas bill"
+   ],
+   "title": "No Immigration Benefits for Hamas Terrorists Act of 2025"
+  },
   "hr178": {
    "names": [],
    "stage": "committee",
@@ -1270,6 +1341,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Action Versus No Action Act"
+  },
+  "hr1848": {
+   "names": [
+    "houthi accountability act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "houthi accountability act"
+   ],
+   "title": "Houthi Human Rights Accountability Act"
   },
   "hr185": {
    "names": [
@@ -1340,6 +1421,16 @@
     "churchill museum act"
    ],
    "title": "America's National Churchill Museum National Historic Landmark Act"
+  },
+  "hr1949": {
+   "names": [
+    "lng bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "lng bill"
+   ],
+   "title": "Unlocking our Domestic LNG Potential Act of 2025"
   },
   "hr1958": {
    "names": [],
@@ -1538,6 +1629,16 @@
     "pilot bill"
    ],
    "title": "Airmen Certificate Accessibility Act"
+  },
+  "hr225": {
+   "names": [
+    "hud transparency act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "hud transparency act"
+   ],
+   "title": "HUD Transparency Act of 2025"
   },
   "hr2250": {
    "names": [
@@ -2180,6 +2281,16 @@
    "suggested": [],
    "title": "Balance the Scales Act"
   },
+  "hr2965": {
+   "names": [
+    "regulatory reduction act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "regulatory reduction act"
+   ],
+   "title": "Small Business Regulatory Reduction Act of 2025"
+  },
   "hr2978": {
    "names": [
     "guard act"
@@ -2312,6 +2423,14 @@
     "earthquake bill"
    ],
    "title": "National Earthquake Hazards Reduction Program Reauthorization Act of 2025"
+  },
+  "hr3170": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "federal workers compensation bill"
+   ],
+   "title": "Improving Access to Workers\u2019 Compensation for Injured Federal Workers Act of 2025"
   },
   "hr3187": {
    "names": [],
@@ -2760,6 +2879,18 @@
    "suggested": [],
    "title": "Advancing the Mentor-Prot\u00e9g\u00e9 Program for Small Financial Institutions Act"
   },
+  "hr3716": {
+   "names": [
+    "systemic risk act",
+    "systemic risk authority act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "systemic risk act",
+    "systemic risk authority act"
+   ],
+   "title": "Systemic Risk Authority Transparency Act"
+  },
   "hr3726": {
    "names": [
     "fisher house bill",
@@ -3113,6 +3244,12 @@
    ],
    "title": "Downwinder Commemoration Act of 2025"
   },
+  "hr4291": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Sanctions Lists Harmonization Act"
+  },
   "hr4294": {
    "names": [
     "blue catfish bill"
@@ -3123,6 +3260,16 @@
    ],
    "title": "MAWS Act of 2026"
   },
+  "hr4305": {
+   "names": [
+    "red tape act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "red tape act"
+   ],
+   "title": "DUMP Red Tape Act"
+  },
   "hr4307": {
    "names": [
     "human trafficking act"
@@ -3132,6 +3279,16 @@
     "human trafficking act"
    ],
    "title": "Enhancing Detection of Human Trafficking Act"
+  },
+  "hr4313": {
+   "names": [
+    "hospital at home act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "hospital at home act"
+   ],
+   "title": "Hospital Inpatient Services Modernization Act"
   },
   "hr4323": {
    "names": [
@@ -3206,6 +3363,18 @@
    ],
    "title": "America the Beautiful Motorcycle Fairness Act"
   },
+  "hr4397": {
+   "names": [
+    "muslim brotherhood bill",
+    "muslim brotherhood terrorist bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "muslim brotherhood bill",
+    "muslim brotherhood terrorist bill"
+   ],
+   "title": "Muslim Brotherhood Terrorist Designation Act of 2025"
+  },
   "hr4405": {
    "names": [
     "epstein act",
@@ -3217,6 +3386,54 @@
     "epstein files act"
    ],
    "title": "Epstein Files Transparency Act"
+  },
+  "hr4413": {
+   "names": [
+    "cyprus embargo act",
+    "end cyprus embargo act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "cyprus embargo act",
+    "end cyprus embargo act"
+   ],
+   "title": "End the Cyprus Embargo Act"
+  },
+  "hr4423": {
+   "names": [
+    "burma act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "burma act"
+   ],
+   "title": "No New Burma Funds Act"
+  },
+  "hr4429": {
+   "names": [
+    "venture capital bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "venture capital bill"
+   ],
+   "title": "Developing and Empowering our Aspiring Leaders Act of 2025"
+  },
+  "hr4430": {
+   "names": [
+    "wksi bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "wksi bill"
+   ],
+   "title": "Expanding WKSI Eligibility Act"
+  },
+  "hr4431": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Improving Capital Allocation for Newcomers Act of 2025"
   },
   "hr4437": {
    "names": [
@@ -3289,6 +3506,26 @@
    "stage": "second",
    "suggested": [],
    "title": "PARTNER Act"
+  },
+  "hr4491": {
+   "names": [
+    "sba it bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "sba it bill"
+   ],
+   "title": "SBA IT Modernization Reporting Act"
+  },
+  "hr4495": {
+   "names": [
+    "venue operators act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "venue operators act"
+   ],
+   "title": "SBA Fraud Enforcement Extension Act"
   },
   "hr4499": {
    "names": [],
@@ -3567,6 +3804,12 @@
     "cybersecurity hiring act"
    ],
    "title": "Cybersecurity Hiring Modernization Act"
+  },
+  "hr5021": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "American Decade of Sports Act"
   },
   "hr504": {
    "names": [],
@@ -4366,6 +4609,16 @@
    "suggested": [],
    "title": "Legislative Branch Agencies Clarification Act"
   },
+  "hr6046": {
+   "names": [
+    "rail act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "rail act"
+   ],
+   "title": "Broadband and Telecommunications RAIL Act"
+  },
   "hr6047": {
    "names": [
     "veterans benefits expansion act"
@@ -4641,6 +4894,20 @@
     "illegal fishing act"
    ],
    "title": "Stop Illegal Fishing Act"
+  },
+  "hr6347": {
+   "names": [
+    "global child thrive act",
+    "global child thrive reauthorization act",
+    "child thrive act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "global child thrive act",
+    "global child thrive reauthorization act",
+    "child thrive act"
+   ],
+   "title": "Global Child Thrive Reauthorization Act of 2025"
   },
   "hr6359": {
    "names": [
@@ -13385,6 +13652,16 @@
    "suggested": [],
    "title": "A joint resolution providing for the appointment of Rachel Brand, James F. Dicke II, Hope Eccles, and Christine Udvar-Hazy, and the reappointment of Denise O'Leary and Franklin D. Raines, as citizen regents of the Board of Regents of the Smithsonian Institution."
   },
+  "sjres80": {
+   "names": [
+    "alaska oil leasing bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "alaska oil leasing bill"
+   ],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"National Petroleum Reserve in Alaska Integrated Activity Plan Record of Decision\"."
+  },
   "sres1000": {
    "names": [],
    "stage": "first",
@@ -13457,6 +13734,12 @@
    "suggested": [],
    "title": "A resolution supporting the designation of October 30 as the \"International Day of Political Prisoners\"."
   },
+  "sres483": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the extraordinary life, leadership, and legacy of Dr. Jane Goodall."
+  },
   "sres492": {
    "names": [],
    "stage": "first",
@@ -13468,6 +13751,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the third commemoration of the anti-LGBTQ+ attack that occurred on November 19-20, 2022, at Club Q, an LGBTQ+ bar in Colorado Springs, Colorado."
+  },
+  "sres516": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution ensuring that the adoption and foster care system in the United States is child-centered and compassionate and that young people aging out of foster care are provided with adequate support and resources to transition successfully to independent adulthood."
+  },
+  "sres518": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 2025 as \"National Principals Month\"."
   },
   "sres519": {
    "names": [],
@@ -13481,11 +13776,53 @@
    "suggested": [],
    "title": "A resolution withholding the pay of Senators if a Government shutdown occurs."
   },
+  "sres527": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the goals and ideals of a National Move Over Law Day."
+  },
+  "sres528": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting after-school programs and Lights On Afterschool, a national celebration of after-school programs held on October 23, 2025."
+  },
   "sres532": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar."
+  },
+  "sres535": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending and congratulating the Las Vegas Aces professional basketball team on winning the 2025 Women's National Basketball Association championship."
+  },
+  "sres536": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating December 2, 2025, as \"World Nuclear Energy Day\"."
+  },
+  "sres537": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the service and sacrifice of United States Army Specialist Sarah Beckstrom and United States Air Force Staff Sergeant Andrew Wolfe, who were tragically shot in Washington, D.C., in a targeted assault against United States service members on November 26, 2025."
+  },
+  "sres538": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 2025 as \"National Homeless Children and Youth Awareness Month\"."
+  },
+  "sres539": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 80th anniversary of the commencement of continuous operations of Stars and Stripes in the Pacific and the invaluable service of the Stars and Stripes as the \"hometown newspaper\" for members of the Armed Forces, civilian employees, and family members stationed around the world."
   },
   "sres543": {
    "names": [],
