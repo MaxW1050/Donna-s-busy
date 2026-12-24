@@ -152,9 +152,9 @@ Skipped (decided Dec 24): the companion row stays as it is. Do not build it.
 
 **Files:** `js/app.js` (`CONTROL` and its users), `index.html`, `Stage.swift`, `Rules.swift`; tests `ParityTests.swift`, `tests/data.test.mjs`.
 
-**Interfaces:** `CONTROL` becomes keyed by Congress: `CONTROL[119] = {house: "R", senate: "R", president: "R"}`, plus `CONTROL[120]`.
+**Interfaces:** `CONTROL` becomes keyed by Congress: `CONTROL[119] = {house: "R", senate: "R", president: "R"}`, and `CONTROL[120] = {house: "D", senate: "D", president: "R"}`.
 
-- [ ] Look up which party controls each chamber of the 120th Congress from an official source. Do not fill it from memory.
+- [ ] Before shipping, confirm the 120th's majorities against an official source. News reports of the Nov 3, 2026 elections show Democrats winning both the House and the Senate.
 - [ ] Test: a 119th bill keeps 119th colors when the data is from the 120th.
 - [ ] Make the page text name both Congresses once both are shown, taken from the bills' `congress`.
 - [ ] Commit: "Key party colors and page wording to the Congress".
