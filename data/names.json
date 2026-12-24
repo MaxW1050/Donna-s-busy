@@ -30,6 +30,12 @@
    "suggested": [],
    "title": "Providing for corrections in the enrollment of H.R. 1520."
   },
+  "hconres84": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Directing the President pursuant to section 5(c) of the War Powers Resolution to remove United States Armed Forces from Lebanon."
+  },
   "hconres86": {
    "names": [
     "iran war bill"
@@ -749,6 +755,12 @@
    ],
    "title": "United States Commission on International Religious Freedom Reauthorization Act of 2026"
   },
+  "hr175": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Deport Alien Gang Members Act"
+  },
   "hr181": {
    "names": [
     "endangered species act"
@@ -1099,6 +1111,16 @@
    "suggested": [],
    "title": "Improving Care in Rural America Reauthorization Act of 2025"
   },
+  "hr2505": {
+   "names": [
+    "iran drone act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "iran drone act"
+   ],
+   "title": "Block the Use of Transatlantic Technology in Iranian Made Drones Act"
+  },
   "hr255": {
    "names": [],
    "stage": "second",
@@ -1216,6 +1238,18 @@
    "stage": "second",
    "suggested": [],
    "title": "To amend title II of the Public Health Service Act to include as an additional right or privilege of commissioned officers of the Public Health Service (and their beneficiaries) certain leave provided under title 10, United States Code to commissioned officers of the Army (or their beneficiaries)."
+  },
+  "hr2860": {
+   "names": [
+    "northwest straits act",
+    "northwest straits marine act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "northwest straits act",
+    "northwest straits marine act"
+   ],
+   "title": "Northwest Straits Marine Conservation Initiative Reauthorization Act of 2025"
   },
   "hr2876": {
    "names": [],
@@ -1383,6 +1417,26 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 12208 North 19th Avenue in Phoenix, Arizona, as the \"Officer Zane T. Coolidge Post Office\"."
   },
+  "hr3429": {
+   "names": [
+    "trilateral cooperation act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "trilateral cooperation act"
+   ],
+   "title": "US-Japan-ROK Trilateral Cooperation Act"
+  },
+  "hr3490": {
+   "names": [
+    "esophageal cancer act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "esophageal cancer act"
+   ],
+   "title": "Gerald E. Connolly Esophageal Cancer Awareness Act of 2025"
+  },
   "hr3491": {
    "names": [
     "down syndrome act"
@@ -1451,6 +1505,16 @@
    ],
    "title": "Continued Rapid Ohia Death Response Act of 2025"
   },
+  "hr3831": {
+   "names": [
+    "shark feeding bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "shark feeding bill"
+   ],
+   "title": "Florida Safe Seas Act of 2025"
+  },
   "hr3872": {
    "names": [
     "hardrock leasing act"
@@ -1505,6 +1569,16 @@
    "suggested": [],
    "title": "Apples to Apples Comparison Act of 2025"
   },
+  "hr41": {
+   "names": [
+    "southeast alaska native act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "southeast alaska native act"
+   ],
+   "title": "Unrecognized Southeast Alaska Native Communities Recognition and Compensation Act"
+  },
   "hr4122": {
    "names": [
     "energy workers act"
@@ -1546,6 +1620,12 @@
     "big brother overreach act"
    ],
    "title": "Repealing Big Brother Overreach Act"
+  },
+  "hr428": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Bonuses for Cost-Cutters and Fraud Preventers Act of 2026"
   },
   "hr4283": {
    "names": [],
@@ -1859,6 +1939,12 @@
     "federal contracting act"
    ],
    "title": "Skills-Based Federal Contracting Act of 2025"
+  },
+  "hr5248": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "PROFIT Act of 2026"
   },
   "hr5254": {
    "names": [],
@@ -2184,6 +2270,17 @@
    ],
    "title": "Eviction Helpline Act"
   },
+  "hr5929": {
+   "names": [
+    "critical minerals supply act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "critical minerals act",
+    "critical minerals supply act"
+   ],
+   "title": "Critical Minerals Supply Chain Resiliency Act of 2026"
+  },
   "hr5967": {
    "names": [
     "scam prevention act"
@@ -2221,6 +2318,12 @@
     "migratory bird treaty act"
    ],
    "title": "Archie Cavanaugh Migratory Bird Treaty Clarification Act"
+  },
+  "hr6028": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Legislative Branch Agencies Clarification Act"
   },
   "hr6048": {
    "names": [
@@ -2282,6 +2385,18 @@
    ],
    "title": "Heat Workforce Standards Act of 2026"
   },
+  "hr6230": {
+   "names": [
+    "tehran act",
+    "tehran incitement act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "tehran act",
+    "tehran incitement act"
+   ],
+   "title": "Tehran Incitement to Violence Act"
+  },
   "hr6238": {
    "names": [
     "nih improve act"
@@ -2310,6 +2425,16 @@
    "suggested": [],
    "title": "To amend the Marine Mammal Protection Act of 1972 to allow importation of polar bear trophies taken in sport hunts in Canada before the date the polar bear was determined to be a threatened species under the Endangered Species Act of 1973."
   },
+  "hr6297": {
+   "names": [
+    "antisemitism bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "antisemitism bill"
+   ],
+   "title": "PEACE Act"
+  },
   "hr6310": {
    "names": [],
    "stage": "second",
@@ -2337,6 +2462,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 10660 Page Avenue in Fairfax, Virginia, as the \"Congressman Gerald E. Connolly Post Office Building\"."
+  },
+  "hr6338": {
+   "names": [
+    "illegal fishing act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "illegal fishing act"
+   ],
+   "title": "Stop Illegal Fishing Act"
   },
   "hr6365": {
    "names": [
@@ -2539,6 +2674,12 @@
    ],
    "title": "Chesapeake Bay Watershed Advancement for Training, Education, Restoration, and Science (WATERS) Act"
   },
+  "hr6916": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Federal Program Integrity and Fraud Prevention Act of 2026"
+  },
   "hr6955": {
    "names": [
     "banking regulation bill"
@@ -2590,6 +2731,12 @@
    "stage": "second",
    "suggested": [],
    "title": "Making National Parks Safer Act"
+  },
+  "hr7037": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Developing Overseas Mineral Investments and New Allied Networks for Critical Energies Act"
   },
   "hr7083": {
    "names": [
@@ -2904,11 +3051,31 @@
    "suggested": [],
    "title": "Stop the Sexualization of Children Act"
   },
+  "hr7668": {
+   "names": [
+    "caucasus act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "caucasus act"
+   ],
+   "title": "Countering China\u2019s Control of the Caucasus Act"
+  },
   "hr7683": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "VA Fiscal Management Modernization Act"
+  },
+  "hr7726": {
+   "names": [
+    "child care scam act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "child care scam act"
+   ],
+   "title": "Stop Child Care Scams Act of 2026"
   },
   "hr7730": {
    "names": [
@@ -3116,6 +3283,12 @@
    ],
    "title": "Veteran Infection Prevention Act"
   },
+  "hr8107": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Government Audit and Accountability of Federally Funded State-Administered Programs Act"
+  },
   "hr8121": {
    "names": [],
    "stage": "first",
@@ -3298,6 +3471,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 3255 Northwest 94th Avenue in Coral Springs, Florida, as the \"Nancy Metayer Post Office Building\"."
   },
+  "hr8428": {
+   "names": [
+    "antifraud training act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "antifraud training act"
+   ],
+   "title": "Federal Fraud Prevention Workforce Training Act"
+  },
   "hr8437": {
    "names": [
     "geo power act"
@@ -3334,6 +3517,12 @@
    ],
    "title": "Stopping Fraudulent Payments Act"
   },
+  "hr8466": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "TRUE Accountability Act"
+  },
   "hr8467": {
    "names": [
     "zombie act"
@@ -3353,9 +3542,7 @@
    "title": "Veterinary Services to Improve Public Health in Rural Communities Act"
   },
   "hr8476": {
-   "names": [
-    "antisemitism act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "antisemitism act"
@@ -3432,6 +3619,16 @@
    ],
    "title": "Air Traffic Situational Awareness Enhancement Act"
   },
+  "hr8646": {
+   "names": [
+    "agriculture appropriations bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "agriculture appropriations bill"
+   ],
+   "title": "Agriculture, Rural Development, Food and Drug Administration, and Related Agency Appropriations Act, 2027"
+  },
   "hr8658": {
    "names": [
     "indian health parity act"
@@ -3447,6 +3644,18 @@
    "stage": "committee",
    "suggested": [],
    "title": "VEST Act"
+  },
+  "hr8665": {
+   "names": [
+    "allied defense act",
+    "allied defense sales act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "allied defense act",
+    "allied defense sales act"
+   ],
+   "title": "Allied Defense Sales Act"
   },
   "hr8671": {
    "names": [
@@ -3809,6 +4018,26 @@
     "small business technological advancement act"
    ],
    "title": "Small Business Technological Advancement Act"
+  },
+  "hr9170": {
+   "names": [
+    "transportation bill"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "transportation bill"
+   ],
+   "title": "Transportation, Housing and Urban Development, and Related Agencies Appropriations Act, 2027"
+  },
+  "hr9171": {
+   "names": [
+    "interior appropriations act"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "interior appropriations act"
+   ],
+   "title": "Department of the Interior, Environment, and Related Agencies Appropriations Act, 2027"
   },
   "hr9191": {
    "names": [
@@ -4656,6 +4885,12 @@
    ],
    "title": "National Taxpayer Advocate Enhancement Act of 2025"
   },
+  "hres1140": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 5408) to accelerate workplace time-to-contract under the National Labor Relations Act."
+  },
   "hres1247": {
    "names": [
     "concurrent receipt act"
@@ -4671,6 +4906,24 @@
    "stage": "first",
    "suggested": [],
    "title": "Condemning actors seeking to defraud the United States Government, and expressing the sense of the House of Representatives that governmentwide fraud and improper payment prevention reforms will meaningfully improve the financial prosperity of the United States, and that Federal program eligibility should be verified before payment."
+  },
+  "hres1336": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Waiving a requirement of clause 6(a) of rule XIII with respect to consideration of certain resolutions reported from the Committee on Rules."
+  },
+  "hres1345": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 8312) to establish fraud prevention and program integrity functions and data sharing authorities within the Department of Treasury and a permanent governmentwide Inspector General for Fraud, Accountability, and Recovery, and for other purposes; providing for consideration of the bill (H.R. 8464) to amend title 31, United States Code, to authorize pausing and segmenting payments, and for other purposes; providing for consideration of the resolution (H. Res. 1335) condemning actors seeking to defraud the United States Government, and expressing the sense of the House of Representatives that governmentwide fraud and improper payment prevention reforms will meaningfully improve the financial prosperity of the United States, and that Federal program eligibility should be verified before payment; and providing for consideration of the bill (S. 2) to provide for reconciliation pursuant to title II of S. Con. Res. 33."
+  },
+  "hres1352": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
   },
   "hres1381": {
    "names": [],
@@ -4866,6 +5119,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 2317, with an amendment."
+  },
+  "hres518": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 2913) to authorize support for Ukraine, and for other purposes."
   },
   "s1003": {
    "names": [
@@ -5672,6 +5931,12 @@
    ],
    "title": "Crow Revenue Act"
   },
+  "s2393": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Fiscal Year 2025 Veterans Affairs Major Medical Facility Authorization Act"
+  },
   "s2394": {
    "names": [],
    "stage": "committee",
@@ -5812,7 +6077,6 @@
   },
   "s2554": {
    "names": [
-    "southeast alaska native act",
     "alaska native recognition act"
    ],
    "stage": "committee",
@@ -6426,6 +6690,12 @@
     "calumet heritage act"
    ],
    "title": "Calumet National Heritage Area Act"
+  },
+  "s3518": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "FLOWS Act"
   },
   "s3524": {
    "names": [],
@@ -7672,6 +7942,26 @@
    ],
    "title": "Dennis John Benigno Traumatic Brain Injury Program Reauthorization Act of 2026"
   },
+  "s563": {
+   "names": [
+    "ohkay owingeh settlement act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ohkay owingeh settlement act"
+   ],
+   "title": "Ohkay Owingeh Rio Chama Water Rights Settlement Act of 2025"
+  },
+  "s564": {
+   "names": [
+    "zuni settlement bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "zuni settlement bill"
+   ],
+   "title": "Zuni Indian Tribe Water Rights Settlement Act of 2025"
+  },
   "s5663": {
    "names": [],
    "stage": "committee",
@@ -8045,6 +8335,12 @@
    "suggested": [],
    "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036."
   },
+  "sjres192": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Centers for Medicare & Medicaid Services of the Department of Health and Human Services relating to \"Medicare Program; Implementation of Prior Authorization for Select Services for the Wasteful and Inappropriate Services Reduction (WISeR) Model\"."
+  },
   "sjres222": {
    "names": [],
    "stage": "first",
@@ -8123,6 +8419,18 @@
    "suggested": [],
    "title": "A resolution commemorating the 70th anniversary of the United States Forest Service Institute of Pacific Islands Forestry."
   },
+  "sres757": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating June 11, 2026, as \"National Seersucker Day\", designating every subsequent Thursday through the last Thursday in August 2026 as \"Seersucker Thursday\", and designating June 2026 as \"Seersucker Appreciation Month\"."
+  },
+  "sres758": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of the month of June 2026 as \"National Post-Traumatic Stress Awareness Month\" and June 27, 2026, as \"National Post-Traumatic Stress Awareness Day\"."
+  },
   "sres761": {
    "names": [],
    "stage": "first",
@@ -8134,6 +8442,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the strategic importance of the Arctic region and supporting continued congressional engagement with Arctic allies and partners."
+  },
+  "sres764": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the students, parents, teachers, and leaders of charter schools across the United States for making ongoing contributions to education and supporting the ideals and goals of the 27th Annual National Charter Schools Week, to be held May 10 through May 16, 2026."
+  },
+  "sres765": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of July 2026 as \"National Sarcoma Awareness Month\"."
   },
   "sres768": {
    "names": [],
