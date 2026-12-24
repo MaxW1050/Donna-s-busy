@@ -194,7 +194,7 @@
   const preparing = (b) => b.cleared && !b.presented;
   /* On the desk: when it was presented and the last day to sign or veto it (not counting Sundays, worked out by
      scripts/update_bills.py). After that day the record decides the outcome, so none is named here. */
-  const monthDay = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const monthDay = (iso) => ET_DAY.format(new Date(iso + "T12:00:00Z"));  // "Dec 30": noon UTC is the same day in Eastern time
   function deskText(b) {
     if (!b.signBy) return concise(b.tips.law);
     return easternDay(Date.now()) > b.signBy ? glue("Window ended " + monthDay(b.signBy) + ". Awaiting the record")
@@ -426,9 +426,9 @@
     const others = data.bills.filter((r) => !TRACKED.has(r[at.type] + r[at.number]) && KINDS[r[at.type]]).map((r) => {
       const [prefix, slug, origin] = KINDS[r[at.type]];
       /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
+      const pocket = /^Pocket Vetoed/i.test(r[at.action]);
       const o = { id: r[at.type] + r[at.number], number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
-        updated: r[at.actionDate], status: r[at.action], vetoed: /^(Pocket )?Vetoed by President/i.test(r[at.action]),
-        pocketVetoed: /^Pocket Vetoed/i.test(r[at.action]), vetoFinal: /^Pocket Vetoed/i.test(r[at.action]), summary: "", events: [], tips: {}, short: true,
+        updated: r[at.actionDate], status: r[at.action], vetoed: pocket || /^Vetoed by President/.test(r[at.action]), pocketVetoed: pocket, vetoFinal: pocket, summary: "", events: [], tips: {}, short: true,
         congressUrl: "https://www.congress.gov/bill/" + ordinal(data.congress) + "-congress/" + slug + "/" + r[at.number] };
       prep(o);
       if (!BY_ID.has(o.id)) BY_ID.set(o.id, o);  // its tooltips find it by id
