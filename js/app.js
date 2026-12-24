@@ -636,6 +636,7 @@
     if (q && !listAsked) loadList();
     if (q && !cardsAsked) loadCards();
     if (q && show) { show = ""; markShown(); writeParams(); }  // a search looks through every bill
+    $("sort").classList.toggle("on", !q && !show);  // outlined while it is what orders the list
     const view = [q, chamber, show, limit, q || show ? listState + carded + cardsLoading : sort].join("|");
     if (view === drawn) return;
     drawn = view;

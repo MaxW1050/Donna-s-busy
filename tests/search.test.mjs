@@ -99,6 +99,24 @@ await test("with no headlines at all, media buzz says so and points to Recently 
   assert.match(await page.innerText("#list"), /no bills in the news.*Recently moved/is);
 });
 
+await test("the sort menu is outlined in purple while it is ordering the list", async () => {
+  const page = await open();
+  const outlined = () => page.$eval("#sort", (s) => {
+    const probe = document.body.appendChild(document.createElement("i"));
+    probe.style.color = "var(--law)";
+    const purple = getComputedStyle(probe).color;
+    probe.remove();
+    return getComputedStyle(s).borderTopColor === purple;
+  });
+  assert.equal(await outlined(), true, "Media buzz at startup");
+  await page.click('#tally [data-show="law"]');
+  assert.equal(await outlined(), false, "a count is showing its own bills");
+  await page.click('#tally [data-show="law"]');
+  assert.equal(await outlined(), true, "back to the whole page");
+  await search(page, "lighthouse");
+  assert.equal(await outlined(), false, "a search is ordered by best match");
+});
+
 await test("the sort menu offers media buzz and recently moved only", async () => {
   const page = await open();
   assert.deepEqual(await page.$$eval("#sort option", (o) => o.map((x) => x.value)), ["buzz", "updated"]);
