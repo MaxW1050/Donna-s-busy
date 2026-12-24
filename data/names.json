@@ -349,7 +349,6 @@
   },
   "hr10238": {
    "names": [
-    "cybersecurity act",
     "small business cybersecurity bill"
    ],
    "stage": "first",
@@ -807,12 +806,14 @@
   "hr1327": {
    "names": [
     "syria terrorism act",
-    "syria terrorism threat act"
+    "syria terrorism threat act",
+    "syria terrorism threat assessment act"
    ],
    "stage": "first",
    "suggested": [
     "syria terrorism act",
-    "syria terrorism threat act"
+    "syria terrorism threat act",
+    "syria terrorism threat assessment act"
    ],
    "title": "Syria Terrorism Threat Assessment Act"
   },
@@ -1069,6 +1070,16 @@
     "digital act"
    ],
    "title": "Facilitating DIGITAL Applications Act"
+  },
+  "hr1608": {
+   "names": [
+    "vehicular terrorism act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "vehicular terrorism act"
+   ],
+   "title": "Department of Homeland Security Vehicular Terrorism Prevention and Mitigation Act of 2025"
   },
   "hr161": {
    "names": [
@@ -1639,6 +1650,16 @@
    "suggested": [],
    "title": "National Emergency Medical Services Memorial Extension Act"
   },
+  "hr2212": {
+   "names": [
+    "intelligence rotational assignment act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "intelligence rotational assignment act"
+   ],
+   "title": "DHS Intelligence Rotational Assignment Program and Law Enforcement Support Act"
+  },
   "hr224": {
    "names": [
     "disabled veterans housing act"
@@ -1703,6 +1724,16 @@
     "cherokee lands act"
    ],
    "title": "Eastern Band of Cherokee Historic Lands Reacquisition Act"
+  },
+  "hr2261": {
+   "names": [
+    "dhs intelligence act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "dhs intelligence act"
+   ],
+   "title": "Strengthening Oversight of DHS Intelligence Act"
   },
   "hr2262": {
    "names": [
@@ -2115,6 +2146,16 @@
     "e verify bill"
    ],
    "title": "To amend the Illegal Immigration Reform and Immigrant Responsibility Act of 1996 to require all Federal contractors to participate in the E-verify program."
+  },
+  "hr2659": {
+   "names": [
+    "cyber resilience act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "cyber resilience act"
+   ],
+   "title": "Strengthening Cyber Resilience Against State-Sponsored Threats Act"
   },
   "hr2675": {
    "names": [
@@ -2732,6 +2773,12 @@
    ],
    "title": "Veterans Community Care Scheduling Improvement Act"
   },
+  "hr3484": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Business Owners Protection Act of 2025"
+  },
   "hr3490": {
    "names": [
     "esophageal cancer act"
@@ -3019,6 +3066,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "To prohibit the District of Columbia from requiring tribunals in court or administrative proceedings in the District of Columbia to defer to the Mayor of the District of Columbia's interpretation of statutes and regulations, and for other purposes."
+  },
+  "hr3812": {
+   "names": [
+    "strive act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "strive act"
+   ],
+   "title": "STRIVE Act of 2025"
   },
   "hr3831": {
    "names": [
@@ -3708,6 +3765,16 @@
    "suggested": [],
    "title": "Office of Rural Affairs Enhancement Act"
   },
+  "hr4550": {
+   "names": [
+    "grain standards act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "grain standards act"
+   ],
+   "title": "United States Grain Standards Reauthorization Act of 2025"
+  },
   "hr4584": {
    "names": [],
    "stage": "second",
@@ -3958,11 +4025,29 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 46164 Westlake Drive in Sterling, Virginia, as the \"Firefighter Trevor Brown Post Office Building\"."
   },
+  "hr5062": {
+   "names": [
+    "pipeline security act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "pipeline security act"
+   ],
+   "title": "Pipeline Security Act"
+  },
   "hr5063": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Safe Beaches, Safe Swimmers Act"
+  },
+  "hr5078": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "cybersecurity act"
+   ],
+   "title": "PILLAR Act"
   },
   "hr5103": {
    "names": [],
@@ -4132,6 +4217,16 @@
    "suggested": [],
    "title": "Gateway Partnership Act"
   },
+  "hr5262": {
+   "names": [
+    "bank merger bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "bank merger bill"
+   ],
+   "title": "Bank Competition Modernization Act"
+  },
   "hr5267": {
    "names": [
     "franchise act"
@@ -4141,6 +4236,16 @@
     "franchise act"
    ],
    "title": "American Franchise Act"
+  },
+  "hr5270": {
+   "names": [
+    "stress test act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "stress test act"
+   ],
+   "title": "Stress Testing Accountability and Transparency Act"
   },
   "hr5284": {
    "names": [
@@ -4235,6 +4340,18 @@
     "disaster tax relief act"
    ],
    "title": "Doug LaMalfa Federal Disaster Tax Relief Certainty Act"
+  },
+  "hr5371": {
+   "names": [
+    "continuing appropriations act",
+    "continuing appropriations agriculture act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "continuing appropriations act",
+    "continuing appropriations agriculture act"
+   ],
+   "title": "Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026"
   },
   "hr5396": {
    "names": [],
@@ -7775,7 +7892,6 @@
   },
   "hr8880": {
    "names": [
-    "cybersecurity act",
     "small business cybersecurity bill",
     "small business cybersecurity assistance bill"
    ],
@@ -9394,6 +9510,60 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 1834) to advance policy priorities that will break the gridlock."
   },
+  "hres782": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing condolences and support for the victims of the July 4 flooding in Texas, honoring acts of heroism, and committing to stand with those impacted by these floods."
+  },
+  "hres873": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the Senate amendment to the bill (H.R. 5371) making continuing appropriations and extensions for fiscal year 2026, and for other purposes."
+  },
+  "hres874": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing the profound sorrow of the House of Representatives on the death of the Honorable Richard B. Cheney."
+  },
+  "hres878": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Disapproving the behavior of Representative Jes\u00fas G. Chuy Garc\u00eda of Illinois."
+  },
+  "hres879": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the joint resolution (S.J. Res. 80) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to National Petroleum Reserve in Alaska Integrated Activity Plan Record of Decision; providing for consideration of the joint resolution (H.J. Res. 130) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to Buffalo Field Office Record of Decision and Approved Resource Management Plan Amendment; providing for consideration of the joint resolution (H.J. Res. 131) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to Coastal Plain Oil and Gas Leasing Program Record of Decision; providing for consideration of the concurrent resolution (H. Con. Res. 58) denouncing the horrors of socialism; providing for consideration of the bill (H.R. 1949) to repeal restrictions on the export and import of natural gas; providing for consideration of the bill (H.R. 3109) to require the Secretary of Energy to direct the National Petroleum Council to issue a report with respect to petrochemical refineries in the United States, and for other purposes; providing for consideration of the bill (H.R. 5107) to repeal the Comprehensive Policing and Justice Reform Amendment Act of 2022 enacted by the District of Columbia Council; providing for consideration of the bill (H.R. 5214) to require mandatory pretrial and post conviction detention for crimes of violence and dangerous crimes and require mandatory cash bail for certain offenses that pose a threat to public safety or order in the District of Columbia, and for other purposes; and for other purposes."
+  },
+  "hres886": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing a member to a certain standing committee of the House of Representatives."
+  },
+  "hres887": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
+  "hres888": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Censuring and condemning Delegate Stacey Plaskett and removing her from the House Permanent Select Committee on Intelligence for conduct that reflects discreditably on the House of Representatives for colluding with convicted felony sex offender Jeffrey Epstein during a congressional hearing."
+  },
+  "hres893": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Censuring Representative Cory Mills of Florida and removing him from the Committee on Armed Services and the Committee on Foreign Affairs."
+  },
   "hres916": {
    "names": [
     "name image likeness act"
@@ -10232,6 +10402,12 @@
    ],
    "title": "Critical Access for Veterans Care Act"
   },
+  "s1872": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Critical Infrastructure Manufacturing Feasibility Act"
+  },
   "s1874": {
    "names": [
     "nursing workforce act",
@@ -10604,6 +10780,14 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 201 West Oklahoma Avenue in Guthrie, Oklahoma, as the \"Oscar J. Upham Post Office\"."
   },
+  "s2296": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "defense bill"
+   ],
+   "title": "National Defense Authorization Act for Fiscal Year 2026"
+  },
   "s2309": {
    "names": [
     "veteran burial act",
@@ -10808,6 +10992,16 @@
     "snow forecasting bill"
    ],
    "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026"
+  },
+  "s246": {
+   "names": [
+    "knife transport act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "knife transport act"
+   ],
+   "title": "Interstate Transport Act of 2025"
   },
   "s2479": {
    "names": [],
@@ -13012,6 +13206,12 @@
    "suggested": [],
    "title": "Childhood Diabetes Reduction Act of 2026"
   },
+  "s503": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "NET Act"
+  },
   "s5039": {
    "names": [],
    "stage": "committee",
@@ -13665,6 +13865,18 @@
    "suggested": [],
    "title": "Billion Dollar Boondoggle Act of 2025"
   },
+  "s778": {
+   "names": [
+    "lactation act",
+    "lactation spaces act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "lactation act",
+    "lactation spaces act"
+   ],
+   "title": "Lactation Spaces for Veteran Moms Act"
+  },
   "s787": {
    "names": [
     "vetpac act"
@@ -13998,6 +14210,12 @@
    "suggested": [],
    "title": "A resolution honoring the courage and humanitarian legacy of Archbishop Damaskinos of Athens during the Holocaust."
   },
+  "sres124": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 250th anniversary of the United States Marine Corps."
+  },
   "sres288": {
    "names": [],
    "stage": "first",
@@ -14028,6 +14246,12 @@
    "suggested": [],
    "title": "A resolution condemning the dictator of the People's Republic of China, Xi Jinping, for deceit, undermining prospects for peace and security, and orchestrating crimes against humanity."
   },
+  "sres463": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing condemnation of the Chinese Communist Party's persecution of religious minority groups, including Christians, Muslims, and Buddhists and the detention of Pastor \"Ezra\" Jin Mingri and leaders of the Zion Church, and reaffirming the United States' global commitment to promote religious freedom and tolerance."
+  },
   "sres472": {
    "names": [],
    "stage": "first",
@@ -14039,6 +14263,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the extraordinary life, leadership, and legacy of Dr. Jane Goodall."
+  },
+  "sres484": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 2025 as \"School Bus Safety Month\"."
+  },
+  "sres485": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the month of October 2025 as \"National Military Toxic Exposures Awareness Month\"."
   },
   "sres489": {
    "names": [],
@@ -14052,11 +14288,71 @@
    "suggested": [],
    "title": "A resolution recognizing community care as an essential tool for meeting the health care needs of the veterans of the United States."
   },
+  "sres494": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution observing the 50th anniversary of the date on which the SS Edmund Fitzgerald sank in Lake Superior, and remembering the 29 lives lost in one of the worst storms ever recorded on the Great Lakes."
+  },
+  "sres495": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 50th anniversary of the end of the Vietnam War and honoring the United States veterans who served during the conflict."
+  },
+  "sres496": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of November 8, 2025, as \"National First-Generation College Celebration Day\"."
+  },
+  "sres497": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution permitting the collection of clothing, toys, food, and housewares during the holiday season for charitable purposes in Senate buildings."
+  },
+  "sres498": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring Dr. Jane Goodall and her legacy as an ethologist, conservationist, and activist."
+  },
+  "sres501": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing National Native American Heritage Month and celebrating the heritages and cultures of Native Americans and the contributions of Native Americans to the United States."
+  },
+  "sres502": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing November 2025 as \"National Family Caregivers Month\"."
+  },
   "sres503": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the third commemoration of the anti-LGBTQ+ attack that occurred on November 19-20, 2022, at Club Q, an LGBTQ+ bar in Colorado Springs, Colorado."
+  },
+  "sres507": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 20, 2025, as \"National Rural Health Day\"."
+  },
+  "sres508": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 8, 2025, as \"National Science, Technology, Engineering, and Mathematics (STEM) Day\" and celebrating the importance of science, technology, engineering, and mathematics in education and the workforce in the United States."
+  },
+  "sres509": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 16, 2025, and October 16, 2026, as \"World Food Day\"."
   },
   "sres512": {
    "names": [],
