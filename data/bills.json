@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T09:33:47Z",
+ "generatedAt": "2026-12-24T15:33:45Z",
  "source": "Congress.gov API",
  "bills": [
   {
@@ -57,6 +57,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2026-12-30",
    "listed": [
     {
      "congress": 119,
@@ -312,6 +313,7 @@
     }
    ],
    "presented": true,
+   "signed": true,
    "status": "President signed the bill. It became Public Law 119-38.",
    "listed": [
     {
@@ -452,6 +454,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-04",
    "listed": [
     {
      "congress": 119,
@@ -536,6 +539,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-04",
    "listed": [
     {
      "congress": 119,
@@ -620,6 +624,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-04",
    "twin": {
     "id": "s3294",
     "number": "S. 3294",
@@ -704,10 +709,11 @@
      }
     }
    ],
+   "summaryTried": "2026-12-24",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
-   "summaryTried": "2026-12-24",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -773,10 +779,11 @@
      }
     }
    ],
+   "summaryTried": "2026-12-24",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
-   "summaryTried": "2026-12-24",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -842,10 +849,11 @@
      }
     }
    ],
+   "summaryTried": "2026-12-24",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
-   "summaryTried": "2026-12-24",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -911,10 +919,11 @@
      }
     }
    ],
+   "summaryTried": "2026-12-24",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
-   "summaryTried": "2026-12-24",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -980,10 +989,11 @@
      }
     }
    ],
+   "summaryTried": "2026-12-24",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
-   "summaryTried": "2026-12-24",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -1049,10 +1059,11 @@
      }
     }
    ],
+   "summaryTried": "2026-12-24",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
-   "summaryTried": "2026-12-24",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -1129,6 +1140,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -1205,6 +1217,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -1297,6 +1310,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -1373,6 +1387,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -1457,6 +1472,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "s291",
     "number": "S. 291",
@@ -1567,6 +1583,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -1659,6 +1676,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "s457",
     "number": "S. 457",
@@ -1753,6 +1771,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -1845,6 +1864,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "s365",
     "number": "S. 365",
@@ -3245,7 +3265,7 @@
    "number": "H.R. 3286",
    "origin": "house",
    "title": "Mammoth Cave National Park Boundary Adjustment Act of 2026",
-   "summary": "The following analysis is based on draft bill text that was made available by the House of Representatives and may differ from the bill text as introduced. Sponsored by Rep. Brett Guthrie (R-KY).",
+   "summary": "This bill authorizes the National Park Service (NPS) to expand the boundary of Mammoth Cave National Park in Kentucky. Specifically, the bill authorizes the NPS to acquire approximately 551.14 acres of land and land interests for the park. Sponsored by Rep. Brett Guthrie (R-KY).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -3339,7 +3359,8 @@
      "2026-07-21",
      "Committee on Energy and Natural Resources Subcommittee on National Parks. Hearings held."
     ]
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr3307",
