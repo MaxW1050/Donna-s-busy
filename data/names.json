@@ -1010,6 +1010,14 @@
    "suggested": [],
    "title": "Smithsonian American Women\u2019s History Museum Act"
   },
+  "hr1336": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "traumatic brain injury act"
+   ],
+   "title": "Veterans National Traumatic Brain Injury Treatment Act"
+  },
   "hr1342": {
    "names": [],
    "stage": "first",
@@ -1767,9 +1775,7 @@
    "title": "Tribal Trust Land Homeownership Act of 2025"
   },
   "hr2137": {
-   "names": [
-    "veterans claim act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "veterans claim act"
@@ -2940,6 +2946,12 @@
    ],
    "title": "Empower Charter School Educators to Lead Act"
   },
+  "hr3455": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Veterans Affairs Distributed Ledger Innovation Act of 2025"
+  },
   "hr3474": {
    "names": [
     "mechanical insulation act"
@@ -2959,6 +2971,16 @@
     "veterans scheduling bill"
    ],
    "title": "Veterans Community Care Scheduling Improvement Act"
+  },
+  "hr3483": {
+   "names": [
+    "fraud act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "fraud act"
+   ],
+   "title": "FRAUD Act of 2025"
   },
   "hr3484": {
    "names": [],
@@ -3273,6 +3295,14 @@
     "shark feeding bill"
    ],
    "title": "Florida Safe Seas Act of 2025"
+  },
+  "hr3834": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "veterans claim act"
+   ],
+   "title": "Protecting Veteran\u2019s Claim Options Act"
   },
   "hr3863": {
    "names": [
@@ -4295,6 +4325,12 @@
    ],
    "title": "Stem Cell Therapeutic and Research Reauthorization Act of 2025"
   },
+  "hr5163": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Clean and Managed Public Spaces Act"
+  },
   "hr5167": {
    "names": [],
    "stage": "committee",
@@ -4403,6 +4439,12 @@
    ],
    "title": "Skills-Based Federal Contracting Act of 2025"
   },
+  "hr5242": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To repeal the Second Chance Amendment Act of 2022 and the Incarceration Reduction Amendment Act of 2016."
+  },
   "hr5248": {
    "names": [],
    "stage": "first",
@@ -4501,13 +4543,15 @@
    "names": [
     "kleptocracy act",
     "kleptocracy asset act",
-    "kleptocracy asset recovery act"
+    "kleptocracy asset recovery act",
+    "kleptocracy asset recovery rewards act"
    ],
    "stage": "committee",
    "suggested": [
     "kleptocracy act",
     "kleptocracy asset act",
-    "kleptocracy asset recovery act"
+    "kleptocracy asset recovery act",
+    "kleptocracy asset recovery rewards act"
    ],
    "title": "Kleptocracy Asset Recovery Rewards Program Act"
   },
@@ -4969,9 +5013,7 @@
    "title": "FCRA Liability Harmonization Act"
   },
   "hr5778": {
-   "names": [
-    "employee ownership act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "employee ownership act"
@@ -5610,6 +5652,16 @@
    ],
    "title": "READ AI Models Act"
   },
+  "hr647": {
+   "names": [
+    "veterans burial act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans burial act"
+   ],
+   "title": "Ensuring Veterans\u2019 Final Resting Place Act of 2025"
+  },
   "hr6470": {
    "names": [
     "baseline updates act"
@@ -6119,9 +6171,7 @@
    "title": "Full AI Stack Export Promotion Act"
   },
   "hr6998": {
-   "names": [
-    "child exploitation act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "child exploitation act"
@@ -10162,6 +10212,16 @@
    "suggested": [],
    "title": "A bill to require the Secretary of Agriculture to release a reversionary interest in certain land in the Black River State Forest in Millston, Wisconsin, and for other purposes."
   },
+  "s1278": {
+   "names": [
+    "fog forecasting act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "fog forecasting act"
+   ],
+   "title": "Fog Observations and Geographic Forecasting Act"
+  },
   "s1288": {
    "names": [],
    "stage": "first",
@@ -10193,6 +10253,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Moab UMTRA Project Transition Act of 2025"
+  },
+  "s1333": {
+   "names": [
+    "child exploitation act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "child exploitation act"
+   ],
+   "title": "Strengthening Child Exploitation Enforcement Act"
   },
   "s1350": {
    "names": [],
@@ -10239,6 +10309,16 @@
     "wild horse act"
    ],
    "title": "Theodore Roosevelt National Park Wild Horses Protection Act"
+  },
+  "s1378": {
+   "names": [
+    "extreme weather act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "extreme weather act"
+   ],
+   "title": "TAME Extreme Weather and Wildfires Act"
   },
   "s140": {
    "names": [
@@ -10290,6 +10370,12 @@
    ],
    "title": "ASCEND Act"
   },
+  "s1440": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Uniformed Services Leave Parity Act"
+  },
   "s1441": {
    "names": [
     "service dog act"
@@ -10299,6 +10385,14 @@
     "service dog act"
    ],
    "title": "SAVES Act of 2025"
+  },
+  "s1442": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "human trafficking act"
+   ],
+   "title": "Combating Trafficking in Transportation Act"
   },
   "s1453": {
    "names": [],
@@ -10333,6 +10427,18 @@
     "chip act"
    ],
    "title": "Stop Stealing our Chips Act"
+  },
+  "s1492": {
+   "names": [
+    "american blockchain act",
+    "blockchain act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "american blockchain act",
+    "blockchain act"
+   ],
+   "title": "Deploying American Blockchains Act of 2025"
   },
   "s1498": {
    "names": [
@@ -10383,6 +10489,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "Strengthening America\u2019s Turning Point Act"
+  },
+  "s1523": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Water Research Optimization Act of 2025"
   },
   "s1525": {
    "names": [],
@@ -10507,9 +10619,7 @@
    "title": "Midnight Rules Relief Act of 2025"
   },
   "s1657": {
-   "names": [
-    "veterans claim act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "veterans claim act"
@@ -10559,6 +10669,18 @@
    "stage": "committee",
    "suggested": [],
    "title": "ASSIST Act of 2025"
+  },
+  "s1728": {
+   "names": [
+    "employee ownership act",
+    "employee ownership representation act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "employee ownership act",
+    "employee ownership representation act"
+   ],
+   "title": "Employee Ownership Representation Act of 2025"
   },
   "s1735": {
    "names": [],
@@ -10751,6 +10873,12 @@
     "orbits act"
    ],
    "title": "ORBITS Act of 2025"
+  },
+  "s190": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "North Pacific Research Board Enhancement Act"
   },
   "s1924": {
    "names": [
@@ -10951,6 +11079,18 @@
    ],
    "title": "CLEAR Path Act"
   },
+  "s2144": {
+   "names": [
+    "congressional security act",
+    "congress safety bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "congressional security act",
+    "congress safety bill"
+   ],
+   "title": "A bill to improve the safety and security of Members of Congress, immediate family members of Members of Congress, and congressional staff."
+  },
   "s2146": {
    "names": [],
    "stage": "committee",
@@ -11046,7 +11186,8 @@
    "suggested": [
     "diesel emissions reduction act",
     "diesel bill",
-    "diesel emissions bill"
+    "diesel emissions bill",
+    "diesel emissions reduction bill"
    ],
    "title": "Diesel Emissions Reduction Act of 2025"
   },
@@ -11525,12 +11666,14 @@
   "s259": {
    "names": [
     "foreign act",
-    "foreign adversary act"
+    "foreign adversary act",
+    "foreign adversary communications act"
    ],
    "stage": "first",
    "suggested": [
     "foreign act",
-    "foreign adversary act"
+    "foreign adversary act",
+    "foreign adversary communications act"
    ],
    "title": "Foreign Adversary Communications Transparency Act"
   },
@@ -12099,6 +12242,16 @@
     "zip code act"
    ],
    "title": "CIPZIP Act of 2025"
+  },
+  "s318": {
+   "names": [
+    "anchor act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "anchor act"
+   ],
+   "title": "ANCHOR Act"
   },
   "s3194": {
    "names": [],
@@ -14083,6 +14236,16 @@
    ],
    "title": "A bill to amend the Native American Tourism and Improving Visitor Experience Act to authorize grants to Indian tribes, tribal organizations, and Native Hawaiian organizations, and for other purposes."
   },
+  "s613": {
+   "names": [
+    "flood forecast act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "flood forecast act"
+   ],
+   "title": "Improving Flood and Agricultural Forecasts Act of 2025"
+  },
   "s616": {
    "names": [],
    "stage": "law",
@@ -14643,6 +14806,24 @@
    "suggested": [],
    "title": "A joint resolution providing for the appointment of Rachel Brand, James F. Dicke II, Hope Eccles, and Christine Udvar-Hazy, and the reappointment of Denise O'Leary and Franklin D. Raines, as citizen regents of the Board of Regents of the Smithsonian Institution."
   },
+  "sjres61": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"Miles City Field Office Record of Decision and Approved Resource Management Plan Amendment\"."
+  },
+  "sjres62": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"North Dakota Field Office Record of Decision and Approved Resource Management Plan\"."
+  },
+  "sjres63": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"Central Yukon Record of Decision and Approved Resource Management Plan\"."
+  },
   "sjres77": {
    "names": [
     "canada tariff bill"
@@ -14739,6 +14920,12 @@
    "suggested": [],
    "title": "A resolution commemorating 30 years of diplomatic relations between the United States and Vietnam on July 11, 2025."
   },
+  "sres337": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 250th anniversary of the postal service of the United States."
+  },
   "sres372": {
    "names": [],
    "stage": "first",
@@ -14751,11 +14938,23 @@
    "suggested": [],
    "title": "A resolution congratulating the people of North Macedonia on the 34th anniversary of their independence and celebrating the 30th anniversary of diplomatic relations between North Macedonia and the United States."
   },
+  "sres406": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 30, 2025, as \"Impact Aid Recognition Day\" to recognize and celebrate the 75th anniversary of the establishment of the Impact Aid program."
+  },
   "sres409": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "A resolution recognizing the 74th anniversary of the signing of the Mutual Defense Treaty between the United States and the Philippines and the strong bilateral security alliance between our two nations in the wake of escalating aggression and political lawfare by the People's Republic of China in the South China Sea."
+  },
+  "sres422": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the seriousness of polycystic ovary syndrome (PCOS) and expressing support for the designation of September 2025 as \"PCOS Awareness Month\"."
   },
   "sres425": {
    "names": [],
@@ -14763,17 +14962,101 @@
    "suggested": [],
    "title": "A resolution honoring the life of Hays, Kansas police sergeant Scott Heimann."
   },
+  "sres432": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to designate September 9, 2025, as \"National World War II Italian Campaign Remembrance Day\", and to recognize the sacrifices made by American and Allied soldiers who liberated Italy from German occupation during World War II."
+  },
+  "sres433": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the contributions and achievements of student parents in seeking and completing a postsecondary education and designating September 2025 as \"National Student Parent Month\"."
+  },
+  "sres434": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of October 5 through October 11, 2025, as \"National 4-H Week\"."
+  },
+  "sres435": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life of Brian Douglas Wilson as a rock-n-roll and pop icon, a musical genius, and one of the greatest composers, songwriters, and innovators in the history of the United States."
+  },
+  "sres440": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2025 as \"National Spinal Cord Injury Awareness Month\"."
+  },
+  "sres441": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of October 5, 2025, through October 11, 2025, as \"National Community Policing Week\"."
+  },
   "sres444": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution condemning the dictator of the People's Republic of China, Xi Jinping, for deceit, undermining prospects for peace and security, and orchestrating crimes against humanity."
   },
+  "sres446": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 250th birthday of the United States Navy."
+  },
+  "sres447": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 25, 2025, as \"National Ataxia Awareness Day\", and raising awareness of ataxia, ataxia research, and the search for a cure."
+  },
+  "sres448": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 1, 2025, as \"Energy Efficiency Day\" in celebration of the economic and environmental benefits that have been driven by private sector innovation and Federal energy efficiency policies."
+  },
+  "sres449": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week beginning on October 12, 2025, as \"National Wildlife Refuge Week\"."
+  },
+  "sres452": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week beginning October 19, 2025, as \"National Character Counts Week\"."
+  },
+  "sres453": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week beginning September 7, 2025, as \"National Direct Support Professionals Week\"."
+  },
   "sres454": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution expressing support for the designation of the week of October 24, 2025, to October 31, 2025, as \"Bat Week\"."
+  },
+  "sres455": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending and congratulating the Summerlin South Little League baseball team on winning the 2025 Little League World Series United States Championship."
+  },
+  "sres456": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the 40th anniversary of the inaugural flight of Space Shuttle Atlantis and recognizing Kennedy Space Center for its economic, educational, and cultural contributions to the State of Florida and the United States."
   },
   "sres459": {
    "names": [],
@@ -14792,6 +15075,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating September 2025 as \"National Cholesterol Education Month\" and September 30, 2025, as \"LDL-C Awareness Day\"."
+  },
+  "sres465": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2025 as \"National Childhood Cancer Awareness Month\"."
   },
   "sres467": {
    "names": [],
