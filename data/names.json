@@ -465,6 +465,12 @@
    ],
    "title": "Combating Illicit Xylazine Act"
   },
+  "hr1276": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "To remove restrictions from a parcel of land in Paducah, Kentucky."
+  },
   "hr1342": {
    "names": [],
    "stage": "first",
@@ -490,6 +496,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 2407 State Route 71, Suite 1, in Spring Lake, New Jersey, as the \"James J. Howard Post Office\"."
+  },
+  "hr1483": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Protecting Investors\u2019 Personally Identifiable Information Act"
   },
   "hr1493": {
    "names": [
@@ -565,6 +577,16 @@
    ],
    "title": "761st Tank Battalion Congressional Gold Medal Act"
   },
+  "hr1640": {
+   "names": [
+    "heirs act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "heirs act"
+   ],
+   "title": "HEIRS Act of 2025"
+  },
   "hr1653": {
    "names": [
     "cfpb reform act"
@@ -600,6 +622,12 @@
     "belo s act"
    ],
    "title": "BELO\u2019S Act"
+  },
+  "hr1693": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To redesignate the National Historic Trails Interpretive Center in Casper, Wyoming, as the \"Barbara L. Cubin National Historic Trails Interpretive Center\"."
   },
   "hr1703": {
    "names": [
@@ -747,6 +775,16 @@
    "suggested": [],
    "title": "Tyler\u2019s Law"
   },
+  "hr2069": {
+   "names": [
+    "secret spending act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "secret spending act"
+   ],
+   "title": "Stop Secret Spending Act of 2025"
+  },
   "hr2071": {
    "names": [
     "shrimp act"
@@ -788,6 +826,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 130 South Patterson Avenue in Santa Barbara, California, as the \"Brigadier General Frederick R. Lopez Post Office Building\"."
+  },
+  "hr2196": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "National Emergency Medical Services Memorial Extension Act"
   },
   "hr2247": {
    "names": [
@@ -971,6 +1015,12 @@
    "suggested": [],
    "title": "To name the Department of Veterans Affairs community-based outpatient clinic in Lubbock, Texas, as the \"Lieutenant General Bernie Mittemeyer VA Clinic\"."
   },
+  "hr2555": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Freedom of Association in Higher Education Act of 2026"
+  },
   "hr2592": {
    "names": [],
    "stage": "committee",
@@ -1072,6 +1122,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To require the Secretary of Agriculture to convey a parcel of property of the Forest Service to Perry County, Arkansas, and for other purposes."
+  },
+  "hr3194": {
+   "names": [
+    "locomotives act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "locomotives act"
+   ],
+   "title": "LOCOMOTIVES Act"
   },
   "hr323": {
    "names": [],
@@ -1613,6 +1673,26 @@
    "suggested": [],
    "title": "To name the Department of Veterans Affairs multispecialty clinic in Marietta, Georgia, as the \"Colonel Michael H. Boyce Department of Veterans Affairs Multispecialty Clinic\"."
   },
+  "hr5366": {
+   "names": [
+    "disaster tax relief act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "disaster tax relief act"
+   ],
+   "title": "Doug LaMalfa Federal Disaster Tax Relief Certainty Act"
+  },
+  "hr5402": {
+   "names": [
+    "credit access act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "credit access act"
+   ],
+   "title": "Credit Access and Inclusion Act of 2026"
+  },
   "hr5436": {
    "names": [],
    "stage": "committee",
@@ -1685,6 +1765,14 @@
    ],
    "title": "Efficient Nuclear Licensing Hearings Act"
   },
+  "hr5576": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "geothermal bill"
+   ],
+   "title": "Enhancing Geothermal Production on Federal Lands Act"
+  },
   "hr5584": {
    "names": [
     "ai literacy act",
@@ -1708,6 +1796,18 @@
     "geothermal bill"
    ],
    "title": "Geothermal Energy Advancement Act"
+  },
+  "hr5634": {
+   "names": [
+    "veterans flight training act",
+    "veterans flight training responsibility act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans flight training act",
+    "veterans flight training responsibility act"
+   ],
+   "title": "Veterans Flight Training Responsibility Act of 2026"
   },
   "hr5645": {
    "names": [
@@ -1889,6 +1989,12 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 13355 North Lon Adams Road in Marana, Arizona, as the \"Mayor Ed Honea Memorial Post Office\"."
   },
+  "hr625": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "LACA of 2026"
+  },
   "hr6310": {
    "names": [],
    "stage": "second",
@@ -1954,6 +2060,16 @@
     "baseline updates act"
    ],
    "title": "Increasing Baseline Updates Act"
+  },
+  "hr6500": {
+   "names": [
+    "continuing appropriations act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "continuing appropriations act"
+   ],
+   "title": "Continuing Appropriations and Extensions Act, 2027"
   },
   "hr6633": {
    "names": [
@@ -2040,12 +2156,14 @@
   "hr6893": {
    "names": [
     "chesapeake bay bill",
-    "chesapeake bay watershed bill"
+    "chesapeake bay watershed bill",
+    "chesapeake bay watershed advancement bill"
    ],
    "stage": "first",
    "suggested": [
     "chesapeake bay bill",
-    "chesapeake bay watershed bill"
+    "chesapeake bay watershed bill",
+    "chesapeake bay watershed advancement bill"
    ],
    "title": "Chesapeake Bay Watershed Advancement for Training, Education, Restoration, and Science (WATERS) Act"
   },
@@ -2101,6 +2219,16 @@
    ],
    "title": "CRUISE Act"
   },
+  "hr7187": {
+   "names": [
+    "compensation act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "compensation act"
+   ],
+   "title": "Clarity for Compensation Act"
+  },
   "hr7250": {
    "names": [],
    "stage": "law",
@@ -2118,6 +2246,14 @@
    "stage": "first",
    "suggested": [],
    "title": "SECURE Grid Act"
+  },
+  "hr726": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "crow water rights bill"
+   ],
+   "title": "Crow Tribe Water Rights Settlement Amendments Act of 2025"
   },
   "hr7260": {
    "names": [],
@@ -2218,6 +2354,16 @@
     "safe cattle act"
    ],
    "title": "SAFE CATTLE Act"
+  },
+  "hr7487": {
+   "names": [
+    "hydropower bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "hydropower bill"
+   ],
+   "title": "Rural Jobs and Hydropower Expansion Act"
   },
   "hr7495": {
    "names": [],
@@ -2381,6 +2527,12 @@
    ],
    "title": "Don Young Doug LaMalfa Indian Buffalo Management Act"
   },
+  "hr7972": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Taxpayer Workforce Modernization Act"
+  },
   "hr8005": {
    "names": [],
    "stage": "first",
@@ -2402,6 +2554,16 @@
    "stage": "first",
    "suggested": [],
    "title": "To designate the Christiansted Bandstand at the Christiansted National Historic Site, St. Croix, Virgin Islands, as the \"Peter G. Thurland, Sr., Bandstand\"."
+  },
+  "hr8141": {
+   "names": [
+    "credit reporting accuracy act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "credit reporting accuracy act"
+   ],
+   "title": "Fair Credit Reporting Reseller Accuracy Act"
   },
   "hr8183": {
    "names": [],
@@ -2673,6 +2835,18 @@
    "suggested": [],
    "title": "Ending Predator Access to Union Power Act"
   },
+  "hr8781": {
+   "names": [
+    "title ix bill",
+    "title ix clarification bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "title ix bill",
+    "title ix clarification bill"
+   ],
+   "title": "Title IX Clarification Act of 2026"
+  },
   "hr8800": {
    "names": [
     "defense bill"
@@ -2749,6 +2923,16 @@
    ],
    "title": "Foreign Service Modernization Act"
   },
+  "hr9098": {
+   "names": [
+    "congressional records act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "congressional records act"
+   ],
+   "title": "Congressional Records Protection Act of 2026"
+  },
   "hr9148": {
    "names": [
     "scipio jones house act",
@@ -2770,6 +2954,14 @@
     "national fossil act"
    ],
    "title": "National Fossil Act of 2026"
+  },
+  "hr9203": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "civil rights act"
+   ],
+   "title": "Student Protection and University Accountability Act"
   },
   "hr9228": {
    "names": [
@@ -2805,6 +2997,16 @@
    ],
    "title": "Renewing the African American Civil Rights Network Act"
   },
+  "hr9317": {
+   "names": [
+    "buses act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "buses act"
+   ],
+   "title": "BUSES Act"
+  },
   "hr9327": {
    "names": [
     "support canine act"
@@ -2814,6 +3016,40 @@
     "support canine act"
    ],
    "title": "PEARL Act"
+  },
+  "hr9329": {
+   "names": [
+    "sec reform act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "sec reform act"
+   ],
+   "title": "SEC Reform and Restructuring Act"
+  },
+  "hr9330": {
+   "names": [
+    "earned wage access act",
+    "earned wage access consumer act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "earned wage access act",
+    "earned wage access consumer act"
+   ],
+   "title": "Earned Wage Access Consumer Protection Act"
+  },
+  "hr9331": {
+   "names": [
+    "stop payments act",
+    "stop payments fraud act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "stop payments act",
+    "stop payments fraud act"
+   ],
+   "title": "STOP Payments Fraud Act of 2026"
   },
   "hr9332": {
    "names": [
@@ -2955,6 +3191,18 @@
    "stage": "first",
    "suggested": [],
    "title": "Tax Relief for Fraud Victims Act"
+  },
+  "hr9501": {
+   "names": [
+    "ai tax bill",
+    "ai tax integrity bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ai tax bill",
+    "ai tax integrity bill"
+   ],
+   "title": "AI Tax Integrity Act of 2026"
   },
   "hr9503": {
    "names": [
@@ -3170,6 +3418,12 @@
    ],
    "title": "Reshoring American Manufacturing Act of 2026"
   },
+  "hr9722": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Fair Treatment of Religious Organizations Act of 2026"
+  },
   "hr9723": {
    "names": [
     "fitness act"
@@ -3251,6 +3505,42 @@
    "stage": "introduced",
    "suggested": [],
    "title": "Impeaching Donald John Trump, President of the United States, for high crimes and misdemeanors."
+  },
+  "hres1490": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for the condemnation and denouncement of socialism in all its forms, and for other purposes."
+  },
+  "hres1498": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "In the matter of allegations relating to Representative Chuck Edwards."
+  },
+  "hres1499": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 1501) to amend the FAST Act to include certain mineral production activities as a covered project, and for other purposes; providing for consideration of the bill (H.R. 9436) to amend the Consolidated Appropriations Act, 2023 to extend the time period for which certain regulations concerning the North Atlantic right whale are effective; providing for consideration of the resolution (H. Res. 1490) providing for the condemnation and denouncement of socialism in all its forms, and for other purposes; providing for consideration of the bill (H.R. 4795) to amend the Higher Education Act of 1965 to prohibit an institution that participates in a nonexpressive commercial boycott of Israel from being eligible for certain funds under that Act, to require an institution that participates in certain programs under that Act to certify that students are not unreasonably obstructed from participating in academic programs in Israel, and for other purposes; and relating to consideration of motions to suspend the rules."
+  },
+  "hres1504": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Recommending that the House of Representatives find Michael Joseph in contempt of Congress for refusal to comply with subpoenas duly issued by the Committee on Ethics."
+  },
+  "hres1505": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Recommending that the House of Representatives find Hector Roos in contempt of Congress for refusal to comply with subpoenas duly issued by the Committee on Ethics."
+  },
+  "hres1520": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing the sense of the House of Representatives regarding the terrorist attacks launched against the United States on September 11, 2001, on the 25th anniversary of that date."
   },
   "hres1530": {
    "names": [],
@@ -4359,6 +4649,12 @@
    "suggested": [],
    "title": "LACA"
   },
+  "s3211": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Recognizing the Role of Direct Support Professionals Act"
+  },
   "s3219": {
    "names": [
     "pueblo lands act"
@@ -4617,6 +4913,12 @@
    ],
    "title": "Large-Scale Water Recycling Reauthorization Act"
   },
+  "s3700": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "FAA SMS Compliance Review Act of 2026"
+  },
   "s3715": {
    "names": [],
    "stage": "committee",
@@ -4836,6 +5138,14 @@
    "stage": "committee",
    "suggested": [],
    "title": "A bill to take certain land in the State of California into trust for the benefit of the Pechanga Band of Indians, and for other purposes."
+  },
+  "s4079": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "support canine act"
+   ],
+   "title": "PEARL Act"
   },
   "s4103": {
    "names": [],
@@ -5266,6 +5576,16 @@
    "suggested": [],
    "title": "Wildfire Emissions Prevention Act of 2026"
   },
+  "s5163": {
+   "names": [
+    "bad service act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "bad service act"
+   ],
+   "title": "No Bonuses for Bad Service Act"
+  },
   "s5171": {
    "names": [],
    "stage": "first",
@@ -5674,6 +5994,12 @@
    "suggested": [],
    "title": "Royalty Transparency Act"
   },
+  "s858": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Hershel \u2018Woody' Williams National Medal of Honor Monument Location Act"
+  },
   "s861": {
    "names": [
     "disaster assistance simplification act"
@@ -5815,6 +6141,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution commending and congratulating the Pennsylvania State University Nittany Lions men's wrestling team for winning the 2026 National Collegiate Athletic Association Division I National Championship."
+  },
+  "sres849": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of the week of September 11 through September 17, 2026, as \"Patriot Week\"."
   },
   "sres858": {
    "names": [],
