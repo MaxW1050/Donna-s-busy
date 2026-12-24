@@ -232,9 +232,13 @@ final class RulesTests: XCTestCase {
     }
 
     func testAPartnerLineHasNoPopupOverThePresidentStation() {
-        let bill = waiting { $0.stage = "second"; $0.presented = true; $0.tips = ["law": "Presented to the President, Dec 18, 2025."] }
-        XCTAssertNotNil(rules(bill).meter(bill, withPopup: true).popup)
-        XCTAssertNil(rules(bill).meter(bill, withPopup: true, isCompanion: true).popup)
+        // Both bills are on the President's desk, so both are active and the partner's line joins.
+        let tips = ["law": "Presented to the President, Dec 18, 2025."]
+        let twin = Bill(id: "s2", number: "S. 2", origin: "senate", title: "A bill", stage: "second", tips: tips, presented: true)
+        let bill = waiting { $0.stage = "second"; $0.presented = true; $0.tips = tips; $0.twin = twin }
+        let r = rules(bill)
+        XCTAssertNotNil(r.meter(bill, withPopup: true).popup)
+        XCTAssertNil(r.meter(twin, withPopup: true, isCompanion: true).popup)
     }
 
     func testAPartnerLineWithNoJoiningLineKeepsItsPresidentStation() throws {

@@ -180,8 +180,7 @@ public struct Rules: Sendable {
         }
 
         haystacks = bills.map { bill in
-            let squeezed = bill.number.filter { $0 != "." && !$0.isWhitespace }
-            return "\(bill.number) \(squeezed) \(bill.title) \(bill.summary ?? "")".lowercased()
+            return "\(bill.number) \(Rules.squash(bill.number)) \(bill.title) \(bill.summary ?? "")".lowercased()
         }
 
         yearPatterns = YearPatterns.forYear(String(Rules.easternCalendar.component(.year, from: now)))
@@ -685,27 +684,55 @@ public struct Rules: Sendable {
         return Tally(total: bills.count, parts: parts)
     }
 
-    /// The bills the list shows: filtered by chamber and search text, then sorted (stable).
+    /// The bills the list shows: filtered by chamber, then sorted (stable). A search is ordered by how well each bill
+    /// matches, newest first among equals, whatever the sort.
     public func bills(query: String, chamber: Chamber, sort: BillSort) -> [Bill] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let buzz = snapshot.buzz?.counts ?? [:]
-        let rows = snapshot.tracker.bills.enumerated().filter { index, bill in
-            (chamber == .all || bill.origin == chamber.rawValue)
-                && (q.isEmpty || haystacks[index].range(of: q, options: .literal) != nil)
+        let code = Rules.squash(q)
+        let isCode = code.range(of: "^[hs][a-z]*[0-9]+$", options: .regularExpression) != nil
+        let rows: [(offset: Int, bill: Bill, score: Int)] = snapshot.tracker.bills.enumerated().compactMap { index, bill in
+            guard chamber == .all || bill.origin == chamber.rawValue else { return nil }
+            let score = q.isEmpty ? 0 : relevance(bill, haystacks[index], q, code: code, isCode: isCode)
+            return q.isEmpty || score > 0 ? (index, bill, score) : nil
         }
         let sorted = rows.sorted { a, b in
-            let order: Int = switch sort {
-            case .buzz:
-                (buzz[b.element.id] ?? 0) - (buzz[a.element.id] ?? 0) != 0
-                    ? (buzz[b.element.id] ?? 0) - (buzz[a.element.id] ?? 0)
-                    : compare(percentValue(b.element), percentValue(a.element))
-            case .progressAsc: compare(percentValue(a.element), percentValue(b.element))
-            case .updated: b.element.updated == a.element.updated ? 0 : (b.element.updated < a.element.updated ? -1 : 1)
-            case .progressDesc: compare(percentValue(b.element), percentValue(a.element))
+            let newest = b.bill.updated == a.bill.updated ? 0 : (b.bill.updated < a.bill.updated ? -1 : 1)
+            let order: Int = if !q.isEmpty {
+                a.score != b.score ? b.score - a.score : newest
+            } else {
+                switch sort {
+                case .buzz:
+                    (buzz[b.bill.id] ?? 0) != (buzz[a.bill.id] ?? 0)
+                        ? (buzz[b.bill.id] ?? 0) - (buzz[a.bill.id] ?? 0)
+                        : compare(percentValue(b.bill), percentValue(a.bill))
+                case .progressAsc: compare(percentValue(a.bill), percentValue(b.bill))
+                case .updated: newest
+                case .progressDesc: compare(percentValue(b.bill), percentValue(a.bill))
+                }
             }
             return order != 0 ? order < 0 : a.offset < b.offset
         }
-        return sorted.map(\.element)
+        return sorted.map(\.bill)
+    }
+
+    /// "H.R. 2347" and "hr 2347" read alike.
+    private static func squash(_ text: String) -> String {
+        text.lowercased().filter { $0 != "." && !$0.isWhitespace }
+    }
+
+    /// How well a bill answers a search, as on the site: its own number first, then numbers that start that way, then
+    /// its title, then only its summary. 0 is no match.
+    private func relevance(_ bill: Bill, _ haystack: String, _ q: String, code: String, isCode: Bool) -> Int {
+        func has(_ text: String, _ part: String) -> Bool { text.range(of: part, options: .literal) != nil }
+        guard has(haystack, q) || (isCode && has(haystack, code)) else { return 0 }
+        let number = Rules.squash(bill.number), title = bill.title.lowercased()
+        if number == code || String(bill.number.drop { !$0.isNumber }) == code { return 6 }
+        if isCode && number.hasPrefix(code) { return 5 }
+        if title.hasPrefix(q) { return 4 }
+        if has(" " + title, " " + q) { return 3 }
+        if has(title, q) { return 2 }
+        return 1
     }
 
     private func compare(_ a: Double, _ b: Double) -> Int {

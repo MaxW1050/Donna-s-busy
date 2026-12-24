@@ -185,7 +185,8 @@ final class ParityTests: XCTestCase {
                 let twin = try XCTUnwrap(bill.twin, "\(g.id): the page shows a companion")
                 check(twin.number, expected.number, "\(g.id) twin: number")
                 check(rules.isTracked(twin.id), expected.linked, "\(g.id) twin: linked")
-                check(rules.twinReachedPresident(twin), expected.reached, "\(g.id) twin: reached")
+                // The site draws no connector at all unless the two lines join.
+                check(rules.joinsPartner(twin) && rules.twinReachedPresident(twin), expected.reached, "\(g.id) twin: reached")
                 compare(rules.meter(twin, withPopup: true, isCompanion: true), tipsFor: twin.id, to: expected.meter, "\(g.id) twin meter")
             }
         }
@@ -216,7 +217,7 @@ final class ParityTests: XCTestCase {
         XCTAssertTrue(popups.contains { $0.hasPrefix("Vote scheduled") })
         XCTAssertTrue(popups.contains { $0.contains("\nSign by") })
         XCTAssertTrue(popups.contains { $0.hasPrefix("Window ended") })
-        XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Vetoed by the President" && $0.meter.outcome == "bad" })
+        XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Vetoed by the President" && $0.meter.outcome == "veto" })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Rejected" })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Pocket vetoed by the President" && $0.meter.outcome == "bad" })
     }
