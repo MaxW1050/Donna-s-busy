@@ -644,6 +644,18 @@
    ],
    "title": "To reauthorize the Junior Duck Stamp Conservation and Design Program Act of 1994."
   },
+  "hr1107": {
+   "names": [
+    "telemedicine act",
+    "veteran telemedicine bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "telemedicine act",
+    "veteran telemedicine bill"
+   ],
+   "title": "Protecting Veteran Access to Telemedicine Services Act of 2025"
+  },
   "hr1110": {
    "names": [
     "wildfire reduction act"
@@ -1107,6 +1119,16 @@
     "sunshine protection act"
    ],
    "title": "Sunshine Protection Act of 2025"
+  },
+  "hr1402": {
+   "names": [
+    "ticket act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ticket act"
+   ],
+   "title": "TICKET Act"
   },
   "hr1422": {
    "names": [
@@ -1610,6 +1632,12 @@
    ],
    "title": "Epstein Files Transparency Act II"
   },
+  "hr1860": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Women Veterans Cancer Care Coordination Act"
+  },
   "hr1869": {
    "names": [
     "trade crimes act"
@@ -1721,6 +1749,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Tyler\u2019s Law"
+  },
+  "hr2034": {
+   "names": [
+    "stem scholarship act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "stem scholarship act"
+   ],
+   "title": "Edith Nourse Rogers STEM Scholarship Opportunity Act"
   },
   "hr204": {
    "names": [],
@@ -2094,6 +2132,16 @@
    "suggested": [],
    "title": "SHARE Act of 2026"
   },
+  "hr2334": {
+   "names": [
+    "servicemember protection act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "servicemember protection act"
+   ],
+   "title": "Servicemember Residence Protection Act"
+  },
   "hr2347": {
    "names": [],
    "stage": "law",
@@ -2427,9 +2475,7 @@
    "title": "Save Our Sequoias Act"
   },
   "hr2713": {
-   "names": [
-    "ticket act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "ticket act"
@@ -2453,6 +2499,12 @@
     "deceased payments act"
    ],
    "title": "Ending Improper Payments to Deceased People Act"
+  },
+  "hr2721": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Honoring Our Heroes Act of 2025"
   },
   "hr2766": {
    "names": [],
@@ -2503,12 +2555,14 @@
   "hr281": {
    "names": [
     "grizzly bear bill",
-    "grizzly bear state bill"
+    "grizzly bear state bill",
+    "grizzly bear state management bill"
    ],
    "stage": "committee",
    "suggested": [
     "grizzly bear bill",
-    "grizzly bear state bill"
+    "grizzly bear state bill",
+    "grizzly bear state management bill"
    ],
    "title": "Grizzly Bear State Management Act"
   },
@@ -2769,6 +2823,12 @@
    ],
    "title": "Ernest Peltz Accrued Veterans Benefits Act"
   },
+  "hr3157": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "State Energy Accountability Act"
+  },
   "hr3159": {
    "names": [
     "scra bill"
@@ -2959,6 +3019,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 12208 North 19th Avenue in Phoenix, Arizona, as the \"Officer Zane T. Coolidge Post Office\"."
   },
+  "hr3400": {
+   "names": [
+    "traveling physician act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "traveling physician act"
+   ],
+   "title": "TRAVEL Act of 2025"
+  },
   "hr3410": {
    "names": [],
    "stage": "first",
@@ -2997,6 +3067,12 @@
     "courthouse bill"
    ],
    "title": "Courthouse Affordability and Space Efficiency Act of 2025"
+  },
+  "hr3427": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Water Resources Technical Assistance Review Act"
   },
   "hr3429": {
    "names": [
@@ -3108,6 +3184,16 @@
    ],
    "title": "Protect Children\u2019s Innocence Act"
   },
+  "hr3494": {
+   "names": [
+    "va inventory bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "va inventory bill"
+   ],
+   "title": "VA Hospital Inventory Management System Authorization Act"
+  },
   "hr3495": {
    "names": [],
    "stage": "first",
@@ -3173,6 +3259,12 @@
     "taiwan plus act"
    ],
    "title": "Taiwan PLUS Act"
+  },
+  "hr3579": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Veterans Readiness and Employment Program Integrity Act"
   },
   "hr3616": {
    "names": [
@@ -3366,6 +3458,12 @@
    "suggested": [],
    "title": "To prohibit the District of Columbia from requiring tribunals in court or administrative proceedings in the District of Columbia to defer to the Mayor of the District of Columbia's interpretation of statutes and regulations, and for other purposes."
   },
+  "hr3767": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Health Professionals Scholarship Program Improvement Act of 2025"
+  },
   "hr38": {
    "names": [
     "concealed carry act",
@@ -3413,6 +3511,12 @@
     "defense bill"
    ],
    "title": "Streamlining Procurement for Effective Execution and Delivery and National Defense Authorization Act for Fiscal Year 2026"
+  },
+  "hr3854": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Modernizing All Veterans and Survivors"
   },
   "hr3863": {
    "names": [
@@ -3498,6 +3602,16 @@
    "suggested": [],
    "title": "Military Construction and Veterans Affairs, Agriculture, and Legislative Branch Appropriations Act, 2026"
   },
+  "hr3951": {
+   "names": [
+    "veterans benefits act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "veterans benefits act"
+   ],
+   "title": "Rural Veterans\u2019 Improved Access to Benefits Act of 2025"
+  },
   "hr3959": {
    "names": [],
    "stage": "committee",
@@ -3566,12 +3680,14 @@
   "hr4057": {
    "names": [
     "cbp canine bill",
-    "cbp canine home bill"
+    "cbp canine home bill",
+    "cbp canine home kenneling bill"
    ],
    "stage": "committee",
    "suggested": [
     "cbp canine bill",
-    "cbp canine home bill"
+    "cbp canine home bill",
+    "cbp canine home kenneling bill"
    ],
    "title": "CBP Canine Home Kenneling Pilot Act"
   },
@@ -3719,6 +3835,12 @@
     "digital coast reauthorization act"
    ],
    "title": "Digital Coast Reauthorization Act of 2025"
+  },
+  "hr4273": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Over-the-Counter Monograph Drug User Fee Amendments"
   },
   "hr428": {
    "names": [],
@@ -4303,6 +4425,12 @@
    "suggested": [],
    "title": "BIS IT Modernization Act"
   },
+  "hr4922": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "D. C. Criminal Reforms to Immediately Make Everyone Safe Act of 2025"
+  },
   "hr4930": {
    "names": [
     "intellectual property bill"
@@ -4419,6 +4547,12 @@
    ],
    "title": "PILLAR Act"
   },
+  "hr5100": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To extend the SBIR and STTR programs, and for other purposes."
+  },
   "hr5103": {
    "names": [],
    "stage": "first",
@@ -4460,6 +4594,12 @@
     "military readiness act"
    ],
    "title": "Public Lands Military Readiness Act of 2025"
+  },
+  "hr5140": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To lower the age at which a minor may be tried as an adult for certain criminal offenses in the District of Columbia to 14 years of age."
   },
   "hr5143": {
    "names": [
@@ -4619,11 +4759,47 @@
    "suggested": [],
    "title": "To repeal the Second Chance Amendment Act of 2022 and the Incarceration Reduction Amendment Act of 2016."
   },
+  "hr5244": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To provide for the authorities of the Secretary of State."
+  },
+  "hr5245": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To provide for the management authorities of the Department of State."
+  },
+  "hr5246": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To provide for the political affairs authorities of the Department of State, and for other purposes."
+  },
+  "hr5247": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To provide for the International Security Affairs authorities of the Department of State."
+  },
   "hr5248": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "PROFIT Act of 2026"
+  },
+  "hr5250": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To provide for the foreign assistance authority of the Department of State, and for other purposes."
+  },
+  "hr5251": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To provide for the public diplomacy authorities of the Department of State, and for other purposes."
   },
   "hr5254": {
    "names": [],
@@ -4693,6 +4869,28 @@
    ],
    "title": "Merchant Banking Modernization Act"
   },
+  "hr5299": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "DFC Modernization Act of 2025"
+  },
+  "hr5300": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Department of State Policy Provisions Act"
+  },
+  "hr5301": {
+   "names": [
+    "pipes act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "pipes act"
+   ],
+   "title": "PIPES Act of 2025"
+  },
   "hr5317": {
    "names": [
     "brokered deposit act"
@@ -4712,6 +4910,16 @@
     "russia sanctions act"
    ],
    "title": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026"
+  },
+  "hr5343": {
+   "names": [
+    "breakthrough devices act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "breakthrough devices act"
+   ],
+   "title": "Ensuring Patient Access to Critical Breakthrough Products Act"
   },
   "hr5344": {
    "names": [
@@ -10000,11 +10208,29 @@
    "suggested": [],
    "title": "Affirming the alliance between the United States and the Republic of Korea."
   },
+  "hres713": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Censuring Representative Ilhan Omar of Minnesota and removing her from the Committee on Education and Workforce and the Committee on the Budget."
+  },
   "hres719": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Honoring the life and legacy of Charles Charlie James Kirk."
+  },
+  "hres721": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
+  "hres722": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 5371) making continuing appropriations and extensions for fiscal year 2026, and for other purposes; providing for consideration of the resolution (H. Res. 719) honoring the life and legacy of Charles Charlie James Kirk; and for other purposes."
   },
   "hres747": {
    "names": [],
@@ -14825,6 +15051,16 @@
    ],
    "title": "Northern Border Security Enhancement and Review Act"
   },
+  "s854": {
+   "names": [
+    "life sciences research act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "life sciences research act"
+   ],
+   "title": "Risky Research Review Act"
+  },
   "s855": {
    "names": [],
    "stage": "first",
@@ -15165,6 +15401,36 @@
    "suggested": [],
    "title": "A resolution honoring the life of Kansas City, Kansas police officer Hunter Simoncic."
   },
+  "sres391": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution condemning the assassination of Charlie Kirk and honoring his life and legacy."
+  },
+  "sres392": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of November 16, 2025, as \"National Warrior Call Day\" and recognizing the importance of connecting members of the Armed Forces and veterans in the United States to support structures necessary to transition from the battlefield, especially peer-to-peer connection."
+  },
+  "sres393": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 25, 2025, as \"National Lobster Day\"."
+  },
+  "sres394": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2025 as \"National Literacy Month\"."
+  },
+  "sres395": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing and supporting the goals and ideals of National Forensic Science Week."
+  },
   "sres396": {
    "names": [],
    "stage": "first",
@@ -15176,6 +15442,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution congratulating the people of North Macedonia on the 34th anniversary of their independence and celebrating the 30th anniversary of diplomatic relations between North Macedonia and the United States."
+  },
+  "sres400": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for designation of the week of September 14 through 20, 2025, as \"National Adult Education and Family Literacy Week\"."
+  },
+  "sres403": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of October 14, 2025, as the \"National Day of Remembrance for Charlie Kirk\"."
   },
   "sres406": {
    "names": [],
@@ -15194,6 +15472,12 @@
    "stage": "first",
    "suggested": [],
    "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar."
+  },
+  "sres413": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution authorizing the use of funds from the Senators' Official Personnel and Office Expense Account for security enhancements and services provided to Senators."
   },
   "sres414": {
    "names": [],
