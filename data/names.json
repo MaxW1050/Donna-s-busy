@@ -176,6 +176,12 @@
    "suggested": [],
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"Central Yukon Record of Decision and Approved Resource Management Plan\"."
   },
+  "hjres117": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Relating to a national emergency by the President on July 30, 2025."
+  },
   "hjres130": {
    "names": [],
    "stage": "law",
@@ -1564,6 +1570,14 @@
    "suggested": [],
    "title": "Financial Reporting Threshold Modernization Act"
   },
+  "hr1809": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "great lakes fishery act"
+   ],
+   "title": "Great Lakes Fishery Research Reauthorization Act"
+  },
   "hr181": {
    "names": [
     "endangered species act"
@@ -1872,6 +1886,12 @@
    "stage": "second",
    "suggested": [],
    "title": "Count the Crimes to Cut Act"
+  },
+  "hr2170": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "To name the Department of Veterans Affairs community-based outpatient clinic in Toms River, New Jersey, the Leonard G. 'Bud' Lomell, VA Clinic, and for other purposes."
   },
   "hr2175": {
    "names": [],
@@ -2280,6 +2300,18 @@
    "suggested": [],
    "title": "Improving Care in Rural America Reauthorization Act of 2025"
   },
+  "hr2503": {
+   "names": [
+    "undersea cable act",
+    "undersea cable control act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "undersea cable act",
+    "undersea cable control act"
+   ],
+   "title": "Undersea Cable Control Act"
+  },
   "hr2504": {
    "names": [
     "nuclear energy act"
@@ -2351,6 +2383,17 @@
     "self insurance act"
    ],
    "title": "Self-Insurance Protection Act"
+  },
+  "hr2591": {
+   "names": [
+    "pilot mental health bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "aviation mental health act",
+    "pilot mental health bill"
+   ],
+   "title": "Mental Health in Aviation Act of 2025"
   },
   "hr2592": {
    "names": [],
@@ -2454,6 +2497,12 @@
    ],
    "title": "Remote Access Security Act"
   },
+  "hr2693": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "District of Columbia Electronic Transmittal of Legislation Act"
+  },
   "hr2701": {
    "names": [
     "religious heritage restoration act"
@@ -2551,6 +2600,16 @@
    "stage": "second",
    "suggested": [],
    "title": "PLAN for Broadband Act"
+  },
+  "hr2808": {
+   "names": [
+    "privacy protection act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "privacy protection act"
+   ],
+   "title": "Homebuyers Privacy Protection Act"
   },
   "hr281": {
    "names": [
@@ -2737,6 +2796,16 @@
    "stage": "first",
    "suggested": [],
    "title": "To amend the Research and Development, Competition, and Innovation Act to support nucleic acid screening, and for other purposes."
+  },
+  "hr3055": {
+   "names": [
+    "transport jobs act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "transport jobs act"
+   ],
+   "title": "TRANSPORT Jobs Act"
   },
   "hr3062": {
    "names": [
@@ -3058,6 +3127,32 @@
    ],
    "title": "Words Matter Act of 2025"
   },
+  "hr3423": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Facility for Runway Operations and Safe Transportation Act"
+  },
+  "hr3424": {
+   "names": [
+    "space act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "space act"
+   ],
+   "title": "SPACE Act of 2025"
+  },
+  "hr3425": {
+   "names": [
+    "post act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "post act"
+   ],
+   "title": "Personnel Oversight and Shift Tracking Act of 2025"
+  },
   "hr3426": {
    "names": [
     "courthouse bill"
@@ -3074,6 +3169,12 @@
    "suggested": [],
    "title": "Water Resources Technical Assistance Review Act"
   },
+  "hr3428": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Mid-Atlantic River Basin Commissions Review Act"
+  },
   "hr3429": {
    "names": [
     "trilateral cooperation act"
@@ -3083,6 +3184,16 @@
     "trilateral cooperation act"
    ],
    "title": "US-Japan-ROK Trilateral Cooperation Act"
+  },
+  "hr3446": {
+   "names": [
+    "fdic accountability act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "fdic accountability act"
+   ],
+   "title": "FDIC Board Accountability Act"
   },
   "hr3447": {
    "names": [],
@@ -3153,6 +3264,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Business Owners Protection Act of 2025"
+  },
+  "hr3486": {
+   "names": [
+    "illegal entry act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "illegal entry act"
+   ],
+   "title": "Stop Illegal Entry Act of 2025"
   },
   "hr3490": {
    "names": [
@@ -3266,6 +3387,12 @@
    "suggested": [],
    "title": "Veterans Readiness and Employment Program Integrity Act"
   },
+  "hr3592": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Protect LNG Act of 2025"
+  },
   "hr3616": {
    "names": [
     "reliability act"
@@ -3341,6 +3468,12 @@
     "pipeline review act"
    ],
    "title": "Improving Interagency Coordination for Pipeline Reviews Act"
+  },
+  "hr3673": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Small Business Investor Capital Access Act"
   },
   "hr3679": {
    "names": [],
@@ -3463,6 +3596,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Health Professionals Scholarship Program Improvement Act of 2025"
+  },
+  "hr3770": {
+   "names": [
+    "firearm act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "firearm act"
+   ],
+   "title": "FIREARM Act"
   },
   "hr38": {
    "names": [
@@ -4123,6 +4266,12 @@
    ],
    "title": "Advocating for Small Business Act"
   },
+  "hr4460": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "SAFE Guidance Act"
+  },
   "hr4463": {
    "names": [],
    "stage": "second",
@@ -4258,6 +4407,12 @@
     "grain standards act"
    ],
    "title": "United States Grain Standards Reauthorization Act of 2025"
+  },
+  "hr4553": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Energy and Water Development and Related Agencies Appropriations Act, 2026"
   },
   "hr4584": {
    "names": [],
@@ -4547,6 +4702,14 @@
    ],
    "title": "PILLAR Act"
   },
+  "hr5089": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "weather act"
+   ],
+   "title": "Weather Act Reauthorization Act of 2025"
+  },
   "hr5100": {
    "names": [],
    "stage": "first",
@@ -4629,6 +4792,12 @@
    "suggested": [],
    "title": "Clean and Managed Public Spaces Act"
   },
+  "hr5166": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Financial Services and General Government Appropriations Act, 2026"
+  },
   "hr5167": {
    "names": [],
    "stage": "committee",
@@ -4664,6 +4833,17 @@
     "dc attorney general bill"
    ],
    "title": "District of Columbia Attorney General Appointment Reform Act of 2025"
+  },
+  "hr5181": {
+   "names": [
+    "dc opportunity scholarship act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "dc opportunity scholarship act",
+    "soar act"
+   ],
+   "title": "SOAR Act Improvements Act"
   },
   "hr5182": {
    "names": [],
@@ -4718,6 +4898,12 @@
     "kari s law reporting act"
    ],
    "title": "Kari's Law Reporting Act"
+  },
+  "hr5204": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To make technical amendments to update statutory references to certain provisions classified to title 7, title 20, and title 43, United States Code, and to correct related technical errors."
   },
   "hr5210": {
    "names": [],
@@ -4891,6 +5077,12 @@
    ],
    "title": "PIPES Act of 2025"
   },
+  "hr5304": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Departments of Labor, Health and Human Services, and Education, and Related Agencies Appropriations Act, 2026"
+  },
   "hr5317": {
    "names": [
     "brokered deposit act"
@@ -4910,6 +5102,12 @@
     "russia sanctions act"
    ],
    "title": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026"
+  },
+  "hr5342": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Commerce, Justice, Science, and Related Agencies Appropriations Act, 2026"
   },
   "hr5343": {
    "names": [
@@ -7097,6 +7295,17 @@
    ],
    "title": "SAFE CATTLE Act"
   },
+  "hr747": {
+   "names": [
+    "chinese fentanyl act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "chinese fentanyl act",
+    "fentanyl bill"
+   ],
+   "title": "Stop Chinese Fentanyl Act of 2025"
+  },
   "hr7487": {
    "names": [],
    "stage": "committee",
@@ -8220,9 +8429,7 @@
    "title": "Financial Services and General Government Appropriations Act, 2027"
   },
   "hr8535": {
-   "names": [
-    "fentanyl act"
-   ],
+   "names": [],
    "stage": "first",
    "suggested": [
     "fentanyl act"
@@ -10208,6 +10415,12 @@
    "suggested": [],
    "title": "Affirming the alliance between the United States and the Republic of Korea."
   },
+  "hres682": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 3838) to authorize appropriations for fiscal year 2026 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, to prescribe military personnel strengths for such fiscal year, and for other purposes, and providing for consideration of the bill (H.R. 3486) to amend the Immigration and Nationality Act to increase penalties for individuals who illegally enter and reenter the United States after being removed, and for other purposes."
+  },
   "hres713": {
    "names": [],
    "stage": "introduced",
@@ -10446,6 +10659,16 @@
    ],
    "title": "A bill to require the Federal Energy Regulatory Commission to extend the time period during which licensees are required to commence construction of certain hydropower projects."
   },
+  "s1038": {
+   "names": [
+    "missing persons act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "missing persons act"
+   ],
+   "title": "TRACE Act"
+  },
   "s1041": {
    "names": [
     "biosimilar bill"
@@ -10518,6 +10741,16 @@
     "defense bill"
    ],
    "title": "National Defense Authorization Act for Fiscal Year 2026"
+  },
+  "s1081": {
+   "names": [
+    "nasa reporting act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "nasa reporting act"
+   ],
+   "title": "Comprehensive NASA Reporting Act of 2025"
   },
   "s1092": {
    "names": [
@@ -11702,6 +11935,16 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 201 West Oklahoma Avenue in Guthrie, Oklahoma, as the \"Oscar J. Upham Post Office\"."
   },
+  "s2292": {
+   "names": [
+    "otc user fee bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "otc user fee bill"
+   ],
+   "title": "Over-the-Counter Monograph Drug User Fee Amendments"
+  },
   "s2296": {
    "names": [],
    "stage": "first",
@@ -11709,6 +11952,12 @@
     "defense bill"
    ],
    "title": "National Defense Authorization Act for Fiscal Year 2026"
+  },
+  "s2301": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Improving Care in Rural America Reauthorization Act of 2025"
   },
   "s2309": {
    "names": [
@@ -12615,6 +12864,12 @@
    ],
    "title": "PAID OFF Act of 2025"
   },
+  "s306": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Fire Ready Nation Act of 2025"
+  },
   "s3062": {
    "names": [],
    "stage": "committee",
@@ -13121,9 +13376,7 @@
    "title": "National Quantum Initiative Reauthorization Act of 2026"
   },
   "s3618": {
-   "names": [
-    "fentanyl act"
-   ],
+   "names": [],
    "stage": "first",
    "suggested": [
     "fentanyl act"
@@ -14639,6 +14892,16 @@
    "suggested": [],
    "title": "A bill to designate the General George C. Marshall House, in the Commonwealth of Virginia, as an affiliated area of the National Park System, and for other purposes."
   },
+  "s606": {
+   "names": [
+    "chincoteague wells act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "chincoteague wells act"
+   ],
+   "title": "Contaminated Wells Relocation Act"
+  },
   "s607": {
    "names": [
     "veteran care act"
@@ -14885,6 +15148,16 @@
     "tribal trust land homeownership act"
    ],
    "title": "Tribal Trust Land Homeownership Act of 2025"
+  },
+  "s725": {
+   "names": [
+    "first response act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "first response act"
+   ],
+   "title": "Enhancing First Response Act"
   },
   "s727": {
    "names": [
@@ -15176,6 +15449,16 @@
    ],
    "title": "Tyler\u2019s Law"
   },
+  "s93": {
+   "names": [
+    "harmful algal bloom act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "harmful algal bloom act"
+   ],
+   "title": "Harmful Algal Bloom and Hypoxia Research and Control Amendments Act of 2025"
+  },
   "s933": {
    "names": [],
    "stage": "committee",
@@ -15395,11 +15678,41 @@
    "suggested": [],
    "title": "A resolution recognizing the 250th anniversary of the postal service of the United States."
   },
+  "sres371": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the victims and survivors of the mass shooting at the Annunciation Catholic Church and School in Minneapolis, Minnesota."
+  },
   "sres372": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the life of Kansas City, Kansas police officer Hunter Simoncic."
+  },
+  "sres377": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar."
+  },
+  "sres383": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the 80th anniversary of the conclusion of World War II with the surrender of Imperial Japan and honoring veterans of both the Pacific and European theaters."
+  },
+  "sres387": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of the week of September 11 through September 17, 2025, as \"Patriot Week\"."
+  },
+  "sres388": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing September 16, 2025, as \"National Voter Registration Day\"."
   },
   "sres391": {
    "names": [],
