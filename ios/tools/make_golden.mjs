@@ -163,6 +163,11 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
     for (const card of document.querySelectorAll("#list li.card")) byId.set(card.id, read(card));
   }
   document.querySelector("#tally .total button").click();
+  /* no count holds a bill that has not passed a chamber, so read those from Recently moved */
+  const sortBy = document.getElementById("sort");
+  sortBy.value = "updated"; sortBy.dispatchEvent(new Event("change"));
+  for (const card of document.querySelectorAll("#list li.card")) if (!byId.has(card.id)) byId.set(card.id, read(card));
+  sortBy.value = "buzz"; sortBy.dispatchEvent(new Event("change"));
   /* by headlines, then progress, so the file does not reshuffle with the order the counts were read in */
   const heard = window.BUZZ?.counts || {};
   const bills = window.TRACKER.bills.filter((b) => byId.has(b.id)).map((b) => byId.get(b.id))
@@ -180,8 +185,8 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
     searches.push({ ...s, ids: ids() });
   }
 
-  const TALLY_KEYS = { "voted down": "rejected", "expired": "expired", "vetoed by the President": "vetoed", "became law": "law", "cleared for the President": "cleared",
-    "passed both chambers": "second", "passed one chamber": "first", "reported by committee": "committee", "introduced": "introduced" };
+  const TALLY_KEYS = { "voted down": "rejected", "expired": "expired", "vetoed by the President": "vetoed", "became law": "law", "sent or cleared to the President": "cleared",
+    "passed both chambers": "second", "passed at least one chamber": "first" };
   const tally = document.getElementById("tally");
   return {
     now: NOW,

@@ -818,12 +818,13 @@ def congress_counts(lists, bills):
     on_page = {b["id"]: b for b in bills}
     out = []
     for listed in lists:
-        count = {"congress": listed["congress"], **dict.fromkeys(STATUSES, 0), "agreed": 0}
+        count = {"congress": listed["congress"], **dict.fromkeys(STATUSES, 0), "agreed": 0, "rejectedAfterPassing": 0}
         for row in list_rows(listed):
             bill = on_page.get(entry_id(row))
             status = card_status(bill) if bill else row_status(row)
             count[status] += 1
             count["agreed"] += status == "first" and row["type"] in SIMPLE  # also in "first"
+            count["rejectedAfterPassing"] += status == "rejected" and bill["stage"] == "first"  # also in "rejected"
         out.append(count)
     return out
 

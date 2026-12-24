@@ -40,11 +40,17 @@ class CongressCountsTests(unittest.TestCase):
             self.counted(6, "The Chair directed the Clerk to notify the Senate.", "second", "veto"),
             self.counted(7, "Presented to President.", "second", "pocket"),
             self.counted(8, "Referred.", "introduced"))
-        self.assertEqual(ub.congress_counts([listed], []), [{"congress": 119, "law": 3, "desk": 1, "vetoed": 3, "second": 0, "first": 0, "committee": 0, "introduced": 1, "rejected": 0, "agreed": 0}])
+        self.assertEqual(ub.congress_counts([listed], []), [{"congress": 119, "law": 3, "desk": 1, "vetoed": 3, "second": 0, "first": 0, "committee": 0, "introduced": 1, "rejected": 0, "agreed": 0, "rejectedAfterPassing": 0}])
 
     def test_a_bill_on_the_page_counts_as_the_page_has_it(self):
         listed = self.listed(self.counted(8, "Referred.", "introduced"))
         self.assertEqual(ub.congress_counts([listed], [{"id": "hr8", "stage": "law", "presented": True}])[0]["law"], 1)
+
+    def test_a_bill_voted_down_after_passing_a_chamber_is_noted(self):
+        listed = self.listed(self.counted(1, "Held at the desk.", "first"), self.counted(2, "Referred.", "introduced"))
+        page = [{"id": "hr1", "stage": "first", "rejected": True}, {"id": "hr2", "stage": "introduced", "rejected": True}]
+        count = ub.congress_counts([listed], page)[0]
+        self.assertEqual((count["rejected"], count["rejectedAfterPassing"]), (2, 1))
 
     def test_bills_still_moving_are_counted_by_the_station_reached(self):
         listed = self.listed(

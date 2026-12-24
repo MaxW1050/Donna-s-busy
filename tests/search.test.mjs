@@ -140,8 +140,7 @@ await test("recently moved draws the 25 newest", async () => {
 await test("the counts cover the whole Congress, not just the bills on the page", async () => {
   const page = await open({ bills: LOTS });
   assert.equal(await page.textContent('#tally [data-show="law"] b'), "60");
-  assert.equal(await page.textContent('#tally [data-show="introduced"] b'), "18,000");
-  assert.equal(await page.textContent("#tally .total b"), "18,063");
+  assert.equal(await page.textContent("#tally .total"), "18,063 bills introduced. Search to find any of them.");
 });
 
 await test("a count lists 25 with nothing downloaded, and Show more brings in the rest", async () => {
@@ -156,17 +155,28 @@ await test("a count lists 25 with nothing downloaded, and Show more brings in th
   await page.click("#list button.more");
   assert.deepEqual(await drawnIds(page), lawIds(60));
   assert.equal(await page.$("#list button.more"), null);
-  await page.click('#tally [data-show="committee"]');
+  await page.click('#tally [data-show="first"]');
   await page.click('#tally [data-show="law"]');
   assert.equal((await drawnIds(page)).length, 25);  // starts over
+});
+
+await test("each count includes every bill that got at least that far", async () => {
+  const counts = [{ congress: 119, law: 60, desk: 7, vetoed: 1, second: 2, first: 10, agreed: 4, committee: 3, introduced: 100, rejected: 5, rejectedAfterPassing: 2 }];
+  const page = await open({ bills: { ...LOTS, counts } });
+  assert.deepEqual(await page.$$eval("#tally .parts button", (b) => b.map((x) => x.textContent.trim())), [
+    "82 passed at least one chamber", "70 passed both chambers", "68 sent or cleared to the President",
+    "60 became law", "1 vetoed by the President", "5 voted down"]);
+  assert.equal(await page.textContent("#tally .total b"), "188");
+  const color = (key) => page.$eval(`#tally [data-show="${key}"] b`, (b) => getComputedStyle(b).color);
+  assert.equal(await color("vetoed"), await color("rejected"));  // both red
 });
 
 await test("once the Congress has ended, desk bills and agreed resolutions are not counted as expired", async () => {
   const counts = [{ congress: 119, law: 60, desk: 7, vetoed: 0, second: 2, first: 10, agreed: 4, committee: 3, introduced: 100, rejected: 0 }];
   const page = await open({ bills: { ...LOTS, counts }, now: "2027-02-10T20:00:00Z" });
   const count = (key) => page.textContent(`#tally [data-show="${key}"] b`);
-  assert.equal(await count("cleared"), "7");
-  assert.equal(await count("first"), "4");
+  assert.equal(await count("cleared"), "67");
+  assert.equal(await count("first"), "79");  // what expired had still passed
   assert.equal(await count("expired"), "111");  // 2 + 6 + 3 + 100
 });
 
@@ -373,9 +383,13 @@ await test("with no list, the page still searches its own bills and says what is
   assert.doesNotMatch(await page.innerText("#list"), /could not load/i);
 });
 
-const statusOf = (b) => b.rejected ? "rejected" : b.vetoed ? "vetoed" : b.cleared ? "cleared" : b.stage;
+/* The counts a bill is in: every point it got to, and how it ended */
+const countsOf = (b) => {
+  const reach = b.stage === "law" || b.cleared || b.vetoed ? 3 : b.stage === "second" ? 2 : b.stage === "first" ? 1 : 0;
+  return [...["first", "second", "cleared"].slice(0, reach), ...(b.stage === "law" ? ["law"] : b.vetoed ? ["vetoed"] : b.rejected ? ["rejected"] : [])];
+};
 const shownIds = (page) => page.$$eval("#list li.card", (c) => c.map((x) => x.id).sort());
-const idsWith = (status) => BILLS.bills.filter((b) => statusOf(b) === status).map((b) => b.id).sort();
+const idsWith = (status) => BILLS.bills.filter((b) => countsOf(b).includes(status)).map((b) => b.id).sort();
 const pressed = (page) => page.$$eval('#tally [aria-pressed="true"]', (b) => b.map((x) => x.dataset.show));
 
 await test("tapping a count shows only those bills, and tapping it again shows them all", async () => {

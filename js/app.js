@@ -568,31 +568,39 @@
     return 1;
   }
 
-  /* The counts above the list: each bill is counted once, and tapping a count shows just those bills */
-  const statusOf = (b) => b.rejected ? "rejected" : b.vetoed ? "vetoed" : expired(b) ? "expired" : b.cleared ? "cleared" : b.stage;
-  const LABELS = { law: "became law", cleared: "cleared for the President", vetoed: "vetoed by the President", rejected: "voted down", expired: "expired",
-    second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };  // in the order shown
+  /* The counts above the list are running totals: a bill is in every one it got to ("passed both chambers" includes
+     the laws), and in one for how it ended, if it has. Tapping a count shows just those bills. */
+  const RUNGS = ["first", "second", "cleared"];
+  const reach = (b) => b.stage === "law" || b.cleared || b.vetoed ? 3 : b.stage === "second" ? 2 : b.stage === "first" ? 1 : 0;
+  const endOf = (b) => b.stage === "law" ? "law" : b.vetoed ? "vetoed" : b.rejected ? "rejected" : expired(b) ? "expired" : "";
+  const countsOf = (b) => RUNGS.slice(0, reach(b)).concat(endOf(b) || []);
+  const LABELS = { first: "passed at least one chamber", second: "passed both chambers", cleared: "sent or cleared to the President",
+    law: "became law", vetoed: "vetoed by the President", rejected: "voted down", expired: "expired" };  // in the order shown
   let show = "";  // the status picked, "" for the whole page
   const PAGE_SIZE = 25;  // bills a status or "Recently moved" draws; the data job preloads as many (HOME_COUNT)
   let limit = PAGE_SIZE;  // how many of a status are drawn: "Show more" adds to it
   const figure = (n) => n.toLocaleString("en-US");
-  /* {status: bills} for the whole Congress, as scripts/update_bills.py counted them, or null from older data */
+  /* {total, counts} for the whole Congress, from what scripts/update_bills.py counted (each bill once, by where it is
+     now), or null from older data */
   function wholeCounts() {
     const sets = TRACKER.counts || [];
     if (!sets.length || !sets.every((set) => "introduced" in set)) return null;
     const counts = {};
+    let total = 0;
+    const add = (key, n) => { if (n) counts[key] = (counts[key] || 0) + n; };
     for (const set of sets) {
-      const over = ended(set);
-      for (const key of ["law", "desk", "vetoed", "rejected", "second", "first", "committee", "introduced"]) {
-        /* Once its Congress has ended, what had not finished has expired. A bill cleared for the President can still
-           be signed, and a simple resolution its chamber agreed to is done, so neither has. */
-        const as = key === "desk" ? "cleared" : key, agreed = key === "first" ? set.agreed || 0 : 0;
-        const gone = over && ["second", "first", "committee", "introduced"].includes(key) ? (set[key] || 0) - agreed : 0;
-        if (gone) counts.expired = (counts.expired || 0) + gone;
-        if (set[key] - gone) counts[as] = (counts[as] || 0) + set[key] - gone;
-      }
+      const n = (key) => set[key] || 0;
+      const cleared = n("law") + n("desk") + n("vetoed"), second = cleared + n("second");
+      add("first", second + n("first") + n("rejectedAfterPassing"));
+      add("second", second);
+      add("cleared", cleared);
+      for (const key of ["law", "vetoed", "rejected"]) add(key, n(key));
+      /* Once its Congress has ended, what had not finished has expired. A bill cleared for the President can still
+         be signed, and a simple resolution its chamber agreed to is done, so neither has. */
+      if (ended(set)) add("expired", n("second") + n("first") - n("agreed") + n("committee") + n("introduced"));
+      total += cleared + n("second") + n("first") + n("committee") + n("introduced") + n("rejected");
     }
-    return counts;
+    return { total, counts };
   }
 
   /* Keep search, filter and sort in the URL so a filtered view can be shared */
@@ -635,9 +643,9 @@
     $("sort").disabled = !!q;  // a search is ordered by how well bills match
     if (show) {
       /* the newest of the status: from the preloaded bills, and from every bill once the list is here */
-      const found = (listState === "ready" ? pool : newestFirst(BILLS)).filter((b) => inChamber(b) && statusOf(b) === show);
+      const found = (listState === "ready" ? pool : newestFirst(BILLS)).filter((b) => inChamber(b) && countsOf(b).includes(show));
       rows = found.slice(0, limit);
-      const all = listState === "ready" ? found.length : (wholeCounts() || {})[show] || found.length;
+      const all = listState === "ready" ? found.length : (wholeCounts()?.counts || {})[show] || found.length;
       more = listState === "ready" ? found.length > rows.length : all > rows.length;
       matches = rows.length + (rows.length === 1 ? " bill shown" : " bills shown");
       if (more && limit > PAGE_SIZE && listState !== "ready") {
@@ -675,14 +683,14 @@
   }
 
   function tally() {
-    const whole = wholeCounts(), counts = whole || {};
-    if (!whole) BILLS.forEach((b) => { const k = statusOf(b); counts[k] = (counts[k] || 0) + 1; });
-    const total = whole ? Object.values(whole).reduce((a, n) => a + n, 0) : BILLS.length;
+    const whole = wholeCounts(), counts = whole ? whole.counts : {};
+    if (!whole) BILLS.forEach((b) => countsOf(b).forEach((k) => { counts[k] = (counts[k] || 0) + 1; }));
+    const total = whole ? whole.total : BILLS.length;
     if (show && !counts[show]) { show = ""; writeParams(); }  // newer data moved the last one on
     const parts = Object.keys(LABELS).filter((k) => counts[k]).map((k) =>
-      '<button type="button" data-show="' + k + '" class="' + (k === "law" ? "law" : k === "rejected" ? "bad" : "") + '"><b>' + figure(counts[k]) + "</b> " + LABELS[k] + "</button>");
+      '<button type="button" data-show="' + k + '" class="' + (k === "law" ? "law" : k === "rejected" || k === "vetoed" ? "bad" : "") + '"><b>' + figure(counts[k]) + "</b> " + LABELS[k] + "</button>");
     const held = $("tally").contains(document.activeElement) && document.activeElement.dataset.show;
-    $("tally").innerHTML = '<span class="total"><button type="button" data-show=""><b>' + figure(total) + "</b> bills" + (whole ? "</button>. Search to find any of them.</span>" : " loaded</button>. Search to load more.</span>") + '<span class="parts">' + parts.join("") + "</span>";
+    $("tally").innerHTML = '<span class="total"><button type="button" data-show=""><b>' + figure(total) + "</b> bills" + (whole ? " introduced</button>. Search to find any of them.</span>" : " loaded</button>. Search to load more.</span>") + '<span class="parts">' + parts.join("") + "</span>";
     markShown();
     if (typeof held === "string") { const b = $("tally").querySelector('[data-show="' + held + '"]'); if (b) b.focus(); }
   }

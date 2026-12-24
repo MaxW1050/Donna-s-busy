@@ -1,7 +1,7 @@
 import DonnaCore
 import SwiftUI
 
-/// "14 bills loaded" and how many bills are at each stage.
+/// "14 bills loaded" and how many bills got to each stage.
 struct TallyView: View {
     let tally: Tally
 
@@ -35,7 +35,7 @@ struct TallyView: View {
     private func color(for key: String) -> Color {
         switch key {
         case "law": Theme.ok
-        case "rejected": Theme.bad
+        case "vetoed", "rejected": Theme.bad
         default: Theme.accent
         }
     }
