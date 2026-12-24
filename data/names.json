@@ -1037,6 +1037,16 @@
    ],
    "title": "Eastern Band of Cherokee Historic Lands Reacquisition Act"
   },
+  "hr2267": {
+   "names": [
+    "background check bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "background check bill"
+   ],
+   "title": "NICS Data Reporting Act of 2026"
+  },
   "hr227": {
    "names": [
     "clergy act"
@@ -1333,6 +1343,16 @@
    "suggested": [],
    "title": "To amend title II of the Public Health Service Act to include as an additional right or privilege of commissioned officers of the Public Health Service (and their beneficiaries) certain leave provided under title 10, United States Code to commissioned officers of the Army (or their beneficiaries)."
   },
+  "hr2853": {
+   "names": [
+    "organized retail crime act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "organized retail crime act"
+   ],
+   "title": "Combating Organized Retail Crime Act of 2025"
+  },
   "hr2860": {
    "names": [
     "northwest straits act",
@@ -1403,6 +1423,7 @@
    "suggested": [
     "civil rights act",
     "civil rights cold act",
+    "civil rights cold case act",
     "cold case act"
    ],
    "title": "Civil Rights Cold Case Records Collection Reauthorization Act"
@@ -1639,6 +1660,16 @@
    ],
    "title": "Stop Foreign Funds in Elections Act"
   },
+  "hr3563": {
+   "names": [
+    "taiwan plus act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "taiwan plus act"
+   ],
+   "title": "Taiwan PLUS Act"
+  },
   "hr3620": {
    "names": [],
    "stage": "law",
@@ -1654,6 +1685,12 @@
     "hydropower licensing act"
    ],
    "title": "Hydropower Licensing Transparency Act"
+  },
+  "hr3709": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Advancing the Mentor-Prot\u00e9g\u00e9 Program for Small Financial Institutions Act"
   },
   "hr3726": {
    "names": [
@@ -1686,6 +1723,12 @@
     "ohia death bill"
    ],
    "title": "Continued Rapid Ohia Death Response Act of 2025"
+  },
+  "hr3766": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To prohibit the District of Columbia from requiring tribunals in court or administrative proceedings in the District of Columbia to defer to the Mayor of the District of Columbia's interpretation of statutes and regulations, and for other purposes."
   },
   "hr3831": {
    "names": [
@@ -1754,13 +1797,15 @@
   "hr398": {
    "names": [
     "geothermal cost bill",
-    "geothermal cost recovery bill"
+    "geothermal cost recovery bill",
+    "geothermal cost recovery authority bill"
    ],
    "stage": "committee",
    "suggested": [
     "geothermal bill",
     "geothermal cost bill",
-    "geothermal cost recovery bill"
+    "geothermal cost recovery bill",
+    "geothermal cost recovery authority bill"
    ],
    "title": "Geothermal Cost-Recovery Authority Act of 2025"
   },
@@ -1860,6 +1905,12 @@
    ],
    "title": "Enhancing Detection of Human Trafficking Act"
   },
+  "hr4332": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "YALI Act of 2025"
+  },
   "hr4348": {
    "names": [],
    "stage": "first",
@@ -1889,6 +1940,16 @@
     "epstein files act"
    ],
    "title": "Epstein Files Transparency Act"
+  },
+  "hr4437": {
+   "names": [
+    "smart act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "smart act"
+   ],
+   "title": "SMART Act of 2025"
   },
   "hr4449": {
    "names": [
@@ -1927,6 +1988,16 @@
     "vicksburg park bill"
    ],
    "title": "Vicksburg National Military Park Boundary Modification Act"
+  },
+  "hr4478": {
+   "names": [
+    "trust act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "trust act"
+   ],
+   "title": "TRUST Act of 2025"
   },
   "hr4490": {
    "names": [],
@@ -2391,12 +2462,14 @@
   },
   "hr5617": {
    "names": [
-    "geothermal gold bill"
+    "geothermal gold bill",
+    "geothermal gold book bill"
    ],
    "stage": "committee",
    "suggested": [
     "geothermal bill",
-    "geothermal gold bill"
+    "geothermal gold bill",
+    "geothermal gold book bill"
    ],
    "title": "Geothermal Gold Book Development Act"
   },
@@ -2865,12 +2938,14 @@
   "hr6506": {
    "names": [
     "taxpayer bill",
-    "taxpayer due bill"
+    "taxpayer due bill",
+    "taxpayer due process bill"
    ],
    "stage": "first",
    "suggested": [
     "taxpayer bill",
-    "taxpayer due bill"
+    "taxpayer due bill",
+    "taxpayer due process bill"
    ],
    "title": "Taxpayer Due Process Enhancement Act"
   },
@@ -3066,6 +3141,16 @@
    "suggested": [],
    "title": "Developing Overseas Mineral Investments and New Allied Networks for Critical Energies Act"
   },
+  "hr7082": {
+   "names": [
+    "charter school act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "charter school act"
+   ],
+   "title": "FLEX Act"
+  },
   "hr7083": {
    "names": [
     "cruise act"
@@ -3223,6 +3308,12 @@
    ],
    "title": "Energy Threat Analysis Center Act of 2026"
   },
+  "hr7343": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Foster Youth Workforce Opportunity Act"
+  },
   "hr7362": {
    "names": [],
    "stage": "committee",
@@ -3373,6 +3464,16 @@
    ],
    "title": "Recycled Materials Attribution Act of 2026"
   },
+  "hr7529": {
+   "names": [
+    "foster youth act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "foster youth act"
+   ],
+   "title": "Fresh Starts for Foster Youth Act"
+  },
   "hr7553": {
    "names": [],
    "stage": "committee",
@@ -3430,6 +3531,16 @@
     "chloe cole act"
    ],
    "title": "Chloe Cole Act of 2026"
+  },
+  "hr7655": {
+   "names": [
+    "foster youth act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "foster youth act"
+   ],
+   "title": "Support for Expectant and Parenting Foster Youth Act"
   },
   "hr7661": {
    "names": [],
@@ -3673,11 +3784,27 @@
    ],
    "title": "HERO Act"
   },
+  "hr7995": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "CONNECT Act"
+  },
   "hr8005": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Stop Pills That Kill Act"
+  },
+  "hr8019": {
+   "names": [
+    "greece defense act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "greece defense act"
+   ],
+   "title": "U.S.-Greece Defense Cooperation Advancement Act"
   },
   "hr8052": {
    "names": [
@@ -4033,6 +4160,12 @@
    ],
    "title": "Veterans\u2019 Compensation Cost-of-Living Adjustment Act of 2026"
   },
+  "hr8562": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To designate a building of the Chancery of the United States in Pristina, Kosovo, as the \"Eliot L. Engel Building\"."
+  },
   "hr8595": {
    "names": [],
    "stage": "first",
@@ -4063,6 +4196,12 @@
    ],
    "title": "Agriculture, Rural Development, Food and Drug Administration, and Related Agency Appropriations Act, 2027"
   },
+  "hr8649": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Expanding the Defense Industrial Base Sales Act"
+  },
   "hr8658": {
    "names": [
     "indian health parity act"
@@ -4079,6 +4218,12 @@
    "suggested": [],
    "title": "VEST Act"
   },
+  "hr8661": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Foreign Military Financing Loan Authorization Act of 2026"
+  },
   "hr8665": {
    "names": [
     "allied defense act",
@@ -4090,6 +4235,12 @@
     "allied defense sales act"
    ],
    "title": "Allied Defense Sales Act"
+  },
+  "hr8668": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "State Department Recurring Reports Repeal and Sunset Act of 2026"
   },
   "hr8669": {
    "names": [],
@@ -5419,6 +5570,12 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 5408) to accelerate workplace time-to-contract under the National Labor Relations Act."
   },
+  "hres1179": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Condemning attacks on civilians in Sudan and calling for an end to external support to the warring parties and for efforts to promote a negotiated settlement of the war."
+  },
   "hres1247": {
    "names": [
     "concurrent receipt act"
@@ -5428,6 +5585,36 @@
     "concurrent receipt act"
    ],
    "title": "Providing for consideration of the bill (H.R. 2102) to amend title 10, United States Code, to provide for concurrent receipt of veterans' disability compensation and retired pay for disability retirees with combat-related disabilities, and for other purposes."
+  },
+  "hres1251": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Calling on elected officials and civil society leaders to counter antisemitism and educate the public on the contributions of the Jewish-American community."
+  },
+  "hres1252": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Resolution memorializing law enforcement officers killed in the line of duty."
+  },
+  "hres1259": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing the sense of the House of Representatives that the President should prioritize securing the release of Pastor Jin Mingri, Pastor Gao Quanfu and his wife Pang Yu, Dr. Gulshan Abbas, and Jimmy Lai detained by the People\u2019s Republic of China during future engagements with Chinese President Xi Jinping."
+  },
+  "hres1274": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing that section 11 of House Resolution 1224 shall have no force or effect."
+  },
+  "hres1275": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 5625) to direct the Attorney General to make publicly available a list of each State and unit of local government that permits cashless bail, and for other purposes; providing for consideration of the bill (H.R. 6260) to amend title 18, United States Code, to prohibit fraud in connection with posting bail; providing for consideration of the bill (H.R. 8365) to provide for conditions on the appointment of monitors by courts, and for other purposes; providing for consideration of the concurrent resolution (H. Con. Res. 96) expressing support for law enforcement officers; and providing for consideration of the bill (H.R. 8469) making appropriations for military construction, the Department of Veterans Affairs, and related agencies for the fiscal year ending September 30, 2027, and for other purposes."
   },
   "hres1299": {
    "names": [],
@@ -5671,6 +5858,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 2913) to authorize support for Ukraine, and for other purposes."
+  },
+  "hres64": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Affirming the alliance between the United States and the Republic of Korea."
   },
   "s1003": {
    "names": [
@@ -7020,6 +7213,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Monterey Bay National Heritage Area Study Act"
+  },
+  "s3199": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "988 Lifeline Location Improvement Act of 2026"
   },
   "s32": {
    "names": [],
@@ -8979,6 +9178,12 @@
    "suggested": [],
    "title": "A resolution supporting the designation of October 30 as the \"International Day of Political Prisoners\"."
   },
+  "sres526": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution withholding the pay of Senators if a Government shutdown occurs."
+  },
   "sres608": {
    "names": [],
    "stage": "first",
@@ -8997,11 +9202,89 @@
    "suggested": [],
    "title": "A resolution recognizing and honoring National Mushroom Day and the contributions of Chester and Berks Counties to the national mushroom industry and to healthy diets."
   },
+  "sres680": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the 10th anniversary of the Columbine Day of Service and honoring the memories of the victims, survivors, and their families."
+  },
+  "sres706": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of April 2026 as \"National Child Abuse Prevention Month\", and the goals and ideals of National Child Abuse Prevention Month."
+  },
+  "sres711": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of May 2026 as \"National Beef Month\" to recognize the important role cattle play in the United States, and to consumers."
+  },
+  "sres725": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the University of Oklahoma women's gymnastics team for winning the 2026 National Collegiate Athletic Association Championship, the eighth national title in program history."
+  },
+  "sres726": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of May 5, 2026, as \"National \nDay of Awareness for Missing and Murdered Indigenous Women and Girls\"."
+  },
   "sres727": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution supporting the designation of May 29, 2026, as \"Mental Health Awareness in Agriculture Day\" to raise awareness around mental health in the agricultural industry and workforce and to continue to reduce stigma associated with mental illness."
+  },
+  "sres728": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing the sense of the Senate that the President should prioritize securing the release of Pastor Jin Mingri, Pastor Gao Quanfu and his wife Pang Yu, Jimmy Lai, Dr. Gulshan Abbas, and Ekpar Asat detained by the People's Republic of China during future engagements with Chinese President Xi Jingping."
+  },
+  "sres729": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing and honoring Meriwether Lewis and William Clark, and the Corps of Discovery, for their expedition to explore the Louisiana Purchase."
+  },
+  "sres730": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the University of Hawaii men's volleyball team for winning the 2026 National Collegiate Athletic Association Men's Volleyball Championship."
+  },
+  "sres733": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing the sense of the Senate that public servants should be commended for their dedication and continued service to the United States during Public Service Recognition Week and throughout the year."
+  },
+  "sres734": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating May 16, 2026, as \"Kids to Parks Day\"."
+  },
+  "sres735": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of May 10 through May 16, 2026, as \"National Police Week\"."
+  },
+  "sres736": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the goals and ideals of National Hospital Week, to be observed from May 10 through May 16, 2026."
+  },
+  "sres737": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing National Foster Care Month as an opportunity to raise awareness about the challenges of children in the foster care system and to encourage Congress to implement policies to improve the lives of children in the foster care system."
   },
   "sres738": {
    "names": [],
