@@ -923,6 +923,16 @@
    "suggested": [],
    "title": "Southcentral Foundation Land Transfer Act of 2025"
   },
+  "hr3657": {
+   "names": [
+    "hydropower licensing act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "hydropower licensing act"
+   ],
+   "title": "Hydropower Licensing Transparency Act"
+  },
   "hr375": {
    "names": [
     "ohia death bill"
@@ -1574,6 +1584,12 @@
    "stage": "second",
    "suggested": [],
    "title": "Making National Parks Safer Act"
+  },
+  "hr7250": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "To reauthorize the Fort Peck Reservation Rural Water System Act of 2000."
   },
   "hr7254": {
    "names": [],
@@ -2650,6 +2666,12 @@
    ],
    "title": "Floodplain Enhancement and Recovery Act"
   },
+  "s1568": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "LIT Act of 2025"
+  },
   "s1574": {
    "names": [
     "tribal evidence act"
@@ -2956,6 +2978,28 @@
     "tsa bill"
    ],
    "title": "SAFEGUARDS Act of 2026"
+  },
+  "s239": {
+   "names": [
+    "crow act",
+    "crow revenue act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "crow act",
+    "crow revenue act"
+   ],
+   "title": "Crow Revenue Act"
+  },
+  "s2398": {
+   "names": [
+    "tick act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "tick act"
+   ],
+   "title": "Kay Hagan Tick Reauthorization Act"
   },
   "s24": {
    "names": [],
@@ -3671,6 +3715,12 @@
    ],
    "title": "Geo POWER Act"
   },
+  "s4166": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "SECURE Grid Act"
+  },
   "s4167": {
    "names": [
     "hbcu research act",
@@ -3698,6 +3748,12 @@
     "endless mountains act"
    ],
    "title": "Endless Mountains National Heritage Area Act"
+  },
+  "s4252": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "WIPP Economic Assistance Assurance Act of 2026"
   },
   "s4256": {
    "names": [],
@@ -3740,6 +3796,16 @@
     "terrorism insurance bill"
    ],
    "title": "Terrorism Risk Insurance Program Reauthorization Act of 2026"
+  },
+  "s4406": {
+   "names": [
+    "geothermal act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "geothermal act"
+   ],
+   "title": "Next-Generation Geothermal Research and Development Act"
   },
   "s4407": {
    "names": [
@@ -4138,6 +4204,22 @@
    "suggested": [],
    "title": "Pennington County Land Conveyance Act"
   },
+  "s5360": {
+   "names": [
+    "rural cybersecurity act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "rural cybersecurity act"
+   ],
+   "title": "Rural and Municipal Utility Cybersecurity Act"
+  },
+  "s5374": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to facilitate the conveyance of certain land in Bonners Ferry, Idaho, platted under section 2387 of the Revised Statutes, and for other purposes."
+  },
   "s5416": {
    "names": [],
    "stage": "first",
@@ -4155,6 +4237,12 @@
    "stage": "first",
    "suggested": [],
    "title": "National American History and Founders Month Act"
+  },
+  "s550": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "A bill to provide for the equitable settlement of certain Indian land disputes regarding land in Illinois, and for other purposes."
   },
   "s5508": {
    "names": [
@@ -4256,6 +4344,12 @@
    ],
    "title": "James T. Woods Act"
   },
+  "s603": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "A bill to designate the General George C. Marshall House, in the Commonwealth of Virginia, as an affiliated area of the National Park System, and for other purposes."
+  },
   "s6084": {
    "names": [],
    "stage": "first",
@@ -4327,6 +4421,16 @@
     "baby changing act"
    ],
    "title": "Baby Changing on Board Act"
+  },
+  "s759": {
+   "names": [
+    "ocean act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "ocean act"
+   ],
+   "title": "Modernizing Access to Our Public Oceans Act"
   },
   "s766": {
    "names": [],
@@ -4478,6 +4582,12 @@
    "suggested": [],
    "title": "A resolution supporting the designation of October 30 as the \"International Day of Political Prisoners\"."
   },
+  "sres662": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life and service of United States Marine Corps veteran Nicholas Douglas Quets, expressing condolences to his family, and condemning cartel violence."
+  },
   "sres763": {
    "names": [],
    "stage": "first",
@@ -4496,11 +4606,167 @@
    "suggested": [],
    "title": "A resolution honoring the life and legacy of the late Constance Benjamin Clery."
   },
+  "sres866": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the designation of October 2026 as \"Substance Use & Misuse Prevention Month\" to raise awareness of substance use and misuse in the United States."
+  },
   "sres908": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution supporting the designation of the week of September 21 through September 25, 2026, as \"National Hazing Awareness Week\"."
+  },
+  "sres913": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution relating to the death of the Honorable Nancy Kassebaum, former United States Senator for the State of Kansas."
+  },
+  "sres914": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2026 as \"National Cholesterol Education Month\" and September 30, 2026, as \"LDL-C Awareness Day\"."
+  },
+  "sres915": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the nationwide impact of Prison Fellowship on the occasion of its 50th anniversary."
+  },
+  "sres916": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of September 21, 2026, as the \"Ray Gaesser Memorial Farm Safety Week\" to recognize the life and legacy of Ray Gaesser, who passed away in a tragic farming accident, and promote farm safety in the honor of Ray Gaesser."
+  },
+  "sres917": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of September as \"Dystonia Awareness Month\" to promote public awareness and understanding of dystonia."
+  },
+  "sres922": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 26, 2026, as the \"Day of the Deployed.\""
+  },
+  "sres923": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of October 4 through October 10, 2026, as \"National 4-H Week\"."
+  },
+  "sres924": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 7, 2026, as \"Energy Efficiency Day\" in celebration of the economic and environmental benefits that have been driven by private sector innovation and Federal energy efficiency policies."
+  },
+  "sres925": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2026 as \"National Spinal Cord Injury Awareness Month\""
+  },
+  "sres926": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2026 as \"National Literacy Month\"."
+  },
+  "sres927": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week beginning October 18, 2026, as \"National Character Counts Week\"."
+  },
+  "sres928": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to authorize testimony, document production, and representation by the Senate Legal Counsel in the case of United States v. Terry."
+  },
+  "sres936": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 8, 2026, as \"National Hydrogen and Fuel Cell Day\"."
+  },
+  "sres937": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the seriousness of polycystic ovary syndrome (PCOS) and expressing support for the designation of September 2026 as \"PCOS Awareness Month\"."
+  },
+  "sres938": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to honor the Americans killed by Hamas terrorists and their affiliates on and after October 7, 2023, to reaffirm the commitment of the United States to seek legal justice on behalf of their families, and for other purposes."
+  },
+  "sres939": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing the sense of the Senate that it values the active participation of the Republic of Kosovo as the state partner of the Iowa National Guard over the past 15 years."
+  },
+  "sres940": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of September 2026 as \"Sickle Cell Disease Awareness Month\" in order to educate communities across the United States about sickle cell disease and the need for research, early detection methods, effective treatments, and preventative care programs with respect to complications from sickle cell disease and conditions related to sickle cell disease."
+  },
+  "sres941": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of the week of October 24, 2026, to October 31, 2026, as \"Bat Week\"."
+  },
+  "sres942": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing and supporting the goals and ideals of National Forensic Science Week."
+  },
+  "sres943": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the goals and ideals of a National Move Over Law Day."
+  },
+  "sres944": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2026 as \"School Bus Safety Month\"."
+  },
+  "sres945": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 7, 2026, as \"National Bison Day\"."
+  },
+  "sres946": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 30, 2026, as \"National Veterans Suicide Prevention Day\"."
+  },
+  "sres947": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2026 as \"National Childhood Cancer Awareness Month\"."
+  },
+  "sres948": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending and congratulating Texas A&M University for 150 years of service to the State of Texas and the United States."
   },
   "sres949": {
    "names": [],
