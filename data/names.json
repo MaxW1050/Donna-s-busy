@@ -42,6 +42,18 @@
    "suggested": [],
    "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran."
   },
+  "hconres61": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with presidentially designated terrorist organizations in the Western Hemisphere."
+  },
+  "hconres66": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Directing the Secretary of the Senate to make a correction in the enrollment of the bill S. 1071."
+  },
   "hconres68": {
    "names": [],
    "stage": "introduced",
@@ -821,6 +833,16 @@
    "suggested": [],
    "title": "Protecting Investors\u2019 Personally Identifiable Information Act"
   },
+  "hr1491": {
+   "names": [
+    "disaster tax act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "disaster tax act"
+   ],
+   "title": "Disaster Related Extension of Deadlines Act"
+  },
   "hr1493": {
    "names": [
     "traumatic brain injury act"
@@ -954,6 +976,18 @@
     "heirs act"
    ],
    "title": "HEIRS Act of 2025"
+  },
+  "hr165": {
+   "names": [
+    "wounded knee bill",
+    "wounded knee massacre bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "wounded knee bill",
+    "wounded knee massacre bill"
+   ],
+   "title": "Wounded Knee Massacre Memorial and Sacred Site Act"
   },
   "hr1653": {
    "names": [
@@ -1193,6 +1227,12 @@
    ],
    "title": "Protecting American Industry and Labor from International Trade Crimes Act of 2026"
   },
+  "hr187": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "MAPWaters Act of 2025"
+  },
   "hr1897": {
    "names": [
     "endangered species act",
@@ -1423,7 +1463,6 @@
   },
   "hr2250": {
    "names": [
-    "landslide preparedness act",
     "national landslide act",
     "national landslide preparedness act"
    ],
@@ -1857,6 +1896,14 @@
    ],
    "title": "Destruction of Hazardous Imports Act"
   },
+  "hr2716": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "deceased payments act"
+   ],
+   "title": "Ending Improper Payments to Deceased People Act"
+  },
   "hr2766": {
    "names": [],
    "stage": "committee",
@@ -2131,9 +2178,7 @@
    "title": "Ensuring Community Access to Pharmacist Services Act"
   },
   "hr3168": {
-   "names": [
-    "earthquake bill"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "earthquake bill"
@@ -2373,6 +2418,16 @@
    ],
    "title": "DeOndra Dixon INCLUDE Project Act of 2025"
   },
+  "hr3492": {
+   "names": [
+    "gender affirming care bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "gender affirming care bill"
+   ],
+   "title": "Protect Children\u2019s Innocence Act"
+  },
   "hr3495": {
    "names": [],
    "stage": "first",
@@ -2438,6 +2493,16 @@
     "taiwan plus act"
    ],
    "title": "Taiwan PLUS Act"
+  },
+  "hr3616": {
+   "names": [
+    "reliability act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "reliability act"
+   ],
+   "title": "Reliable Power Act"
   },
   "hr3617": {
    "names": [
@@ -2680,6 +2745,18 @@
    ],
    "title": "Geothermal Cost-Recovery Authority Act of 2025"
   },
+  "hr4054": {
+   "names": [
+    "accreditation act",
+    "accreditation choice act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "accreditation act",
+    "accreditation choice act"
+   ],
+   "title": "Accreditation Choice and Innovation Act"
+  },
   "hr4093": {
    "names": [],
    "stage": "committee",
@@ -2695,6 +2772,12 @@
     "southeast alaska native act"
    ],
    "title": "Unrecognized Southeast Alaska Native Communities Recognition and Compensation Act"
+  },
+  "hr410": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Alaska Native Vietnam Era Veterans Land Allotment Extension Act of 2025"
   },
   "hr4122": {
    "names": [
@@ -3149,6 +3232,12 @@
    ],
    "title": "Homeowner Energy Freedom Act"
   },
+  "hr4776": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "SPEED Act"
+  },
   "hr4795": {
    "names": [
     "israel boycott bill"
@@ -3199,6 +3288,12 @@
     "bridge act"
    ],
    "title": "Data BRIDGE Act"
+  },
+  "hr498": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Do No Harm in Medicaid Act"
   },
   "hr4986": {
    "names": [
@@ -3820,6 +3915,12 @@
    ],
    "title": "FCRA Liability Harmonization Act"
   },
+  "hr5783": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "State Actions For Employing Transportation Risk Assessments and Crossing Knowledge Strategies Act"
+  },
   "hr5784": {
    "names": [],
    "stage": "first",
@@ -4006,6 +4107,16 @@
     "erisa reform act"
    ],
    "title": "ERISA Litigation Reform Act"
+  },
+  "hr6086": {
+   "names": [
+    "faa funding bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "faa funding bill"
+   ],
+   "title": "Aviation Funding Solvency Act"
   },
   "hr6099": {
    "names": [],
@@ -6427,6 +6538,16 @@
    ],
    "title": "Geo POWER Act"
   },
+  "hr845": {
+   "names": [
+    "gray wolf bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "gray wolf bill"
+   ],
+   "title": "Pet and Livestock Protection Act"
+  },
   "hr8454": {
    "names": [],
    "stage": "law",
@@ -6782,9 +6903,7 @@
    "title": "Next-Generation Geothermal Research and Development Act"
   },
   "hr8800": {
-   "names": [
-    "defense bill"
-   ],
+   "names": [],
    "stage": "first",
    "suggested": [
     "defense bill"
@@ -7041,12 +7160,14 @@
   "hr909": {
    "names": [
     "crime victims bill",
-    "crime victims fund bill"
+    "crime victims fund bill",
+    "crime victims fund stabilization bill"
    ],
    "stage": "first",
    "suggested": [
     "crime victims bill",
-    "crime victims fund bill"
+    "crime victims fund bill",
+    "crime victims fund stabilization bill"
    ],
    "title": "Crime Victims Fund Stabilization Act of 2025"
   },
@@ -8463,6 +8584,42 @@
    "suggested": [],
    "title": "Condemning the coercive actions of the People's Republic of China against Japan in response to statements regarding Taiwan and reaffirming the United States commitment to its allies in the Indo-Pacific region."
   },
+  "hres974": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for a committee to notify the President of the assembly of the House of Representatives."
+  },
+  "hres975": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To inform the Senate that a quorum of the House has assembled."
+  },
+  "hres976": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for the hour of meeting of the House."
+  },
+  "hres977": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 4593) to amend the Energy Policy and Conservation Act to revise the definition of showerhead; providing for consideration of the bill (H.R. 5184) to prohibit the Secretary of Energy from enforcing energy efficiency standards applicable to manufactured housing, and for other purposes; and providing for consideration of the bill (H.R. 6938) making consolidated appropriations for the fiscal year ending September 30, 2026, and for other purposes."
+  },
+  "hres978": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing the profound sorrow of the House of Representatives on the death of the Honorable Doug LaMalfa."
+  },
+  "hres979": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing a Member to a certain standing committee of the House of Representatives."
+  },
   "hres988": {
    "names": [],
    "stage": "first",
@@ -8544,6 +8701,16 @@
     "stem week act"
    ],
    "title": "National STEM Week Act"
+  },
+  "s1071": {
+   "names": [
+    "defense bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "defense bill"
+   ],
+   "title": "National Defense Authorization Act for Fiscal Year 2026"
   },
   "s1092": {
    "names": [
@@ -8642,6 +8809,16 @@
     "sba fraud enforcement extension bill"
    ],
    "title": "SBA Fraud Enforcement Extension Act"
+  },
+  "s1204": {
+   "names": [
+    "gold star spouses act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "gold star spouses act"
+   ],
+   "title": "Gold Star and Surviving Spouse Career Services Act"
   },
   "s1216": {
    "names": [
@@ -8942,6 +9119,16 @@
    "stage": "second",
    "suggested": [],
    "title": "Recruiting Families Using Data Act of 2025"
+  },
+  "s1626": {
+   "names": [
+    "landslide preparedness act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "landslide preparedness act"
+   ],
+   "title": "National Landslide Preparedness Act Reauthorization Act of 2025"
   },
   "s164": {
    "names": [
@@ -9351,6 +9538,18 @@
    ],
    "title": "CLEAR Path Act"
   },
+  "s216": {
+   "names": [
+    "save our seas act",
+    "save our seas 2 act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "save our seas act",
+    "save our seas 2 act"
+   ],
+   "title": "Save Our Seas 2.0 Amendments Act"
+  },
   "s2169": {
    "names": [
     "rural hospital cybersecurity act",
@@ -9469,6 +9668,12 @@
    "suggested": [],
    "title": "A bill to transfer administrative jurisdiction over certain parcels of Federal land in Harpers Ferry, West Virginia, and for other purposes."
   },
+  "s2283": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "A bill to designate the facility of the United States Postal Service located at 201 West Oklahoma Avenue in Guthrie, Oklahoma, as the \"Oscar J. Upham Post Office\"."
+  },
   "s2309": {
    "names": [
     "veteran burial act",
@@ -9570,8 +9775,8 @@
   },
   "s239": {
    "names": [
-    "crow act",
-    "crow revenue act"
+    "crow revenue act",
+    "crow act"
    ],
    "stage": "committee",
    "suggested": [
@@ -9974,6 +10179,28 @@
    ],
    "title": "Illegal Red Snapper and Tuna Enforcement Act"
   },
+  "s284": {
+   "names": [
+    "congressional award act",
+    "congressional award program act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "congressional award act",
+    "congressional award program act"
+   ],
+   "title": "Congressional Award Program Reauthorization Act"
+  },
+  "s2878": {
+   "names": [
+    "great lakes fishery act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "great lakes fishery act"
+   ],
+   "title": "Great Lakes Fishery Research Reauthorization Act"
+  },
   "s2881": {
    "names": [],
    "stage": "committee",
@@ -10245,6 +10472,16 @@
    "suggested": [],
    "title": "LACA"
   },
+  "s320": {
+   "names": [
+    "earthquake bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "earthquake bill"
+   ],
+   "title": "National Earthquake Hazards Reduction Program Reauthorization Act of 2025"
+  },
   "s3211": {
    "names": [],
    "stage": "committee",
@@ -10483,6 +10720,12 @@
    ],
    "title": "Bankruptcy Administration Improvement Act of 2025"
   },
+  "s3436": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Caring for Veterans and Strengthening National Security Act"
+  },
   "s3444": {
    "names": [],
    "stage": "first",
@@ -10568,6 +10811,20 @@
    "stage": "committee",
    "suggested": [],
    "title": "Upper Raritan River Watershed Wild and Scenic River Study Act of 2025"
+  },
+  "s356": {
+   "names": [
+    "secure rural schools act",
+    "secure rural schools reauthorization act",
+    "rural schools bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "secure rural schools act",
+    "secure rural schools reauthorization act",
+    "rural schools bill"
+   ],
+   "title": "Secure Rural Schools Reauthorization Act of 2025"
   },
   "s3573": {
    "names": [],
@@ -12066,6 +12323,16 @@
    "suggested": [],
    "title": "A bill to designate the General George C. Marshall House, in the Commonwealth of Virginia, as an affiliated area of the National Park System, and for other purposes."
   },
+  "s607": {
+   "names": [
+    "veteran care act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "veteran care act"
+   ],
+   "title": "Improving Veteran Access to Care Act"
+  },
   "s6084": {
    "names": [],
    "stage": "first",
@@ -12222,6 +12489,16 @@
    "stage": "law",
    "suggested": [],
    "title": "Billion Dollar Boondoggle Act of 2025"
+  },
+  "s787": {
+   "names": [
+    "vetpac act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "vetpac act"
+   ],
+   "title": "VetPAC Act of 2025"
   },
   "s789": {
    "names": [],
@@ -12510,6 +12787,18 @@
    "suggested": [],
    "title": "A resolution honoring the courage and humanitarian legacy of Archbishop Damaskinos of Athens during the Holocaust."
   },
+  "sres288": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution condemning the rise in ideologically motivated attacks on Jewish individuals in the United States, including the recent violent assault in Boulder, Colorado, and reaffirming the commitment of the Senate to combating antisemitism and politically motivated violence."
+  },
+  "sres321": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating 30 years of diplomatic relations between the United States and Vietnam on July 11, 2025."
+  },
   "sres372": {
    "names": [],
    "stage": "first",
@@ -12534,6 +12823,12 @@
    "suggested": [],
    "title": "A resolution supporting the designation of October 30 as the \"International Day of Political Prisoners\"."
   },
+  "sres503": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the third commemoration of the anti-LGBTQ+ attack that occurred on November 19-20, 2022, at Club Q, an LGBTQ+ bar in Colorado Springs, Colorado."
+  },
   "sres519": {
    "names": [],
    "stage": "first",
@@ -12546,11 +12841,35 @@
    "suggested": [],
    "title": "A resolution withholding the pay of Senators if a Government shutdown occurs."
   },
+  "sres543": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending Centenary College of Louisiana on the occasion of its bicentennial and its years of service to the State of Louisiana and the United States."
+  },
   "sres570": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating November 2025 as \"National Lung Cancer Awareness Month\" and expressing support for early detection and treatment of lung cancer."
+  },
+  "sres571": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution remembering the December 6, 2019, terrorist attack at Naval Air Station Pensacola and commemorating those who lost their lives, and those who were injured, in the line of duty."
+  },
+  "sres572": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the service and sacrifice of United States Army Sergeant William Nathaniel Howard and United States Army Sergeant Edgar Brian Torres-Tovar, who were killed in action in Palmyra, Syria, in a targeted assault against United States service members on December 13, 2025."
+  },
+  "sres575": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Oklahoma State University men's cross country team for winning the 2025 National Collegiate Athletic Association Men's Division I Cross Country National Championship."
   },
   "sres577": {
    "names": [],
