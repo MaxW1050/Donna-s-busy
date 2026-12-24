@@ -50,7 +50,7 @@ class CardTests(unittest.TestCase):
             self.addCleanup(patch.stop)
 
     def read(self, remote, branch=ui.BRANCH, name=ui.NAME):
-        return self.listed if branch == ui.BRANCH else self.cards
+        return {ui.BRANCH: self.listed, uc.BRANCH: self.cards}.get(branch)  # no finished Congress here
 
     def publish(self, text, remote, branch, name):
         self.assertEqual((branch, name), ("bill-cards", "cards.json"))
@@ -59,7 +59,7 @@ class CardTests(unittest.TestCase):
     def build_bill(self, entry, old=None, with_summary=True):
         name = f"{entry['type']}{entry['number']}"
         self.built.append(name)
-        return {"id": name, "congress": entry["congress"], "title": entry.get("title", name), "stage": "committee",
+        return {"id": ub.entry_id(entry), "congress": entry["congress"], "title": entry.get("title", name), "stage": "committee",
                 "summary": "Does things."}
 
     def run_once(self):

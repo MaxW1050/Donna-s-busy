@@ -68,7 +68,7 @@ class RunTests(unittest.TestCase):
                       mock.patch.object(ub, "find_twin", lambda *a, **k: None),
                       mock.patch.object(ub, "summary_from_api", lambda *a: ""),
                       mock.patch.object(ub, "fetch", side_effect=OSError("no network in tests")),
-                      mock.patch.object(ui, "read_published", lambda remote: self.listed),
+                      mock.patch.object(ui, "read_published", lambda remote, branch=ui.BRANCH: self.listed if branch == ui.BRANCH else None),
                       mock.patch.dict("os.environ", {"CONGRESS_API_KEY": "x"})):
             patch.start()
             self.addCleanup(patch.stop)

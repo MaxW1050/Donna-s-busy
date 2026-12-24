@@ -22,7 +22,7 @@ struct LineTrackView: View {
                     if let bubble {
                         let fraction = (CGFloat(bubble.station) + 0.5) / CGFloat(max(meter.stations.count, 1))
                         BubbleLayout(anchorFraction: fraction) {
-                            StationTip(lines: bubble.lines)
+                            StationTip(lines: bubble.lines, muted: bubble.muted)
                             BubblePointer()
                                 .fill(Theme.tipBackground)
                                 .overlay {

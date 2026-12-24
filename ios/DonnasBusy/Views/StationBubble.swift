@@ -4,4 +4,6 @@ import DonnaCore
 struct StationBubble: Equatable {
     var station: Int
     var lines: [[Run]]
+    /// An expired line's popup is as quiet as the line.
+    var muted = false
 }

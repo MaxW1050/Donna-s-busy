@@ -28,7 +28,7 @@ struct BillCardView: View {
                 .frame(height: 2)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
-                BillTopRow(bill: bill)
+                BillTopRow(bill: bill, congress: rules.congressLabel(bill))
                 Text(bill.title)
                     .font(Theme.font(22, .bold, relativeTo: .title3))
                     .tracking(-0.22)

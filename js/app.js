@@ -17,6 +17,12 @@
   let TRACKER = window.TRACKER || { bills: [] };
   let BILLS = TRACKER.bills;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  /* Numbers start over each Congress. Bills of the first one tracked have bare ids ("hr1"); later ones say which
+     Congress ("120-hr1"). A Congress ends at noon Eastern on January 3 of the year its successor begins. */
+  const FIRST_CONGRESS = 119;
+  const ordinal = (n) => n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
+  const congressOf = (b) => b.congress || FIRST_CONGRESS;
+  const ended = (b) => Date.now() >= Date.UTC(1789 + 2 * congressOf(b), 0, 3, 17);
   /* Work out progress and search text once, not on every keystroke */
   const squash = (s) => s.toLowerCase().replace(/[.\s]/g, "");  // "H.R. 2347" and "hr 2347" read alike
   function prep(b) {
@@ -38,6 +44,7 @@
   const PARTNER = new Map();
   function pair(b) {
     if (!b.twin) return;
+    b.twin.congress = congressOf(b);  // a companion is always of the same Congress
     prep(b.twin);  // its line needs its progress even when it is tracked
     const held = BY_ID.get(b.twin.id);
     if (!held || held.short) BY_ID.set(b.twin.id, b.twin);  // a search result without a card has no tooltips
@@ -53,8 +60,14 @@
     const p = PARTNER.get(b.id);
     return !!p && (p.stage === "law" || !!p.presented) && b.stage !== "law" && !b.presented && !b.rejected && !b.vetoed;
   };
+  /* A simple resolution is finished once its own chamber agrees to it: there is nothing further for it to become. */
+  const agreed = (b) => /^[HS]\.Res\./.test(b.number) && b.stage !== "introduced" && b.stage !== "committee";
+  /* Expired: its Congress ended with the bill still in Congress. One that is cleared for or on the President's desk
+     can still be signed, and one voted down or vetoed already says how it ended. Grey, like a superseded bill. */
+  const expired = (b) => ended(b) && b.stage !== "law" && !b.cleared && !b.presented && !b.rejected && !b.vetoed && !agreed(b) && !gone(b);
+  const expiredText = (b) => "Expired when the " + ordinal(congressOf(b)) + " Congress ended";
   /* Active: still in play. Not signed, not voted down, not vetoed, and not grey. */
-  const active = (b) => b.stage !== "law" && !b.rejected && !b.vetoed && !gone(b);
+  const active = (b) => b.stage !== "law" && !b.rejected && !b.vetoed && !gone(b) && !expired(b);
   const supersededText = (b) => {  // tipView shortens it like any tooltip
     const p = PARTNER.get(b.id);
     return "Superseded.\n" + p.number + (p.stage === "law" ? " became law, " : " was presented to the President, ") + fmt(p.updated);
@@ -126,6 +139,7 @@
 
   function tipText(b, i) {
     if (i === stepOf(b) && gone(b)) return supersededText(b);  // the dashed stop says why the line ends
+    if (i === stepOf(b) && expired(b)) return expiredText(b);
     const own = b.tips && b.tips[STAGES[i].key];
     if (own) return own;
     if (i >= stepOf(b)) return "";  // nothing to say about a step not reached
@@ -256,36 +270,36 @@
   /* The progress line for one bill: stations, labels and hover areas. A bill's twin is drawn with the same function. */
   /* Where a bill's line runs to, how it ended and how long it takes to draw: the line and the History arrow share these */
   function route(b) {
-    const N = STAGES.length, step = stepOf(b), isGone = gone(b);
+    const N = STAGES.length, step = stepOf(b), isExpired = expired(b), isGone = isExpired || gone(b);  // isGone: grey
     const stopped = b.vetoed || b.rejected;  // vetoed, or voted down for good in a chamber
     /* How it ended: green once signed into law (or the veto was overridden), red only when nothing can change any more
        (voted down, or a veto that stands). A veto Congress can still override is not final: the whole line and the ring are orange. */
-    const dead = b.rejected || b.vetoFinal;
+    const dead = b.rejected || b.vetoFinal || (b.vetoed && ended(b));
     const result = dead ? "bad" : b.stage === "law" ? "ok" : b.vetoed ? "veto" : "";  // a vetoed bill is never at "law"; an open veto is orange, since it can still be overridden
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
        where the bill is waiting to be passed, has a purple ring, a hollow center, and radiates. */
-    const waiting = step < N && !stopped && !isGone;  // a bill that is waiting on its next station
+    const waiting = step < N && !stopped && !isGone && !(ended(b) && agreed(b));  // a bill that is waiting on its next station
     /* The line runs to the waiting station, or to the ring where a vetoed or rejected bill was stopped,
        or to the last station reached. */
     const reach = isGone ? step - 1 : preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
     const dur = Math.max(0.2, 0.125 * reach);  // the whole line, Introduced to President, takes half a second
-    return { isGone, stopped, dead, result, waiting, reach, dur };
+    return { isGone, isExpired, stopped, dead, result, waiting, reach, dur };
   }
   function meter(b, isTwin) {
     const pct = pctOf(b);
     const N = STAGES.length;
     const step = stepOf(b);
-    const isGone = gone(b);
+    const { isGone, isExpired, stopped, dead, result, waiting, reach, dur } = route(b);
     /* A partner's line joins its bill's President station with a rising line, but only while both bills are active.
        Otherwise nothing joins, and the partner's line keeps its own President station. */
     const partner = isTwin && PARTNER.get(b.id);
     const joined = isTwin && active(b) && !!partner && active(partner);
     const shown = STAGES.slice(0, (isGone ? step : N - 1) + 1);  // the stations drawn: a superseded line ends at its dashed stop
     /* The popup over the station a bill waits on shows on the bill's own line and on its partner's line, but not on a
-       superseded line, and not over the President station of a joined partner line, where the joining line rises. */
+       superseded line, and not over the President station of a joined partner line, where the joining line rises.
+       An expired line always has one, over its dashed stop, to say why it ends there. */
     const withPop = !isGone && (!joined || step < N - 1);
-    const { stopped, dead, result, waiting, reach, dur } = route(b);
-    const stageName = (b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared)) + (isGone ? ", superseded" : "");
+    const stageName = (b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared)) + (isExpired ? ", expired" : isGone ? ", superseded" : "");
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     /* Timing of the scroll-in: the line takes longer the further it goes (same speed for every bill), and a station lights up when the line reaches it */
     const key = (isTwin ? "t:" : "") + b.id;
@@ -293,7 +307,7 @@
     const at = (i) => "--at:" + (i / Math.max(reach, 1)).toFixed(3);
     const nodes = shown.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && isGone ? " gone-stop" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" + (dead ? " dead" : "") : "") + (i === N - 1 && result === "ok" ? " fin" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
     const spark = reach > 0 ? '<i class="spark" style="--end:' + (10 + reach / N * 100).toFixed(2) + '%"></i>' : "";
-    const text = withPop && waiting && popText(b, step);
+    const text = isExpired ? expiredText(b) : withPop && waiting && popText(b, step);
     const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
     const scale = shown.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '" style="' + at(i) + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + shown.map((s, i) =>
@@ -351,7 +365,7 @@
     const x = w * (STAGES.length - 0.5) / STAGES.length, gap = 6, station = 9;  // the President station's column, the space left around the label, and the station's edge
     const above = label.top - top - gap, below = label.bottom - top + gap;
     /* Colored once the companion has reached the President: signed, or waiting there and no longer being prepared */
-    const reached = t.stage === "law" || (t.stage === "second" && !preparing(t) && !t.vetoed && !t.rejected);
+    const reached = t.stage === "law" || (t.stage === "second" && !preparing(t) && !t.vetoed && !t.rejected && !expired(t));
     const merge = box.querySelector(".merge");
     if (!box.querySelector(".meter.joined")) { merge.innerHTML = ""; return; }  // nothing joins when either line is grey (see meter())
     merge.style.top = (top - box.getBoundingClientRect().top) + "px";
@@ -380,7 +394,8 @@
     ).join("");
 
     return '<li class="card" id="' + esc(b.id) + '">' +
-      '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(b.number) + ' on Congress.gov">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a></div>" +
+      '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(b.number) + ' on Congress.gov">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a>" +
+      (manyCongresses ? '<span class="congress">' + ordinal(congressOf(b)) + " Congress</span>" : "") + "</div>" +
       '<div class="main"><h2 title="' + esc(b.title) + '">' + esc(b.title) + "</h2>" +
       (b.summary ? '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" : "") +
       (b.short && cardsLoading && b.stage !== "introduced" ? '<p class="sum"><span class="spinner" aria-hidden="true"></span>Loading additional information</p>' : "") +
@@ -393,11 +408,9 @@
   }
 
   /* Every other bill in the Congress, for search. The list is on its own branch (scripts/update_index.py) and is
-     fetched after the page is drawn; this is the one place its address is set. */
-  const INDEX_URL = "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/bill-index/index.json";
-  /* Full cards (description, history, companion) for bills past introduction, from scripts/update_cards.py.
-     Fetched when someone first searches. */
-  const CARDS_URL = "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/bill-cards/cards.json";
+     fetched after the page is drawn. Once a new Congress has started, the last one's list and cards stay on branches
+     that carry its number ("bill-index-119"), and search reads both. */
+  const branchUrl = (branch, name) => "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/" + branch + "/" + name;
   const SHOWN_MAX = 20;  // search results drawn at once: drawing is what makes typing lag on a slow phone
   const TYPING_MS = 120;  // search once the typing pauses, not on every letter
   const KINDS = {  // type -> [number prefix, Congress.gov address part, origin chamber]
@@ -406,35 +419,48 @@
     hconres: ["H.Con.Res.", "house-concurrent-resolution", "house"], sconres: ["S.Con.Res.", "senate-concurrent-resolution", "senate"],
     hres: ["H.Res.", "house-resolution", "house"], sres: ["S.Res.", "senate-resolution", "senate"]
   };
-  const ordinal = (n) => n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
   /* Every bill a search looks through, newest first. Sorted when the list arrives, so a search never sorts. */
   const byNewest = (a, b) => a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0;  // ISO dates
   const newestFirst = (bills) => bills.slice().sort(byNewest);
   let listState = "loading", pool = newestFirst(BILLS), drawn = "";
-  let cards = null, cardsAsked = false, cardsLoading = false, carded = 0, listCongress = 0, listData = null;
+  let cards = [], cardsAsked = false, cardsLoading = false, carded = 0, lists = null, olderMissing = 0;
+  /* Cards name their Congress once bills of more than one are around */
+  let manyCongresses = false;
+  function countCongresses() {
+    manyCongresses = new Set([...BILLS.map(congressOf), ...(lists || []).map((l) => l.congress)]).size > 1;
+  }
+  countCongresses();
   function prepList(data) {
-    listData = data;
-    const at = Object.fromEntries(data.fields.map((f, i) => [f, i]));
-    const others = data.bills.filter((r) => !TRACKED.has(r[at.type] + r[at.number]) && KINDS[r[at.type]]).map((r) => {
-      const [prefix, slug, origin] = KINDS[r[at.type]];
-      /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
-      const o = { id: r[at.type] + r[at.number], number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
-        updated: r[at.actionDate], status: r[at.action], vetoed: /^Vetoed by President/.test(r[at.action]), summary: "", events: [], tips: {}, short: true,
-        congressUrl: "https://www.congress.gov/bill/" + ordinal(data.congress) + "-congress/" + slug + "/" + r[at.number] };
-      prep(o);
-      if (!BY_ID.has(o.id)) BY_ID.set(o.id, o);  // its tooltips find it by id
-      return o;
-    });
+    lists = data;
+    countCongresses();
+    const others = [];
+    for (const list of lists) {
+      const at = Object.fromEntries(list.fields.map((f, i) => [f, i]));
+      const prefixId = list.congress === FIRST_CONGRESS ? "" : list.congress + "-";
+      for (const r of list.bills) {
+        const id = prefixId + r[at.type] + r[at.number];
+        if (TRACKED.has(id) || !KINDS[r[at.type]]) continue;
+        const [prefix, slug, origin] = KINDS[r[at.type]], action = r[at.action];
+        const presented = /^Presented to President/.test(action);
+        /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
+        const o = { id, congress: list.congress, number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
+          updated: r[at.actionDate], status: action, vetoed: /^Vetoed by President/.test(action), presented,
+          cleared: presented || /^Cleared for White House/.test(action), summary: "", events: [], tips: {}, short: true,
+          congressUrl: "https://www.congress.gov/bill/" + ordinal(list.congress) + "-congress/" + slug + "/" + r[at.number] };
+        prep(o);
+        if (!BY_ID.has(o.id)) BY_ID.set(o.id, o);  // its tooltips find it by id
+        others.push(o);
+      }
+    }
     pool = newestFirst(BILLS.concat(others));
     listState = "ready";
-    listCongress = data.congress;
     useCards();
   }
   /* Swap a short card for the full one once both downloads are in. A card built before the bill's latest action is
      left out, so a search never shows an older status than the list has. */
   function useCards() {
-    if (!cards || listState !== "ready" || cards.congress !== listCongress) return;
-    const full = new Map(cards.bills.map((c) => [c.id, c])), used = [];
+    if (!cards.length || listState !== "ready") return;
+    const full = new Map(cards.flatMap((set) => set.bills).map((c) => [c.id, c])), used = [];
     pool = pool.map((b) => {
       const c = full.get(b.id), line = c && c.listed && c.listed[1];
       if (!line || TRACKED.has(b.id) || line[0] !== b.updated || line[1] !== b.status) return b;
@@ -452,6 +478,12 @@
     const get = (url) => fetch(url).then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status)));
     return window.DATA_BASE ? get(window.DATA_BASE + name).catch(() => get(github)) : get(github);
   }
+  /* A file of the sitting Congress and, once there is one, the same file of the last: [that one, the last's or null] */
+  async function downloadBoth(name, branch) {
+    const now = await download(name, branchUrl(branch, name)), last = now.congress - 1;
+    if (!(last >= FIRST_CONGRESS)) return [now];
+    return [now, await download(name.replace(".json", "-" + last + ".json"), branchUrl(branch + "-" + last, name)).catch(() => null)];
+  }
   /* Redraw a search because a download arrived: what was opened stays open */
   function redraw() {
     if ($("q").value.trim()) repaint(false);
@@ -465,8 +497,8 @@
   }
   function loadCards() {
     cardsAsked = cardsLoading = true;
-    download("cards.json", CARDS_URL)
-      .then((data) => { cards = data; useCards(); })
+    downloadBoth("cards.json", "bill-cards")
+      .then((sets) => { cards = sets.filter(Boolean); useCards(); })
       .catch(() => {})  // without them a search still shows every bill
       .then(() => { cardsLoading = false; redraw(); });
   }
@@ -481,10 +513,13 @@
     return buckets.reverse().flat();
   }
   function loadList() {
-    download("index.json", INDEX_URL)
-      .then(prepList)
+    downloadBoth("index.json", "bill-index")
+      .then((both) => {
+        if (both.length > 1 && !both[1]) olderMissing = both[0].congress - 1;
+        prepList(both.filter(Boolean));
+      })
       .catch(() => { listState = "failed"; })
-      .then(redraw);
+      .then(() => manyCongresses && !$("q").value.trim() ? repaint() : redraw());  // cards on screen may now name their Congress
   }
 
   /* How well a bill answers a search: its own number first, then numbers that start that way, then its title, then
@@ -500,8 +535,8 @@
   }
 
   /* The counts above the list: each bill is counted once, and tapping a count shows just those bills */
-  const statusOf = (b) => b.rejected ? "rejected" : b.vetoed ? "vetoed" : b.cleared ? "cleared" : b.stage;
-  const LABELS = { law: "signed into law", cleared: "cleared for the President", vetoed: "vetoed by the President", rejected: "voted down",
+  const statusOf = (b) => b.rejected ? "rejected" : b.vetoed ? "vetoed" : expired(b) ? "expired" : b.cleared ? "cleared" : b.stage;
+  const LABELS = { law: "signed into law", cleared: "cleared for the President", vetoed: "vetoed by the President", rejected: "voted down", expired: "expired",
     second: "passed both chambers", first: "passed one chamber", committee: "reported by committee", introduced: "introduced" };  // in the order shown
   let show = "";  // the status picked, "" for the whole page
 
@@ -553,7 +588,7 @@
       rows = found.slice(0, SHOWN_MAX);
       matches = found.length + (found.length === 1 ? " bill found" : " bills found");
       note = found.length > SHOWN_MAX ? "Showing " + SHOWN_MAX + " of " + found.length + ". Type more to narrow it down." :
-        listState === "ready" ? "" : listState === "failed" ? "Could not load the full list, so only the bills on this page were searched. Reload the page to try again." : "Searching the rest of Congress\u2026";
+        listState === "ready" ? (olderMissing ? "Could not load the " + ordinal(olderMissing) + " Congress\u2019s bills, so they were not all searched. Reload the page to try again." : "") : listState === "failed" ? "Could not load the full list, so only the bills on this page were searched. Reload the page to try again." : "Searching the rest of Congress\u2026";
     }
     $("found").textContent = matches;  // read out by screen readers
     if (lineObserver) lineObserver.disconnect();
@@ -742,7 +777,7 @@
       TRACKER = tracker;
       BILLS = tracker.bills;
       indexBills();
-      if (listData) prepList(listData); else pool = newestFirst(BILLS);
+      if (lists) prepList(lists); else { pool = newestFirst(BILLS); countCongresses(); }
       showAsOf();
     }
     if (tracker || buzz) shown = "";  // draw again even with the same floor notes

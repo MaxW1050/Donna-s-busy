@@ -4,6 +4,8 @@
 //   node ios/tools/make_golden.mjs --refresh  # first copy data/*.json into the fixtures
 //   node ios/tools/make_golden.mjs --set edge # Fixtures/edge/*.json (rarer states: vetoes, rejected, a scheduled
 //                                             # vote, a chamber in session) -> Fixtures/golden-edge.json
+//   node ios/tools/make_golden.mjs --set expired  # Fixtures/expired/*.json, seen after the 119th Congress has ended,
+//                                             # with 120th bills beside it -> Fixtures/golden-expired.json
 //
 // The page is rendered from a temporary copy of the site whose data files are rebuilt from the fixture JSON, with the
 // clock fixed (NOW) in Eastern time, so the result never depends on when it runs. Output: Fixtures/golden.json.
@@ -21,9 +23,9 @@ const FIXTURES = join(ROOT, "ios", "DonnaCore", "Tests", "DonnaCoreTests", "Fixt
 const SET = process.argv.includes("--set") ? process.argv[process.argv.indexOf("--set") + 1] : "";
 const FIX = SET ? join(FIXTURES, SET) : FIXTURES;
 const OUT = join(FIXTURES, SET ? `golden-${SET}.json` : "golden.json");
-const NOW = "2026-12-20T20:00:00Z";
+const NOW = SET === "expired" ? "2027-02-10T20:00:00Z" : "2026-12-20T20:00:00Z";
 const FILES = { bills: "window.TRACKER = ", live: "window.LIVE = ", buzz: "window.BUZZ = " };
-const SEARCHES = [
+const SEARCHES = SET === "expired" ? [] : [  // search is not what that set is for
   { q: "farm", chamber: "all" }, { q: "hr2347", chamber: "all" }, { q: "s. 4631", chamber: "all" },
   { q: "SEQUOIA", chamber: "all" }, { q: "", chamber: "senate" }, { q: "act", chamber: "house" }, { q: "zzz", chamber: "all" },
 ];
@@ -139,6 +141,7 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
         number: card.querySelector(".top .num").textContent,
         originLabel: card.querySelector(".top .origin").textContent,
         url: card.querySelector(".top .origin").getAttribute("href"),
+        congress: card.querySelector(".top .congress")?.textContent,
         title: card.querySelector("h2").textContent,
         summary: lines(card.querySelector(".sum"))[0],
       },
@@ -166,7 +169,7 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
     searches.push({ ...s, ids: ids() });
   }
 
-  const TALLY_KEYS = { "voted down": "rejected", "vetoed by the President": "vetoed", "signed into law": "law", "cleared for the President": "cleared",
+  const TALLY_KEYS = { "voted down": "rejected", "expired": "expired", "vetoed by the President": "vetoed", "signed into law": "law", "cleared for the President": "cleared",
     "passed both chambers": "second", "passed one chamber": "first", "reported by committee": "committee", "introduced": "introduced" };
   const tally = document.getElementById("tally");
   return {

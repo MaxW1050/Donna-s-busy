@@ -48,7 +48,7 @@ No build, lint or install step. `index.html` opens straight from disk. `update_b
 - Every workflow runs the unit tests first, so a failing test stops data from publishing.
 - The display rules exist twice: `js/app.js` and `ios/DonnaCore/Sources/DonnaCore/Rules.swift`. `ParityTests` checks the Swift side against `golden.json`. The Swift code may not have been compiled in Xcode, since it was edited without a Mac.
 - Party colors come from the `CONTROL` constant at the top of `js/app.js`; update it when chamber control changes.
-- The 119th Congress ends Jan 3, 2027. After that the live and buzz pollers stop crediting its bills, so reused bill numbers are not matched.
+- Bill numbers repeat each Congress. A 119th bill's id is bare (`hr1`); later ones carry the Congress (`120-hr1`): use `entry_id` in `scripts/update_bills.py`, never type + number. After Jan 3, 2027 the finished list and cards stay on the `bill-index-119` and `bill-cards-119` branches, and the pollers credit only the sitting Congress.
 
 ## Working rules
 

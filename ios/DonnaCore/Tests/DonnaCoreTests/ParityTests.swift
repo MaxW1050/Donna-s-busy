@@ -16,7 +16,7 @@ private struct Golden: Decodable {
         var duration: Double; var stations: [GStation]; var popup: GPopup?
     }
     struct GTwin: Decodable { var number: String; var linked: Bool; var reached: Bool; var meter: GMeter }
-    struct GHeader: Decodable { var number: String; var originLabel: String; var url: String; var title: String; var summary: [GRun] }
+    struct GHeader: Decodable { var number: String; var originLabel: String; var url: String; var title: String; var summary: [GRun]; var congress: String? }
     struct GBill: Decodable {
         var id: String; var header: GHeader; var meter: GMeter; var twin: GTwin?; var latest: GItem?; var history: [GItem]
     }
@@ -52,6 +52,7 @@ final class ParityTests: XCTestCase {
         cases = try [
             try load(name: "main", golden: "golden", folder: nil),
             try load(name: "edge", golden: "golden-edge", folder: "edge"),
+            try load(name: "expired", golden: "golden-expired", folder: "expired"),
         ]
     }
 
@@ -157,6 +158,7 @@ final class ParityTests: XCTestCase {
                 check(bill.number, g.header.number, "\(g.id): header number")
                 check(Rules.originLabel(bill), g.header.originLabel, "\(g.id): origin label")
                 check(bill.congressUrl, g.header.url, "\(g.id): url")
+                check(rules.congressLabel(bill), g.header.congress, "\(g.id): Congress label")
                 check(bill.title, g.header.title, "\(g.id): title")
                 check(rules.rich(bill.summary ?? ""), runs(g.header.summary), "\(g.id): summary runs")
             }
@@ -214,6 +216,13 @@ final class ParityTests: XCTestCase {
         XCTAssertTrue(popups.contains { $0.hasPrefix("Vote scheduled") })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Vetoed by the President" && $0.meter.outcome == "bad" })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Rejected" })
+    }
+
+    func testExpiredGoldenExercisesTheNextCongress() throws {
+        let expired = try XCTUnwrap(cases.first { $0.name == "expired" }).golden
+        XCTAssertTrue(expired.bills.contains { $0.meter.stageName.hasSuffix(", expired") && $0.meter.popup != nil })
+        XCTAssertTrue(expired.bills.contains { $0.header.congress == "120th Congress" })
+        XCTAssertTrue(expired.tally.parts.contains { $0.key == "expired" })
     }
 
     func testStepsMatch() throws {

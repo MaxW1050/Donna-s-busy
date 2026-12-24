@@ -44,7 +44,7 @@ struct ProgressLineView: View {
             return StationBubble(station: activeStation, lines: tip)
         }
         if let popup = meter.popup {
-            return StationBubble(station: popup.station, lines: [popup.runs])
+            return StationBubble(station: popup.station, lines: [popup.runs], muted: meter.gone)
         }
         return nil
     }

@@ -41,7 +41,7 @@ The color of a line says where the bill stands at a glance.
 | 🟢 **Green** | Signed into law, or a veto overridden |
 | 🔴 **Red** | Final no: voted down, or a veto that stands |
 | 🟠 **Orange** | A veto Congress can still override. The President station is a hollow, pulsing ring. |
-| ⚪ **Grey** | Superseded: the bill's partner was presented to the President or became law |
+| ⚪ **Grey** | Superseded (the bill's partner was presented to the President or became law) or expired with its Congress |
 
 Orange also marks the "In session" popup, which says a chamber is sitting, not that this bill is being voted on.
 
@@ -211,7 +211,13 @@ A headline counts when it contains a bill's official title (without the year), a
 
 ### When a Congress ends
 
-The 119th Congress ends on Jan 3, 2027. After a Congress ends, the live and buzz pollers stop collecting for its bills, so a new bill with the same number in the next Congress is never credited to them.
+The 119th Congress ends on Jan 3, 2027. Its bills stay on the site, with the 120th's added beside them.
+
+- **Expired bills.** A bill that never became law turns grey, with "Expired when the 119th Congress ended" over its dashed stop, and is counted as expired. Not expired: a bill cleared for or on the President's desk, one voted down or vetoed (a veto then stands), and a simple resolution its own chamber agreed to.
+- **Numbers.** They start over, so a 119th bill keeps its id (`#hr1`) and a 120th bill's carries its Congress (`#120-hr1`). Cards name their Congress once both are shown, and a search for a number finds both.
+- **Front page.** It takes its bills from both lists, newest movement first, so 119th bills give way as 120th bills move.
+- **Files.** The finished list and cards move to the `bill-index-119` and `bill-cards-119` branches, and keep being updated until Jan 31, 2027, so a late signature or veto still shows.
+- **Floor notes, news and buzz** are collected only for the sitting Congress's bills.
 
 ---
 

@@ -4,6 +4,7 @@ import SwiftUI
 /// The dark rounded bubble the site uses for a station's tooltip and for the popup over the waiting station.
 struct StationTip: View {
     let lines: [[Run]]
+    var muted = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -12,7 +13,7 @@ struct StationTip: View {
             }
         }
         .lineSpacing(2.5)
-        .foregroundStyle(.white)
+        .foregroundStyle(muted ? Theme.muted : .white)
         .multilineTextAlignment(.leading)
         .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, 10)
