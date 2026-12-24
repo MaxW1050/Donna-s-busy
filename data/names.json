@@ -1278,11 +1278,31 @@
    ],
    "title": "National Oceanic and Atmospheric Administration Sexual Harassment and Assault Prevention Improvements Act of 2025"
   },
+  "hr2409": {
+   "names": [
+    "guidance clarity act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "guidance clarity act"
+   ],
+   "title": "Guidance Clarity Act of 2025"
+  },
   "hr2466": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 5225 Harrison Avenue in Rockford, Illinois, as the \"Jay P. Larson Post Office Building\"."
+  },
+  "hr2474": {
+   "names": [
+    "appalachia broadband act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "appalachia broadband act"
+   ],
+   "title": "Expanding Appalachia\u2019s Broadband Access Act"
   },
   "hr2478": {
    "names": [
@@ -1735,6 +1755,15 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 12208 North 19th Avenue in Phoenix, Arizona, as the \"Officer Zane T. Coolidge Post Office\"."
   },
+  "hr3410": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "supersonic act",
+    "supersonic aviation act"
+   ],
+   "title": "Supersonic Aviation Modernization Act"
+  },
   "hr3419": {
    "names": [
     "telehealth bill"
@@ -2035,6 +2064,12 @@
    "stage": "first",
    "suggested": [],
    "title": "FIT Procurement Act"
+  },
+  "hr4171": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "SEED Act of 2025"
   },
   "hr4214": {
    "names": [
@@ -2808,6 +2843,16 @@
    ],
    "title": "Pray Safe Act of 2025"
   },
+  "hr5663": {
+   "names": [
+    "consumer protection act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "consumer protection act"
+   ],
+   "title": "ACPAC Modernization Act"
+  },
   "hr5682": {
    "names": [],
    "stage": "second",
@@ -3137,6 +3182,14 @@
    ],
    "title": "Keeping Violent Offenders Off Our Streets Act of 2025"
   },
+  "hr6267": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "aviation security act"
+   ],
+   "title": "Aviation Supply Chain Safety and Security Digitization Act of 2025"
+  },
   "hr6297": {
    "names": [
     "antisemitism bill"
@@ -3263,6 +3316,22 @@
    ],
    "title": "FENCES Act"
   },
+  "hr6422": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "American Water Stewardship Act"
+  },
+  "hr6427": {
+   "names": [
+    "airport relief act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "airport relief act"
+   ],
+   "title": "Airport Regulatory Relief Act of 2025"
+  },
   "hr6428": {
    "names": [],
    "stage": "committee",
@@ -3297,6 +3366,16 @@
    "suggested": [],
    "title": "ADA 30 Days to Comply Act"
   },
+  "hr6460": {
+   "names": [
+    "drone act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "drone act"
+   ],
+   "title": "Recreational Drone Empowerment Act"
+  },
   "hr6461": {
    "names": [
     "ai models act",
@@ -3321,6 +3400,22 @@
     "baseline updates act"
    ],
    "title": "Increasing Baseline Updates Act"
+  },
+  "hr6480": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To direct the Administrator of General Services to submit a report to Congress on the state of the real estate portfolio of the Public Building Service, and for other purposes."
+  },
+  "hr6481": {
+   "names": [
+    "federal building security act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "federal building security act"
+   ],
+   "title": "Federal Building Threat Notification Act"
   },
   "hr6495": {
    "names": [
@@ -3383,6 +3478,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "Pharmacists Fight Back [in Federal Employee Health Benefit Plans Act]"
+  },
+  "hr6618": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Wildfire Aerial Response Safety Act"
   },
   "hr6624": {
    "names": [],
@@ -3648,6 +3749,16 @@
    ],
    "title": "Improving Emerging Tech Opportunities for Veterans Act"
   },
+  "hr7127": {
+   "names": [
+    "secondary trading act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "secondary trading act"
+   ],
+   "title": "Restoring the Secondary Trading Market Act"
+  },
   "hr7128": {
    "names": [
     "tria bill",
@@ -3805,6 +3916,16 @@
    ],
    "title": "Energy Threat Analysis Center Act of 2026"
   },
+  "hr7342": {
+   "names": [
+    "made in america act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "made in america act"
+   ],
+   "title": "Made in America Jobs Act of 2026"
+  },
   "hr7343": {
    "names": [],
    "stage": "committee",
@@ -3823,6 +3944,12 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1225 Kempsville Road in Virginia Beach, Virginia, as the \"Colonel Edward Shames Post Office Building\"."
   },
+  "hr7376": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Local Water Protection Act"
+  },
   "hr7386": {
    "names": [
     "firstnet bill"
@@ -3832,6 +3959,12 @@
     "firstnet bill"
    ],
    "title": "First Responder Network Authority Reauthorization Act of 2026"
+  },
+  "hr7388": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Smart Space Act of 2026"
   },
   "hr7389": {
    "names": [],
@@ -4067,6 +4200,24 @@
    "suggested": [],
    "title": "American Assistance Visibility Act"
   },
+  "hr7641": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Transparency in Foreign Assistance Act"
+  },
+  "hr7642": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "GUIDE Act"
+  },
+  "hr7649": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Humanitarian Theft Enforcement Act"
+  },
   "hr7651": {
    "names": [
     "chloe cole act"
@@ -4076,6 +4227,18 @@
     "chloe cole act"
    ],
    "title": "Chloe Cole Act of 2026"
+  },
+  "hr7653": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Biodefense Diplomacy Enhancement Act"
+  },
+  "hr7654": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Advance Global Health Act"
   },
   "hr7655": {
    "names": [
@@ -4103,6 +4266,34 @@
    ],
    "title": "Countering China\u2019s Control of the Caucasus Act"
   },
+  "hr7669": {
+   "names": [
+    "afghan women act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "afghan women act"
+   ],
+   "title": "Rejecting the Erasure of Afghan Women and Girls Act"
+  },
+  "hr7674": {
+   "names": [
+    "venezuela bill",
+    "venezuela democratic bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "venezuela bill",
+    "venezuela democratic bill"
+   ],
+   "title": "Venezuela Democratic Transition Strategy Act"
+  },
+  "hr7675": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Securing Partner Supply Chains Act"
+  },
   "hr7677": {
    "names": [
     "provider fraud bill"
@@ -4127,12 +4318,14 @@
   },
   "hr7720": {
    "names": [
-    "child care payment act"
+    "child care payment act",
+    "child care payment integrity act"
    ],
    "stage": "committee",
    "suggested": [
     "child care act",
-    "child care payment act"
+    "child care payment act",
+    "child care payment integrity act"
    ],
    "title": "Child Care Payment Integrity and Fraud Accountability Act of 2026"
   },
@@ -4148,12 +4341,14 @@
   },
   "hr7722": {
    "names": [
-    "child care integrity act"
+    "child care integrity act",
+    "child care integrity monitoring act"
    ],
    "stage": "committee",
    "suggested": [
     "child care act",
-    "child care integrity act"
+    "child care integrity act",
+    "child care integrity monitoring act"
    ],
    "title": "Child Care Integrity Monitoring Act of 2026"
   },
@@ -4490,6 +4685,12 @@
     "infection prevention act"
    ],
    "title": "Veteran Infection Prevention Act"
+  },
+  "hr8065": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Restoring Executive Branch Authorities to Oversee Offices of the United States Attorneys Act of 2026"
   },
   "hr8096": {
    "names": [],
@@ -6362,6 +6563,24 @@
    ],
    "title": "National Taxpayer Advocate Enhancement Act of 2025"
   },
+  "hres1128": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing the support of the House of Representatives for the Department of Homeland Security."
+  },
+  "hres1131": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 8029) making appropriations for the Department of Homeland Security for the fiscal year ending September 30, 2026, and for other purposes; providing for consideration of the resolution (H. Res. 1128) expressing the support of the House of Representatives for the Department of Homeland Security; providing for consideration of the bill (H.R. 5103) to establish a program to Beautify the District of Columbia and establish the District of Columbia Safe and Beautiful Commission; providing for consideration of the bill (H.R. 7084) to amend title 46, United States Code, with respect to the types of vessels that may enter or operate in navigable waters of the United States or transfer cargo in any port or place under the jurisdiction of the United States, and for other purposes; and for other purposes."
+  },
+  "hres1135": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives"
+  },
   "hres1140": {
    "names": [],
    "stage": "first",
@@ -6734,6 +6953,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 1689) to require the Secretary of Homeland Security to designate Haiti for temporary protected status."
+  },
+  "hres971": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Condemning the coercive actions of the People's Republic of China against Japan in response to statements regarding Taiwan and reaffirming the United States commitment to its allies in the Indo-Pacific region."
   },
   "s1003": {
    "names": [
@@ -8924,11 +9149,27 @@
    ],
    "title": "Geo POWER Act"
   },
+  "s4123": {
+   "names": [
+    "congress airport security act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "congress airport security act"
+   ],
+   "title": "End Special Treatment for Congress at Airports Act of 2026"
+  },
   "s4161": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Maverick Act"
+  },
+  "s4164": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to make technical corrections to the National Defense Authorization Act for Fiscal Year 2026."
   },
   "s4166": {
    "names": [],
@@ -9933,6 +10174,16 @@
    "suggested": [],
    "title": "Theodore Roosevelt Presidential Library Act"
   },
+  "s688": {
+   "names": [
+    "illegal seafood act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "illegal seafood act"
+   ],
+   "title": "Fighting Foreign Illegal Seafood Harvests Act of 2025"
+  },
   "s69": {
    "names": [
     "section 230 bill"
@@ -10044,6 +10295,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 840 Front Street in Casselton, North Dakota, as the \"Commander Delbert Austin Olson Post Office\"."
+  },
+  "s843": {
+   "names": [
+    "sea turtle act",
+    "sea turtle rescue act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "sea turtle act",
+    "sea turtle rescue act"
+   ],
+   "title": "Sea Turtle Rescue Assistance and Rehabilitation Act of 2025"
   },
   "s850": {
    "names": [],
@@ -10236,6 +10499,18 @@
    "suggested": [],
    "title": "A resolution honoring the courage and humanitarian legacy of Archbishop Damaskinos of Athens during the Holocaust."
   },
+  "sres372": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life of Kansas City, Kansas police officer Hunter Simoncic."
+  },
+  "sres425": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life of Hays, Kansas police sergeant Scott Heimann."
+  },
   "sres444": {
    "names": [],
    "stage": "first",
@@ -10271,6 +10546,36 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating March 21, 2026, as \"National Osceola Turkey Day\"."
+  },
+  "sres648": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the memory, service, and sacrifice of Master Sergeant Nicole M. Amor, United States Army Reserve."
+  },
+  "sres655": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the annual designation of the first Saturday after the Spring Equinox as \"National Day of Play\"."
+  },
+  "sres656": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the third week of March 2026 as \"National CACFP Week\"."
+  },
+  "sres660": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the service and sacrifice of Air Force Major John A. Klinner, Air Force Major Ariana G. Savino, Air Force Technical Sergeant Ashley B. Pruitt, Air Force Captain Seth R. Koval, Air Force Captain Curtis J. Angst, and Air Force Master Sergeant Tyler H. Simmons."
+  },
+  "sres661": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 205th anniversary of the independence of Greece and celebrating democracy in Greece and the United States."
   },
   "sres662": {
    "names": [],
