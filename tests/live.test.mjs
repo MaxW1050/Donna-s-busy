@@ -78,6 +78,28 @@ await test("two outlets are named together", async () => {
   assert.deepEqual(await unofficial(page), ["AP and Reuters report the House rejected this bill. Not yet official."]);
 });
 
+/* A bill on the President's desk */
+const DESK = data("bills").bills.find((b) => b.presented && b.stage !== "law" && !b.vetoed).id;
+const meterOf = (page) => page.$eval(`#${DESK} .main > .meter`, (m) => m.outerHTML);
+
+await test("a reported signing is written in History and nothing on the progress line changes", async () => {
+  const world = { live: copy("20:00:00") };
+  const page = await open(world);
+  await later(page, 1);
+  const before = await meterOf(page);
+  world.live = copy("20:01:00", { reports: [report({ bill: DESK, chamber: "President", outcome: "signed", outlets: ["AP", "UPI"] })] });
+  await later(page, 11);
+  assert.deepEqual(await page.$$eval(`#${DESK} .hist li.unofficial`, (li) => li.map((x) => x.lastChild.textContent)),
+    ["AP and UPI report the President signed this bill. Not yet official."]);
+  assert.equal(await meterOf(page), before);
+});
+
+await test("a reported veto is not shown for a bill that is not on the President's desk", async () => {
+  const page = await open({ live: copy("20:00:00", { reports: [report({ chamber: "President", outcome: "vetoed" })] }) });
+  await later(page, 1);
+  assert.deepEqual(await unofficial(page), []);
+});
+
 await test("an open page picks up the official result, keeping what was opened", async () => {
   const world = { live: copy("20:00:00", { reports: [report()] }) };
   const page = await open(world);

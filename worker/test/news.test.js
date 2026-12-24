@@ -75,3 +75,25 @@ test("a nickname ending bill names it, as bill, act or law", () => {
     assert.equal(claims({ title, url: "https://x.test/a" }, named)[0]?.bill, "hr11270", title);
   }
 });
+
+const PRESIDENT = matcher([
+  { id: "hr11270", number: "H.R. 11270", title: "Farm, Food, and National Security Act of 2026", names: ["farm bill"] },
+  { id: "hr4405", number: "H.R. 4405", title: "Epstein Files Transparency Act", names: ["epstein bill"] },
+]);
+const signed = (title) => claims({ title, url: "https://x.test/news/a" }, PRESIDENT)
+  .filter((c) => c.chamber === "president").map((c) => `${c.bill} ${c.outcome}`);
+
+test("a plain report of a signing or veto counts", () => {
+  for (const t of ["Trump signs farm bill into law", "Trump signs sweeping $1.5 trillion farm bill", "President Trump signed the farm bill",
+    "Trump signs into law the bipartisan farm bill", "Farm bill signed into law", "Farm bill signed by Trump, ending a long fight",
+    "Trump signs H.R. 11270"]) assert.deepEqual(signed(t), ["hr11270 signed"], t);
+  assert.deepEqual(signed("Trump vetoes Epstein bill"), ["hr4405 vetoed"]);
+  assert.deepEqual(signed("Epstein bill vetoed by the White House"), ["hr4405 vetoed"]);
+});
+
+test("a signing still to come, or of something else, does not count", () => {
+  for (const t of ["Trump to sign farm bill", "Trump set to sign farm bill", "Will Trump sign the farm bill?",
+    "Trump signs order on food stamps under farm bill", "Trump signs farm bill extension", "Trump signs farm bill order",
+    "Trump threatens veto of farm bill", "Trump says he won't sign farm bill", "Farm bill not signed into law",
+    "Governor signs state farm bill", "State farm bill signed into law by governor", "Opinion: Trump signs farm bill and shames himself"]) assert.deepEqual(signed(t), [], t);
+});

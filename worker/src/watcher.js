@@ -78,7 +78,8 @@ export class Watcher {
     }));
     if (bills?.bills) {
       m.bills = bills.bills.filter((b) => (b.congress || congressOn(now)) === congressOn(now))
-        .map(({ id, number, origin, stage, rejected, title }) => ({ id, number, origin, stage, rejected, title, names: names?.bills?.[id]?.names || [] }));
+        .map(({ id, number, origin, stage, rejected, presented, vetoed, updated, title }) =>
+          ({ id, number, origin, stage, rejected, presented, vetoed, updated, title, names: names?.bills?.[id]?.names || [] }));
       m.billsAt = now;
     }
     if (feeds?.feeds) m.feeds = feeds.feeds;
@@ -153,7 +154,7 @@ export class Watcher {
     let next = 300;
     try {
       await this.settings();
-      const before = pace(m.state, this.now());
+      const before = pace(m.state, this.now(), m.bills);
       const since = this.now() - (m.read.House || 0);
       let house;
       if (since >= (before.house || 300) * 1000 - 5e3) {  // out: still look, to see it come back
@@ -161,10 +162,10 @@ export class Watcher {
         house = (await this.readHouse()) || undefined;
       }
       if (house) m.state = update(m.state, { house }, m.bills, this.now());
-      const { news, wires } = pace(m.state, this.now());
+      const { news, wires } = pace(m.state, this.now(), m.bills);
       const [items] = await Promise.all([news ? this.readNews(news) : [], this.startJob(wires)]);
       await this.apply({ news: items });
-      next = pace(m.state, this.now()).tick;
+      next = pace(m.state, this.now(), m.bills).tick;
     } finally {
       await this.ctx.storage.setAlarm(this.now() + next * 1000);
     }
