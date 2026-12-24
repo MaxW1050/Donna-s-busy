@@ -79,17 +79,18 @@ Decided Dec 24: no reset. The 119th Congress stays on the site and the 120th is 
 - [ ] Buzz, floor notes and news reports credit only the sitting Congress (`sitting` already does this; keep it so).
 - [ ] Port, regenerate golden, run all tests, commit: "Keep the 119th Congress on the site beside the 120th".
 
-### Task 3: Show the signing window and handle pocket vetoes
+### Task 3: Show the signing deadline
 
-**Files:** `scripts/update_bills.py`, `scripts/update_index.py` (`stage_of`), `js/app.js` (`popText`, `prepList`, footer), `index.html`, `Models.swift`, `Rules.swift`; tests `tests/test_update_bills.py`.
+Decided Dec 24: show the deadline date only. The site adds no pocket veto label or handling; the footer may still explain the term.
+
+**Files:** `scripts/update_bills.py`, `js/app.js` (`popText`, `prepList`, footer), `index.html`, `Models.swift`, `Rules.swift`; tests `tests/test_update_bills.py`.
 
 **Interfaces:** Produces `signing_deadline(presented: date) -> date` (tenth day after, Sundays not counted) and `bill["signBy"]` (ISO date) on presented bills that are neither law nor vetoed.
 
-- [ ] Tests: Dec 18, 2026 gives Dec 30, 2026; Dec 22, 2026 gives Jan 2, 2027. An action "Pocket Vetoed by President." gives `vetoed` and `vetoFinal`.
-- [ ] Before writing the pocket-veto rule, confirm Congress.gov's wording from a past pocket veto through the API, and use it in the test.
-- [ ] Popup on the desk: "Presented to the President, Dec 18" then "Sign by Dec 30". Once the date passes: "Window ended Dec 30. Awaiting the record". Never guess law or pocket veto.
+- [ ] Tests: Dec 18, 2026 gives Dec 30, 2026; Dec 22, 2026 gives Jan 2, 2027.
+- [ ] Popup on the desk: "Presented to the President, Dec 18" then "Sign by Dec 30". Once the date passes: "Window ended Dec 30. Awaiting the record". Never guess the outcome.
 - [ ] Footer copy: "The 119th Congress ends on January 3, 2027. Bills still in Congress then expire. A bill on the President's desk has ten days, not counting Sundays: unsigned, it becomes law, unless Congress has adjourned and so cannot take it back (a pocket veto)."
-- [ ] Port, regenerate golden, test, commit: "Show the signing window and recognize pocket vetoes".
+- [ ] Port, regenerate golden, test, commit: "Show the signing deadline on bills awaiting the President".
 
 ### Task 4: Report a signing or veto from the news as not yet official
 
@@ -110,7 +111,7 @@ Decided Dec 24: no reset. The 119th Congress stays on the site and the 120th is 
 **Files:** `js/app.js` (`tally`, `prepList`), `css/styles.css`, `TallyView.swift`; test `tests/search.test.mjs`.
 
 - [ ] Test: with a fixture list, the line reads "All of the 119th Congress: N became law · M on the President's desk · K vetoed." With the list blocked, there is no such line.
-- [ ] Count from `index.json`: law is `stage == "law"`; desk is latest action "Presented to President"; vetoed matches the veto wording from Task 3.
+- [ ] Count from `index.json`: law is `stage == "law"`; desk is latest action "Presented to President"; vetoed is latest action starting "Vetoed by President".
 - [ ] Label the existing chips "On this page". On iPhone, which has no full list, change only the label.
 - [ ] Check N against `api.congress.gov/v3/law/119` (`pagination.count`) and explain any gap before shipping.
 - [ ] Commit: "Show counts for the whole Congress".
