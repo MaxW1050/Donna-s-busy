@@ -28,14 +28,24 @@
   "total": 20,
   "parts": [
    {
-    "key": "law",
-    "count": 3,
-    "label": "became law"
+    "key": "first",
+    "count": 14,
+    "label": "passed at least one chamber"
+   },
+   {
+    "key": "second",
+    "count": 9,
+    "label": "passed both chambers"
    },
    {
     "key": "cleared",
-    "count": 4,
-    "label": "cleared for the President"
+    "count": 9,
+    "label": "sent or cleared to the President"
+   },
+   {
+    "key": "law",
+    "count": 3,
+    "label": "became law"
    },
    {
     "key": "vetoed",
@@ -51,21 +61,6 @@
     "key": "expired",
     "count": 4,
     "label": "expired"
-   },
-   {
-    "key": "first",
-    "count": 3,
-    "label": "passed one chamber"
-   },
-   {
-    "key": "committee",
-    "count": 1,
-    "label": "reported by committee"
-   },
-   {
-    "key": "introduced",
-    "count": 1,
-    "label": "introduced"
    }
   ]
  },

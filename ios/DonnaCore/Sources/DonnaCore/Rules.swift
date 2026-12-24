@@ -689,19 +689,23 @@ public struct Rules: Sendable {
 
     // MARK: List
 
+    /// Running totals: a bill is in every count it got to ("passed both chambers" includes the laws), and in one for
+    /// how it ended, if it has.
     public func tally() -> Tally {
         let bills = snapshot.tracker.bills
         var counts: [String: Int] = [:]
         for bill in bills {
-            let key = bill.rejected == true ? "rejected" : bill.vetoed == true ? "vetoed" : isExpired(bill) ? "expired" : bill.cleared == true ? "cleared" : bill.stage
-            counts[key, default: 0] += 1
+            let reach = bill.stage == "law" || bill.cleared == true || bill.vetoed == true ? 3 : bill.stage == "second" ? 2 : bill.stage == "first" ? 1 : 0
+            for key in ["first", "second", "cleared"].prefix(reach) { counts[key, default: 0] += 1 }
+            if let end = bill.stage == "law" ? "law" : bill.vetoed == true ? "vetoed" : bill.rejected == true ? "rejected" : isExpired(bill) ? "expired" : nil {
+                counts[end, default: 0] += 1
+            }
         }
         let labels = [
-            "rejected": "voted down", "vetoed": "vetoed by the President", "law": "became law", "expired": "expired",
-            "cleared": "cleared for the President", "second": "passed both chambers", "first": "passed one chamber",
-            "committee": "reported by committee", "introduced": "introduced",
+            "first": "passed at least one chamber", "second": "passed both chambers", "cleared": "sent or cleared to the President",
+            "law": "became law", "vetoed": "vetoed by the President", "rejected": "voted down", "expired": "expired",
         ]
-        let order = ["law", "cleared", "vetoed", "rejected", "expired", "second", "first", "committee", "introduced"]
+        let order = ["first", "second", "cleared", "law", "vetoed", "rejected", "expired"]
         let parts = order.compactMap { key in
             counts[key].map { TallyPart(key: key, count: $0, label: labels[key] ?? key) }
         }
