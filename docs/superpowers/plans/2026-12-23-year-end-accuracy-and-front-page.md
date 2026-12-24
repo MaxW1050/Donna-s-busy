@@ -35,14 +35,14 @@ Do the tasks in order. Tasks 1 to 4 are time-bound; 5 to 9 are not, except that 
 - Pollers stay gentle: few requests, stop quietly on errors.
 - Before each push: `python3 -m unittest discover -s tests` and `git pull --rebase`.
 - A news report never moves a bill's line.
-- Visual tasks (3, 6, 8) start with `frontend-design:frontend-design` and end with `design:design-critique`; 8 also gets `design:accessibility-review`.
+- Visual tasks (3, 8) start with `frontend-design:frontend-design` and end with `design:design-critique`; 8 also gets `design:accessibility-review`.
 
 ## Review Focus
 
 - An enacted bill with no "Signed by President." action: no signature is claimed (Task 1).
 - A presentment whose ten days cross Sundays and New Year: the date is right (Task 3).
 - "Trump set to sign farm bill" and "Trump signs order on food stamps under farm bill": neither is a signing (Task 4).
-- A week with no bill at three headlines: no empty "In the news" heading (Task 6).
+- A day with no headlines at all: the default list still reads sensibly, ordered by progress (Task 6).
 - "hr1" exists in both Congresses: neither takes the other's history, buzz or companion (Task 2).
 
 ---
@@ -111,18 +111,17 @@ Decided Dec 24: the report shows in History only. It changes nothing on the prog
 
 Skipped for now (decided Dec 24). Do not build it.
 
-### Task 6: Put the news at the top
+### Task 6: Open the page sorted by media buzz
 
-The farm bill is 93rd of 104 in the default order.
+Decided Dec 24: the page and app start sorted by "Media buzz", in place of "Recently moved". No separate "In the news" group.
 
-**Files:** `js/app.js` (`render`), `css/styles.css`, `ListQuery.swift`, `Rules.swift`, `BillListView.swift`; tests `tests/search.test.mjs`, `ListQueryTests.swift`.
+**Files:** `index.html` (`#sort`), `js/app.js` (`readParams`, `writeParams`), the iPhone app's starting sort (`ios/DonnasBusy/AppModel.swift`), `README.md`; test `tests/search.test.mjs`.
 
-**Interfaces:** Produces `frontPage(rows, buzz) -> {news, rest}`: `news` is at most 5 bills with 3 or more headlines, most first; `rest` is the others in their existing order.
-
-- [ ] Test: counts 34, 20, 1, 1 give a two-bill `news` group; all below 3 gives none and no heading.
-- [ ] Show "In the news this week" and "Recently moved" headings only on the default view (no search, no count picked, default sort).
-- [ ] Spot-check this week's headlines for bills the matcher missed; only 4 bills register. Record the result; change matching only in a separate task.
-- [ ] Port, regenerate golden, test, commit: "Lead the list with bills in the news".
+- [ ] Test: with no address setting the menu reads "Media buzz" and the list runs from most headlines to fewest; `?sort=updated` still gives "Recently moved" and survives a reload.
+- [ ] Make "Media buzz" the first and selected choice. `writeParams` leaves out `sort=buzz` and writes `sort=updated`.
+- [ ] Bills with equal buzz keep sorting by progress, as now.
+- [ ] Set the same start on iPhone. Update the README where it says recently moved comes first.
+- [ ] Regenerate golden, run all tests, commit: "Open the list sorted by media buzz".
 
 ### Task 7: Refresh descriptions and say what is not tracked
 
