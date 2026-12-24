@@ -352,6 +352,16 @@
    "suggested": [],
    "title": "504 Modernization and Small Manufacturer Enhancement Act of 2026"
   },
+  "hr1041": {
+   "names": [
+    "2nd amendment protection act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "2nd amendment protection act"
+   ],
+   "title": "Veterans 2nd Amendment Protection Act"
+  },
   "hr10443": {
    "names": [
     "abilityone bill"
@@ -375,6 +385,14 @@
     "utah wildfire research institute act"
    ],
    "title": "Utah Wildfire Research Institute Act of 2025"
+  },
+  "hr1077": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "geothermal act"
+   ],
+   "title": "STEAM Act"
   },
   "hr11142": {
    "names": [],
@@ -517,6 +535,12 @@
    "suggested": [],
    "title": "To remove restrictions from a parcel of land in Paducah, Kentucky."
   },
+  "hr1329": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Smithsonian American Women\u2019s History Museum Act"
+  },
   "hr1342": {
    "names": [],
    "stage": "first",
@@ -524,6 +548,12 @@
     "disaster assistance act"
    ],
    "title": "Stopping Political Discrimination in Disaster Assistance Act"
+  },
+  "hr1352": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To designate the General George C. Marshall House, in the Commonwealth of Virginia, as an affiliated area of the National Park System, and for other purposes."
   },
   "hr1372": {
    "names": [],
@@ -911,6 +941,18 @@
    ],
    "title": "Diesel Emissions Reduction Act of 2025"
   },
+  "hr2145": {
+   "names": [
+    "recycling act",
+    "recycling infrastructure act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "recycling act",
+    "recycling infrastructure act"
+   ],
+   "title": "Recycling Infrastructure and Accessibility Act of 2025"
+  },
   "hr2152": {
    "names": [],
    "stage": "committee",
@@ -1141,6 +1183,12 @@
    ],
    "title": "Aviation Medication Transparency Act of 2025"
   },
+  "hr2616": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Stopping Indoctrination and Protecting Kids Act"
+  },
   "hr2625": {
    "names": [],
    "stage": "second",
@@ -1242,12 +1290,14 @@
   "hr2860": {
    "names": [
     "northwest straits act",
-    "northwest straits marine act"
+    "northwest straits marine act",
+    "northwest straits marine conservation act"
    ],
    "stage": "first",
    "suggested": [
     "northwest straits act",
-    "northwest straits marine act"
+    "northwest straits marine act",
+    "northwest straits marine conservation act"
    ],
    "title": "Northwest Straits Marine Conservation Initiative Reauthorization Act of 2025"
   },
@@ -1263,6 +1313,12 @@
    "suggested": [],
    "title": "To authorize, ratify, and confirm the Agreement of Settlement and Compromise to Resolve the Akwesasne Mohawk Land Claim in the State of New York, and for other purposes."
   },
+  "hr2954": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Veterans\u2019 Transition to Trucking Act of 2025"
+  },
   "hr2978": {
    "names": [
     "guard act"
@@ -1272,6 +1328,14 @@
     "guard act"
    ],
    "title": "GUARD Act"
+  },
+  "hr301": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "geothermal bill"
+   ],
+   "title": "GEO Act"
   },
   "hr3029": {
    "names": [],
@@ -1311,6 +1375,16 @@
    "suggested": [],
    "title": "RPM Access Act"
   },
+  "hr3164": {
+   "names": [
+    "pharmacist services act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "pharmacist services act"
+   ],
+   "title": "Ensuring Community Access to Pharmacist Services Act"
+  },
   "hr3168": {
    "names": [
     "earthquake bill"
@@ -1342,6 +1416,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 80 Prospect Street in Avon, New York, as the \"Officer Anthony Mazurkiewicz Memorial Post Office Building\"."
+  },
+  "hr3234": {
+   "names": [
+    "reciprocal deposits act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "reciprocal deposits act"
+   ],
+   "title": "Keeping Deposits Local Act"
   },
   "hr3276": {
    "names": [],
@@ -1453,6 +1537,16 @@
    "suggested": [],
    "title": "Direct Seller and Real Estate Agent Harmonization Act"
   },
+  "hr3497": {
+   "names": [
+    "medal of sacrifice act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "medal of sacrifice act"
+   ],
+   "title": "Medal of Sacrifice Act"
+  },
   "hr3514": {
    "names": [],
    "stage": "first",
@@ -1562,6 +1656,17 @@
     "refuel act"
    ],
    "title": "Nuclear REFUEL (Recycling Efficient Fuels Utilizing Expedited Licensing) Act"
+  },
+  "hr398": {
+   "names": [
+    "geothermal cost bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "geothermal bill",
+    "geothermal cost bill"
+   ],
+   "title": "Geothermal Cost-Recovery Authority Act of 2025"
   },
   "hr4093": {
    "names": [],
@@ -1744,6 +1849,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To make technical amendments to title 49, United States Code, as necessary to improve the Code."
+  },
+  "hr4544": {
+   "names": [
+    "banking act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "banking act"
+   ],
+   "title": "American Access to Banking Act"
   },
   "hr4584": {
    "names": [],
@@ -1972,6 +2087,16 @@
    ],
    "title": "Claiming Age Clarity Act"
   },
+  "hr5317": {
+   "names": [
+    "brokered deposit act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "brokered deposit act"
+   ],
+   "title": "Community Bank Deposit Access Act of 2025"
+  },
   "hr5334": {
    "names": [
     "russia sanctions act"
@@ -2065,6 +2190,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "End Transcript Withholding for Veterans Act"
+  },
+  "hr5437": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Protection of Lawful Commerce in Stone Slab Products Act"
   },
   "hr5439": {
    "names": [
@@ -2206,6 +2337,14 @@
    "suggested": [],
    "title": "Non-Domiciled CDL Integrity Act"
   },
+  "hr5694": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "marine mammal act"
+   ],
+   "title": "ARTIST Act"
+  },
   "hr5723": {
    "names": [
     "va disability exams act"
@@ -2270,14 +2409,22 @@
    ],
    "title": "Eviction Helpline Act"
   },
+  "hr5911": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Crystal Reservoir Conveyance Act"
+  },
   "hr5929": {
    "names": [
-    "critical minerals supply act"
+    "critical minerals supply act",
+    "critical minerals supply chain act"
    ],
    "stage": "committee",
    "suggested": [
     "critical minerals act",
-    "critical minerals supply act"
+    "critical minerals supply act",
+    "critical minerals supply chain act"
    ],
    "title": "Critical Minerals Supply Chain Resiliency Act of 2026"
   },
@@ -2325,6 +2472,16 @@
    "suggested": [],
    "title": "Legislative Branch Agencies Clarification Act"
   },
+  "hr6047": {
+   "names": [
+    "veterans benefits expansion act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "veterans benefits expansion act"
+   ],
+   "title": "Sharri Briley and Eric Edmundson Veterans Benefits Expansion Act of 2026"
+  },
   "hr6048": {
    "names": [
     "ndo fairness act"
@@ -2358,6 +2515,14 @@
     "robocall act"
    ],
    "title": "Foreign Robocall Elimination Act"
+  },
+  "hr6162": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "pueblo lands act"
+   ],
+   "title": "Albuquerque Indian School Act of 2025"
   },
   "hr6207": {
    "names": [
@@ -2748,6 +2913,12 @@
    ],
    "title": "CRUISE Act"
   },
+  "hr7086": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Equitable Access to School Facilities Act"
+  },
   "hr7128": {
    "names": [
     "tria bill",
@@ -2863,11 +3034,23 @@
    ],
    "title": "Energy Threat Analysis Center Act of 2026"
   },
+  "hr7362": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Form 5500 Filing Simplification Act"
+  },
   "hr7365": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1225 Kempsville Road in Virginia Beach, Virginia, as the \"Colonel Edward Shames Post Office Building\"."
+  },
+  "hr7389": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Motor Vehicle Modernization Act of 2026"
   },
   "hr7396": {
    "names": [
@@ -3161,6 +3344,18 @@
    ],
    "title": "Science of Reading Act of 2026"
   },
+  "hr7891": {
+   "names": [
+    "student aid bill",
+    "student aid fraud bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "student aid bill",
+    "student aid fraud bill"
+   ],
+   "title": "Student Aid Fraud Oversight and Accountability Act of 2026"
+  },
   "hr7892": {
    "names": [
     "ghost student act"
@@ -3304,6 +3499,18 @@
     "credit reporting accuracy act"
    ],
    "title": "Fair Credit Reporting Reseller Accuracy Act"
+  },
+  "hr8163": {
+   "names": [
+    "medicare reimbursement bill",
+    "physician fee bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "medicare reimbursement bill",
+    "physician fee bill"
+   ],
+   "title": "Provider Reimbursement Stability Act of 2026"
   },
   "hr8168": {
    "names": [],
@@ -3821,6 +4028,28 @@
    ],
    "title": "Putting Patients First by Strengthening Provider Accountability in FECA Act"
   },
+  "hr8870": {
+   "names": [
+    "surface transportation bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "surface transportation bill"
+   ],
+   "title": "BUILD America 250 Act"
+  },
+  "hr8871": {
+   "names": [
+    "dme scammer bill",
+    "dme scammer prevention bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "dme scammer bill",
+    "dme scammer prevention bill"
+   ],
+   "title": "DME Scammer Prevention Act of 2026"
+  },
   "hr8873": {
    "names": [
     "covid unemployment fraud bill"
@@ -3844,6 +4073,16 @@
     "homeland security capabilities preservation act"
    ],
    "title": "Homeland Security Capabilities Preservation Reporting Act of 2026"
+  },
+  "hr8875": {
+   "names": [
+    "home dialysis act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "home dialysis act"
+   ],
+   "title": "Improving Home Dialysis Act of 2026"
   },
   "hr8879": {
    "names": [
@@ -3884,6 +4123,16 @@
     "antitrust bill"
    ],
    "title": "Main Street Competes Act"
+  },
+  "hr8883": {
+   "names": [
+    "hospice bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "hospice bill"
+   ],
+   "title": "Protecting Seniors and Stopping Fraudsters Act"
   },
   "hr8884": {
    "names": [
@@ -3950,6 +4199,12 @@
     "sinkhole mapping act"
    ],
    "title": "Sinkhole Mapping Act of 2025"
+  },
+  "hr9010": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Making appropriations for the Legislative Branch for the fiscal year ending September 30, 2027, and for other purposes."
   },
   "hr9022": {
    "names": [],
@@ -4901,6 +5156,12 @@
    ],
    "title": "Providing for consideration of the bill (H.R. 2102) to amend title 10, United States Code, to provide for concurrent receipt of veterans' disability compensation and retired pay for disability retirees with combat-related disabilities, and for other purposes."
   },
+  "hres1333": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 8646) making appropriations for Agriculture, Rural Development, Food and Drug Administration, and Related Agencies programs for the fiscal year ending September 30, 2027, and for other purposes; providing for consideration of the bill (H.R. 7726) to amend the Child Care and Development Block Grant Act of 1990 to withhold funds from noncompliant States under such Act; providing for consideration of the bill (H.R. 7892) to amend the Higher Education Act of 1965 to require to the Secretary of Education to use an identity fraud detection system to review each FAFSA to determine whether the FAFSA presents a reasonable suspicion of identity fraud; and providing for consideration of the bill (H.R. 8872) to amend part A of title IV of the Social Security Act to target funds to low-income families, strengthen program integrity guardrails for State expenditure of funds, require measurement of improper payments, and establish goals for eliminating fraud and improper payments under the program of block grants to States for temporary assistance for needy families, and for other purposes."
+  },
   "hres1335": {
    "names": [],
    "stage": "first",
@@ -5365,6 +5626,14 @@
     "continental divide bill"
    ],
    "title": "Continental Divide National Scenic Trail Completion Act"
+  },
+  "s1473": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "chip act"
+   ],
+   "title": "Stop Stealing our Chips Act"
   },
   "s1510": {
    "names": [
@@ -6395,6 +6664,14 @@
    ],
    "title": "A bill to permit visiting dignitaries and service members from Taiwan to display the flag of the Republic of China."
   },
+  "s3023": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "cloud storage act"
+   ],
+   "title": "Safe Cloud Storage Act"
+  },
   "s3041": {
    "names": [],
    "stage": "first",
@@ -7392,6 +7669,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\"."
+  },
+  "s4530": {
+   "names": [
+    "capitol police retirement act",
+    "capitol police bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "capitol police retirement act",
+    "capitol police bill"
+   ],
+   "title": "A bill to amend chapters 83 and 84 of title 5, United States Code, to authorize an increase of the retirement age for members of the Capitol Police."
   },
   "s4538": {
    "names": [],
@@ -8407,6 +8696,18 @@
    "suggested": [],
    "title": "A resolution honoring the life and service of United States Marine Corps veteran Nicholas Douglas Quets, expressing condolences to his family, and condemning cartel violence."
   },
+  "sres676": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing and honoring National Mushroom Day and the contributions of Chester and Berks Counties to the national mushroom industry and to healthy diets."
+  },
+  "sres727": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the designation of May 29, 2026, as \"Mental Health Awareness in Agriculture Day\" to raise awareness around mental health in the agricultural industry and workforce and to continue to reduce stigma associated with mental illness."
+  },
   "sres741": {
    "names": [],
    "stage": "first",
@@ -8418,6 +8719,36 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution commemorating the 70th anniversary of the United States Forest Service Institute of Pacific Islands Forestry."
+  },
+  "sres747": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of May 2026 as \"Renewable Fuels Month\" to recognize the important role that renewable fuels play in lowering fuel prices for consumers, lessening reliance on foreign adversaries, supporting rural communities, and reducing carbon impacts."
+  },
+  "sres749": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating May 2026 as \"Older Americans Month\"."
+  },
+  "sres750": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing \"National Public Works Week\" and the contributions of public works professionals."
+  },
+  "sres751": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating May 2026 as \"ALS Awareness Month\"."
+  },
+  "sres755": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life of the Honorable Donald W. Riegle, Jr., former Senator for the State of Michigan."
   },
   "sres757": {
    "names": [],
