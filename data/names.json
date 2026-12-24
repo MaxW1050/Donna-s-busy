@@ -48,6 +48,12 @@
    "suggested": [],
    "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with presidentially designated terrorist organizations in the Western Hemisphere."
   },
+  "hconres64": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To direct the removal of United States Armed Forces from hostilities within or against Venezuela that have not been authorized by Congress."
+  },
   "hconres66": {
    "names": [],
    "stage": "second",
@@ -510,6 +516,16 @@
     "eviction act"
    ],
    "title": "Respect State Housing Laws Act"
+  },
+  "hr1098": {
+   "names": [
+    "junior duck stamp act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "junior duck stamp act"
+   ],
+   "title": "To reauthorize the Junior Duck Stamp Conservation and Design Program Act of 1994."
   },
   "hr1110": {
    "names": [
@@ -1768,17 +1784,47 @@
    ],
    "title": "Accreditation for College Excellence Act of 2025"
   },
+  "hr2528": {
+   "names": [
+    "association health plans act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "association health plans act"
+   ],
+   "title": "Association Health Plans Act"
+  },
   "hr255": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "To name the Department of Veterans Affairs community-based outpatient clinic in Lubbock, Texas, as the \"Lieutenant General Bernie Mittemeyer VA Clinic\"."
   },
+  "hr2550": {
+   "names": [
+    "workforce act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "workforce act"
+   ],
+   "title": "Protect America's Workforce Act"
+  },
   "hr2555": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "Freedom of Association in Higher Education Act of 2026"
+  },
+  "hr2571": {
+   "names": [
+    "self insurance act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "self insurance act"
+   ],
+   "title": "Self-Insurance Protection Act"
   },
   "hr2592": {
    "names": [],
@@ -2309,6 +2355,12 @@
    "suggested": [],
    "title": "To authorize the President to award the Medal of Honor to James Capers, Jr., for acts of valor as a member of the Marine Corps during the Vietnam War."
   },
+  "hr3383": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Incentivizing New Ventures and Economic Strength Through Capital Formation Act of 2025"
+  },
   "hr3390": {
    "names": [],
    "stage": "first",
@@ -2520,6 +2572,36 @@
    "suggested": [],
    "title": "Southcentral Foundation Land Transfer Act of 2025"
   },
+  "hr3628": {
+   "names": [
+    "reliability act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "reliability act"
+   ],
+   "title": "State Planning for Reliability and Affordability Act"
+  },
+  "hr3632": {
+   "names": [
+    "power plant reliability act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "power plant reliability act"
+   ],
+   "title": "Power Plant Reliability Act of 2025"
+  },
+  "hr3638": {
+   "names": [
+    "electric supply chain act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "electric supply chain act"
+   ],
+   "title": "Electric Supply Chain Act"
+  },
   "hr3657": {
    "names": [
     "hydropower licensing act"
@@ -2529,6 +2611,16 @@
     "hydropower licensing act"
    ],
    "title": "Hydropower Licensing Transparency Act"
+  },
+  "hr3668": {
+   "names": [
+    "pipeline review act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "pipeline review act"
+   ],
+   "title": "Improving Interagency Coordination for Pipeline Reviews Act"
   },
   "hr3679": {
    "names": [],
@@ -2664,6 +2756,16 @@
    ],
    "title": "To amend the Mineral Leasing Act for Acquired Lands to make that Act applicable to hardrock minerals."
   },
+  "hr3898": {
+   "names": [
+    "permit act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "permit act"
+   ],
+   "title": "PERMIT Act"
+  },
   "hr390": {
    "names": [],
    "stage": "first",
@@ -2717,6 +2819,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Protecting Private Job Creators Act"
+  },
+  "hr3962": {
+   "names": [
+    "estuaries act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "estuaries act"
+   ],
+   "title": "ESTUARIES Act"
   },
   "hr3978": {
    "names": [
@@ -2808,6 +2920,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "SEED Act of 2025"
+  },
+  "hr4183": {
+   "names": [
+    "maritime commission act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "maritime commission act"
+   ],
+   "title": "Federal Maritime Commission Reauthorization Act of 2025"
   },
   "hr4214": {
    "names": [
@@ -2964,6 +3086,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Caribbean Basin Security Initiative Authorization Act"
+  },
+  "hr4371": {
+   "names": [
+    "kayla hamilton act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "kayla hamilton act"
+   ],
+   "title": "Kayla Hamilton Act"
   },
   "hr4382": {
    "names": [
@@ -3622,6 +3754,16 @@
    ],
    "title": "Medically Tailored Home-Delivered Meals Program Pilot Act"
   },
+  "hr5457": {
+   "names": [
+    "software act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "software act"
+   ],
+   "title": "Strengthening Agency Management and Oversight of Software Assets Act"
+  },
   "hr5470": {
    "names": [],
    "stage": "committee",
@@ -3915,6 +4057,16 @@
    ],
    "title": "FCRA Liability Harmonization Act"
   },
+  "hr5778": {
+   "names": [
+    "employee ownership act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "employee ownership act"
+   ],
+   "title": "Improving SBA Engagement on Employee Ownership Act"
+  },
   "hr5783": {
    "names": [],
    "stage": "committee",
@@ -3942,6 +4094,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Unfunded Mandates Accountability and Transparency Act of 2025"
+  },
+  "hr5810": {
+   "names": [
+    "federal supervisor training act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "federal supervisor training act"
+   ],
+   "title": "Federal Supervisor Education Act"
   },
   "hr5831": {
    "names": [],
@@ -8572,6 +8734,30 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 1834) to advance policy priorities that will break the gridlock."
   },
+  "hres923": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the service and sacrifice of United States Army Specialist Sarah Beckstrom and United States Air Force Staff Sergeant Andrew Wolfe, who were tragically shot in Washington, D.C., in a targeted assault against United States service members on November 26, 2025."
+  },
+  "hres951": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 4776) to amend the National Environmental Policy Act of 1969 to clarify ambiguous provisions and facilitate a more efficient, effective, and timely environmental review process; providing for consideration of the bill (H.R. 1366) to provide for the location of multiple hardrock mining mill sites, to establish the Abandoned Hardrock Mine Fund, and for other purposes; providing for consideration of the bill (H.R. 845) to require the Secretary of the Interior to reissue regulations removing the gray wolf from the list of endangered and threatened wildlife under the Endangered Species Act of 1973; providing for consideration of the bill (H.R. 3616) to require the Federal Energy Regulatory Commission to review regulations that may affect the reliable operation of the bulk-power system; providing for consideration of the bill (H.R. 3632) to amend the Federal Power Act to adjust the requirements for orders, rules, and regulations relating to furnishing adequate service, to require owners or operators of generating facilities to provide notice of planned retirements of certain electric generating units, and for other purposes; and providing for consideration of the bill (H.R. 4371) to amend the William Wilberforce Trafficking Victims Protection Reauthorization Act of 2008 to enhance efforts to combat the trafficking of children."
+  },
+  "hres953": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 6703) to ensure access to affordable health insurance; providing for consideration of the bill (H.R. 498) to amend title XIX of the Social Security Act to prohibit Federal Medicaid funding for gender transition procedures for minors; providing for consideration of the bill (H.R. 3492) to amend section 116 of title 18, United States Code, with respect to genital and bodily mutilation and chemical castration of minors; and relating to consideration of the bill (H.R. 4776) to amend the National Environmental Policy Act of 1969 to clarify ambiguous provisions and facilitate a more efficient, effective, and timely environmental review process."
+  },
+  "hres954": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing a Member to a certain standing committee of the House of Representatives."
+  },
   "hres965": {
    "names": [],
    "stage": "first",
@@ -8667,6 +8853,16 @@
     "biosimilar bill"
    ],
    "title": "Affordable Prescriptions for Patients Act"
+  },
+  "s1049": {
+   "names": [
+    "anti trafficking act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "anti trafficking act"
+   ],
+   "title": "Preventing Child Trafficking Act of 2025"
   },
   "s1051": {
    "names": [
@@ -10182,12 +10378,14 @@
   "s284": {
    "names": [
     "congressional award act",
-    "congressional award program act"
+    "congressional award program act",
+    "congressional award program reauthorization act"
    ],
    "stage": "law",
    "suggested": [
     "congressional award act",
-    "congressional award program act"
+    "congressional award program act",
+    "congressional award program reauthorization act"
    ],
    "title": "Congressional Award Program Reauthorization Act"
   },
@@ -10356,6 +10554,16 @@
     "taiwan flag bill"
    ],
    "title": "A bill to permit visiting dignitaries and service members from Taiwan to display the flag of the Republic of China."
+  },
+  "s3021": {
+   "names": [
+    "child pornography act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "child pornography act"
+   ],
+   "title": "ENFORCE Act"
   },
   "s3023": {
    "names": [],
@@ -10754,6 +10962,12 @@
    "suggested": [],
    "title": "A bill to authorize, ratify, and confirm the Agreement of Settlement and Compromise to Resolve the Akwesasne Mohawk Land Claim in the State of New York, and for other purposes."
   },
+  "s3490": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "National Historical Park and National Historic Landmark Establishment and Boundary Adjustments Act of 2025"
+  },
   "s3493": {
    "names": [],
    "stage": "first",
@@ -10811,6 +11025,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Upper Raritan River Watershed Wild and Scenic River Study Act of 2025"
+  },
+  "s355": {
+   "names": [
+    "fda modernization act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "fda modernization act"
+   ],
+   "title": "FDA Modernization Act 3.0"
   },
   "s356": {
    "names": [
@@ -11138,6 +11362,18 @@
     "public safety officers bill"
    ],
    "title": "Officer John Barnes and Chief Michael Ansbro Public Safety Officers' Benefit Program Expansion Act of 2026"
+  },
+  "s390": {
+   "names": [
+    "native communities act",
+    "badges act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "native communities act",
+    "badges act"
+   ],
+   "title": "BADGES for Native Communities Act"
   },
   "s3900": {
    "names": [
@@ -12289,6 +12525,16 @@
    "suggested": [],
    "title": "A bill to make technical changes to the Bipartisan American Affordability and Jobs Act of 2026 and the amendments made by that Act, and for other purposes."
   },
+  "s594": {
+   "names": [
+    "disaster recovery act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "disaster recovery act"
+   ],
+   "title": "HELP Response and Recovery Act"
+  },
   "s5948": {
    "names": [],
    "stage": "second",
@@ -12351,6 +12597,28 @@
    "suggested": [],
    "title": "Export Controls Modernization Act of 2026"
   },
+  "s610": {
+   "names": [
+    "vetsuccess act",
+    "vetsuccess on campus act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "vetsuccess act",
+    "vetsuccess on campus act"
+   ],
+   "title": "Ensuring VetSuccess On Campus Act of 2025"
+  },
+  "s612": {
+   "names": [
+    "native american tourism act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "native american tourism act"
+   ],
+   "title": "A bill to amend the Native American Tourism and Improving Visitor Experience Act to authorize grants to Indian tribes, tribal organizations, and Native Hawaiian organizations, and for other purposes."
+  },
   "s620": {
    "names": [
     "veterinary services act"
@@ -12360,6 +12628,24 @@
     "veterinary services act"
    ],
    "title": "Veterinary Services to Improve Public Health in Rural Communities Act"
+  },
+  "s621": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to accept the request to revoke the charter of incorporation of the Lower Sioux Indian Community in the State of Minnesota at the request of that Community, and for other purposes."
+  },
+  "s622": {
+   "names": [
+    "leech lake bill",
+    "leech lake reservation bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "leech lake bill",
+    "leech lake reservation bill"
+   ],
+   "title": "Leech Lake Reservation Restoration Amendments Act of 2025"
   },
   "s629": {
    "names": [
@@ -12378,6 +12664,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A bill to amend the Act of June 22, 1948."
+  },
+  "s640": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Technical Corrections to the Northwestern New Mexico Rural Water Projects Act, Taos Pueblo Indian Water Rights Settlement Act, and Aamodt Litigation Settlement Act"
+  },
+  "s642": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Keweenaw Bay Indian Community Land Claim Settlement Act of 2025"
   },
   "s645": {
    "names": [
@@ -12464,6 +12762,16 @@
    ],
    "title": "Tribal Trust Land Homeownership Act of 2025"
   },
+  "s727": {
+   "names": [
+    "customs retirement bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "customs retirement bill"
+   ],
+   "title": "U.S. Customs and Border Protection Officer Retirement Technical Corrections Act"
+  },
   "s736": {
    "names": [
     "prison contraband act"
@@ -12473,6 +12781,12 @@
     "prison contraband act"
    ],
    "title": "Lieutenant Osvaldo Albarati Stopping Prison Contraband Act"
+  },
+  "s748": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to reaffirm the applicability of the Indian Reorganization Act to the Lytton Rancheria of California, and for other purposes."
   },
   "s759": {
    "names": [
@@ -12587,6 +12901,16 @@
    "suggested": [],
    "title": "Royalty Transparency Act"
   },
+  "s856": {
+   "names": [
+    "foreign influence act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "foreign influence act"
+   ],
+   "title": "Disclosing Foreign Influence in Lobbying Act"
+  },
   "s858": {
    "names": [],
    "stage": "law",
@@ -12603,6 +12927,16 @@
     "disaster assistance simplification act"
    ],
    "title": "Disaster Assistance Simplification Act"
+  },
+  "s865": {
+   "names": [
+    "lobbying disclosure act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "lobbying disclosure act"
+   ],
+   "title": "Lobbying Disclosure Improvement Act"
   },
   "s872": {
    "names": [],
@@ -12823,6 +13157,12 @@
    "suggested": [],
    "title": "A resolution supporting the designation of October 30 as the \"International Day of Political Prisoners\"."
   },
+  "sres492": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing community care as an essential tool for meeting the health care needs of the veterans of the United States."
+  },
   "sres503": {
    "names": [],
    "stage": "first",
@@ -12846,6 +13186,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution commending Centenary College of Louisiana on the occasion of its bicentennial and its years of service to the State of Louisiana and the United States."
+  },
+  "sres546": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 2025 as \"National Hospice and Palliative Care Month\"."
+  },
+  "sres566": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing that care provided by employees of the Department of Veterans Affairs is essential for meeting the health care needs of veterans of the United States."
   },
   "sres570": {
    "names": [],
