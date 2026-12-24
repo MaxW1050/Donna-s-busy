@@ -788,7 +788,8 @@
     "how": "congress.gov"
    },
    "vetoed": true,
-   "vetoFinal": true
+   "vetoFinal": true,
+   "pocketVetoed": true
   },
   {
    "id": "hr3857",

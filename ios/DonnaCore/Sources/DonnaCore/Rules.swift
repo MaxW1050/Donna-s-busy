@@ -204,7 +204,8 @@ public struct Rules: Sendable {
 
     private func supersededText(_ bill: Bill) -> String {
         guard let partner = partners[bill.id] else { return "" }
-        let what = partner.stage == "law" ? " became law, " : " was presented to the President, "
+        let what = partner.stage == "law" ? " became law, "
+            : partner.pocketVetoed == true ? " was pocket vetoed, " : " was presented to the President, "
         return "Superseded.\n" + partner.number + what + Rules.formatDate(partner.updated)
     }
 
@@ -493,7 +494,7 @@ public struct Rules: Sendable {
         let stopped = bill.vetoed == true || bill.rejected == true
         let dead = bill.rejected == true || bill.vetoFinal == true
         let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : bill.vetoed == true ? .veto : .none
-        let stageName = (bill.vetoed == true ? "Vetoed by the President"
+        let stageName = (bill.vetoed == true ? (bill.pocketVetoed == true ? "Pocket vetoed" : "Vetoed") + " by the President"
             : bill.rejected == true ? "Rejected"
             : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true)) + (gone ? ", superseded" : "")
         let waiting = step < count && !stopped && !gone

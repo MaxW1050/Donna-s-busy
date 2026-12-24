@@ -2453,7 +2453,7 @@
     "reach": 4,
     "percent": 80,
     "outcome": "bad",
-    "stageName": "Vetoed by the President",
+    "stageName": "Pocket vetoed by the President",
     "duration": 0.5,
     "stations": [
      {

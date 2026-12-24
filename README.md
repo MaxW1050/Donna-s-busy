@@ -49,7 +49,7 @@ Orange also marks the "In session" popup, which says a chamber is sitting, not t
 
 Every bill in Congress is listed and searchable. The page shows the 100 bills that moved most recently, plus up to 20 others that are in the news this week. Nothing is picked, renamed or corrected by hand: titles, summaries, steps and history all come from the official record.
 
-A bill shows as **voted down** (red line) once a chamber fails to pass it and then tables the motion to reconsider, so it cannot vote again. A failed vote alone can be retried, and a failed vote under suspension of the rules never counts. A veto turns final when its Congress ends.
+A bill shows as **voted down** (red line) once a chamber fails to pass it and then tables the motion to reconsider, so it cannot vote again. A failed vote alone can be retried, and a failed vote under suspension of the rules never counts. A veto turns final when its Congress ends. A bill shows as **pocket vetoed** (red line) only once one has happened: its ten days closed with no signature after Congress had adjourned for good, or the record says so. Congress.gov's list of sessions gives the adjournment date. A date that has merely passed proves nothing, since with Congress still meeting the bill becomes law, and a signature gets a week to show up in the record before the label appears.
 
 **Where a bill waits in committee.** A bill still at Introduced gets a Committee tooltip from the latest referral to a full committee in its action log, for example "Referred to the Committee on Finance, May 11". A subcommittee never replaces the committee, and a bill sent to several committees names the first.
 

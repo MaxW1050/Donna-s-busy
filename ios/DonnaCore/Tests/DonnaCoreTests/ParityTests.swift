@@ -216,6 +216,7 @@ final class ParityTests: XCTestCase {
         XCTAssertTrue(popups.contains { $0.hasPrefix("Window ended") })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Vetoed by the President" && $0.meter.outcome == "bad" })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Rejected" })
+        XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Pocket vetoed by the President" && $0.meter.outcome == "bad" })
     }
 
     func testStepsMatch() throws {

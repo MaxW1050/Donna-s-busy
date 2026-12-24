@@ -1,0 +1,45 @@
+{
+    "congress": {
+        "endYear": "2008",
+        "name": "110th Congress",
+        "number": 110,
+        "sessions": [
+            {
+                "chamber": "House of Representatives",
+                "endDate": "2007-12-19",
+                "number": 1,
+                "startDate": "2007-01-04",
+                "type": "R"
+            },
+            {
+                "chamber": "Senate",
+                "endDate": "2007-12-19",
+                "number": 1,
+                "startDate": "2007-01-04",
+                "type": "R"
+            },
+            {
+                "chamber": "House of Representatives",
+                "endDate": "2009-01-03",
+                "number": 2,
+                "startDate": "2008-01-03",
+                "type": "R"
+            },
+            {
+                "chamber": "Senate",
+                "endDate": "2009-01-03",
+                "number": 2,
+                "startDate": "2008-01-03",
+                "type": "R"
+            }
+        ],
+        "startYear": "2007",
+        "updateDate": "2012-08-29T02:28:48Z",
+        "url": "https://api.congress.gov/v3/congress/110?format=json"
+    },
+    "request": {
+        "congress": "110",
+        "contentType": "application/json",
+        "format": "json"
+    }
+}

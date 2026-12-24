@@ -57,7 +57,7 @@
   const active = (b) => b.stage !== "law" && !b.rejected && !b.vetoed && !gone(b);
   const supersededText = (b) => {  // tipView shortens it like any tooltip
     const p = PARTNER.get(b.id);
-    return "Superseded.\n" + p.number + (p.stage === "law" ? " became law, " : " was presented to the President, ") + fmt(p.updated);
+    return "Superseded.\n" + p.number + (p.stage === "law" ? " became law, " : p.pocketVetoed ? " was pocket vetoed, " : " was presented to the President, ") + fmt(p.updated);
   };
 
   /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
@@ -293,7 +293,7 @@
        superseded line, and not over the President station of a joined partner line, where the joining line rises. */
     const withPop = !isGone && (!joined || step < N - 1);
     const { stopped, dead, result, waiting, reach, dur } = route(b);
-    const stageName = (b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared)) + (isGone ? ", superseded" : "");
+    const stageName = (b.vetoed ? (b.pocketVetoed ? "Pocket vetoed" : "Vetoed") + " by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared)) + (isGone ? ", superseded" : "");
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     /* Timing of the scroll-in: the line takes longer the further it goes (same speed for every bill), and a station lights up when the line reaches it */
     const key = (isTwin ? "t:" : "") + b.id;
@@ -427,7 +427,8 @@
       const [prefix, slug, origin] = KINDS[r[at.type]];
       /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
       const o = { id: r[at.type] + r[at.number], number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
-        updated: r[at.actionDate], status: r[at.action], vetoed: /^Vetoed by President/.test(r[at.action]), summary: "", events: [], tips: {}, short: true,
+        updated: r[at.actionDate], status: r[at.action], vetoed: /^(Pocket )?Vetoed by President/i.test(r[at.action]),
+        pocketVetoed: /^Pocket Vetoed/i.test(r[at.action]), vetoFinal: /^Pocket Vetoed/i.test(r[at.action]), summary: "", events: [], tips: {}, short: true,
         congressUrl: "https://www.congress.gov/bill/" + ordinal(data.congress) + "-congress/" + slug + "/" + r[at.number] };
       prep(o);
       if (!BY_ID.has(o.id)) BY_ID.set(o.id, o);  // its tooltips find it by id

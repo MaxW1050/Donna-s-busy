@@ -24,7 +24,7 @@ struct StepsSheet: View {
                     }
                     Text("Labels under each bar follow the bill's own path. A bill that starts in the Senate shows Senate, then House.")
                         .padding(.top, 6)
-                    Text("The 119th Congress ends on January 3, 2027. Bills that have not become law by then expire and would have to be reintroduced.")
+                    Text("The 119th Congress ends on January 3, 2027. Bills still in Congress then expire. A bill on the President's desk has ten days, not counting Sundays: unsigned, it becomes law, unless Congress has adjourned and so cannot take it back (a pocket veto).")
                     Text("Bill status is pulled automatically from the Congress.gov API, which is run by the Library of Congress. The step shown is worked out from each bill’s recorded actions, so check Congress.gov for the official record.")
                         .font(Theme.font(13, .regular, relativeTo: .footnote))
                         .padding(.top, 8)

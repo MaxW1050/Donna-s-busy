@@ -11,6 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
 import update_bills as ub  # noqa: E402
+import update_index  # noqa: E402
 
 ub.OFFLINE_DIR = str(HERE / "fixtures")
 
@@ -128,14 +129,19 @@ class StageTests(unittest.TestCase):
             self.assertEqual(dates, sorted(dates))
 
 
-def presented_bill(presented="2026-12-18", extra=(), today=date(2026, 12, 24)):
+def presented_bill(presented="2026-12-18", extra=(), today=date(2026, 12, 24), adjourned=None):
     """A House bill on the President's desk, built from made-up API responses."""
     actions = [{"actionDate": presented, "text": "Presented to President."}, *extra]
     bill = {"title": "Desk Act", "originChamber": "House", "introducedDate": "2026-01-05"}
 
+    sessions = [{"chamber": c, "number": 2, **({"endDate": adjourned} if adjourned else {})} for c in ("House of Representatives", "Senate")]
+
     def fetch(path, **params):
+        if path.startswith("congress/"):
+            return {"congress": {"sessions": sessions}}
         return {"actions": actions[::-1]} if path.endswith("/actions") else {"bill": bill}
 
+    ub.forget_fetches()
     with mock.patch.object(ub, "fetch", fetch):
         return ub.build_bill({"congress": 119, "type": "hr", "number": 1}, None, False, today)
 
@@ -155,7 +161,7 @@ class SigningDeadlineTests(unittest.TestCase):
     def test_a_signed_or_vetoed_bill_has_no_deadline(self):
         for text in ("Signed by President.", "Vetoed by President.", "Became Public Law No: 119-200."):
             with self.subTest(text):
-                self.assertNotIn("signBy", presented_bill(extra=[{"actionDate": "2026-12-21", "text": text}]))
+                self.assertFalse(presented_bill(extra=[{"actionDate": "2026-12-21", "text": text}]).get("signBy"))
 
     def test_a_companion_carries_its_deadline(self):
         self.assertEqual(ub.slim_twin(presented_bill(), "text")["signBy"], "2026-12-30")
@@ -167,8 +173,112 @@ class SigningDeadlineTests(unittest.TestCase):
         self.assertTrue(ub.miswritten(card, date(2026, 12, 24)))
         self.assertTrue(ub.miswritten({"id": "s1", "twin": card}, date(2026, 12, 24)))
 
-    def test_a_card_past_its_deadline_is_built_again(self):
-        self.assertTrue(ub.miswritten(presented_bill(), date(2026, 12, 31)))
+
+class PocketVetoTests(unittest.TestCase):
+    """A pocket veto: the window closed unsigned after Congress had adjourned for good, so the bill could not go back."""
+
+    PRESENTED = {"actionDate": "2026-12-18", "text": "Presented to President."}
+
+    def assertPocketVetoed(self, b):
+        self.assertTrue(b["vetoed"] and b["vetoFinal"] and b["pocketVetoed"])
+        self.assertNotIn("signBy", b)
+        self.assertEqual(b["stage"], "second")
+        self.assertEqual(b["status"], "Pocket vetoed by the President.")
+        self.assertTrue(b["tips"]["law"].startswith("Pocket vetoed by the President, "))
+        self.assertNotIn("President vetoed the bill.", [e["text"] for e in b["events"]])
+
+    def assertNotPocketVetoed(self, b):
+        self.assertNotIn("pocketVetoed", b)
+        self.assertNotIn("vetoFinal", b)
+
+    def setUp(self):
+        ub.forget_fetches()
+
+    def test_adjournment_is_read_from_the_saved_response(self):
+        self.assertEqual(ub.adjourned_for_good(110), date(2009, 1, 3))
+        self.assertIsNone(ub.adjourned_for_good(119))  # its second session is still open
+
+    def test_the_first_session_ending_is_not_for_good(self):
+        sessions = [{"chamber": c, "number": 1, "endDate": "2026-01-03"} for c in ("House of Representatives", "Senate")]
+        with mock.patch.object(ub, "fetch", lambda path: {"congress": {"sessions": sessions}}):
+            self.assertIsNone(ub.adjourned_for_good(119))
+
+    def test_unsigned_after_congress_left_is_a_pocket_veto(self):
+        b = presented_bill(today=date(2027, 1, 7), adjourned="2026-12-23")
+        self.assertPocketVetoed(b)
+        self.assertEqual(b["updated"], "2026-12-30")
+        self.assertEqual(b["next"], "The pocket veto stands: Congress would have to pass the bill again.")
+
+    def test_a_passed_date_alone_is_not_enough(self):
+        for adjourned in (None, "2027-01-03", "2026-12-30"):  # unknown, after the deadline, on it
+            with self.subTest(adjourned):
+                b = presented_bill(today=date(2027, 1, 20), adjourned=adjourned)
+                self.assertNotPocketVetoed(b)
+                self.assertNotIn("vetoed", b)
+                self.assertEqual(b["signBy"], "2026-12-30")
+
+    def test_the_record_gets_a_week_to_show_a_signature(self):
+        self.assertNotPocketVetoed(presented_bill(today=date(2027, 1, 6), adjourned="2026-12-23"))
+
+    def test_a_signed_bill_is_not_pocket_vetoed(self):
+        signed = {"actionDate": "2026-12-30", "text": "Signed by President."}
+        self.assertNotPocketVetoed(presented_bill(extra=[signed], today=date(2027, 1, 20), adjourned="2026-12-23"))
+
+    def test_a_veto_recorded_after_congress_left_is_a_pocket_veto(self):
+        # Congress.gov recorded the 2007 pocket veto of H.R. 1585 only as "Vetoed by President."
+        veto = {"actionDate": "2026-12-28", "text": "Vetoed by President."}
+        self.assertPocketVetoed(presented_bill(extra=[veto], today=date(2027, 1, 7), adjourned="2026-12-23"))
+
+    def test_a_veto_returned_while_congress_sat_is_an_ordinary_one(self):
+        veto = {"actionDate": "2026-12-21", "text": "Vetoed by President."}
+        b = presented_bill(extra=[veto], today=date(2027, 1, 20), adjourned="2026-12-23")
+        self.assertNotIn("pocketVetoed", b)
+        self.assertTrue(b["vetoed"])
+
+    def test_the_record_calling_it_one_is_enough(self):
+        veto = {"actionDate": "2026-12-30", "text": "Pocket Vetoed by President."}  # no presentment listed is needed for this
+        self.assertPocketVetoed(presented_bill(extra=[veto], today=date(2026, 12, 31)))
+        self.assertEqual(update_index.stage_of("hr", veto["text"]), "second")
+
+    def test_a_companion_carries_the_label(self):
+        b = presented_bill(today=date(2027, 1, 7), adjourned="2026-12-23")
+        self.assertTrue(ub.slim_twin(b, "text")["pocketVetoed"])
+        self.assertFalse(ub.miswritten(b, date(2027, 1, 20)))  # settled: not built again
+
+
+class DeskRebuildTests(unittest.TestCase):
+    """Ninety bills can sit on the desk at once, so they are not rebuilt run after run."""
+
+    def setUp(self):
+        ub.forget_fetches()
+
+    def stale(self, card, today, adjourned):
+        sessions = [{"chamber": c, "number": 2, **({"endDate": adjourned} if adjourned else {})} for c in ("House", "Senate")]
+        ub.forget_fetches()
+        with mock.patch.object(ub, "fetch", lambda path: {"congress": {"sessions": sessions}}):
+            return ub.miswritten(card, today)
+
+    def test_a_passed_date_alone_does_not_rebuild_a_card(self):
+        card = presented_bill()
+        for adjourned in (None, "2027-01-03"):
+            with self.subTest(adjourned):
+                self.assertFalse(self.stale(card, date(2027, 1, 20), adjourned))
+
+    def test_a_card_that_could_be_pocket_vetoed_is_built_again(self):
+        card = presented_bill()
+        self.assertTrue(self.stale(card, date(2027, 1, 7), "2026-12-23"))
+        self.assertFalse(self.stale(card, date(2027, 1, 6), "2026-12-23"))  # still waiting for the record
+
+    def test_a_signed_bill_awaiting_its_law_number_is_not_built_every_run(self):
+        card = presented_bill(extra=[{"actionDate": "2026-12-23", "text": "Signed by President."}])
+        self.assertEqual(card["signBy"], "")
+        self.assertFalse(self.stale(card, date(2027, 1, 20), "2026-12-23"))
+
+    def test_bills_that_moved_are_built_before_cards_being_corrected(self):
+        entries = [{"congress": 119, "type": "hr", "number": n} for n in (1, 2)]
+        old = {"id": "hr1", "stage": "second", "presented": True, "listed": [entries[0], None, None]}
+        build = ub.to_build(entries, {"hr1": old}, {}, 1)[0]
+        self.assertEqual(build, [entries[1]])
 
 
 class BriefTests(unittest.TestCase):
