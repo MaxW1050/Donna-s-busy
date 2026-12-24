@@ -14,6 +14,8 @@
 
   async function find() {
     const found = {}, stamps = (await get("stamps")) || {};
+    /* Behind GitHub (uploads have stopped, say): app.js then takes its bigger files from GitHub, which have no date to compare */
+    if (FILES.some(([global, name, stamp]) => (window[global] || {})[stamp] > stamps[name])) window.DATA_BASE = "";
     await Promise.all(FILES.map(async ([global, name, stamp]) => {
       if (!newer(stamps[name], global, stamp)) return;
       const copy = await get(name);

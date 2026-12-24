@@ -130,7 +130,7 @@ await test("an empty list from Cloudflare is never used", async () => {
 
 await test("the list of every bill comes from Cloudflare, or from GitHub when it cannot", async () => {
   const asked = [];
-  let page = await open({ "index.json": LIST }, asked);
+  let page = await open({ "bills.json": bills("12:00:00", "Cloudflare copy"), "index.json": LIST }, asked);
   await page.fill("#q", "zebra");
   await page.waitForSelector("#hr9999");
   assert.ok(!asked.includes("raw.githubusercontent.com index.json"));
@@ -138,6 +138,14 @@ await test("the list of every bill comes from Cloudflare, or from GitHub when it
   await page.fill("#q", "zebra");
   await page.waitForSelector("#hr9999");
   assert.ok(asked.includes("raw.githubusercontent.com index.json"));
+});
+
+await test("when Cloudflare has fallen behind, the list of every bill comes from GitHub", async () => {
+  const asked = [];
+  const page = await open({ "bills.json": bills("11:00:00", "Cloudflare copy"), "index.json": LIST }, asked, { path: "?q=zebra" });
+  await page.waitForSelector("#hr9999");
+  assert.ok(asked.includes("raw.githubusercontent.com index.json"));
+  assert.ok(!asked.includes("data.test index.json"));
 });
 
 await browser.close();

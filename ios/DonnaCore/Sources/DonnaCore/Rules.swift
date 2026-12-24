@@ -142,7 +142,7 @@ public struct Rules: Sendable {
         self.snapshot = snapshot
         self.now = now
         let bills = snapshot.tracker.bills
-        let congresses = Set(bills.map(Rules.congress(of:))).sorted()
+        let congresses = Set(bills.map(Rules.congress(of:)) + (snapshot.tracker.congresses ?? [])).sorted()
         shownCongresses = congresses.isEmpty ? [Rules.firstCongress] : congresses
 
         var map: [String: Bill] = [:]

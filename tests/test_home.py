@@ -23,35 +23,6 @@ def index(*rows):
     return {"congress": 119, "fields": ui.FIELDS, "bills": list(rows)}
 
 
-class CongressCountsTests(unittest.TestCase):
-    def listed(self, *rows, congress=119):
-        return {"congress": congress, "fields": ui.FIELDS, "bills": list(rows)}
-
-    def counted(self, number, action, stage, veto=None):
-        return ["hr", number, f"Bill {number}", "2026-12-01", action, stage] + ([veto] if veto else [])
-
-    def test_each_way_a_bill_can_count(self):
-        listed = self.listed(
-            self.counted(1, "Became Public Law No: 119-1.", "law"),
-            self.counted(2, "Star Print ordered on report 119-147.", "law"),
-            self.counted(3, "Presented to President.", "law"),  # the list of laws is ahead of the latest action
-            self.counted(4, "Presented to President.", "second"),
-            self.counted(5, "Vetoed by President.", "second", "veto"),
-            self.counted(6, "The Chair directed the Clerk to notify the Senate.", "second", "veto"),
-            self.counted(7, "Presented to President.", "second", "pocket"),
-            self.counted(8, "Referred.", "introduced"))
-        self.assertEqual(ub.congress_counts([listed], []), [{"congress": 119, "law": 3, "desk": 1, "vetoed": 3}])
-
-    def test_a_bill_on_the_page_counts_as_the_page_has_it(self):
-        listed = self.listed(self.counted(8, "Referred.", "introduced"))
-        self.assertEqual(ub.congress_counts([listed], [{"id": "hr8", "stage": "law", "presented": True}])[0]["law"], 1)
-
-    def test_each_congress_is_counted_alone_in_the_order_given(self):
-        new = self.listed(self.counted(1, "Referred.", "introduced"), congress=120)
-        old = self.listed(self.counted(1, "Became Public Law No: 119-1.", "law"))
-        self.assertEqual([(c["congress"], c["law"]) for c in ub.congress_counts([new, old], [])], [(120, 0), (119, 1)])
-
-
 class HomeEntriesTests(unittest.TestCase):
     def names(self, entries):
         return [f"{e['type']}{e['number']}" for e in entries]
@@ -169,6 +140,13 @@ class RunTests(unittest.TestCase):
             self.listed["bills"][0][4] = "something new"
             built = self.run_once()
         self.assertEqual(built.count("s99"), 1)  # not copied from its out-of-date card
+
+    def test_the_data_names_the_congresses_of_the_lists(self):
+        self.listed = index(row("hr", 1, "2026-12-02"))
+        self.run_once()
+        data = ub.read_js(self.out, ub.PREFIX)
+        self.assertEqual(data["congresses"], [119])
+        self.assertNotIn("counts", data)
 
     def test_one_broken_bill_does_not_fail_the_run(self):
         self.listed = index(row("hr", 1, "2026-12-02"))

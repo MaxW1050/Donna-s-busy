@@ -117,6 +117,14 @@ class EnactedAndVetoedTests(unittest.TestCase):
         later = build(listed, Api([bill(1, REPORT)]), now=NOW + timedelta(hours=1))
         self.assertEqual(later["bills"][0][5:], ["second", "veto"])
 
+    def test_a_signed_bill_waiting_for_its_law_number_has_reached_the_president(self):
+        self.assertEqual(build(None, Api([bill(1, "Signed by President.")]))["bills"][0][5], "second")
+
+    def test_a_recorded_signature_removes_a_veto_mark(self):
+        listed = build(None, Api([bill(1, "Vetoed by President.")]))
+        later = build(listed, Api([bill(1, "Signed by President.")]), now=NOW + timedelta(hours=1))
+        self.assertEqual(later["bills"][0][5:], ["second"])
+
     def test_a_veto_behind_a_later_action_is_read_from_the_bills_history(self):
         api = Api([bill(131, NOTIFY), bill(2)], actions=["Vetoed by President."])
         rows = build(None, api)["bills"]

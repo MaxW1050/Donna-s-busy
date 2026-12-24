@@ -46,7 +46,7 @@ def stage_of(btype, text):
 
     if re.match(r"Became (Public|Private) Law", text):
         return "law"
-    if re.match(r"(Presented to President|(?:Pocket )?[Vv]etoed by President|Resolving differences)", text):
+    if re.match(r"(Presented to President|Signed by President|(?:Pocket )?[Vv]etoed by President|Resolving differences)", text):
         return "second"
     # One chamber having the bill means the other passed it.
     m = re.match(r"Received in the (House|Senate)", text)
@@ -106,6 +106,8 @@ def to_row(bill, old):
     veto = re.match(r"(Pocket )?[Vv]etoed by President", text)
     if veto:
         return row + ["pocket" if veto[1] else "veto"]
+    if text.startswith("Signed by President"):
+        return row  # a signature ends any veto mark
     return row + (old[6:] if old else [])
 
 
