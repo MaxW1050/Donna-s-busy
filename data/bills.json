@@ -1,6 +1,14 @@
 {
- "generatedAt": "2026-12-24T16:05:14Z",
+ "generatedAt": "2026-12-24T16:32:53Z",
  "source": "Congress.gov API",
+ "counts": [
+  {
+   "congress": 119,
+   "law": 164,
+   "desk": 196,
+   "vetoed": 0
+  }
+ ],
  "bills": [
   {
    "id": "hr11270",
@@ -5676,6 +5684,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -5776,6 +5785,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -5868,6 +5878,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -5944,6 +5955,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "s4523",
     "number": "S. 4523",
@@ -6039,6 +6051,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "s5149",
     "number": "S. 5149",
@@ -6149,6 +6162,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "s5857",
     "number": "S. 5857",
@@ -6243,6 +6257,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -6319,6 +6334,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "s4429",
     "number": "S. 4429",
@@ -6437,6 +6453,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -6513,6 +6530,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -6589,6 +6607,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "s5770",
     "number": "S. 5770",
@@ -6683,6 +6702,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -6767,6 +6787,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -6843,6 +6864,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -6927,6 +6949,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -7019,6 +7042,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -7087,6 +7111,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -7155,6 +7180,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -7231,6 +7257,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -7307,6 +7334,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "hr2444",
     "number": "H.R. 2444",
