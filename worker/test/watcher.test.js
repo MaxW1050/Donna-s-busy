@@ -183,3 +183,14 @@ test("the bills carry the nicknames in the repository's file", async () => {
   await watcher.alarm();
   assert.deepEqual(watcher.memory.bills[0].names, ["farm bill"]);
 });
+
+test("out of session, a signing in the news is reported for a bill on the President's desk", async () => {
+  const bill = { ...BILLS.bills[0], stage: "second", presented: true, updated: "2026-12-15" };
+  const w = world({ answer: (url) => url.endsWith("data/bills.json") ? Response.json({ bills: [bill] })
+    : url.includes("/floor/") ? new Response("", { status: 404 })
+    : url.startsWith("https://feed.test/") ? new Response(rss("Trump signs Farm Act into law")) : undefined });
+  const watcher = w.watcher();
+  await watcher.alarm();
+  assert.deepEqual((await liveOf(watcher)).reports.map((r) => [r.chamber, r.outcome]), [["President", "signed"]]);
+  assert.equal(w.alarm, w.now + 900e3);
+});

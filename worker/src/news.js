@@ -1,5 +1,6 @@
-/* The fast headline check. A headline counts only if it names a followed bill, a chamber and a final outcome,
-   and is a plain report: nothing still to come, nothing procedural, no opinion. */
+/* The fast headline check. A headline counts only if it names a followed bill and either a chamber and a final outcome
+   or a presidential signing or veto, and is a plain report: nothing still to come, no opinion, and for a chamber vote
+   nothing procedural. */
 import { decode, labelRe } from "./text.js";
 
 const field = (node, name) => {
@@ -28,7 +29,7 @@ export function matcher(bills) {
   }));
 }
 
-const NOT_YET = /\?|\b(expected|set to|may|might|will|would|could|should|poised|plans?|aims?|seeks?|hopes?|wants?|ahead of|before|if|unless|until|to (pass|approve|clear|reject|vote))\b/i;
+const NOT_YET = /\?|\b(expected|set to|may|might|will|would|could|should|poised|plans?|aims?|seeks?|hopes?|wants?|ahead of|before|if|unless|until|to (pass|approve|clear|reject|vote|sign|veto))\b/i;
 const PROCEDURAL = /\b(cloture|advances?|advanced|procedural|motion|rule|committee|panel|subcommittee|filibuster|amendments?|takes? up|debates?)\b/i;
 const OPINION = /^(opinion|analysis|editorial|op-ed|column|commentary|explainer|fact check)\b|\b(why|how|what)\b|\|\s*opinion\b/i;
 const ADVERB = "(?:\\s+(?:Republicans|Democrats|GOP|narrowly|easily|overwhelmingly|finally|unanimously|again|lawmakers))*";
@@ -41,14 +42,45 @@ const SAYS = [
   ["passed", new RegExp(`\\b(?:passes|clears|passed by|approved by|cleared by) (?:the )?(House|Senate)\\b`, "i")],
 ];
 
-/* [{bill, chamber: "house"|"senate", outcome: "passed"|"rejected"}] */
+/* A signing or veto counts only when its object is the bill itself, so the verb must lead straight to the bill's name
+   ("signs order ... under farm bill" does not), or the name straight to "signed into law", "vetoed by Trump". */
+const WHO = "(?:Trump|President|White House)";
+const FILLER = "(?:(?:the|a|an|his|new|bipartisan|sweeping|massive|huge|major|annual|long-awaited|long-delayed|GOP|Republican|House|Senate|\\$[\\d.,]+(?:\\s?(?:trillion|billion|million|[TBM])\\b)?)\\s+){0,4}";
+const SIGNS = new RegExp(`\\b${WHO}\\s+(?:has\\s+)?(signs|signed|vetoes|vetoed)\\s+(?:into law\\s+)?${FILLER}['"\u2018\u201c]?$`, "i");
+const SIGNED = new RegExp(`^['"\u2019\u201d]?\\s+(?:(?:is|was|has been)\\s+)?(?:(signed) into law(?!\\s+by\\s+(?!(?:the )?(?:President|Trump|White House)))|(signed|vetoed) by (?:the )?(?:President(?! of)|Trump|White House))\\b`, "i");
+const ANOTHER = /^['"\u2019\u201d]?[\s-]+(order|memo|memorandum|proclamation|directive|extension|implementation|aid|relief)\b/i;
+
+function presidential(title, bill) {
+  const lower = title.toLowerCase(), mentions = [];
+  for (const name of bill.names) {
+    for (let i = lower.indexOf(name); i >= 0; i = lower.indexOf(name, i + 1)) mentions.push([i, i + name.length]);
+  }
+  const numbered = bill.number && title.match(bill.number);
+  if (numbered) mentions.push([numbered.index, numbered.index + numbered[0].length]);
+  for (const [from, to] of mentions) {
+    const after = title.slice(to);
+    if (ANOTHER.test(after)) continue;
+    const verb = title.slice(0, from).match(SIGNS)?.[1] || after.match(SIGNED)?.slice(1).find(Boolean);
+    if (verb) return verb.toLowerCase().startsWith("veto") ? "vetoed" : "signed";
+  }
+  return "";
+}
+
+/* [{bill, chamber: "house"|"senate", outcome: "passed"|"rejected"}], or {chamber: "president", outcome: "signed"|"vetoed"} */
 export function claims(item, bills) {
   const title = item.title.replace(/\bWhite House\b/gi, "the President");
-  if (/\/(opinion|opinions|commentary|editorials?)\//i.test(item.url || "") || OPINION.test(title) || PROCEDURAL.test(title)) return [];
+  if (/\/(opinion|opinions|commentary|editorials?)\//i.test(item.url || "") || OPINION.test(title)) return [];
   if (NOT_YET.test(title.replace(/\bfail(s|ed)? to pass\b/gi, "rejects").replace(/\bsends? (it )?to\b/gi, "for"))) return [];
-  const said = SAYS.find(([, re]) => re.test(title));  // most headlines stop here, before any bill is looked for
-  if (!said) return [];
+  const found = [];
+  if (/\b(signs|signed|vetoes|vetoed)\b/i.test(item.title)) {
+    for (const b of bills) {
+      const outcome = presidential(item.title, b);  // as written, so "White House" is still one of the names for him
+      if (outcome) found.push({ bill: b.id, chamber: "president", outcome });
+    }
+  }
+  const said = !PROCEDURAL.test(title) && SAYS.find(([, re]) => re.test(title));  // most headlines stop here, before any bill is looked for
+  if (!said) return found;
   const [outcome, re] = said, chamber = title.match(re)[1].toLowerCase(), lower = title.toLowerCase();
-  return bills.filter((b) => b.names.some((n) => lower.includes(n)) || b.number?.test(title))
-    .map((b) => ({ bill: b.id, chamber, outcome }));
+  return found.concat(bills.filter((b) => b.names.some((n) => lower.includes(n)) || b.number?.test(title))
+    .map((b) => ({ bill: b.id, chamber, outcome })));
 }

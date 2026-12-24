@@ -502,6 +502,19 @@
    },
    "history": [
     {
+     "date": "Dec 20, 2026",
+     "runs": [
+      {
+       "text": "AP and UPI report the President signed this bill. Not yet official.",
+       "party": null,
+       "bold": false,
+       "live": false
+      }
+     ],
+     "source": null,
+     "unofficial": true
+    },
+    {
      "date": "Dec 15, 2026",
      "runs": [
       {

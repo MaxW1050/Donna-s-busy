@@ -26,8 +26,12 @@ function senateUp(s, now) {
 /* ...and still waits for its result */
 const stillUp = (s, now) => senateUp(s.senate, now).filter((id) => !s.official[id + "|Senate"]);
 
-/* Whether the bill's history on the page already shows this chamber's vote, or that no vote can change anything */
+/* A bill the President has been handed and has not yet signed or vetoed, as far as the record shows */
+const onDesk = (bill) => !!bill.presented && !bill.vetoed && bill.stage !== "law";
+
+/* Whether the bill's history on the page already shows this vote or the President's action, or that none can change anything */
 function covered(bill, chamber) {
+  if (chamber === "President") return !onDesk(bill);
   const station = chamber.toLowerCase() === bill.origin ? "first" : "second";
   return !!bill.rejected || STAGES.indexOf(bill.stage) >= STAGES.indexOf(station);
 }
@@ -62,11 +66,14 @@ export function update(prev, input, bills, now) {
   const known = matcher(bills);
   for (const item of input.news || []) {
     for (const c of claims(item, known)) {
-      const chamber = c.chamber === "house" ? "House" : "Senate", key = c.bill + "|" + chamber;
+      const chamber = c.chamber[0].toUpperCase() + c.chamber.slice(1), key = c.bill + "|" + chamber;
       const window = s.windows[key], bill = byId.get(c.bill);
       let report = s.reports[key];
       /* A report already held can still be added to or corrected after its window has gone */
-      const since = window ? window.since : report && Date.parse(report.at);
+      const since = window ? window.since
+        : report ? Date.parse(report.at)
+        : chamber === "President" ? Date.parse(bill.updated + "T00:00:00-05:00")  // the day it was presented
+        : undefined;
       if (since === undefined || item.published <= since || item.published > now + 5 * 60e3 || s.official[key] || covered(bill, chamber)) continue;
       if (report) report.latest ??= Date.parse(report.at);  // saved before reports kept it
       /* Start again for a later vote, or when a newer headline says the opposite */
@@ -91,7 +98,7 @@ export function update(prev, input, bills, now) {
 }
 
 /* Seconds: house (0 = do not read), tick (until the next check), news and wires (at most this often; 0 = not at all) */
-export function pace(s, now) {
+export function pace(s, now, bills = []) {
   const h = s.house, inHouse = houseSitting(h, now), inSenate = senateSitting(s.senate, now);
   const up = stillUp(s, now);
   const due = inHouse && h.series && now >= h.dueAt - 45e3;
@@ -101,12 +108,15 @@ export function pace(s, now) {
   if (votes.length) news = due ? 45 : h.series || votes.some((v) => v.state === "underway") ? 120 : 300;
   if (up.length) news = Math.min(news || 90, 90);
   const wires = news ? Math.max(news, 60) : inSenate ? 300 : 3600;
+  /* A signing can come on any day, in session or not: the feeds are then read every 15 minutes (the GitHub job no faster) */
+  const desk = bills.some(onDesk);
+  if (desk) news = news || 900;
   let tick = Math.min(house || Infinity, up.length ? 60 : Infinity, inSenate ? 300 : Infinity);
   if (tick === Infinity) {
     const starts = [h?.next, s.senate?.next].map((t) => (Date.parse(t) - now) / 1000 - 120).filter((secs) => secs > 0);
     tick = Math.max(60, Math.min(3600, ...starts));
   }
-  return { house, tick: Math.round(tick), news, wires };
+  return { house, tick: Math.round(desk ? Math.min(tick, 900) : tick), news, wires };
 }
 
 /* The file the page and app read. Returns `previous` itself when nothing changed, so it is only published on change. */

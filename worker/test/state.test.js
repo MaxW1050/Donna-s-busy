@@ -164,3 +164,36 @@ test("a Senate result stays when the Senate convened after noon, and the next mo
   const later = update(first, { senate: tomorrow }, BILLS, at("17:30:00") + 17 * 3600e3);
   assert.equal(liveFile(later, BILLS, at("17:30:00") + 17 * 3600e3).results.length, 1);
 });
+
+const desk = BILLS.map((b) => b.id === "hr11270" ? { ...b, stage: "second", presented: true, updated: "2026-12-15" } : b);
+const signing = item("Trump signs Farm Act into law");
+const heard = (bills, news = [signing], now = "14:11:00", prev = empty()) => update(prev, { news }, bills, at(now));
+
+test("a signing or veto is reported for a bill on the President's desk", () => {
+  const s = heard(desk, [signing, item("Trump signs Farm Act", at("14:12:00"), "UPI")], "14:13:00");
+  assert.deepEqual(liveFile(s, desk, at("14:13:00")).reports,
+    [{ bill: "hr11270", chamber: "President", outcome: "signed", outlets: ["AP", "UPI"], at: "2026-12-16T19:10:00Z" }]);
+});
+
+test("no signing is reported for a bill not yet presented, or from news before it was", () => {
+  assert.deepEqual(liveFile(heard(BILLS), BILLS, at("14:11:00")).reports, []);
+  const stale = item("Trump signs Farm Act into law", Date.parse("2026-12-14T12:00:00-05:00"));
+  assert.deepEqual(liveFile(heard(desk, [stale]), desk, at("14:11:00")).reports, []);
+});
+
+test("a signing report is dropped once the bill is law or vetoed", () => {
+  for (const over of [{ stage: "law" }, { vetoed: true }]) {
+    const settled = desk.map((b) => ({ ...b, ...over }));
+    const s = update(heard(desk), {}, settled, at("15:00:00"));
+    assert.deepEqual(liveFile(s, settled, at("15:00:00")).reports, []);
+    assert.deepEqual(liveFile(heard(settled), settled, at("14:11:00")).reports, []);
+  }
+});
+
+test("while a bill is on the President's desk the news is read gently, out of session too", () => {
+  const p = pace(empty(), at("14:05:00"), desk);
+  assert.equal(p.news, 900);
+  assert.ok(p.tick <= 900);
+  assert.equal(p.wires, 3600, "the GitHub job is not run any faster");
+  assert.equal(pace(empty(), at("14:05:00"), BILLS).news, 0);
+});

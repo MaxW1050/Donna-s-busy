@@ -372,7 +372,9 @@
   const nameList = (names) => names.length < 3 ? names.join(" and ") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
   function unofficial(b) {
     return ((window.LIVE && window.LIVE.reports) || [])
-      .filter((r) => r.bill === b.id && waitingFor(b, r.chamber))
+      .filter((r) => r.bill === b.id && (r.chamber === "President"
+        ? b.presented && b.stage !== "law" && !b.vetoed  // a signing or veto: while the bill is on the President's desk
+        : waitingFor(b, r.chamber)))
       .map((r) => '<li class="unofficial"><time datetime="' + esc(r.at) + '">' + fmt(easternDay(r.at)) + "</time><span>" +
         esc(nameList(r.outlets) + (r.outlets.length > 1 ? " report the " : " reports the ") + r.chamber + " " + r.outcome + " this bill. Not yet official.") + "</span></li>")
       .join("");

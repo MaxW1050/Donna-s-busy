@@ -579,11 +579,16 @@ public struct Rules: Sendable {
         bill.events.count - (latestIndex(bill) == nil ? 0 : 1) > 0 || !reports(bill).isEmpty
     }
 
-    /// What the news reports for this bill, while the bill still waits on that chamber.
+    /// What the news reports for this bill, while the bill still waits on that chamber, or for a signing or veto while it
+    /// is on the President's desk.
     private func reports(_ bill: Bill) -> [LiveReport] {
         // The bill as the rules hold it, so an official result already applied hides the report.
         let current = byID[bill.id] ?? bill
-        return (snapshot.live?.reports ?? []).filter { $0.bill == bill.id && Rules.waitingStage(current, chamber: $0.chamber) != nil }
+        return (snapshot.live?.reports ?? []).filter { report in
+            report.bill == bill.id && (report.chamber == "President"
+                ? current.presented == true && current.stage != "law" && current.vetoed != true
+                : Rules.waitingStage(current, chamber: report.chamber) != nil)
+        }
     }
 
     private func unofficial(_ report: LiveReport) -> HistoryItem {
