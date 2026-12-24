@@ -1002,6 +1002,16 @@
    ],
    "title": "Finish the Arkansas Valley Conduit Act"
   },
+  "hr1316": {
+   "names": [
+    "export control act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "export control act"
+   ],
+   "title": "Maintaining American Superiority by Improving Export Control Transparency Act"
+  },
   "hr1319": {
    "names": [
     "independent contractor bill"
@@ -1293,6 +1303,14 @@
     "fentanyl test strip act"
    ],
    "title": "ALERT Communities Act"
+  },
+  "hr1569": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "fentanyl act"
+   ],
+   "title": "CATCH Fentanyl Act"
   },
   "hr1588": {
    "names": [
@@ -1587,6 +1605,18 @@
     "endangered species act"
    ],
    "title": "To amend the Endangered Species Act of 1973 to provide that artificially propagated animals shall be treated the same under that Act as naturally propagated animals, and for other purposes."
+  },
+  "hr1815": {
+   "names": [
+    "va home loan bill",
+    "va home loan program bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "va home loan bill",
+    "va home loan program bill"
+   ],
+   "title": "VA Home Loan Program Reform Act"
   },
   "hr1823": {
    "names": [
@@ -2457,6 +2487,18 @@
    "suggested": [],
    "title": "VERY Act of 2025"
   },
+  "hr2635": {
+   "names": [
+    "uyghur act",
+    "uyghur policy act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "uyghur act",
+    "uyghur policy act"
+   ],
+   "title": "Uyghur Policy Act of 2025"
+  },
   "hr2641": {
    "names": [
     "e verify bill"
@@ -2466,6 +2508,16 @@
     "e verify bill"
    ],
    "title": "To amend the Illegal Immigration Reform and Immigrant Responsibility Act of 1996 to require all Federal contractors to participate in the E-verify program."
+  },
+  "hr2643": {
+   "names": [
+    "haiti sanctions bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "haiti sanctions bill"
+   ],
+   "title": "Haiti Criminal Collusion Transparency Act of 2025"
   },
   "hr2659": {
    "names": [
@@ -3924,6 +3976,22 @@
    ],
    "title": "Clean Air and Building Infrastructure Improvement Act"
   },
+  "hr4215": {
+   "names": [
+    "arms export bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "arms export bill"
+   ],
+   "title": "International Traffic in Arms Regulations Licensing Reform Act"
+  },
+  "hr4216": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Made-in-America Defense Act"
+  },
   "hr4218": {
    "names": [],
    "stage": "committee",
@@ -3939,6 +4007,16 @@
     "invasive species act"
    ],
    "title": "National Wildlife Refuge System Invasive Species Strike Team Act of 2025"
+  },
+  "hr4233": {
+   "names": [
+    "armor act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "armor act"
+   ],
+   "title": "ARMOR Act"
   },
   "hr4238": {
    "names": [],
@@ -4500,6 +4578,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 6444 San Fernando Road in Glendale, California, as the \"Paul Ignatius Post Office\"."
   },
+  "hr4669": {
+   "names": [
+    "fema act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "fema act"
+   ],
+   "title": "FEMA Act of 2025"
+  },
   "hr4671": {
    "names": [
     "firefighter assistance act"
@@ -4678,6 +4766,12 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 46164 Westlake Drive in Sterling, Virginia, as the \"Firefighter Trevor Brown Post Office Building\"."
   },
+  "hr5061": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Counter-UAS Authority Security, Safety, and Reauthorization Act"
+  },
   "hr5062": {
    "names": [
     "pipeline security act"
@@ -4701,6 +4795,12 @@
     "cybersecurity act"
    ],
    "title": "PILLAR Act"
+  },
+  "hr5079": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Widespread Information Management for the Welfare of Infrastructure and Government Act"
   },
   "hr5089": {
    "names": [],
@@ -10409,11 +10509,29 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 2913) to authorize support for Ukraine, and for other purposes."
   },
+  "hres605": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Establishing the Select Subcommittee to Investigate the Remaining Questions Surrounding January 6, 2021."
+  },
   "hres64": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "Affirming the alliance between the United States and the Republic of Korea."
+  },
+  "hres668": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Directing the Committee on Oversight and Government Reform to continue its ongoing investigation into the possible mismanagement of the Federal government\u2019s investigation of Mr. Jeffrey Epstein and Ms. Ghislaine Maxwell, and for other purposes."
+  },
+  "hres672": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 4553) making appropriations for energy and water development and related agencies for the fiscal year ending September 30, 2026, and for other purposes; providing for consideration of the joint resolution (H.J. Res. 104) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \u2018\u2018Miles City Field Office Record of Decision and Approved Resource Management Plan Amendment\u2019\u2019; providing for consideration of the joint resolution (H.J. Res. 105) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \u2018\u2018North Dakota Field Office Record of Decision and Approved Resource Management Plan\u2019\u2019; providing for consideration of the joint resolution (H.J. Res. 106) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \u2018\u2018Central Yukon Record of Decision and Approved Resource Management Plan\u2019\u2019; and for other purposes."
   },
   "hres682": {
    "names": [],
@@ -10816,6 +10934,12 @@
    ],
    "title": "Cameras in the Courtroom Act"
   },
+  "s1155": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to amend the Trafficking Victims Protection Act of 2000 to make technical corrections."
+  },
   "s1157": {
    "names": [
     "lung cancer research act"
@@ -11189,10 +11313,7 @@
    "title": "CHILD Act of 2025"
   },
   "s1542": {
-   "names": [
-    "uyghur act",
-    "uyghur policy act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "uyghur act",
@@ -11264,11 +11385,27 @@
    "suggested": [],
    "title": "ARCA Act of 2025"
   },
+  "s1595": {
+   "names": [
+    "police care act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "police care act"
+   ],
+   "title": "Improving Police CARE Act"
+  },
   "s1602": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "Mathematical and Statistical Modeling Education Act"
+  },
+  "s161": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "She DRIVES Act"
   },
   "s162": {
    "names": [],
@@ -11303,6 +11440,15 @@
     "veterans claim act"
    ],
    "title": "Review Every Veteran\u2019s Claim Act of 2025"
+  },
+  "s1659": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "bankruptcy bill",
+    "bankruptcy administration bill"
+   ],
+   "title": "Bankruptcy Administration Improvement Act of 2025"
   },
   "s1665": {
    "names": [],
@@ -11604,6 +11750,14 @@
    ],
    "title": "Biosimilar Red Tape Elimination Act"
   },
+  "s196": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "ticket act"
+   ],
+   "title": "MAIN Event Ticketing Act"
+  },
   "s1962": {
    "names": [
     "secure space act"
@@ -11627,6 +11781,16 @@
    "stage": "law",
    "suggested": [],
    "title": "Secure America Act"
+  },
+  "s201": {
+   "names": [
+    "aircrew cancer act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "aircrew cancer act"
+   ],
+   "title": "ACES Act of 2025"
   },
   "s2015": {
    "names": [
@@ -12329,6 +12493,14 @@
    ],
    "title": "Promoting Resilient Supply Chains Act of 2025"
   },
+  "s2572": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "defense bill"
+   ],
+   "title": "Department of Defense Appropriations Act, 2026"
+  },
   "s2578": {
    "names": [],
    "stage": "committee",
@@ -12356,6 +12528,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "MARA Act of 2026"
+  },
+  "s2587": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Departments of Labor, Health and Human Services, and Education, and Related Agencies Appropriations Act, 2026"
   },
   "s259": {
    "names": [
@@ -12394,6 +12572,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Camden National Battlefield Park Study Act"
+  },
+  "s2651": {
+   "names": [
+    "road act"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "road act"
+   ],
+   "title": "ROAD to Housing Act of 2025"
   },
   "s2657": {
    "names": [
@@ -12524,6 +12712,16 @@
     "legacy mine cleanup act"
    ],
    "title": "Legacy Mine Cleanup Act of 2025"
+  },
+  "s275": {
+   "names": [
+    "veterans access act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans access act"
+   ],
+   "title": "Veterans\u2019 Assuring Critical Care Expansions to Support Servicemembers (ACCESS) Act of 2025"
   },
   "s2753": {
    "names": [],
@@ -13928,6 +14126,16 @@
    "suggested": [],
    "title": "Youth AI Privacy Act"
   },
+  "s423": {
+   "names": [
+    "pro veterans act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "pro veterans act"
+   ],
+   "title": "PRO Veterans Act of 2025"
+  },
   "s4238": {
    "names": [
     "endless mountains act"
@@ -14532,6 +14740,16 @@
    "suggested": [],
    "title": "A bill to prohibit the transfer of certain offices and functions of the Department of Education to other Federal agencies, and for other purposes."
   },
+  "s506": {
+   "names": [
+    "veterans care act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans care act"
+   ],
+   "title": "Coordinating Care for Senior Veterans and Wounded Warriors Act"
+  },
   "s5123": {
    "names": [
     "lunar landing day act"
@@ -15010,6 +15228,18 @@
    ],
    "title": "Emergency Conservation Program Improvement Act of 2025"
   },
+  "s635": {
+   "names": [
+    "veterans choice act",
+    "homecare choice act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans choice act",
+    "homecare choice act"
+   ],
+   "title": "Veterans Homecare Choice Act of 2025"
+  },
   "s638": {
    "names": [],
    "stage": "first",
@@ -15195,6 +15425,16 @@
    ],
    "title": "Modernizing Access to Our Public Oceans Act"
   },
+  "s761": {
+   "names": [
+    "indian boarding school act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "indian boarding school act"
+   ],
+   "title": "Truth and Healing Commission on Indian Boarding School Policies Act of 2025"
+  },
   "s766": {
    "names": [],
    "stage": "law",
@@ -15253,6 +15493,16 @@
    ],
    "title": "American Glove Act of 2026"
   },
+  "s800": {
+   "names": [
+    "brain health act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "brain health act"
+   ],
+   "title": "Precision Brain Health Research Act of 2025"
+  },
   "s81": {
    "names": [
     "guidance clarity act"
@@ -15275,6 +15525,12 @@
    "suggested": [],
    "title": "Fighting Post-Traumatic Stress Disorder Act of 2025"
   },
+  "s827": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Supporting Rural Veterans Access to Healthcare Services Act"
+  },
   "s829": {
    "names": [],
    "stage": "first",
@@ -15290,6 +15546,14 @@
     "online privacy act"
    ],
    "title": "Children and Teens\u2019 Online Privacy Protection Act"
+  },
+  "s841": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "romance scam prevention act"
+   ],
+   "title": "Romance Scam Prevention Act"
   },
   "s843": {
    "names": [
@@ -15433,6 +15697,14 @@
    "suggested": [],
    "title": "Western Wildfire Support Act of 2026"
   },
+  "s911": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "public safety officers bill"
+   ],
+   "title": "Chief Herbert D. Proffitt Act of 2025"
+  },
   "s917": {
    "names": [],
    "stage": "first",
@@ -15570,6 +15842,12 @@
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"Central Yukon Record of Decision and Approved Resource Management Plan\"."
   },
+  "sjres65": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Air Plan Approval; Florida; Revisions to Stationary Sources-Removal of Clean Air Interstate Rule Provisions\"."
+  },
   "sjres77": {
    "names": [
     "canada tariff bill"
@@ -15677,6 +15955,48 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the 250th anniversary of the postal service of the United States."
+  },
+  "sres340": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating July 30, 2025, as \"National Whistleblower Appreciation Day\"."
+  },
+  "sres361": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating August 16, 2025, \"National Airborne Day\"."
+  },
+  "sres362": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to provide for the printing of the Senate Manual for the One Hundred Nineteenth Congress."
+  },
+  "sres363": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution solemnly marking the one-year anniversary of the attempted assassination of President Donald J. Trump, condemning the multiple attempts against the President's life, condemning those who incite violence against political officials, and honoring the victims of the shooting."
+  },
+  "sres367": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating July 2025 as \"American Grown Flower and Foliage Month\"."
+  },
+  "sres369": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating August 21, 2025, as \"Fentanyl Prevention and Awareness Day\"."
+  },
+  "sres370": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending the Superdome on the occasion of its golden jubilee and its years of service to the State of Louisiana and the United States."
   },
   "sres371": {
    "names": [],
