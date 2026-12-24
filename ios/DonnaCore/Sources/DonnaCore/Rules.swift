@@ -204,7 +204,8 @@ public struct Rules: Sendable {
 
     private func supersededText(_ bill: Bill) -> String {
         guard let partner = partners[bill.id] else { return "" }
-        let what = partner.stage == "law" ? " became law, " : " was presented to the President, "
+        let what = partner.stage == "law" ? " became law, "
+            : partner.pocketVetoed == true ? " was pocket vetoed, " : " was presented to the President, "
         return "Superseded.\n" + partner.number + what + Rules.formatDate(partner.updated)
     }
 
@@ -254,6 +255,12 @@ public struct Rules: Sendable {
               (1...12).contains(month), (1...31).contains(day)
         else { return "Invalid Date" }
         return "\(months[month - 1]) \(day), \(year)"
+    }
+
+    /// The calendar day in Eastern time, as "2026-12-30".
+    static func easternDay(_ date: Date) -> String {
+        let parts = easternCalendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
     }
 
     /// Reads a date the way JavaScript's `new Date(string)` would for the shapes the pipelines write.
@@ -436,9 +443,18 @@ public struct Rules: Sendable {
     private static let inSession = "In session"
     private static let sessionLength: TimeInterval = 12 * 3600
 
+    /// On the desk: when it was presented and the last day to sign or veto it. After that day the record decides the
+    /// outcome, so none is named here.
+    private func deskText(_ bill: Bill, law: String) -> String {
+        guard let signBy = bill.signBy, !signBy.isEmpty else { return concise(law) }
+        let monthDay = String(Rules.formatDate(signBy).prefix { $0 != "," })
+        return Rules.easternDay(now) > signBy ? glue("Window ended \(monthDay). Awaiting the record")
+            : concise(law) + "\n" + glue("Sign by \(monthDay)")
+    }
+
     private func popText(_ bill: Bill, _ i: Int) -> String {
         if preparing(bill) { return "Being prepared for the President" }
-        if bill.presented == true, let law = bill.tips["law"], !law.isEmpty, bill.stage != "law" { return concise(law) }
+        if bill.presented == true, let law = bill.tips["law"], !law.isEmpty, bill.stage != "law" { return deskText(bill, law: law) }
         if let note = snapshot.live?.bills[bill.id]?.note, !note.isEmpty {
             return glue(note.prefix(1).uppercased() + note.dropFirst())
         }
@@ -478,7 +494,7 @@ public struct Rules: Sendable {
         let stopped = bill.vetoed == true || bill.rejected == true
         let dead = bill.rejected == true || bill.vetoFinal == true
         let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : bill.vetoed == true ? .veto : .none
-        let stageName = (bill.vetoed == true ? "Vetoed by the President"
+        let stageName = (bill.vetoed == true ? (bill.pocketVetoed == true ? "Pocket vetoed" : "Vetoed") + " by the President"
             : bill.rejected == true ? "Rejected"
             : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true)) + (gone ? ", superseded" : "")
         let waiting = step < count && !stopped && !gone
@@ -575,10 +591,7 @@ public struct Rules: Sendable {
             : report.outlets.dropLast().joined(separator: ", ") + " and " + (report.outlets.last ?? "")
         let verb = report.outlets.count > 1 ? " report the " : " reports the "
         let text = names + verb + report.chamber + " " + report.outcome + " this bill. Not yet official."
-        let day = Rules.parseDate(report.at).map { date in
-            let parts = Rules.easternCalendar.dateComponents([.year, .month, .day], from: date)
-            return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
-        } ?? ""
+        let day = Rules.parseDate(report.at).map(Rules.easternDay) ?? ""
         return HistoryItem(date: Rules.formatDate(day), runs: [Run(text: text)], source: nil, unofficial: true)
     }
 

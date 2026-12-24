@@ -28,7 +28,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import twins
@@ -40,6 +40,7 @@ TWINS = ROOT / "data" / "twins.json"
 HOME_COUNT = 100  # recently moved bills on the home screen
 HOME_BUZZ = 20  # most bills added to them for being in the news
 HOME_BUILDS = 20  # most of them built in one run: a fresh request can take 10 seconds
+RECORD_GRACE_DAYS = 7  # days past the deadline for a signature to show up before the window is judged
 DESCRIBE_PER_RUN = 10  # missing descriptions asked for again in one run
 MAX_COMPARISONS_PER_RUN = 5  # new text comparisons per run; any more wait for the next run
 API = "https://api.congress.gov/v3"
@@ -79,9 +80,9 @@ def parse_ref(text):
 def fetch(path, **params):
     """GET one Congress.gov API path and return parsed JSON."""
     if OFFLINE_DIR:
-        # bill/119/hr/2347 -> hr_2347.json, bill/119/hr/2347/actions -> hr_2347_actions.json
+        # bill/119/hr/2347 -> hr_2347.json, bill/119/hr/2347/actions -> hr_2347_actions.json, congress/119 -> congress_119.json
         parts = path.split("/")
-        name = "_".join([parts[2], parts[3]] + parts[4:]) + ".json"
+        name = "_".join(parts[2:] if parts[0] == "bill" else parts) + ".json"
         return json.loads((Path(OFFLINE_DIR) / name).read_text())
     key = os.environ.get("CONGRESS_API_KEY", "").strip()
     # Congress.gov caches each exact URL, and a repeated URL can keep serving an old copy for hours (seen:
@@ -96,11 +97,13 @@ def fetch(path, **params):
 
 
 _FETCHED = {}  # API responses already downloaded in this run, by address
+_ADJOURNED = {}  # {congress: adjourned_for_good()} as this run first read it, a failure included
 
 
 def forget_fetches():
     """Start a run with nothing downloaded yet."""
     _FETCHED.clear()
+    _ADJOURNED.clear()
 
 
 def _open(req):
@@ -419,7 +422,7 @@ def analyze(bill, actions, default_origin):
                 text = f"{law}."  # no signature recorded: claim none
             add("law", day, text, "law")
             continue
-        if re.match(r"Vetoed by President", t):
+        if re.match(r"(?:Pocket )?Vetoed by President", t, re.I):
             note("President", day, "President vetoed the bill.")
             add("veto", day, "President vetoed the bill.")
 
@@ -520,6 +523,44 @@ def congress_end(congress):
     return date(1789 + 2 * congress, 1, 3)
 
 
+def signing_deadline(presented):
+    """The President's last day to sign or veto: the tenth day after the bill was presented, not counting Sundays."""
+    day, left = presented, 10
+    while left:
+        day += timedelta(days=1)
+        left -= day.weekday() != 6
+    return day
+
+
+def adjourned_for_good(congress):
+    """The day both chambers had adjourned the Congress's last session, from Congress.gov's list of sessions (which
+    gives a session an end date once it has adjourned). None while either still has it open, or if it cannot be read."""
+    if congress not in _ADJOURNED:
+        try:
+            sessions = fetch(f"congress/{congress}")["congress"]["sessions"]
+            ends = {s["chamber"]: s.get("endDate") for s in sessions if s["number"] >= 2}  # the first never is the last
+            _ADJOURNED[congress] = date.fromisoformat(max(ends.values())) if len(ends) == 2 and all(ends.values()) else None
+        except Exception as err:
+            print(f"::warning::adjournment not read ({type(err).__name__}: {err})", file=sys.stderr)
+            _ADJOURNED[congress] = None
+    return _ADJOURNED[congress]
+
+
+def pocket_vetoed(actions, sent, veto, today, congress):
+    """Whether a bill presented on `sent` has been pocket vetoed: the record says so, or its window closed unsigned
+    after Congress had adjourned for good. A passed date alone never counts: with Congress still meeting, the bill
+    becomes law. Congress.gov can record one as an ordinary veto (H.R. 1585 in 2007), dated `veto`."""
+    if any(re.match(r"Pocket Vetoed by President", a["text"], re.I) for a in actions):
+        return True
+    if not sent or signature_recorded(actions) or any(re.match(r"Passed (House|Senate) over veto", a["text"]) for a in actions):
+        return False
+    deadline = signing_deadline(sent)
+    if today <= deadline + timedelta(days=RECORD_GRACE_DAYS):
+        return False
+    end = adjourned_for_good(congress)
+    return bool(end and end < deadline and not (veto and veto <= end.isoformat()))
+
+
 # A motion that ends any second vote: the Senate tables the motion to reconsider, the House lays it on the table
 TABLED = re.compile(r"table the motion to reconsider\b.*\bfailed of passage.*\bagreed to|motion to reconsider laid on the table", re.I)
 
@@ -550,11 +591,22 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         e["source"] = {"label": "Congress.gov", "url": actions_url}
     events.sort(key=lambda e: e["date"])
 
+    today = today or date.today()
+    sent = next((date.fromisoformat(e["date"]) for e in events if e["text"] == "Presented to the President."), None)
+    veto = next((e for e in events if e["text"].startswith("President vetoed")), None)
+    pocket = stage != "law" and pocket_vetoed(actions, sent, veto and veto["date"], today, congress)
+    if pocket:
+        if not veto:  # nothing is recorded: the veto happened when the window closed
+            veto = {"date": signing_deadline(sent).isoformat(),
+                    "source": {"label": "Congress.gov", "url": "https://www.congress.gov/days-in-session"}}
+            events.append(veto)
+        veto["text"] = "Pocket vetoed by the President."
+        events.sort(key=lambda e: e["date"])
+
     latest = bill.get("latestAction") or {}
     # The "latest update" is the last step in plain language, not Congress.gov's raw last entry, which is often
     # paperwork such as "Message on Senate action sent to the House" or "Motion to reconsider laid on the table".
     last = events[-1] if events else None
-    veto = next((e for e in events if e["text"].startswith("President vetoed")), None)
     kept_summary = untitled((old or {}).get("summary", ""))
     by_hand = "summary" in ((old or {}).get("listed") or [{}])[0]  # one typed in, from before there were none
     if by_hand or undescribed(kept_summary):
@@ -590,10 +642,16 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         out["vetoed"] = True
         out["next"] = "Congress can override a veto with a two-thirds vote in both chambers."
         # The veto is final when this Congress has ended
-        if (today or date.today()) >= congress_end(entry["congress"]):
+        if today >= congress_end(entry["congress"]):
             out["vetoFinal"] = True
             out["next"] = "The veto stands: Congress can no longer override it."
         out["tips"]["law"] = f"President vetoed the bill, {nice_date(veto['date'])}."
+        if pocket:
+            out["vetoFinal"] = out["pocketVetoed"] = True
+            out["next"] = "The pocket veto stands: Congress would have to pass the bill again."
+            out["tips"]["law"] = f"Pocket vetoed by the President, {nice_date(veto['date'])}."
+    if sent and stage != "law" and not veto:  # empty once signed: no window left, only the law number to wait for
+        out["signBy"] = "" if signature_recorded(actions) else signing_deadline(sent).isoformat()
     if voted_down(actions, stage, origin):
         # The station it failed to reach (drawn as the solid red station) shows the vote that stopped it.
         out["rejected"] = True
@@ -612,7 +670,8 @@ def is_settled(b):
 
 def slim_twin(b, how):
     """The part of a built bill the page needs to draw its twin's progress line."""
-    keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "signed", "vetoed", "vetoFinal", "rejected")
+    keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "signed",
+            "signBy", "vetoed", "vetoFinal", "pocketVetoed", "rejected")
     return {**{k: b[k] for k in keys if k in b}, "how": how}
 
 
@@ -736,9 +795,28 @@ def list_mark(entry, bill, lines):
     return [entry, lines.get(entry_id(entry)), lines.get(twin["id"]) if twin else None]
 
 
-def miswritten(card):
-    """A card or companion with a mistake since fixed (its title repeated in the description, a veto override
-    or an unrecorded signature worded as a signature): built again although its bill has not moved."""
+def desk_stale(card, today, congress):
+    """A card on the President's desk that the list will not bring up to date: it has no signing deadline yet, or it
+    may now be a pocket veto. A passed date alone is neither, and many bills can be on the desk at once."""
+    if not card.get("presented") or card.get("stage") == "law" or card.get("vetoed"):
+        return False
+    if "signBy" not in card:
+        return True
+    deadline = card["signBy"]
+    if not deadline or today <= date.fromisoformat(deadline) + timedelta(days=RECORD_GRACE_DAYS):
+        return False
+    end = adjourned_for_good(congress)
+    return bool(end and end.isoformat() < deadline)
+
+
+def miswritten(card, today=None):
+    """A card or companion with a mistake since fixed (its title repeated in the description, a veto override or an
+    unrecorded signature worded as a signature), or stale on the President's desk: built again although its bill has
+    not moved."""
+    today = today or date.today()
+    congress = card.get("congress") or current_congress(today)
+    if desk_stale(card, today, congress) or desk_stale(card.get("twin") or {}, today, congress):
+        return True
     summary = card.get("summary", "")
     if untitled(summary) != summary:
         return True
@@ -751,12 +829,20 @@ def to_build(entries, old_by_id, lines, limit=None):
     """(entries to build now, {id: earlier copy to keep}, ids kept although they changed). Unchanged bills are kept;
     past `limit` (HOME_BUILDS), a changed bill keeps its earlier copy and a new one waits for a later run."""
     build, keep, behind = [], {}, set()
+    moved, corrections = [], []  # bills that changed go first: correcting a card must not hold them up
     for entry in entries:
         name = entry_id(entry)
         old = old_by_id.get(name)
-        if old and old.get("listed") == list_mark(entry, old, lines) and not miswritten(old):
+        if not old or old.get("listed") != list_mark(entry, old, lines):
+            moved.append(entry)
+        elif miswritten(old):
+            corrections.append(entry)
+        else:
             keep[name] = dict(old)  # a copy, so a repeated companion search cannot hide its change
-        elif len(build) < (limit or HOME_BUILDS):
+    for entry in moved + corrections:
+        name = entry_id(entry)
+        old = old_by_id.get(name)
+        if len(build) < (limit or HOME_BUILDS):
             build.append(entry)
         elif old:
             keep[name] = dict(old)

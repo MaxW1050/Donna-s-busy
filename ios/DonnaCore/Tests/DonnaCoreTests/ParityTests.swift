@@ -212,8 +212,11 @@ final class ParityTests: XCTestCase {
         let popups = edge.bills.compactMap { $0.meter.popup?.runs.map(\.text).joined() }
         XCTAssertTrue(popups.contains("In session"))
         XCTAssertTrue(popups.contains { $0.hasPrefix("Vote scheduled") })
+        XCTAssertTrue(popups.contains { $0.contains("\nSign by") })
+        XCTAssertTrue(popups.contains { $0.hasPrefix("Window ended") })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Vetoed by the President" && $0.meter.outcome == "bad" })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Rejected" })
+        XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Pocket vetoed by the President" && $0.meter.outcome == "bad" })
     }
 
     func testStepsMatch() throws {

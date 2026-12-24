@@ -57,7 +57,7 @@
   const active = (b) => b.stage !== "law" && !b.rejected && !b.vetoed && !gone(b);
   const supersededText = (b) => {  // tipView shortens it like any tooltip
     const p = PARTNER.get(b.id);
-    return "Superseded.\n" + p.number + (p.stage === "law" ? " became law, " : " was presented to the President, ") + fmt(p.updated);
+    return "Superseded.\n" + p.number + (p.stage === "law" ? " became law, " : p.pocketVetoed ? " was pocket vetoed, " : " was presented to the President, ") + fmt(p.updated);
   };
 
   /* Learn each member's party from every "Rep. Name (R-ST)" in the data, then color the name wherever it
@@ -192,9 +192,17 @@
   /* Both chambers agree on the text but the bill has not been sent to the President yet. It is being "enrolled":
      the originating chamber prepares the final copy and its leaders sign it. */
   const preparing = (b) => b.cleared && !b.presented;
+  /* On the desk: when it was presented and the last day to sign or veto it (not counting Sundays, worked out by
+     scripts/update_bills.py). After that day the record decides the outcome, so none is named here. */
+  const monthDay = (iso) => ET_DAY.format(new Date(iso + "T12:00:00Z"));  // "Dec 30": noon UTC is the same day in Eastern time
+  function deskText(b) {
+    if (!b.signBy) return concise(b.tips.law);
+    return easternDay(Date.now()) > b.signBy ? glue("Window ended " + monthDay(b.signBy) + ". Awaiting the record")
+      : concise(b.tips.law) + "\n" + glue("Sign by " + monthDay(b.signBy));
+  }
   function popText(b, i) {
     if (preparing(b)) return "Being prepared for the President";
-    if (b.presented && b.tips && b.tips.law && b.stage !== "law") return concise(b.tips.law);  // the bill is on the President's desk: say so, not what the floor did before
+    if (b.presented && b.tips && b.tips.law && b.stage !== "law") return deskText(b);  // the bill is on the President's desk: say so, not what the floor did before
     const live = window.LIVE && window.LIVE.bills && window.LIVE.bills[b.id];
     if (live && live.note) return glue(live.note.charAt(0).toUpperCase() + live.note.slice(1));
     const iso = convene(b, i);
@@ -285,7 +293,7 @@
        superseded line, and not over the President station of a joined partner line, where the joining line rises. */
     const withPop = !isGone && (!joined || step < N - 1);
     const { stopped, dead, result, waiting, reach, dur } = route(b);
-    const stageName = (b.vetoed ? "Vetoed by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared)) + (isGone ? ", superseded" : "");
+    const stageName = (b.vetoed ? (b.pocketVetoed ? "Pocket vetoed" : "Vetoed") + " by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared)) + (isGone ? ", superseded" : "");
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     /* Timing of the scroll-in: the line takes longer the further it goes (same speed for every bill), and a station lights up when the line reaches it */
     const key = (isTwin ? "t:" : "") + b.id;
@@ -294,7 +302,7 @@
     const nodes = shown.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && isGone ? " gone-stop" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" + (dead ? " dead" : "") : "") + (i === N - 1 && result === "ok" ? " fin" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
     const spark = reach > 0 ? '<i class="spark" style="--end:' + (10 + reach / N * 100).toFixed(2) + '%"></i>' : "";
     const text = withPop && waiting && popText(b, step);
-    const pop = text ? '<span class="pop" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
+    const pop = text ? '<span class="pop' + (text.includes("\n") ? " two" : "") + '" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
     const scale = shown.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '" style="' + at(i) + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + shown.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
@@ -418,8 +426,9 @@
     const others = data.bills.filter((r) => !TRACKED.has(r[at.type] + r[at.number]) && KINDS[r[at.type]]).map((r) => {
       const [prefix, slug, origin] = KINDS[r[at.type]];
       /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
+      const pocket = /^Pocket Vetoed/i.test(r[at.action]);
       const o = { id: r[at.type] + r[at.number], number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
-        updated: r[at.actionDate], status: r[at.action], vetoed: /^Vetoed by President/.test(r[at.action]), summary: "", events: [], tips: {}, short: true,
+        updated: r[at.actionDate], status: r[at.action], vetoed: pocket || /^Vetoed by President/.test(r[at.action]), pocketVetoed: pocket, vetoFinal: pocket, summary: "", events: [], tips: {}, short: true,
         congressUrl: "https://www.congress.gov/bill/" + ordinal(data.congress) + "-congress/" + slug + "/" + r[at.number] };
       prep(o);
       if (!BY_ID.has(o.id)) BY_ID.set(o.id, o);  // its tooltips find it by id

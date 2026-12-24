@@ -21,7 +21,9 @@ struct LineTrackView: View {
                 .overlay(alignment: .topLeading) {
                     if let bubble {
                         let fraction = (CGFloat(bubble.station) + 0.5) / CGFloat(max(meter.stations.count, 1))
-                        BubbleLayout(anchorFraction: fraction) {
+                        // The desk popup holds two facts, one to a line, so it is wider, as on the site.
+                        let twoFacts = bubble.lines.joined().contains { $0.text.contains("\n") }
+                        BubbleLayout(anchorFraction: fraction, maxWidth: twoFacts ? 240 : 180) {
                             StationTip(lines: bubble.lines)
                             BubblePointer()
                                 .fill(Theme.tipBackground)
@@ -45,6 +47,7 @@ struct LineTrackView: View {
 private struct BubbleLayout: Layout {
     /// How far along the line's width the station's centre is, 0 to 1.
     let anchorFraction: CGFloat
+    let maxWidth: CGFloat
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         CGSize(width: proposal.width ?? 0, height: proposal.height ?? 0)
@@ -54,7 +57,7 @@ private struct BubbleLayout: Layout {
         guard subviews.count == 2 else { return }
         let width = bounds.width
         let anchor = width * anchorFraction
-        let tipWidth = min(180, max(width - 16, 80))
+        let tipWidth = min(maxWidth, max(width - 16, 80))
         let tipSize = subviews[0].sizeThatFits(ProposedViewSize(width: tipWidth, height: nil))
         let tipX = min(max(anchor - tipSize.width / 2, 0), max(width - tipSize.width, 0))
         subviews[0].place(

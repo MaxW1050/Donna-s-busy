@@ -355,7 +355,7 @@
      "station": 4,
      "runs": [
       {
-       "text": "Presented to the President, Dec 18",
+       "text": "Window ended Dec 15. Awaiting the record",
        "party": null,
        "bold": false,
        "live": false
@@ -941,7 +941,7 @@
      "station": 4,
      "runs": [
       {
-       "text": "Presented to the President, Dec 18",
+       "text": "Presented to the President, Dec 18\nSign by Dec 30",
        "party": null,
        "bold": false,
        "live": false
@@ -1179,7 +1179,7 @@
     "reach": 4,
     "percent": 80,
     "outcome": "bad",
-    "stageName": "Vetoed by the President",
+    "stageName": "Pocket vetoed by the President",
     "duration": 0.5,
     "stations": [
      {
