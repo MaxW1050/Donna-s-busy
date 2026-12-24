@@ -441,6 +441,12 @@
    ],
    "title": "Veterans 2nd Amendment Protection Act"
   },
+  "hr1043": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "La Paz County Solar Energy and Job Creation Act"
+  },
   "hr10443": {
    "names": [
     "abilityone bill"
@@ -492,6 +498,16 @@
     "eviction act"
    ],
    "title": "Respect State Housing Laws Act"
+  },
+  "hr1110": {
+   "names": [
+    "wildfire reduction act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "wildfire reduction act"
+   ],
+   "title": "Grazing for Wildfire Risk Reduction Act"
   },
   "hr11142": {
    "names": [],
@@ -649,6 +665,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Reorganizing Government Act of 2025"
+  },
+  "hr131": {
+   "names": [
+    "arkansas valley conduit act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "arkansas valley conduit act"
+   ],
+   "title": "Finish the Arkansas Valley Conduit Act"
   },
   "hr1319": {
    "names": [
@@ -1077,6 +1103,22 @@
    ],
    "title": "Timely and Accurate Benefits Act"
   },
+  "hr178": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To require the Secretary of Agriculture to carry out activities to suppress wildfires, and for other purposes."
+  },
+  "hr179": {
+   "names": [
+    "forest management act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "forest management act"
+   ],
+   "title": "Proven Forest Management Act of 2025"
+  },
   "hr1799": {
    "names": [],
    "stage": "committee",
@@ -1379,6 +1421,20 @@
    ],
    "title": "Airmen Certificate Accessibility Act"
   },
+  "hr2250": {
+   "names": [
+    "landslide preparedness act",
+    "national landslide act",
+    "national landslide preparedness act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "landslide preparedness act",
+    "national landslide act",
+    "national landslide preparedness act"
+   ],
+   "title": "National Landslide Preparedness Act Reauthorization Act of 2025"
+  },
   "hr2252": {
    "names": [],
    "stage": "second",
@@ -1394,6 +1450,16 @@
     "cherokee lands act"
    ],
    "title": "Eastern Band of Cherokee Historic Lands Reacquisition Act"
+  },
+  "hr2262": {
+   "names": [
+    "worker flexibility act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "worker flexibility act"
+   ],
+   "title": "Flexibility for Workers Education Act"
   },
   "hr2267": {
    "names": [
@@ -1533,6 +1599,26 @@
    "suggested": [],
    "title": "Lower Elwha Klallam Tribe Project Lands Restoration Act"
   },
+  "hr2400": {
+   "names": [
+    "pit river bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "pit river bill"
+   ],
+   "title": "Pit River Land Transfer Act of 2026"
+  },
+  "hr2405": {
+   "names": [
+    "white oak act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "white oak act"
+   ],
+   "title": "The White Oak Resilience Act"
+  },
   "hr2406": {
    "names": [
     "noaa harassment act"
@@ -1633,6 +1719,16 @@
    ],
    "title": "Block the Use of Transatlantic Technology in Iranian Made Drones Act"
   },
+  "hr2516": {
+   "names": [
+    "accreditation act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "accreditation act"
+   ],
+   "title": "Accreditation for College Excellence Act of 2025"
+  },
   "hr255": {
    "names": [],
    "stage": "second",
@@ -1685,11 +1781,31 @@
    "suggested": [],
    "title": "Stopping Indoctrination and Protecting Kids Act"
   },
+  "hr2617": {
+   "names": [
+    "gender ideology act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "gender ideology act"
+   ],
+   "title": "Say No to Indoctrination Act"
+  },
   "hr2625": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "VERY Act of 2025"
+  },
+  "hr2641": {
+   "names": [
+    "e verify bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "e verify bill"
+   ],
+   "title": "To amend the Illegal Immigration Reform and Immigrant Responsibility Act of 1996 to require all Federal contractors to participate in the E-verify program."
   },
   "hr2675": {
    "names": [
@@ -1700,6 +1816,16 @@
     "foreign manipulation act"
    ],
    "title": "Protecting Our Courts from Foreign Manipulation Act"
+  },
+  "hr2683": {
+   "names": [
+    "remote access security act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "remote access security act"
+   ],
+   "title": "Remote Access Security Act"
   },
   "hr2709": {
    "names": [
@@ -2196,6 +2322,16 @@
     "chip act"
    ],
    "title": "Chip Security Act"
+  },
+  "hr3453": {
+   "names": [
+    "charter school act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "charter school act"
+   ],
+   "title": "Empower Charter School Educators to Lead Act"
   },
   "hr3474": {
    "names": [
@@ -2730,6 +2866,16 @@
    ],
    "title": "To reauthorize the Kay Hagan Tick Act, and for other purposes."
   },
+  "hr435": {
+   "names": [
+    "wildland firefighter bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "wildland firefighter bill"
+   ],
+   "title": "Direct Hire To Fight Fires"
+  },
   "hr4368": {
    "names": [],
    "stage": "committee",
@@ -3075,6 +3221,12 @@
    ],
    "title": "Cybersecurity Hiring Modernization Act"
   },
+  "hr504": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Miccosukee Reserved Area Amendments Act"
+  },
   "hr5058": {
    "names": [],
    "stage": "second",
@@ -3115,6 +3267,14 @@
    ],
    "title": "Stem Cell Therapeutic and Research Reauthorization Act of 2025"
   },
+  "hr5169": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "esop act"
+   ],
+   "title": "Retire through Ownership Act"
+  },
   "hr5174": {
    "names": [],
    "stage": "second",
@@ -3136,6 +3296,16 @@
     "dc home rule act"
    ],
    "title": "District of Columbia Home Rule Improvement Act of 2025"
+  },
+  "hr5184": {
+   "names": [
+    "manufactured housing bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "manufactured housing bill"
+   ],
+   "title": "Affordable HOMES Act"
   },
   "hr5185": {
    "names": [],
@@ -3666,6 +3836,12 @@
    ],
    "title": "504 Program Risk Oversight Act"
   },
+  "hr580": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Unfunded Mandates Accountability and Transparency Act of 2025"
+  },
   "hr5831": {
    "names": [],
    "stage": "second",
@@ -3964,12 +4140,14 @@
   "hr6275": {
    "names": [
     "china ai bill",
-    "china ai power bill"
+    "china ai power bill",
+    "china ai power report bill"
    ],
    "stage": "committee",
    "suggested": [
     "china ai bill",
-    "china ai power bill"
+    "china ai power bill",
+    "china ai power report bill"
    ],
    "title": "China AI Power Report Act"
   },
@@ -4446,6 +4624,16 @@
    "suggested": [],
    "title": "Wildfire Aerial Response Safety Act"
   },
+  "hr6622": {
+   "names": [
+    "sunshine act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "sunshine act"
+   ],
+   "title": "Sunshine for Regulatory Decrees and Settlements Act of 2025"
+  },
   "hr6624": {
    "names": [],
    "stage": "committee",
@@ -4500,6 +4688,16 @@
    ],
    "title": "America the Beautiful Act"
   },
+  "hr6715": {
+   "names": [
+    "child pornography bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "child pornography bill"
+   ],
+   "title": "Child Predators Accountability Act"
+  },
   "hr6719": {
    "names": [],
    "stage": "first",
@@ -4507,6 +4705,12 @@
     "online exploitation act"
    ],
    "title": "James T. Woods Act"
+  },
+  "hr6732": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Coercion and Sexual Abuse Free Environment Act"
   },
   "hr6744": {
    "names": [
@@ -4677,6 +4881,16 @@
     "ai export act"
    ],
    "title": "Full AI Stack Export Promotion Act"
+  },
+  "hr6998": {
+   "names": [
+    "child exploitation act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "child exploitation act"
+   ],
+   "title": "Renewed Hope Act"
   },
   "hr7003": {
    "names": [],
@@ -4906,6 +5120,16 @@
    "stage": "law",
    "suggested": [],
    "title": "To authorize the President to award the Medal of Honor to John W. Ripley for acts of valor during the Vietnam War, and for other purposes."
+  },
+  "hr725": {
+   "names": [
+    "crow revenue act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "crow revenue act"
+   ],
+   "title": "Crow Revenue Act"
   },
   "hr7250": {
    "names": [],
@@ -6159,6 +6383,16 @@
    "suggested": [],
    "title": "To require the Secretary of Agriculture to convey the Pleasant Valley Ranger District Administrative Site to Gila County, Arizona."
   },
+  "hr839": {
+   "names": [
+    "muleshoe refuge act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "muleshoe refuge act"
+   ],
+   "title": "No FED in West Texas Act"
+  },
   "hr8409": {
    "names": [],
    "stage": "second",
@@ -6803,6 +7037,18 @@
     "foreign service act"
    ],
    "title": "Foreign Service Modernization Act"
+  },
+  "hr909": {
+   "names": [
+    "crime victims bill",
+    "crime victims fund bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "crime victims bill",
+    "crime victims fund bill"
+   ],
+   "title": "Crime Victims Fund Stabilization Act of 2025"
   },
   "hr9098": {
    "names": [
@@ -8199,6 +8445,12 @@
    "suggested": [],
    "title": "Affirming the alliance between the United States and the Republic of Korea."
   },
+  "hres780": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 1834) to advance policy priorities that will break the gridlock."
+  },
   "hres965": {
    "names": [],
    "stage": "first",
@@ -8210,6 +8462,24 @@
    "stage": "committee",
    "suggested": [],
    "title": "Condemning the coercive actions of the People's Republic of China against Japan in response to statements regarding Taiwan and reaffirming the United States commitment to its allies in the Indo-Pacific region."
+  },
+  "hres988": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 2988) to amend the Employee Retirement Income Security Act of 1974 to specify requirements concerning the consideration of pecuniary and non-pecuniary factors, and for other purposes; providing for consideration of the bill (H.R. 2262) to amend the Fair Labor Standards Act of 1938 to exclude certain activities from hours worked, and for other purposes; providing for consideration of the bill (H.R. 2270) to amend the Fair Labor Standards Act of 1938 to exclude child and dependent care services and payments from the rate used to compute overtime compensation; providing for consideration of the bill (H.R. 2312) to amend the Fair Labor Standards Act of 1938 to revise the definition of the term ''tipped employee'', and for other purposes; and providing for consideration of the bill (H.R. 4366) to clarify the treatment of 2 or more employers as joint employers under the National Labor Relations Act and the Fair Labor Standards Act of 1938."
+  },
+  "hres991": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Requesting return of official papers on H.R. 1834."
+  },
+  "hres992": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 7006) making further consolidated appropriations for the fiscal year ending September 30, 2026, and for other purposes."
   },
   "s1003": {
    "names": [
@@ -8815,6 +9085,16 @@
    ],
    "title": "Drone Espionage Act"
   },
+  "s1837": {
+   "names": [
+    "intimate images bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "intimate images bill"
+   ],
+   "title": "DEFIANCE Act of 2025"
+  },
   "s1838": {
    "names": [
     "include act"
@@ -9094,6 +9374,16 @@
     "srebrenica genocide remembrance act"
    ],
    "title": "Srebrenica Genocide Remembrance Act of 2025"
+  },
+  "s222": {
+   "names": [
+    "whole milk act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "whole milk act"
+   ],
+   "title": "Whole Milk for Healthy Kids Act of 2025"
   },
   "s2220": {
    "names": [
@@ -12244,17 +12534,65 @@
    "suggested": [],
    "title": "A resolution supporting the designation of October 30 as the \"International Day of Political Prisoners\"."
   },
+  "sres519": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the achievements and contributions of the AH-64 Apache attack helicopter to the national defense of the United States and its allies and honoring the dedication, service, and sacrifice of the United States Army aviators, maintainers, and support personnel who operate and sustain the Apache."
+  },
   "sres526": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution withholding the pay of Senators if a Government shutdown occurs."
   },
+  "sres570": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 2025 as \"National Lung Cancer Awareness Month\" and expressing support for early detection and treatment of lung cancer."
+  },
+  "sres577": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution observing the 1-year anniversary of the 2025 Southern California wildfires."
+  },
+  "sres578": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the University of Washington men's soccer team on winning the 2025 National Collegiate Athletic Association Division 1 Men's Soccer National Championship."
+  },
+  "sres579": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution affirming the importance of the Social Security program to the people of the United States and expressing the sense of the Senate that Social Security must be preserved, protected, and strengthened for current and future generations."
+  },
+  "sres580": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution directing the Architect of the Capitol to prominently display, in a publicly accessible location in the Senate wing of the United States Capitol, a plaque honoring the members of law enforcement responding on January 6, 2021, until the plaque can be placed in its permanent location."
+  },
   "sres581": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the life of Corporal Grade One Matthew T. \"Ty\" Snook of the Delaware State Police."
+  },
+  "sres584": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life and legacy of Reverend Richard Smallwood, a world-class composer, pianist, and arranger."
+  },
+  "sres585": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life, achievements, and legacy of Ben Nighthorse Campbell."
   },
   "sres586": {
    "names": [],
