@@ -87,6 +87,17 @@ await test("the page is drawn before Cloudflare answers, then takes its newer co
   assert.equal(await page.getAttribute(`#${FIRST} .histtoggle`, "aria-expanded"), "true", "what was opened stays open");
 });
 
+await test("a newer copy does not replace a search typed while a link's bill was missing", async () => {
+  let release;
+  const newer = bills("13:00:00", "Cloudflare copy");
+  newer.bills.push({ ...newer.bills[0], id: "hr8888", number: "H.R. 8888", twin: undefined });
+  const page = await open({ "bills.json": newer }, [], { hold: new Promise((r) => { release = r; }), settle: false, path: "#hr8888" });
+  await page.fill("#q", "2347");
+  release();
+  await page.evaluate(() => window.DATA_NEWER);
+  assert.equal(await page.inputValue("#q"), "2347");
+});
+
 await test("only files Cloudflare has newer are downloaded", async () => {
   const asked = [];
   await open({ "bills.json": bills("12:00:00", "Cloudflare copy"), "live.json": data("live"), "buzz.json": data("buzz") }, asked);

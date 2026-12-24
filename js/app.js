@@ -584,9 +584,12 @@
     for (const set of sets) {
       const over = ended(set);
       for (const key of ["law", "desk", "vetoed", "rejected", "second", "first", "committee", "introduced"]) {
-        /* once its Congress has ended, what had not finished has expired */
-        const as = over && !["law", "vetoed", "rejected"].includes(key) ? "expired" : key === "desk" ? "cleared" : key;
-        if (set[key]) counts[as] = (counts[as] || 0) + set[key];
+        /* Once its Congress has ended, what had not finished has expired. A bill cleared for the President can still
+           be signed, and a simple resolution its chamber agreed to is done, so neither has. */
+        const as = key === "desk" ? "cleared" : key, agreed = key === "first" ? set.agreed || 0 : 0;
+        const gone = over && ["second", "first", "committee", "introduced"].includes(key) ? (set[key] || 0) - agreed : 0;
+        if (gone) counts.expired = (counts.expired || 0) + gone;
+        if (set[key] - gone) counts[as] = (counts[as] || 0) + set[key] - gone;
       }
     }
     return counts;
@@ -665,7 +668,7 @@
     const held = document.activeElement && document.activeElement.classList.contains("more");
     $("list").innerHTML = rows.map(card).join("") + (more ? '<li class="morerow"><button type="button" class="more">Show more</button></li>' : "") +
       (note ? '<li class="empty">' + note + "</li>" : rows.length || more ? "" : '<li class="empty">No bills match that ' + (q ? "search" : "filter") + ".</li>");
-    if (held && more) $("list").querySelector(".more").focus();
+    if (held && more) $("list").querySelector(".more").focus({ preventScroll: true });  // stay at the first new card
     fitPops();
     alignTwinHeads();
     watchLines($("list"));
@@ -772,7 +775,7 @@
   /* A short list leaves most bills out: one that a link names is searched for, which draws its card */
   function searchFor(id) {
     const b = BY_ID.get(id);
-    if (!b || document.getElementById(id)) return;
+    if (!b || $("q").value.trim() || document.getElementById(id)) return;  // never over what is being searched
     $("q").value = b.number;
     writeParams(); render();
   }

@@ -809,6 +809,7 @@ def home_entries(listed, counts, older=None):
 
 
 STATUSES = ("law", "desk", "vetoed", "second", "first", "committee", "introduced", "rejected")
+SIMPLE = ("hres", "sres")  # one chamber's own resolutions: agreeing to one finishes it
 
 
 def congress_counts(lists, bills):
@@ -817,10 +818,12 @@ def congress_counts(lists, bills):
     on_page = {b["id"]: b for b in bills}
     out = []
     for listed in lists:
-        count = {"congress": listed["congress"], **dict.fromkeys(STATUSES, 0)}
+        count = {"congress": listed["congress"], **dict.fromkeys(STATUSES, 0), "agreed": 0}
         for row in list_rows(listed):
             bill = on_page.get(entry_id(row))
-            count[card_status(bill) if bill else row_status(row)] += 1
+            status = card_status(bill) if bill else row_status(row)
+            count[status] += 1
+            count["agreed"] += status == "first" and row["type"] in SIMPLE  # also in "first"
         out.append(count)
     return out
 

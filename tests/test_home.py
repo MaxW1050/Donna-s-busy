@@ -40,7 +40,7 @@ class CongressCountsTests(unittest.TestCase):
             self.counted(6, "The Chair directed the Clerk to notify the Senate.", "second", "veto"),
             self.counted(7, "Presented to President.", "second", "pocket"),
             self.counted(8, "Referred.", "introduced"))
-        self.assertEqual(ub.congress_counts([listed], []), [{"congress": 119, "law": 3, "desk": 1, "vetoed": 3, "second": 0, "first": 0, "committee": 0, "introduced": 1, "rejected": 0}])
+        self.assertEqual(ub.congress_counts([listed], []), [{"congress": 119, "law": 3, "desk": 1, "vetoed": 3, "second": 0, "first": 0, "committee": 0, "introduced": 1, "rejected": 0, "agreed": 0}])
 
     def test_a_bill_on_the_page_counts_as_the_page_has_it(self):
         listed = self.listed(self.counted(8, "Referred.", "introduced"))
@@ -54,6 +54,13 @@ class CongressCountsTests(unittest.TestCase):
             self.counted(5, "Ordered to be Reported.", "committee"), self.counted(6, "Referred.", "introduced"))
         count = ub.congress_counts([listed], [])[0]
         self.assertEqual([count[k] for k in ("desk", "second", "first", "committee", "introduced")], [1, 1, 2, 1, 1])
+
+    def test_passed_simple_resolutions_are_also_counted_as_agreed(self):
+        listed = self.listed(["hres", 1, "t", "2026-12-01", "Agreed to.", "first"],
+                             ["sres", 2, "t", "2026-12-01", "Referred.", "introduced"],
+                             self.counted(3, "Held at the desk.", "first"))
+        count = ub.congress_counts([listed], [])[0]
+        self.assertEqual((count["first"], count["agreed"]), (2, 1))
 
     def test_each_congress_is_counted_alone_in_the_order_given(self):
         new = self.listed(self.counted(1, "Referred.", "introduced"), congress=120)

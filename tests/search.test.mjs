@@ -161,6 +161,31 @@ await test("a count lists 25 with nothing downloaded, and Show more brings in th
   assert.equal((await drawnIds(page)).length, 25);  // starts over
 });
 
+await test("once the Congress has ended, desk bills and agreed resolutions are not counted as expired", async () => {
+  const counts = [{ congress: 119, law: 60, desk: 7, vetoed: 0, second: 2, first: 10, agreed: 4, committee: 3, introduced: 100, rejected: 0 }];
+  const page = await open({ bills: { ...LOTS, counts }, now: "2027-02-10T20:00:00Z" });
+  const count = (key) => page.textContent(`#tally [data-show="${key}"] b`);
+  assert.equal(await count("cleared"), "7");
+  assert.equal(await count("first"), "4");
+  assert.equal(await count("expired"), "111");  // 2 + 6 + 3 + 100
+});
+
+await test("Show more leaves the page where it was", async () => {
+  const long = { ...LOTS_INDEX, bills: [...LOTS_INDEX.bills, ...Array.from({ length: 30 }, (_, i) => ["hr", 200 + i, "Old act", "2025-06-01", "Became Public Law.", "law"])] };
+  const page = await open({ bills: LOTS, index: long, url: "?show=law" });
+  await page.click("#list button.more");
+  await page.waitForFunction(() => document.querySelectorAll("#list li.card").length === 50);
+  const [before, after] = await page.evaluate(() => {
+    const button = document.querySelector("#list button.more");
+    button.scrollIntoView({ block: "center", behavior: "instant" });
+    button.focus({ preventScroll: true });
+    const y = scrollY;
+    button.click();
+    return new Promise((done) => setTimeout(() => done([y, scrollY]), 500));
+  });
+  assert.equal(after, before);
+});
+
 await test("Show more says when the rest cannot be loaded", async () => {
   const page = await open({ bills: LOTS, index: null, url: "?show=law" });
   await page.click("#list button.more");
