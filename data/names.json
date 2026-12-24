@@ -148,6 +148,16 @@
    ],
    "title": "Fort Ontario Holocaust Refugee Shelter National Historical Park Establishment Act"
   },
+  "hr10326": {
+   "names": [
+    "proof act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "proof act"
+   ],
+   "title": "PROOF Act"
+  },
   "hr10329": {
    "names": [
     "main street act"
@@ -943,6 +953,16 @@
    ],
    "title": "Continued Rapid Ohia Death Response Act of 2025"
   },
+  "hr3872": {
+   "names": [
+    "hardrock leasing act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "hardrock leasing act"
+   ],
+   "title": "To amend the Mineral Leasing Act for Acquired Lands to make that Act applicable to hardrock minerals."
+  },
   "hr3922": {
    "names": [],
    "stage": "second",
@@ -1165,6 +1185,16 @@
    ],
    "title": "TRAPS Act"
   },
+  "hr4986": {
+   "names": [
+    "parents opt in act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "parents opt in act"
+   ],
+   "title": "Parents Opt-in Protection Act"
+  },
   "hr5058": {
    "names": [],
    "stage": "second",
@@ -1225,6 +1255,16 @@
    ],
    "title": "Claiming Age Clarity Act"
   },
+  "hr5334": {
+   "names": [
+    "russia sanctions act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "russia sanctions act"
+   ],
+   "title": "Lindsey O. Graham Sanctioning Russia and Iran Act of 2026"
+  },
   "hr5345": {
    "names": [
     "identity theft act"
@@ -1250,6 +1290,12 @@
    "stage": "second",
    "suggested": [],
    "title": "To name the Department of Veterans Affairs multispecialty clinic in Marietta, Georgia, as the \"Colonel Michael H. Boyce Department of Veterans Affairs Multispecialty Clinic\"."
+  },
+  "hr5436": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "End Transcript Withholding for Veterans Act"
   },
   "hr5470": {
    "names": [],
@@ -1310,6 +1356,16 @@
     "lift ai act"
    ],
    "title": "LIFT AI Act"
+  },
+  "hr5631": {
+   "names": [
+    "geothermal bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "geothermal bill"
+   ],
+   "title": "Geothermal Energy Advancement Act"
   },
   "hr5645": {
    "names": [
@@ -1749,6 +1805,18 @@
    "suggested": [],
    "title": "To provide for the leasing of certain deposits of minerals located within the City of Carlsbad, New Mexico."
   },
+  "hr7890": {
+   "names": [
+    "science of reading act",
+    "reading bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "science of reading act",
+    "reading bill"
+   ],
+   "title": "Science of Reading Act of 2026"
+  },
   "hr7934": {
    "names": [
     "settlement database act"
@@ -1769,11 +1837,27 @@
    ],
    "title": "Don Young Doug LaMalfa Indian Buffalo Management Act"
   },
+  "hr8052": {
+   "names": [
+    "infection prevention act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "infection prevention act"
+   ],
+   "title": "Veteran Infection Prevention Act"
+  },
   "hr8183": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "MATCH Act of 2026"
+  },
+  "hr8193": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 189 East Main Street in Xenia, Ohio, as the \"Gil Whitney Post Office Building\"."
   },
   "hr8195": {
    "names": [
@@ -2071,6 +2155,16 @@
    ],
    "title": "Department of Energy Nuclear Transparency Act"
   },
+  "hr9086": {
+   "names": [
+    "foreign service act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "foreign service act"
+   ],
+   "title": "Foreign Service Modernization Act"
+  },
   "hr9148": {
    "names": [
     "scipio jones house act",
@@ -2082,6 +2176,16 @@
     "scipio jones house assessment act"
    ],
    "title": "Scipio Jones House Assessment Act"
+  },
+  "hr9191": {
+   "names": [
+    "national fossil act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "national fossil act"
+   ],
+   "title": "National Fossil Act of 2026"
   },
   "hr9237": {
    "names": [],
@@ -2159,6 +2263,12 @@
    ],
    "title": "End Tax Penalties on American Hostages Act"
   },
+  "hr9497": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Water Resources Development Act of 2026"
+  },
   "hr9503": {
    "names": [
     "secret service police act"
@@ -2180,6 +2290,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 117 West Lovett Street in Charlotte, Michigan, as the \"Francis C. Flaherty Post Office Building\"."
+  },
+  "hr9576": {
+   "names": [
+    "fraud enforcement act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "fraud enforcement act"
+   ],
+   "title": "National Fraud Enforcement Division Act of 2026"
   },
   "hr9590": {
    "names": [
@@ -2552,6 +2672,12 @@
    "suggested": [],
    "title": "A bill to amend the Aquifer Recharge Flexibility Act to clarify a provision relating to conveyances for aquifer recharge purposes."
   },
+  "s1257": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to amend the Infrastructure Investment and Jobs Act to authorize the use of funds for certain additional Carey Act projects, and for other purposes."
+  },
   "s1262": {
    "names": [],
    "stage": "second",
@@ -2574,6 +2700,12 @@
    ],
    "title": "Strong Communities Act of 2025"
   },
+  "s1321": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Moab UMTRA Project Transition Act of 2025"
+  },
   "s1350": {
    "names": [],
    "stage": "first",
@@ -2585,6 +2717,12 @@
    "stage": "second",
    "suggested": [],
    "title": "A bill to extend the authority for modifications to the Second Division Memorial in the District of Columbia."
+  },
+  "s1363": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "New Mexico Land Grant-Mercedes Historical or Traditional Use Cooperation and Coordination Act"
   },
   "s1377": {
    "names": [
@@ -2605,6 +2743,12 @@
     "wildfire prevention act"
    ],
    "title": "Wildfire Prevention Act of 2026"
+  },
+  "s1413": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to authorize additional funding for the San Joaquin River Restoration Settlement Act."
   },
   "s1433": {
    "names": [
@@ -2855,6 +2999,16 @@
     "biosimilar red tape elimination act"
    ],
    "title": "Biosimilar Red Tape Elimination Act"
+  },
+  "s1962": {
+   "names": [
+    "secure space act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "secure space act"
+   ],
+   "title": "Secure Space Act of 2026"
   },
   "s2019": {
    "names": [
@@ -3160,6 +3314,14 @@
    ],
    "title": "Bonuses for Cost-Cutters Act of 2026"
   },
+  "s2735": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "miwok land bill"
+   ],
+   "title": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025"
+  },
   "s2754": {
    "names": [],
    "stage": "second",
@@ -3235,6 +3397,16 @@
     "poisoning protection act"
    ],
    "title": "Youth Poisoning Protection Act"
+  },
+  "s291": {
+   "names": [
+    "colorado river conservation act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "colorado river conservation act"
+   ],
+   "title": "Lower Colorado River Multi-Species Conservation Program Amendment Act of 2025"
   },
   "s2933": {
    "names": [],
@@ -3367,6 +3539,14 @@
    ],
    "title": "Chip Equipment Quality, Usefulness, and Integrity Protection Act of 2026"
   },
+  "s3313": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "wintergreen act"
+   ],
+   "title": "Wintergreen Emergency Egress Act"
+  },
   "s3315": {
    "names": [
     "health care cybersecurity act"
@@ -3410,6 +3590,17 @@
    "stage": "first",
    "suggested": [],
    "title": "Unlocking Native Lands and Opportunities for Commerce and Key Economic Developments Act of 2025"
+  },
+  "s3404": {
+   "names": [
+    "satellite cybersecurity act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "satellite cybersecurity act",
+    "satellite cybersecurity bill"
+   ],
+   "title": "Satellite Cybersecurity Act of 2025"
   },
   "s3444": {
    "names": [],
@@ -3798,9 +3989,7 @@
    "title": "Terrorism Risk Insurance Program Reauthorization Act of 2026"
   },
   "s4406": {
-   "names": [
-    "geothermal act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "geothermal act"
@@ -3822,6 +4011,14 @@
    "stage": "committee",
    "suggested": [],
    "title": "A bill to amend the Mineral Leasing Act to provide for the payment of bonus payments of certain coal leases issued under that Act."
+  },
+  "s4429": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "connected vehicle security act"
+   ],
+   "title": "Connected Vehicle Security Act of 2026"
   },
   "s443": {
    "names": [
@@ -4254,6 +4451,14 @@
    ],
    "title": "Telecommunications Cybersecurity and Resilience Act"
   },
+  "s5526": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "farm bill"
+   ],
+   "title": "Agricultural Act of 2026"
+  },
   "s5600": {
    "names": [],
    "stage": "first",
@@ -4448,6 +4653,12 @@
    ],
    "title": "Critical Minerals Security Act of 2025"
   },
+  "s790": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "A bill to redesignate the National Historic Trails Interpretive Center in Casper, Wyoming, as the \"Barbara L. Cubin National Historic Trails Interpretive Center\"."
+  },
   "s791": {
    "names": [],
    "stage": "committee",
@@ -4508,6 +4719,12 @@
     "american flag act"
    ],
    "title": "Make American Flags in America Act of 2025"
+  },
+  "s91": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Western Wildfire Support Act of 2026"
   },
   "s917": {
    "names": [],
@@ -4606,11 +4823,95 @@
    "suggested": [],
    "title": "A resolution honoring the life and legacy of the late Constance Benjamin Clery."
   },
+  "sres863": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for designation of the week of September 13 through 19, 2026, as \"National Adult Education and Family Literacy Week\"."
+  },
   "sres866": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution supporting the designation of October 2026 as \"Substance Use & Misuse Prevention Month\" to raise awareness of substance use and misuse in the United States."
+  },
+  "sres870": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing Hispanic Heritage Month and celebrating the heritage and culture of Latinos in the United States and the immense contributions of Latinos to the United States."
+  },
+  "sres871": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the goals and ideals of National Purple Heart Recognition Day."
+  },
+  "sres888": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Paseo Verde Little League baseball team on winning the 2026 Little League World Series United States Championship."
+  },
+  "sres892": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the designation of September 18, 2026, as \"National Concussion Awareness Day\"."
+  },
+  "sres893": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 2026 as \"National Country Music Month\"."
+  },
+  "sres894": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 25, 2026, as \"National Ataxia Awareness Day\", and raising awareness of ataxia, ataxia research, and the search for a cure."
+  },
+  "sres895": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of October 4, 2026, through October 10, 2026, as \"National Community Policing Week\"."
+  },
+  "sres896": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing the sense of the Senate regarding the importance of religious freedom, authoritative texts, and transparency in artificial intelligence systems."
+  },
+  "sres897": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life, service, and legacy of the Honorable Jon Llewellyn Kyl, former Senator for the State of Arizona."
+  },
+  "sres902": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the designation of the week of September 20 through September 26, 2026, as \"Telehealth Awareness Week\"."
+  },
+  "sres903": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 30, 2026, as a national day of remembrance for the workers of the nuclear weapons program of the United States."
+  },
+  "sres904": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of September 20 through September 27, 2026, as \"Gold Star Families Remembrance Week\"."
+  },
+  "sres905": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 25, 2026, as \"National Lobster Day\"."
   },
   "sres908": {
    "names": [],
