@@ -26,6 +26,7 @@
  ],
  "tally": {
   "total": 14,
+  "whole": false,
   "parts": [
    {
     "key": "first",

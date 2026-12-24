@@ -198,6 +198,7 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
     })),
     tally: {
       total: num(tally.querySelector(".total b").textContent),
+      whole: tally.querySelector(".total").textContent.includes("introduced"),
       parts: [...tally.querySelectorAll(".parts > button")].map((s) => ({
         key: TALLY_KEYS[s.textContent.replace(s.querySelector("b").textContent, "").trim()], count: num(s.querySelector("b").textContent), label: s.textContent.replace(s.querySelector("b").textContent, "").trim(),
       })),

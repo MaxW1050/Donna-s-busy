@@ -22,7 +22,7 @@ private struct Golden: Decodable {
     }
     struct GStep: Decodable { var name: String; var desc: String }
     struct GPart: Decodable { var key: String; var count: Int; var label: String }
-    struct GTally: Decodable { var total: Int; var parts: [GPart] }
+    struct GTally: Decodable { var total: Int; var whole: Bool; var parts: [GPart] }
     struct GSearch: Decodable { var q: String; var chamber: String; var ids: [String] }
 
     var now: String
@@ -249,6 +249,7 @@ final class ParityTests: XCTestCase {
         try eachCase {
             let tally = rules.tally()
             check(tally.total, golden.tally.total, "tally total")
+            check(tally.whole, golden.tally.whole, "tally covers the whole Congress")
             check(tally.parts.map(\.key), golden.tally.parts.map(\.key), "tally keys")
             check(tally.parts.map(\.count), golden.tally.parts.map(\.count), "tally counts")
             check(tally.parts.map(\.label), golden.tally.parts.map(\.label), "tally labels")

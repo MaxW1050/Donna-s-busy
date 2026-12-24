@@ -70,6 +70,8 @@ public struct TallyPart: Equatable, Sendable {
 
 public struct Tally: Equatable, Sendable {
     public var total: Int
+    /// The counts cover every bill in Congress, not just those the app has loaded.
+    public var whole: Bool
     public var parts: [TallyPart]
 }
 
@@ -690,11 +692,11 @@ public struct Rules: Sendable {
     // MARK: List
 
     /// Running totals: a bill is in every count it got to ("passed both chambers" includes the laws), and in one for
-    /// how it ended, if it has.
+    /// how it ended, if it has. They cover the whole Congress where the data carries its counts, else the loaded bills.
     public func tally() -> Tally {
-        let bills = snapshot.tracker.bills
-        var counts: [String: Int] = [:]
-        for bill in bills {
+        let whole = wholeCounts()
+        var counts = whole?.counts ?? [:]
+        for bill in whole == nil ? snapshot.tracker.bills : [] {
             let reach = bill.stage == "law" || bill.cleared == true || bill.vetoed == true ? 3 : bill.stage == "second" ? 2 : bill.stage == "first" ? 1 : 0
             for key in ["first", "second", "cleared"].prefix(reach) { counts[key, default: 0] += 1 }
             if let end = bill.stage == "law" ? "law" : bill.vetoed == true ? "vetoed" : bill.rejected == true ? "rejected" : isExpired(bill) ? "expired" : nil {
@@ -706,10 +708,34 @@ public struct Rules: Sendable {
             "law": "became law", "vetoed": "vetoed by the President", "rejected": "voted down", "expired": "expired",
         ]
         let order = ["first", "second", "cleared", "law", "vetoed", "rejected", "expired"]
-        let parts = order.compactMap { key in
-            counts[key].map { TallyPart(key: key, count: $0, label: labels[key] ?? key) }
+        let parts = order.compactMap { key -> TallyPart? in
+            guard let count = counts[key], count != 0 else { return nil }
+            return TallyPart(key: key, count: count, label: labels[key] ?? key)
         }
-        return Tally(total: bills.count, parts: parts)
+        return Tally(total: whole?.total ?? snapshot.tracker.bills.count, whole: whole != nil, parts: parts)
+    }
+
+    /// The counts for the whole Congress, from what the data job counted (each bill once, by where it is now), or nil
+    /// from older data. The same sums as wholeCounts() in js/app.js.
+    private func wholeCounts() -> (total: Int, counts: [String: Int])? {
+        let sets = snapshot.tracker.counts ?? []
+        if sets.isEmpty || !sets.allSatisfy({ $0["introduced"] != nil }) { return nil }
+        var counts: [String: Int] = [:]
+        var total = 0
+        for set in sets {
+            let n = { (key: String) in set[key] ?? 0 }
+            let cleared = n("law") + n("desk") + n("vetoed"), second = cleared + n("second")
+            counts["first", default: 0] += second + n("first") + n("rejectedAfterPassing")
+            counts["second", default: 0] += second
+            counts["cleared", default: 0] += cleared
+            for key in ["law", "vetoed", "rejected"] { counts[key, default: 0] += n(key) }
+            // Once its Congress has ended, what had not finished has expired: not a cleared bill or an agreed resolution.
+            if hasEnded(congress: n("congress")) {
+                counts["expired", default: 0] += n("second") + n("first") - n("agreed") + n("committee") + n("introduced")
+            }
+            total += cleared + n("second") + n("first") + n("committee") + n("introduced") + n("rejected")
+        }
+        return (total, counts)
     }
 
     /// The bills the list shows, sorted (stable). Media buzz is only the bills with headlines; Recently moved is the 25

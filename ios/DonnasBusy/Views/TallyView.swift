@@ -1,17 +1,17 @@
 import DonnaCore
 import SwiftUI
 
-/// "14 bills loaded" and how many bills got to each stage.
+/// "21,046 bills introduced" (or "14 bills loaded" from older data) and how many bills got to each stage.
 struct TallyView: View {
     let tally: Tally
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 5) {
-                Text("\(tally.total)")
+                Text(tally.total.formatted())
                     .font(Theme.font(18, .heavy, relativeTo: .headline))
                     .foregroundStyle(Theme.total)
-                Text("bills loaded")
+                Text(tally.whole ? "bills introduced" : "bills loaded")
                     .font(Theme.font(17, .regular, relativeTo: .body))
                     .foregroundStyle(Theme.ink)
             }
@@ -19,7 +19,7 @@ struct TallyView: View {
             FlowLayout(horizontalSpacing: 22, verticalSpacing: 4) {
                 ForEach(tally.parts, id: \.key) { part in
                     HStack(alignment: .firstTextBaseline, spacing: 5) {
-                        Text("\(part.count)")
+                        Text(part.count.formatted())
                             .font(Theme.font(18, .heavy, relativeTo: .headline))
                             .foregroundStyle(color(for: part.key))
                         Text(part.label)
