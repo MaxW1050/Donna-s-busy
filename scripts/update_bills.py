@@ -37,7 +37,7 @@ from datafiles import mirror_json, read_js
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "bills.js"
 TWINS = ROOT / "data" / "twins.json"
-HOME_COUNT = 100  # recently moved bills on the home screen
+HOME_COUNT = 25  # recently moved bills on the home screen, and the newest of each status
 HOME_BUZZ = 20  # most bills added to them for being in the news
 HOME_BUILDS = 20  # most of them built in one run: a fresh request can take 10 seconds
 RECORD_GRACE_DAYS = 7  # days past the deadline for a signature to show up before the window is judged
@@ -770,17 +770,59 @@ def list_rows(listed):
     return [{"congress": listed["congress"], **dict(zip(listed["fields"], r))} for r in listed["bills"]]
 
 
+def row_status(row):
+    """Which of the page's counts a row of the list falls under. The list cannot tell a bill voted down."""
+    if row["stage"] == "law":
+        return "law"
+    action = row["action"]
+    if row.get("veto") or re.match(r"(Pocket )?Vetoed by President", action, re.I):
+        return "vetoed"
+    return "desk" if action.startswith(("Presented to President", "Cleared for White House")) else row["stage"]
+
+
+def card_status(bill):
+    """The same for a bill on the page, which knows more."""
+    for key, holds in (("law", bill["stage"] == "law"), ("rejected", bill.get("rejected")), ("vetoed", bill.get("vetoed")),
+                       ("desk", bill.get("presented") or bill.get("cleared"))):
+        if holds:
+            return key
+    return bill["stage"]
+
+
 def home_entries(listed, counts, older=None):
     """The bills to build, from `listed` (the list of every bill) and `older` (the last Congress's, once there is one),
-    taken together: the HOME_COUNT that moved past introduction most
-    recently, topped up with the newest introductions while fewer have moved (early in a Congress), plus up to HOME_BUZZ
-    others that are in the news. `counts` is {id: headlines this week}."""
+    taken together: the HOME_COUNT that moved past introduction most recently (topped up with the newest introductions
+    early in a Congress), the newest HOME_COUNT of each status, and up to HOME_BUZZ others that are in the news.
+    `counts` is {id: headlines this week}."""
     rows = list_rows(listed) + (list_rows(older) if older else [])
     rows.sort(key=lambda r: r["actionDate"], reverse=True)  # stable: a day's bills keep the list's order
     rows.sort(key=lambda r: r["stage"] == STAGES[0])  # bills that moved first
-    home, rest = rows[:HOME_COUNT], rows[HOME_COUNT:]
-    news = sorted((r for r in rest if counts.get(entry_id(r))), key=lambda r: counts[entry_id(r)], reverse=True)
-    return entries_for(news[:HOME_BUZZ] + home)  # those in the news first, so they are built first
+    home, taken = {entry_id(r): r for r in rows[:HOME_COUNT]}, {}
+    for r in rows:  # newest first within each status
+        status = row_status(r)
+        taken[status] = taken.get(status, 0) + 1
+        if taken[status] <= HOME_COUNT:
+            home[entry_id(r)] = r
+    news = sorted((r for r in rows if entry_id(r) not in home and counts.get(entry_id(r))),
+                  key=lambda r: counts[entry_id(r)], reverse=True)
+    return entries_for(news[:HOME_BUZZ] + list(home.values()))  # those in the news first, so they are built first
+
+
+STATUSES = ("law", "desk", "vetoed", "second", "first", "committee", "introduced", "rejected")
+
+
+def congress_counts(lists, bills):
+    """[{congress, law, desk, ...}] for each list of every bill, in the order given: the page's counts for the whole
+    Congress, made here so that they need no download of the list. A bill on the page counts as the page has it."""
+    on_page = {b["id"]: b for b in bills}
+    out = []
+    for listed in lists:
+        count = {"congress": listed["congress"], **dict.fromkeys(STATUSES, 0)}
+        for row in list_rows(listed):
+            bill = on_page.get(entry_id(row))
+            count[card_status(bill) if bill else row_status(row)] += 1
+        out.append(count)
+    return out
 
 
 def buzz_counts():

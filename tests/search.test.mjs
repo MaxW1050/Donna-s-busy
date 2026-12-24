@@ -33,7 +33,9 @@ const CARD = {
   twin: { id: "hr9996", number: "H.R. 9996", origin: "house", title: "Twin", stage: "committee", updated: "2026-11-02", tips: {}, congressUrl: "https://www.congress.gov/y", how: "text" },
 };
 const CARDS = { congress: 119, bills: [CARD] };
-async function open({ index = INDEX, url = "", bills = BILLS, buzz = null, cards = null, older = null, olderCards = null, live = null, asked = [], hold = null, now = null } = {}) {
+/* One headline for every bill, so media buzz, which the page opens on, lists them all. `buzz: null` for none. */
+const all = (bills) => ({ counts: Object.fromEntries(bills.bills.map((b) => [b.id, 1])) });
+async function open({ index = INDEX, url = "", bills = BILLS, buzz = all(bills), cards = null, older = null, olderCards = null, live = null, asked = [], hold = null, now = null } = {}) {
   const site = mkdtempSync(join(tmpdir(), "search-"));
   for (const part of ["index.html", "css", "js"]) cpSync(join(ROOT, part), join(site, part), { recursive: true });
   mkdirSync(join(site, "data"));
@@ -85,11 +87,85 @@ await test("the page opens on media buzz, from most headlines to fewest", async 
   assert.equal(counts[0], 5);
 });
 
-await test("with no headlines at all, the page opens ordered by progress", async () => {
+await test("media buzz lists only the bills with headlines, and says search finds the rest", async () => {
+  const page = await open({ buzz: BUZZ });
+  assert.deepEqual((await drawnIds(page)).sort(), Object.keys(BUZZ.counts).sort());
+  assert.match(await page.innerText("#list"), /search to find any other bill/i);
+});
+
+await test("with no headlines at all, media buzz says so and points to Recently moved", async () => {
+  const page = await open({ buzz: null });
+  assert.equal((await drawnIds(page)).length, 0);
+  assert.match(await page.innerText("#list"), /no bills in the news.*Recently moved/is);
+});
+
+await test("the sort menu offers media buzz and recently moved only", async () => {
   const page = await open();
-  const opened = await drawnIds(page);
-  await page.selectOption("#sort", "progress-desc");
-  assert.deepEqual(opened, await drawnIds(page));
+  assert.deepEqual(await page.$$eval("#sort option", (o) => o.map((x) => x.value)), ["buzz", "updated"]);
+});
+
+/* A page with many more bills than any view draws: 40 laws and 3 still in committee, newest first by number */
+const made = (id, stage, updated) => ({ id, number: "H.R. " + id.slice(2), origin: "house", title: "Act " + id, summary: "", stage, updated, status: "Moved.", tips: {}, events: [], congressUrl: "https://www.congress.gov/x" });
+const LOTS = { counts: [{ congress: 119, law: 60, desk: 0, vetoed: 0, second: 0, first: 0, committee: 3, introduced: 18000, rejected: 0 }],
+  bills: [...Array.from({ length: 25 }, (_, i) => made("hr" + (100 + i), "law", `2026-11-${String(25 - i).padStart(2, "0")}`)),
+          ...[1, 2, 3].map((n) => made("hr" + n, "committee", `2026-12-0${4 - n}`))] };
+const LOTS_INDEX = { ...INDEX, bills: Array.from({ length: 60 }, (_, i) =>
+  ["hr", 100 + i, "Act hr" + (100 + i), i < 25 ? LOTS.bills[i].updated : `2026-01-${String(60 - i).padStart(2, "0")}`, "Became Public Law.", "law"]) };
+const lawIds = (n) => Array.from({ length: n }, (_, i) => "hr" + (100 + i));
+
+await test("a link to a bill the view leaves out searches for it", async () => {
+  const page = await open({ buzz: null, url: "#" + BILLS.bills[3].id });
+  await page.waitForSelector(`#list li.card[id="${BILLS.bills[3].id}"]`);
+  assert.equal(await page.inputValue("#q"), BILLS.bills[3].number);
+});
+
+await test("a companion's number leads to its card even when the view leaves it out", async () => {
+  const own = BILLS.bills.find((b) => b.twin);
+  const bills = structuredClone(BILLS);
+  bills.bills = bills.bills.filter((b) => b.id !== own.twin.id);
+  bills.bills.push({ ...structuredClone(own), ...own.twin, twin: undefined });
+  const page = await open({ bills, buzz: { counts: { [own.id]: 1 } } });
+  await page.click(`[id="${own.id}"] .twintoggle`);
+  await page.click(`[id="${own.id}"] a.twinlink`);
+  await page.waitForSelector(`#list li.card[id="${own.twin.id}"]`);
+});
+
+await test("recently moved draws the 25 newest", async () => {
+  const page = await open({ bills: LOTS, url: "?sort=updated" });
+  const ids = await drawnIds(page);
+  assert.equal(ids.length, 25);
+  assert.deepEqual(ids.slice(0, 4), ["hr1", "hr2", "hr3", "hr100"]);
+});
+
+await test("the counts cover the whole Congress, not just the bills on the page", async () => {
+  const page = await open({ bills: LOTS });
+  assert.equal(await page.textContent('#tally [data-show="law"] b'), "60");
+  assert.equal(await page.textContent('#tally [data-show="introduced"] b'), "18,000");
+  assert.equal(await page.textContent("#tally .total b"), "18,063");
+});
+
+await test("a count lists 25 with nothing downloaded, and Show more brings in the rest", async () => {
+  const asked = [];
+  const page = await open({ bills: LOTS, index: LOTS_INDEX, asked });
+  await page.click('#tally [data-show="law"]');
+  assert.deepEqual(await drawnIds(page), lawIds(25));
+  assert.deepEqual(asked, []);
+  await page.click("#list button.more");
+  await page.waitForFunction(() => document.querySelectorAll("#list li.card").length === 50);
+  assert.deepEqual(await drawnIds(page), lawIds(50));
+  await page.click("#list button.more");
+  assert.deepEqual(await drawnIds(page), lawIds(60));
+  assert.equal(await page.$("#list button.more"), null);
+  await page.click('#tally [data-show="committee"]');
+  await page.click('#tally [data-show="law"]');
+  assert.equal((await drawnIds(page)).length, 25);  // starts over
+});
+
+await test("Show more says when the rest cannot be loaded", async () => {
+  const page = await open({ bills: LOTS, index: null, url: "?show=law" });
+  await page.click("#list button.more");
+  await page.waitForFunction(() => /could not load/i.test(document.getElementById("list").innerText));
+  assert.equal((await drawnIds(page)).length, 25);
 });
 
 await test("recently moved is kept in the address and survives a reload; media buzz leaves none", async () => {

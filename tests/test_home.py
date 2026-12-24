@@ -23,6 +23,44 @@ def index(*rows):
     return {"congress": 119, "fields": ui.FIELDS, "bills": list(rows)}
 
 
+class CongressCountsTests(unittest.TestCase):
+    def listed(self, *rows, congress=119):
+        return {"congress": congress, "fields": ui.FIELDS, "bills": list(rows)}
+
+    def counted(self, number, action, stage, veto=None):
+        return ["hr", number, f"Bill {number}", "2026-12-01", action, stage] + ([veto] if veto else [])
+
+    def test_each_way_a_bill_can_count(self):
+        listed = self.listed(
+            self.counted(1, "Became Public Law No: 119-1.", "law"),
+            self.counted(2, "Star Print ordered on report 119-147.", "law"),
+            self.counted(3, "Presented to President.", "law"),  # the list of laws is ahead of the latest action
+            self.counted(4, "Presented to President.", "second"),
+            self.counted(5, "Vetoed by President.", "second", "veto"),
+            self.counted(6, "The Chair directed the Clerk to notify the Senate.", "second", "veto"),
+            self.counted(7, "Presented to President.", "second", "pocket"),
+            self.counted(8, "Referred.", "introduced"))
+        self.assertEqual(ub.congress_counts([listed], []), [{"congress": 119, "law": 3, "desk": 1, "vetoed": 3, "second": 0, "first": 0, "committee": 0, "introduced": 1, "rejected": 0}])
+
+    def test_a_bill_on_the_page_counts_as_the_page_has_it(self):
+        listed = self.listed(self.counted(8, "Referred.", "introduced"))
+        self.assertEqual(ub.congress_counts([listed], [{"id": "hr8", "stage": "law", "presented": True}])[0]["law"], 1)
+
+    def test_bills_still_moving_are_counted_by_the_station_reached(self):
+        listed = self.listed(
+            self.counted(1, "Cleared for White House.", "second"),
+            self.counted(2, "Message on Senate action sent to the House.", "second"),
+            self.counted(3, "Held at the desk.", "first"), self.counted(4, "Held at the desk.", "first"),
+            self.counted(5, "Ordered to be Reported.", "committee"), self.counted(6, "Referred.", "introduced"))
+        count = ub.congress_counts([listed], [])[0]
+        self.assertEqual([count[k] for k in ("desk", "second", "first", "committee", "introduced")], [1, 1, 2, 1, 1])
+
+    def test_each_congress_is_counted_alone_in_the_order_given(self):
+        new = self.listed(self.counted(1, "Referred.", "introduced"), congress=120)
+        old = self.listed(self.counted(1, "Became Public Law No: 119-1.", "law"))
+        self.assertEqual([(c["congress"], c["law"]) for c in ub.congress_counts([new, old], [])], [(120, 0), (119, 1)])
+
+
 class HomeEntriesTests(unittest.TestCase):
     def names(self, entries):
         return [f"{e['type']}{e['number']}" for e in entries]
@@ -33,19 +71,30 @@ class HomeEntriesTests(unittest.TestCase):
         self.assertEqual(self.names(ub.home_entries(listed, {})), ["hr2", "s4", "hr1", "s3"])  # just filed ones fill up
 
     def test_introduced_bills_only_fill_what_moved_ones_leave(self):
-        listed = index(*[row("hr", n, "2026-12-01") for n in range(1, 101)], row("s", 1, "2026-12-09", "introduced"))
-        self.assertNotIn("s1", self.names(ub.home_entries(listed, {})))
+        listed = index(*[row("hr", n, "2026-12-01") for n in range(1, 26)], row("s", 1, "2026-12-09", "introduced"),
+                       *[row("s", n, "2026-12-10", "introduced") for n in range(2, 27)])
+        self.assertNotIn("s1", self.names(ub.home_entries(listed, {})))  # 25 newer introductions fill that status
 
-    def test_no_more_than_a_hundred_without_news(self):
+    def test_no_more_than_25_of_one_status_without_news(self):
         listed = index(*[row("hr", n, "2026-12-01") for n in range(1, 151)])
-        self.assertEqual(len(ub.home_entries(listed, {})), 100)
+        self.assertEqual(len(ub.home_entries(listed, {})), 25)
+
+    def test_each_status_gets_its_newest_25_however_long_ago_they_moved(self):
+        newer = [row("hr", n, "2026-12-01") for n in range(1, 41)]
+        laws = [row("s", n, f"2025-03-{n:02}", "law") for n in range(1, 29)]
+        desk = [["hr", 900, "t", "2025-02-01", "Presented to President.", "second"]]
+        vetoed = [["hr", 901, "t", "2025-02-01", "text", "second", "veto"]]
+        names = self.names(ub.home_entries(index(*newer, *laws, *desk, *vetoed), {}))
+        self.assertEqual([n for n in names if n.startswith("s")], [f"s{n}" for n in range(28, 3, -1)])
+        self.assertIn("hr900", names)
+        self.assertIn("hr901", names)
 
     def test_bills_in_the_news_are_added_however_long_ago_they_moved(self):
-        listed = index(*[row("hr", n, "2026-12-01") for n in range(1, 101)],
-                       row("s", 1, "2026-01-09", "introduced"), row("s", 2, "2026-01-09"), row("s", 3, "2026-01-09"))
+        listed = index(*[row("hr", n, "2026-12-01") for n in range(1, 26)],
+                       *[row("s", n, "2026-02-01") for n in range(1, 4)])
         names = self.names(ub.home_entries(listed, {"s1": 2, "s2": 9, "s3": 0, "hr5": 4, "s77": 3}))
         self.assertEqual(names[:2], ["s2", "s1"])  # most talked about first, so they are built first
-        self.assertEqual(len(names), 102)
+        self.assertEqual(len(names), 27)
         self.assertEqual(names.count("hr5"), 1)
 
     def test_only_the_most_talked_about_are_added(self):
@@ -99,8 +148,8 @@ class RunTests(unittest.TestCase):
         self.listed = index(*[row("hr", n, f"2026-11-{n:02}") for n in range(1, 31)])
         self.assertEqual(len(self.run_once()), ub.HOME_BUILDS)
         self.assertEqual(self.shown()[0], "hr30")
-        self.assertEqual(len(self.run_once()), 30 - ub.HOME_BUILDS)
-        self.assertEqual(len(self.shown()), 30)
+        self.assertEqual(len(self.run_once()), ub.HOME_COUNT - ub.HOME_BUILDS)
+        self.assertEqual(len(self.shown()), ub.HOME_COUNT)
 
     def test_a_companion_that_moves_rebuilds_the_bill(self):
         self.listed = index(row("hr", 1, "2026-12-02"), row("s", 2, "2026-12-01"))

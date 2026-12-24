@@ -12,7 +12,9 @@ const { chromium } = require("playwright");
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FIX = join(ROOT, "ios", "DonnaCore", "Tests", "DonnaCoreTests", "Fixtures");
 const PREFIX = { bills: "window.TRACKER = ", live: "window.LIVE = ", buzz: "window.BUZZ = " };
-const data = (name) => JSON.parse(readFileSync(join(FIX, name + ".json"), "utf8"));
+const read = (name) => JSON.parse(readFileSync(join(FIX, name + ".json"), "utf8"));
+/* One headline for every bill, so media buzz, which the page opens on, lists them all */
+const data = (name) => name === "buzz" ? { ...read(name), counts: Object.fromEntries(read("bills").bills.map((b) => [b.id, 1])) } : read(name);
 const TYPES = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html" };
 const FIRST = data("bills").bills[0].id;
 

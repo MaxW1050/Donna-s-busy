@@ -28,6 +28,8 @@ const LIST = { congress: 119, fields: ["type", "number", "title", "actionDate", 
 POCKET.twin = { id: "s9", number: "S. 9", origin: "senate", title: "Desk Act", stage: "first", updated: "2026-12-01", tips: {}, how: "text" };
 POCKET.updated = "2026-12-30";
 writeFileSync(join(site, "data", "bills.js"), "window.TRACKER = " + JSON.stringify({ bills: [DESK, POCKET] }) + ";\n");
+/* in the news, so media buzz, which the page opens on, lists both */
+writeFileSync(join(site, "data", "buzz.js"), "window.BUZZ = " + JSON.stringify({ counts: { hr1: 1, hr2: 1 } }) + ";\n");
 
 const browser = await chromium.launch();
 let failed = 0;

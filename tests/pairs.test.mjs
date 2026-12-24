@@ -27,6 +27,8 @@ async function open(edit = () => {}, options = {}) {
   for (const [name, prefix] of Object.entries(PREFIX)) {
     const data = JSON.parse(readFileSync(join(FIX, name + ".json"), "utf8"));
     if (name === "bills") edit(data);
+    /* one headline for every bill, so media buzz, which the page opens on, lists them all */
+    if (name === "buzz") data.counts = Object.fromEntries(JSON.parse(readFileSync(join(FIX, "bills.json"), "utf8")).bills.map((b) => [b.id, 1]));
     writeFileSync(join(site, "data", name + ".js"), prefix + JSON.stringify(data) + ";\n");
   }
   const context = await browser.newContext({ timezoneId: "America/New_York", locale: "en-US", viewport: { width: 1000, height: 900 }, ...options });

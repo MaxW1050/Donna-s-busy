@@ -178,10 +178,8 @@ final class RulesTests: XCTestCase {
     func testSortsAreStable() {
         let bills = ["a", "b", "c", "d"].map { Bill(id: $0, number: $0, origin: "house", title: $0, stage: "committee", updated: "2026-01-01") }
         let rules = Rules(snapshot: Snapshot(tracker: TrackerData(bills: bills), buzz: BuzzData(counts: ["c": 2])), now: now)
-        XCTAssertEqual(rules.bills(query: "", chamber: .all, sort: .buzz).map(\.id), ["c", "a", "b", "d"])
-        for sort in [BillSort.progressAsc, .progressDesc, .updated] {
-            XCTAssertEqual(rules.bills(query: "", chamber: .all, sort: sort).map(\.id), ["a", "b", "c", "d"], "\(sort)")
-        }
+        XCTAssertEqual(rules.bills(query: "", chamber: .all, sort: .buzz).map(\.id), ["c"])  // only bills in the news
+        XCTAssertEqual(rules.bills(query: "", chamber: .all, sort: .updated).map(\.id), ["a", "b", "c", "d"])
         XCTAssertEqual(rules.bills(query: " H.R ", chamber: .senate, sort: .buzz), [])
     }
 

@@ -39,7 +39,9 @@ struct BillListView: View {
                             .id(bill.id)
                         }
                         if bills.isEmpty {
-                            Text("No bills match that search.")
+                            Text(model.query.isEmpty && model.sort == .buzz
+                                 ? "No bills in the news this past week. Choose Recently moved, or search."
+                                 : "No bills match that search.")
                                 .font(Theme.font(16, .regular, relativeTo: .callout))
                                 .foregroundStyle(Theme.muted)
                                 .frame(maxWidth: .infinity)
@@ -121,6 +123,11 @@ struct BillListView: View {
         if !model.visibleBills.contains(where: { $0.id == id }) {
             model.query = ""
             model.chamber = .all
+        }
+        // A short list leaves most bills out: search for one it does not show.
+        if !model.visibleBills.contains(where: { $0.id == id }),
+           let bill = model.snapshot.tracker.bills.first(where: { $0.id == id }) {
+            model.query = bill.number
         }
         activeTip = nil
         scrollTarget = id

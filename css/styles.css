@@ -225,6 +225,9 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .hist li { font-size: 14px; }
 .hist li.unofficial, .hist li.unofficial time { color: var(--session); }  /* reported by the news, not yet official */
 .now time, .hist time { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
+.morerow { text-align: center; padding: 16px 0 24px; list-style: none; }
+.more { font: inherit; color: var(--ink); background: none; min-height: 42px; padding: 4px 22px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.more:hover { border-color: var(--track); }
 .empty { text-align: center; color: var(--muted); padding: 40px 0; border-top: 2px solid var(--ink); }
 
 /* Footer */

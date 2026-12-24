@@ -11,9 +11,9 @@ It updates itself through the day and follows floor votes as they happen. The pa
 - **A five-station progress line for every bill.** Introduced, Committee, First chamber, Second chamber, President. Hover or tap a station to see what happened there.
 - **A popup over the next step.** It shows the latest floor action ("Senate cloture agreed 92-7, Dec 17") or when the chamber votes next ("Next session Dec 21, 9 AM ET"). A bill on the President's desk shows when it was presented and the last day to sign it ("Sign by Dec 30"): the tenth day after presentment, not counting Sundays. Once that passes, it says the outcome is awaited and names none.
 - **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
-- **Media buzz.** The page opens sorted by how many news headlines mention each bill this week.
+- **Media buzz.** The page opens on the bills news headlines mentioned this past week, most mentioned first. **Recently moved** shows the 25 newest instead. Search finds any other bill.
 - **Companion bills.** When the House and Senate hold identical bills, the page shows both lines and makes clear only one can be signed.
-- **Search, filter and sort.** By bill number or title, by chamber, by buzz or progress. On the website, tap a count above the list (became law, cleared for the President, and so on) to see only those bills; tap it again, or the total, to see them all.
+- **Search, filter and sort.** By bill number or title, and by chamber. On the website, the counts above the list (became law, cleared for the President, and so on) cover every bill in Congress. Tap one to see its 25 newest, then **Show more**; tap it again, or the total, to go back.
 - **Shareable links.** `#s4631` jumps to a bill, and `?chamber=senate` keeps a filtered view.
 - **An iPhone app** that shows the same bills. See [ios/README.md](ios/README.md).
 
@@ -47,7 +47,7 @@ Orange also marks the "In session" popup, which says a chamber is sitting, not t
 
 ### Which bills show
 
-Every bill in Congress is listed and searchable. The page shows the 100 bills that moved most recently, plus up to 20 others that are in the news this week. Nothing is picked, renamed or corrected by hand: titles, summaries, steps and history all come from the official record.
+Every bill in Congress is listed and searchable. The page loads the 25 bills that moved most recently, the 25 newest of each status, and up to 20 others in the news this week. Nothing is picked, renamed or corrected by hand: titles, summaries, steps and history all come from the official record.
 
 A bill shows as **voted down** (red line) once a chamber fails to pass it and then tables the motion to reconsider, so it cannot vote again. A failed vote alone can be retried, and a failed vote under suspension of the rules never counts. A veto turns final when its Congress ends. A bill shows as **pocket vetoed** (red line) only once one has happened: its ten days closed with no signature after Congress had adjourned for good, or the record says so. Congress.gov's list of sessions gives the adjournment date. A date that has merely passed proves nothing, since with Congress still meeting the bill becomes law, and a signature gets a week to show up in the record before the label appears.
 
@@ -113,7 +113,7 @@ Five data jobs, run by GitHub Actions, keep the data fresh. Three of them each r
 
 | Action | Runs | What it does |
 |---|---|---|
-| Recently moved bills (`update-bills.yml`) | every 30 minutes | Takes the 100 most recently moved bills from the bill list, and up to 20 more that are in the news, asks Congress.gov for each one's details and action history, works out which of the five steps it has reached, and rewrites `data/bills.js`. Only bills whose line in the list changed are fetched again, at most 20 a run, so a first fill takes a few hours. A missing description, or one written about an early draft of the bill, is asked for again once a day. While fewer than 100 bills have moved (the start of a Congress), newly introduced ones fill the page. A bill that fails to load keeps its previous data. If every bill fails, the run fails and GitHub emails you. |
+| Recently moved bills (`update-bills.yml`) | every 30 minutes | Takes the 25 most recently moved bills from the bill list, the 25 newest of each status, and up to 20 more that are in the news, asks Congress.gov for each one's details and action history, works out which of the five steps it has reached, and rewrites `data/bills.js`. Only bills whose line in the list changed are fetched again, at most 20 a run, so a first fill takes a few hours. A missing description, or one written about an early draft of the bill, is asked for again once a day. While fewer than 25 bills have moved (the start of a Congress), newly introduced ones fill the page. A bill that fails to load keeps its previous data. If every bill fails, the run fails and GitHub emails you. |
 | Floor activity (`poll-live.yml`) | every 5 minutes on weekdays, every 15 on weekends, 8 a.m. to midnight Eastern | For the bills on the page, reads the House Clerk floor XML and the Senate roll call and schedule feeds, and writes the popup line over a bill's next station (`data/live.js`). |
 | News buzz (`poll-buzz.yml`) | hourly | Counts distinct news headlines for every bill in Congress over a rolling 7 days from the 17 feeds in `data/feeds.json`, and writes `data/buzz.js`. |
 | All bills download (`update-index.yml`) | every 4 hours | Lists every bill in Congress (number, title, latest action, stage) in `index.json` on the `bill-index` branch, which holds one commit that each update replaces. |
