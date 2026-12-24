@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T20:06:37Z",
+ "generatedAt": "2026-12-24T20:33:35Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -10458,7 +10458,8 @@
      "Referred to the House Committee on Agriculture."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11583",
@@ -10497,7 +10498,8 @@
      "Referred to the House Committee on Veterans' Affairs."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11584",
@@ -10536,7 +10538,8 @@
      "Referred to the House Committee on Oversight and Government Reform."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11585",
@@ -10575,7 +10578,8 @@
      "Referred to the House Committee on Energy and Commerce."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11586",
@@ -10612,6 +10616,597 @@
     [
      "2026-12-21",
      "Referred to the House Committee on Energy and Commerce."
+    ],
+    null
+   ],
+   "summaryTried": "2026-12-24"
+  },
+  {
+   "id": "hr11587",
+   "congress": 119,
+   "number": "H.R. 11587",
+   "origin": "house",
+   "title": "To amend the National Oceans and Coastal Security Act to make improvements to that Act, and for other purposes.",
+   "summary": "Sponsored by Rep. Donald Beyer (D-VA).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Donald Beyer (D-VA), Dec 21, 2026.",
+    "committee": "Referred to the Committee on Natural Resources, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11587",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Donald Beyer (D-VA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11587/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Donald Beyer (D-VA).",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11587
+    },
+    [
+     "2026-12-21",
+     "Referred to the Committee on Natural Resources, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11588",
+   "congress": 119,
+   "number": "H.R. 11588",
+   "origin": "house",
+   "title": "To amend the Internal Revenue Code of 1986 to exclude greenhouse gas emissions from the combustion or gasification of biomass from the calculation of greenhouse gas emissions for purposes of the clean electricity production credit and the clean electricity investment credit, and for other purposes.",
+   "summary": "Sponsored by Rep. Elijah Crane (R-AZ).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Elijah Crane (R-AZ), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on Ways and Means, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11588",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Elijah Crane (R-AZ).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11588/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Elijah Crane (R-AZ).",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11588
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on Ways and Means."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11589",
+   "congress": 119,
+   "number": "H.R. 11589",
+   "origin": "house",
+   "title": "To ensure that Federal work-study funding is available for students enrolled in residency programs for teachers, principals, or school leaders, and for other purposes.",
+   "summary": "Sponsored by Rep. Jason Crow (D-CO).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Jason Crow (D-CO), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on Education and Workforce, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11589",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Jason Crow (D-CO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11589/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Jason Crow (D-CO).",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11589
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on Education and Workforce."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11590",
+   "congress": 119,
+   "number": "H.R. 11590",
+   "origin": "house",
+   "title": "To amend the Internal Revenue Code of 1986 to provide an additional allocation under the low-income housing tax credit for certain populations who face unique barriers to affordable housing.",
+   "summary": "Sponsored by Rep. Danny Davis (D-IL).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Danny Davis (D-IL), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on Ways and Means, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11590",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Danny Davis (D-IL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11590/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11590
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on Ways and Means."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11591",
+   "congress": 119,
+   "number": "H.R. 11591",
+   "origin": "house",
+   "title": "To amend the Public Health Service Act to authorize a scholarship and loan repayment program to incentivize physicians to enter into the field of sickle cell disease research, treatment, and patient care, and for other purposes.",
+   "summary": "Sponsored by Rep. Danny Davis (D-IL).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Danny Davis (D-IL), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on Energy and Commerce, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11591",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Danny Davis (D-IL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11591/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11591
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on Energy and Commerce."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11592",
+   "congress": 119,
+   "number": "H.R. 11592",
+   "origin": "house",
+   "title": "To make permanent the program titled \"Assessing the Security and Quality of the U.S. Military Health System Pharmaceutical Supply Chain\", to direct the Secretary of Defense to prioritize purchasing medicines with a National Drug Code categorized as low-risk on the Department Essential Medicine list, and for other purposes.",
+   "summary": "Sponsored by Rep. Rosa DeLauro (D-CT).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Rosa DeLauro (D-CT), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on Armed Services, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11592",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Rosa DeLauro (D-CT).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11592/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Rosa DeLauro (D-CT).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11592
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on Armed Services."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11593",
+   "congress": 119,
+   "number": "H.R. 11593",
+   "origin": "house",
+   "title": "To amend the Child Nutrition Act of 1966 to increase the age of eligibility for children to receive benefits under the special supplemental nutrition program for women, infants, and children, and for other purposes.",
+   "summary": "Sponsored by Rep. Rosa DeLauro (D-CT).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Rosa DeLauro (D-CT), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on Education and Workforce, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11593",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Rosa DeLauro (D-CT).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11593/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Rosa DeLauro (D-CT).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11593
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on Education and Workforce."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11594",
+   "congress": 119,
+   "number": "H.R. 11594",
+   "origin": "house",
+   "title": "To direct the Secretary of Defense to publish a Department-wide best practices guide for individuals seeking to establish and operate a Family Child Care home on a military installation, and for other purposes.",
+   "summary": "Sponsored by Rep. Sarah Elfreth (D-MD).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Sarah Elfreth (D-MD), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on Armed Services, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11594",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Sarah Elfreth (D-MD).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11594/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Sarah Elfreth (D-MD).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11594
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on Armed Services."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11595",
+   "congress": 119,
+   "number": "H.R. 11595",
+   "origin": "house",
+   "title": "To amend the National Defense Authorization Act for Fiscal Year 2023 to extend the assessments and reports of the Comptroller General of the United States relating to compliance with procurement requirements relating to rare earth elements and strategic and critical materials, and for other purposes.",
+   "summary": "Sponsored by Rep. Sarah Elfreth (D-MD).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Sarah Elfreth (D-MD), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on Armed Services, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11595",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Sarah Elfreth (D-MD).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11595/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Sarah Elfreth (D-MD).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11595
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on Armed Services."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11596",
+   "congress": 119,
+   "number": "H.R. 11596",
+   "origin": "house",
+   "title": "To amend title 18, United States Code, to combat child trafficking.",
+   "summary": "Sponsored by Rep. Brandon Gill (R-TX).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Brandon Gill (R-TX), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on the Judiciary, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11596",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Brandon Gill (R-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11596/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Brandon Gill (R-TX).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11596
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on the Judiciary."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11597",
+   "congress": 119,
+   "number": "H.R. 11597",
+   "origin": "house",
+   "title": "To require the Consumer Product Safety Commission to carry out a public awareness campaign regarding the safe use of space heaters, and for other purposes.",
+   "summary": "Sponsored by Rep. Josh Gottheimer (D-NJ).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Josh Gottheimer (D-NJ), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on Energy and Commerce, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11597",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Josh Gottheimer (D-NJ).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11597/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Josh Gottheimer (D-NJ).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11597
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on Energy and Commerce."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11598",
+   "congress": 119,
+   "number": "H.R. 11598",
+   "origin": "house",
+   "title": "Grid Resiliency Tax Credit Act",
+   "summary": "Sponsored by Rep. Steven Horsford (D-NV).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Steven Horsford (D-NV), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on Ways and Means, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11598",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Steven Horsford (D-NV).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11598/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Steven Horsford (D-NV).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11598
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on Ways and Means."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11599",
+   "congress": 119,
+   "number": "H.R. 11599",
+   "origin": "house",
+   "title": "Empowering States to Serve Veterans Act",
+   "summary": "Sponsored by Rep. Steven Horsford (D-NV).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Steven Horsford (D-NV), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on Veterans' Affairs, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11599",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Steven Horsford (D-NV).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11599/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Steven Horsford (D-NV).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11599
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on Veterans' Affairs."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11600",
+   "congress": 119,
+   "number": "H.R. 11600",
+   "origin": "house",
+   "title": "Cold War Nuclear Weapons Technician Veteran Act of 2026",
+   "summary": "Sponsored by Rep. Steven Horsford (D-NV).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Steven Horsford (D-NV), Dec 21, 2026.",
+    "committee": "Referred to the House Committee on Veterans' Affairs, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11600",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Steven Horsford (D-NV).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11600/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Steven Horsford (D-NV).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11600
+    },
+    [
+     "2026-12-21",
+     "Referred to the House Committee on Veterans' Affairs."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr11601",
+   "congress": 119,
+   "number": "H.R. 11601",
+   "origin": "house",
+   "title": "To require the Administrator of the National Oceanic and Atmospheric Administration to establish a Blue Carbon Program to conserve and restore blue carbon ecosystems, and for other purposes.",
+   "summary": "Sponsored by Rep. Jared Huffman (D-CA).",
+   "stage": "introduced",
+   "updated": "2026-12-21",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Jared Huffman (D-CA), Dec 21, 2026.",
+    "committee": "Referred to the Committee on Natural Resources, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11601",
+   "events": [
+    {
+     "date": "2026-12-21",
+     "text": "Introduced in the House by Rep. Jared Huffman (D-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11601/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Jared Huffman (D-CA).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11601
+    },
+    [
+     "2026-12-21",
+     "Referred to the Committee on Natural Resources, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
     ],
     null
    ]
