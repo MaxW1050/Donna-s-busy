@@ -321,7 +321,7 @@ def signature_recorded(actions):
 
 
 def analyze(bill, actions, default_origin):
-    """Return (stage, events, tips, has_presented) worked out from the action history.
+    """Return (stage, events, tips, presented) worked out from the action history.
 
     events are dicts {date, text}; tips map stage -> short text.
     """
@@ -330,7 +330,7 @@ def analyze(bill, actions, default_origin):
     events, seen = [], set()
     stage_info = {}  # stage -> (date, text) for the first action reaching that stage ("cleared" is not a station)
     latest = {}  # chamber (or "President") -> (date, text) for the most recent thing it did: pass, agree to an amendment, override, sign, veto
-    presented = False
+    presented = None  # the day it reached the President
     overrides = {}  # chamber -> (date, text) for a vote to pass the bill over the President's veto
     referral = None  # (date, committee name) of the latest referral to a full committee, for a bill still waiting there
 
@@ -416,7 +416,7 @@ def analyze(bill, actions, default_origin):
             stage_info.setdefault("cleared", (day, "Cleared for the White House"))
             continue
         if re.match(r"Presented to President", t):
-            presented = True
+            presented = day
             add("presented", day, "Presented to the President.", "presented")  # the President's step, not the second chamber's
             continue
         m = re.match(r"Became (Public|Private) Law No: ?([\w-]+)", t)
@@ -451,7 +451,7 @@ def analyze(bill, actions, default_origin):
         day = (bill.get("latestAction") or {}).get("actionDate", date.today().isoformat())
         add("law", day, "Became law.", "law")
 
-    cleared = "cleared" in stage_info or presented
+    cleared = "cleared" in stage_info or bool(presented)
     tipless = set()  # stations known to be reached, but with nothing true to say about them yet
     if cleared and "second" not in stage_info:
         # Both chambers have acted (or the bill is on the President's desk), so the second chamber's station is reached.
@@ -469,7 +469,7 @@ def analyze(bill, actions, default_origin):
             continue
         tips[s] = f"{text.rstrip('.')}, {nice_date(day)}."
     if presented and "law" not in tips:
-        tips["law"] = f"Presented to the President, {nice_date(stage_info['presented'][0])}."  # until it is signed or vetoed
+        tips["law"] = f"Presented to the President, {nice_date(presented)}."  # until it is signed or vetoed
     if idx > STAGES.index("committee") and "committee" not in tips:
         tips["committee"] = "Skipped. No committee vote."
     if idx == 0 and referral and "committee" not in tips:
@@ -555,6 +555,15 @@ def adjourned_for_good(congress):
     return _ADJOURNED[congress]
 
 
+def window_closed(deadline, today, congress):
+    """The day Congress adjourned for good, when that was before the signing window ended on `deadline` and the window
+    closed long enough ago for a signature to show. Otherwise None."""
+    if today <= deadline + timedelta(days=RECORD_GRACE_DAYS):
+        return None
+    end = adjourned_for_good(congress)
+    return end if end and end < deadline else None
+
+
 def pocket_vetoed(actions, sent, veto, today, congress):
     """Whether a bill presented on `sent` has been pocket vetoed: the record says so, or its window closed unsigned
     after Congress had adjourned for good. A passed date alone never counts: with Congress still meeting, the bill
@@ -563,11 +572,8 @@ def pocket_vetoed(actions, sent, veto, today, congress):
         return True
     if not sent or signature_recorded(actions) or any(re.match(r"Passed (House|Senate) over veto", a["text"]) for a in actions):
         return False
-    deadline = signing_deadline(sent)
-    if today <= deadline + timedelta(days=RECORD_GRACE_DAYS):
-        return False
-    end = adjourned_for_good(congress)
-    return bool(end and end < deadline and not (veto and veto <= end.isoformat()))
+    end = window_closed(signing_deadline(sent), today, congress)
+    return bool(end and not (veto and veto <= end.isoformat()))
 
 
 # A motion that ends any second vote: the Senate tables the motion to reconsider, the House lays it on the table
@@ -601,7 +607,7 @@ def build_bill(entry, old=None, with_summary=True, today=None):
     events.sort(key=lambda e: e["date"])
 
     today = today or date.today()
-    sent = next((date.fromisoformat(e["date"]) for e in events if e["text"] == "Presented to the President."), None)
+    sent = presented and date.fromisoformat(presented)
     veto = next((e for e in events if e["text"].startswith("President vetoed")), None)
     pocket = stage != "law" and pocket_vetoed(actions, sent, veto and veto["date"], today, congress)
     if pocket:
@@ -817,10 +823,7 @@ def desk_stale(card, today, congress):
     if "signBy" not in card:
         return True
     deadline = card["signBy"]
-    if not deadline or today <= date.fromisoformat(deadline) + timedelta(days=RECORD_GRACE_DAYS):
-        return False
-    end = adjourned_for_good(congress)
-    return bool(end and end.isoformat() < deadline)
+    return bool(deadline and window_closed(date.fromisoformat(deadline), today, congress))
 
 
 def miswritten(card, today=None):

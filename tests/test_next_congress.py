@@ -162,13 +162,13 @@ class ListTests(Branches):
 
 
 class CardsTests(Branches):
-    def run_cards(self, day):
+    def run_cards(self, day, home=mock.DEFAULT):
         def build(entry, prior=None, with_summary=True):
             return {"id": ub.entry_id(entry), "congress": entry["congress"], "stage": "committee", "title": "T",
                     "summary": "Does things."}
 
         with mock.patch.object(ub, "build_bill", build), mock.patch.object(ub, "find_twin", return_value=None), \
-                mock.patch.object(ub, "read_js", return_value=None), \
+                (mock.patch.object(ub, "read_js", return_value=None) if home is mock.DEFAULT else contextlib.nullcontext()), \
                 mock.patch.object(ub, "load_twins", return_value={"pairs": {}, "done": []}), \
                 mock.patch.dict("os.environ", {"CONGRESS_API_KEY": "x"}), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(uc.main(day), 0)
@@ -195,6 +195,14 @@ class CardsTests(Branches):
         self.put(ui.BRANCH, listed(120, row(1, stage="introduced")))
         self.put("bill-index-119", listed(119, row(2, stage="law")))
         self.run_cards(date(2027, 1, 20))
+        self.assertEqual(self.card_ids("bill-cards-119"), ["hr2"])
+
+    def test_a_119th_bill_on_the_home_page_is_in_the_119th_cards_too(self):
+        # It can drop off the home page after the 119th cards have stopped updating.
+        self.put(ui.BRANCH, listed(120, row(1, stage="introduced")))
+        self.put("bill-index-119", listed(119, row(2, stage="law")))
+        with mock.patch.object(ub, "read_js", return_value={"bills": [{"id": "hr2"}]}):
+            self.run_cards(date(2027, 1, 20), home=None)
         self.assertEqual(self.card_ids("bill-cards-119"), ["hr2"])
 
 

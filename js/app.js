@@ -393,7 +393,8 @@
         esc(nameList(r.outlets) + (r.outlets.length > 1 ? " report the " : " reports the ") + r.chamber + " " + r.outcome + " this bill. Not yet official.") + "</span></li>")
       .join("");
   }
-  const easternDay = (iso) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  const ET_ISO = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" });  // made once: a render asks many times
+  const easternDay = (iso) => ET_ISO.format(new Date(iso));  // "2026-12-30"
 
   function card(b) {
     /* The newest event is already shown as the latest update (with its link), so History leaves it out */
@@ -523,13 +524,14 @@
     return buckets.reverse().flat();
   }
   function loadList() {
+    const had = manyCongresses;
     downloadBoth("index.json", "bill-index")
       .then((both) => {
         if (both.length > 1 && !both[1]) olderMissing = both[0].congress - 1;
         prepList(both.filter(Boolean));
       })
       .catch(() => { listState = "failed"; })
-      .then(() => manyCongresses && !$("q").value.trim() ? repaint() : redraw());  // cards on screen may now name their Congress
+      .then(() => manyCongresses !== had && !$("q").value.trim() ? repaint() : redraw());  // cards on screen now name their Congress
   }
 
   /* How well a bill answers a search: its own number first, then numbers that start that way, then its title, then

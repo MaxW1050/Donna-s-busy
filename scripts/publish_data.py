@@ -18,7 +18,8 @@ import uuid
 from datetime import date
 from pathlib import Path
 
-from update_bills import current_congress
+from update_bills import FIRST_CONGRESS, current_congress
+from update_index import older_branch
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.cloudflare.com/client/v4"
@@ -46,12 +47,12 @@ def collect(root=ROOT, from_branch=branch_file, exists=has_branch, day=None):
     """{path on the site: bytes}. Raises if any file is missing: a part of the set must never be published. The last
     Congress's list and cards (index-119.json, cards-119.json) join the set once their branches exist."""
     files = {"/data/" + name: (root / "data" / name).read_bytes() for name in DATA_FILES}
-    for branch, name in BRANCH_FILES:
-        files["/data/" + name] = from_branch(branch, name)
     older = current_congress(day or date.today()) - 1
     for branch, name in BRANCH_FILES:
-        if exists(f"{branch}-{older}"):
-            files[f"/data/{name[:-len('.json')]}-{older}.json"] = from_branch(f"{branch}-{older}", name)
+        files["/data/" + name] = from_branch(branch, name)
+        old = older_branch(branch, older)
+        if older >= FIRST_CONGRESS and exists(old):
+            files[f"/data/{name.removesuffix('.json')}-{older}.json"] = from_branch(old, name)
     # The page reads this small file first, and downloads only what is newer than its own copy
     dates = {name: json.loads(files["/data/%s.json" % name]).get(stamp, "") for name, stamp in STAMPS}
     files["/data/stamps.json"] = json.dumps(dates).encode()

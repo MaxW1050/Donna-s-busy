@@ -176,7 +176,8 @@ def read_lists(remote):
     current = read_published(remote)
     if current is None:
         return []
-    older = read_published(remote, older_branch(BRANCH, current["congress"] - 1))
+    congress = current["congress"] - 1
+    older = read_published(remote, older_branch(BRANCH, congress)) if congress >= ub.FIRST_CONGRESS else None
     return [current, older] if older else [current]
 
 

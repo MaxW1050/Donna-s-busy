@@ -31,6 +31,10 @@ def wanted(listed, on_home):
     return ub.entries_for(rows)
 
 
+def save(data, branch):
+    ui.publish(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", "origin", branch, NAME)
+
+
 def fill(listed, published, branch, on_home, batches):
     """Build and publish the cards of one list onto `branch`, at most `batches` batches of them. Returns the batches
     left, or None when it failed."""
@@ -54,7 +58,7 @@ def fill(listed, published, branch, on_home, batches):
         data = {"congress": listed["congress"], "generatedAt": datetime.now(timezone.utc).strftime(ui.STAMP),
                 "bills": bills, "twins": cache}
         try:
-            ui.publish(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n", "origin", branch, NAME)
+            save(data, branch)
         except subprocess.CalledProcessError as err:
             print(f"::error::The cards were not published ({err.stderr.strip()})", file=sys.stderr)
             return None
@@ -78,22 +82,23 @@ def main(day=None):
         published = ui.read_published("origin", BRANCH, NAME)
         older = listed["congress"] - 1
         old_branch = ui.older_branch(BRANCH, older)
-        older_listed = ui.read_published("origin", ui.older_branch(ui.BRANCH, older))
-        older_cards = ui.read_published("origin", old_branch, NAME)
         # the first run of a new Congress saves the last one's cards, before they are replaced
-        if older_cards is None and published and published.get("congress") == older and listed["congress"] != older:
-            ui.publish(json.dumps(published, separators=(",", ":"), ensure_ascii=False) + "\n", "origin", old_branch, NAME)
-            older_cards = published
+        if published and published.get("congress") == older and ui.read_published("origin", old_branch, NAME) is None:
+            save(published, old_branch)
+        older_listed = older_cards = None
+        if older >= ub.FIRST_CONGRESS and ui.late_actions_due(older, day):
+            older_listed = ui.read_published("origin", ui.older_branch(ui.BRANCH, older))
+            older_cards = ui.read_published("origin", old_branch, NAME)
     except (subprocess.CalledProcessError, ValueError) as err:  # keep the cards as they are
         print(f"::error::Could not read or save the published files ({type(err).__name__})", file=sys.stderr)
         return 1
-    home = (ub.read_js(ub.OUT, ub.PREFIX) or {}).get("bills", [])
-    on_home = {b["id"] for b in home}
     batches = CARD_BUILDS // CARD_BATCH
-    if older_listed and ui.late_actions_due(older, day):  # few change, so they go first
-        batches = fill(older_listed, older_cards, old_branch, on_home, batches)
+    if older_listed:  # few change, so they go first
+        # Its bills on the home page too: they can drop off it after these cards have stopped updating
+        batches = fill(older_listed, older_cards, old_branch, set(), batches)
     if batches is not None:
-        batches = fill(listed, published, BRANCH, on_home, batches)
+        home = (ub.read_js(ub.OUT, ub.PREFIX) or {}).get("bills", [])
+        batches = fill(listed, published, BRANCH, {b["id"] for b in home}, batches)
     return 1 if batches is None else 0
 
 
