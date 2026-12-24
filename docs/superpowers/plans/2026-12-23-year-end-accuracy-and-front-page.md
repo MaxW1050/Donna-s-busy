@@ -24,7 +24,6 @@ Do the tasks in order. Tasks 1 to 4 are time-bound; 5 to 9 are not, except that 
 
 1. **Task 2:** expired 119th bills turn grey. The other choice is to leave their lines as they were.
 2. **Task 1:** write "It became Public Law X." when no signature is recorded, without claiming it was unsigned, since a missing record can be a delay.
-3. **Task 8:** keep the companion section and only mute it.
 
 ## Global Constraints
 
@@ -35,7 +34,7 @@ Do the tasks in order. Tasks 1 to 4 are time-bound; 5 to 9 are not, except that 
 - Pollers stay gentle: few requests, stop quietly on errors.
 - Before each push: `python3 -m unittest discover -s tests` and `git pull --rebase`.
 - A news report never moves a bill's line.
-- Visual tasks (3, 5, 8) start with `frontend-design:frontend-design` and end with `design:design-critique`; 8 also gets `design:accessibility-review`.
+- Visual tasks (3, 5) start with `frontend-design:frontend-design` and end with `design:design-critique`; color changes also get `design:accessibility-review`.
 
 ## Review Focus
 
@@ -147,13 +146,7 @@ Decided Dec 24: do not re-fetch descriptions every time a bill moves. Replace on
 
 ### Task 8: Quiet the companions that went nowhere
 
-28 of the 32 companions on the page never passed either chamber.
-
-**Files:** `js/app.js` (`twinBlock`), `css/styles.css`, `CompanionRow.swift`, `Rules.swift`; test `tests/pairs.test.mjs`.
-
-- [ ] Test: a twin at `introduced` or `committee` gets class `quiet` and reads "Companion, not passed"; one at `first` or later reads "View companion". Both still open.
-- [ ] Style `quiet` with `var(--gone)`, keeping the touch target; run the accessibility review.
-- [ ] Port, regenerate golden, test, commit: "Mute companions that have not passed a chamber".
+Skipped (decided Dec 24): the companion row stays as it is. Do not build it.
 
 ### Task 9: Be ready for the 120th Congress
 
