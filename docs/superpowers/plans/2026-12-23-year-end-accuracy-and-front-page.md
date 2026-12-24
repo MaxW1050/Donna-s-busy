@@ -20,9 +20,9 @@
 
 Do the tasks in order. Tasks 1 to 4 are time-bound; 5 to 9 are not, except that 9's party colors matter from Jan 3.
 
-## Decisions to confirm
+## Decisions (confirmed Dec 24)
 
-1. **Task 2:** expired 119th bills turn grey. The other choice is to leave their lines as they were.
+1. **Task 2:** expired 119th bills turn grey and say they expired.
 2. **Task 1:** write "It became Public Law X." when no signature is recorded, without claiming it was unsigned, since a missing record can be a delay.
 
 ## Global Constraints
@@ -74,7 +74,7 @@ Decided Dec 24: no reset. The 119th Congress stays on the site and the 120th is 
 - [ ] Tests: `entry_id` gives "hr1" for 119 and "120-hr1" for 120. Building the 120th list leaves the 119th's published. A search for "hr 1" finds both, each labeled with its Congress. `#s4631` still opens the 119th bill.
 - [ ] Keep updating the 119th list until Jan 31, 2027, so a late signature or veto reaches bills already on the President's desk.
 - [ ] The front page takes its bills from both lists, newest movement first, so 119th bills give way as 120th bills move.
-- [ ] A 119th bill that never became law, and is not on the President's desk, shows grey with "Expired when the 119th Congress ended". Its line never reads as waiting.
+- [ ] A 119th bill that never became law, and is neither cleared for nor on the President's desk, shows grey with "Expired when the 119th Congress ended". Its line never reads as waiting.
 - [ ] Buzz, floor notes and news reports credit only the sitting Congress (`sitting` already does this; keep it so).
 - [ ] Port, regenerate golden, run all tests, commit: "Keep the 119th Congress on the site beside the 120th".
 
