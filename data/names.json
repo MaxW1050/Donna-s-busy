@@ -576,6 +576,16 @@
    ],
    "title": "Utah Wildfire Research Institute Act of 2025"
   },
+  "hr1047": {
+   "names": [
+    "grid power act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "grid power act"
+   ],
+   "title": "GRID Power Act"
+  },
   "hr1049": {
    "names": [
     "foreign influence transparency act"
@@ -1831,6 +1841,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 130 South Patterson Avenue in Santa Barbara, California, as the \"Brigadier General Frederick R. Lopez Post Office Building\"."
   },
+  "hr2184": {
+   "names": [
+    "firearm due process act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "firearm due process act"
+   ],
+   "title": "Firearm Due Process Protection Act of 2025"
+  },
   "hr2189": {
    "names": [],
    "stage": "first",
@@ -2136,6 +2156,16 @@
    ],
    "title": "Guidance Clarity Act of 2025"
   },
+  "hr2462": {
+   "names": [
+    "black vulture bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "black vulture bill"
+   ],
+   "title": "Black Vulture Relief Act"
+  },
   "hr2466": {
    "names": [],
    "stage": "second",
@@ -2298,6 +2328,12 @@
    ],
    "title": "ASCEND Act"
   },
+  "hr2605": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "SAVES Act"
+  },
   "hr261": {
    "names": [
     "undersea cable act"
@@ -2440,6 +2476,16 @@
    "suggested": [],
    "title": "New Mexico Land Grant-Mercedes Historical or Traditional Use Cooperation and Coordination Act"
   },
+  "hr2791": {
+   "names": [
+    "homes for heroes act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "homes for heroes act"
+   ],
+   "title": "Homes for Heroes Act"
+  },
   "hr2804": {
    "names": [],
    "stage": "committee",
@@ -2453,6 +2499,18 @@
    "stage": "second",
    "suggested": [],
    "title": "PLAN for Broadband Act"
+  },
+  "hr281": {
+   "names": [
+    "grizzly bear bill",
+    "grizzly bear state bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "grizzly bear bill",
+    "grizzly bear state bill"
+   ],
+   "title": "Grizzly Bear State Management Act"
   },
   "hr2815": {
    "names": [
@@ -2626,6 +2684,16 @@
    "suggested": [],
    "title": "To amend the Research and Development, Competition, and Innovation Act to support nucleic acid screening, and for other purposes."
   },
+  "hr3062": {
+   "names": [
+    "cross border energy bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "cross border energy bill"
+   ],
+   "title": "Promoting Cross-border Energy Infrastructure Act"
+  },
   "hr3073": {
    "names": [
     "shivwits bill",
@@ -2790,6 +2858,18 @@
    "stage": "second",
    "suggested": [],
    "title": "Mammoth Cave National Park Boundary Adjustment Act of 2026"
+  },
+  "hr3302": {
+   "names": [
+    "healthy start act",
+    "healthy start reauthorization act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "healthy start act",
+    "healthy start reauthorization act"
+   ],
+   "title": "Healthy Start Reauthorization Act of 2025"
   },
   "hr3307": {
    "names": [],
@@ -2961,6 +3041,16 @@
     "mechanical insulation act"
    ],
    "title": "Federal Mechanical Insulation Act"
+  },
+  "hr3481": {
+   "names": [
+    "veterans assistance bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "veterans assistance bill"
+   ],
+   "title": "Delivering Digitally to Our Veterans Act of 2025"
   },
   "hr3482": {
    "names": [
@@ -3276,6 +3366,18 @@
    "suggested": [],
    "title": "To prohibit the District of Columbia from requiring tribunals in court or administrative proceedings in the District of Columbia to defer to the Mayor of the District of Columbia's interpretation of statutes and regulations, and for other purposes."
   },
+  "hr38": {
+   "names": [
+    "concealed carry act",
+    "concealed carry reciprocity bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "concealed carry act",
+    "concealed carry reciprocity bill"
+   ],
+   "title": "Constitutional Concealed Carry Reciprocity Act of 2025"
+  },
   "hr3812": {
    "names": [
     "strive act"
@@ -3303,6 +3405,14 @@
     "veterans claim act"
    ],
    "title": "Protecting Veteran\u2019s Claim Options Act"
+  },
+  "hr3838": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "defense bill"
+   ],
+   "title": "Streamlining Procurement for Effective Execution and Delivery and National Defense Authorization Act for Fiscal Year 2026"
   },
   "hr3863": {
    "names": [
@@ -3382,6 +3492,12 @@
    ],
    "title": "Wabeno Economic Development Act"
   },
+  "hr3944": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Military Construction and Veterans Affairs, Agriculture, and Legislative Branch Appropriations Act, 2026"
+  },
   "hr3959": {
    "names": [],
    "stage": "committee",
@@ -3446,6 +3562,18 @@
     "accreditation choice act"
    ],
    "title": "Accreditation Choice and Innovation Act"
+  },
+  "hr4057": {
+   "names": [
+    "cbp canine bill",
+    "cbp canine home bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "cbp canine bill",
+    "cbp canine home bill"
+   ],
+   "title": "CBP Canine Home Kenneling Pilot Act"
   },
   "hr4058": {
    "names": [],
@@ -3709,6 +3837,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "YALI Act of 2025"
+  },
+  "hr4346": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "PEACE Act of 2025"
   },
   "hr4348": {
    "names": [],
@@ -4235,6 +4369,14 @@
    ],
    "title": "Cybersecurity Hiring Modernization Act"
   },
+  "hr501": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "resilient buildings act"
+   ],
+   "title": "Promoting Resilient Buildings Act of 2025"
+  },
   "hr5021": {
    "names": [],
    "stage": "committee",
@@ -4303,6 +4445,12 @@
    ],
    "title": "Transportation Worker Identification Credential Efficiency Act"
   },
+  "hr5125": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "District of Columbia Judicial Nominations Reform Act of 2025"
+  },
   "hr5131": {
    "names": [
     "military readiness act"
@@ -4312,6 +4460,16 @@
     "military readiness act"
    ],
    "title": "Public Lands Military Readiness Act of 2025"
+  },
+  "hr5143": {
+   "names": [
+    "dc policing act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "dc policing act"
+   ],
+   "title": "District of Columbia Policing Protection Act of 2025"
   },
   "hr5160": {
    "names": [
@@ -4345,11 +4503,27 @@
    ],
    "title": "Retire through Ownership Act"
   },
+  "hr5172": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Strong Sentences for Safer D.C. Streets Act of 2025"
+  },
   "hr5174": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "To make revisions in title 51, United States Code, as necessary to keep the title current, and to make technical amendments to improve the United States Code."
+  },
+  "hr5179": {
+   "names": [
+    "dc attorney general bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "dc attorney general bill"
+   ],
+   "title": "District of Columbia Attorney General Appointment Reform Act of 2025"
   },
   "hr5182": {
    "names": [],
@@ -6667,6 +6841,18 @@
    ],
    "title": "Department of Homeland Security Intelligence and Analysis Training Act"
   },
+  "hr744": {
+   "names": [
+    "disaster management act",
+    "disaster management costs act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "disaster management act",
+    "disaster management costs act"
+   ],
+   "title": "Disaster Management Costs Modernization Act"
+  },
   "hr7443": {
    "names": [
     "intelligence act"
@@ -7692,6 +7878,18 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 3255 Northwest 94th Avenue in Coral Springs, Florida, as the \"Nancy Metayer Post Office Building\"."
+  },
+  "hr842": {
+   "names": [
+    "medicare cancer screening act",
+    "multi cancer screening bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "medicare cancer screening act",
+    "multi cancer screening bill"
+   ],
+   "title": "Nancy Gardner Sewell Medicare Multi-Cancer Early Detection Screening Coverage Act"
   },
   "hr8428": {
    "names": [
@@ -9802,6 +10000,18 @@
    "suggested": [],
    "title": "Affirming the alliance between the United States and the Republic of Korea."
   },
+  "hres719": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Honoring the life and legacy of Charles Charlie James Kirk."
+  },
+  "hres747": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Directing the Clerk of the House of Representatives to request the Senate to return to the House the bill (H.R. 3426) entitled \"To amend title 40, United States Code, to limit the construction of new courthouses under certain circumstances, and for other purposes.\"."
+  },
   "hres780": {
    "names": [],
    "stage": "first",
@@ -10029,6 +10239,15 @@
     "anti trafficking act"
    ],
    "title": "Preventing Child Trafficking Act of 2025"
+  },
+  "s105": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "wounded knee bill",
+    "wounded knee massacre bill"
+   ],
+   "title": "Wounded Knee Massacre Memorial and Sacred Site Act"
   },
   "s1051": {
    "names": [
@@ -13265,6 +13484,16 @@
    ],
    "title": "Blue Skies for Taiwan Act of 2026"
   },
+  "s428": {
+   "names": [
+    "safe orbit act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "safe orbit act"
+   ],
+   "title": "SAFE Orbit Act"
+  },
   "s432": {
    "names": [
     "fort ontario bill",
@@ -13560,9 +13789,7 @@
    "title": "Expanding Whistleblower Protections for Contractors Act of 2026"
   },
   "s465": {
-   "names": [
-    "grid power act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "grid power act"
@@ -14902,6 +15129,12 @@
    "suggested": [],
    "title": "A resolution recognizing the 250th anniversary of the United States Marine Corps."
   },
+  "sres225": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of September 14 through September 20, 2025, as \"National Truck Driver Appreciation Week\"."
+  },
   "sres226": {
    "names": [],
    "stage": "committee",
@@ -14932,6 +15165,12 @@
    "suggested": [],
    "title": "A resolution honoring the life of Kansas City, Kansas police officer Hunter Simoncic."
   },
+  "sres396": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution condemning the tragic act of violence on September 10, 2025, in Evergreen, Colorado, recognizing the victims, survivors, and responders, and expressing condolences and support to their families and their communities."
+  },
   "sres399": {
    "names": [],
    "stage": "first",
@@ -14950,6 +15189,48 @@
    "suggested": [],
    "title": "A resolution recognizing the 74th anniversary of the signing of the Mutual Defense Treaty between the United States and the Philippines and the strong bilateral security alliance between our two nations in the wake of escalating aggression and political lawfare by the People's Republic of China in the South China Sea."
   },
+  "sres412": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar."
+  },
+  "sres414": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2025 as \"National Child Awareness Month\" to promote awareness of charities that benefit children as well as youth-serving organizations throughout the United States and recognizing the efforts made by those charities and organizations on behalf of children and youth as critical contributions to the future of the United States."
+  },
+  "sres415": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of September 21 through September 27, 2025, as \"Gold Star Families Remembrance Week\"."
+  },
+  "sres416": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of September 2025 as \"Sickle Cell Disease Awareness Month\" in order to educate communities across the United States about sickle cell disease and the need for research, early detection methods, effective treatments, and preventative care programs with respect to complications from sickle cell disease and conditions related to sickle cell disease."
+  },
+  "sres417": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the designation of the week of September 14 through September 20, 2025, as \"Telehealth Awareness Week\"."
+  },
+  "sres418": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of the week of September 20 through September 27, 2025, as \"National Estuaries Week\"."
+  },
+  "sres420": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the designation of September 19, 2025, as \"National Concussion Awareness Day\"."
+  },
   "sres422": {
    "names": [],
    "stage": "first",
@@ -14961,6 +15242,30 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the life of Hays, Kansas police sergeant Scott Heimann."
+  },
+  "sres427": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 8, 2025, as \"National Hydrogen and Fuel Cell Day\"."
+  },
+  "sres428": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing Hispanic Heritage Month and celebrating the heritage and culture of Latinos in the United States and the immense contributions of Latinos to the United States."
+  },
+  "sres429": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2025 as \"National Infant Mortality Awareness Month\", raising awareness of infant mortality, and increasing efforts to reduce infant mortality."
+  },
+  "sres431": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the goals and objectives of Choose Respect Day."
   },
   "sres432": {
    "names": [],
@@ -14985,6 +15290,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the life of Brian Douglas Wilson as a rock-n-roll and pop icon, a musical genius, and one of the greatest composers, songwriters, and innovators in the history of the United States."
+  },
+  "sres436": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of September 2025 as \"National Prostate Cancer Awareness Month\"."
+  },
+  "sres437": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the pilots, maintainers, analysts, sailors, support aircraft, and families, among various other essential groups involved in the success of Operation Midnight Hammer."
   },
   "sres440": {
    "names": [],
