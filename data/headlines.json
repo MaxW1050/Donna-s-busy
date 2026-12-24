@@ -1,6 +1,12 @@
 {
  "hits": [
   {
+   "bill": "s1071",
+   "date": "2026-12-24",
+   "source": "Fox News Politics",
+   "title": "The Hitchhiker\u2019s Guide to the stalled defense bill and why congress can\u2019t be recalled to pass it"
+  },
+  {
    "bill": "hr11270",
    "date": "2026-12-24",
    "source": "The Guardian US Politics",

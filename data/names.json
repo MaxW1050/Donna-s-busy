@@ -700,9 +700,7 @@
    "title": "Stop Insider Trading Act"
   },
   "hr11242": {
-   "names": [
-    "coast guard bill"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "coast guard bill"
@@ -1168,6 +1166,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 2407 State Route 71, Suite 1, in Spring Lake, New Jersey, as the \"James J. Howard Post Office\"."
   },
+  "hr1450": {
+   "names": [
+    "ofac licensure act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ofac licensure act"
+   ],
+   "title": "OFAC Licensure for Investigators Act"
+  },
   "hr1458": {
    "names": [
     "vets opportunity act"
@@ -1194,6 +1202,16 @@
     "ccp bill"
    ],
    "title": "Protect America\u2019s Innovation and Economic Security from CCP Act"
+  },
+  "hr1469": {
+   "names": [
+    "senior security act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "senior security act"
+   ],
+   "title": "Senior Security Act of 2025"
   },
   "hr1483": {
    "names": [],
@@ -1277,6 +1295,18 @@
     "protect taiwan act"
    ],
    "title": "PROTECT Taiwan Act"
+  },
+  "hr1549": {
+   "names": [
+    "china financial bill",
+    "china financial threat bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "china financial bill",
+    "china financial threat bill"
+   ],
+   "title": "China Financial Threat Mitigation Act of 2025"
   },
   "hr1550": {
    "names": [],
@@ -1476,6 +1506,17 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1200 William Street, Room 200, in Buffalo, New York, as the \"William J. Donovan Post Office Building\"."
   },
+  "hr1716": {
+   "names": [
+    "taiwan conflict bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "taiwan bill",
+    "taiwan conflict bill"
+   ],
+   "title": "Taiwan Conflict Deterrence Act of 2025"
+  },
   "hr1721": {
    "names": [],
    "stage": "law",
@@ -1565,6 +1606,16 @@
     "hamas bill"
    ],
    "title": "No Immigration Benefits for Hamas Terrorists Act of 2025"
+  },
+  "hr1764": {
+   "names": [
+    "world bank bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "world bank bill"
+   ],
+   "title": "Aligning SEC Regulations for the World Bank\u2019s International Development Association Act"
   },
   "hr178": {
    "names": [],
@@ -1723,6 +1774,16 @@
     "veteran fraud reimbursement bill"
    ],
    "title": "Veteran Fraud Reimbursement Act of 2025"
+  },
+  "hr1917": {
+   "names": [
+    "great lakes marking bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "great lakes marking bill"
+   ],
+   "title": "Great Lakes Mass Marking Program Act of 2025"
   },
   "hr1919": {
    "names": [],
@@ -2198,6 +2259,16 @@
    "suggested": [],
    "title": "Bipartisan American Affordability and Jobs Act of 2026"
   },
+  "hr2384": {
+   "names": [
+    "financial technology act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "financial technology act"
+   ],
+   "title": "Financial Technology Protection Act of 2025"
+  },
   "hr2385": {
    "names": [
     "create ai act"
@@ -2486,6 +2557,12 @@
    "stage": "second",
    "suggested": [],
    "title": "VERY Act of 2025"
+  },
+  "hr2633": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "U.S.-South Africa Bilateral Relations Review Act of 2025"
   },
   "hr2635": {
    "names": [
@@ -2869,6 +2946,12 @@
    ],
    "title": "Promoting Cross-border Energy Infrastructure Act"
   },
+  "hr3068": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To amend the Arms Export Control Act to modify certain provisions relating to AUKUS defense trade cooperation, and for other purposes."
+  },
   "hr3073": {
    "names": [
     "shivwits bill",
@@ -2905,6 +2988,12 @@
    "stage": "first",
    "suggested": [],
    "title": "National Law Enforcement Officers Remembrance, Support, and Community Outreach Act"
+  },
+  "hr3095": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To direct the United States Postal Service to designate single, unique ZIP Codes for certain communities, and for other purposes."
   },
   "hr3100": {
    "names": [],
@@ -3090,6 +3179,16 @@
    ],
    "title": "USCP Empowerment Act of 2026"
   },
+  "hr3339": {
+   "names": [
+    "accredited investor bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "accredited investor bill"
+   ],
+   "title": "Equal Opportunity for All Investors Act of 2025"
+  },
   "hr3340": {
    "names": [],
    "stage": "committee",
@@ -3110,11 +3209,31 @@
    ],
    "title": "BOP Direct-Hire Authority Act"
   },
+  "hr3343": {
+   "names": [
+    "growth act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "growth act"
+   ],
+   "title": "Greenlighting Growth Act"
+  },
   "hr3350": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 340 East 1st Street in Tustin, California, as the \"Ursula Ellen Kennedy Post Office Building\"."
+  },
+  "hr3357": {
+   "names": [
+    "multi class share act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "multi class share act"
+   ],
+   "title": "Enhancing Multi-Class Share Disclosures Act"
   },
   "hr3377": {
    "names": [],
@@ -3254,6 +3373,16 @@
     "chip act"
    ],
    "title": "Chip Security Act"
+  },
+  "hr345": {
+   "names": [
+    "wildfire suppression bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "wildfire suppression bill"
+   ],
+   "title": "Fire Department Repayment Act of 2025"
   },
   "hr3453": {
    "names": [
@@ -3860,6 +3989,16 @@
    ],
    "title": "Geothermal Cost-Recovery Authority Act of 2025"
   },
+  "hr4": {
+   "names": [
+    "rescissions act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "rescissions act"
+   ],
+   "title": "Rescissions Act of 2025"
+  },
   "hr4054": {
    "names": [
     "accreditation act",
@@ -4062,6 +4201,18 @@
    "stage": "committee",
    "suggested": [],
    "title": "Over-the-Counter Monograph Drug User Fee Amendments"
+  },
+  "hr4275": {
+   "names": [
+    "coast guard bill",
+    "coast guard authorization bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "coast guard bill",
+    "coast guard authorization bill"
+   ],
+   "title": "Coast Guard Authorization Act of 2025"
   },
   "hr428": {
    "names": [],
@@ -4630,6 +4781,14 @@
    ],
    "title": "REMOVE Act"
   },
+  "hr4754": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "interior appropriations bill"
+   ],
+   "title": "Department of the Interior, Environment, and Related Agencies Appropriations Act, 2026"
+  },
   "hr4758": {
    "names": [
     "home energy freedom act"
@@ -4645,6 +4804,16 @@
    "stage": "first",
    "suggested": [],
    "title": "SPEED Act"
+  },
+  "hr4779": {
+   "names": [
+    "state department appropriations act"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "state department appropriations act"
+   ],
+   "title": "National Security, Department of State, and Related Programs Appropriations Act, 2026"
   },
   "hr4795": {
    "names": [
@@ -4911,6 +5080,16 @@
     "esop act"
    ],
    "title": "Retire through Ownership Act"
+  },
+  "hr517": {
+   "names": [
+    "disaster tax relief act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "disaster tax relief act"
+   ],
+   "title": "Filing Relief for Natural Disasters Act"
   },
   "hr5172": {
    "names": [],
@@ -6658,6 +6837,12 @@
    ],
    "title": "James T. Woods Act"
   },
+  "hr672": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To establish new ZIP Codes for certain communities, and for other purposes."
+  },
   "hr6732": {
    "names": [],
    "stage": "first",
@@ -7280,6 +7465,16 @@
     "native american entrepreneurial opportunity act"
    ],
    "title": "Native American Entrepreneurial Opportunity Act"
+  },
+  "hr740": {
+   "names": [
+    "veterans access act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans access act"
+   ],
+   "title": "Veterans\u2019 ACCESS Act of 2025"
   },
   "hr7401": {
    "names": [
@@ -9104,9 +9299,7 @@
    "title": "Transportation, Housing and Urban Development, and Related Agencies Appropriations Act, 2027"
   },
   "hr9171": {
-   "names": [
-    "interior appropriations act"
-   ],
+   "names": [],
    "stage": "introduced",
    "suggested": [
     "interior appropriations act"
@@ -9429,6 +9622,18 @@
     "agroterrorism bill"
    ],
    "title": "Civil Preparedness for Agroterrorism Exercise Act of 2026"
+  },
+  "hr940": {
+   "names": [
+    "fair act",
+    "fair exams act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "fair act",
+    "fair exams act"
+   ],
+   "title": "FAIR Exams Act"
   },
   "hr941": {
    "names": [
@@ -10880,6 +11085,18 @@
    ],
    "title": "WIPPES Act"
   },
+  "s1098": {
+   "names": [
+    "opioid overdose bill",
+    "opioid overdose data bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "opioid overdose bill",
+    "opioid overdose data bill"
+   ],
+   "title": "Opioid Overdose Data Collection Enhancement Act"
+  },
   "s1112": {
    "names": [
     "big bend bill"
@@ -10915,6 +11132,16 @@
    "stage": "second",
    "suggested": [],
    "title": "A bill to amend the National Trails System Act to direct the Secretary of Agriculture to conduct a study on the feasibility of designating the Bonneville Shoreline Trail."
+  },
+  "s1139": {
+   "names": [
+    "hope act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "hope act"
+   ],
+   "title": "HOPE for Heroes Act of 2025"
   },
   "s1142": {
    "names": [],
@@ -10995,6 +11222,18 @@
     "taiwan allies fund act"
    ],
    "title": "Taiwan Allies Fund Act"
+  },
+  "s1245": {
+   "names": [
+    "military sexual trauma bill",
+    "veterans empowerment act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "military sexual trauma bill",
+    "veterans empowerment act"
+   ],
+   "title": "Servicemembers and Veterans Empowerment and Support Act of 2025"
   },
   "s1254": {
    "names": [],
@@ -11312,6 +11551,12 @@
    "suggested": [],
    "title": "CHILD Act of 2025"
   },
+  "s1533": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to amend title 38, United States Code, to make permanent and codify the pilot program for use of contract physicians for disability examinations, and for other purposes."
+  },
   "s1542": {
    "names": [],
    "stage": "committee",
@@ -11394,6 +11639,16 @@
     "police care act"
    ],
    "title": "Improving Police CARE Act"
+  },
+  "s1596": {
+   "names": [
+    "jocelyn nungaray act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "jocelyn nungaray act"
+   ],
+   "title": "Jocelyn Nungaray National Wildlife Refuge Act"
   },
   "s1602": {
    "names": [],
@@ -11487,6 +11742,16 @@
     "alex gate safety act"
    ],
    "title": "Alex Gate Safety Act of 2026"
+  },
+  "s1703": {
+   "names": [
+    "rural resilience act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "rural resilience act"
+   ],
+   "title": "Rural Small Business Resilience Act"
   },
   "s1726": {
    "names": [],
@@ -12328,6 +12593,14 @@
    "suggested": [],
    "title": "THINK TWICE Act of 2025"
   },
+  "s2431": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "interior appropriations act"
+   ],
+   "title": "Department of the Interior, Environment, and Related Agencies Appropriations Act, 2026"
+  },
   "s2432": {
    "names": [],
    "stage": "first",
@@ -12360,11 +12633,31 @@
    ],
    "title": "Interstate Transport Act of 2025"
   },
+  "s2465": {
+   "names": [
+    "transportation bill"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "transportation bill"
+   ],
+   "title": "Transportation, Housing and Urban Development, and Related Agencies Appropriations Act, 2026"
+  },
   "s2479": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Reserve Organization of America Charter Amendments Act of 2026"
+  },
+  "s2480": {
+   "names": [
+    "telecom cybersecurity act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "telecom cybersecurity act"
+   ],
+   "title": "Telecom Cybersecurity Transparency Act"
   },
   "s2498": {
    "names": [],
@@ -13849,6 +14142,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Aviation Innovation and Global Competitiveness Act"
+  },
+  "s389": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Setting Consumer Standards for Lithium-Ion Batteries Act"
   },
   "s3897": {
    "names": [
@@ -15537,6 +15836,16 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 840 Front Street in Casselton, North Dakota, as the \"Commander Delbert Austin Olson Post Office\"."
   },
+  "s831": {
+   "names": [
+    "va call act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "va call act"
+   ],
+   "title": "REP VA Act"
+  },
   "s836": {
    "names": [
     "online privacy act"
@@ -15656,6 +15965,18 @@
     "whistleblower protection act"
    ],
    "title": "Expanding Whistleblower Protections for Contractors Act of 2025"
+  },
+  "s879": {
+   "names": [
+    "veteran caregiver act",
+    "veteran caregiver reeducation act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veteran caregiver act",
+    "veteran caregiver reeducation act"
+   ],
+   "title": "Veteran Caregiver Reeducation, Reemployment, and Retirement Act"
   },
   "s90": {
    "names": [
@@ -15938,17 +16259,35 @@
    "suggested": [],
    "title": "A resolution condemning the Government of the People's Republic of China for engaging in transnational repression."
   },
+  "sres267": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the deep and enduring friendship between the Kingdom of Denmark and the United States on the occasion of Danish Constitution Day celebrations."
+  },
   "sres288": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution condemning the rise in ideologically motivated attacks on Jewish individuals in the United States, including the recent violent assault in Boulder, Colorado, and reaffirming the commitment of the Senate to combating antisemitism and politically motivated violence."
   },
+  "sres309": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the 65th anniversary of the Marshall Space Flight Center and recognizing its continued leadership in the development of the Space Launch System and human space exploration."
+  },
   "sres321": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution commemorating 30 years of diplomatic relations between the United States and Vietnam on July 11, 2025."
+  },
+  "sres333": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending and congratulating the Florida Panthers on winning the 2025 Stanley Cup Final."
   },
   "sres337": {
    "names": [],
@@ -15961,6 +16300,24 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating July 30, 2025, as \"National Whistleblower Appreciation Day\"."
+  },
+  "sres344": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution observing the 20th anniversary of the date on which Hurricane Katrina devastated the Gulf Coast and recognizing the progress of efforts to rebuild the affected Gulf Coast region."
+  },
+  "sres345": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Oklahoma City Thunder on winning the 2025 National Basketball Association Finals."
+  },
+  "sres349": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of August 3 through August 9, 2025, as \"National Farmers Market Week\"."
   },
   "sres361": {
    "names": [],
