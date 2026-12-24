@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T17:00:49Z",
+ "generatedAt": "2026-12-24T17:31:19Z",
  "source": "Congress.gov API",
  "counts": [
   {
@@ -197,65 +197,93 @@
    ]
   },
   {
-   "id": "hr8800",
+   "id": "s1071",
    "congress": 119,
-   "number": "H.R. 8800",
-   "origin": "house",
-   "title": "National Defense Authorization Act for Fiscal Year 2027",
-   "summary": "This bill sets forth policies and authorities for FY2027 for Department of Defense (DOD) programs, activities, and military construction as well as the national security programs of the Department of Energy (DOE). Sponsored by Rep. Mike Rogers (R-AL).",
-   "stage": "first",
-   "updated": "2026-07-22",
-   "next": "Next is a vote in the Senate.",
+   "number": "S. 1071",
+   "origin": "senate",
+   "title": "National Defense Authorization Act for Fiscal Year 2026",
+   "summary": "This bill sets forth policies and authorities for FY2026 for Department of Defense (DOD) programs and activities, military construction, and the national security programs of the Department of Energy (DOE). Sponsored by Sen. John Cornyn (R-TX).",
+   "stage": "law",
+   "updated": "2025-12-18",
+   "next": "",
    "tips": {
-    "introduced": "Introduced in the House by Rep. Mike Rogers (R-AL), May 13, 2026.",
-    "committee": "Committee voted to report the bill, 44-12, Jun 4, 2026.",
-    "first": "House passed the bill, 216-212, Jul 22, 2026."
+    "introduced": "Introduced in the Senate by Sen. John Cornyn (R-TX), Mar 14, 2025.",
+    "committee": "Discharged from the Committee on Veterans' Affairs, Aug 1, 2025.",
+    "first": "Senate agreed to the House amendment, 77-20, Dec 17, 2025.",
+    "second": "House passed the bill, 312-112, Dec 10, 2025.",
+    "law": "President signed the bill. It became Public Law 119-60, Dec 18, 2025."
    },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8800",
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1071",
    "events": [
     {
-     "date": "2026-05-13",
-     "text": "Introduced in the House by Rep. Mike Rogers (R-AL).",
+     "date": "2025-03-14",
+     "text": "Introduced in the Senate by Sen. John Cornyn (R-TX).",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
      }
     },
     {
-     "date": "2026-06-04",
-     "text": "Committee voted to report the bill, 44-12.",
+     "date": "2025-08-01",
+     "text": "Discharged from the Committee on Veterans' Affairs.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
      }
     },
     {
-     "date": "2026-06-15",
-     "text": "Reported by the Committee on Armed Services.",
+     "date": "2025-08-01",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
      }
     },
     {
-     "date": "2026-07-22",
-     "text": "House passed the bill, 216-212.",
+     "date": "2025-12-10",
+     "text": "House passed the bill, 312-112.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
+     }
+    },
+    {
+     "date": "2025-12-17",
+     "text": "Senate agreed to the House amendment, 77-20.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
+     }
+    },
+    {
+     "date": "2025-12-18",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
+     }
+    },
+    {
+     "date": "2025-12-18",
+     "text": "President signed the bill. It became Public Law 119-60.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
      }
     }
    ],
-   "status": "House passed the bill, 216-212.",
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-60.",
    "listed": [
     {
      "congress": 119,
-     "type": "hr",
-     "number": 8800
+     "type": "s",
+     "number": 1071
     },
     [
-     "2026-09-14",
-     "Received in the Senate."
+     "2025-12-18",
+     "Became Public Law No: 119-60."
     ],
     null
    ]
