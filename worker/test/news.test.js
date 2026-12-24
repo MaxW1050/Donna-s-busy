@@ -18,6 +18,11 @@ test("a plain report of final passage counts", () => {
   assert.deepEqual(read("House easily passes Farm Act, sends it to the White House"), ["hr11270 house passed"]);
 });
 
+test("a character code that is not one is left as written", () => {
+  const [item] = parseFeed("<item><title>Profits up &#abc; &#99999999; &#38; rising</title></item>");
+  assert.equal(item.title, "Profits up &#abc; &#99999999; & rising");
+});
+
 test("a plain report of defeat counts", () => {
   assert.deepEqual(read("Senate rejects Farm Act"), ["hr11270 senate rejected"]);
   assert.deepEqual(read("House fails to pass Farm Act"), ["hr11270 house rejected"]);

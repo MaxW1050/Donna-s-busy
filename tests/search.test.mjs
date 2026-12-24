@@ -495,6 +495,13 @@ await test("a bill on the President's desk that has no card yet is not expired",
   assert.equal((await look(page, "hr9996")).gone, false);
 });
 
+await test("a signed bill still waiting for its law number is not called expired", async () => {
+  const page = await both({ older: listOf(119, [["hr", 9993, "Lighthouse Signed Act", "2027-01-02", "Signed by President.", "second"]]) });
+  await search(page, "lighthouse");
+  const got = await look(page, "hr9993");
+  assert.deepEqual([got.gone, got.pop === EXPIRED], [false, false]);
+});
+
 await test("when the last Congress's list cannot be loaded, the search says so", async () => {
   const page = await both({ older: null });
   await page.fill("#q", "lighthouse");
@@ -541,15 +548,14 @@ await test("a search draws a bill the list marks as vetoed or law that way, what
 
 const intro = async (page) => (await page.textContent("main .asof")).replace(/\s+/g, " ");
 
-await test("the page knows of a second Congress from the counts alone", async () => {
-  const page = await open({ bills: { ...BILLS, counts: [{ congress: 120, law: 0, desk: 0, vetoed: 0 }, { congress: 119, law: 1, desk: 0, vetoed: 0 }] } });
+await test("the page knows of a second Congress before it shows one of its bills", async () => {
+  const page = await open({ bills: { ...BILLS, congresses: [120, 119] } });
   assert.match(await intro(page), /or the 120th Congress/);
 });
 
-await test("the counts on the page say they are of the page", async () => {
-  const page = await open({ bills: { ...BILLS, counts: [{ congress: 119, law: 166, desk: 196, vetoed: 2 }] } });
+await test("the line above the counts says how many bills are loaded", async () => {
+  const page = await open();
   assert.match(await page.textContent("#tally .total"), /^\d+ bills loaded\. Search to load more\.$/);
-  assert.doesNotMatch(await page.innerText("main"), /All of the/);
 });
 
 /* Party colors follow the bill's own Congress: Republicans held both chambers in the 119th, Democrats the 120th */

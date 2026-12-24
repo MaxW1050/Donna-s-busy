@@ -177,6 +177,25 @@ test("the bills come from the page's file alone", async () => {
   assert.deepEqual(watcher.memory.bills.map((b) => b.id), ["hr11270"]);
 });
 
+test("one feed that cannot be read does not stop the others", async () => {
+  const w = world(), watcher = w.watcher();
+  const broken = new Response("x");
+  broken.text = async () => ({ matchAll() { throw new RangeError("bad feed"); } });
+  w.answer = (url) => url.endsWith("/TheHill") ? broken : null;
+  await watcher.alarm();
+  assert.deepEqual((await liveOf(watcher)).reports.map((r) => r.outlets), [["UPI"]]);
+});
+
+test("nicknames are kept when their file cannot be read", async () => {
+  const w = world(), watcher = w.watcher();
+  w.answer = (url) => url.endsWith("data/names.json") ? Response.json({ bills: { hr11270: { names: ["farm bill"] } } }) : null;
+  await watcher.alarm();
+  w.answer = (url) => url.endsWith("data/names.json") ? new Response("down", { status: 500 }) : null;
+  w.now += 3600e3;
+  await watcher.alarm();
+  assert.deepEqual(watcher.memory.bills[0].names, ["farm bill"]);
+});
+
 test("the bills carry the nicknames in the repository's file", async () => {
   const w = world(), watcher = w.watcher();
   w.answer = (url) => url.endsWith("data/names.json") ? Response.json({ bills: { hr11270: { names: ["farm bill"] } } }) : null;

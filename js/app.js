@@ -448,7 +448,7 @@
   /* Cards name their Congress once bills of more than one are around */
   let manyCongresses = false;
   function countCongresses() {
-    const shown = [...new Set([...BILLS.map(congressOf), ...(TRACKER.counts || []).map((c) => c.congress), ...(lists || []).map((l) => l.congress)])].sort((a, b) => a - b);
+    const shown = [...new Set([...BILLS.map(congressOf), ...(TRACKER.congresses || []), ...(lists || []).map((l) => l.congress)])].sort((a, b) => a - b);
     manyCongresses = shown.length > 1;
     if (shown.length) nameCongresses(shown);
   }
@@ -472,7 +472,7 @@
         if (TRACKED.has(id) || !KINDS[r[at.type]]) continue;
         const [prefix, slug, origin] = KINDS[r[at.type]], action = r[at.action];
         /* a law or a veto can sit behind a later action, so the list says so itself (scripts/update_index.py) */
-        const presented = r[at.stage] !== "law" && /^Presented to President/.test(action), pocket = r[at.veto] === "pocket" || /^Pocket Vetoed/i.test(action);
+        const presented = r[at.stage] !== "law" && /^(Presented to|Signed by) President/.test(action), pocket = r[at.veto] === "pocket" || /^Pocket Vetoed/i.test(action);
         /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
         const o = { id, congress: list.congress, number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
           updated: r[at.actionDate], status: action, vetoed: pocket || !!r[at.veto] || /^Vetoed by President/.test(action), pocketVetoed: pocket, vetoFinal: pocket, presented,
@@ -507,7 +507,8 @@
   /* One of the big files: Cloudflare's copy (js/data.js), or GitHub's when that does not answer */
   function download(name, github) {
     const get = (url) => fetch(url).then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status)));
-    return window.DATA_BASE ? get(window.DATA_BASE + name).catch(() => get(github)) : get(github);
+    /* after data.js has seen whether Cloudflare is up to date */
+    return (window.DATA_NEWER || Promise.resolve()).then(() => window.DATA_BASE ? get(window.DATA_BASE + name).catch(() => get(github)) : get(github));
   }
   /* A file of the sitting Congress and, once there is one, the same file of the last: [that one, the last's or null] */
   async function downloadBoth(name, branch) {

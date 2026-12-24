@@ -166,6 +166,15 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(rules(bill).tip(billID: "hr1", station: 2)?.first?.first, Run(text: "House", bold: true))
     }
 
+    func testASecondCongressIsNamedBeforeOneOfItsBillsIsShown() throws {
+        let json = #"{"congresses":[120,119],"bills":[]}"#
+        var tracker = try JSONDecoder().decode(TrackerData.self, from: Data(json.utf8))
+        tracker.bills = [waiting()]
+        let rules = Rules(snapshot: Snapshot(tracker: tracker), now: now)
+        XCTAssertEqual(rules.congressNames, "the 119th Congress (2025 to 2027) or the 120th Congress (2027 to 2029)")
+        XCTAssertEqual(rules.congressLabel(waiting()), "119th Congress")
+    }
+
     func testSortsAreStable() {
         let bills = ["a", "b", "c", "d"].map { Bill(id: $0, number: $0, origin: "house", title: $0, stage: "committee", updated: "2026-01-01") }
         let rules = Rules(snapshot: Snapshot(tracker: TrackerData(bills: bills), buzz: BuzzData(counts: ["c": 2])), now: now)

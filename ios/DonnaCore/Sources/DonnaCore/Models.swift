@@ -4,20 +4,24 @@ import Foundation
 public struct TrackerData: Codable, Equatable, Sendable {
     public var generatedAt: String?
     public var source: String?
+    /// The Congresses search reads on the site, named before one of their bills is shown.
+    public var congresses: [Int]?
     public var bills: [Bill]
 
-    public init(generatedAt: String? = nil, source: String? = nil, bills: [Bill]) {
+    public init(generatedAt: String? = nil, source: String? = nil, congresses: [Int]? = nil, bills: [Bill]) {
         self.generatedAt = generatedAt
         self.source = source
+        self.congresses = congresses
         self.bills = bills
     }
 
-    private enum CodingKeys: String, CodingKey { case generatedAt, source, bills }
+    private enum CodingKeys: String, CodingKey { case generatedAt, source, congresses, bills }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         generatedAt = try c.decodeIfPresent(String.self, forKey: .generatedAt)
         source = try c.decodeIfPresent(String.self, forKey: .source)
+        congresses = try c.decodeIfPresent([Int].self, forKey: .congresses)
         bills = try c.decodeIfPresent([Bill].self, forKey: .bills) ?? []
     }
 }

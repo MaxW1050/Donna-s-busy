@@ -77,9 +77,10 @@ export class Watcher {
       try { return JSON.parse(got.text); } catch { return null; }
     }));
     if (bills?.bills) {
+      const held = new Map(m.bills.map((b) => [b.id, b.names]));  // kept if their file cannot be read
       m.bills = bills.bills.filter((b) => (b.congress || congressOn(now)) === congressOn(now))
         .map(({ id, number, origin, stage, rejected, presented, vetoed, updated, title }) =>
-          ({ id, number, origin, stage, rejected, presented, vetoed, updated, title, names: names?.bills?.[id]?.names || [] }));
+          ({ id, number, origin, stage, rejected, presented, vetoed, updated, title, names: (names ? names.bills?.[id]?.names : held.get(id)) || [] }));
       m.billsAt = now;
     }
     if (feeds?.feeds) m.feeds = feeds.feeds;
@@ -97,7 +98,12 @@ export class Watcher {
       if (!got) return null;  // refused or failed: keep what we had
       if (got.text?.includes("<floor_action")) {
         m.houseStamp = day;
-        return parseHouse(got.text, ids, now);
+        try {
+          return parseHouse(got.text, ids, now);
+        } catch (e) {
+          console.log("House unreadable: " + e.message);
+          return null;
+        }
       }
       if (!got.missing) return null;
     }
@@ -111,7 +117,13 @@ export class Watcher {
     const lists = await Promise.all(due.map(async (f) => {
       m.read[f.name] = now;
       const got = await this.get(f.url, f.name);
-      return got?.text ? parseFeed(got.text).map((i) => ({ ...i, feed: f.name })) : [];
+      if (!got?.text) return [];
+      try {
+        return parseFeed(got.text).map((i) => ({ ...i, feed: f.name }));
+      } catch (e) {
+        console.log(f.name + " unreadable: " + e.message);
+        return [];
+      }
     }));
     return lists.flat();
   }
