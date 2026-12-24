@@ -23,6 +23,7 @@ struct BillListView: View {
                         HeaderView(
                             generatedAt: model.snapshot.tracker.generatedAt,
                             tally: model.rules.tally(),
+                            congresses: model.rules.congressNames,
                             isUpdating: model.isUpdating,
                             refreshFailed: model.refreshFailed
                         )
@@ -103,7 +104,7 @@ struct BillListView: View {
                 }
             }
             .sheet(isPresented: $showingSteps) {
-                StepsSheet()
+                StepsSheet(congressEnds: model.rules.congressEnds)
             }
         }
         .environment(\.lineTracker, lineTracker)
