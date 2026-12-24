@@ -92,11 +92,37 @@
    ],
    "title": "Crossett Experimental Forest Act of 2026"
   },
+  "hr10152": {
+   "names": [
+    "ai leadership act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ai leadership act"
+   ],
+   "title": "Open-Source AI Leadership Act"
+  },
+  "hr10158": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Automotive National and Economic Security Act of 2026"
+  },
   "hr10159": {
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "To authorize the Secretary of the Army to convey to the State of North Carolina a certain parcel of real property located at Fort Bragg, North Carolina, on which the State shall construct a veterans\u2019 State home, and for other purposes."
+  },
+  "hr10163": {
+   "names": [
+    "quantum act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "quantum act"
+   ],
+   "title": "American Quantum Competitiveness Act"
   },
   "hr10167": {
    "names": [
@@ -107,6 +133,24 @@
     "penny act"
    ],
    "title": "Common Cents Act"
+  },
+  "hr10170": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "chip act"
+   ],
+   "title": "Memory Chip Competitiveness Assessment Act of 2026"
+  },
+  "hr10184": {
+   "names": [
+    "consumer financial protection act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "consumer financial protection act"
+   ],
+   "title": "Consumer Financial Protection Accountability and Reform Act of 2026"
   },
   "hr10234": {
    "names": [],
@@ -168,6 +212,28 @@
    ],
    "title": "Combating Foreign Threats to Main Street Act of 2026"
   },
+  "hr10334": {
+   "names": [
+    "efin bill",
+    "efin verification bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "efin bill",
+    "efin verification bill"
+   ],
+   "title": "EFIN Verification Act of 2026"
+  },
+  "hr10346": {
+   "names": [
+    "cobalt mining act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "cobalt mining act"
+   ],
+   "title": "Stop China\u2019s Exploitation of Congolese Children and Adult Forced Labor through Cobalt Mining Act"
+  },
   "hr10352": {
    "names": [],
    "stage": "committee",
@@ -199,6 +265,28 @@
     "disaster loan outreach consistency act"
    ],
    "title": "Disaster Loan Outreach Consistency Act"
+  },
+  "hr10356": {
+   "names": [
+    "empowering moms act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "empowering moms act"
+   ],
+   "title": "Empowering Moms Act"
+  },
+  "hr10357": {
+   "names": [
+    "digital asset tax bill",
+    "digital asset tax certainty bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "digital asset tax bill",
+    "digital asset tax certainty bill"
+   ],
+   "title": "Digital Asset Tax Certainty Act"
   },
   "hr10371": {
    "names": [],
@@ -516,6 +604,16 @@
     "religious freedom act"
    ],
    "title": "United States Commission on International Religious Freedom Reauthorization Act of 2026"
+  },
+  "hr181": {
+   "names": [
+    "endangered species act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "endangered species act"
+   ],
+   "title": "To amend the Endangered Species Act of 1973 to provide that artificially propagated animals shall be treated the same under that Act as naturally propagated animals, and for other purposes."
   },
   "hr1829": {
    "names": [],
@@ -1879,6 +1977,26 @@
    ],
    "title": "Fostering the Future Act"
   },
+  "hr7436": {
+   "names": [
+    "homeland security training act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "homeland security training act"
+   ],
+   "title": "Department of Homeland Security Intelligence and Analysis Training Act"
+  },
+  "hr7443": {
+   "names": [
+    "intelligence act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "intelligence act"
+   ],
+   "title": "I&A Mission Reorientation Act of 2026"
+  },
   "hr7448": {
    "names": [
     "terrorism advisory act"
@@ -1904,6 +2022,18 @@
    "stage": "first",
    "suggested": [],
    "title": "To authorize the establishment of memorials to the Wisconsin infantry officers and enlisted men who fought in the Battle of Antietam and the Second Battle of Bull Run, and for other purposes."
+  },
+  "hr7502": {
+   "names": [
+    "recycled materials act",
+    "recycled materials attribution act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "recycled materials act",
+    "recycled materials attribution act"
+   ],
+   "title": "Recycled Materials Attribution Act of 2026"
   },
   "hr7613": {
    "names": [
@@ -2007,6 +2137,16 @@
    ],
    "title": "Settlement Agreement Information Database Act of 2026"
   },
+  "hr7945": {
+   "names": [
+    "nitrous oxide act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "nitrous oxide act"
+   ],
+   "title": "Nitrous Oxide Safety Act of 2026"
+  },
   "hr7954": {
    "names": [
     "buffalo management act"
@@ -2016,6 +2156,12 @@
     "buffalo management act"
    ],
    "title": "Don Young Doug LaMalfa Indian Buffalo Management Act"
+  },
+  "hr8005": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Stop Pills That Kill Act"
   },
   "hr8052": {
    "names": [
@@ -2061,6 +2207,12 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\"."
   },
+  "hr8255": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "SAT Streamlining Act"
+  },
   "hr8276": {
    "names": [
     "quindaro townsite act"
@@ -2070,6 +2222,12 @@
     "quindaro townsite act"
    ],
    "title": "Quindaro Townsite National Historic Landmark Act"
+  },
+  "hr8278": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Fostering the Use of Technology to Uphold Regulatory Effectiveness in Supervision Act"
   },
   "hr831": {
    "names": [],
@@ -2279,6 +2437,12 @@
    ],
    "title": "SAFEGUARDS Act of 2026"
   },
+  "hr8775": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Ending Predator Access to Union Power Act"
+  },
   "hr8801": {
    "names": [],
    "stage": "committee",
@@ -2401,6 +2565,28 @@
    ],
    "title": "PEARL Act"
   },
+  "hr9332": {
+   "names": [
+    "load forecasting act",
+    "load forecasting enhancement act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "load forecasting act",
+    "load forecasting enhancement act"
+   ],
+   "title": "Load Forecasting Enhancement Act"
+  },
+  "hr9339": {
+   "names": [
+    "grid act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "grid act"
+   ],
+   "title": "Affordable Innovation for the Grid Act"
+  },
   "hr9342": {
    "names": [
     "gpo modernization act"
@@ -2416,6 +2602,28 @@
    "stage": "committee",
    "suggested": [],
    "title": "AWARE Act"
+  },
+  "hr9382": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To require the Commissioner of U.S. Customs and Border Protection to link together applications of family members throughout the NEXUS application process, and for other purposes."
+  },
+  "hr9385": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "PROTECT USA Act of 2026"
+  },
+  "hr9394": {
+   "names": [
+    "agroterrorism bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "agroterrorism bill"
+   ],
+   "title": "Civil Preparedness for Agroterrorism Exercise Act of 2026"
   },
   "hr9416": {
    "names": [],
@@ -2448,6 +2656,33 @@
    "stage": "first",
    "suggested": [],
    "title": "Water Resources Development Act of 2026"
+  },
+  "hr9498": {
+   "names": [
+    "taxpayer advocate participation act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "taxpayer advocate act",
+    "taxpayer advocate participation act"
+   ],
+   "title": "Taxpayer Advocate Participation Act"
+  },
+  "hr9499": {
+   "names": [
+    "ghost preparers act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ghost preparers act"
+   ],
+   "title": "Protecting Taxpayers from Ghost Preparers Act"
+  },
+  "hr9500": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Tax Relief for Fraud Victims Act"
   },
   "hr9503": {
    "names": [
@@ -2593,6 +2828,28 @@
    ],
    "title": "NRC Staff Pay Alignment Act"
   },
+  "hr9615": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "BRACE Act"
+  },
+  "hr9616": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "EMRTAI Authorization Act of 2026"
+  },
+  "hr9617": {
+   "names": [
+    "critical minerals act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "critical minerals act"
+   ],
+   "title": "CHARM Act"
+  },
   "hr9624": {
    "names": [],
    "stage": "committee",
@@ -2620,6 +2877,16 @@
     "reshoring act"
    ],
    "title": "Reshoring American Manufacturing Act of 2026"
+  },
+  "hr9723": {
+   "names": [
+    "fitness act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "fitness act"
+   ],
+   "title": "Fit Future Act"
   },
   "hr973": {
    "names": [],
@@ -2657,6 +2924,16 @@
    ],
    "title": "AM Radio for Every Vehicle Act of 2025"
   },
+  "hr9834": {
+   "names": [
+    "no racketeers act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "no racketeers act"
+   ],
+   "title": "No Racketeers on our Shores Act"
+  },
   "hr997": {
    "names": [
     "taxpayer advocate act"
@@ -2676,6 +2953,18 @@
     "concurrent receipt act"
    ],
    "title": "Providing for consideration of the bill (H.R. 2102) to amend title 10, United States Code, to provide for concurrent receipt of veterans' disability compensation and retired pay for disability retirees with combat-related disabilities, and for other purposes."
+  },
+  "hres1543": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Recommending that the House of Representatives find Leon D. Black in contempt of Congress for refusal to comply with subpoenas duly issued by the Committee on Oversight and Government Reform."
+  },
+  "hres1544": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing a Member to a certain standing committee of the House of Representatives."
   },
   "hres1650": {
    "names": [],
@@ -3690,6 +3979,26 @@
    "suggested": [],
    "title": "A bill to authorize the use of off-highway vehicles in certain areas of the Capitol Reef National Park, Utah."
   },
+  "s307": {
+   "names": [
+    "prison safety act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "prison safety act"
+   ],
+   "title": "Prison Staff Safety Enhancement Act"
+  },
+  "s3135": {
+   "names": [
+    "diesel act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "diesel act"
+   ],
+   "title": "Cold Weather Diesel Reliability Act of 2026"
+  },
   "s3175": {
    "names": [
     "zip code act"
@@ -3705,6 +4014,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Monterey Bay National Heritage Area Study Act"
+  },
+  "s32": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "LACA"
   },
   "s3219": {
    "names": [
@@ -4980,9 +5295,7 @@
    "title": "Billion Dollar Boondoggle Act of 2025"
   },
   "s789": {
-   "names": [
-    "critical minerals act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "critical minerals act"
@@ -5159,11 +5472,35 @@
    "suggested": [],
    "title": "A resolution honoring and commending the 100th anniversary of the Golf Course Superintendents Association of America."
   },
+  "sres847": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending and congratulating the Pennsylvania State University Nittany Lions men's wrestling team for winning the 2026 National Collegiate Athletic Association Division I National Championship."
+  },
   "sres858": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the life and legacy of the late Constance Benjamin Clery."
+  },
+  "sres859": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 25th anniversary of the terrorist attacks of September 11, 2001, honoring the memory of the victims, recognizing the courage and sacrifice of the heroes who answered the call to serve, acknowledging the charitable organizations that continue to support survivors and victims' families, and reaffirming the enduring commitment of the United States to never forget."
+  },
+  "sres860": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing September 15, 2026, as \"National Voter Registration Day\"."
+  },
+  "sres861": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the University of Oklahoma baseball team for winning the 2026 National Collegiate Athletic Association Division I Baseball Championship, the third national championship in program history."
   },
   "sres862": {
    "names": [],
