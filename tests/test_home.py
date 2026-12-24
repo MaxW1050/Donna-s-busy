@@ -55,6 +55,10 @@ class CongressCountsTests(unittest.TestCase):
         count = ub.congress_counts([listed], [])[0]
         self.assertEqual([count[k] for k in ("desk", "second", "first", "committee", "introduced")], [1, 1, 2, 1, 1])
 
+    def test_a_signed_bill_awaiting_its_law_number_counts_as_on_the_desk(self):
+        listed = self.listed(self.counted(1, "Signed by President.", "second"))
+        self.assertEqual(ub.congress_counts([listed], [])[0]["desk"], 1)
+
     def test_passed_simple_resolutions_are_also_counted_as_agreed(self):
         listed = self.listed(["hres", 1, "t", "2026-12-01", "Agreed to.", "first"],
                              ["sres", 2, "t", "2026-12-01", "Referred.", "introduced"],
@@ -202,7 +206,7 @@ class RunTests(unittest.TestCase):
         self.run_once()
         data = ub.read_js(self.out, ub.PREFIX)
         self.assertEqual(data["congresses"], [119])
-        self.assertNotIn("counts", data)
+        self.assertEqual([(c["congress"], c["committee"]) for c in data["counts"]], [(119, 1)])  # for the status buttons
 
     def test_one_broken_bill_does_not_fail_the_run(self):
         self.listed = index(row("hr", 1, "2026-12-02"))
