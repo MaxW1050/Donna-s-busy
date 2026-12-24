@@ -628,6 +628,18 @@
    "suggested": [],
    "title": "To designate the General George C. Marshall House, in the Commonwealth of Virginia, as an affiliated area of the National Park System, and for other purposes."
   },
+  "hr1366": {
+   "names": [
+    "mining act",
+    "mining regulatory act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "mining act",
+    "mining regulatory act"
+   ],
+   "title": "Mining Regulatory Clarity Act"
+  },
   "hr1372": {
    "names": [],
    "stage": "second",
@@ -900,6 +912,12 @@
    ],
    "title": "Timely and Accurate Benefits Act"
   },
+  "hr1799": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Financial Reporting Threshold Modernization Act"
+  },
   "hr181": {
    "names": [
     "endangered species act"
@@ -979,6 +997,12 @@
     "churchill museum act"
    ],
    "title": "America's National Churchill Museum National Historic Landmark Act"
+  },
+  "hr1958": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Deporting Fraudsters Act of 2026"
   },
   "hr1964": {
    "names": [
@@ -1439,6 +1463,12 @@
     "import destruction act"
    ],
    "title": "Destruction of Hazardous Imports Act"
+  },
+  "hr2766": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Special District Fairness and Accessibility Act"
   },
   "hr2768": {
    "names": [
@@ -2147,6 +2177,16 @@
    ],
    "title": "Downwinder Commemoration Act of 2025"
   },
+  "hr4294": {
+   "names": [
+    "blue catfish bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "blue catfish bill"
+   ],
+   "title": "MAWS Act of 2026"
+  },
   "hr4307": {
    "names": [
     "human trafficking act"
@@ -2316,6 +2356,18 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 890 East 152nd Street in Cleveland, Ohio, as the \"Technical Sergeant Alma Gladys Minter Post Office Building\"."
+  },
+  "hr4638": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Federal Working Animal Protection Act"
+  },
+  "hr4642": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Fiscal Contingency Preparedness Act"
   },
   "hr4646": {
    "names": [],
@@ -2744,6 +2796,12 @@
    ],
    "title": "Efficient Nuclear Licensing Hearings Act"
   },
+  "hr556": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Protecting Access for Hunters and Anglers Act"
+  },
   "hr5576": {
    "names": [],
    "stage": "committee",
@@ -2873,6 +2931,12 @@
    ],
    "title": "ARTIST Act"
   },
+  "hr5713": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Expedited Removal of Criminal Aliens Act"
+  },
   "hr5723": {
    "names": [
     "va disability exams act"
@@ -2960,6 +3024,16 @@
     "eviction helpline act"
    ],
    "title": "Eviction Helpline Act"
+  },
+  "hr5891": {
+   "names": [
+    "shutdown pay bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "shutdown pay bill"
+   ],
+   "title": "Withhold Member Pay During Shutdowns Act"
   },
   "hr5911": {
    "names": [],
@@ -3306,6 +3380,12 @@
    ],
    "title": "RED Tape Act"
   },
+  "hr6399": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To direct the United States Postal Service to designate a single, unique ZIP Code for Highland City, Utah."
+  },
   "hr6409": {
    "names": [
     "fences act"
@@ -3635,6 +3715,12 @@
    "suggested": [],
    "title": "To designate the community-based outpatient clinic of the Department of Veterans Affairs in Lafayette, Louisiana, as the \"Rodney C. Hamilton Sr. VA Clinic\"."
   },
+  "hr6967": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Public Company Advisory Committee Act of 2026"
+  },
   "hr6993": {
    "names": [],
    "stage": "committee",
@@ -3693,6 +3779,16 @@
    "suggested": [],
    "title": "Developing Overseas Mineral Investments and New Allied Networks for Critical Energies Act"
   },
+  "hr7056": {
+   "names": [
+    "bank regulatory act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "bank regulatory act"
+   ],
+   "title": "Community Bank Regulatory Tailoring Act"
+  },
   "hr7058": {
    "names": [
     "ai risk assessment act"
@@ -3732,6 +3828,16 @@
     "american property act"
    ],
    "title": "Defending American Property Abroad Act of 2026"
+  },
+  "hr7085": {
+   "names": [
+    "conflict minerals bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "conflict minerals bill"
+   ],
+   "title": "To amend the Securities Exchange Act of 1934 to repeal certain disclosure requirements related to conflict minerals, and for other purposes."
   },
   "hr7086": {
    "names": [],
@@ -4279,12 +4385,14 @@
   "hr7674": {
    "names": [
     "venezuela bill",
-    "venezuela democratic bill"
+    "venezuela democratic bill",
+    "venezuela democratic transition bill"
    ],
    "stage": "committee",
    "suggested": [
     "venezuela bill",
-    "venezuela democratic bill"
+    "venezuela democratic bill",
+    "venezuela democratic transition bill"
    ],
    "title": "Venezuela Democratic Transition Strategy Act"
   },
@@ -4415,6 +4523,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 201 East Grant Avenue in Georgetown, Ohio, as the \"Ulysses S. Grant Post Office Building\"."
+  },
+  "hr7813": {
+   "names": [
+    "weather radio act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "weather radio act"
+   ],
+   "title": "NOAA Weather Radio Modernization Act"
   },
   "hr7831": {
    "names": [
@@ -6563,6 +6681,12 @@
    ],
    "title": "National Taxpayer Advocate Enhancement Act of 2025"
   },
+  "hres1007": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Expressing the sense of the House of Representatives with respect to the use of artificial intelligence in the financial services and housing industries."
+  },
   "hres1128": {
    "names": [],
    "stage": "first",
@@ -7362,6 +7486,12 @@
    ],
    "title": "Tribal Access to Electronic Evidence Act"
   },
+  "s1602": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Mathematical and Statistical Modeling Education Act"
+  },
   "s162": {
    "names": [],
    "stage": "second",
@@ -7377,6 +7507,22 @@
     "midnight rules act"
    ],
    "title": "Midnight Rules Relief Act of 2025"
+  },
+  "s1657": {
+   "names": [
+    "veterans claim act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans claim act"
+   ],
+   "title": "Review Every Veteran\u2019s Claim Act of 2025"
+  },
+  "s1665": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "OATH Act of 2025"
   },
   "s1680": {
    "names": [
@@ -7409,6 +7555,12 @@
     "alex gate safety act"
    ],
    "title": "Alex Gate Safety Act of 2026"
+  },
+  "s1726": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "ASSIST Act of 2025"
   },
   "s1735": {
    "names": [],
@@ -7493,6 +7645,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Brian Head Town Land Conveyance Act"
+  },
+  "s1868": {
+   "names": [
+    "veterans care act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans care act"
+   ],
+   "title": "Critical Access for Veterans Care Act"
   },
   "s1874": {
    "names": [
@@ -7664,6 +7826,18 @@
    "suggested": [],
    "title": "Cross-Boundary Wildfire Solutions Act"
   },
+  "s2061": {
+   "names": [
+    "toxic exposed veterans act",
+    "loomis act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "toxic exposed veterans act",
+    "loomis act"
+   ],
+   "title": "Molly R. Loomis Research for Descendants of Toxic Exposed Veterans Act of 2025"
+  },
   "s2098": {
    "names": [],
    "stage": "committee",
@@ -7762,6 +7936,16 @@
    ],
    "title": "American Voices in Federal Lands Act"
   },
+  "s2264": {
+   "names": [
+    "avert act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "avert act"
+   ],
+   "title": "Advancing VA\u2019s Emergency Response to (AVERT) Crises Act of 2025"
+  },
   "s2273": {
    "names": [
     "wyoming education act",
@@ -7791,6 +7975,16 @@
     "veteran burial timeliness act"
    ],
    "title": "Veteran Burial Timeliness and Death Certificate Accountability Act"
+  },
+  "s2328": {
+   "names": [
+    "military learning act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "military learning act"
+   ],
+   "title": "Military Learning for Credit Act of 2025"
   },
   "s233": {
    "names": [],
@@ -7882,6 +8076,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 505 East 9th Avenue in Amarillo, Texas, as the \"Mayor Jerry H. Hodge Post Office Building\"."
+  },
+  "s2397": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "CARING for Our Veterans Health Act of 2025"
   },
   "s2398": {
    "names": [
@@ -8117,6 +8317,16 @@
    "suggested": [],
    "title": "Captain Paul W. 'Bud' Bucha VA Medical Center Act of 2025"
   },
+  "s2683": {
+   "names": [
+    "vsafe act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "vsafe act"
+   ],
+   "title": "VSAFE Act of 2025"
+  },
   "s272": {
    "names": [
     "infant formula act"
@@ -8331,6 +8541,16 @@
    ],
    "title": "PIPELINE Safety Act of 2025"
   },
+  "s2981": {
+   "names": [
+    "prosthetics act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "prosthetics act"
+   ],
+   "title": "Veterans Prosthetics Advancement and Reform Act"
+  },
   "s3004": {
    "names": [],
    "stage": "committee",
@@ -8364,6 +8584,12 @@
     "cloud storage act"
    ],
    "title": "Safe Cloud Storage Act"
+  },
+  "s3033": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Improving Access to Care for Rural Veterans Act"
   },
   "s3041": {
    "names": [],
@@ -8403,6 +8629,15 @@
    "suggested": [],
    "title": "Health Information Privacy Reform Act"
   },
+  "s3119": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "fisher house bill",
+    "fisher house availability bill"
+   ],
+   "title": "Fisher House Availability Act of 2025"
+  },
   "s3135": {
    "names": [
     "diesel act"
@@ -8412,6 +8647,16 @@
     "diesel act"
    ],
    "title": "Cold Weather Diesel Reliability Act of 2026"
+  },
+  "s3138": {
+   "names": [
+    "sport act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "sport act"
+   ],
+   "title": "Veterans SPORT Act"
   },
   "s3172": {
    "names": [],
@@ -8536,6 +8781,12 @@
    ],
    "title": "Chip Equipment Quality, Usefulness, and Integrity Protection Act of 2026"
   },
+  "s3303": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "LINC VA Act"
+  },
   "s3313": {
    "names": [],
    "stage": "committee",
@@ -8620,6 +8871,16 @@
     "satellite cybersecurity bill"
    ],
    "title": "Satellite Cybersecurity Act of 2025"
+  },
+  "s342": {
+   "names": [
+    "purple heart gi bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "purple heart gi bill"
+   ],
+   "title": "Purple Heart Veterans Education Act of 2025"
   },
   "s3444": {
    "names": [],
@@ -8852,6 +9113,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "A bill to direct the Secretary of the Interior to carry out a feasibility study on a selective water withdrawal system at Glen Canyon Dam, and for other purposes."
+  },
+  "s3758": {
+   "names": [
+    "veterans overdose act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans overdose act"
+   ],
+   "title": "End Veterans Overdose Act of 2026"
   },
   "s3788": {
    "names": [
@@ -9109,6 +9380,12 @@
    ],
    "title": "State-Based Education Loan Awareness Act"
   },
+  "s410": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Love Lives On Act of 2025"
+  },
   "s4103": {
    "names": [],
    "stage": "committee",
@@ -9158,6 +9435,12 @@
     "congress airport security act"
    ],
    "title": "End Special Treatment for Congress at Airports Act of 2026"
+  },
+  "s4138": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "A bill to waive the 60-day notice requirement for the posthumous honorary promotion of Captain Cody Khork, United States Army."
   },
   "s4161": {
    "names": [],
@@ -10168,6 +10451,16 @@
    ],
    "title": "North Platte Canteen Congressional Gold Medal Act"
   },
+  "s649": {
+   "names": [
+    "gi bill parity act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "gi bill parity act"
+   ],
+   "title": "Guard and Reserve GI Bill Parity Act of 2025"
+  },
   "s675": {
    "names": [],
    "stage": "second",
@@ -10299,12 +10592,14 @@
   "s843": {
    "names": [
     "sea turtle act",
-    "sea turtle rescue act"
+    "sea turtle rescue act",
+    "sea turtle rescue assistance act"
    ],
    "stage": "first",
    "suggested": [
     "sea turtle act",
-    "sea turtle rescue act"
+    "sea turtle rescue act",
+    "sea turtle rescue assistance act"
    ],
    "title": "Sea Turtle Rescue Assistance and Rehabilitation Act of 2025"
   },
@@ -10552,6 +10847,30 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the memory, service, and sacrifice of Master Sergeant Nicole M. Amor, United States Army Reserve."
+  },
+  "sres649": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the 250th anniversary of the passage of the resolution of March 16, 1776, which declared May 17 as a day of humiliation, fasting, and prayer."
+  },
+  "sres650": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the heritage, culture, and contributions of American Indian, Alaska Native, and Native Hawaiian women in the United States."
+  },
+  "sres652": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the importance of the United States-Japan Alliance and welcoming the visit of Prime Minister Takaichi Sanae to the United States."
+  },
+  "sres653": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating March 21, 2026, as \"National Women in Agriculture Day\"."
   },
   "sres655": {
    "names": [],
