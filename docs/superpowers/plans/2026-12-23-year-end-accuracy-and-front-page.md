@@ -16,13 +16,13 @@
 |---|---|---|
 | Dec 30 | Ten-day window ends for bills presented Dec 18, including the farm bill | 1, 3 |
 | Jan 2 | Window ends for bills presented Dec 22 | 1, 3 |
-| Jan 3 | **The site switches to the 120th Congress and every 119th bill leaves the page** | 2 |
+| Jan 3 | The 120th Congress starts; without Task 2 every 119th bill leaves the site | 2 |
 
 Do the tasks in order. Tasks 1 to 4 are time-bound; 5 to 9 are not, except that 9's party colors matter from Jan 3.
 
 ## Decisions to confirm
 
-1. **Task 2:** keep showing the 119th Congress until Jan 17, so late signatures and vetoes still appear. New 120th bills wait two weeks. The other choice is to switch on Jan 3 as now.
+1. **Task 2:** expired 119th bills turn grey. The other choice is to leave their lines as they were.
 2. **Task 1:** write "It became Public Law X." when no signature is recorded, without claiming it was unsigned, since a missing record can be a delay.
 3. **Task 8:** keep the companion section and only mute it.
 
@@ -44,6 +44,7 @@ Do the tasks in order. Tasks 1 to 4 are time-bound; 5 to 9 are not, except that 
 - "Trump set to sign farm bill" and "Trump signs order on food stamps under farm bill": neither is a signing (Task 4).
 - The bill list not loading: no Congress-wide line, rather than zeros (Task 5).
 - A week with no bill at three headlines: no empty "In the news" heading (Task 6).
+- "hr1" exists in both Congresses: neither takes the other's history, buzz or companion (Task 2).
 
 ---
 
@@ -61,17 +62,22 @@ Today `analyze()` writes "President signed the bill." for every enacted bill tha
 - [ ] Rename "Signed into law" to "Became law" (stage label and count). The President station's description becomes "The President signs it, or it becomes law without a signature."
 - [ ] Port, regenerate golden, run all tests, commit: "Claim a presidential signature only when recorded".
 
-### Task 2: Keep the 119th Congress up while its bills await the President
+### Task 2: Keep every bill up when the next Congress starts
 
-`update_index.main` uses `current_congress(today)`, which turns to 120 on Jan 3 and replaces the list the page is built from.
+Decided Dec 24: no reset. The 119th Congress stays on the site and the 120th is added beside it. Today `update_index.build` drops the old list when the Congress changes, and ids ("hr1") repeat in every Congress.
 
-**Files:** `scripts/update_bills.py`, `scripts/update_index.py`; test `tests/test_update_index.py`.
+**Files:** `scripts/update_bills.py` (`entry_id`, `parse_ref`, `home_entries`), `scripts/update_index.py`, `scripts/update_cards.py`, `scripts/publish_data.py`, `js/app.js` (`prepList`, `useCards`, `loadList`, `loadCards`), `js/data.js`, `worker/src/watcher.js`, `Rules.swift` and the iPhone list loading; tests `tests/test_update_bills.py`, `tests/test_update_index.py`, `tests/search.test.mjs`.
 
-**Interfaces:** Produces `list_congress(day: date) -> int` = `current_congress(day - timedelta(days=14))`, used only for the bill list.
+**Interfaces:**
+- A 119th bill keeps its id ("hr1"), so shared links still work. A later Congress's id carries its number: "120-hr1". `entry_id` writes it and `parse_ref` still returns `(type, number)`.
+- When the Congress changes, the finished list and cards stay published on branches `bill-index-119` and `bill-cards-119`, and search reads both Congresses.
 
-- [ ] Test: `list_congress(date(2027, 1, 3)) == 119`, `(date(2027, 1, 16)) == 119`, `(date(2027, 1, 17)) == 120`.
-- [ ] Check every other caller of `current_congress` and `sitting`, so that between Jan 3 and 16 no 119th bill is dropped by `update_bills.py` or `update_cards.py`, and no 120th headline is credited to it.
-- [ ] Implement, test, commit: "Keep the outgoing Congress listed for two weeks".
+- [ ] Tests: `entry_id` gives "hr1" for 119 and "120-hr1" for 120. Building the 120th list leaves the 119th's published. A search for "hr 1" finds both, each labeled with its Congress. `#s4631` still opens the 119th bill.
+- [ ] Keep updating the 119th list until Jan 31, 2027, so a late signature or veto reaches bills already on the President's desk.
+- [ ] The front page takes its bills from both lists, newest movement first, so 119th bills give way as 120th bills move.
+- [ ] A 119th bill that never became law, and is not on the President's desk, shows grey with "Expired when the 119th Congress ended". Its line never reads as waiting.
+- [ ] Buzz, floor notes and news reports credit only the sitting Congress (`sitting` already does this; keep it so).
+- [ ] Port, regenerate golden, run all tests, commit: "Keep the 119th Congress on the site beside the 120th".
 
 ### Task 3: Show the signing window and handle pocket vetoes
 
@@ -149,5 +155,5 @@ The farm bill is 93rd of 104 in the default order.
 
 - [ ] Look up which party controls each chamber of the 120th Congress from an official source. Do not fill it from memory.
 - [ ] Test: a 119th bill keeps 119th colors when the data is from the 120th.
-- [ ] Take "119th", "2025 to 2027" and the end date in the page text from the bills' `congress`.
+- [ ] Make the page text name both Congresses once both are shown, taken from the bills' `congress`.
 - [ ] Commit: "Key party colors and page wording to the Congress".
