@@ -69,13 +69,18 @@ def bill(number, action="Referred to the House Committee on Rules.", btype="HR")
 class Api:
     """Stands in for update_bills.fetch: serves `bills` in pages and records what was asked."""
 
-    def __init__(self, bills, count=None, page=2):
+    def __init__(self, bills, count=None, page=2, laws=(), actions=()):
         self.bills, self.page, self.calls = bills, page, []
+        self.laws, self.actions = list(laws), list(actions)
         self.count = len(bills) if count is None else count
 
     def __call__(self, path, **params):
         self.calls.append((path, params))
+        if path.endswith("/actions"):
+            return {"actions": [{"text": t} for t in self.actions]}
         at = params["offset"]
+        if path.startswith("law/"):
+            return {"bills": self.laws[at:at + self.page], "pagination": {"count": len(self.laws)}}
         return {"bills": self.bills[at:at + self.page], "pagination": {"count": self.count}}
 
 
@@ -83,14 +88,62 @@ def build(previous, api, congress=119, now=NOW):
     return ui.build(previous, congress, now, api, page=api.page, pause=0)
 
 
+NOTIFY = "The Chair directed the Clerk to notify the Senate of the action of the House."
+REPORT = "Star Print ordered on report 119-147."
+
+
+class EnactedAndVetoedTests(unittest.TestCase):
+    """What a bill's latest action alone does not say."""
+
+    def test_a_law_whose_latest_action_is_later_paperwork_still_counts_as_one(self):
+        api = Api([bill(1, REPORT), bill(2), bill(3), bill(4)], laws=[bill(3), bill(4), bill(1, REPORT)])
+        self.assertEqual([r[5] for r in build(None, api)["bills"]], ["law", "introduced", "law", "law"])
+
+    def test_a_law_is_marked_on_a_row_that_was_not_updated(self):
+        listed = build(None, Api([bill(1, REPORT)]))
+        later = build(listed, Api([], laws=[bill(1, REPORT)]), now=NOW + timedelta(hours=1))
+        self.assertEqual(later["bills"][0][5], "law")
+
+    def test_the_list_is_still_built_when_the_laws_cannot_be_read(self):
+        def fetch(path, **params):
+            if path.startswith("law/"):
+                raise OSError("down")
+            return {"bills": [bill(1)], "pagination": {"count": 1}}
+        self.assertEqual(len(ui.build(None, 119, NOW, fetch, pause=0)["bills"]), 1)
+
+    def test_a_recorded_veto_is_marked_and_stays_marked(self):
+        listed = build(None, Api([bill(1, "Vetoed by President.")]))
+        self.assertEqual(listed["bills"][0][5:], ["second", "veto"])
+        later = build(listed, Api([bill(1, REPORT)]), now=NOW + timedelta(hours=1))
+        self.assertEqual(later["bills"][0][5:], ["second", "veto"])
+
+    def test_a_veto_behind_a_later_action_is_read_from_the_bills_history(self):
+        api = Api([bill(131, NOTIFY), bill(2)], actions=["Vetoed by President."])
+        rows = build(None, api)["bills"]
+        self.assertEqual([r[5:] for r in rows], [["introduced"], ["second", "veto"]])
+        self.assertEqual([p for p, _ in api.calls if p.endswith("/actions")], ["bill/119/hr/131/actions"])
+
+    def test_that_action_without_a_veto_marks_nothing(self):
+        api = Api([bill(131, NOTIFY)], actions=["Passed/agreed to in House."])
+        self.assertEqual(build(None, api)["bills"][0][5:], ["introduced"])
+
+    def test_an_unsigned_bill_is_marked_pocket_vetoed_only_once_congress_has_adjourned(self):
+        sent = bill(1, "Presented to President.")
+        sent["latestAction"]["actionDate"] = "2026-12-23"
+        after = datetime(2027, 1, 20, tzinfo=timezone.utc)
+        for end, expected in ((None, ["second"]), (datetime(2027, 1, 3).date(), ["second", "pocket"])):
+            with mock.patch.object(ui.ub, "adjourned_for_good", return_value=end):
+                self.assertEqual(build(None, Api([sent]), now=after)["bills"][0][5:], expected, end)
+
+
 class BuildTests(unittest.TestCase):
     def test_first_run_downloads_every_page_in_a_fixed_order(self):
         api = Api([bill(10), bill(2), bill(1, btype="S")])
         index = build(None, api)
         self.assertEqual([(r[0], r[1]) for r in index["bills"]], [("hr", 2), ("hr", 10), ("s", 1)])
-        self.assertEqual(len(api.calls), 2)
+        self.assertEqual([p for p, _ in api.calls], ["bill/119", "bill/119", "law/119"])
         self.assertNotIn("fromDateTime", api.calls[0][1])
-        self.assertEqual(index["fields"], ["type", "number", "title", "actionDate", "action", "stage"])
+        self.assertEqual(index["fields"], ["type", "number", "title", "actionDate", "action", "stage", "veto"])
 
     def test_later_runs_ask_only_for_changes_with_a_day_of_overlap(self):
         first = build(None, Api([bill(1), bill(2)]))

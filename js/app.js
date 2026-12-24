@@ -452,10 +452,11 @@
         const id = prefixId + r[at.type] + r[at.number];
         if (TRACKED.has(id) || !KINDS[r[at.type]]) continue;
         const [prefix, slug, origin] = KINDS[r[at.type]], action = r[at.action];
-        const presented = /^Presented to President/.test(action), pocket = /^Pocket Vetoed/i.test(action);
+        /* a law or a veto can sit behind a later action, so the list says so itself (scripts/update_index.py) */
+        const presented = r[at.stage] !== "law" && /^Presented to President/.test(action), pocket = r[at.veto] === "pocket" || /^Pocket Vetoed/i.test(action);
         /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
         const o = { id, congress: list.congress, number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
-          updated: r[at.actionDate], status: action, vetoed: pocket || /^Vetoed by President/.test(action), pocketVetoed: pocket, vetoFinal: pocket, presented,
+          updated: r[at.actionDate], status: action, vetoed: pocket || !!r[at.veto] || /^Vetoed by President/.test(action), pocketVetoed: pocket, vetoFinal: pocket, presented,
           cleared: presented || /^Cleared for White House/.test(action), summary: "", events: [], tips: {}, short: true,
           congressUrl: "https://www.congress.gov/bill/" + ordinal(list.congress) + "-congress/" + slug + "/" + r[at.number] };
         prep(o);
@@ -465,7 +466,25 @@
     }
     pool = newestFirst(BILLS.concat(others));
     listState = "ready";
+    countAll();
     useCards();
+  }
+  /* The counts for each whole Congress, the sitting one first: every listed bill, as the page has it when it is on the page */
+  function countAll() {
+    const line = ({ congress }) => {
+      let law = 0, desk = 0, vetoed = 0;
+      for (const b of pool) {
+        if (congressOf(b) !== congress) continue;
+        if (b.stage === "law") law++;
+        else if (b.vetoed) vetoed++;
+        else if (b.presented) desk++;
+      }
+      const part = (n, what, tone = "") => '<span class="nowrap' + tone + '"><b>' + n.toLocaleString("en-US") + "</b> " + what + "</span>";
+      return '<span class="congressline">All of the ' + ordinal(congress) + " Congress: " + part(law, "became law", " law") + " \u00b7 " +
+        part(desk, "on the President\u2019s desk") + " \u00b7 " + part(vetoed, "vetoed") + ".</span>";
+    };
+    $("allcongress").innerHTML = lists.map(line).join("");
+    $("allcongress").hidden = false;
   }
   /* Swap a short card for the full one once both downloads are in. A card built before the bill's latest action is
      left out, so a search never shows an older status than the list has. */
@@ -617,7 +636,7 @@
     const parts = Object.keys(LABELS).filter((k) => counts[k]).map((k) =>
       '<button type="button" data-show="' + k + '" class="' + (k === "law" ? "law" : k === "rejected" ? "bad" : "") + '"><b>' + counts[k] + "</b> " + LABELS[k] + "</button>");
     const held = $("tally").contains(document.activeElement) && document.activeElement.dataset.show;
-    $("tally").innerHTML = '<span class="total"><button type="button" data-show=""><b>' + BILLS.length + "</b> bills on this page</button>. Search finds the rest.</span>" + '<span class="parts">' + parts.join("") + "</span>";
+    $("tally").innerHTML = '<span class="total">On this page: <button type="button" data-show=""><b>' + BILLS.length + "</b> bills</button>. Search finds the rest.</span>" + '<span class="parts">' + parts.join("") + "</span>";
     markShown();
     if (typeof held === "string") { const b = $("tally").querySelector('[data-show="' + held + '"]'); if (b) b.focus(); }
   }

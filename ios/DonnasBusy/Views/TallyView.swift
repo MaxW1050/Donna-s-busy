@@ -1,17 +1,20 @@
 import DonnaCore
 import SwiftUI
 
-/// "14 bills tracked" and how many bills are at each stage.
+/// "On this page: 14 bills" and how many bills are at each stage.
 struct TallyView: View {
     let tally: Tally
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 5) {
+                Text("On this page:")
+                    .font(Theme.font(17, .regular, relativeTo: .body))
+                    .foregroundStyle(Theme.ink)
                 Text("\(tally.total)")
                     .font(Theme.font(18, .heavy, relativeTo: .headline))
                     .foregroundStyle(Theme.total)
-                Text("bills tracked")
+                Text("bills")
                     .font(Theme.font(17, .regular, relativeTo: .body))
                     .foregroundStyle(Theme.ink)
             }

@@ -4,6 +4,9 @@
 The list is one file, index.json, on the bill-index branch, which holds a single commit that each change replaces.
 Everything is downloaded once, when there is no list yet or a new Congress starts. After that a run asks Congress.gov
 only for bills updated since the last published list.
+Two things a bill's latest action can hide are read separately: which bills became law (later paperwork, such as a
+report filed afterwards, becomes the latest action) and which were vetoed. A vetoed or pocket vetoed row carries a
+seventh value, "veto" or "pocket".
 When a new Congress starts, the finished list stays published on bill-index-119 (and so on), and keeps being updated
 until January 31, so a late signature or veto still reaches it.
 Nothing is published when the download fails or looks short. Standard library only.
@@ -24,7 +27,7 @@ import update_bills as ub
 
 BRANCH = "bill-index"
 NAME = "index.json"
-FIELDS = ["type", "number", "title", "actionDate", "action", "stage"]
+FIELDS = ["type", "number", "title", "actionDate", "action", "stage", "veto"]
 PAGE = 250  # the most the API gives at once
 PAUSE = 0.5  # seconds between pages
 STAMP = "%Y-%m-%dT%H:%M:%SZ"
@@ -99,7 +102,49 @@ def to_row(bill, old):
     stage = stage_of(btype, text)
     if old:
         stage = max(stage, old[5], key=ub.STAGES.index)
-    return [btype, int(bill["number"]), bill.get("title") or "", latest.get("actionDate") or "", text, stage]
+    row = [btype, int(bill["number"]), bill.get("title") or "", latest.get("actionDate") or "", text, stage]
+    veto = re.match(r"(Pocket )?[Vv]etoed by President", text)
+    if veto:
+        return row + ["pocket" if veto[1] else "veto"]
+    return row + (old[6:] if old else [])
+
+
+# Latest actions that can follow a veto without saying there was one: an override vote that failed, or its paperwork
+AFTER_VETO = re.compile(r"veto|objections of the President|notify the Senate of the action of the House", re.I)
+
+
+def mark_laws(rows, congress, fetch, page, pause):
+    """Set the stage of every bill on Congress.gov's list of this Congress's laws."""
+    offset = 0
+    while True:
+        data = fetch(f"law/{congress}", offset=offset, limit=page)
+        for bill in data["bills"]:
+            key = (bill["type"].lower(), int(bill["number"]))
+            if key in rows:
+                rows[key] = rows[key][:5] + ["law"]  # nothing else matters once it is law
+        offset += page
+        if not data["bills"] or offset >= data["pagination"]["count"]:
+            return
+        time.sleep(pause)
+
+
+def mark_vetoes(rows, congress, today, fetch, pause):
+    """Mark the vetoes that a row's latest action does not show."""
+    for key, row in rows.items():
+        if row[5] == "law" or row[6:]:
+            continue
+        veto = None
+        if AFTER_VETO.search(row[4]):
+            time.sleep(pause)
+            actions = fetch(f"bill/{congress}/{key[0]}/{key[1]}/actions", limit=250)["actions"]
+            if any(re.match(r"(Pocket )?Vetoed by President", a["text"], re.I) for a in actions):
+                veto = "veto"
+        # still "presented" after the window closed on an adjourned Congress: it was not signed, and cannot become law
+        elif row[4].startswith("Presented to President") and row[3] \
+                and ub.window_closed(ub.signing_deadline(date.fromisoformat(row[3])), today, congress):
+            veto = "pocket"
+        if veto:
+            rows[key] = row[:5] + ["second", veto]
 
 
 def build(previous, congress, now, fetch, page=PAGE, pause=PAUSE):
@@ -118,6 +163,12 @@ def build(previous, congress, now, fetch, page=PAGE, pause=PAUSE):
         if bill["type"].lower() in ub.TYPES:
             key = (bill["type"].lower(), int(bill["number"]))
             rows[key] = to_row(bill, old.get(key))
+    for mark, args in ((mark_laws, (rows, congress, fetch, page, pause)),
+                       (mark_vetoes, (rows, congress, now.date(), fetch, pause))):
+        try:
+            mark(*args)
+        except Exception as err:  # the list is still published; the next run tries again
+            print(f"::warning::{mark.__name__} failed ({type(err).__name__}: {err})", file=sys.stderr)
     # republished after a quiet day anyway, so the next download starts from today rather than from the last change
     if rows == old and (made is None or now - made < timedelta(days=1)):
         return None
