@@ -518,49 +518,39 @@ await test("an expired companion says so too", async () => {
   assert.equal((await page.textContent('[id="hr1"] .twin .pop')).replace(/\s/g, " "), EXPIRED);
 });
 
-/* A list row for each way a bill can count: [number, latest action, stage, veto mark] */
-const row = (n, action, stage, veto) => ["hr", n, "Counted " + n, "2026-12-01", action, stage, ...(veto ? [veto] : [])];
-const COUNTED = {
-  ...INDEX, fields: [...INDEX.fields, "veto"],
-  bills: [
-    row(1, "Became Public Law No: 119-1.", "law"),
-    row(2, "Star Print ordered on report 119-147.", "law"),  // law, whatever was filed afterwards
-    row(3, "Presented to President.", "law"),  // the list of laws is ahead of the latest action
-    row(4, "Presented to President.", "second"),
-    row(5, "Vetoed by President.", "second", "veto"),
-    row(6, "The Chair directed the Clerk to notify the Senate of the action of the House.", "second", "veto"),
-    row(7, "Presented to President.", "second", "pocket"),
-    row(8, "Referred.", "introduced"),
-  ],
-};
+/* The data job counts each whole Congress (scripts/update_bills.py), so the line needs no download of its own */
 const NONE = { ...BILLS, bills: [] };
+const intro = async (page) => (await page.textContent("main .asof")).replace(/\s+/g, " ");
 const countLines = (page) => page.$$eval("#allcongress:not([hidden]) span.congressline", (l) => l.map((x) => x.textContent.replace(/\s+/g, " ")));
 
-await test("the whole Congress is counted from the list of every bill", async () => {
-  const page = await open({ index: COUNTED, bills: NONE });
-  await page.waitForSelector("#allcongress:not([hidden])");
-  assert.deepEqual(await countLines(page), ["All of the 119th Congress: 3 became law · 1 on the President’s desk · 3 vetoed."]);
+await test("the list of every bill is downloaded only when someone searches", async () => {
+  const asked = [];
+  const page = await open({ asked });
+  await page.waitForTimeout(300);
+  assert.deepEqual(asked, []);
+  await search(page, "lighthouse");
+  assert.ok(asked.includes("index"));
 });
 
-await test("a bill on the page counts as the page has it, not as the list does", async () => {
-  const bill = { ...BILLS.bills[0], id: "hr8", congress: 119, stage: "law", presented: true, vetoed: false, rejected: false, twin: undefined };
-  const page = await open({ index: COUNTED, bills: { ...BILLS, bills: [bill] } });
-  await page.waitForSelector("#allcongress:not([hidden])");
-  assert.match((await countLines(page))[0], /: 4 became law/);
+await test("the whole Congress is counted before any search", async () => {
+  const page = await open({ bills: { ...NONE, counts: [{ congress: 119, law: 1234, desk: 1, vetoed: 3 }] } });
+  assert.deepEqual(await countLines(page), ["All of the 119th Congress: 1,234 became law · 1 on the President’s desk · 3 vetoed."]);
 });
 
-await test("without the list of every bill there is no line for the whole Congress", async () => {
-  const page = await open({ index: null });
-  await page.fill("#q", "lighthouse");
-  await page.waitForFunction(() => /could not load/i.test(document.getElementById("list").innerText));
+await test("data without counts has no line for the whole Congress", async () => {
+  const page = await open();
   assert.equal(await page.isVisible("#allcongress"), false);
   assert.doesNotMatch(await page.innerText("main"), /All of the/);
 });
 
 await test("each Congress has its own line, the sitting one first", async () => {
-  const page = await both();
-  await page.waitForSelector("#allcongress:not([hidden])");
+  const page = await both({ bills: { ...BOTH, counts: [{ congress: 120, law: 0, desk: 0, vetoed: 0 }, { congress: 119, law: 166, desk: 196, vetoed: 2 }] } });
   assert.deepEqual((await countLines(page)).map((l) => l.match(/\d+th/)[0]), ["120th", "119th"]);
+});
+
+await test("the page knows of a second Congress from the counts alone", async () => {
+  const page = await open({ bills: { ...BILLS, counts: [{ congress: 120, law: 0, desk: 0, vetoed: 0 }, { congress: 119, law: 1, desk: 0, vetoed: 0 }] } });
+  assert.match(await intro(page), /or the 120th Congress/);
 });
 
 await test("the counts on the page say they are of the page", async () => {
@@ -588,7 +578,6 @@ await test("a popup's chamber takes the color of the party in control of the bil
   assert.deepEqual(await partyWord(page.locator('[id="120-hr1"] .main .pop')), ["House", "p-d"]);
 });
 
-const intro = async (page) => (await page.textContent("main .asof")).replace(/\s+/g, " ");
 const footer = async (page) => (await page.textContent("footer")).replace(/\s+/g, " ");
 
 await test("the page names both Congresses once both are shown", async () => {

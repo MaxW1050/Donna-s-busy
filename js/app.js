@@ -444,11 +444,11 @@
   const byNewest = (a, b) => a.updated < b.updated ? 1 : a.updated > b.updated ? -1 : 0;  // ISO dates
   const newestFirst = (bills) => bills.slice().sort(byNewest);
   let listState = "loading", pool = newestFirst(BILLS), drawn = "";
-  let cards = [], cardsAsked = false, cardsLoading = false, carded = 0, lists = null, olderMissing = 0;
+  let cards = [], listAsked = false, cardsAsked = false, cardsLoading = false, carded = 0, lists = null, olderMissing = 0;
   /* Cards name their Congress once bills of more than one are around */
   let manyCongresses = false;
   function countCongresses() {
-    const shown = [...new Set([...BILLS.map(congressOf), ...(lists || []).map((l) => l.congress)])].sort((a, b) => a - b);
+    const shown = [...new Set([...BILLS.map(congressOf), ...(TRACKER.counts || []).map((c) => c.congress), ...(lists || []).map((l) => l.congress)])].sort((a, b) => a - b);
     manyCongresses = shown.length > 1;
     if (shown.length) nameCongresses(shown);
   }
@@ -485,25 +485,19 @@
     }
     pool = newestFirst(BILLS.concat(others));
     listState = "ready";
-    countAll();
     useCards();
   }
-  /* The counts for each whole Congress, the sitting one first: every listed bill, as the page has it when it is on the page */
+  /* The counts for each whole Congress, the sitting one first. The data job counts them from the list of every bill
+     (scripts/update_bills.py), so the page need not download it to show them. */
   function countAll() {
-    const line = ({ congress }) => {
-      let law = 0, desk = 0, vetoed = 0;
-      for (const b of pool) {
-        if (congressOf(b) !== congress) continue;
-        if (b.stage === "law") law++;
-        else if (b.vetoed) vetoed++;
-        else if (b.presented) desk++;
-      }
+    const line = ({ congress, law, desk, vetoed }) => {
       const part = (n, what, tone = "") => '<span class="nowrap' + tone + '"><b>' + n.toLocaleString("en-US") + "</b> " + what + "</span>";
       return '<span class="congressline">All of the ' + ordinal(congress) + " Congress: " + part(law, "became law", " law") + " \u00b7 " +
         part(desk, "on the President\u2019s desk") + " \u00b7 " + part(vetoed, "vetoed") + ".</span>";
     };
-    $("allcongress").innerHTML = lists.map(line).join("");
-    $("allcongress").hidden = false;
+    const counts = TRACKER.counts || [];
+    $("allcongress").innerHTML = counts.map(line).join("");
+    $("allcongress").hidden = !counts.length;
   }
   /* Swap a short card for the full one once both downloads are in. A card built before the bill's latest action is
      left out, so a search never shows an older status than the list has. */
@@ -562,6 +556,7 @@
     return buckets.reverse().flat();
   }
   function loadList() {
+    listAsked = true;
     const had = manyCongresses;
     downloadBoth("index.json", "bill-index")
       .then((both) => {
@@ -619,6 +614,8 @@
     const sort = $("sort").value;
     const inChamber = (b) => chamber === "all" || b.origin === chamber;
     /* the same view as is already on screen (a second letter, say) is left alone */
+    /* The list of every bill and their cards are downloaded only once someone searches */
+    if (q && !listAsked) loadList();
     if (q && !cardsAsked) loadCards();
     if (q && show) { show = ""; markShown(); writeParams(); }  // a search looks through every bill
     const view = [q, chamber, show, q ? listState + carded + cardsLoading : sort].join("|");
@@ -828,6 +825,7 @@
       BILLS = tracker.bills;
       indexBills();
       if (lists) prepList(lists); else { pool = newestFirst(BILLS); countCongresses(); }
+      countAll();
       showAsOf();
     }
     if (tracker || buzz) shown = "";  // draw again even with the same floor notes
@@ -865,7 +863,7 @@
   tally();
   key();
   render();
-  loadList();
+  countAll();
   shown = contents(github);
   if (LIVE_URL) {
     readLive();

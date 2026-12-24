@@ -13,7 +13,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 - **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
 - **Media buzz.** The page opens sorted by how many news headlines mention each bill this week.
 - **Companion bills.** When the House and Senate hold identical bills, the page shows both lines and makes clear only one can be signed.
-- **The whole Congress.** "All of the 119th Congress: N became law · M on the President's desk · K vetoed." counts every bill from the list of every bill, not only those on the page. It is left out when that list cannot be loaded. A veto that was overridden counts as law. The counts under "On this page" cover only the bills shown. The iPhone app has no full list, so it has only those.
+- **The whole Congress.** "All of the 119th Congress: N became law · M on the President's desk · K vetoed." counts every bill, not only those on the page. The job that builds the page counts them from the list of every bill, so the page opens with just its own bills and downloads that list only when someone searches. A veto that was overridden counts as law. The counts under "On this page" cover only the bills shown. The iPhone app has no full list, so it has only those.
 - **Search, filter and sort.** By bill number or title, by chamber, by buzz or progress. On the website, tap a count above the list (became law, cleared for the President, and so on) to see only those bills; tap it again, or the total, to see them all.
 - **Shareable links.** `#s4631` jumps to a bill, and `?chamber=senate` keeps a filtered view.
 - **An iPhone app** that shows the same bills. See [ios/README.md](ios/README.md).
