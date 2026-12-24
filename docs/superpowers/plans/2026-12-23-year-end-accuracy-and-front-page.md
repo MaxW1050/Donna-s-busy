@@ -113,14 +113,14 @@ Skipped for now (decided Dec 24). Do not build it.
 
 ### Task 6: Open the page sorted by media buzz
 
-Decided Dec 24: the page and app start sorted by "Media buzz", in place of "Recently moved". No separate "In the news" group.
+Decided Dec 24: the page starts sorted by "Media buzz", in place of "Recently moved". No separate "In the news" group. The iPhone app already starts this way (`AppModel.swift`), so it does not change.
 
-**Files:** `index.html` (`#sort`), `js/app.js` (`readParams`, `writeParams`), the iPhone app's starting sort (`ios/DonnasBusy/AppModel.swift`), `README.md`; test `tests/search.test.mjs`.
+**Files:** `index.html` (`#sort`), `js/app.js` (`readParams`, `writeParams`), `README.md`; test `tests/search.test.mjs`.
 
 - [ ] Test: with no address setting the menu reads "Media buzz" and the list runs from most headlines to fewest; `?sort=updated` still gives "Recently moved" and survives a reload.
 - [ ] Make "Media buzz" the first and selected choice. `writeParams` leaves out `sort=buzz` and writes `sort=updated`.
 - [ ] Bills with equal buzz keep sorting by progress, as now.
-- [ ] Set the same start on iPhone. Update the README where it says recently moved comes first.
+- [ ] Update the README where it says recently moved comes first.
 - [ ] Regenerate golden, run all tests, commit: "Open the list sorted by media buzz".
 
 ### Task 7: Refresh descriptions and say what is not tracked
