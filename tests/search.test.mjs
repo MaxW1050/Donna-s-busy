@@ -548,7 +548,7 @@ await test("the page knows of a second Congress from the counts alone", async ()
 
 await test("the counts on the page say they are of the page", async () => {
   const page = await open({ bills: { ...BILLS, counts: [{ congress: 119, law: 166, desk: 196, vetoed: 2 }] } });
-  assert.match(await page.textContent("#tally .total"), /^On this page: \d+ bills\. Search finds the rest\.$/);
+  assert.match(await page.textContent("#tally .total"), /^\d+ bills loaded\. Search to load more\.$/);
   assert.doesNotMatch(await page.innerText("main"), /All of the/);
 });
 

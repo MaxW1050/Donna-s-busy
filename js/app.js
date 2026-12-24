@@ -640,7 +640,7 @@
     const parts = Object.keys(LABELS).filter((k) => counts[k]).map((k) =>
       '<button type="button" data-show="' + k + '" class="' + (k === "law" ? "law" : k === "rejected" ? "bad" : "") + '"><b>' + counts[k] + "</b> " + LABELS[k] + "</button>");
     const held = $("tally").contains(document.activeElement) && document.activeElement.dataset.show;
-    $("tally").innerHTML = '<span class="total">On this page: <button type="button" data-show=""><b>' + BILLS.length + "</b> bills</button>. Search finds the rest.</span>" + '<span class="parts">' + parts.join("") + "</span>";
+    $("tally").innerHTML = '<span class="total"><button type="button" data-show=""><b>' + BILLS.length + "</b> bills loaded</button>. Search to load more.</span>" + '<span class="parts">' + parts.join("") + "</span>";
     markShown();
     if (typeof held === "string") { const b = $("tally").querySelector('[data-show="' + held + '"]'); if (b) b.focus(); }
   }
