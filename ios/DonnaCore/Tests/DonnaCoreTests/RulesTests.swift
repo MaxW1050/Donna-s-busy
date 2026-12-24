@@ -115,6 +115,15 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(model.stations[4].state, .wait)
     }
 
+    func testConcurrentResolutionBothChambersPassedIsNotHeadedToThePresident() {
+        let bill = waiting { $0.number = "H.Con.Res. 1"; $0.stage = "second"; $0.cleared = true }
+        let model = rules(bill).meter(bill, withPopup: true)
+        XCTAssertEqual(model.stageName, "Passed the Senate")
+        XCTAssertNil(model.popup)
+        XCTAssertNotEqual(model.stations[4].state, .wait)
+        XCTAssertEqual(model.reach, 3)
+    }
+
     func testSignedBillIsGreen() {
         let bill = waiting { $0.stage = "law" }
         let model = rules(bill).meter(bill, withPopup: true)

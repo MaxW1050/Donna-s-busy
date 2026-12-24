@@ -67,12 +67,15 @@
   };
   /* A simple resolution is finished once its own chamber agrees to it: there is nothing further for it to become. */
   const agreed = (b) => /^[HS]\.Res\./.test(b.number) && b.stage !== "introduced" && b.stage !== "committee";
+  /* A concurrent resolution never goes to the President: once both chambers have passed it, it is finished. */
+  const concurrent = (b) => /^[HS]\.Con\.Res\./.test(b.number);
+  const adopted = (b) => concurrent(b) && !!b.cleared;
   /* Expired: its Congress ended with the bill still in Congress. One that is cleared for or on the President's desk
      can still be signed, and one voted down or vetoed already says how it ended. Grey, like a superseded bill. */
   const expired = (b) => ended(b) && b.stage !== "law" && !b.cleared && !b.presented && !b.rejected && !b.vetoed && !agreed(b) && !gone(b);
   const expiredText = (b) => "Expired when the " + ordinal(congressOf(b)) + " Congress ended";
   /* Active: still in play. Not signed, not voted down, not vetoed, and not grey. */
-  const active = (b) => b.stage !== "law" && !b.rejected && !b.vetoed && !gone(b) && !expired(b);
+  const active = (b) => b.stage !== "law" && !b.rejected && !b.vetoed && !adopted(b) && !gone(b) && !expired(b);
   const supersededText = (b) => {  // tipView shortens it like any tooltip
     const p = PARTNER.get(b.id);
     return "Superseded.\n" + p.number + (p.stage === "law" ? " became law, " : p.pocketVetoed ? " was pocket vetoed, " : " was presented to the President, ") + fmt(p.updated);
@@ -210,7 +213,7 @@
   const SESSION_MS = 12 * 3600e3;  // a chamber that convened within this long ago, with no later session listed, is still in session
   /* Both chambers agree on the text but the bill has not been sent to the President yet. It is being "enrolled":
      the originating chamber prepares the final copy and its leaders sign it. */
-  const preparing = (b) => b.cleared && !b.presented;
+  const preparing = (b) => b.cleared && !b.presented && !concurrent(b);
   /* On the desk: when it was presented and the last day to sign or veto it (not counting Sundays, worked out by
      scripts/update_bills.py). After that day the record decides the outcome, so none is named here. */
   const monthDay = (iso) => ET_DAY.format(new Date(iso + "T12:00:00Z"));  // "Dec 30": noon UTC is the same day in Eastern time
@@ -296,7 +299,7 @@
     const result = dead ? "bad" : b.stage === "law" ? "ok" : b.vetoed ? "veto" : "";  // a vetoed bill is never at "law"; an open veto is orange, since it can still be overridden
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
        where the bill is waiting to be passed, has a purple ring, a hollow center, and radiates. */
-    const waiting = step < N && !stopped && !isGone && !(ended(b) && agreed(b));  // a bill that is waiting on its next station
+    const waiting = step < N && !stopped && !isGone && !adopted(b) && !(ended(b) && agreed(b));  // a bill that is waiting on its next station
     /* The line runs to the waiting station, or to the ring where a vetoed or rejected bill was stopped,
        or to the last station reached. */
     const reach = isGone ? step - 1 : preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
@@ -317,7 +320,7 @@
        superseded line, and not over the President station of a joined partner line, where the joining line rises.
        An expired line always has one, over its dashed stop, to say why it ends there. */
     const withPop = !isGone && (!joined || step < N - 1);
-    const stageName = (b.vetoed ? (b.pocketVetoed ? "Pocket vetoed" : "Vetoed") + " by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared)) + (isExpired ? ", expired" : isGone ? ", superseded" : "");
+    const stageName = (b.vetoed ? (b.pocketVetoed ? "Pocket vetoed" : "Vetoed") + " by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared && !concurrent(b))) + (isExpired ? ", expired" : isGone ? ", superseded" : "");
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     /* Timing of the scroll-in: the line takes longer the further it goes (same speed for every bill), and a station lights up when the line reaches it */
     const key = (isTwin ? "t:" : "") + b.id;
@@ -571,7 +574,6 @@
   /* The counts above the list are running totals: a bill is in every one it got to ("passed both chambers" includes
      the laws), and in one for how it ended, if it has. Tapping a count shows just those bills. */
   const RUNGS = ["first", "second", "cleared"];
-  const concurrent = (b) => /^[HS]\.Con\.Res\./.test(b.number);  // passed by both chambers, it never goes to the President
   const reach = (b) => b.stage === "law" || b.vetoed || (b.cleared && !concurrent(b)) ? 3 : b.stage === "second" || b.cleared ? 2 : b.stage === "first" ? 1 : 0;
   const endOf = (b) => b.stage === "law" ? "law" : b.vetoed ? "vetoed" : b.rejected ? "rejected" : expired(b) ? "expired" : "";
   const countsOf = (b) => RUNGS.slice(0, reach(b)).concat(b.overridden ? "vetoed" : [], endOf(b) || []);

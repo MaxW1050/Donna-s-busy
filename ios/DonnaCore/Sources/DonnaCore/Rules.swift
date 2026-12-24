@@ -267,7 +267,7 @@ public struct Rules: Sendable {
 
     /// Still in play: not signed, not voted down, not vetoed, and not grey.
     private func isActive(_ bill: Bill) -> Bool {
-        bill.stage != "law" && bill.rejected != true && bill.vetoed != true && !isSuperseded(bill) && !isExpired(bill)
+        bill.stage != "law" && bill.rejected != true && bill.vetoed != true && !isAdopted(bill) && !isSuperseded(bill) && !isExpired(bill)
     }
 
     /// Whether a partner's line is joined to its bill's President station by a rising line: only while both bills are
@@ -414,8 +414,17 @@ public struct Rules: Sendable {
         Double(stepOf(bill)) / Double(Stage.allCases.count) * 100
     }
 
+    /// A concurrent resolution never goes to the President: once both chambers have passed it, it is finished.
+    private func isConcurrent(_ bill: Bill) -> Bool {
+        bill.number.hasPrefix("H.Con.Res.") || bill.number.hasPrefix("S.Con.Res.")
+    }
+
+    private func isAdopted(_ bill: Bill) -> Bool {
+        isConcurrent(bill) && bill.cleared == true
+    }
+
     private func preparing(_ bill: Bill) -> Bool {
-        bill.cleared == true && bill.presented != true
+        bill.cleared == true && bill.presented != true && !isConcurrent(bill)
     }
 
     private func stageLabel(_ key: String, origin: String, cleared: Bool) -> String {
@@ -575,8 +584,8 @@ public struct Rules: Sendable {
         let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : bill.vetoed == true ? .veto : .none
         let stageName = (bill.vetoed == true ? (bill.pocketVetoed == true ? "Pocket vetoed" : "Vetoed") + " by the President"
             : bill.rejected == true ? "Rejected"
-            : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true)) + (expired ? ", expired" : gone ? ", superseded" : "")
-        let waiting = step < count && !stopped && !gone && !(hasEnded(bill) && isAgreedResolution(bill))
+            : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true && !isConcurrent(bill))) + (expired ? ", expired" : gone ? ", superseded" : "")
+        let waiting = step < count && !stopped && !gone && !isAdopted(bill) && !(hasEnded(bill) && isAgreedResolution(bill))
         let reach = gone ? step - 1 : preparing(bill) && waiting ? step - 1 : waiting || stopped ? step : step - 1
         let duration = (max(0.2, 0.125 * Double(reach)) * 100).rounded() / 100
 
@@ -697,10 +706,8 @@ public struct Rules: Sendable {
         let whole = wholeCounts()
         var counts = whole?.counts ?? [:]
         for bill in whole == nil ? snapshot.tracker.bills : [] {
-            // A concurrent resolution both chambers passed is done: it never goes to the President.
-            let concurrent = bill.number.hasPrefix("H.Con.Res.") || bill.number.hasPrefix("S.Con.Res.")
             let cleared = bill.cleared == true
-            let reach = bill.stage == "law" || bill.vetoed == true || (cleared && !concurrent) ? 3 : bill.stage == "second" || cleared ? 2 : bill.stage == "first" ? 1 : 0
+            let reach = bill.stage == "law" || bill.vetoed == true || (cleared && !isConcurrent(bill)) ? 3 : bill.stage == "second" || cleared ? 2 : bill.stage == "first" ? 1 : 0
             for key in ["first", "second", "cleared"].prefix(reach) { counts[key, default: 0] += 1 }
             if bill.overridden == true { counts["vetoed", default: 0] += 1 }
             if let end = bill.stage == "law" ? "law" : bill.vetoed == true ? "vetoed" : bill.rejected == true ? "rejected" : isExpired(bill) ? "expired" : nil {
