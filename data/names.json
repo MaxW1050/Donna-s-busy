@@ -805,6 +805,115 @@
    "suggested": [],
    "title": "To amend the Public Health Service Act to establish within the National Institutes of Health the Office of Infection-Associated Chronic Conditions and Illnesses, and for other purposes."
   },
+  "hr11587": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To amend the National Oceans and Coastal Security Act to make improvements to that Act, and for other purposes."
+  },
+  "hr11588": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To amend the Internal Revenue Code of 1986 to exclude greenhouse gas emissions from the combustion or gasification of biomass from the calculation of greenhouse gas emissions for purposes of the clean electricity production credit and the clean electricity investment credit, and for other purposes."
+  },
+  "hr11589": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To ensure that Federal work-study funding is available for students enrolled in residency programs for teachers, principals, or school leaders, and for other purposes."
+  },
+  "hr11590": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To amend the Internal Revenue Code of 1986 to provide an additional allocation under the low-income housing tax credit for certain populations who face unique barriers to affordable housing."
+  },
+  "hr11591": {
+   "names": [
+    "sickle cell bill"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "sickle cell bill"
+   ],
+   "title": "To amend the Public Health Service Act to authorize a scholarship and loan repayment program to incentivize physicians to enter into the field of sickle cell disease research, treatment, and patient care, and for other purposes."
+  },
+  "hr11592": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To make permanent the program titled \"Assessing the Security and Quality of the U.S. Military Health System Pharmaceutical Supply Chain\", to direct the Secretary of Defense to prioritize purchasing medicines with a National Drug Code categorized as low-risk on the Department Essential Medicine list, and for other purposes."
+  },
+  "hr11593": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To amend the Child Nutrition Act of 1966 to increase the age of eligibility for children to receive benefits under the special supplemental nutrition program for women, infants, and children, and for other purposes."
+  },
+  "hr11594": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To direct the Secretary of Defense to publish a Department-wide best practices guide for individuals seeking to establish and operate a Family Child Care home on a military installation, and for other purposes."
+  },
+  "hr11595": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To amend the National Defense Authorization Act for Fiscal Year 2023 to extend the assessments and reports of the Comptroller General of the United States relating to compliance with procurement requirements relating to rare earth elements and strategic and critical materials, and for other purposes."
+  },
+  "hr11596": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To amend title 18, United States Code, to combat child trafficking."
+  },
+  "hr11597": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "To require the Consumer Product Safety Commission to carry out a public awareness campaign regarding the safe use of space heaters, and for other purposes."
+  },
+  "hr11598": {
+   "names": [
+    "grid resiliency act"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "grid resiliency act"
+   ],
+   "title": "Grid Resiliency Tax Credit Act"
+  },
+  "hr11599": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Empowering States to Serve Veterans Act"
+  },
+  "hr11600": {
+   "names": [
+    "nuclear weapons technician act",
+    "cold war veterans act"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "nuclear weapons technician act",
+    "cold war veterans act"
+   ],
+   "title": "Cold War Nuclear Weapons Technician Veteran Act of 2026"
+  },
+  "hr11601": {
+   "names": [
+    "blue carbon act"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "blue carbon act",
+    "blue carbon bill"
+   ],
+   "title": "To require the Administrator of the National Oceanic and Atmospheric Administration to establish a Blue Carbon Program to conserve and restore blue carbon ecosystems, and for other purposes."
+  },
   "hr1163": {
    "names": [
     "prove it act"
@@ -4391,12 +4500,14 @@
   "hr5344": {
    "names": [
     "kleptocracy act",
-    "kleptocracy asset act"
+    "kleptocracy asset act",
+    "kleptocracy asset recovery act"
    ],
    "stage": "committee",
    "suggested": [
     "kleptocracy act",
-    "kleptocracy asset act"
+    "kleptocracy asset act",
+    "kleptocracy asset recovery act"
    ],
    "title": "Kleptocracy Asset Recovery Rewards Program Act"
   },
@@ -5880,6 +5991,12 @@
     "ai overwatch act"
    ],
    "title": "AI OVERWATCH Act"
+  },
+  "hr689": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "FREE Act"
   },
   "hr6893": {
    "names": [
@@ -10105,6 +10222,14 @@
    ],
    "title": "Protecting Global Fisheries Act of 2026"
   },
+  "s1376": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "benton mackaye trail act"
+   ],
+   "title": "Benton MacKaye National Scenic Trail Feasibility Study Act of 2025"
+  },
   "s1377": {
    "names": [
     "wild horse act"
@@ -10180,6 +10305,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "University of Utah Research Park Act"
+  },
+  "s1462": {
+   "names": [
+    "fix our forests act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "fix our forests act"
+   ],
+   "title": "Fix Our Forests Act"
   },
   "s1470": {
    "names": [
@@ -10749,6 +10884,15 @@
    ],
    "title": "Servicemembers\u2019 Credit Monitoring Enhancement Act"
   },
+  "s2082": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "nuclear fuel act",
+    "refuel act"
+   ],
+   "title": "Nuclear REFUEL Act of 2025"
+  },
   "s2098": {
    "names": [],
    "stage": "committee",
@@ -10893,6 +11037,19 @@
    "suggested": [],
    "title": "Expanding the Surety Bond Program Act of 2025"
   },
+  "s2235": {
+   "names": [
+    "diesel bill",
+    "diesel emissions bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "diesel emissions reduction act",
+    "diesel bill",
+    "diesel emissions bill"
+   ],
+   "title": "Diesel Emissions Reduction Act of 2025"
+  },
   "s2236": {
    "names": [],
    "stage": "committee",
@@ -10988,6 +11145,22 @@
     "shark bill"
    ],
    "title": "SHARKED Act of 2025"
+  },
+  "s2318": {
+   "names": [
+    "manufacturing act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "manufacturing act"
+   ],
+   "title": "Streamlining American Manufacturing Strategy Act"
+  },
+  "s2319": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to designate the Federal building located at 300 West Congress Street in Tucson, Arizona, as the \"Raul M. Grijalva Federal Building\"."
   },
   "s2328": {
    "names": [
@@ -11349,6 +11522,18 @@
    "suggested": [],
    "title": "MARA Act of 2026"
   },
+  "s259": {
+   "names": [
+    "foreign act",
+    "foreign adversary act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "foreign act",
+    "foreign adversary act"
+   ],
+   "title": "Foreign Adversary Communications Transparency Act"
+  },
   "s260": {
    "names": [
     "breast milk bill",
@@ -11589,6 +11774,12 @@
    ],
    "title": "Congressional Award Program Reauthorization Act"
   },
+  "s287": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Marcella LeBeau Recognition Act"
+  },
   "s2878": {
    "names": [
     "great lakes fishery act"
@@ -11709,6 +11900,14 @@
    ],
    "title": "Finish the Arkansas Valley Conduit Act"
   },
+  "s2960": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "taiwan act"
+   ],
+   "title": "Deter PRC Aggression Against Taiwan Act"
+  },
   "s2968": {
    "names": [
     "outdoor disabilities act"
@@ -11736,6 +11935,12 @@
     "pipeline bill"
    ],
    "title": "PIPELINE Safety Act of 2025"
+  },
+  "s2978": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Designating the Russian Federation as a State Sponsor of Terrorism Act"
   },
   "s2981": {
    "names": [
@@ -13974,6 +14179,12 @@
    ],
    "title": "A bill to amend title 38, United States Code, to establish an external provider scheduling program to assist the Department of Veterans Affairs in scheduling appointments for care and services under the Veterans Community Care Program, and for other purposes."
   },
+  "s673": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Miccosukee Reserved Area Amendments Act"
+  },
   "s675": {
    "names": [],
    "stage": "second",
@@ -14360,6 +14571,12 @@
    "suggested": [],
    "title": "Rural Broadband Protection Act of 2025"
   },
+  "s99": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Strengthening Support for American Manufacturing Act"
+  },
   "sconres12": {
    "names": [],
    "stage": "second",
@@ -14504,6 +14721,12 @@
    "suggested": [],
    "title": "A resolution recognizing the 250th anniversary of the United States Marine Corps."
   },
+  "sres226": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A resolution condemning the Government of the People's Republic of China for engaging in transnational repression."
+  },
   "sres288": {
    "names": [],
    "stage": "first",
@@ -14528,6 +14751,12 @@
    "suggested": [],
    "title": "A resolution congratulating the people of North Macedonia on the 34th anniversary of their independence and celebrating the 30th anniversary of diplomatic relations between North Macedonia and the United States."
   },
+  "sres409": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A resolution recognizing the 74th anniversary of the signing of the Mutual Defense Treaty between the United States and the Philippines and the strong bilateral security alliance between our two nations in the wake of escalating aggression and political lawfare by the People's Republic of China in the South China Sea."
+  },
   "sres425": {
    "names": [],
    "stage": "first",
@@ -14539,6 +14768,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution condemning the dictator of the People's Republic of China, Xi Jinping, for deceit, undermining prospects for peace and security, and orchestrating crimes against humanity."
+  },
+  "sres454": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of the week of October 24, 2025, to October 31, 2025, as \"Bat Week\"."
   },
   "sres459": {
    "names": [],
@@ -14552,11 +14787,65 @@
    "suggested": [],
    "title": "A resolution expressing condemnation of the Chinese Communist Party's persecution of religious minority groups, including Christians, Muslims, and Buddhists and the detention of Pastor \"Ezra\" Jin Mingri and leaders of the Zion Church, and reaffirming the United States' global commitment to promote religious freedom and tolerance."
   },
+  "sres464": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2025 as \"National Cholesterol Education Month\" and September 30, 2025, as \"LDL-C Awareness Day\"."
+  },
+  "sres467": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 30, 2025, as a national day of remembrance for the workers of the nuclear weapons program of the United States."
+  },
+  "sres468": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 26, 2025, as the \"Day of the Deployed\"."
+  },
+  "sres469": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of October 19 through 25, 2025, as \"National Chemistry Week\"."
+  },
+  "sres471": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution calling on Congress, schools, and State and local educational agencies to recognize the significant educational implications of dyslexia that must be addressed, and designating October 2025 as \"National Dyslexia Awareness Month\"."
+  },
   "sres472": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution supporting the designation of October 30 as the \"International Day of Political Prisoners\"."
+  },
+  "sres474": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating October 2025 as \"National Country Music Month\"."
+  },
+  "sres475": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating November 1, 2025, as \"National Bison Day\"."
+  },
+  "sres478": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to authorize testimony, document production, and representation by the Senate Legal Counsel in the case of United States v. Kaminski."
+  },
+  "sres479": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the goals and ideals of Red Ribbon Week during the period of October 23 through October 31, 2025."
   },
   "sres482": {
    "names": [],
