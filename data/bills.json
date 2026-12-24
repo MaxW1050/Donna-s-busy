@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T16:32:53Z",
+ "generatedAt": "2026-12-24T16:39:58Z",
  "source": "Congress.gov API",
  "counts": [
   {
@@ -7430,6 +7430,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -7530,6 +7531,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -7606,6 +7608,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "hr131",
     "number": "H.R. 131",
@@ -7706,6 +7709,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "hr8473",
     "number": "H.R. 8473",
@@ -7800,6 +7804,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -7876,6 +7881,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "hr2389",
     "number": "H.R. 2389",
@@ -7971,6 +7977,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -8047,6 +8054,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "hr7942",
     "number": "H.R. 7942",
@@ -8141,6 +8149,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-02",
    "twin": {
     "id": "hr11130",
     "number": "H.R. 11130",
@@ -8645,6 +8654,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-01",
    "twin": {
     "id": "s5372",
     "number": "S. 5372",
@@ -8794,6 +8804,7 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
+   "signBy": "2027-01-01",
    "listed": [
     {
      "congress": 119,
