@@ -1077,6 +1077,12 @@
    "suggested": [],
    "title": "PLAN for Broadband Act"
   },
+  "hr2827": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To provide for the equitable settlement of certain Indian land disputes regarding land in Illinois, and for other purposes."
+  },
   "hr2846": {
    "names": [],
    "stage": "second",
@@ -2701,6 +2707,16 @@
    ],
    "title": "Veterinary Services to Improve Public Health in Rural Communities Act"
   },
+  "hr8476": {
+   "names": [
+    "antisemitism act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "antisemitism act"
+   ],
+   "title": "No Antisemitism in Education Act of 2026"
+  },
   "hr8481": {
    "names": [
     "no contact order act",
@@ -3440,6 +3456,26 @@
    "suggested": [],
    "title": "Setting Consumer Standards for Lithium-Ion Batteries Act"
   },
+  "hr9771": {
+   "names": [
+    "foreign influence act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "foreign influence act"
+   ],
+   "title": "Stopping Foreign Influence in Elections Act of 2026"
+  },
+  "hr9772": {
+   "names": [
+    "foreign funding transparency act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "foreign funding transparency act"
+   ],
+   "title": "Foreign Funding Transparency Act"
+  },
   "hr9779": {
    "names": [
     "boca chica beach act"
@@ -3865,6 +3901,14 @@
    "suggested": [],
    "title": "Quinault Indian Nation Land Transfer Act"
   },
+  "s1525": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "penny act"
+   ],
+   "title": "Common Cents Act"
+  },
   "s1552": {
    "names": [
     "living donor act",
@@ -4011,6 +4055,16 @@
    ],
    "title": "Dolores River National Conservation Area and Special Management Area Act"
   },
+  "s1838": {
+   "names": [
+    "include act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "include act"
+   ],
+   "title": "DeOndra Dixon INCLUDE Project Act of 2026"
+  },
   "s1874": {
    "names": [
     "nursing workforce act",
@@ -4128,6 +4182,12 @@
     "traps act"
    ],
    "title": "TRAPS Act"
+  },
+  "s2098": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Southcentral Foundation Land Transfer Act of 2025"
   },
   "s2184": {
    "names": [
@@ -4356,6 +4416,18 @@
    ],
    "title": "GOOD Act"
   },
+  "s2542": {
+   "names": [
+    "federal building threat act",
+    "federal building threat notification act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "federal building threat act",
+    "federal building threat notification act"
+   ],
+   "title": "Federal Building Threat Notification Act"
+  },
   "s2548": {
    "names": [
     "shawnee national forest act",
@@ -4430,6 +4502,14 @@
     "robocall act"
    ],
    "title": "Foreign Robocall Elimination Act"
+  },
+  "s2677": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "intellectual property bill"
+   ],
+   "title": "A bill to expand the sharing of information with respect to suspected violations of intellectual property rights in trade."
   },
   "s2682": {
    "names": [],
@@ -4607,6 +4687,16 @@
    "suggested": [],
    "title": "A bill to authorize the use of off-highway vehicles in certain areas of the Capitol Reef National Park, Utah."
   },
+  "s3010": {
+   "names": [
+    "dyslexia act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "dyslexia act"
+   ],
+   "title": "21st Century Dyslexia Act"
+  },
   "s307": {
    "names": [
     "prison safety act"
@@ -4616,6 +4706,12 @@
     "prison safety act"
    ],
    "title": "Prison Staff Safety Enhancement Act"
+  },
+  "s3097": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Health Information Privacy Reform Act"
   },
   "s3135": {
    "names": [
@@ -4691,6 +4787,16 @@
    ],
    "title": "Aviation Medication Transparency Act of 2026"
   },
+  "s3266": {
+   "names": [
+    "usmma athletics act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "usmma athletics act"
+   ],
+   "title": "USMMA Athletics Act of 2026"
+  },
   "s3270": {
    "names": [],
    "stage": "first",
@@ -4761,6 +4867,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 50 East 100 North in Moab, Utah, as the \"2nd Lieutenant Mitch Williams Post Office\"."
+  },
+  "s3333": {
+   "names": [
+    "emergency savings act",
+    "emergency savings enhancement act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "emergency savings act",
+    "emergency savings enhancement act"
+   ],
+   "title": "Emergency Savings Enhancement Act of 2025"
   },
   "s3371": {
    "names": [],
@@ -5095,6 +5213,15 @@
    "suggested": [],
    "title": "No Lifeline for Dead People Act"
   },
+  "s3977": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "bankruptcy bill",
+    "bankruptcy threshold bill"
+   ],
+   "title": "Bankruptcy Threshold Adjustment Act of 2026"
+  },
   "s4009": {
    "names": [
     "forced organ harvesting act"
@@ -5146,6 +5273,16 @@
     "support canine act"
    ],
    "title": "PEARL Act"
+  },
+  "s4097": {
+   "names": [
+    "education loan act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "education loan act"
+   ],
+   "title": "State-Based Education Loan Awareness Act"
   },
   "s4103": {
    "names": [],
@@ -5205,6 +5342,16 @@
    ],
    "title": "HBCU Research Capacity Act"
   },
+  "s4189": {
+   "names": [
+    "insulin act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "insulin act"
+   ],
+   "title": "INSULIN Act of 2026"
+  },
   "s4199": {
    "names": [],
    "stage": "committee",
@@ -5248,6 +5395,18 @@
     "fort ontario holocaust refugee bill"
    ],
    "title": "Fort Ontario Holocaust Refugee Shelter National Historical Park Establishment Act"
+  },
+  "s434": {
+   "names": [
+    "space commerce act",
+    "space commerce advisory act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "space commerce act",
+    "space commerce advisory act"
+   ],
+   "title": "Space Commerce Advisory Committee Act"
   },
   "s4394": {
    "names": [
@@ -5351,11 +5510,27 @@
    ],
    "title": "Rural Community Hospital Demonstration Program Reauthorization"
   },
+  "s4472": {
+   "names": [
+    "als bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "als bill"
+   ],
+   "title": "Accelerating Access to Critical Therapies for ALS Reauthorization Act of 2026"
+  },
   "s4489": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "Dry-Redwater Regional Water Authorization Act"
+  },
+  "s4505": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to require the United States Postal Service to designate ZIP Codes for certain communities."
   },
   "s4523": {
    "names": [],
@@ -5556,6 +5731,18 @@
    "suggested": [],
    "title": "ITS Codification Act"
   },
+  "s4965": {
+   "names": [
+    "railroad retirement act",
+    "railroad retirement board act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "railroad retirement act",
+    "railroad retirement board act"
+   ],
+   "title": "Railroad Retirement Board Stability Act"
+  },
   "s4974": {
    "names": [],
    "stage": "first",
@@ -5575,6 +5762,22 @@
    "stage": "first",
    "suggested": [],
    "title": "Wildfire Emissions Prevention Act of 2026"
+  },
+  "s5046": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to prohibit the transfer of certain offices and functions of the Department of Education to other Federal agencies, and for other purposes."
+  },
+  "s5123": {
+   "names": [
+    "lunar landing day act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "lunar landing day act"
+   ],
+   "title": "Lunar Landing Day Act"
   },
   "s5163": {
    "names": [
@@ -5988,6 +6191,15 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 840 Front Street in Casselton, North Dakota, as the \"Commander Delbert Austin Olson Post Office\"."
   },
+  "s850": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "northern border security act",
+    "northern border security enhancement act"
+   ],
+   "title": "Northern Border Security Enhancement and Review Act"
+  },
   "s855": {
    "names": [],
    "stage": "first",
@@ -6064,6 +6276,18 @@
    ],
    "title": "NASA Authorization Act of 2026"
   },
+  "sconres38": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036."
+  },
+  "sconres39": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036."
+  },
   "sjres222": {
    "names": [],
    "stage": "first",
@@ -6124,17 +6348,107 @@
    "suggested": [],
    "title": "A resolution recognizing the strategic importance of the Arctic region and supporting continued congressional engagement with Arctic allies and partners."
   },
+  "sres815": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending the Chicago Cubs baseball teams as it celebrates its 150th anniversary on August 29, 2026."
+  },
   "sres816": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring 35 years of independence for the countries of Central Asia and recognizing the importance of the United States growing relationship with Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, and Uzbekistan."
   },
+  "sres817": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar."
+  },
+  "sres820": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating August 7, 2026, as \"National Lighthouse Day\"."
+  },
+  "sres830": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 80th anniversary of the Fulbright Program."
+  },
+  "sres831": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 100th anniversary of Northwest Mississippi Community College and celebrating a century of educational excellence, workforce development, student success, and service to the people of Mississippi and the United States."
+  },
+  "sres833": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 1960 University of Missouri Tigers Football Team for its undefeated regular season, Orange Bowl victory, and claim to the 1960 National Championship."
+  },
   "sres834": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring and commending the 100th anniversary of the Golf Course Superintendents Association of America."
+  },
+  "sres836": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating August 16, 2026, as \"National Airborne Day\"."
+  },
+  "sres837": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of August 22 through August 30, 2026, as \"National Park Week\"."
+  },
+  "sres838": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the first anniversary of the mass shooting at Fort Stewart, Georgia, on August 6, 2025."
+  },
+  "sres839": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to authorize representation by the Senate Legal Counsel in Federal Trade Commission v. Key Investment Group, LLC, et al."
+  },
+  "sres840": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to authorize testimony and representation by the Senate Legal Counsel."
+  },
+  "sres843": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of the first week of August 2026, as \"National Community Health Center Week\", encouraging all people of the United States to participate by visiting their local community health center, and celebrating the important partnership between community health centers and the communities they serve."
+  },
+  "sres844": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the lives and service of Emily Barker, Nicholas Hutcherson, Sydney Watson, Nathan Matthews, Nicholas Dale, and all those who serve on the front lines of wildland firefighting efforts in the United States."
+  },
+  "sres845": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating September 2026 as \"National Child Awareness Month\" to promote awareness of charities that benefit children as well as youth-serving organizations throughout the United States and recognizing the efforts made by those charities and organizations on behalf of children and youth as critical contributions to the future of the United States."
+  },
+  "sres846": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating August 21, 2026, as \"Fentanyl Prevention and Awareness Day\"."
   },
   "sres847": {
    "names": [],
