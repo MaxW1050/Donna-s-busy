@@ -24,6 +24,16 @@
    "suggested": [],
    "title": "Providing for corrections in the enrollment of H.R. 1520."
   },
+  "hconres86": {
+   "names": [
+    "iran war bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "iran war bill"
+   ],
+   "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran."
+  },
   "hjres210": {
    "names": [],
    "stage": "second",
@@ -873,6 +883,12 @@
    ],
    "title": "Diesel Emissions Reduction Act of 2025"
   },
+  "hr2152": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "AI PLAN Act"
+  },
   "hr2159": {
    "names": [],
    "stage": "second",
@@ -1489,6 +1505,12 @@
    ],
    "title": "National Wildlife Refuge System Invasive Species Strike Team Act of 2025"
   },
+  "hr4238": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "DLARA"
+  },
   "hr4283": {
    "names": [],
    "stage": "second",
@@ -1683,6 +1705,12 @@
    ],
    "title": "Protect Economic and Academic Freedom Act of 2026"
   },
+  "hr4801": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Unleashing AI Innovation in Financial Services Act"
+  },
   "hr4930": {
    "names": [
     "intellectual property bill"
@@ -1703,7 +1731,6 @@
   },
   "hr4950": {
    "names": [
-    "broadband map act",
     "bridge act"
    ],
    "stage": "committee",
@@ -1853,6 +1880,16 @@
    ],
    "title": "TAS Act"
   },
+  "hr5351": {
+   "names": [
+    "ai education act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ai education act"
+   ],
+   "title": "NSF AI Education Act of 2025"
+  },
   "hr5362": {
    "names": [],
    "stage": "second",
@@ -1868,6 +1905,12 @@
     "disaster tax relief act"
    ],
    "title": "Doug LaMalfa Federal Disaster Tax Relief Certainty Act"
+  },
+  "hr5396": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Price Stability Act of 2026"
   },
   "hr5402": {
    "names": [
@@ -2281,6 +2324,19 @@
    "suggested": [],
    "title": "TASA Act of 2025"
   },
+  "hr6461": {
+   "names": [
+    "ai models act",
+    "read ai act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ai models act",
+    "read act",
+    "read ai act"
+   ],
+   "title": "READ AI Models Act"
+  },
   "hr6470": {
    "names": [
     "baseline updates act"
@@ -2494,13 +2550,15 @@
   "hr7128": {
    "names": [
     "tria bill",
-    "tria program bill"
+    "tria program bill",
+    "tria program reauthorization bill"
    ],
    "stage": "first",
    "suggested": [
     "terrorism insurance act",
     "tria bill",
-    "tria program bill"
+    "tria program bill",
+    "tria program reauthorization bill"
    ],
    "title": "TRIA Program Reauthorization Act of 2026"
   },
@@ -2587,9 +2645,7 @@
    "title": "Ensuring Federal Purchasing Efficiency Act"
   },
   "hr7294": {
-   "names": [
-    "ai security act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "ai security act"
@@ -2611,6 +2667,18 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1225 Kempsville Road in Virginia Beach, Virginia, as the \"Colonel Edward Shames Post Office Building\"."
+  },
+  "hr7396": {
+   "names": [
+    "native american act",
+    "native american entrepreneurial act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "native american act",
+    "native american entrepreneurial act"
+   ],
+   "title": "Native American Entrepreneurial Opportunity Act"
   },
   "hr7401": {
    "names": [
@@ -2635,6 +2703,16 @@
     "indian health act"
    ],
    "title": "Stronger Engagement for Indian Health Needs Act of 2025"
+  },
+  "hr7427": {
+   "names": [
+    "safe visits act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "safe visits act"
+   ],
+   "title": "SAFE VISITS Act"
   },
   "hr7432": {
    "names": [
@@ -2875,24 +2953,28 @@
   "hr7894": {
    "names": [
     "truman scholarship act",
-    "truman scholarship clean act"
+    "truman scholarship clean act",
+    "truman scholarship clean house act"
    ],
    "stage": "committee",
    "suggested": [
     "truman scholarship act",
-    "truman scholarship clean act"
+    "truman scholarship clean act",
+    "truman scholarship clean house act"
    ],
    "title": "Truman Scholarship Clean House Act"
   },
   "hr7895": {
    "names": [
     "pbm bill",
-    "pbm kickback bill"
+    "pbm kickback bill",
+    "pbm kickback prohibition bill"
    ],
    "stage": "committee",
    "suggested": [
     "pbm bill",
-    "pbm kickback bill"
+    "pbm kickback bill",
+    "pbm kickback prohibition bill"
    ],
    "title": "PBM Kickback Prohibition Act"
   },
@@ -3036,6 +3118,16 @@
    "suggested": [],
    "title": "SAT Streamlining Act"
   },
+  "hr826": {
+   "names": [
+    "covid fraud bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "covid fraud bill"
+   ],
+   "title": "COVID Fraud Transparency Act of 2026"
+  },
   "hr8276": {
    "names": [
     "quindaro townsite act"
@@ -3051,6 +3143,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Fostering the Use of Technology to Uphold Regulatory Effectiveness in Supervision Act"
+  },
+  "hr8286": {
+   "names": [
+    "retirement savings act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "retirement savings act"
+   ],
+   "title": "Protecting Americans\u2019 Retirement Savings From Politics Act"
   },
   "hr831": {
    "names": [],
@@ -3366,6 +3468,16 @@
    "suggested": [],
    "title": "DC ROADS Act"
   },
+  "hr8822": {
+   "names": [
+    "workers compensation act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "workers compensation act"
+   ],
+   "title": "Federal Workers\u2019 Compensation Integrity and Care Act"
+  },
   "hr8823": {
    "names": [
     "feca accountability act"
@@ -3389,14 +3501,56 @@
   "hr8874": {
    "names": [
     "homeland security act",
-    "homeland security capabilities act"
+    "homeland security capabilities act",
+    "homeland security capabilities preservation act"
    ],
    "stage": "first",
    "suggested": [
     "homeland security act",
-    "homeland security capabilities act"
+    "homeland security capabilities act",
+    "homeland security capabilities preservation act"
    ],
    "title": "Homeland Security Capabilities Preservation Reporting Act of 2026"
+  },
+  "hr8879": {
+   "names": [
+    "small business certification act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "small business certification act"
+   ],
+   "title": "Oversight and Transparency for Small Business Certifications Act of 2026"
+  },
+  "hr8880": {
+   "names": [
+    "cybersecurity act",
+    "small business cybersecurity bill",
+    "small business cybersecurity assistance bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "cybersecurity act",
+    "small business cybersecurity bill",
+    "small business cybersecurity assistance bill"
+   ],
+   "title": "Small Business Cybersecurity Assistance Evaluation Act of 2026"
+  },
+  "hr8881": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "SBA Artificial Intelligence Utilization Act of 2026"
+  },
+  "hr8882": {
+   "names": [
+    "antitrust bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "antitrust bill"
+   ],
+   "title": "Main Street Competes Act"
   },
   "hr8884": {
    "names": [
@@ -3407,6 +3561,12 @@
     "disability insurance act"
    ],
    "title": "Removing Barriers to Work for Disabled Americans Act"
+  },
+  "hr8893": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Protecting Consumers from Deceptive AI Act"
   },
   "hr8897": {
    "names": [],
@@ -3457,6 +3617,12 @@
     "sinkhole mapping act"
    ],
    "title": "Sinkhole Mapping Act of 2025"
+  },
+  "hr9022": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Energy and Water Development and Related Agencies Appropriations Act, 2027"
   },
   "hr9026": {
    "names": [],
@@ -3509,12 +3675,14 @@
   "hr915": {
    "names": [
     "small business act",
-    "small business technological act"
+    "small business technological act",
+    "small business technological advancement act"
    ],
    "stage": "first",
    "suggested": [
     "small business act",
-    "small business technological act"
+    "small business technological act",
+    "small business technological advancement act"
    ],
    "title": "Small Business Technological Advancement Act"
   },
@@ -3652,6 +3820,24 @@
    ],
    "title": "Load Forecasting Enhancement Act"
   },
+  "hr9333": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "ai security act"
+   ],
+   "title": "AI Flaw Reporting and Security Enhancement Act"
+  },
+  "hr9334": {
+   "names": [
+    "ai trust act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ai trust act"
+   ],
+   "title": "Workforce for AI Trust Act"
+  },
   "hr9335": {
    "names": [],
    "stage": "committee",
@@ -3680,6 +3866,12 @@
    ],
    "title": "Affordable Innovation for the Grid Act"
   },
+  "hr9341": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "AI-Ready Federal Data Guidelines Act"
+  },
   "hr9342": {
    "names": [
     "gpo modernization act"
@@ -3700,6 +3892,20 @@
    ],
    "title": "Advisory Committee on the Records of Congress Sunset Act"
   },
+  "hr9363": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "ai security act"
+   ],
+   "title": "AI Security and Innovation Act"
+  },
+  "hr9367": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Stop Lawmakers From Predicting Act"
+  },
   "hr9368": {
    "names": [
     "voter id act"
@@ -3709,6 +3915,16 @@
     "voter id act"
    ],
    "title": "Voter ID Act"
+  },
+  "hr9372": {
+   "names": [
+    "data center bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "data center bill"
+   ],
+   "title": "Data Infrastructure Energy Measurement and Standards Act"
   },
   "hr9381": {
    "names": [],
@@ -3731,12 +3947,14 @@
   "hr9388": {
    "names": [
     "one stop act",
-    "one stop pilot act"
+    "one stop pilot act",
+    "one stop pilot program act"
    ],
    "stage": "first",
    "suggested": [
     "one stop act",
-    "one stop pilot act"
+    "one stop pilot act",
+    "one stop pilot program act"
    ],
    "title": "One-Stop Pilot Program Extension Act"
   },
@@ -3809,6 +4027,17 @@
     "military survivors act"
    ],
    "title": "GRACE for Military Survivors Act"
+  },
+  "hr9495": {
+   "names": [
+    "defense appropriations act"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "defense appropriations act",
+    "defense bill"
+   ],
+   "title": "Department of Defense Appropriations Act, 2027"
   },
   "hr9496": {
    "names": [
@@ -4289,11 +4518,23 @@
    ],
    "title": "Providing for consideration of the bill (H.R. 2102) to amend title 10, United States Code, to provide for concurrent receipt of veterans' disability compensation and retired pay for disability retirees with combat-related disabilities, and for other purposes."
   },
+  "hres1381": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing a Member to certain standing committees of the House of Representatives."
+  },
   "hres1394": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "Condemning prosecution policies that give preferential treatment to foreign nationals over United States citizens."
+  },
+  "hres1399": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Directing the Committee on Ethics to preserve and publicly release records relating to monetary settlements involving acts of sexual harassment."
   },
   "hres1423": {
    "names": [],
@@ -4472,6 +4713,16 @@
    "suggested": [],
    "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 2317, with an amendment."
   },
+  "s1003": {
+   "names": [
+    "shark alert act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "shark alert act"
+   ],
+   "title": "Lulu\u2019s Law"
+  },
   "s1041": {
    "names": [
     "biosimilar bill"
@@ -4536,11 +4787,33 @@
    ],
    "title": "Ensuring Veterans\u2019 Final Resting Place Act of 2026"
   },
+  "s1133": {
+   "names": [
+    "sunshine in courtroom act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "sunshine in courtroom act"
+   ],
+   "title": "Sunshine in the Courtroom Act of 2025"
+  },
   "s1135": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "A bill to amend the National Trails System Act to direct the Secretary of Agriculture to conduct a study on the feasibility of designating the Bonneville Shoreline Trail."
+  },
+  "s1146": {
+   "names": [
+    "cameras in courtroom act",
+    "courtroom cameras act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "cameras in courtroom act",
+    "courtroom cameras act"
+   ],
+   "title": "Cameras in the Courtroom Act"
   },
   "s1157": {
    "names": [
@@ -4865,6 +5138,16 @@
     "supersonic aviation act"
    ],
    "title": "Supersonic Aviation Modernization Act"
+  },
+  "s1782": {
+   "names": [
+    "organ transplant bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "organ transplant bill"
+   ],
+   "title": "Charlotte Woodward Organ Transplant Discrimination Prevention Act"
   },
   "s1784": {
    "names": [
@@ -5367,6 +5650,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Strengthening the Rule of Law in the Brazilian Amazon Act"
+  },
+  "s2585": {
+   "names": [
+    "broadband map act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "broadband map act"
+   ],
+   "title": "MAP for Broadband Funding Act"
   },
   "s2586": {
    "names": [],
@@ -6630,6 +6923,12 @@
    "suggested": [],
    "title": "Reassessing the United States-Tanzania Bilateral Relationship Act"
   },
+  "s4591": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "NO FAKES Act of 2026"
+  },
   "s4595": {
    "names": [
     "mullica river bill",
@@ -6803,6 +7102,12 @@
     "hurricane hunter aircraft recapitalization act"
    ],
    "title": "Hurricane Hunter Aircraft Recapitalization Act"
+  },
+  "s4828": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Declaration of Independence Reaffirmation Act of 2026"
   },
   "s4830": {
    "names": [],
@@ -7524,6 +7829,12 @@
    "suggested": [],
    "title": "A resolution honoring the life and service of United States Marine Corps veteran Nicholas Douglas Quets, expressing condolences to his family, and condemning cartel violence."
   },
+  "sres741": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating May 2026 as \"National Wildfire Preparedness Month\"."
+  },
   "sres742": {
    "names": [],
    "stage": "first",
@@ -7547,6 +7858,36 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution commemorating June 19, 2026, as \"Juneteenth National Independence Day\" in recognition of June 19, 1865, the date on which news of the end of slavery reached the slaves in the Southwestern States."
+  },
+  "sres786": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating July 15, 2026, as \"Glioblastoma Awareness Day\"."
+  },
+  "sres792": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating June 30, 2026, as \"Asteroid Day\"."
+  },
+  "sres793": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Johnson County Community College Cavaliers on winning the 2026 National Junior College Athletic Association Division I Baseball National Championship."
+  },
+  "sres794": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of July 10, 2026, as Journeyman Lineworkers Recognition Day."
+  },
+  "sres795": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the 150th anniversary of the Battle of the Little Bighorn."
   },
   "sres798": {
    "names": [],
