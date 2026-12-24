@@ -30,6 +30,18 @@
    "suggested": [],
    "title": "Providing for corrections in the enrollment of H.R. 1520."
   },
+  "hconres73": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Authorizing the use of the Capitol Grounds for the National Peace Officers\u2019 Memorial Service and the National Honor Guard and Pipe Band Exhibition."
+  },
+  "hconres75": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove the United States Armed Forces from hostilities against the Islamic Republic of Iran."
+  },
   "hconres84": {
    "names": [],
    "stage": "introduced",
@@ -45,6 +57,12 @@
     "iran war bill"
    ],
    "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran."
+  },
+  "hconres96": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing support for law enforcement officers."
   },
   "hjres210": {
    "names": [],
@@ -549,6 +567,16 @@
    ],
    "title": "Stopping Political Discrimination in Disaster Assistance Act"
   },
+  "hr1346": {
+   "names": [
+    "ethanol waiver bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ethanol waiver bill"
+   ],
+   "title": "To amend the Clean Air Act with respect to the ethanol waiver for Reid Vapor Pressure under that Act, and for other purposes."
+  },
   "hr1352": {
    "names": [],
    "stage": "first",
@@ -900,6 +928,12 @@
    "stage": "first",
    "suggested": [],
    "title": "ACRES Act"
+  },
+  "hr2066": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Investing in All of America Act of 2025"
   },
   "hr2069": {
    "names": [
@@ -1265,6 +1299,18 @@
    "suggested": [],
    "title": "PLAN for Broadband Act"
   },
+  "hr2815": {
+   "names": [
+    "cape fox land bill",
+    "cape fox land entitlement bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "cape fox land bill",
+    "cape fox land entitlement bill"
+   ],
+   "title": "Cape Fox Land Entitlement Finalization Act of 2025"
+  },
   "hr2821": {
    "names": [
     "fda modernization act"
@@ -1351,6 +1397,16 @@
    ],
    "title": "Common Cents Act"
   },
+  "hr3087": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "civil rights act",
+    "civil rights cold act",
+    "cold case act"
+   ],
+   "title": "Civil Rights Cold Case Records Collection Reauthorization Act"
+  },
   "hr309": {
    "names": [],
    "stage": "first",
@@ -1374,6 +1430,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "RPM Access Act"
+  },
+  "hr3159": {
+   "names": [
+    "scra bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "scra bill"
+   ],
+   "title": "Improving SCRA Benefit Utilization Act"
   },
   "hr3164": {
    "names": [
@@ -1511,6 +1577,16 @@
    ],
    "title": "US-Japan-ROK Trilateral Cooperation Act"
   },
+  "hr3482": {
+   "names": [
+    "veterans scheduling bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "veterans scheduling bill"
+   ],
+   "title": "Veterans Community Care Scheduling Improvement Act"
+  },
   "hr3490": {
    "names": [
     "esophageal cancer act"
@@ -1579,6 +1655,18 @@
    ],
    "title": "Hydropower Licensing Transparency Act"
   },
+  "hr3726": {
+   "names": [
+    "fisher house bill",
+    "fisher house availability bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "fisher house bill",
+    "fisher house availability bill"
+   ],
+   "title": "Fisher House Availability Act of 2026"
+  },
   "hr3747": {
    "names": [
     "alzheimer s training act"
@@ -1625,6 +1713,12 @@
    "suggested": [],
    "title": "Cross-Boundary Wildfire Solutions Act"
   },
+  "hr3924": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Wildfire Risk Evaluation Act"
+  },
   "hr3925": {
    "names": [],
    "stage": "first",
@@ -1659,12 +1753,14 @@
   },
   "hr398": {
    "names": [
-    "geothermal cost bill"
+    "geothermal cost bill",
+    "geothermal cost recovery bill"
    ],
    "stage": "committee",
    "suggested": [
     "geothermal bill",
-    "geothermal cost bill"
+    "geothermal cost bill",
+    "geothermal cost recovery bill"
    ],
    "title": "Geothermal Cost-Recovery Authority Act of 2025"
   },
@@ -2293,6 +2389,29 @@
    ],
    "title": "LIFT AI Act"
   },
+  "hr5617": {
+   "names": [
+    "geothermal gold bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "geothermal bill",
+    "geothermal gold bill"
+   ],
+   "title": "Geothermal Gold Book Development Act"
+  },
+  "hr5625": {
+   "names": [
+    "cashless bail act",
+    "cashless bail reporting act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "cashless bail act",
+    "cashless bail reporting act"
+   ],
+   "title": "Cashless Bail Reporting Act"
+  },
   "hr5631": {
    "names": [
     "geothermal bill"
@@ -2314,6 +2433,16 @@
     "veterans flight training responsibility act"
    ],
    "title": "Veterans Flight Training Responsibility Act of 2026"
+  },
+  "hr5638": {
+   "names": [
+    "geothermal royalty act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "geothermal royalty act"
+   ],
+   "title": "Geothermal Royalty Reform Act"
   },
   "hr5645": {
    "names": [
@@ -2437,6 +2566,12 @@
     "scam prevention act"
    ],
    "title": "Strategic Task Force on Scam Prevention Act"
+  },
+  "hr5999": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To amend title 38, United States Code, to direct the Secretary of Veterans Affairs to furnish an opioid antagonist to a veteran without requiring a prescription or copayment."
   },
   "hr6006": {
    "names": [],
@@ -2590,6 +2725,16 @@
    "suggested": [],
    "title": "To amend the Marine Mammal Protection Act of 1972 to allow importation of polar bear trophies taken in sport hunts in Canada before the date the polar bear was determined to be a threatened species under the Endangered Species Act of 1973."
   },
+  "hr6260": {
+   "names": [
+    "bail bond act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "bail bond act"
+   ],
+   "title": "Keeping Violent Offenders Off Our Streets Act of 2025"
+  },
   "hr6297": {
    "names": [
     "antisemitism bill"
@@ -2670,6 +2815,12 @@
    ],
    "title": "Home School Graduation Recognition Act"
   },
+  "hr6444": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Blast Overpressure Research and Mitigation Task Force Act"
+  },
   "hr6448": {
    "names": [],
    "stage": "committee",
@@ -2710,6 +2861,18 @@
     "continuing appropriations act"
    ],
    "title": "Continuing Appropriations and Extensions Act, 2027"
+  },
+  "hr6506": {
+   "names": [
+    "taxpayer bill",
+    "taxpayer due bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "taxpayer bill",
+    "taxpayer due bill"
+   ],
+   "title": "Taxpayer Due Process Enhancement Act"
   },
   "hr6529": {
    "names": [
@@ -2919,6 +3082,16 @@
    "suggested": [],
    "title": "Equitable Access to School Facilities Act"
   },
+  "hr7103": {
+   "names": [
+    "veterans tech act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans tech act"
+   ],
+   "title": "Improving Emerging Tech Opportunities for Veterans Act"
+  },
   "hr7128": {
    "names": [
     "tria bill",
@@ -2933,6 +3106,22 @@
     "tria program reauthorization bill"
    ],
    "title": "TRIA Program Reauthorization Act of 2026"
+  },
+  "hr7129": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Water Power Research and Development Reauthorization Act"
+  },
+  "hr7182": {
+   "names": [
+    "vote act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "vote act"
+   ],
+   "title": "VOTE Act"
   },
   "hr7187": {
    "names": [
@@ -3090,6 +3279,12 @@
    ],
    "title": "Stronger Engagement for Indian Health Needs Act of 2025"
   },
+  "hr7418": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "STEADFAST Act"
+  },
   "hr7427": {
    "names": [
     "safe visits act"
@@ -3183,6 +3378,14 @@
    "stage": "committee",
    "suggested": [],
    "title": "Aviation Innovation and Global Competitiveness Act"
+  },
+  "hr7567": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "farm bill"
+   ],
+   "title": "Farm, Food, and National Security Act of 2026"
   },
   "hr7574": {
    "names": [],
@@ -3347,12 +3550,14 @@
   "hr7891": {
    "names": [
     "student aid bill",
-    "student aid fraud bill"
+    "student aid fraud bill",
+    "student aid fraud oversight bill"
    ],
    "stage": "committee",
    "suggested": [
     "student aid bill",
-    "student aid fraud bill"
+    "student aid fraud bill",
+    "student aid fraud oversight bill"
    ],
    "title": "Student Aid Fraud Oversight and Accountability Act of 2026"
   },
@@ -3426,6 +3631,12 @@
    ],
    "title": "Nitrous Oxide Safety Act of 2026"
   },
+  "hr7950": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To amend title 38, United States Code, to establish the Office of Congressional and Legislative Affairs in the Department of Veterans Affairs, and for other purposes."
+  },
   "hr7954": {
    "names": [
     "buffalo management act"
@@ -3477,6 +3688,12 @@
     "infection prevention act"
    ],
    "title": "Veteran Infection Prevention Act"
+  },
+  "hr8096": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Duplication Scoring Act of 2026"
   },
   "hr8107": {
    "names": [],
@@ -3657,6 +3874,16 @@
    "stage": "first",
    "suggested": [],
    "title": "To change the address of the postal facility designated in honor of Specialist Jeffrey L. White, Jr."
+  },
+  "hr8365": {
+   "names": [
+    "monitor act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "monitor act"
+   ],
+   "title": "Monitor Accountability Act"
   },
   "hr837": {
    "names": [],
@@ -3864,6 +4091,12 @@
    ],
    "title": "Allied Defense Sales Act"
   },
+  "hr8669": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 5951 Riverdale Avenue in Bronx, New York, as the \"Eliot L. Engel Post Office\"."
+  },
   "hr8671": {
    "names": [
     "bank fraud act"
@@ -3916,6 +4149,16 @@
    ],
    "title": "Campaign Finance Transparency Act"
   },
+  "hr8721": {
+   "names": [
+    "foreign interference act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "foreign interference act"
+   ],
+   "title": "Preventing Foreign Interference in American Elections Act"
+  },
   "hr8730": {
    "names": [
     "connected vehicle security act"
@@ -3951,6 +4194,12 @@
     "ai literacy act"
    ],
    "title": "K\u201312 AI Literacy and Readiness Act of 2026"
+  },
+  "hr8748": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Surface Transportation Research and Development Act of 2026"
   },
   "hr8770": {
    "names": [
@@ -4027,6 +4276,18 @@
     "feca accountability act"
    ],
    "title": "Putting Patients First by Strengthening Provider Accountability in FECA Act"
+  },
+  "hr8844": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "U.S. Customs and Border Protection Officer Retirement Technical Corrections Act"
+  },
+  "hr8845": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Commerce, Justice, Science, and Related Agencies Appropriations Act, 2027"
   },
   "hr8870": {
    "names": [
@@ -5014,6 +5275,18 @@
    ],
    "title": "Reshoring American Manufacturing Act of 2026"
   },
+  "hr972": {
+   "names": [
+    "sloan canyon bill",
+    "sloan canyon conservation bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "sloan canyon bill",
+    "sloan canyon conservation bill"
+   ],
+   "title": "Sloan Canyon Conservation and Lateral Pipeline Act"
+  },
   "hr9720": {
    "names": [],
    "stage": "committee",
@@ -5155,6 +5428,18 @@
     "concurrent receipt act"
    ],
    "title": "Providing for consideration of the bill (H.R. 2102) to amend title 10, United States Code, to provide for concurrent receipt of veterans' disability compensation and retired pay for disability retirees with combat-related disabilities, and for other purposes."
+  },
+  "hres1299": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6644, with amendment."
+  },
+  "hres1300": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 1041) to amend title 38, United States Code, to prohibit the Secretary of Veterans Affairs from transmitting certain information to the Department of Justice for use by the national instant criminal background check system; providing for consideration of the bill (H.R. 6047) to amend title 38, United States Code, to direct the Secretary of Veterans Affairs to increase the dollar amounts for the payment of certain disability compensation and dependency and indemnity compensation under the laws administered by the Secretary; providing for consideration of the bill (H.R. 1329) to permit the Smithsonian American Women\u2019s History Museum to be located within the Reserve of the National Mall, and for other purposes; and waiving a requirement of clause 6(a) of rule XIII with respect to consideration of certain resolutions reported from the Committee on Rules."
   },
   "hres1333": {
    "names": [],
@@ -6304,8 +6589,8 @@
   },
   "s254": {
    "names": [
-    "alaska native act",
-    "marine mammal bill"
+    "marine mammal bill",
+    "alaska native act"
    ],
    "stage": "law",
    "suggested": [
@@ -7301,6 +7586,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "No Lifeline for Dead People Act"
+  },
+  "s3966": {
+   "names": [
+    "trey s act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "trey s act"
+   ],
+   "title": "TREY'S Law"
   },
   "s3977": {
    "names": [],
@@ -8708,6 +9003,24 @@
    "suggested": [],
    "title": "A resolution supporting the designation of May 29, 2026, as \"Mental Health Awareness in Agriculture Day\" to raise awareness around mental health in the agricultural industry and workforce and to continue to reduce stigma associated with mental illness."
   },
+  "sres738": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the significance of Jewish American Heritage Month and calling on elected officials and civil society leaders to counter antisemitism."
+  },
+  "sres739": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life and legacy of John Seymour, the late Senator for the State of California."
+  },
+  "sres740": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of May 2026 as \"Motorcycle Safety Awareness Month\"."
+  },
   "sres741": {
    "names": [],
    "stage": "first",
@@ -8719,6 +9032,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution commemorating the 70th anniversary of the United States Forest Service Institute of Pacific Islands Forestry."
+  },
+  "sres745": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to authorize production of records to the United States Attorney."
+  },
+  "sres746": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating May 2026 as \"National Brain Tumor Awareness Month\"."
   },
   "sres747": {
    "names": [],
