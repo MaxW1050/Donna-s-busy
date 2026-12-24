@@ -519,7 +519,7 @@
     const p = new URLSearchParams();
     if ($("q").value.trim()) p.set("q", $("q").value.trim());
     if ($("chamber").value !== "all") p.set("chamber", $("chamber").value);
-    if ($("sort").value !== "updated") p.set("sort", $("sort").value);
+    if ($("sort").value !== "buzz") p.set("sort", $("sort").value);
     if (show) p.set("show", show);
     const qs = p.toString();
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
