@@ -274,6 +274,40 @@ class SponsorTests(unittest.TestCase):
         self.assertTrue(b["summary"].endswith("with Sen. Chuck Grassley (R-IA)."))
 
 
+class EarlyDraftTests(unittest.TestCase):
+    DRAFT = ("The following analysis is based on draft bill text that was made available by the House of "
+             "Representatives and may differ from the bill text as introduced.")
+    WHO = "Sponsored by Rep. Brett Guthrie (R-KY)."
+
+    def described(self, answer, summary=None, tried="2026-12-23"):
+        bill = {"id": "hr3286", "congress": 119, "summary": summary or f"{self.DRAFT} {self.WHO}", "summaryTried": tried}
+        with mock.patch.object(ub, "summary_from_api", return_value=answer) as asked:
+            ub.describe([bill], "2026-12-24")
+        return bill, asked.call_count
+
+    def test_a_description_of_a_draft_is_replaced(self):
+        bill, _ = self.described("This bill funds health programs.")
+        self.assertEqual(bill["summary"], f"This bill funds health programs. {self.WHO}")
+
+    def test_it_is_not_replaced_by_nothing_or_by_another_draft_description(self):
+        for answer in ("", f"{self.DRAFT} More."):
+            bill, asked = self.described(answer)
+            self.assertEqual((bill["summary"], asked), (f"{self.DRAFT} {self.WHO}", 1))
+
+    def test_it_is_asked_for_at_most_once_a_day(self):
+        self.assertEqual(self.described("This bill.", tried="2026-12-24")[1], 0)
+
+    def test_rebuilding_a_moved_bill_does_not_forget_that_today_was_tried(self):
+        b = ub.build_bill({"congress": 119, "type": "hr", "number": 11270},
+                          {"summary": self.DRAFT, "summaryTried": "2026-12-24"})
+        self.assertEqual(b["summaryTried"], "2026-12-24")
+
+    def test_any_other_description_is_left_alone(self):
+        summary = f"This bill updates draft registration. {self.WHO}"
+        bill, asked = self.described("This bill does something else.", summary=summary)
+        self.assertEqual((bill["summary"], asked), (summary, 0))
+
+
 class HelperTests(unittest.TestCase):
     def test_vote_phrase(self):
         self.assertEqual(ub.vote_phrase("Passed by the Yeas and Nays: 376 - 43 (Roll no. 355)."), ", 376-43")
