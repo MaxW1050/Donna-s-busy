@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T21:02:31Z",
+ "generatedAt": "2026-12-24T21:13:04Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -16,7 +16,9 @@
    "introduced": 18224,
    "rejected": 0,
    "agreed": 695,
-   "rejectedAfterPassing": 0
+   "rejectedAfterPassing": 0,
+   "overridden": 1,
+   "concurrent": 16
   }
  ],
  "bills": [
@@ -4846,6 +4848,7 @@
    ],
    "presented": true,
    "status": "It became Public Law 119-164 over the veto.",
+   "overridden": true,
    "twin": {
     "id": "s5005",
     "number": "S. 5005",
