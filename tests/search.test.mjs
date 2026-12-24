@@ -33,11 +33,12 @@ const CARD = {
   twin: { id: "hr9996", number: "H.R. 9996", origin: "house", title: "Twin", stage: "committee", updated: "2026-11-02", tips: {}, congressUrl: "https://www.congress.gov/y", how: "text" },
 };
 const CARDS = { congress: 119, bills: [CARD] };
-async function open({ index = INDEX, url = "", bills = BILLS, cards = null, asked = [], hold = null } = {}) {
+async function open({ index = INDEX, url = "", bills = BILLS, buzz = null, cards = null, asked = [], hold = null } = {}) {
   const site = mkdtempSync(join(tmpdir(), "search-"));
   for (const part of ["index.html", "css", "js"]) cpSync(join(ROOT, part), join(site, part), { recursive: true });
   mkdirSync(join(site, "data"));
   writeFileSync(join(site, "data", "bills.js"), "window.TRACKER = " + JSON.stringify(bills) + ";\n");
+  if (buzz) writeFileSync(join(site, "data", "buzz.js"), "window.BUZZ = " + JSON.stringify(buzz) + ";\n");
   const context = await browser.newContext({ viewport: { width: 1000, height: 900 } });
   contexts.push(context);
   await context.route(/^https:/, async (route) => {
@@ -65,13 +66,39 @@ const search = async (page, q) => {
   await page.waitForFunction(() => /lighthouse|widget/i.test(document.querySelector("#list li.card h2")?.textContent || ""));
 };
 
-await test("the page opens on recently moved bills, with media buzz second", async () => {
-  const page = await open();
+const UPDATED = Object.fromEntries(BILLS.bills.map((b) => [b.id, b.updated]));
+const drawnIds = (page) => page.$$eval("#list li.card", (c) => c.map((x) => x.id));
+/* Headlines for some of the saved bills, fewest first in page order so that a right answer is not an accident */
+const BUZZ = { counts: Object.fromEntries(BILLS.bills.slice(-5).map((b, i) => [b.id, i + 1])) };
+const newestMovedFirst = (ids) => assert.deepEqual(ids.map((i) => UPDATED[i]), ids.map((i) => UPDATED[i]).sort().reverse());
+
+await test("the page opens on media buzz, from most headlines to fewest", async () => {
+  const page = await open({ buzz: BUZZ });
   const options = await page.$$eval("#sort option", (o) => o.map((x) => x.textContent));
-  assert.deepEqual(options.slice(0, 2), ["Recently moved", "Media buzz"]);
-  const ids = await page.$$eval("#list li.card", (c) => c.map((x) => x.id));
-  const updated = Object.fromEntries(BILLS.bills.map((b) => [b.id, b.updated]));
-  assert.deepEqual(ids.map((i) => updated[i]), ids.map((i) => updated[i]).sort().reverse());
+  assert.deepEqual(options.slice(0, 2), ["Media buzz", "Recently moved"]);
+  assert.equal(await page.inputValue("#sort"), "buzz");
+  const counts = (await drawnIds(page)).map((id) => BUZZ.counts[id] || 0);
+  assert.deepEqual(counts, counts.slice().sort((a, b) => b - a));
+  assert.equal(counts[0], 5);
+});
+
+await test("with no headlines at all, the page opens ordered by progress", async () => {
+  const page = await open();
+  const opened = await drawnIds(page);
+  await page.selectOption("#sort", "progress-desc");
+  assert.deepEqual(opened, await drawnIds(page));
+});
+
+await test("recently moved is kept in the address and survives a reload; media buzz leaves none", async () => {
+  const page = await open({ buzz: BUZZ });
+  await page.selectOption("#sort", "updated");
+  assert.match(page.url(), /\?sort=updated$/);
+  await page.reload();
+  await page.waitForSelector("#list li.card");
+  assert.equal(await page.inputValue("#sort"), "updated");
+  newestMovedFirst(await drawnIds(page));
+  await page.selectOption("#sort", "buzz");
+  assert.doesNotMatch(page.url(), /sort=/);
 });
 
 await test("a bill that is not on the page is found by number, dots and spaces ignored", async () => {

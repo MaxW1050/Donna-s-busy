@@ -11,7 +11,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 - **A five-station progress line for every bill.** Introduced, Committee, First chamber, Second chamber, President. Hover or tap a station to see what happened there.
 - **A popup over the next step.** It shows the latest floor action ("Senate cloture agreed 92-7, Dec 17") or when the chamber votes next ("Next session Dec 21, 9 AM ET"). A bill on the President's desk shows when it was presented and the last day to sign it ("Sign by Dec 30"): the tenth day after presentment, not counting Sundays. Once that passes, it says the outcome is awaited and names none.
 - **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
-- **Media buzz.** Bills are sorted by how many news headlines mention them this week.
+- **Media buzz.** The page opens sorted by how many news headlines mention each bill this week.
 - **Companion bills.** When the House and Senate hold identical bills, the page shows both lines and makes clear only one can be signed.
 - **Search, filter and sort.** By bill number or title, by chamber, by buzz or progress. On the website, tap a count above the list (became law, cleared for the President, and so on) to see only those bills; tap it again, or the total, to see them all.
 - **Shareable links.** `#s4631` jumps to a bill, and `?chamber=senate` keeps a filtered view.
