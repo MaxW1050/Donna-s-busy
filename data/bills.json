@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T20:33:35Z",
+ "generatedAt": "2026-12-24T21:02:31Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -15,7 +15,8 @@
    "committee": 936,
    "introduced": 18224,
    "rejected": 0,
-   "agreed": 695
+   "agreed": 695,
+   "rejectedAfterPassing": 0
   }
  ],
  "bills": [
@@ -10858,7 +10859,8 @@
      "Referred to the House Committee on Armed Services."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11593",
@@ -10897,7 +10899,8 @@
      "Referred to the House Committee on Education and Workforce."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11594",
@@ -10936,7 +10939,8 @@
      "Referred to the House Committee on Armed Services."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11595",
@@ -10975,7 +10979,8 @@
      "Referred to the House Committee on Armed Services."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11596",
@@ -11014,7 +11019,8 @@
      "Referred to the House Committee on the Judiciary."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11597",
@@ -11053,7 +11059,8 @@
      "Referred to the House Committee on Energy and Commerce."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11598",
@@ -11092,7 +11099,8 @@
      "Referred to the House Committee on Ways and Means."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11599",
@@ -11131,7 +11139,8 @@
      "Referred to the House Committee on Veterans' Affairs."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11600",
@@ -11170,7 +11179,8 @@
      "Referred to the House Committee on Veterans' Affairs."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   },
   {
    "id": "hr11601",
@@ -11209,7 +11219,8 @@
      "Referred to the Committee on Natural Resources, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-24"
   }
  ]
 }
