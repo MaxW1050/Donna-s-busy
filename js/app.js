@@ -487,18 +487,6 @@
     listState = "ready";
     useCards();
   }
-  /* The counts for each whole Congress, the sitting one first. The data job counts them from the list of every bill
-     (scripts/update_bills.py), so the page need not download it to show them. */
-  function countAll() {
-    const line = ({ congress, law, desk, vetoed }) => {
-      const part = (n, what, tone = "") => '<span class="nowrap' + tone + '"><b>' + n.toLocaleString("en-US") + "</b> " + what + "</span>";
-      return '<span class="congressline">All of the ' + ordinal(congress) + " Congress: " + part(law, "became law", " law") + " \u00b7 " +
-        part(desk, "on the President\u2019s desk") + " \u00b7 " + part(vetoed, "vetoed") + ".</span>";
-    };
-    const counts = TRACKER.counts || [];
-    $("allcongress").innerHTML = counts.map(line).join("");
-    $("allcongress").hidden = !counts.length;
-  }
   /* Swap a short card for the full one once both downloads are in. A card built before the bill's latest action is
      left out, so a search never shows an older status than the list has. */
   function useCards() {
@@ -825,8 +813,7 @@
       BILLS = tracker.bills;
       indexBills();
       if (lists) prepList(lists); else { pool = newestFirst(BILLS); countCongresses(); }
-      countAll();
-      showAsOf();
+        showAsOf();
     }
     if (tracker || buzz) shown = "";  // draw again even with the same floor notes
     update();
@@ -863,7 +850,6 @@
   tally();
   key();
   render();
-  countAll();
   shown = contents(github);
   if (LIVE_URL) {
     readLive();

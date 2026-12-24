@@ -518,11 +518,6 @@ await test("an expired companion says so too", async () => {
   assert.equal((await page.textContent('[id="hr1"] .twin .pop')).replace(/\s/g, " "), EXPIRED);
 });
 
-/* The data job counts each whole Congress (scripts/update_bills.py), so the line needs no download of its own */
-const NONE = { ...BILLS, bills: [] };
-const intro = async (page) => (await page.textContent("main .asof")).replace(/\s+/g, " ");
-const countLines = (page) => page.$$eval("#allcongress:not([hidden]) span.congressline", (l) => l.map((x) => x.textContent.replace(/\s+/g, " ")));
-
 await test("the list of every bill is downloaded only when someone searches", async () => {
   const asked = [];
   const page = await open({ asked });
@@ -532,21 +527,19 @@ await test("the list of every bill is downloaded only when someone searches", as
   assert.ok(asked.includes("index"));
 });
 
-await test("the whole Congress is counted before any search", async () => {
-  const page = await open({ bills: { ...NONE, counts: [{ congress: 119, law: 1234, desk: 1, vetoed: 3 }] } });
-  assert.deepEqual(await countLines(page), ["All of the 119th Congress: 1,234 became law · 1 on the President’s desk · 3 vetoed."]);
+await test("a search draws a bill the list marks as vetoed or law that way, whatever its latest action says", async () => {
+  const note = "The Chair directed the Clerk to notify the Senate of the action of the House.";
+  const page = await open({ index: { ...INDEX, fields: [...INDEX.fields, "veto"], bills: [
+    ["hr", 9995, "Lighthouse Veto Act", "2026-01-08", note, "second", "veto"],
+    ["hr", 9994, "Lighthouse Law Act", "2026-01-08", "Presented to President.", "law"],
+  ] } });
+  await search(page, "lighthouse");
+  const stage = (id) => page.getAttribute(`#${id} .main .track`, "aria-valuetext");
+  assert.equal(await stage("hr9995"), "Vetoed by the President");
+  assert.equal(await stage("hr9994"), "Became law");
 });
 
-await test("data without counts has no line for the whole Congress", async () => {
-  const page = await open();
-  assert.equal(await page.isVisible("#allcongress"), false);
-  assert.doesNotMatch(await page.innerText("main"), /All of the/);
-});
-
-await test("each Congress has its own line, the sitting one first", async () => {
-  const page = await both({ bills: { ...BOTH, counts: [{ congress: 120, law: 0, desk: 0, vetoed: 0 }, { congress: 119, law: 166, desk: 196, vetoed: 2 }] } });
-  assert.deepEqual((await countLines(page)).map((l) => l.match(/\d+th/)[0]), ["120th", "119th"]);
-});
+const intro = async (page) => (await page.textContent("main .asof")).replace(/\s+/g, " ");
 
 await test("the page knows of a second Congress from the counts alone", async () => {
   const page = await open({ bills: { ...BILLS, counts: [{ congress: 120, law: 0, desk: 0, vetoed: 0 }, { congress: 119, law: 1, desk: 0, vetoed: 0 }] } });
@@ -554,8 +547,9 @@ await test("the page knows of a second Congress from the counts alone", async ()
 });
 
 await test("the counts on the page say they are of the page", async () => {
-  const page = await open();
+  const page = await open({ bills: { ...BILLS, counts: [{ congress: 119, law: 166, desk: 196, vetoed: 2 }] } });
   assert.match(await page.textContent("#tally .total"), /^On this page: \d+ bills\. Search finds the rest\.$/);
+  assert.doesNotMatch(await page.innerText("main"), /All of the/);
 });
 
 /* Party colors follow the bill's own Congress: Republicans held both chambers in the 119th, Democrats the 120th */
