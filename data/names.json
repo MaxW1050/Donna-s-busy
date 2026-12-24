@@ -357,6 +357,12 @@
    ],
    "title": "Stop Insider Trading Act"
   },
+  "hr1118": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Value Over Cost Act of 2026"
+  },
   "hr11235": {
    "names": [
     "insider trading act",
@@ -559,6 +565,16 @@
    ],
    "title": "Bureau of Land Management Mineral Spacing Act"
   },
+  "hr1561": {
+   "names": [
+    "fentanyl test strip act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "fentanyl test strip act"
+   ],
+   "title": "ALERT Communities Act"
+  },
   "hr1612": {
    "names": [
     "flatside wilderness act",
@@ -656,6 +672,12 @@
    "stage": "law",
    "suggested": [],
    "title": "Critical Infrastructure Manufacturing Feasibility Act"
+  },
+  "hr1722": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Billion Dollar Boondoggle Act"
   },
   "hr1729": {
    "names": [
@@ -780,6 +802,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Tyler\u2019s Law"
+  },
+  "hr204": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "ACRES Act"
   },
   "hr2069": {
    "names": [
@@ -1061,6 +1089,16 @@
    ],
    "title": "MAIN Event Ticketing Act"
   },
+  "hr2715": {
+   "names": [
+    "import destruction act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "import destruction act"
+   ],
+   "title": "Destruction of Hazardous Imports Act"
+  },
   "hr2768": {
    "names": [
     "benton mackaye trail act"
@@ -1082,6 +1120,16 @@
    "stage": "second",
    "suggested": [],
    "title": "PLAN for Broadband Act"
+  },
+  "hr2821": {
+   "names": [
+    "fda modernization act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "fda modernization act"
+   ],
+   "title": "FDA Modernization Act 3.0"
   },
   "hr2827": {
    "names": [],
@@ -1117,6 +1165,12 @@
    ],
    "title": "GUARD Act"
   },
+  "hr3029": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To amend the Research and Development, Competition, and Innovation Act to support nucleic acid screening, and for other purposes."
+  },
   "hr309": {
    "names": [],
    "stage": "first",
@@ -1128,6 +1182,16 @@
    "stage": "second",
    "suggested": [],
    "title": "CHILD Act of 2026"
+  },
+  "hr3168": {
+   "names": [
+    "earthquake bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "earthquake bill"
+   ],
+   "title": "National Earthquake Hazards Reduction Program Reauthorization Act of 2025"
   },
   "hr3187": {
    "names": [],
@@ -1263,6 +1327,16 @@
    ],
    "title": "Hydropower Licensing Transparency Act"
   },
+  "hr3747": {
+   "names": [
+    "alzheimer s training act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "alzheimer s training act"
+   ],
+   "title": "Accelerating Access to Dementia and Alzheimer\u2019s Provider Training Act"
+  },
   "hr375": {
    "names": [
     "ohia death bill"
@@ -1337,6 +1411,12 @@
    ],
    "title": "Health Care for Energy Workers Act of 2025"
   },
+  "hr4123": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "FIT Procurement Act"
+  },
   "hr4219": {
    "names": [
     "invasive species act"
@@ -1378,6 +1458,14 @@
     "human trafficking act"
    ],
    "title": "Enhancing Detection of Human Trafficking Act"
+  },
+  "hr4348": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "tick act"
+   ],
+   "title": "To reauthorize the Kay Hagan Tick Act, and for other purposes."
   },
   "hr4382": {
    "names": [
@@ -1589,6 +1677,18 @@
    ],
    "title": "Transportation Worker Identification Credential Efficiency Act"
   },
+  "hr5160": {
+   "names": [
+    "stem cell act",
+    "stem cell therapeutic act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "stem cell act",
+    "stem cell therapeutic act"
+   ],
+   "title": "Stem Cell Therapeutic and Research Reauthorization Act of 2025"
+  },
   "hr5174": {
    "names": [],
    "stage": "second",
@@ -1784,6 +1884,14 @@
     "geothermal bill"
    ],
    "title": "Enhancing Geothermal Production on Federal Lands Act"
+  },
+  "hr5578": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "whistleblower protection act"
+   ],
+   "title": "Expanding Whistleblower Protections for Contractors Act of 2026"
   },
   "hr5584": {
    "names": [
@@ -1995,6 +2103,16 @@
    ],
    "title": "Heat Workforce Standards Act of 2026"
   },
+  "hr6238": {
+   "names": [
+    "nih improve act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "nih improve act"
+   ],
+   "title": "NIH IMPROVE Act"
+  },
   "hr6247": {
    "names": [],
    "stage": "second",
@@ -2018,6 +2136,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 12109 New Kent Highway in New Kent, Virginia, as the \"Patricia Paige Post Office\"."
+  },
+  "hr6330": {
+   "names": [
+    "relocation pay bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "relocation pay bill"
+   ],
+   "title": "Federal Relocation Payment Improvement Act"
   },
   "hr6332": {
    "names": [],
@@ -2082,6 +2210,12 @@
     "continuing appropriations act"
    ],
    "title": "Continuing Appropriations and Extensions Act, 2027"
+  },
+  "hr6610": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Pharmacists Fight Back [in Federal Employee Health Benefit Plans Act]"
   },
   "hr6633": {
    "names": [
@@ -2178,6 +2312,16 @@
     "chesapeake bay watershed advancement bill"
    ],
    "title": "Chesapeake Bay Watershed Advancement for Training, Education, Restoration, and Science (WATERS) Act"
+  },
+  "hr6955": {
+   "names": [
+    "banking regulation bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "banking regulation bill"
+   ],
+   "title": "Main Street Capital Access Act"
   },
   "hr6963": {
    "names": [],
@@ -2290,6 +2434,12 @@
     "nasa authorization bill"
    ],
    "title": "NASA Authorization Act"
+  },
+  "hr7283": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Ensuring Federal Purchasing Efficiency Act"
   },
   "hr7294": {
    "names": [
@@ -2891,6 +3041,16 @@
    "suggested": [],
    "title": "DC ROADS Act"
   },
+  "hr8884": {
+   "names": [
+    "disability insurance act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "disability insurance act"
+   ],
+   "title": "Removing Barriers to Work for Disabled Americans Act"
+  },
   "hr8945": {
    "names": [],
    "stage": "second",
@@ -3436,6 +3596,16 @@
    ],
    "title": "Earth MRI Reauthorization Act of 2026"
   },
+  "hr9643": {
+   "names": [
+    "comment integrity act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "comment integrity act"
+   ],
+   "title": "Comment Integrity and Management Act"
+  },
   "hr9718": {
    "names": [
     "reshoring act"
@@ -3445,6 +3615,22 @@
     "reshoring act"
    ],
    "title": "Reshoring American Manufacturing Act of 2026"
+  },
+  "hr9720": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "D.C. Taxing Authority Review Act"
+  },
+  "hr9721": {
+   "names": [
+    "fiscal sponsorship act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "fiscal sponsorship act"
+   ],
+   "title": "Fiscal Sponsorship Transparency Act of 2026"
   },
   "hr9722": {
    "names": [],
@@ -3462,11 +3648,23 @@
    ],
    "title": "Fit Future Act"
   },
+  "hr9725": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Restoring Integrity and Efficiency to Inspector General Oversight Act of 2026"
+  },
   "hr973": {
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Setting Consumer Standards for Lithium-Ion Batteries Act"
+  },
+  "hr9770": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Continuing Appropriations Act, 2027"
   },
   "hr9771": {
    "names": [
@@ -3895,6 +4093,16 @@
    ],
    "title": "Northwest Straits Marine Conservation Initiative Reauthorization Act of 2026"
   },
+  "s1470": {
+   "names": [
+    "continental divide bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "continental divide bill"
+   ],
+   "title": "Continental Divide National Scenic Trail Completion Act"
+  },
   "s1510": {
    "names": [
     "civil rights act",
@@ -3922,6 +4130,18 @@
    "stage": "second",
    "suggested": [],
    "title": "Quinault Indian Nation Land Transfer Act"
+  },
+  "s1516": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Cahokia Mounds Mississippian Culture Study Act"
+  },
+  "s1518": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Strengthening America\u2019s Turning Point Act"
   },
   "s1525": {
    "names": [],
@@ -4099,6 +4319,12 @@
    ],
    "title": "DeOndra Dixon INCLUDE Project Act of 2026"
   },
+  "s1860": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Brian Head Town Land Conveyance Act"
+  },
   "s1874": {
    "names": [
     "nursing workforce act",
@@ -4187,6 +4413,16 @@
    ],
    "title": "Secure Space Act of 2026"
   },
+  "s1981": {
+   "names": [
+    "grazing act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "grazing act"
+   ],
+   "title": "Strategic Grazing to Reduce Risk of Wildfire Act"
+  },
   "s2015": {
    "names": [
     "prescribed fire bill"
@@ -4222,6 +4458,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "Southcentral Foundation Land Transfer Act of 2025"
+  },
+  "s2102": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Ralph David Abernathy, Sr., National Historic Site Act"
   },
   "s2184": {
    "names": [
@@ -4474,6 +4716,12 @@
    ],
    "title": "Federal Building Threat Notification Act"
   },
+  "s2546": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to provide for an extension of the legislative authority of the National Emergency Medical Services Memorial Foundation to establish a commemorative work in the District of Columbia and its environs."
+  },
   "s2548": {
    "names": [
     "shawnee national forest act",
@@ -4633,6 +4881,16 @@
    "suggested": [],
    "title": "A bill to release a Federal reversionary interest and convey mineral interests in Chester County, Tennessee, and for other purposes."
   },
+  "s2787": {
+   "names": [
+    "grazing act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "grazing act"
+   ],
+   "title": "Grasslands Grazing Act of 2025"
+  },
   "s2801": {
    "names": [],
    "stage": "committee",
@@ -4667,6 +4925,12 @@
    ],
    "title": "Illegal Red Snapper and Tuna Enforcement Act"
   },
+  "s2881": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes."
+  },
   "s2883": {
    "names": [
     "shellfish act"
@@ -4696,6 +4960,12 @@
     "poisoning protection act"
    ],
    "title": "Youth Poisoning Protection Act"
+  },
+  "s290": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Making National Parks Safer Act"
   },
   "s291": {
    "names": [
@@ -4748,6 +5018,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "A bill to authorize the use of off-highway vehicles in certain areas of the Capitol Reef National Park, Utah."
+  },
+  "s3004": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Upper Price River Watershed Project Act of 2026"
   },
   "s3010": {
    "names": [
@@ -4939,6 +5215,16 @@
     "health care cybersecurity act"
    ],
    "title": "Health Care Cybersecurity and Resiliency Act of 2026"
+  },
+  "s332": {
+   "names": [
+    "holocaust education act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "holocaust education act"
+   ],
+   "title": "Holocaust Education and Antisemitism Lessons Act"
   },
   "s3321": {
    "names": [
@@ -6392,6 +6678,12 @@
    ],
    "title": "COLLUDE Act"
   },
+  "s700": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to require the Secretary of Agriculture to convey the Pleasant Valley Ranger District Administrative Site to Gila County, Arizona."
+  },
   "s71": {
    "names": [
     "baby changing act"
@@ -6447,6 +6739,12 @@
     "american glove act"
    ],
    "title": "American Glove Act of 2026"
+  },
+  "s815": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to designate the outdoor amphitheater at the Blue Ridge Music Center in Galax, Virginia, as the \"Rick Boucher Amphitheater\"."
   },
   "s829": {
    "names": [],
@@ -6539,6 +6837,12 @@
    ],
    "title": "NASA Authorization Act of 2026"
   },
+  "sconres37": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A concurrent resolution authorizing the use of the rotunda of the Capitol for a ceremony to honor the late Senator Lindsey O. Graham."
+  },
   "sconres38": {
    "names": [],
    "stage": "introduced",
@@ -6622,6 +6926,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution commemorating June 19, 2026, as \"Juneteenth National Independence Day\" in recognition of June 19, 1865, the date on which news of the end of slavery reached the slaves in the Southwestern States."
+  },
+  "sres813": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating July 25, 2026, as \"National Day of the American Cowboy\"."
   },
   "sres815": {
    "names": [],
