@@ -150,6 +150,22 @@ final class RulesTests: XCTestCase {
         XCTAssertTrue(rules.isTracked("s1"))
     }
 
+    func testPartyColorsFollowTheBillsOwnCongress() {
+        for (congress, party) in [(nil, Party.r), (120, Party.d)] as [(Int?, Party)] {
+            var bill = waiting { $0.tips = ["first": "House passed, Jan 5.", "law": "President signed, Jan 9."] }
+            bill.congress = congress
+            bill.stage = "law"
+            XCTAssertEqual(rules(bill).tip(billID: "hr1", station: 2)?.first?.first, Run(text: "House", party: party, bold: true))
+            XCTAssertEqual(rules(bill).tip(billID: "hr1", station: 4)?.first?.first, Run(text: "President", party: .r, bold: true))
+        }
+    }
+
+    func testACongressWithNoRecordedMajorityGetsNoPartyColor() {
+        var bill = waiting { $0.tips = ["first": "House passed, Jan 5."] }
+        bill.congress = 121
+        XCTAssertEqual(rules(bill).tip(billID: "hr1", station: 2)?.first?.first, Run(text: "House", bold: true))
+    }
+
     func testSortsAreStable() {
         let bills = ["a", "b", "c", "d"].map { Bill(id: $0, number: $0, origin: "house", title: $0, stage: "committee", updated: "2026-01-01") }
         let rules = Rules(snapshot: Snapshot(tracker: TrackerData(bills: bills), buzz: BuzzData(counts: ["c": 2])), now: now)

@@ -24,7 +24,7 @@
 
 <main class="wrap" id="top">
   <h1>Follow a bill from filing to law</h1>
-  <p class="asof">Each line shows how far a bill in the 119th Congress (2025 to 2027) has travelled. Hover over or tap a station to see what happened.</p>
+  <p class="asof">Each line shows how far a bill in <span id="congresses">the 119th Congress (2025 to 2027)</span> has travelled. Hover over or tap a station to see what happened.</p>
   <p class="asof"><span id="asof"></span><span class="spinner" id="checking" role="img" aria-label="Checking for newer data" hidden></span><span class="unreached" id="unreached" role="status"></span></p>
   <p class="allcongress" id="allcongress" hidden></p>
   <div class="tally" id="tally" aria-live="polite"></div>
@@ -51,7 +51,7 @@
   <h3>The five steps</h3>
   <ul class="key" id="key"></ul>
   <p>Labels under each bar follow the bill's own path. A bill that starts in the Senate shows Senate, then House.</p>
-  <p>The 119th Congress ends on January 3, 2027. Bills still in Congress then expire. A bill on the President's desk has ten days, not counting Sundays: unsigned, it becomes law, unless Congress has adjourned and so cannot take it back (a pocket veto).</p>
+  <p><span id="congress-ends">The 119th Congress ends on January 3, 2027. Bills still in Congress then expire.</span> A bill on the President's desk has ten days, not counting Sundays: unsigned, it becomes law, unless Congress has adjourned and so cannot take it back (a pocket veto).</p>
   <p class="fine">Bill status is pulled automatically from the Congress.gov API, which is run by the Library of Congress. The step shown is worked out from each bill&rsquo;s recorded actions, so check Congress.gov for the official record.</p>
   <p class="fine">A bill&rsquo;s text can pass inside a larger bill. The tracker does not show that.</p>
 </footer>

@@ -77,7 +77,6 @@ public struct Tally: Equatable, Sendable {
 public struct Rules: Sendable {
     public let snapshot: Snapshot
     public let now: Date
-    public let control: Control
 
     private let byID: [String: Bill]
     /// The bill each bill is paired with: a tracked bill's own twin, and the tracked bill for a twin with no card.
@@ -123,10 +122,10 @@ public struct Rules: Sendable {
         return "\(n)\(suffix)"
     }
 
-    /// Whether bills of more than one Congress are shown, so each card has to name its own.
-    private let manyCongresses: Bool
+    /// The Congresses whose bills are shown, oldest first. With more than one, each card has to name its own.
+    private let shownCongresses: [Int]
 
-    public init(snapshot original: Snapshot, now: Date, control: Control = .current) {
+    public init(snapshot original: Snapshot, now: Date) {
         var snapshot = original
         // A companion is always of the same Congress as its bill.
         snapshot.tracker.bills = snapshot.tracker.bills.map { bill in
@@ -142,9 +141,9 @@ public struct Rules: Sendable {
         }
         self.snapshot = snapshot
         self.now = now
-        self.control = control
         let bills = snapshot.tracker.bills
-        manyCongresses = Set(bills.map(Rules.congress(of:))).count > 1
+        let congresses = Set(bills.map(Rules.congress(of:))).sorted()
+        shownCongresses = congresses.isEmpty ? [Rules.firstCongress] : congresses
 
         var map: [String: Bill] = [:]
         for bill in bills { map[bill.id] = bill }
@@ -213,9 +212,17 @@ public struct Rules: Sendable {
             && bill.stage != "law" && bill.presented != true && bill.rejected != true && bill.vetoed != true
     }
 
-    /// A Congress ends at noon Eastern on January 3 of the year its successor begins.
+    private static func endYear(_ congress: Int) -> Int {
+        1789 + 2 * congress
+    }
+
     private func hasEnded(_ bill: Bill) -> Bool {
-        let end = DateComponents(year: 1789 + 2 * Rules.congress(of: bill), month: 1, day: 3, hour: 12)
+        hasEnded(congress: Rules.congress(of: bill))
+    }
+
+    /// A Congress ends at noon Eastern on January 3 of the year its successor begins.
+    private func hasEnded(congress: Int) -> Bool {
+        let end = DateComponents(year: Rules.endYear(congress), month: 1, day: 3, hour: 12)
         return Rules.easternCalendar.date(from: end).map { now >= $0 } ?? false
     }
 
@@ -238,7 +245,22 @@ public struct Rules: Sendable {
 
     /// "119th Congress" once bills of two Congresses are shown together, otherwise nil.
     public func congressLabel(_ bill: Bill) -> String? {
-        manyCongresses ? "\(Rules.ordinal(Rules.congress(of: bill))) Congress" : nil
+        shownCongresses.count > 1 ? "\(Rules.ordinal(Rules.congress(of: bill))) Congress" : nil
+    }
+
+    /// "the 119th Congress (2025 to 2027)", with every Congress shown, for the line at the top of the page.
+    public var congressNames: String {
+        shownCongresses.map { "the \(Rules.ordinal($0)) Congress (\(Rules.endYear($0) - 2) to \(Rules.endYear($0)))" }
+            .joined(separator: " or ")
+    }
+
+    /// When each Congress shown ends, or ended, and what that does to its bills.
+    public var congressEnds: String {
+        shownCongresses.map { congress in
+            let name = "The \(Rules.ordinal(congress)) Congress", day = "January 3, \(Rules.endYear(congress))."
+            return hasEnded(congress: congress) ? "\(name) ended on \(day) Its bills still in Congress then expired."
+                : "\(name) ends on \(day) Bills still in Congress then expire."
+        }.joined(separator: " ")
     }
 
     /// Still in play: not signed, not voted down, not vetoed, and not grey.
@@ -468,8 +490,10 @@ public struct Rules: Sendable {
         return (concise(t), false)
     }
 
-    private func controlParty(_ word: String) -> Party {
-        switch word {
+    /// The party that held the House, Senate or presidency in the bill's own Congress.
+    private func controlParty(_ word: String, _ bill: Bill) -> Party? {
+        guard let control = Control.byCongress[Rules.congress(of: bill)] else { return nil }
+        return switch word {
         case "House": control.house
         case "Senate": control.senate
         default: control.president
@@ -486,7 +510,7 @@ public struct Rules: Sendable {
             let ns = line as NSString
             guard let m = Patterns.tipWord.firstMatch(in: line, range: Text.fullRange(line)) else { return rich(line) }
             let word = ns.substring(with: m.range(at: 1))
-            return merged([Run(text: word, party: controlParty(word), bold: true)] + rich(ns.substring(with: m.range(at: 2))))
+            return merged([Run(text: word, party: controlParty(word, bill), bold: true)] + rich(ns.substring(with: m.range(at: 2))))
         }
     }
 
@@ -524,12 +548,12 @@ public struct Rules: Sendable {
         return ""
     }
 
-    private func popRuns(_ text: String) -> [Run] {
+    private func popRuns(_ text: String, _ bill: Bill) -> [Run] {
         if text == Rules.inSession { return [Run(text: text, bold: true, live: true)] }
         let ns = text as NSString
         if let m = Patterns.chamberWord.firstMatch(in: text, range: Text.fullRange(text)) {
             let word = ns.substring(with: m.range(at: 1))
-            return merged([Run(text: word, party: controlParty(word), bold: true), Run(text: ns.substring(with: m.range(at: 2)))])
+            return merged([Run(text: word, party: controlParty(word, bill), bold: true), Run(text: ns.substring(with: m.range(at: 2)))])
         }
         return merged([Run(text: text)])
     }
@@ -584,10 +608,10 @@ public struct Rules: Sendable {
 
         var popup: Popup?
         if withPopup, expired {
-            popup = Popup(station: step, runs: popRuns(expiredText(bill)))  // over the dashed stop
+            popup = Popup(station: step, runs: popRuns(expiredText(bill), bill))  // over the dashed stop
         } else if withPopup, waiting, !(joins && step >= count - 1) {
             let text = popText(bill, step)
-            if !text.isEmpty { popup = Popup(station: step, runs: popRuns(text)) }
+            if !text.isEmpty { popup = Popup(station: step, runs: popRuns(text, bill)) }
         }
         return MeterModel(
             step: min(step, count),

@@ -218,6 +218,7 @@ The 119th Congress ends on Jan 3, 2027. Its bills stay on the site, with the 120
 - **Expired bills.** A bill that never became law turns grey, with "Expired when the 119th Congress ended" over its dashed stop, and is counted as expired. Not expired: a bill cleared for or on the President's desk, one voted down or vetoed (a veto then stands), and a simple resolution its own chamber agreed to.
 - **Numbers.** They start over, so a 119th bill keeps its id (`#hr1`) and a 120th bill's carries its Congress (`#120-hr1`). Cards name their Congress once both are shown, and a search for a number finds both.
 - **Front page.** It takes its bills from both lists, newest movement first, so 119th bills give way as 120th bills move.
+- **Party colors.** "House", "Senate" and "President" take the color of the party that held them in the bill's own Congress: Republicans held all three in the 119th; Democrats hold the House and Senate in the 120th. The text at the top and bottom of the page names both Congresses once both are shown.
 - **Files.** The finished list and cards move to the `bill-index-119` and `bill-cards-119` branches, and keep being updated until Jan 31, 2027, so a late signature or veto still shows.
 - **Floor notes, news and buzz** are collected only for the sitting Congress's bills.
 

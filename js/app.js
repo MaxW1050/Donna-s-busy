@@ -10,9 +10,13 @@
     { key: "law",        name: "President",      desc: "The President signs it, or it becomes law without a signature." }
   ];
 
-  /* Which party holds the majority in each chamber, and the presidency. "R" or "D".
-     A station takes the color of whoever controls that chamber or office. Edit this line when control changes. */
-  const CONTROL = { house: "R", senate: "R", president: "R" };
+  /* Which party holds the majority in each chamber, and the presidency, in each Congress. "R" or "D".
+     A word takes the color of whoever controlled that chamber or office in the bill's own Congress.
+     Add a line for each new Congress; one without a line gets no color. */
+  const CONTROL = {
+    119: { house: "R", senate: "R", president: "R" },
+    120: { house: "D", senate: "D", president: "R" }
+  };
 
   let TRACKER = window.TRACKER || { bills: [] };
   let BILLS = TRACKER.bills;
@@ -22,7 +26,8 @@
   const FIRST_CONGRESS = 119;
   const ordinal = (n) => n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
   const congressOf = (b) => b.congress || FIRST_CONGRESS;
-  const ended = (b) => Date.now() >= Date.UTC(1789 + 2 * congressOf(b), 0, 3, 17);
+  const endYear = (congress) => 1789 + 2 * congress;
+  const ended = (b) => Date.now() >= Date.UTC(endYear(congressOf(b)), 0, 3, 17);
   /* Work out progress and search text once, not on every keystroke */
   const squash = (s) => s.toLowerCase().replace(/[.\s]/g, "");  // "H.R. 2347" and "hr 2347" read alike
   function prep(b) {
@@ -226,11 +231,16 @@
     return age < 0 ? "Next session " + etText(iso) : "";
   }
 
+  /* "House", "Senate" or "President" in bold, in the color of the party that held it in the bill's Congress */
+  const partyWord = (b, word) => {
+    const held = CONTROL[congressOf(b)];
+    return "<b" + (held ? ' class="p-' + held[word.toLowerCase()].toLowerCase() + '"' : "") + ">" + word + "</b>";
+  };
   /* A popup that opens with "House" or "Senate" colors that word by the party in control of the chamber */
-  function popHtml(text) {
+  function popHtml(b, text) {
     if (text === IN_SESSION) return '<b class="live">' + text + "</b>";  // orange
     const m = text.match(/^(House|Senate)\b([\s\S]*)$/);
-    return m ? '<b class="p-' + CONTROL[m[1].toLowerCase()].toLowerCase() + '">' + m[1] + "</b>" + esc(m[2]) : esc(text);
+    return m ? partyWord(b, m[1]) + esc(m[2]) : esc(text);
   }
 
   /* A box that wraps gets the full max-width even when its lines are short. Narrow it as far as it can go
@@ -316,7 +326,7 @@
     const nodes = shown.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && isGone ? " gone-stop" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" + (dead ? " dead" : "") : "") + (i === N - 1 && result === "ok" ? " fin" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
     const spark = reach > 0 ? '<i class="spark" style="--end:' + (10 + reach / N * 100).toFixed(2) + '%"></i>' : "";
     const text = isExpired ? expiredText(b) : withPop && waiting && popText(b, step);
-    const pop = text ? '<span class="pop' + (text.includes("\n") ? " two" : "") + '" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(text) + "</span>" : "";
+    const pop = text ? '<span class="pop' + (text.includes("\n") ? " two" : "") + '" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(b, text) + "</span>" : "";
     const scale = shown.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '" style="' + at(i) + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + shown.map((s, i) =>
       '<span class="hit' + (i < step || tipText(b, i) ? "" : " none") + '" role="img" tabindex="0" data-bill="' + esc(b.id) + '" data-i="' + i + '" aria-label="' +
@@ -438,7 +448,16 @@
   /* Cards name their Congress once bills of more than one are around */
   let manyCongresses = false;
   function countCongresses() {
-    manyCongresses = new Set([...BILLS.map(congressOf), ...(lists || []).map((l) => l.congress)]).size > 1;
+    const shown = [...new Set([...BILLS.map(congressOf), ...(lists || []).map((l) => l.congress)])].sort((a, b) => a - b);
+    manyCongresses = shown.length > 1;
+    if (shown.length) nameCongresses(shown);
+  }
+  /* The intro and the footer name the Congresses whose bills are shown, and say whether each has ended */
+  function nameCongresses(shown) {
+    $("congresses").textContent = shown.map((c) => "the " + ordinal(c) + " Congress (" + (endYear(c) - 2) + " to " + endYear(c) + ")").join(" or ");
+    $("congress-ends").textContent = shown.map((c) => ended({ congress: c })
+      ? "The " + ordinal(c) + " Congress ended on January 3, " + endYear(c) + ". Its bills still in Congress then expired."
+      : "The " + ordinal(c) + " Congress ends on January 3, " + endYear(c) + ". Bills still in Congress then expire.").join(" ");
   }
   countCongresses();
   function prepList(data) {
@@ -675,7 +694,7 @@
        Other lines stay plain. */
     const line = (l) => {
       const m = l.match(/^(House|Senate|President)\b([\s\S]*)$/);
-      return m ? '<b class="p-' + CONTROL[m[1] === "President" ? "president" : m[1].toLowerCase()].toLowerCase() + '">' + m[1] + "</b>" + rich(m[2]) : rich(l);
+      return m ? partyWord(b, m[1]) + rich(m[2]) : rich(l);
     };
     tip.innerHTML = v.plain ? rich(v.text) : v.text.split("\n").map(line).join("<br>");
     tip.hidden = false;
