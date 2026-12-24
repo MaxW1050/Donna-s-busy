@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T18:35:16Z",
+ "generatedAt": "2026-12-24T19:06:45Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -8,12 +8,12 @@
   {
    "congress": 119,
    "law": 166,
-   "desk": 199,
+   "desk": 201,
    "vetoed": 2,
-   "second": 29,
+   "second": 27,
    "first": 1489,
-   "committee": 938,
-   "introduced": 18223,
+   "committee": 936,
+   "introduced": 18225,
    "rejected": 0,
    "agreed": 695
   }
@@ -4541,6 +4541,225 @@
    ]
   },
   {
+   "id": "hr1919",
+   "congress": 119,
+   "number": "H.R. 1919",
+   "origin": "house",
+   "title": "Anti-CBDC Surveillance State Act",
+   "summary": "This bill prohibits a Federal Reserve bank from offering products or services directly to an individual, maintaining an account on behalf of an individual, or issuing a central bank digital currency (i.e., a digital dollar). Sponsored by Rep. Tom Emmer (R-MN).",
+   "stage": "first",
+   "updated": "2025-07-17",
+   "next": "Next is a vote in the Senate.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Tom Emmer (R-MN), Mar 6, 2025.",
+    "committee": "Committee voted to report the bill, 27-22, Apr 2, 2025.",
+    "first": "House passed the bill, 219-210, Jul 17, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1919",
+   "events": [
+    {
+     "date": "2025-03-06",
+     "text": "Introduced in the House by Rep. Tom Emmer (R-MN).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1919/all-actions"
+     }
+    },
+    {
+     "date": "2025-04-02",
+     "text": "Committee voted to report the bill, 27-22.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1919/all-actions"
+     }
+    },
+    {
+     "date": "2025-05-06",
+     "text": "Reported by the Committee on Financial Services.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1919/all-actions"
+     }
+    },
+    {
+     "date": "2025-07-17",
+     "text": "House passed the bill, 219-210.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1919/all-actions"
+     }
+    }
+   ],
+   "status": "House passed the bill, 219-210.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 1919
+    },
+    [
+     "2026-12-18",
+     "Received in the Senate and Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "sres983",
+   "congress": 119,
+   "number": "S.Res. 983",
+   "origin": "senate",
+   "title": "A resolution remembering the December 6, 2019, terrorist attack at Naval Air Station Pensacola and commemorating those who lost their lives, and those who were injured, in the line of duty.",
+   "summary": "Sponsored by Sen. Rick Scott (R-FL).",
+   "stage": "first",
+   "updated": "2026-12-18",
+   "next": "Next is a vote in the House.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Rick Scott (R-FL), Dec 3, 2026.",
+    "committee": "Discharged from the Committee on Armed Services, Dec 18, 2026.",
+    "first": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-resolution/983",
+   "events": [
+    {
+     "date": "2026-12-03",
+     "text": "Introduced in the Senate by Sen. Rick Scott (R-FL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-resolution/983/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Discharged from the Committee on Armed Services.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-resolution/983/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-resolution/983/all-actions"
+     }
+    }
+   ],
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "sres",
+     "number": 983
+    },
+    [
+     "2026-12-18",
+     "Resolution agreed to in Senate without amendment and with a preamble by Unanimous Consent."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "sres1005",
+   "congress": 119,
+   "number": "S.Res. 1005",
+   "origin": "senate",
+   "title": "A resolution commending and congratulating the Golden State Valkyries for winning the 2026 Women's National Basketball Association Finals.",
+   "summary": "Sponsored by Sen. Adam Schiff (D-CA).",
+   "stage": "first",
+   "updated": "2026-12-18",
+   "next": "Next is a vote in the House.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Adam Schiff (D-CA), Dec 18, 2026.",
+    "first": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-resolution/1005",
+   "events": [
+    {
+     "date": "2026-12-18",
+     "text": "Introduced in the Senate by Sen. Adam Schiff (D-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-resolution/1005/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-resolution/1005/all-actions"
+     }
+    }
+   ],
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "sres",
+     "number": 1005
+    },
+    [
+     "2026-12-18",
+     "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "sres1006",
+   "congress": 119,
+   "number": "S.Res. 1006",
+   "origin": "senate",
+   "title": "A resolution congratulating Adams State University's men's and women's cross country teams for winning the 2026 National Collegiate Athletic Association Division II Cross Country Championships.",
+   "summary": "Sponsored by Sen. John Hickenlooper (D-CO).",
+   "stage": "first",
+   "updated": "2026-12-18",
+   "next": "Next is a vote in the House.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. John Hickenlooper (D-CO), Dec 18, 2026.",
+    "first": "Senate passed the bill without amendment by unanimous consent, Dec 18, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-resolution/1006",
+   "events": [
+    {
+     "date": "2026-12-18",
+     "text": "Introduced in the Senate by Sen. John Hickenlooper (D-CO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-resolution/1006/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-resolution/1006/all-actions"
+     }
+    }
+   ],
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "sres",
+     "number": 1006
+    },
+    [
+     "2026-12-18",
+     "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent."
+    ],
+    null
+   ]
+  },
+  {
    "id": "hr185",
    "congress": 119,
    "number": "H.R. 185",
@@ -4655,6 +4874,995 @@
      "2026-07-15",
      "Read twice and referred to the Committee on the Judiciary."
     ]
+   ]
+  },
+  {
+   "id": "hr9606",
+   "congress": 119,
+   "number": "H.R. 9606",
+   "origin": "house",
+   "title": "Less Bureaucracy, Better Child Care for Student Parents Act",
+   "summary": "This bill transfers specified functions relating to child care access for eligible low-income parents in postsecondary education from the Department of Education (ED) to the Department of Health and Human Services (HHS). Sponsored by Rep. Robert Onder (R-MO).",
+   "stage": "committee",
+   "updated": "2026-12-17",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Robert Onder (R-MO), Jul 9, 2026.",
+    "committee": "Committee voted to report the bill, 20-16, Jul 15, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9606",
+   "events": [
+    {
+     "date": "2026-07-09",
+     "text": "Introduced in the House by Rep. Robert Onder (R-MO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9606/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-15",
+     "text": "Committee voted to report the bill, 20-16.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9606/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "text": "Reported by the Committee on Education and Workforce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9606/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Education and Workforce.",
+   "twin": {
+    "id": "s5746",
+    "number": "S. 5746",
+    "origin": "senate",
+    "title": "Less Bureaucracy, Better Child Care for Student Parents Act",
+    "stage": "introduced",
+    "updated": "2026-11-18",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Jim Banks (R-IN), Nov 18, 2026.",
+     "committee": "Referred to the Committee on Health, Education, Labor, and Pensions, Nov 18, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5746",
+    "status": "Introduced in the Senate by Sen. Jim Banks (R-IN).",
+    "how": "text"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 9606
+    },
+    [
+     "2026-12-17",
+     "Placed on the Union Calendar, Calendar No. 820."
+    ],
+    [
+     "2026-11-18",
+     "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+    ]
+   ]
+  },
+  {
+   "id": "s2220",
+   "congress": 119,
+   "number": "S. 2220",
+   "origin": "senate",
+   "title": "Fighting for the Overlooked Recognition of Groups Operating in Toxic Test Environments in Nevada (FORGOTTEN) Veterans Act of 2025",
+   "summary": "This bill requires increased Department of Defense (DOD) documentation related to toxic exposures by military personnel and establishes eligibility for certain disability compensation and benefits for individuals who served at the Nevada Test and Training Range (NTTR). Sponsored by Sen. Jacky Rosen (D-NV).",
+   "stage": "committee",
+   "updated": "2026-03-18",
+   "next": "Next is a vote in the full Senate.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Jacky Rosen (D-NV), Jul 9, 2025.",
+    "committee": "Committee voted to report the bill, Mar 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2220",
+   "events": [
+    {
+     "date": "2025-07-09",
+     "text": "Introduced in the Senate by Sen. Jacky Rosen (D-NV).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2220/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-18",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2220/all-actions"
+     }
+    }
+   ],
+   "status": "Committee voted to report the bill.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "s",
+     "number": 2220
+    },
+    [
+     "2026-12-17",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 779."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr4122",
+   "congress": 119,
+   "number": "H.R. 4122",
+   "origin": "house",
+   "title": "Health Care for Energy Workers Act of 2025",
+   "summary": "Sponsored by Rep. Rick Allen (R-GA).",
+   "stage": "committee",
+   "updated": "2026-12-16",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Rick Allen (R-GA), Jun 25, 2025.",
+    "committee": "Committee voted to report the bill, 32-0, Jun 25, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4122",
+   "events": [
+    {
+     "date": "2025-06-25",
+     "text": "Introduced in the House by Rep. Rick Allen (R-GA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4122/all-actions"
+     }
+    },
+    {
+     "date": "2026-06-25",
+     "text": "Committee voted to report the bill, 32-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4122/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Reported by the Committee on Education and Workforce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4122/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Education and Workforce.",
+   "twin": {
+    "id": "s2167",
+    "number": "S. 2167",
+    "origin": "senate",
+    "title": "Health Care for Energy Workers Act of 2025",
+    "stage": "introduced",
+    "updated": "2025-06-25",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. John Hickenlooper (D-CO), Jun 25, 2025.",
+     "committee": "Referred to the Committee on Health, Education, Labor, and Pensions, Jun 25, 2025."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2167",
+    "status": "Introduced in the Senate by Sen. John Hickenlooper (D-CO).",
+    "how": "congress.gov"
+   },
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 4122
+    },
+    [
+     "2026-12-16",
+     "Reported (Amended) by the Committee on Education and Workforce. H. Rept. 119-938, Part I."
+    ],
+    [
+     "2025-06-25",
+     "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+    ]
+   ]
+  },
+  {
+   "id": "hr9250",
+   "congress": 119,
+   "number": "H.R. 9250",
+   "origin": "house",
+   "title": "America the Beautiful Act",
+   "summary": "Sponsored by Rep. Bruce Westerman (R-AR).",
+   "stage": "committee",
+   "updated": "2026-12-16",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Bruce Westerman (R-AR), Jun 10, 2026.",
+    "committee": "Committee voted to report the bill by voice vote, Jun 24, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9250",
+   "events": [
+    {
+     "date": "2026-06-10",
+     "text": "Introduced in the House by Rep. Bruce Westerman (R-AR).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9250/all-actions"
+     }
+    },
+    {
+     "date": "2026-06-24",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9250/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9250/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Natural Resources.",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 9250
+    },
+    [
+     "2026-12-16",
+     "Placed on the Union Calendar, Calendar No. 817."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr9602",
+   "congress": 119,
+   "number": "H.R. 9602",
+   "origin": "house",
+   "title": "Less Bureaucracy, Better Foreign Gift Transparency Act",
+   "summary": "This bill transfers specified functions relating to disclosure of foreign gifts and contracts from the Department of Education (ED) to the Department of State. Sponsored by Rep. Michael Baumgartner (R-WA).",
+   "stage": "committee",
+   "updated": "2026-12-16",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Michael Baumgartner (R-WA), Jul 9, 2026.",
+    "committee": "Committee voted to report the bill, 20-16, Jul 15, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9602",
+   "events": [
+    {
+     "date": "2026-07-09",
+     "text": "Introduced in the House by Rep. Michael Baumgartner (R-WA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9602/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-15",
+     "text": "Committee voted to report the bill, 20-16.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9602/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Reported by the Committee on Education and Workforce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9602/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Education and Workforce.",
+   "twin": {
+    "id": "s5749",
+    "number": "S. 5749",
+    "origin": "senate",
+    "title": "Less Bureaucracy, Better Foreign Gift Transparency Act",
+    "stage": "introduced",
+    "updated": "2026-11-18",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Jim Banks (R-IN), Nov 18, 2026.",
+     "committee": "Referred to the Committee on Health, Education, Labor, and Pensions, Nov 18, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5749",
+    "status": "Introduced in the Senate by Sen. Jim Banks (R-IN).",
+    "how": "text"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 9602
+    },
+    [
+     "2026-12-16",
+     "Placed on the Union Calendar, Calendar No. 818."
+    ],
+    [
+     "2026-11-18",
+     "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+    ]
+   ]
+  },
+  {
+   "id": "hr9611",
+   "congress": 119,
+   "number": "H.R. 9611",
+   "origin": "house",
+   "title": "Less Bureaucracy, Better Higher Education Act",
+   "summary": "This bill transfers specified functions relating to postsecondary education programs from the Department of Education (ED) to the Department of Labor's Employment and Training Administration (ETA). Sponsored by Rep. Mark Harris (R-NC).",
+   "stage": "committee",
+   "updated": "2026-12-16",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Mark Harris (R-NC), Jul 9, 2026.",
+    "committee": "Committee voted to report the bill, 20-16, Jul 15, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9611",
+   "events": [
+    {
+     "date": "2026-07-09",
+     "text": "Introduced in the House by Rep. Mark Harris (R-NC).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9611/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-15",
+     "text": "Committee voted to report the bill, 20-16.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9611/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Reported by the Committee on Education and Workforce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9611/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Education and Workforce.",
+   "twin": {
+    "id": "s5741",
+    "number": "S. 5741",
+    "origin": "senate",
+    "title": "Less Bureaucracy, Better Higher Education Act",
+    "stage": "introduced",
+    "updated": "2026-11-18",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Tommy Tuberville (R-AL), Nov 18, 2026.",
+     "committee": "Referred to the Committee on Health, Education, Labor, and Pensions, Nov 18, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5741",
+    "status": "Introduced in the Senate by Sen. Tommy Tuberville (R-AL).",
+    "how": "text"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 9611
+    },
+    [
+     "2026-12-16",
+     "Placed on the Union Calendar, Calendar No. 819."
+    ],
+    [
+     "2026-11-18",
+     "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
+    ]
+   ]
+  },
+  {
+   "id": "s1116",
+   "congress": 119,
+   "number": "S. 1116",
+   "origin": "senate",
+   "title": "Ensuring Veterans’ Final Resting Place Act of 2026",
+   "summary": "This bill provides that the provision of an urn or commemorative plaque does not prohibit an individual from receiving a headstone or marker or other burial benefits (i.e., interment at a national cemetery) from the Department of Veterans Affairs. Sponsored by Sen. Jim Banks (R-IN).",
+   "stage": "committee",
+   "updated": "2026-03-18",
+   "next": "Next is a vote in the full Senate.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Jim Banks (R-IN), Mar 25, 2025.",
+    "committee": "Committee voted to report the bill, Mar 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1116",
+   "events": [
+    {
+     "date": "2025-03-25",
+     "text": "Introduced in the Senate by Sen. Jim Banks (R-IN).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1116/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-18",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1116/all-actions"
+     }
+    }
+   ],
+   "status": "Committee voted to report the bill.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "s",
+     "number": 1116
+    },
+    [
+     "2026-12-16",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 775."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "s2309",
+   "congress": 119,
+   "number": "S. 2309",
+   "origin": "senate",
+   "title": "Veteran Burial Timeliness and Death Certificate Accountability Act",
+   "summary": "Sponsored by Sen. John Boozman (R-AR).",
+   "stage": "committee",
+   "updated": "2026-03-18",
+   "next": "Next is a vote in the full Senate.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. John Boozman (R-AR), Jul 16, 2025.",
+    "committee": "Committee voted to report the bill, Mar 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2309",
+   "events": [
+    {
+     "date": "2025-07-16",
+     "text": "Introduced in the Senate by Sen. John Boozman (R-AR).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2309/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-18",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2309/all-actions"
+     }
+    }
+   ],
+   "status": "Committee voted to report the bill.",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "s",
+     "number": 2309
+    },
+    [
+     "2026-12-16",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 776."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "s2333",
+   "congress": 119,
+   "number": "S. 2333",
+   "origin": "senate",
+   "title": "Health Records Enhancement Act",
+   "summary": "Sponsored by Sen. Peter Welch (D-VT).",
+   "stage": "committee",
+   "updated": "2026-03-18",
+   "next": "Next is a vote in the full Senate.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Peter Welch (D-VT), Jul 17, 2025.",
+    "committee": "Committee voted to report the bill, Mar 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2333",
+   "events": [
+    {
+     "date": "2025-07-17",
+     "text": "Introduced in the Senate by Sen. Peter Welch (D-VT).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2333/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-18",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2333/all-actions"
+     }
+    }
+   ],
+   "status": "Committee voted to report the bill.",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "s",
+     "number": 2333
+    },
+    [
+     "2026-12-16",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 777."
+    ],
+    null
+   ],
+   "twinPending": true
+  },
+  {
+   "id": "s2732",
+   "congress": 119,
+   "number": "S. 2732",
+   "origin": "senate",
+   "title": "Bonuses for Cost-Cutters Act of 2026",
+   "summary": "Sponsored by Sen. Rand Paul (R-KY).",
+   "stage": "committee",
+   "updated": "2026-08-06",
+   "next": "Next is a vote in the full Senate.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Rand Paul (R-KY), Sep 8, 2025.",
+    "committee": "Committee voted to report the bill, Aug 6, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2732",
+   "events": [
+    {
+     "date": "2025-09-08",
+     "text": "Introduced in the Senate by Sen. Rand Paul (R-KY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2732/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-06",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2732/all-actions"
+     }
+    }
+   ],
+   "status": "Committee voted to report the bill.",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "s",
+     "number": 2732
+    },
+    [
+     "2026-12-16",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 774."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "s4938",
+   "congress": 119,
+   "number": "S. 4938",
+   "origin": "senate",
+   "title": "Bycatch Reduction Act",
+   "summary": "Sponsored by Sen. Dan Sullivan (R-AK).",
+   "stage": "committee",
+   "updated": "2026-09-16",
+   "next": "Next is a vote in the full Senate.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Dan Sullivan (R-AK), Jun 24, 2026.",
+    "committee": "Committee voted to report the bill, Sep 16, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4938",
+   "events": [
+    {
+     "date": "2026-06-24",
+     "text": "Introduced in the Senate by Sen. Dan Sullivan (R-AK).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4938/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-16",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4938/all-actions"
+     }
+    }
+   ],
+   "status": "Committee voted to report the bill.",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "s",
+     "number": 4938
+    },
+    [
+     "2026-12-16",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 778."
+    ],
+    null
+   ],
+   "twinPending": true
+  },
+  {
+   "id": "hr7432",
+   "congress": 119,
+   "number": "H.R. 7432",
+   "origin": "house",
+   "title": "Fostering the Future Act",
+   "summary": "This bill expands states' permissible uses of federal funds under the John H. Chafee Foster Care Program for Successful Transition to Adulthood (Chafee program), including for supportive housing services, education and training vouchers, and workforce development opportunities. Sponsored by Rep. Darin LaHood (R-IL).",
+   "stage": "second",
+   "updated": "2026-12-14",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Darin LaHood (R-IL), Feb 9, 2026.",
+    "committee": "Committee voted to report the bill, 40-0, Apr 29, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, May 19, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 14, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7432",
+   "events": [
+    {
+     "date": "2026-02-09",
+     "text": "Introduced in the House by Rep. Darin LaHood (R-IL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7432/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-29",
+     "text": "Committee voted to report the bill, 40-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7432/all-actions"
+     }
+    },
+    {
+     "date": "2026-05-11",
+     "text": "Reported by the Committee on Ways and Means.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7432/all-actions"
+     }
+    },
+    {
+     "date": "2026-05-19",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7432/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-14",
+     "text": "Discharged from the Committee on Finance.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7432/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-14",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7432/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "twin": {
+    "id": "s4854",
+    "number": "S. 4854",
+    "origin": "senate",
+    "title": "Foster Youth Housing Opportunity Act",
+    "stage": "introduced",
+    "updated": "2026-06-23",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Chuck Grassley (R-IA), Jun 23, 2026.",
+     "committee": "Referred to the Committee on Finance, Jun 23, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4854",
+    "status": "Introduced in the Senate by Sen. Chuck Grassley (R-IA).",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 7432
+    },
+    [
+     "2026-12-15",
+     "Message on Senate action sent to the House."
+    ],
+    [
+     "2026-06-23",
+     "Read twice and referred to the Committee on Finance."
+    ]
+   ]
+  },
+  {
+   "id": "hr11245",
+   "congress": 119,
+   "number": "H.R. 11245",
+   "origin": "house",
+   "title": "Foreign Intelligence Accountability Act",
+   "summary": "This bill reauthorizes Title VII of the Foreign Intelligence Surveillance Act (FISA) until September 30, 2027. (Among other things, Title VII authorizes the United States to conduct programmatic surveillance [i.e., surveillance without individual court orders] targeting non-U.S. Sponsored by Rep. Eric Crawford (R-AR).",
+   "stage": "introduced",
+   "updated": "2026-12-08",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Eric Crawford (R-AR), Dec 8, 2026.",
+    "committee": "Referred to the Committee on the Judiciary, Dec 8, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11245",
+   "events": [
+    {
+     "date": "2026-12-08",
+     "text": "Introduced in the House by Rep. Eric Crawford (R-AR).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11245/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Eric Crawford (R-AR).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 11245
+    },
+    [
+     "2026-12-14",
+     "Rules Committee Resolution H. Res. 1700 Reported to House. Rule provides for consideration of H.R. 11245 with 1 hour of general debate. Motion to recommit allowed. Bill is closed to amendments. The resolution provides that the amendment printed in the Rules Committee report is considered adopted and the bill, as amended shall be considered as read."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hres1700",
+   "congress": 119,
+   "number": "H.Res. 1700",
+   "origin": "house",
+   "title": "Providing for consideration of the bill (H.R. 11245) to reauthorize title VII of the Foreign Intelligence Surveillance Act of 1978, and for other purposes; and for other purposes.",
+   "summary": "This resolution provides for the consideration of the bill (H.R. 11245) to reauthorize title VII of the Foreign Intelligence Surveillance Act of 1978, and for other purposes; and for other purposes. Sponsored by Rep. Austin Scott (R-GA).",
+   "stage": "introduced",
+   "updated": "2026-12-14",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Austin Scott (R-GA), Dec 14, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/1700",
+   "events": [
+    {
+     "date": "2026-12-14",
+     "text": "Introduced in the House by Rep. Austin Scott (R-GA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-resolution/1700/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Austin Scott (R-GA).",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hres",
+     "number": 1700
+    },
+    [
+     "2026-12-14",
+     "Placed on the House Calendar, Calendar No. 106."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr1520",
+   "congress": 119,
+   "number": "H.R. 1520",
+   "origin": "house",
+   "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+   "summary": "The following analysis is based on draft bill text that was made available by the House of Representatives. Sponsored by Rep. Kat Cammack (R-FL).",
+   "stage": "law",
+   "updated": "2026-12-12",
+   "next": "",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Kat Cammack (R-FL), Feb 24, 2025.",
+    "committee": "Committee voted to report the bill, 46-1, Apr 29, 2025.",
+    "first": "House agreed to the Senate amendment, Dec 9, 2026.",
+    "second": "Senate agreed to the House amendment, 82-14, Dec 11, 2026.",
+    "law": "President signed the bill. It became Public Law 119-163, Dec 12, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
+   "events": [
+    {
+     "date": "2025-02-24",
+     "text": "Introduced in the House by Rep. Kat Cammack (R-FL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions"
+     }
+    },
+    {
+     "date": "2025-04-29",
+     "text": "Committee voted to report the bill, 46-1.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions"
+     }
+    },
+    {
+     "date": "2025-06-12",
+     "text": "Reported by the Committee on Energy and Commerce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions"
+     }
+    },
+    {
+     "date": "2025-06-23",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-19",
+     "text": "Discharged from the Committee on Health.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-19",
+     "text": "Senate passed the bill with an amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "text": "House agreed to the Senate amendment.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-11",
+     "text": "Senate agreed to the House amendment, 82-14.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-11",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-12",
+     "text": "President signed the bill. It became Public Law 119-163.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions"
+     }
+    }
+   ],
+   "presented": true,
+   "signed": true,
+   "status": "President signed the bill. It became Public Law 119-163.",
+   "summaryTried": "2026-12-24",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 1520
+    },
+    [
+     "2026-12-12",
+     "Became Public Law No: 119-163."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hconres128",
+   "congress": 119,
+   "number": "H.Con.Res. 128",
+   "origin": "house",
+   "title": "Providing for corrections in the enrollment of H.R. 1520.",
+   "summary": "This concurrent resolution directs the Clerk of the House of Representatives to make a correction in the enrollment of H.R.1520 (Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027) to amend the title of the bill. Sponsored by Rep. Dan Newhouse (R-WA).",
+   "stage": "second",
+   "updated": "2026-12-11",
+   "next": "Next step is presentment to the President for signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Dan Newhouse (R-WA), Dec 10, 2026.",
+    "first": "House passed the bill, Dec 10, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 11, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/128",
+   "events": [
+    {
+     "date": "2026-12-10",
+     "text": "Introduced in the House by Rep. Dan Newhouse (R-WA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/128/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "text": "House passed the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/128/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-11",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/128/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "status": "Senate passed the bill without amendment by unanimous consent.",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hconres",
+     "number": 128
+    },
+    [
+     "2026-12-11",
+     "Message on Senate action sent to the House."
+    ],
+    null
    ]
   }
  ]
