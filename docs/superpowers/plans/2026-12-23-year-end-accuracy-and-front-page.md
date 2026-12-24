@@ -35,14 +35,13 @@ Do the tasks in order. Tasks 1 to 4 are time-bound; 5 to 9 are not, except that 
 - Pollers stay gentle: few requests, stop quietly on errors.
 - Before each push: `python3 -m unittest discover -s tests` and `git pull --rebase`.
 - A news report never moves a bill's line.
-- Visual tasks (3, 5, 6, 8) start with `frontend-design:frontend-design` and end with `design:design-critique`; 8 also gets `design:accessibility-review`.
+- Visual tasks (3, 6, 8) start with `frontend-design:frontend-design` and end with `design:design-critique`; 8 also gets `design:accessibility-review`.
 
 ## Review Focus
 
 - An enacted bill with no "Signed by President." action: no signature is claimed (Task 1).
 - A presentment whose ten days cross Sundays and New Year: the date is right (Task 3).
 - "Trump set to sign farm bill" and "Trump signs order on food stamps under farm bill": neither is a signing (Task 4).
-- The bill list not loading: no Congress-wide line, rather than zeros (Task 5).
 - A week with no bill at three headlines: no empty "In the news" heading (Task 6).
 - "hr1" exists in both Congresses: neither takes the other's history, buzz or companion (Task 2).
 
@@ -110,15 +109,7 @@ Decided Dec 24: the report shows in History only. It changes nothing on the prog
 
 ### Task 5: Count the whole Congress
 
-"2 signed into law" counts only the 104 bills on the page; Congress.gov lists 166 public laws.
-
-**Files:** `js/app.js` (`tally`, `prepList`), `css/styles.css`, `TallyView.swift`; test `tests/search.test.mjs`.
-
-- [ ] Test: with a fixture list, the line reads "All of the 119th Congress: N became law · M on the President's desk · K vetoed." With the list blocked, there is no such line.
-- [ ] Count from `index.json`: law is `stage == "law"`; desk is latest action "Presented to President"; vetoed is latest action starting "Vetoed by President".
-- [ ] Label the existing chips "On this page". On iPhone, which has no full list, change only the label.
-- [ ] Check N against `api.congress.gov/v3/law/119` (`pagination.count`) and explain any gap before shipping.
-- [ ] Commit: "Show counts for the whole Congress".
+Skipped for now (decided Dec 24). Do not build it.
 
 ### Task 6: Put the news at the top
 
