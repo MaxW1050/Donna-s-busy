@@ -30,11 +30,23 @@
    "suggested": [],
    "title": "Providing for corrections in the enrollment of H.R. 1520."
   },
+  "hconres38": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Directing the President pursuant to section 5(c) of the War Powers Resolution to remove United States Armed Forces from unauthorized hostilities in the Islamic Republic of Iran."
+  },
   "hconres40": {
    "names": [],
    "stage": "introduced",
    "suggested": [],
    "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran."
+  },
+  "hconres72": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for a ceremony as part of the commemoration of the days of remembrance of victims of the Holocaust."
   },
   "hconres73": {
    "names": [],
@@ -631,12 +643,14 @@
   "hr1366": {
    "names": [
     "mining act",
-    "mining regulatory act"
+    "mining regulatory act",
+    "mining regulatory clarity act"
    ],
    "stage": "first",
    "suggested": [
     "mining act",
-    "mining regulatory act"
+    "mining regulatory act",
+    "mining regulatory clarity act"
    ],
    "title": "Mining Regulatory Clarity Act"
   },
@@ -663,6 +677,16 @@
     "sunshine protection act"
    ],
    "title": "Sunshine Protection Act of 2025"
+  },
+  "hr1422": {
+   "names": [
+    "iran sanctions bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "iran sanctions bill"
+   ],
+   "title": "Enhanced Iran Sanctions Act of 2025"
   },
   "hr1431": {
    "names": [],
@@ -1205,9 +1229,7 @@
    "title": "Recognizing Community Organizations for Veteran Engagement and Recovery Act"
   },
   "hr2289": {
-   "names": [
-    "broadband deployment act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "broadband deployment act"
@@ -1219,6 +1241,28 @@
    "stage": "second",
    "suggested": [],
    "title": "World War II Women's Memorial Location Act"
+  },
+  "hr2294": {
+   "names": [
+    "coastal ocean observation act",
+    "ioos act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "coastal ocean observation act",
+    "ioos act"
+   ],
+   "title": "To reauthorize the Integrated Coastal and Ocean Observation System Act of 2009."
+  },
+  "hr2299": {
+   "names": [
+    "paid act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "paid act"
+   ],
+   "title": "Ensuring Workers Get PAID Act of 2025"
   },
   "hr2302": {
    "names": [
@@ -1528,6 +1572,16 @@
    "suggested": [],
    "title": "To provide for the equitable settlement of certain Indian land disputes regarding land in Illinois, and for other purposes."
   },
+  "hr2844": {
+   "names": [
+    "voluntary protection program act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "voluntary protection program act"
+   ],
+   "title": "Michael Enzi Voluntary Protection Program Act of 2025"
+  },
   "hr2846": {
    "names": [],
    "stage": "second",
@@ -1599,6 +1653,18 @@
    "stage": "first",
    "suggested": [],
    "title": "To amend the Research and Development, Competition, and Innovation Act to support nucleic acid screening, and for other purposes."
+  },
+  "hr3073": {
+   "names": [
+    "shivwits bill",
+    "shivwits band bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "shivwits bill",
+    "shivwits band bill"
+   ],
+   "title": "Shivwits Band of Paiutes Jurisdictional Clarity Act"
   },
   "hr3074": {
    "names": [],
@@ -1894,6 +1960,18 @@
    ],
    "title": "Stop Foreign Funds in Elections Act"
   },
+  "hr3553": {
+   "names": [
+    "brush act",
+    "brush fires act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "brush act",
+    "brush fires act"
+   ],
+   "title": "BRUSH Fires Act"
+  },
   "hr3563": {
    "names": [
     "taiwan plus act"
@@ -1919,6 +1997,16 @@
     "hydropower licensing act"
    ],
    "title": "Hydropower Licensing Transparency Act"
+  },
+  "hr3692": {
+   "names": [
+    "young fishermen s bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "young fishermen s bill"
+   ],
+   "title": "Captain Accursio \u201cGus\u201d Sanfilippo Young Fishermen\u2019s Development Act"
   },
   "hr3709": {
    "names": [],
@@ -2003,6 +2091,16 @@
     "hardrock leasing act"
    ],
    "title": "To amend the Mineral Leasing Act for Acquired Lands to make that Act applicable to hardrock minerals."
+  },
+  "hr3903": {
+   "names": [
+    "chugach land exchange act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "chugach land exchange act"
+   ],
+   "title": "Chugach Alaska Land Exchange Oil Spill Recovery Act of 2025"
   },
   "hr3922": {
    "names": [],
@@ -2220,6 +2318,17 @@
     "olympic coins act"
    ],
    "title": "America\u2019s Olympic and Paralympic Games Commemorative Coins Act"
+  },
+  "hr4386": {
+   "names": [
+    "america the beautiful motorcycle act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "america the beautiful act",
+    "america the beautiful motorcycle act"
+   ],
+   "title": "America the Beautiful Motorcycle Fairness Act"
   },
   "hr4405": {
    "names": [
@@ -2706,6 +2815,16 @@
    ],
    "title": "Faster Labor Contracts Act"
   },
+  "hr5419": {
+   "names": [
+    "broadband deployment act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "broadband deployment act"
+   ],
+   "title": "Enhancing Administrative Reviews for Broadband Deployment Act"
+  },
   "hr5436": {
    "names": [],
    "stage": "committee",
@@ -3035,6 +3154,16 @@
    ],
    "title": "Withhold Member Pay During Shutdowns Act"
   },
+  "hr5910": {
+   "names": [
+    "indian land lease act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "indian land lease act"
+   ],
+   "title": "To authorize leases of up to 99 years for land held in trust for federally recognized Indian Tribes."
+  },
   "hr5911": {
    "names": [],
    "stage": "first",
@@ -3133,6 +3262,16 @@
     "stride act"
    ],
    "title": "STRIDE Act"
+  },
+  "hr6084": {
+   "names": [
+    "erisa reform act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "erisa reform act"
+   ],
+   "title": "ERISA Litigation Reform Act"
   },
   "hr6099": {
    "names": [],
@@ -3481,6 +3620,16 @@
    ],
    "title": "Increasing Baseline Updates Act"
   },
+  "hr6472": {
+   "names": [
+    "territorial tuition act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "territorial tuition act"
+   ],
+   "title": "Territorial Student Access to Higher Education Act"
+  },
   "hr6480": {
    "names": [],
    "stage": "first",
@@ -3618,6 +3767,14 @@
     "america the beautiful act"
    ],
    "title": "America the Beautiful Act"
+  },
+  "hr6719": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "online exploitation act"
+   ],
+   "title": "James T. Woods Act"
   },
   "hr677": {
    "names": [],
@@ -4224,6 +4381,18 @@
    ],
    "title": "Fresh Starts for Foster Youth Act"
   },
+  "hr755": {
+   "names": [
+    "critical mineral act",
+    "critical mineral consistency act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "critical mineral act",
+    "critical mineral consistency act"
+   ],
+   "title": "Critical Mineral Consistency Act of 2025"
+  },
   "hr7553": {
    "names": [],
    "stage": "committee",
@@ -4306,6 +4475,12 @@
    "suggested": [],
    "title": "American Assistance Visibility Act"
   },
+  "hr7640": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Shut Down Sanctuary Policies Act of 2026"
+  },
   "hr7641": {
    "names": [],
    "stage": "committee",
@@ -4386,13 +4561,15 @@
    "names": [
     "venezuela bill",
     "venezuela democratic bill",
-    "venezuela democratic transition bill"
+    "venezuela democratic transition bill",
+    "venezuela democratic transition strategy bill"
    ],
    "stage": "committee",
    "suggested": [
     "venezuela bill",
     "venezuela democratic bill",
-    "venezuela democratic transition bill"
+    "venezuela democratic transition bill",
+    "venezuela democratic transition strategy bill"
    ],
    "title": "Venezuela Democratic Transition Strategy Act"
   },
@@ -4507,6 +4684,14 @@
     "bankruptcy threshold adjustment act"
    ],
    "title": "Bankruptcy Threshold Adjustment Act"
+  },
+  "hr7744": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "homeland security bill"
+   ],
+   "title": "Department of Homeland Security Appropriations Act, 2026"
   },
   "hr7757": {
    "names": [
@@ -6687,6 +6872,30 @@
    "suggested": [],
    "title": "Expressing the sense of the House of Representatives with respect to the use of artificial intelligence in the financial services and housing industries."
   },
+  "hres1095": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 7744) making appropriations for the Department of Homeland Security for the fiscal year ending September 30, 2026, and for other purposes."
+  },
+  "hres1099": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Reaffirming Iran remains the largest state sponsor of terrorism."
+  },
+  "hres1100": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Directing the Committee on Ethics to preserve and publicly release records of the Committee's review of violations or alleged violations of clause 9 (as it pertains to acts of sexual harassment) and clause 18 of rule XXIII of the Rules of the House of Representatives."
+  },
+  "hres1115": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 556) to prohibit the Secretary of the Interior and the Secretary of Agriculture from prohibiting the use of lead ammunition or tackle on certain Federal land or water under the jurisdiction of the Secretary of the Interior and the Secretary of Agriculture, and for other purposes; providing for consideration of the bill (H.R. 1958) to amend the Immigration and Nationality Act to clarify that aliens who have been convicted of defrauding the United States Government or the unlawful receipt of public benefits are inadmissible and deportable; providing for consideration of the bill (H.R. 4638) to amend the Immigration and Nationality Act to provide that an alien who has been convicted of harming animals used in law enforcement is inadmissible and deportable, and for other purposes; and relating to consideration of motions to suspend the rules."
+  },
   "hres1128": {
    "names": [],
    "stage": "first",
@@ -7137,6 +7346,16 @@
     "indian health parity act"
    ],
    "title": "Indian Health Service Emergency Claims Parity Act"
+  },
+  "s1070": {
+   "names": [
+    "stem week act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "stem week act"
+   ],
+   "title": "National STEM Week Act"
   },
   "s1092": {
    "names": [
@@ -7801,9 +8020,7 @@
    "title": "National Prescribed Fire Act of 2025"
   },
   "s2016": {
-   "names": [
-    "chugach land exchange act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "chugach land exchange act"
@@ -7837,6 +8054,16 @@
     "loomis act"
    ],
    "title": "Molly R. Loomis Research for Descendants of Toxic Exposed Veterans Act of 2025"
+  },
+  "s2074": {
+   "names": [
+    "credit monitoring act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "credit monitoring act"
+   ],
+   "title": "Servicemembers\u2019 Credit Monitoring Enhancement Act"
   },
   "s2098": {
    "names": [],
@@ -7975,6 +8202,16 @@
     "veteran burial timeliness act"
    ],
    "title": "Veteran Burial Timeliness and Death Certificate Accountability Act"
+  },
+  "s2314": {
+   "names": [
+    "shark bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "shark bill"
+   ],
+   "title": "SHARKED Act of 2025"
   },
   "s2328": {
    "names": [
@@ -8744,6 +8981,16 @@
    ],
    "title": "USMMA Athletics Act of 2026"
   },
+  "s327": {
+   "names": [
+    "honor act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "honor act"
+   ],
+   "title": "HONOR Act"
+  },
   "s3270": {
    "names": [],
    "stage": "first",
@@ -9113,6 +9360,15 @@
    "stage": "committee",
    "suggested": [],
    "title": "A bill to direct the Secretary of the Interior to carry out a feasibility study on a selective water withdrawal system at Glen Canyon Dam, and for other purposes."
+  },
+  "s3747": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "home school graduation act",
+    "home school graduation recognition act"
+   ],
+   "title": "Home School Graduation Recognition Act"
   },
   "s3758": {
    "names": [
@@ -10377,6 +10633,12 @@
    "suggested": [],
    "title": "A bill to extend the authority of the Export-Import Bank of the United States, and for other purposes."
   },
+  "s601": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to remove restrictions from a parcel of land in Paducah, Kentucky."
+  },
   "s6019": {
    "names": [
     "online exploitation act"
@@ -10588,6 +10850,16 @@
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 840 Front Street in Casselton, North Dakota, as the \"Commander Delbert Austin Olson Post Office\"."
+  },
+  "s836": {
+   "names": [
+    "online privacy act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "online privacy act"
+   ],
+   "title": "Children and Teens\u2019 Online Privacy Protection Act"
   },
   "s843": {
    "names": [
@@ -10830,11 +11102,71 @@
    "suggested": [],
    "title": "A resolution expressing the sense of the Senate that Ghislaine Maxwell should not be granted a Presidential pardon or any form of clemency for her crimes with Jeffrey Epstein relating to the sexual exploitation and abuse of minors."
   },
+  "sres617": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the goals and ideals of \"Career and Technical Education Month\"."
+  },
+  "sres618": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the importance of career and technical education (\"CTE\") educators and work-based learning coordinators in delivering high-quality CTE, preparing students for success in the workplace, the classroom, and in life, and supporting dynamic workforce pipelines that enable the United States to grow and lead in critical economic sectors."
+  },
+  "sres619": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating February 16, 2026, as \"National Elizabeth Peratrovich Day\"."
+  },
+  "sres620": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating February 28, 2026, as \"Rare Disease Day\"."
+  },
+  "sres621": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of February 23 through February 27, 2026, as \"National Public Schools Week\"."
+  },
+  "sres622": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of February 21 through February 28, 2026, as \"National FFA Week\", recognizing the important role of the National FFA Organization in developing the next generation of globally conscious leaders who will change the world, and celebrating the 50th anniversary of the chartering of the State of Alaska as a State FFA  Association."
+  },
+  "sres626": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating March 6, 2026, as \"National Speech and Debate Education Day\"."
+  },
   "sres627": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating March 5, 2026, as \"National Slam the Scam Day\" to raise awareness about pervasive scams and to prevent government imposter scams and other types of scams by promoting education about such scams."
+  },
+  "sres629": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life and legacy of Reverend Jesse Louis Jackson, Sr., and commending him for his significant leadership during the Civil Rights Movement and his decades of advocacy in pursuit of justice, equality, and human rights."
+  },
+  "sres642": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution celebrating the 175th anniversary of the Young Men's Christian Association (YMCA)."
+  },
+  "sres644": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life and legacy of Coach Louis Leo \"Lou\" Holtz."
   },
   "sres647": {
    "names": [],
