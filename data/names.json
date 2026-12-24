@@ -461,6 +461,12 @@
    ],
    "title": "Recovery of Stolen Checks Act"
   },
+  "hr1181": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Protecting Privacy in Purchases Act"
+  },
   "hr1190": {
    "names": [],
    "stage": "law",
@@ -502,6 +508,18 @@
    "stage": "committee",
    "suggested": [],
    "title": "To amend the Federal Water Pollution Control Act with respect to San Francisco Bay restoration, and for other purposes."
+  },
+  "hr139": {
+   "names": [
+    "daylight saving time act",
+    "sunshine protection act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "daylight saving time act",
+    "sunshine protection act"
+   ],
+   "title": "Sunshine Protection Act of 2025"
   },
   "hr1431": {
    "names": [],
@@ -1171,6 +1189,14 @@
    "suggested": [],
    "title": "To amend the Research and Development, Competition, and Innovation Act to support nucleic acid screening, and for other purposes."
   },
+  "hr3074": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "penny act"
+   ],
+   "title": "Common Cents Act"
+  },
   "hr309": {
    "names": [],
    "stage": "first",
@@ -1182,6 +1208,12 @@
    "stage": "second",
    "suggested": [],
    "title": "CHILD Act of 2026"
+  },
+  "hr3108": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "RPM Access Act"
   },
   "hr3168": {
    "names": [
@@ -1586,6 +1618,12 @@
     "whistleblower protection act"
    ],
    "title": "Whistleblower Protection Act of 2025"
+  },
+  "hr4647": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Captain Paul W. Bud Bucha VA Medical Center Act of 2025"
   },
   "hr4662": {
    "names": [],
@@ -2125,6 +2163,12 @@
    "suggested": [],
    "title": "LACA of 2026"
   },
+  "hr6251": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To amend the Marine Mammal Protection Act of 1972 to allow importation of polar bear trophies taken in sport hunts in Canada before the date the polar bear was determined to be a threatened species under the Endangered Species Act of 1973."
+  },
   "hr6310": {
    "names": [],
    "stage": "second",
@@ -2210,6 +2254,26 @@
     "continuing appropriations act"
    ],
    "title": "Continuing Appropriations and Extensions Act, 2027"
+  },
+  "hr6529": {
+   "names": [
+    "ai energy act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ai energy act"
+   ],
+   "title": "Protecting Families from AI Data Center Energy Costs Act"
+  },
+  "hr6556": {
+   "names": [
+    "bank acquisition act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "bank acquisition act"
+   ],
+   "title": "Failing Bank Acquisition Fairness Act"
   },
   "hr6610": {
    "names": [],
@@ -2579,6 +2643,16 @@
    "suggested": [],
    "title": "MTS CYBER Act of 2026"
   },
+  "hr7651": {
+   "names": [
+    "chloe cole act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "chloe cole act"
+   ],
+   "title": "Chloe Cole Act of 2026"
+  },
   "hr7683": {
    "names": [],
    "stage": "committee",
@@ -2689,11 +2763,31 @@
    ],
    "title": "Don Young Doug LaMalfa Indian Buffalo Management Act"
   },
+  "hr7970": {
+   "names": [
+    "stop nitazenes act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "stop nitazenes act"
+   ],
+   "title": "STOP Nitazenes Act"
+  },
   "hr7972": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "Taxpayer Workforce Modernization Act"
+  },
+  "hr7994": {
+   "names": [
+    "opioid act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "opioid act"
+   ],
+   "title": "HERO Act"
   },
   "hr8005": {
    "names": [],
@@ -2838,6 +2932,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 3255 Northwest 94th Avenue in Coral Springs, Florida, as the \"Nancy Metayer Post Office Building\"."
+  },
+  "hr8437": {
+   "names": [
+    "geo power act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "geo power act"
+   ],
+   "title": "Geo POWER Act"
   },
   "hr8454": {
    "names": [],
@@ -3025,6 +3129,16 @@
    ],
    "title": "Title IX Clarification Act of 2026"
   },
+  "hr8790": {
+   "names": [
+    "geothermal act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "geothermal act"
+   ],
+   "title": "Next-Generation Geothermal Research and Development Act"
+  },
   "hr8800": {
    "names": [
     "defense bill"
@@ -3040,6 +3154,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "DC ROADS Act"
+  },
+  "hr8823": {
+   "names": [
+    "feca accountability act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "feca accountability act"
+   ],
+   "title": "Putting Patients First by Strengthening Provider Accountability in FECA Act"
   },
   "hr8884": {
    "names": [
@@ -3068,6 +3192,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "American Reserve Modernization Act of 2026"
+  },
+  "hr8981": {
+   "names": [
+    "biology act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "biology act"
+   ],
+   "title": "SCALE Biology Act"
   },
   "hr8999": {
    "names": [],
@@ -3195,6 +3329,12 @@
    ],
    "title": "BUSES Act"
   },
+  "hr9326": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "USA Act"
+  },
   "hr9327": {
    "names": [
     "support canine act"
@@ -3251,6 +3391,24 @@
    ],
    "title": "Load Forecasting Enhancement Act"
   },
+  "hr9335": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Advanced Transmission Technology to Reduce Rates Act"
+  },
+  "hr9338": {
+   "names": [
+    "pipeline safety act",
+    "pipeline safety authorization act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "pipeline safety act",
+    "pipeline safety authorization act"
+   ],
+   "title": "Pipeline Safety Authorization Act of 2026"
+  },
   "hr9339": {
    "names": [
     "grid act"
@@ -3281,6 +3439,16 @@
    ],
    "title": "Advisory Committee on the Records of Congress Sunset Act"
   },
+  "hr9368": {
+   "names": [
+    "voter id act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "voter id act"
+   ],
+   "title": "Voter ID Act"
+  },
   "hr9381": {
    "names": [],
    "stage": "committee",
@@ -3298,6 +3466,18 @@
    "stage": "committee",
    "suggested": [],
    "title": "PROTECT USA Act of 2026"
+  },
+  "hr9390": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Prices on the Wall Act of 2026"
+  },
+  "hr9393": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Lower Costs, More Transparency Act of 2026"
   },
   "hr9394": {
    "names": [
@@ -3326,6 +3506,16 @@
     "whale protection act"
    ],
    "title": "Northeast Lobsterman Protection Act of 2026"
+  },
+  "hr9468": {
+   "names": [
+    "site neutral payment act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "site neutral payment act"
+   ],
+   "title": "STAR Act"
   },
   "hr9489": {
    "names": [
@@ -3456,6 +3646,12 @@
    "suggested": [],
    "title": "Less Bureaucracy, Better Foreign Gift Transparency Act"
   },
+  "hr9603": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Less Bureaucracy, Better International Education Oversight Act"
+  },
   "hr9604": {
    "names": [
     "tribal education act"
@@ -3505,6 +3701,22 @@
     "family engagement act"
    ],
    "title": "Less Bureaucracy, Better Family Engagement Act"
+  },
+  "hr9609": {
+   "names": [
+    "student aid act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "student aid act"
+   ],
+   "title": "Less Bureaucracy, Better Student Aid Act"
+  },
+  "hr9610": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Less Bureaucracy, Better K\u201312 Education Act"
   },
   "hr9611": {
    "names": [
@@ -3596,6 +3808,22 @@
    ],
    "title": "Earth MRI Reauthorization Act of 2026"
   },
+  "hr9641": {
+   "names": [
+    "essential caregivers act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "essential caregivers act"
+   ],
+   "title": "Essential Caregivers Act of 2026"
+  },
+  "hr9642": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Medicare Access to Rural Anesthesiology Act"
+  },
   "hr9643": {
    "names": [
     "comment integrity act"
@@ -3605,6 +3833,22 @@
     "comment integrity act"
    ],
    "title": "Comment Integrity and Management Act"
+  },
+  "hr9644": {
+   "names": [
+    "medicare transparency act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "medicare transparency act"
+   ],
+   "title": "Medicare Advantage MLR Transparency Act"
+  },
+  "hr9645": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Health Care Price Certainty for All Americans Act"
   },
   "hr9718": {
    "names": [
@@ -3686,6 +3930,12 @@
    ],
    "title": "Foreign Funding Transparency Act"
   },
+  "hr9773": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Permanent Trump Secure Border Act"
+  },
   "hr9779": {
    "names": [
     "boca chica beach act"
@@ -3745,6 +3995,18 @@
     "concurrent receipt act"
    ],
    "title": "Providing for consideration of the bill (H.R. 2102) to amend title 10, United States Code, to provide for concurrent receipt of veterans' disability compensation and retired pay for disability retirees with combat-related disabilities, and for other purposes."
+  },
+  "hres1394": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Condemning prosecution policies that give preferential treatment to foreign nationals over United States citizens."
+  },
+  "hres1438": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 8800) to authorize appropriations for fiscal year 2027 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, to prescribe military personnel strengths for such fiscal year, and for other purposes; providing for consideration of the bill (H.R. 8884) to amend title II of the Social Security Act to reauthorize demonstration authority for the disability insurance program; providing for consideration of the concurrent resolution (H. Con. Res. 113) establishing the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036; providing for consideration of the bill (H.R. 7008) to amend chapter 131 of title 5 to require certain restrictions on stocks for Members of Congress and their spouses and dependents, and for other purposes; providing for consideration of the bill (H.R. 6955) to make improvements to the Federal banking laws, and for other purposes; providing for consideration of the bill (H.R. 9770) making continuing appropriations for fiscal year 2027, and for other purposes; and for other purposes."
   },
   "hres1486": {
    "names": [],
@@ -3904,6 +4166,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 2317, with an amendment."
+  },
+  "s1041": {
+   "names": [
+    "biosimilar bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "biosimilar bill"
+   ],
+   "title": "Affordable Prescriptions for Patients Act"
   },
   "s1051": {
    "names": [
@@ -4464,6 +4736,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Ralph David Abernathy, Sr., National Historic Site Act"
+  },
+  "s2120": {
+   "names": [
+    "older americans act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "older americans act"
+   ],
+   "title": "Older Americans Act Reauthorization Act of 2025"
   },
   "s2184": {
    "names": [
@@ -6266,6 +6548,12 @@
    ],
    "title": "National Plan for Epilepsy Act"
   },
+  "s4949": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Water Resources Development Act of 2026"
+  },
   "s4950": {
    "names": [],
    "stage": "committee",
@@ -6921,11 +7209,41 @@
    "suggested": [],
    "title": "A resolution recognizing the strategic importance of the Arctic region and supporting continued congressional engagement with Arctic allies and partners."
   },
+  "sres772": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing the sense of the Senate that under no circumstances should Samuel Bankman-Fried receive executive clemency, including a pardon or commutation, and affirming the Senate's commitment to the rule of law and integrity of the United States financial system."
+  },
   "sres781": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution commemorating June 19, 2026, as \"Juneteenth National Independence Day\" in recognition of June 19, 1865, the date on which news of the end of slavery reached the slaves in the Southwestern States."
+  },
+  "sres799": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing the condolences of the Senate and honoring the memory of the victims on the fourth anniversary of the mass shooting at the Fourth of July parade in Highland Park, Illinois, on July 4, 2022."
+  },
+  "sres804": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the tenth anniversary of the 2016 West Virginia floods."
+  },
+  "sres809": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating June 15, 2026, as \"World Elder Abuse Awareness Day\" and the month of June 2026 as \"Elder Abuse Awareness Month\"."
+  },
+  "sres810": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to constitute the majority party's membership on certain committees for the One Hundred Nineteenth Congress, or until their successors are chosen."
   },
   "sres813": {
    "names": [],
