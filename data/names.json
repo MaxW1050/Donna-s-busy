@@ -349,6 +349,24 @@
    "suggested": [],
    "title": "Expanding Access to Capital for Rural Job Creators Act"
   },
+  "hr1266": {
+   "names": [
+    "tranq bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "tranq bill"
+   ],
+   "title": "Combating Illicit Xylazine Act"
+  },
+  "hr1342": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "disaster assistance act"
+   ],
+   "title": "Stopping Political Discrimination in Disaster Assistance Act"
+  },
   "hr1372": {
    "names": [],
    "stage": "second",
@@ -571,6 +589,12 @@
    ],
    "title": "Action for Dental Health Act"
   },
+  "hr2004": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Tyler\u2019s Law"
+  },
   "hr2071": {
    "names": [
     "shrimp act"
@@ -590,6 +614,16 @@
     "major richard star act"
    ],
    "title": "Major Richard Star Act"
+  },
+  "hr2140": {
+   "names": [
+    "diesel emissions reduction act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "diesel emissions reduction act"
+   ],
+   "title": "Diesel Emissions Reduction Act of 2025"
   },
   "hr2159": {
    "names": [],
@@ -791,6 +825,16 @@
    ],
    "title": "Save Our Sequoias Act"
   },
+  "hr2713": {
+   "names": [
+    "ticket act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ticket act"
+   ],
+   "title": "MAIN Event Ticketing Act"
+  },
   "hr2768": {
    "names": [
     "benton mackaye trail act"
@@ -830,6 +874,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To authorize, ratify, and confirm the Agreement of Settlement and Compromise to Resolve the Akwesasne Mohawk Land Claim in the State of New York, and for other purposes."
+  },
+  "hr2978": {
+   "names": [
+    "guard act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "guard act"
+   ],
+   "title": "GUARD Act"
   },
   "hr3100": {
    "names": [],
@@ -892,6 +946,18 @@
     "drone security act"
    ],
    "title": "USCP Empowerment Act of 2026"
+  },
+  "hr3342": {
+   "names": [
+    "bop direct hire act",
+    "bop direct hire authority act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "bop direct hire act",
+    "bop direct hire authority act"
+   ],
+   "title": "BOP Direct-Hire Authority Act"
   },
   "hr3350": {
    "names": [],
@@ -994,6 +1060,12 @@
     "refuel act"
    ],
    "title": "Nuclear REFUEL (Recycling Efficient Fuels Utilizing Expedited Licensing) Act"
+  },
+  "hr4093": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Apples to Apples Comparison Act of 2025"
   },
   "hr4122": {
    "names": [
@@ -1149,6 +1221,14 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 890 East 152nd Street in Cleveland, Ohio, as the \"Technical Sergeant Alma Gladys Minter Post Office Building\"."
   },
+  "hr4646": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "whistleblower protection act"
+   ],
+   "title": "Whistleblower Protection Act of 2025"
+  },
   "hr4662": {
    "names": [],
    "stage": "second",
@@ -1185,6 +1265,18 @@
    ],
    "title": "TRAPS Act"
   },
+  "hr4950": {
+   "names": [
+    "broadband map act",
+    "bridge act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "broadband map act",
+    "bridge act"
+   ],
+   "title": "Data BRIDGE Act"
+  },
   "hr4986": {
    "names": [
     "parents opt in act"
@@ -1200,6 +1292,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 46164 Westlake Drive in Sterling, Virginia, as the \"Firefighter Trevor Brown Post Office Building\"."
+  },
+  "hr5109": {
+   "names": [
+    "twic act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "twic act"
+   ],
+   "title": "Transportation Worker Identification Credential Efficiency Act"
   },
   "hr5174": {
    "names": [],
@@ -1297,6 +1399,16 @@
    "suggested": [],
    "title": "End Transcript Withholding for Veterans Act"
   },
+  "hr5439": {
+   "names": [
+    "medically tailored meals act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "medically tailored meals act"
+   ],
+   "title": "Medically Tailored Home-Delivered Meals Program Pilot Act"
+  },
   "hr5470": {
    "names": [],
    "stage": "committee",
@@ -1310,6 +1422,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Dismantle Foreign Scam Syndicates Act"
+  },
+  "hr5505": {
+   "names": [
+    "equal access act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "equal access act"
+   ],
+   "title": "Equal Campus Access Act of 2026"
   },
   "hr5517": {
    "names": [
@@ -1433,6 +1555,16 @@
    ],
    "title": "Eviction Helpline Act"
   },
+  "hr5967": {
+   "names": [
+    "scam prevention act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "scam prevention act"
+   ],
+   "title": "Strategic Task Force on Scam Prevention Act"
+  },
   "hr6006": {
    "names": [],
    "stage": "second",
@@ -1456,6 +1588,24 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 2200 South Salina Street in Syracuse, New York, as the \"Wallie Howard Jr. Post Office Building\"."
+  },
+  "hr6130": {
+   "names": [
+    "alzheimer s bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "alzheimer s bill"
+   ],
+   "title": "ASAP Act"
+  },
+  "hr6152": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "robocall act"
+   ],
+   "title": "Foreign Robocall Elimination Act"
   },
   "hr6207": {
    "names": [
@@ -1549,6 +1699,16 @@
    ],
    "title": "Increasing Baseline Updates Act"
   },
+  "hr6633": {
+   "names": [
+    "grid act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "grid act"
+   ],
+   "title": "High-Capacity Grid Act"
+  },
   "hr6652": {
    "names": [],
    "stage": "committee",
@@ -1592,6 +1752,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 417 West 7th Street in Columbia, Tennessee, as the \"Pharmacist\u2019s Mate First Class John Harlan Willis Post Office Building\"."
+  },
+  "hr6832": {
+   "names": [
+    "pack act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "pack act"
+   ],
+   "title": "PACK Act"
   },
   "hr6869": {
    "names": [],
@@ -1682,6 +1852,16 @@
     "nasa authorization bill"
    ],
    "title": "NASA Authorization Act"
+  },
+  "hr7294": {
+   "names": [
+    "ai security act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "ai security act"
+   ],
+   "title": "AI for Secure Networks Act"
   },
   "hr7365": {
    "names": [],
@@ -2467,6 +2647,16 @@
    ],
    "title": "South Dakota Water Feasibility Studies Act"
   },
+  "hr979": {
+   "names": [
+    "am radio bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "am radio bill"
+   ],
+   "title": "AM Radio for Every Vehicle Act of 2025"
+  },
   "hr997": {
    "names": [
     "taxpayer advocate act"
@@ -3010,6 +3200,26 @@
    ],
    "title": "Secure Space Act of 2026"
   },
+  "s2015": {
+   "names": [
+    "prescribed fire bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "prescribed fire bill"
+   ],
+   "title": "National Prescribed Fire Act of 2025"
+  },
+  "s2016": {
+   "names": [
+    "chugach land exchange act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "chugach land exchange act"
+   ],
+   "title": "Chugach Alaska Land Exchange Oil Spill Recovery Act of 2025"
+  },
   "s2019": {
    "names": [
     "traps act"
@@ -3247,6 +3457,18 @@
    ],
    "title": "Shawnee National Forest Conservation Act of 2025"
   },
+  "s2554": {
+   "names": [
+    "southeast alaska native act",
+    "alaska native recognition act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "southeast alaska native act",
+    "alaska native recognition act"
+   ],
+   "title": "Unrecognized Southeast Alaska Native Communities Recognition and Compensation Act"
+  },
   "s2557": {
    "names": [],
    "stage": "introduced",
@@ -3322,6 +3544,12 @@
    ],
    "title": "Shingle Springs Band of Miwok Indians Land Transfer Act of 2025"
   },
+  "s2753": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Urban Canal Modernization Act"
+  },
   "s2754": {
    "names": [],
    "stage": "second",
@@ -3334,11 +3562,23 @@
    "suggested": [],
    "title": "Advisory Committee on the Records of Congress Sunset Act"
   },
+  "s2767": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Gateway Partnership Act"
+  },
   "s277": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "A bill to release a Federal reversionary interest and convey mineral interests in Chester County, Tennessee, and for other purposes."
+  },
+  "s2801": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Canterbury Shaker Village National Heritage Area Study Authorization Act"
   },
   "s2807": {
    "names": [],
@@ -3714,17 +3954,83 @@
    ],
    "title": "Satellite and Telecommunications Streamlining Act"
   },
+  "s3693": {
+   "names": [
+    "water recycling act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "water recycling act"
+   ],
+   "title": "Large-Scale Water Recycling Reauthorization Act"
+  },
+  "s3715": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "chiricahua national park act"
+   ],
+   "title": "Chiricahua National Park Act"
+  },
   "s3720": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Bay Area Ridge National Scenic Trail Feasibility Study Act"
   },
+  "s3723": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Western South Dakota Water Supply Project Feasibility Study Act"
+  },
+  "s3725": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Lewis and Clark Regional Water System Expansion Feasibility Study Act"
+  },
+  "s3732": {
+   "names": [
+    "drought resilience act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "drought resilience act"
+   ],
+   "title": "Water Security and Drought Resilience Act"
+  },
+  "s3736": {
+   "names": [
+    "dakota water bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "dakota water bill"
+   ],
+   "title": "Dakota Mainstem Water Supply Project Feasibility Study Act"
+  },
+  "s3738": {
+   "names": [
+    "more water act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "more water act"
+   ],
+   "title": "MORE WATER Act"
+  },
   "s3741": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "Biosecurity Modernization and Innovation Act of 2026"
+  },
+  "s3743": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to direct the Secretary of the Interior to carry out a feasibility study on a selective water withdrawal system at Glen Canyon Dam, and for other purposes."
   },
   "s3791": {
    "names": [
@@ -3853,6 +4159,18 @@
     "death bets act"
    ],
    "title": "DEATH BETS Act"
+  },
+  "s4040": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Dakota Water Resources Act Amendments of 2026"
+  },
+  "s4041": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Cooperative Watershed Management Program Reauthorization Act of 2026"
   },
   "s4052": {
    "names": [],
@@ -4281,6 +4599,14 @@
    "suggested": [],
    "title": "Making America's Food Safer Act"
   },
+  "s5039": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "drill act"
+   ],
+   "title": "License to Drill Act"
+  },
   "s5045": {
    "names": [],
    "stage": "first",
@@ -4422,6 +4748,16 @@
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 901 Lake Street in Oak Park, Illinois, as the \"Detective Allan Reddins Post Office Building\"."
+  },
+  "s5441": {
+   "names": [
+    "tax administration act"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "tax administration act"
+   ],
+   "title": "TAS Act"
   },
   "s546": {
    "names": [],
@@ -4811,6 +5147,12 @@
    "suggested": [],
    "title": "A resolution recognizing the strategic importance of the Arctic region and supporting continued congressional engagement with Arctic allies and partners."
   },
+  "sres816": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring 35 years of independence for the countries of Central Asia and recognizing the importance of the United States growing relationship with Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, and Uzbekistan."
+  },
   "sres834": {
    "names": [],
    "stage": "first",
@@ -4822,6 +5164,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the life and legacy of the late Constance Benjamin Clery."
+  },
+  "sres862": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life and legacy of Dolly Parton, a daughter of Tennessee whose extraordinary contributions to music, philanthropy, literacy, education, health, conservation, and culture enriched the lives of countless Americans."
   },
   "sres863": {
    "names": [],
