@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T01:01:56Z",
+ "generatedAt": "2026-12-25T01:31:40Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -10037,7 +10037,7 @@
    ],
    "cleared": true,
    "status": "House passed the bill.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -10170,7 +10170,7 @@
    ],
    "cleared": true,
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -10210,7 +10210,7 @@
     }
    ],
    "status": "Introduced in the House by Rep. Eric Crawford (R-AR).",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -10331,7 +10331,7 @@
     }
    ],
    "status": "Introduced in the House by Rep. Andrew Ogles (R-TN).",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -10371,7 +10371,7 @@
     }
    ],
    "status": "Introduced in the House by Rep. Bill Huizenga (R-MI).",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -10411,7 +10411,7 @@
     }
    ],
    "status": "Introduced in the House by Rep. Pete Sessions (R-TX).",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -10463,7 +10463,7 @@
     ],
     null
    ],
-   "summaryTried": "2026-12-24"
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr11583",
@@ -10503,7 +10503,7 @@
     ],
     null
    ],
-   "summaryTried": "2026-12-24"
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr11584",
@@ -10543,7 +10543,7 @@
     ],
     null
    ],
-   "summaryTried": "2026-12-24"
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr11585",
@@ -10583,7 +10583,7 @@
     ],
     null
    ],
-   "summaryTried": "2026-12-24"
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr11586",
