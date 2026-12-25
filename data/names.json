@@ -1,6 +1,7 @@
 {
  "bills": {
   "hconres108": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
@@ -49,6 +50,7 @@
    "title": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for an event to celebrate the birthday of King Kamehameha I."
   },
   "hconres38": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
@@ -61,6 +63,7 @@
    "title": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for a ceremony to present the Congressional Gold Medals awarded under the Harlem Hellfighters Congressional Gold Medal Act."
   },
   "hconres40": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
@@ -73,6 +76,7 @@
    "title": "Denouncing the horrors of socialism."
   },
   "hconres61": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
@@ -85,6 +89,7 @@
    "title": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for an event to unveil the statue of Barbara Rose Johns."
   },
   "hconres64": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
@@ -97,6 +102,7 @@
    "title": "Directing the Secretary of the Senate to make a correction in the enrollment of the bill S. 1071."
   },
   "hconres68": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
@@ -121,12 +127,14 @@
    "title": "Providing for a joint session of Congress to receive a message from the President."
   },
   "hconres75": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
    "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove the United States Armed Forces from hostilities against the Islamic Republic of Iran."
   },
   "hconres84": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
@@ -155,6 +163,7 @@
    "title": "Expressing support for law enforcement officers."
   },
   "hjres104": {
+   "enacted": "2025-12-11",
    "names": [
     "montana coal leasing bill"
    ],
@@ -165,12 +174,14 @@
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"Miles City Field Office Record of Decision and Approved Resource Management Plan Amendment\"."
   },
   "hjres105": {
+   "enacted": "2025-12-11",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"North Dakota Field Office Record of Decision and Approved Resource Management Plan\"."
   },
   "hjres106": {
+   "enacted": "2025-12-11",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -183,36 +194,42 @@
    "title": "Relating to a national emergency by the President on July 30, 2025."
   },
   "hjres130": {
+   "enacted": "2025-12-11",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to Buffalo Field Office Record of Decision and Approved Resource Management Plan Amendment."
   },
   "hjres131": {
+   "enacted": "2025-12-11",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to Coastal Plain Oil and Gas Leasing Program Record of Decision."
   },
   "hjres133": {
+   "enacted": "2025-12-02",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Requesting the Secretary of the Interior to authorize unique and one-time arrangements for displays on the National Mall and the Washington Monument during the period beginning on December 31, 2025, and ending on January 5, 2026."
   },
   "hjres140": {
+   "enacted": "2026-04-27",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to Public Land Order No. 7917 for Withdrawal of Federal Lands; Cook, Lake, and Saint Louis Counties, MN."
   },
   "hjres142": {
+   "enacted": "2026-02-18",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Disapproving the action of the District of Columbia Council in approving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025."
   },
   "hjres20": {
+   "enacted": "2025-05-09",
    "names": [
     "water heater bill"
    ],
@@ -271,6 +288,7 @@
    "title": "Providing for the reappointment of Denise O\u2019Leary as a citizen Regent of the Board of Regents of the Smithsonian Institution."
   },
   "hjres24": {
+   "enacted": "2025-05-09",
    "names": [
     "walk in cooler bill"
    ],
@@ -280,13 +298,26 @@
    ],
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Walk-In Coolers and Walk-In Freezers\"."
   },
+  "hjres42": {
+   "enacted": "2025-05-09",
+   "names": [
+    "appliance standards bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "appliance standards bill"
+   ],
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program for Appliance Standards: Certification Requirements, Labeling Requirements, and Enforcement Provisions for Certain Consumer Products and Commercial Equipment\"."
+  },
   "hjres60": {
+   "enacted": "2025-05-23",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Park Service relating to \"Glen Canyon National Recreation Area: Motor Vehicles\"."
   },
   "hjres61": {
+   "enacted": "2025-05-23",
    "names": [
     "tire emissions bill"
    ],
@@ -302,19 +333,45 @@
    "suggested": [],
    "title": "Relating to a national emergency by the President on February 1, 2025."
   },
+  "hjres75": {
+   "enacted": "2025-05-09",
+   "names": [
+    "energy conservation standards bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "energy conservation standards bill"
+   ],
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of Energy Efficiency and Renewable Energy, Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Commercial Refrigerators, Freezers, and Refrigerator-Freezers\"."
+  },
+  "hjres78": {
+   "names": [
+    "endangered species act",
+    "longfin smelt bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "endangered species act",
+    "longfin smelt bill"
+   ],
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the United States Fish and Wildlife Service relating to \"Endangered and Threatened Wildlife and Plants; Endangered Species Status for the San Francisco Bay-Delta Distinct Population Segment of the Longfin Smelt\"."
+  },
   "hjres87": {
+   "enacted": "2025-06-12",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Motor Vehicle and Engine Pollution Control Standards; Heavy-Duty Vehicle and Engine Emission Warranty and Maintenance Provisions; Advanced Clean Trucks; Zero Emission Airport Shuttle; Zero-Emission Power Train Certification; Waiver of Preemption; Notice of Decision\"."
   },
   "hjres88": {
+   "enacted": "2025-06-12",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Motor Vehicle and Engine Pollution Control Standards; Advanced Clean Cars II; Waiver of Preemption; Notice of Decision\"."
   },
   "hjres89": {
+   "enacted": "2025-06-12",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -327,6 +384,7 @@
    "title": "Withdrawing approval of the Agreement Establishing the World Trade Organization."
   },
   "hr1": {
+   "enacted": "2025-07-04",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -402,6 +460,7 @@
    "title": "Automotive National and Economic Security Act of 2026"
   },
   "hr10159": {
+   "enacted": "2026-11-20",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -416,6 +475,7 @@
    "title": "American Quantum Competitiveness Act"
   },
   "hr10167": {
+   "enacted": "2026-11-20",
    "names": [
     "penny act"
    ],
@@ -497,6 +557,7 @@
    "title": "Technical Correction to the Shoshone-Paiute Tribes of the Duck Valley Reservation Water Rights Settlement Act of 2025"
   },
   "hr1031": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -625,6 +686,7 @@
    "title": "Veterans 2nd Amendment Protection Act"
   },
   "hr1043": {
+   "enacted": "2025-12-29",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -874,6 +936,7 @@
    "title": "Veterans Accessibility Advisory Committee Act of 2025"
   },
   "hr1155": {
+   "enacted": "2026-12-09",
    "names": [
     "stolen check act",
     "tax refund act"
@@ -1069,6 +1132,7 @@
    "title": "Compressed Gas Cylinder Safety and Oversight Improvements Act of 2025"
   },
   "hr1190": {
+   "enacted": "2026-12-09",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -1111,6 +1175,7 @@
    "title": "Combating Illicit Xylazine Act"
   },
   "hr1276": {
+   "enacted": "2026-09-11",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -1133,6 +1198,7 @@
    "title": "Reorganizing Government Act of 2025"
   },
   "hr131": {
+   "dead": true,
    "names": [
     "arkansas valley conduit act"
    ],
@@ -1143,9 +1209,8 @@
    "title": "Finish the Arkansas Valley Conduit Act"
   },
   "hr1316": {
-   "names": [
-    "export control act"
-   ],
+   "enacted": "2025-08-19",
+   "names": [],
    "stage": "law",
    "suggested": [
     "export control act"
@@ -1183,6 +1248,7 @@
    "title": "Syria Terrorism Threat Assessment Act"
   },
   "hr1329": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -1364,6 +1430,7 @@
   },
   "hr1458": {
    "names": [
+    "vets act",
     "vets opportunity act"
    ],
    "stage": "first",
@@ -1399,13 +1466,38 @@
    ],
    "title": "Senior Security Act of 2025"
   },
+  "hr1479": {
+   "names": [
+    "hotel fees act",
+    "hotel transparency act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "hotel fees act",
+    "hotel transparency act"
+   ],
+   "title": "Hotel Fees Transparency Act of 2025"
+  },
   "hr1483": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "Protecting Investors\u2019 Personally Identifiable Information Act"
   },
+  "hr1486": {
+   "names": [
+    "economic espionage act",
+    "economic espionage prevention act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "economic espionage act",
+    "economic espionage prevention act"
+   ],
+   "title": "Economic Espionage Prevention Act"
+  },
   "hr1491": {
+   "enacted": "2025-12-26",
    "names": [
     "disaster tax act"
    ],
@@ -1435,6 +1527,17 @@
    ],
    "title": "Protecting Domestic Mining Act of 2025"
   },
+  "hr1503": {
+   "names": [
+    "organ trafficking bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "organ trafficking bill",
+    "forced organ harvesting act"
+   ],
+   "title": "Stop Forced Organ Harvesting Act of 2025"
+  },
   "hr151": {
    "names": [],
    "stage": "committee",
@@ -1442,8 +1545,8 @@
    "title": "Equal Representation Act of 2025"
   },
   "hr1512": {
+   "enacted": "2025-12-02",
    "names": [
-    "taiwan bill",
     "taiwan assurance bill",
     "taiwan assurance implementation bill"
    ],
@@ -1464,6 +1567,7 @@
    "title": "Federal Disaster Assistance Coordination Act"
   },
   "hr1520": {
+   "enacted": "2026-12-12",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -1482,6 +1586,18 @@
    ],
    "title": "PROTECT Taiwan Act"
   },
+  "hr1540": {
+   "names": [
+    "falun gong act",
+    "organ harvesting bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "falun gong act",
+    "organ harvesting bill"
+   ],
+   "title": "Falun Gong Protection Act"
+  },
   "hr1549": {
    "names": [
     "china financial bill",
@@ -1495,6 +1611,7 @@
    "title": "China Financial Threat Mitigation Act of 2025"
   },
   "hr1550": {
+   "enacted": "2026-11-23",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -1655,6 +1772,7 @@
    "title": "Connecting Small Businesses with Career and Technical Education Graduates Act of 2025"
   },
   "hr165": {
+   "enacted": "2025-12-19",
    "names": [
     "wounded knee bill",
     "wounded knee massacre bill"
@@ -1761,6 +1879,7 @@
    "title": "To require the Secretary of Homeland Security to designate Haiti for temporary protected status."
   },
   "hr1693": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -1779,6 +1898,7 @@
    "title": "Strategic Ports Reporting Act"
   },
   "hr1703": {
+   "enacted": "2026-11-10",
    "names": [
     "wheelchair bill"
    ],
@@ -1834,12 +1954,14 @@
    "title": "Communications Security Act"
   },
   "hr1721": {
+   "enacted": "2026-10-20",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Critical Infrastructure Manufacturing Feasibility Act"
   },
   "hr1722": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -1856,6 +1978,16 @@
     "tribal labor sovereignty act"
    ],
    "title": "Tribal Labor Sovereignty Act of 2025"
+  },
+  "hr1724": {
+   "names": [
+    "uyghur forced labor act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "uyghur forced labor act"
+   ],
+   "title": "No Dollars to Uyghur Forced Labor Act"
   },
   "hr1729": {
    "names": [
@@ -1894,6 +2026,7 @@
    "title": "To direct the Secretary of Commerce to submit to Congress a report containing an assessment of the value, cost, and feasibility of a trans-Atlantic submarine fiber optic cable connecting the contiguous United States, the United States Virgin Islands, Ghana, and Nigeria."
   },
   "hr1744": {
+   "enacted": "2026-11-03",
    "names": [
     "religious freedom act"
    ],
@@ -1999,6 +2132,16 @@
    "suggested": [],
    "title": "Financial Reporting Threshold Modernization Act"
   },
+  "hr1800": {
+   "names": [
+    "iran sanctions act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "iran sanctions act"
+   ],
+   "title": "Solidify Iran Sanctions Act of 2025"
+  },
   "hr1804": {
    "names": [],
    "stage": "first",
@@ -2006,6 +2149,7 @@
    "title": "7(a) Loan Agent Oversight Act"
   },
   "hr1809": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -2014,9 +2158,7 @@
    "title": "Great Lakes Fishery Research Reauthorization Act"
   },
   "hr181": {
-   "names": [
-    "endangered species act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "endangered species act"
@@ -2024,6 +2166,7 @@
    "title": "To amend the Endangered Species Act of 1973 to provide that artificially propagated animals shall be treated the same under that Act as naturally propagated animals, and for other purposes."
   },
   "hr1815": {
+   "enacted": "2025-07-30",
    "names": [
     "va home loan bill",
     "va home loan program bill"
@@ -2046,6 +2189,7 @@
    "title": "WOSB Accountability Act"
   },
   "hr1823": {
+   "enacted": "2026-01-20",
    "names": [
     "va budget bill",
     "va budget shortfall bill"
@@ -2092,6 +2236,7 @@
    "title": "Houthi Human Rights Accountability Act"
   },
   "hr185": {
+   "enacted": "2026-12-17",
    "names": [
     "epstein bill",
     "epstein files bill"
@@ -2120,6 +2265,7 @@
    "title": "Protecting American Industry and Labor from International Trade Crimes Act of 2026"
   },
   "hr187": {
+   "enacted": "2025-12-26",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -2137,7 +2283,6 @@
   },
   "hr1897": {
    "names": [
-    "endangered species act",
     "esa bill",
     "esa amendments bill"
    ],
@@ -2160,6 +2305,7 @@
    "title": "Bank Failure Prevention Act of 2025"
   },
   "hr1912": {
+   "enacted": "2025-12-12",
    "names": [
     "veteran fraud bill",
     "veteran fraud reimbursement bill"
@@ -2188,6 +2334,7 @@
    "title": "Anti-CBDC Surveillance State Act"
   },
   "hr1945": {
+   "enacted": "2026-11-10",
    "names": [
     "churchill museum act"
    ],
@@ -2274,6 +2421,7 @@
    "title": "Action for Dental Health Act"
   },
   "hr2004": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -2334,12 +2482,14 @@
    "title": "District of Columbia Federal Immigration Compliance Act of 2025"
   },
   "hr2066": {
+   "enacted": "2026-05-19",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Investing in All of America Act of 2025"
   },
   "hr2069": {
+   "enacted": "2026-09-11",
    "names": [
     "secret spending act"
    ],
@@ -2360,12 +2510,14 @@
    "title": "Save Our Shrimpers Act"
   },
   "hr2072": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "To require the Federal Energy Regulatory Commission to extend the time period during which licensees are required to commence construction of certain hydropower projects."
   },
   "hr2076": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -2394,6 +2546,7 @@
    "title": "Major Richard Star Act"
   },
   "hr2130": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -2461,6 +2614,7 @@
    "title": "CHIP IN for Veterans Act of 2025"
   },
   "hr2170": {
+   "enacted": "2025-09-05",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -2489,6 +2643,7 @@
    "title": "To modernize Federal firearms laws to account for advancements in technology and less-than-lethal weapons, and for other purposes."
   },
   "hr2196": {
+   "enacted": "2026-09-11",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -2515,6 +2670,7 @@
    "title": "DHS Intelligence Rotational Assignment Program and Law Enforcement Support Act"
   },
   "hr2215": {
+   "enacted": "2025-07-15",
    "names": [
     "salem maritime act"
    ],
@@ -2535,6 +2691,7 @@
    "title": "Access to Small Business Investor Capital Act"
   },
   "hr224": {
+   "enacted": "2026-01-20",
    "names": [
     "disabled veterans housing act"
    ],
@@ -2636,6 +2793,7 @@
    "title": "Strengthening Oversight of DHS Intelligence Act"
   },
   "hr2262": {
+   "dead": true,
    "names": [
     "worker flexibility act"
    ],
@@ -2656,6 +2814,7 @@
    "title": "NICS Data Reporting Act of 2026"
   },
   "hr2269": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [
@@ -2664,6 +2823,7 @@
    "title": "WIPPES Act"
   },
   "hr227": {
+   "enacted": "2026-10-20",
    "names": [
     "clergy act"
    ],
@@ -2730,6 +2890,7 @@
    "title": "Ensuring Workers Get PAID Act of 2025"
   },
   "hr2302": {
+   "enacted": "2026-12-02",
    "names": [
     "miwok land bill"
    ],
@@ -2751,7 +2912,14 @@
    ],
    "title": "Adams Memorial-Great American Heroes Act"
   },
+  "hr2313": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Celestial Time Standardization Act"
+  },
   "hr2316": {
+   "enacted": "2025-11-25",
    "names": [
     "wetlands conservation act"
    ],
@@ -2768,6 +2936,7 @@
    "title": "Northern Nevada Economic Development and Conservation Act of 2026"
   },
   "hr2319": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [
@@ -2776,6 +2945,7 @@
    "title": "Women and Lung Cancer Research and Preventive Services Act of 2025"
   },
   "hr2323": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -2800,6 +2970,7 @@
    "title": "Servicemember Residence Protection Act"
   },
   "hr2347": {
+   "enacted": "2026-12-03",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -2832,6 +3003,7 @@
    "title": "CREATE AI Act of 2026"
   },
   "hr2388": {
+   "enacted": "2026-10-20",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -2847,7 +3019,18 @@
    ],
    "title": "Maritime Supply Chain Security Act"
   },
+  "hr2392": {
+   "names": [
+    "stablecoin bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "stablecoin bill"
+   ],
+   "title": "STABLE Act of 2025"
+  },
   "hr2400": {
+   "enacted": "2026-12-02",
    "names": [
     "pit river bill"
    ],
@@ -2887,6 +3070,16 @@
    ],
    "title": "Guidance Clarity Act of 2025"
   },
+  "hr2416": {
+   "names": [
+    "taiwan solidarity act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "taiwan solidarity act"
+   ],
+   "title": "Taiwan International Solidarity Act"
+  },
   "hr2441": {
    "names": [
     "investor disclosure act"
@@ -2924,6 +3117,7 @@
    "title": "Expanding Appalachia\u2019s Broadband Access Act"
   },
   "hr2478": {
+   "enacted": "2026-12-09",
    "names": [
     "financial exploitation prevention act"
    ],
@@ -2952,6 +3146,7 @@
    "title": "Securing Semiconductor Supply Chains Act of 2025"
   },
   "hr2481": {
+   "enacted": "2026-10-20",
    "names": [
     "romance scam act",
     "romance scam prevention act"
@@ -2964,6 +3159,7 @@
    "title": "Romance Scam Prevention Act"
   },
   "hr2483": {
+   "enacted": "2025-12-01",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -3279,6 +3475,7 @@
    "title": "Destruction of Hazardous Imports Act"
   },
   "hr2716": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -3359,6 +3556,7 @@
    "title": "PLAN for Broadband Act"
   },
   "hr2808": {
+   "enacted": "2025-09-05",
    "names": [
     "privacy protection act"
    ],
@@ -3383,6 +3581,7 @@
    "title": "Grizzly Bear State Management Act"
   },
   "hr2815": {
+   "enacted": "2026-05-19",
    "names": [
     "cape fox land bill",
     "cape fox land entitlement bill"
@@ -3405,6 +3604,7 @@
    "title": "FDA Modernization Act 3.0"
   },
   "hr2827": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -3538,6 +3738,12 @@
    ],
    "title": "American Entrepreneurs First Act of 2025"
   },
+  "hr2968": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Business over Ballots Act"
+  },
   "hr2978": {
    "names": [
     "guard act"
@@ -3641,6 +3847,7 @@
    "title": "Common Cents Act"
   },
   "hr3087": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -3701,6 +3908,16 @@
    ],
    "title": "Ernest Peltz Accrued Veterans Benefits Act"
   },
+  "hr3132": {
+   "names": [
+    "veterans choice act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "veterans choice act"
+   ],
+   "title": "CHOICE for Veterans Act of 2025"
+  },
   "hr3157": {
    "names": [],
    "stage": "committee",
@@ -3736,6 +3953,7 @@
    "title": "National Earthquake Hazards Reduction Program Reauthorization Act of 2025"
   },
   "hr3170": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -3900,6 +4118,7 @@
    "title": "Equal Opportunity for All Investors Act of 2025"
   },
   "hr3340": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -3975,6 +4194,7 @@
    "title": "Enhancing Multi-Class Share Disclosures Act"
   },
   "hr3377": {
+   "enacted": "2026-03-26",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -4057,6 +4277,7 @@
    "title": "TRAVEL Act of 2025"
   },
   "hr3410": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [
@@ -4260,6 +4481,7 @@
    "title": "Stop Illegal Entry Act of 2025"
   },
   "hr3490": {
+   "enacted": "2026-06-09",
    "names": [
     "esophageal cancer act"
    ],
@@ -4318,6 +4540,7 @@
    "title": "Northern Mariana Islands Small Business Access Act"
   },
   "hr3497": {
+   "enacted": "2026-05-28",
    "names": [
     "medal of sacrifice act"
    ],
@@ -4377,6 +4600,12 @@
    "suggested": [],
    "title": "Protect LNG Act of 2025"
   },
+  "hr36": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "MEGOBARI Act"
+  },
   "hr3613": {
    "names": [
     "foreign military sales act"
@@ -4408,6 +4637,7 @@
    "title": "Securing America\u2019s Critical Minerals Supply Act"
   },
   "hr3620": {
+   "enacted": "2026-10-20",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -4454,6 +4684,7 @@
    "title": "ACCESS Act of 2025"
   },
   "hr3657": {
+   "enacted": "2026-09-25",
    "names": [
     "hydropower licensing act"
    ],
@@ -4815,6 +5046,12 @@
    ],
    "title": "PEARL Act"
   },
+  "hr397": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To designate the facility of the United States Postal Service located at 216 Cumberland Street in Rochester, New York, as the \"Minister Franklin Florence Memorial Post Office\"."
+  },
   "hr3978": {
    "names": [
     "nuclear fuel bill",
@@ -4843,6 +5080,7 @@
    "title": "Geothermal Cost-Recovery Authority Act of 2025"
   },
   "hr4": {
+   "enacted": "2025-07-24",
    "names": [
     "rescissions act"
    ],
@@ -4913,6 +5151,7 @@
    "title": "Unrecognized Southeast Alaska Native Communities Recognition and Compensation Act"
   },
   "hr410": {
+   "enacted": "2025-12-26",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -4977,6 +5216,7 @@
    "title": "Federal Maritime Commission Reauthorization Act of 2025"
   },
   "hr42": {
+   "enacted": "2025-07-07",
    "names": [
     "alaska native settlement act",
     "alaska native settlement trust act"
@@ -5184,6 +5424,7 @@
    "title": "MAWS Act of 2026"
   },
   "hr43": {
+   "enacted": "2025-07-07",
    "names": [
     "alaska lands act"
    ],
@@ -5204,9 +5445,8 @@
    "title": "DUMP Red Tape Act"
   },
   "hr4307": {
-   "names": [
-    "human trafficking act"
-   ],
+   "enacted": "2026-10-20",
+   "names": [],
    "stage": "law",
    "suggested": [
     "human trafficking act"
@@ -5232,6 +5472,7 @@
    "title": "Hospital Inpatient Services Modernization Act"
   },
   "hr4323": {
+   "enacted": "2026-01-23",
    "names": [
     "trafficking victims relief act",
     "trafficking relief act"
@@ -5270,7 +5511,9 @@
    "title": "PEACE Act of 2025"
   },
   "hr4348": {
-   "names": [],
+   "names": [
+    "tick act"
+   ],
    "stage": "first",
    "suggested": [
     "tick act"
@@ -5339,10 +5582,8 @@
    "title": "Muslim Brotherhood Terrorist Designation Act of 2025"
   },
   "hr4405": {
-   "names": [
-    "epstein act",
-    "epstein files act"
-   ],
+   "enacted": "2025-11-19",
+   "names": [],
    "stage": "law",
    "suggested": [
     "epstein act",
@@ -5419,9 +5660,8 @@
    "title": "SMART Act of 2025"
   },
   "hr4446": {
-   "names": [
-    "vets act"
-   ],
+   "enacted": "2026-01-20",
+   "names": [],
    "stage": "law",
    "suggested": [
     "vets act"
@@ -5461,6 +5701,7 @@
    "title": "To amend chapters 4, 10, and 131 of title 5, United States Code, as necessary to keep those chapters current and to correct related technical errors."
   },
   "hr4467": {
+   "enacted": "2026-10-20",
    "names": [
     "vicksburg park bill"
    ],
@@ -5529,6 +5770,7 @@
    "title": "Export Controls Enforcement Act"
   },
   "hr452": {
+   "enacted": "2025-12-12",
    "names": [
     "miracle on ice act",
     "miracle on ice congressional act"
@@ -5621,6 +5863,7 @@
    "title": "Small Business Payment for Performance Act of 2026"
   },
   "hr4624": {
+   "enacted": "2026-12-10",
    "names": [
     "boxing act"
    ],
@@ -5667,6 +5910,7 @@
    "title": "Whistleblower Protection Act of 2025"
   },
   "hr4647": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -5764,6 +6008,16 @@
    ],
    "title": "National Security, Department of State, and Related Programs Appropriations Act, 2026"
   },
+  "hr478": {
+   "names": [
+    "bank formation act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "bank formation act"
+   ],
+   "title": "Promoting New Bank Formation Act"
+  },
   "hr4795": {
    "names": [
     "israel boycott bill"
@@ -5793,6 +6047,7 @@
    "title": "D. C. Criminal Reforms to Immediately Make Everyone Safe Act of 2025"
   },
   "hr4930": {
+   "enacted": "2026-11-23",
    "names": [
     "intellectual property bill"
    ],
@@ -6031,6 +6286,7 @@
    "title": "Retire through Ownership Act"
   },
   "hr517": {
+   "enacted": "2025-07-24",
    "names": [
     "disaster tax relief act"
    ],
@@ -6158,6 +6414,7 @@
    "title": "District of Columbia Cash Bail Reform Act of 2025"
   },
   "hr5235": {
+   "enacted": "2026-12-09",
    "names": [
     "federal contracting act"
    ],
@@ -6216,6 +6473,7 @@
    "title": "To provide for the public diplomacy authorities of the Department of State, and for other purposes."
   },
   "hr5254": {
+   "enacted": "2026-12-02",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -6264,6 +6522,7 @@
    "title": "Community Bank LIFT Act"
   },
   "hr5284": {
+   "enacted": "2026-11-20",
    "names": [
     "social security retirement bill"
    ],
@@ -6288,6 +6547,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "DFC Modernization Act of 2025"
+  },
+  "hr530": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "ACES Act"
   },
   "hr5300": {
    "names": [],
@@ -6332,6 +6597,7 @@
    "title": "Community Bank Deposit Access Act of 2025"
   },
   "hr5334": {
+   "enacted": "2026-09-18",
    "names": [
     "russia sanctions act"
    ],
@@ -6374,6 +6640,7 @@
    "title": "Kleptocracy Asset Recovery Rewards Program Act"
   },
   "hr5345": {
+   "enacted": "2026-10-07",
    "names": [
     "identity theft act"
    ],
@@ -6428,6 +6695,7 @@
    "title": "To name the Department of Veterans Affairs multispecialty clinic in Marietta, Georgia, as the \"Colonel Michael H. Boyce Department of Veterans Affairs Multispecialty Clinic\"."
   },
   "hr5366": {
+   "enacted": "2026-09-11",
    "names": [
     "disaster tax relief act"
    ],
@@ -6438,6 +6706,7 @@
    "title": "Doug LaMalfa Federal Disaster Tax Relief Certainty Act"
   },
   "hr5371": {
+   "enacted": "2025-11-12",
    "names": [
     "continuing appropriations act",
     "continuing appropriations agriculture act",
@@ -6526,6 +6795,7 @@
    "title": "Strengthening Agency Management and Oversight of Software Assets Act"
   },
   "hr5470": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -6620,6 +6890,7 @@
    "title": "NFIP Extension Act of 2026"
   },
   "hr5578": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [
@@ -6739,6 +7010,7 @@
    "title": "Non-Domiciled CDL Integrity Act"
   },
   "hr5694": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -6955,6 +7227,7 @@
    "title": "To authorize leases of up to 99 years for land held in trust for federally recognized Indian Tribes."
   },
   "hr5911": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -7106,6 +7379,7 @@
    "title": "ASAP Act"
   },
   "hr6152": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -7114,6 +7388,7 @@
    "title": "Foreign Robocall Elimination Act"
   },
   "hr6162": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [
@@ -7121,13 +7396,23 @@
    ],
    "title": "Albuquerque Indian School Act of 2025"
   },
+  "hr617": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "music tourism act"
+   ],
+   "title": "American Music Tourism Act of 2025"
+  },
   "hr618": {
+   "enacted": "2025-07-15",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Apex Area Technical Corrections Act"
   },
   "hr6194": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -7196,6 +7481,7 @@
    "title": "To designate the facility of the United States Postal Service located at 13355 North Lon Adams Road in Marana, Arizona, as the \"Mayor Ed Honea Memorial Post Office\"."
   },
   "hr625": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -7364,6 +7650,7 @@
    "title": "Air Permitting Improvements to Protect National Security Act of 2025"
   },
   "hr6380": {
+   "enacted": "2026-10-20",
    "names": [
     "chiricahua national park act"
    ],
@@ -7573,6 +7860,7 @@
    "title": "Student Financial Clarity Act of 2025"
   },
   "hr6500": {
+   "enacted": "2026-09-02",
    "names": [
     "continuing appropriations act"
    ],
@@ -7777,6 +8065,7 @@
    "title": "High-Capacity Grid Act"
   },
   "hr6644": {
+   "enacted": "2026-07-11",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -7943,6 +8232,7 @@
    "title": "Federal Program Integrity and Fraud Prevention Act of 2026"
   },
   "hr6938": {
+   "enacted": "2026-01-23",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -7959,6 +8249,7 @@
    "title": "Supporting Pregnant and Parenting Women and Families Act"
   },
   "hr695": {
+   "enacted": "2025-12-01",
    "names": [
     "medal of honor act"
    ],
@@ -8057,6 +8348,7 @@
    "title": "Financial Services and General Government and National Security, Department of State, and Related Programs Appropriations Act, 2026"
   },
   "hr7022": {
+   "enacted": "2026-10-22",
    "names": [
     "mystic alerts act"
    ],
@@ -8218,9 +8510,8 @@
    "title": "Water Power Research and Development Reauthorization Act"
   },
   "hr7147": {
-   "names": [
-    "homeland security act"
-   ],
+   "enacted": "2026-04-30",
+   "names": [],
    "stage": "law",
    "suggested": [
     "homeland security act"
@@ -8228,6 +8519,7 @@
    "title": "Homeland Security and Further Additional Continuing Appropriations Act, 2026."
   },
   "hr7148": {
+   "enacted": "2026-02-03",
    "names": [
     "appropriations bill"
    ],
@@ -8258,6 +8550,7 @@
    "title": "Clarity for Compensation Act"
   },
   "hr7194": {
+   "enacted": "2026-03-26",
    "names": [
     "medal of honor act"
    ],
@@ -8268,6 +8561,7 @@
    "title": "Nicholas Dockery Medal of Honor Act"
   },
   "hr7211": {
+   "enacted": "2026-03-26",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -8284,6 +8578,7 @@
    "title": "Crow Revenue Act"
   },
   "hr7250": {
+   "enacted": "2026-09-25",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -8314,6 +8609,7 @@
    "title": "Energy Emergency Leadership Act"
   },
   "hr726": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -8603,7 +8899,9 @@
    "title": "Stop Chinese Fentanyl Act of 2025"
   },
   "hr7487": {
-   "names": [],
+   "names": [
+    "hydropower bill"
+   ],
    "stage": "committee",
    "suggested": [
     "hydropower bill"
@@ -8929,11 +9227,8 @@
    "title": "Stop Child Care Scams Act of 2026"
   },
   "hr7730": {
-   "names": [
-    "bankruptcy act",
-    "bankruptcy threshold act",
-    "bankruptcy threshold adjustment act"
-   ],
+   "enacted": "2026-11-10",
+   "names": [],
    "stage": "law",
    "suggested": [
     "bankruptcy act",
@@ -8977,6 +9272,7 @@
    "title": "NOAA Weather Radio Modernization Act"
   },
   "hr7831": {
+   "enacted": "2026-10-20",
    "names": [
     "drill act"
    ],
@@ -8987,6 +9283,7 @@
    "title": "License to Drill Act"
   },
   "hr7834": {
+   "enacted": "2026-12-02",
    "names": [
     "cloud storage act"
    ],
@@ -9360,6 +9657,7 @@
    "title": "Responsible Cormorant Management and Control Act of 2026"
   },
   "hr820": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -9377,6 +9675,7 @@
    "title": "To amend the Export Control Reform Act of 2018 to provide for a ten-year statute of limitations for export control violations."
   },
   "hr8205": {
+   "enacted": "2026-11-03",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -9532,6 +9831,7 @@
    "title": "USA 6G Global Leadership Act"
   },
   "hr8322": {
+   "enacted": "2026-04-18",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -9556,6 +9856,7 @@
    "title": "RURAL Healthcare Act"
   },
   "hr8352": {
+   "enacted": "2026-11-20",
    "names": [
     "criminal history act",
     "criminal history access act"
@@ -9590,6 +9891,7 @@
    "title": "Monitor Accountability Act"
   },
   "hr837": {
+   "enacted": "2026-10-20",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -9662,6 +9964,7 @@
    "title": "Pet and Livestock Protection Act"
   },
   "hr8454": {
+   "enacted": "2026-12-02",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -9712,6 +10015,7 @@
    "title": "ZOMBIE Act"
   },
   "hr8473": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -9770,6 +10074,7 @@
    "title": "Pechanga Band of Indians Water Rights Settlement Technical Amendments Act"
   },
   "hr8552": {
+   "enacted": "2026-11-23",
    "names": [
     "veterans compensation bill",
     "veterans compensation cost bill"
@@ -9786,6 +10091,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "To designate a building of the Chancery of the United States in Pristina, Kosovo, as the \"Eliot L. Engel Building\"."
+  },
+  "hr859": {
+   "names": [
+    "smart device act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "smart device act"
+   ],
+   "title": "Informing Consumers about Smart Devices Act"
   },
   "hr8595": {
    "names": [],
@@ -9832,6 +10147,17 @@
     "indian health parity act"
    ],
    "title": "Indian Health Service Emergency Claims Parity Act"
+  },
+  "hr866": {
+   "names": [
+    "router act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "router act",
+    "router bill"
+   ],
+   "title": "ROUTERS Act"
   },
   "hr8660": {
    "names": [],
@@ -10020,7 +10346,9 @@
    "title": "Next-Generation Geothermal Research and Development Act"
   },
   "hr8800": {
-   "names": [],
+   "names": [
+    "defense bill"
+   ],
    "stage": "first",
    "suggested": [
     "defense bill"
@@ -10032,6 +10360,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "DC ROADS Act"
+  },
+  "hr881": {
+   "names": [
+    "confucius institute bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "confucius institute bill"
+   ],
+   "title": "DHS Restrictions on Confucius Institutes and Chinese Entities of Concern Act"
   },
   "hr8822": {
    "names": [
@@ -10262,6 +10600,18 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 80 Atlantic Avenue in Oceanside, New York, as the \"Detective Luis G. Alvarez Post Office\"."
+  },
+  "hr906": {
+   "names": [
+    "foreign act",
+    "foreign adversary act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "foreign act",
+    "foreign adversary act"
+   ],
+   "title": "Foreign Adversary Communications Transparency Act"
   },
   "hr9084": {
    "names": [
@@ -10750,6 +11100,7 @@
    "title": "Department of Defense Appropriations Act, 2027"
   },
   "hr9496": {
+   "enacted": "2026-12-09",
    "names": [
     "hostage tax bill"
    ],
@@ -10767,6 +11118,7 @@
   },
   "hr9498": {
    "names": [
+    "taxpayer advocate act",
     "taxpayer advocate participation act"
    ],
    "stage": "first",
@@ -10825,6 +11177,7 @@
    "title": "Tax Exempt Hospital Transparency Act"
   },
   "hr952": {
+   "enacted": "2026-10-22",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -11081,6 +11434,7 @@
    "title": "Health Care Price Certainty for All Americans Act"
   },
   "hr970": {
+   "enacted": "2025-12-12",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -11097,6 +11451,7 @@
    "title": "Reshoring American Manufacturing Act of 2026"
   },
   "hr972": {
+   "enacted": "2026-05-19",
    "names": [
     "sloan canyon bill",
     "sloan canyon conservation bill"
@@ -11147,10 +11502,21 @@
    "title": "Restoring Integrity and Efficiency to Inspector General Oversight Act of 2026"
   },
   "hr973": {
+   "enacted": "2026-12-09",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Setting Consumer Standards for Lithium-Ion Batteries Act"
+  },
+  "hr976": {
+   "names": [
+    "1071 repeal act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "1071 repeal act"
+   ],
+   "title": "1071 Repeal to Protect Small Business Lending Act"
   },
   "hr9770": {
    "names": [],
@@ -11225,6 +11591,7 @@
    "title": "Veterans Readiness and Employment Improvement Act of 2025"
   },
   "hr983": {
+   "enacted": "2025-12-12",
    "names": [
     "gi bill fairness act"
    ],
@@ -11251,9 +11618,8 @@
    "title": "To amend title 36, United States Code, to move the place of incorporation and domicile of the National Woman\u2019s Relief Corps to Illinois, to move the principal office of such Corps to Murphysboro, Illinois, and for other purposes."
   },
   "hr997": {
-   "names": [
-    "taxpayer advocate act"
-   ],
+   "enacted": "2026-11-10",
+   "names": [],
    "stage": "law",
    "suggested": [
     "taxpayer advocate act"
@@ -11261,6 +11627,7 @@
    "title": "National Taxpayer Advocate Enhancement Act of 2025"
   },
   "hr998": {
+   "enacted": "2025-11-25",
    "names": [
     "taxpayer help act"
    ],
@@ -11301,6 +11668,7 @@
    "title": "Providing for consideration of the Senate amendments to the bill (H.R. 7148) making further consolidated appropriations for the fiscal year ending September 30, 2026, and for other purposes; providing for consideration of the joint resolution (H.J. Res. 142) disapproving the action of the District of Columbia Council in approving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025; and providing for consideration of the bill (H.R. 4090) to codify certain provisions of certain Executive Orders relating to domestic mining and hardrock mineral resources, and for other purposes."
   },
   "hres1042": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
@@ -11391,6 +11759,7 @@
    "title": "Providing for consideration of the bill (H.R. 6387) to amend the Clean Air Act to require revisions to regulations governing the review and handling of air quality monitoring data influenced by exceptional events or actions to mitigate wildfire risk; providing for consideration of the bill (H.R. 6398) to amend the Clean Air Act relating to review by the Environmental Protection Agency of proposed legislation; providing for consideration of the bill (H.R. 6409) to amend the Clean Air Act to clarify standards for emissions emanating from outside of the United States, and for other purposes; and providing for consideration of the resolution (H. Res. 1156) expressing support for tax policies that support working families."
   },
   "hres1175": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
@@ -11665,14 +12034,16 @@
    "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 1520, with an amendment."
   },
   "hres1691": {
+   "dead": true,
    "names": [],
-   "stage": "introduced",
+   "stage": "committee",
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 11244) to authorize appropriations for fiscal year 2027 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, to prescribe military personnel strengths for such fiscal year, and for other purposes; providing for consideration of the bill (H.R. 11245) to reauthorize title VII of the Foreign Intelligence Surveillance Act of 1978, and for other purposes; and for other purposes."
   },
   "hres1692": {
+   "dead": true,
    "names": [],
-   "stage": "introduced",
+   "stage": "committee",
    "suggested": [
     "name image likeness act",
     "student athlete bill"
@@ -11704,8 +12075,9 @@
    "title": "Providing for consideration of the bill (S. 4668) to protect the name, image, and likeness rights of, and provide protections for, student athletes and to promote fair competition among intercollegiate athletics, and for other purposes."
   },
   "hres1699": {
+   "dead": true,
    "names": [],
-   "stage": "introduced",
+   "stage": "committee",
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 11244) to authorize appropriations for fiscal year 2027 for military activities of the Department of Defense, for military construction, and for defense activities of the Department of Energy, to prescribe military personnel strengths for such fiscal year, and for other purposes, and providing for disposition of the Senate amendment to the bill (H.R. 2306) to reauthorize the Adams Memorial Commission, and for other purposes."
   },
@@ -11768,6 +12140,12 @@
    "stage": "introduced",
    "suggested": [],
    "title": "Expressing support for the designation of May 2025 as Renewable Fuels Month to recognize the important role that renewable fuels play in reducing carbon impacts, lowering fuel prices for consumers, supporting rural communities, and lessening reliance on foreign adversaries."
+  },
+  "hres377": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 276) to rename the Gulf of Mexico as the \u2018\u2018Gulf of America\u201d, and providing for consideration of the bill (H.R. 881) to establish Department of Homeland Security funding restrictions on institutions of higher education that have a relationship with Confucius Institutes, and for other purposes."
   },
   "hres405": {
    "names": [],
@@ -12038,6 +12416,7 @@
    "title": "Electing Members to certain standing committees of the House of Representatives."
   },
   "hres888": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
@@ -12178,6 +12557,7 @@
    "title": "A bill to establish an Ambassador-at-Large for Arctic Affairs."
   },
   "s1003": {
+   "enacted": "2026-06-26",
    "names": [
     "shark alert act"
    ],
@@ -12188,9 +12568,8 @@
    "title": "Lulu\u2019s Law"
   },
   "s1020": {
-   "names": [
-    "hydropower bill"
-   ],
+   "enacted": "2026-05-11",
+   "names": [],
    "stage": "law",
    "suggested": [
     "hydropower bill"
@@ -12228,6 +12607,7 @@
    "title": "Preventing Child Trafficking Act of 2025"
   },
   "s105": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -12253,6 +12633,7 @@
    "title": "A bill to amend the John D. Dingell, Jr. Conservation, Management, and Recreation Act to reauthorize the National Volcano Early Warning and Monitoring System, and for other purposes."
   },
   "s1055": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [
@@ -12271,9 +12652,8 @@
    "title": "National STEM Week Act"
   },
   "s1071": {
-   "names": [
-    "defense bill"
-   ],
+   "enacted": "2025-12-18",
+   "names": [],
    "stage": "law",
    "suggested": [
     "defense bill"
@@ -12554,6 +12934,7 @@
    "title": "A bill to extend the authority for modifications to the Second Division Memorial in the District of Columbia."
   },
   "s1363": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -12570,6 +12951,7 @@
    "title": "Protecting Global Fisheries Act of 2026"
   },
   "s1376": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -12672,7 +13054,9 @@
    "title": "SAVES Act of 2025"
   },
   "s1442": {
-   "names": [],
+   "names": [
+    "human trafficking act"
+   ],
    "stage": "committee",
    "suggested": [
     "human trafficking act"
@@ -12686,6 +13070,7 @@
    "title": "University of Utah Research Park Act"
   },
   "s146": {
+   "enacted": "2025-05-19",
    "names": [
     "take it down act"
    ],
@@ -12712,6 +13097,7 @@
    "title": "Finding ORE Act"
   },
   "s1467": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [
@@ -12785,6 +13171,7 @@
    "title": "Civil Rights Cold Case Records Collection Reauthorization Act"
   },
   "s1513": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -12815,6 +13202,7 @@
    "title": "Water Research Optimization Act of 2025"
   },
   "s1525": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [
@@ -12930,9 +13318,8 @@
    "title": "PARTNER with ASEAN, CERN, and PIF Act"
   },
   "s1582": {
-   "names": [
-    "stablecoin act"
-   ],
+   "enacted": "2025-07-18",
+   "names": [],
    "stage": "law",
    "suggested": [
     "stablecoin act"
@@ -12956,6 +13343,7 @@
    "title": "Improving Police CARE Act"
   },
   "s1596": {
+   "enacted": "2025-07-24",
    "names": [
     "jocelyn nungaray act"
    ],
@@ -12966,6 +13354,7 @@
    "title": "Jocelyn Nungaray National Wildlife Refuge Act"
   },
   "s160": {
+   "enacted": "2025-06-12",
    "names": [
     "aerial firefighting act",
     "aerial firefighting enhancement act"
@@ -13271,6 +13660,7 @@
    "title": "Critical Access for Veterans Care Act"
   },
   "s1872": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -13305,6 +13695,7 @@
    "title": "DISRUPT Act"
   },
   "s1884": {
+   "enacted": "2026-04-13",
    "names": [
     "holocaust art recovery act"
    ],
@@ -13381,6 +13772,7 @@
    "title": "BARK Act of 2025"
   },
   "s195": {
+   "enacted": "2026-10-09",
    "names": [
     "music tourism act"
    ],
@@ -13433,12 +13825,14 @@
    "title": "Strategic Grazing to Reduce Risk of Wildfire Act"
   },
   "s2": {
+   "enacted": "2026-06-10",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "Secure America Act"
   },
   "s201": {
+   "enacted": "2025-08-14",
    "names": [
     "aircrew cancer act"
    ],
@@ -13483,6 +13877,7 @@
    "title": "TRAPS Act"
   },
   "s2033": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -13520,6 +13915,7 @@
    "title": "Nuclear REFUEL Act of 2025"
   },
   "s2098": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -13596,10 +13992,8 @@
    "title": "China Exchange Rate Transparency Act of 2025"
   },
   "s216": {
-   "names": [
-    "save our seas act",
-    "save our seas 2 act"
-   ],
+   "enacted": "2025-12-26",
+   "names": [],
    "stage": "law",
    "suggested": [
     "save our seas act",
@@ -13632,6 +14026,7 @@
    "title": "Srebrenica Genocide Remembrance Act of 2025"
   },
   "s222": {
+   "enacted": "2026-01-14",
    "names": [
     "whole milk act"
    ],
@@ -13660,9 +14055,7 @@
    "title": "Critical Undersea Infrastructure Resilience Initiative Act"
   },
   "s2224": {
-   "names": [
-    "taiwan solidarity act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "taiwan solidarity act"
@@ -13764,6 +14157,7 @@
    "title": "A bill to transfer administrative jurisdiction over certain parcels of Federal land in Harpers Ferry, West Virginia, and for other purposes."
   },
   "s2283": {
+   "enacted": "2025-12-18",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -13788,6 +14182,7 @@
    "title": "National Defense Authorization Act for Fiscal Year 2026"
   },
   "s2301": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -13943,6 +14338,7 @@
    "title": "Crow Revenue Act"
   },
   "s2392": {
+   "enacted": "2025-11-25",
    "names": [
     "veterans compensation act",
     "veterans compensation cost act"
@@ -13955,6 +14351,7 @@
    "title": "Veterans\u2019 Compensation Cost-of-Living Adjustment Act of 2025"
   },
   "s2393": {
+   "enacted": "2026-06-09",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -13973,9 +14370,8 @@
    "title": "CARING for Our Veterans Health Act of 2025"
   },
   "s2398": {
-   "names": [
-    "tick act"
-   ],
+   "enacted": "2026-09-30",
+   "names": [],
    "stage": "law",
    "suggested": [
     "tick act"
@@ -13989,6 +14385,7 @@
    "title": "A bill to designate the facility of the United States Postal Service located at 154 First Avenue East in Jerome, Idaho, as the \"Representative Maxine Bell Post Office\"."
   },
   "s240": {
+   "enacted": "2026-10-15",
    "names": [
     "crow water rights bill"
    ],
@@ -13999,6 +14396,7 @@
    "title": "Crow Tribe Water Rights Settlement Amendments Act of 2025"
   },
   "s2403": {
+   "enacted": "2026-10-15",
    "names": [
     "esop act"
    ],
@@ -14023,6 +14421,7 @@
    "title": "Department of the Interior, Environment, and Related Agencies Appropriations Act, 2026"
   },
   "s2432": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -14125,6 +14524,7 @@
    "title": "GOOD Act"
   },
   "s254": {
+   "enacted": "2026-06-12",
    "names": [
     "marine mammal bill",
     "alaska native act"
@@ -14292,6 +14692,7 @@
    "title": "Foreign Adversary Communications Transparency Act"
   },
   "s260": {
+   "enacted": "2025-11-25",
    "names": [
     "breast milk bill",
     "baby formula act"
@@ -14358,6 +14759,7 @@
    "title": "Foreign Robocall Elimination Act"
   },
   "s2677": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [
@@ -14390,6 +14792,7 @@
    "title": "United States - Taiwan Partnership in the Americas Act"
   },
   "s269": {
+   "enacted": "2026-02-10",
    "names": [
     "deceased payments act"
    ],
@@ -14436,6 +14839,7 @@
    "title": "Duplication Scoring Act of 2025"
   },
   "s2735": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -14484,6 +14888,7 @@
    "title": "Advisory Committee on the Records of Congress Sunset Act"
   },
   "s2767": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -14534,6 +14939,7 @@
    "title": "Katahdin Woods and Waters National Monument Access Act"
   },
   "s283": {
+   "enacted": "2026-10-15",
    "names": [
     "seafood enforcement act"
    ],
@@ -14544,6 +14950,7 @@
    "title": "Illegal Red Snapper and Tuna Enforcement Act"
   },
   "s284": {
+   "enacted": "2025-12-26",
    "names": [
     "congressional award act",
     "congressional award program act",
@@ -14564,6 +14971,7 @@
    "title": "Marcella LeBeau Recognition Act"
   },
   "s2878": {
+   "enacted": "2025-12-26",
    "names": [
     "great lakes fishery act"
    ],
@@ -14610,6 +15018,7 @@
    "title": "Youth Poisoning Protection Act"
   },
   "s290": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -14630,6 +15039,7 @@
    "title": "SHADOW Fleet Sanctions Act of 2026"
   },
   "s291": {
+   "dead": true,
    "names": [
     "colorado river conservation act"
    ],
@@ -14674,6 +15084,7 @@
    "title": "Scam Compound Accountability and Mobilization Act"
   },
   "s296": {
+   "dead": true,
    "names": [
     "arkansas valley conduit act"
    ],
@@ -14772,7 +15183,10 @@
    "title": "ENFORCE Act"
   },
   "s3022": {
-   "names": [],
+   "names": [
+    "save our seas act",
+    "save our seas 2 act"
+   ],
    "stage": "first",
    "suggested": [
     "save our seas act",
@@ -14823,6 +15237,7 @@
    "title": "GUARD Act"
   },
   "s307": {
+   "enacted": "2026-09-16",
    "names": [
     "prison safety act"
    ],
@@ -14833,6 +15248,7 @@
    "title": "Prison Staff Safety Enhancement Act"
   },
   "s3095": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
@@ -14912,6 +15328,7 @@
    "title": "988 Lifeline Location Improvement Act of 2026"
   },
   "s32": {
+   "enacted": "2026-09-16",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -15000,12 +15417,14 @@
    "title": "HONOR Act"
   },
   "s3270": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 3570 Olney Laytonsville Road in Olney, Maryland, as the \"Edward L. Ramsey Olney Post Office Building\"."
   },
   "s3294": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -15043,9 +15462,8 @@
    "title": "LINC VA Act"
   },
   "s331": {
-   "names": [
-    "fentanyl act"
-   ],
+   "enacted": "2025-07-16",
+   "names": [],
    "stage": "law",
    "suggested": [
     "fentanyl act"
@@ -15053,6 +15471,7 @@
    "title": "HALT Fentanyl Act"
   },
   "s3313": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -15131,6 +15550,7 @@
    "title": "National Museum of the Blind People\u2019s Movement Act"
   },
   "s3373": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -15164,8 +15584,8 @@
    "title": "Purple Heart Veterans Education Act of 2025"
   },
   "s3424": {
+   "enacted": "2026-02-06",
    "names": [
-    "bankruptcy act",
     "bankruptcy administration act"
    ],
    "stage": "law",
@@ -15182,6 +15602,7 @@
    "title": "Caring for Veterans and Strengthening National Security Act"
   },
   "s3444": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -15204,6 +15625,7 @@
    "title": "National Programmable Cloud Laboratories Network Act of 2025"
   },
   "s3475": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -15262,6 +15684,7 @@
    "title": "FLOWS Act"
   },
   "s3524": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -15294,6 +15717,7 @@
    "title": "FDA Modernization Act 3.0"
   },
   "s356": {
+   "enacted": "2025-12-18",
    "names": [
     "secure rural schools act",
     "secure rural schools reauthorization act",
@@ -15308,6 +15732,7 @@
    "title": "Secure Rural Schools Reauthorization Act of 2025"
   },
   "s3573": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -15346,6 +15771,7 @@
    "title": "A bill to allow certain Federal minerals to be mined consistent with the Bull Mountains Mining Plan Modification, and for other purposes."
   },
   "s3630": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -15390,6 +15816,7 @@
    "title": "FAA SMS Compliance Review Act of 2026"
   },
   "s3705": {
+   "enacted": "2026-02-18",
    "names": [
     "time capsule act"
    ],
@@ -15400,6 +15827,7 @@
    "title": "Semiquincentennial Congressional Time Capsule Act"
   },
   "s3715": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -15474,6 +15902,7 @@
    "title": "A bill to direct the Secretary of the Interior to carry out a feasibility study on a selective water withdrawal system at Glen Canyon Dam, and for other purposes."
   },
   "s3747": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -15609,6 +16038,7 @@
    "title": "Aviation Innovation and Global Competitiveness Act"
   },
   "s389": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -15679,8 +16109,8 @@
    "title": "TREY'S Law"
   },
   "s3971": {
+   "enacted": "2026-04-13",
    "names": [
-    "small business act",
     "small business innovation act"
    ],
    "stage": "law",
@@ -15691,7 +16121,11 @@
    "title": "Small Business Innovation and Economic Security Act"
   },
   "s3977": {
-   "names": [],
+   "names": [
+    "bankruptcy bill",
+    "bankruptcy threshold bill",
+    "bankruptcy threshold adjustment bill"
+   ],
    "stage": "first",
    "suggested": [
     "bankruptcy bill",
@@ -15701,6 +16135,7 @@
    "title": "Bankruptcy Threshold Adjustment Act of 2026"
   },
   "s3984": {
+   "dead": true,
    "names": [
     "international religious freedom act"
    ],
@@ -15755,6 +16190,7 @@
    "title": "A bill to take certain land in the State of California into trust for the benefit of the Pechanga Band of Indians, and for other purposes."
   },
   "s4079": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -15779,6 +16215,7 @@
    "title": "Love Lives On Act of 2025"
   },
   "s4103": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -15829,6 +16266,7 @@
    "title": "End Special Treatment for Congress at Airports Act of 2026"
   },
   "s4138": {
+   "enacted": "2026-03-20",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -15901,6 +16339,7 @@
    "title": "Youth AI Privacy Act"
   },
   "s423": {
+   "enacted": "2025-08-14",
    "names": [
     "pro veterans act"
    ],
@@ -15927,6 +16366,7 @@
    "title": "WIPP Economic Assistance Assurance Act of 2026"
   },
   "s4256": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -16046,6 +16486,7 @@
    "title": "A bill to amend the Mineral Leasing Act to provide for the payment of bonus payments of certain coal leases issued under that Act."
   },
   "s4429": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -16074,6 +16515,7 @@
    "title": "Federal Emergency Mobilization Accountability (FEMA) Workforce Planning Act"
   },
   "s4443": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -16120,6 +16562,7 @@
    "title": "Rural Community Hospital Demonstration Program Reauthorization"
   },
   "s4465": {
+   "enacted": "2026-04-30",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -16148,12 +16591,14 @@
    "title": "A bill to require the United States Postal Service to designate ZIP Codes for certain communities."
   },
   "s4523": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 111 South Tremont Street in Tremonton, Utah, as the \"Sorensen-Estrada Post Office\"."
   },
   "s4530": {
+   "enacted": "2026-05-29",
    "names": [
     "capitol police retirement act",
     "capitol police bill"
@@ -16240,6 +16685,7 @@
    "title": "Pacific POWER Act"
   },
   "s4623": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -16354,6 +16800,7 @@
    "title": "PEACE in Sudan Act"
   },
   "s4745": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -16501,6 +16948,7 @@
    "title": "NET Act"
   },
   "s5039": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -16736,6 +17184,7 @@
    "title": "National American History and Founders Month Act"
   },
   "s550": {
+   "enacted": "2026-09-25",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -16760,6 +17209,7 @@
    "title": "Agricultural Act of 2026"
   },
   "s5600": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [
@@ -16896,6 +17346,7 @@
    "title": "James T. Woods Act"
   },
   "s603": {
+   "enacted": "2026-09-25",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -16972,6 +17423,7 @@
    "title": "Improving Flood and Agricultural Forecasts Act of 2025"
   },
   "s616": {
+   "enacted": "2025-12-12",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -17008,6 +17460,7 @@
    "title": "Leech Lake Reservation Restoration Amendments Act of 2025"
   },
   "s629": {
+   "enacted": "2026-07-12",
    "names": [
     "emergency conservation act",
     "emergency conservation program act"
@@ -17090,6 +17543,7 @@
    "title": "A bill to amend title 38, United States Code, to establish an external provider scheduling program to assist the Department of Veterans Affairs in scheduling appointments for care and services under the Veterans Community Care Program, and for other purposes."
   },
   "s673": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -17132,6 +17586,7 @@
    "title": "COLLUDE Act"
   },
   "s700": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -17179,6 +17634,7 @@
    "title": "Tribal Forest Protection Act Amendments Act of 2025"
   },
   "s723": {
+   "enacted": "2026-05-04",
    "names": [
     "tribal trust land act",
     "tribal trust land homeownership act"
@@ -17227,6 +17683,7 @@
    "title": "A bill to reaffirm the applicability of the Indian Reorganization Act to the Lytton Rancheria of California, and for other purposes."
   },
   "s759": {
+   "enacted": "2026-09-25",
    "names": [
     "ocean act"
    ],
@@ -17247,6 +17704,7 @@
    "title": "Truth and Healing Commission on Indian Boarding School Policies Act of 2025"
   },
   "s766": {
+   "enacted": "2026-10-07",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -17289,6 +17747,7 @@
    "title": "Critical Minerals Security Act of 2025"
   },
   "s790": {
+   "enacted": "2026-09-25",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -17349,6 +17808,7 @@
    "title": "Supporting Rural Veterans Access to Healthcare Services Act"
   },
   "s829": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -17375,6 +17835,7 @@
    "title": "Children and Teens\u2019 Online Privacy Protection Act"
   },
   "s841": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [
@@ -17442,6 +17903,7 @@
    "title": "Disclosing Foreign Influence in Lobbying Act"
   },
   "s858": {
+   "enacted": "2026-09-10",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -17469,6 +17931,7 @@
    "title": "Lobbying Disclosure Improvement Act"
   },
   "s872": {
+   "dead": true,
    "names": [],
    "stage": "first",
    "suggested": [
@@ -17521,6 +17984,7 @@
    "title": "Make American Flags in America Act of 2025"
   },
   "s909": {
+   "dead": true,
    "names": [
     "la paz county bill",
     "la paz county solar bill"
@@ -17596,6 +18060,7 @@
    "title": "Fairness in Veterans' Education Act of 2025"
   },
   "s98": {
+   "enacted": "2026-05-11",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -17656,6 +18121,7 @@
    "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036."
   },
   "sjres102": {
+   "dead": true,
    "names": [],
    "stage": "committee",
    "suggested": [],
@@ -17668,10 +18134,22 @@
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Industry and Security of the Department of Commerce relating to \"One Year Suspension of Expansion of End-User Controls for Affiliates of Certain Listed Entities\"."
   },
   "sjres13": {
+   "enacted": "2025-06-20",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of the Comptroller of the Currency of the Department of the Treasury relating to the review of applications under the Bank Merger Act."
+  },
+  "sjres18": {
+   "enacted": "2025-05-09",
+   "names": [
+    "overdraft bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "overdraft bill"
+   ],
+   "title": "A joint resolution disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Overdraft Lending: Very Large Financial Institutions\"."
   },
   "sjres192": {
    "names": [],
@@ -17685,7 +18163,15 @@
    "suggested": [],
    "title": "A joint resolution providing for the appointment of Rachel Brand, James F. Dicke II, Hope Eccles, and Christine Udvar-Hazy, and the reappointment of Denise O'Leary and Franklin D. Raines, as citizen regents of the Board of Regents of the Smithsonian Institution."
   },
+  "sjres28": {
+   "enacted": "2025-05-09",
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "A joint resolution disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Defining Larger Participants of a Market for General-Use Digital Consumer Payment Applications\"."
+  },
   "sjres31": {
+   "enacted": "2025-06-20",
    "names": [],
    "stage": "law",
    "suggested": [],
@@ -17702,18 +18188,21 @@
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Highway Traffic Safety Administration relating to \"Federal Motor Vehicle Safety Standards; Fuel System Integrity of Hydrogen Vehicles; Compressed Hydrogen Storage System Integrity; Incorporation by Reference\"."
   },
   "sjres61": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"Miles City Field Office Record of Decision and Approved Resource Management Plan Amendment\"."
   },
   "sjres62": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Land Management relating to \"North Dakota Field Office Record of Decision and Approved Resource Management Plan\"."
   },
   "sjres63": {
+   "dead": true,
    "names": [],
    "stage": "introduced",
    "suggested": [],
@@ -17724,6 +18213,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Air Plan Approval; Florida; Revisions to Stationary Sources-Removal of Clean Air Interstate Rule Provisions\"."
+  },
+  "sjres7": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Federal Communications Commission relating to \"Addressing the Homework Gap Through the E-Rate Program\"."
   },
   "sjres77": {
    "names": [
@@ -17736,6 +18231,7 @@
    "title": "A joint resolution terminating the national emergency declared to impose duties on articles imported from Canada."
   },
   "sjres80": {
+   "enacted": "2025-12-05",
    "names": [
     "alaska oil leasing bill"
    ],
@@ -17808,6 +18304,78 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution supporting the designation of May 29, 2025, as \"Mental Health Awareness in Agriculture Day\" to raise awareness around mental health in the agricultural industry and workforce and to continue to reduce stigma associated with mental illness."
+  },
+  "sres191": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the designation of April 2025 as the \"Month of the Military Child\"."
+  },
+  "sres192": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating April 30, 2025, as \"National Assistive Technology Awareness Day\"."
+  },
+  "sres193": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating April 2025 as \"Financial Literacy Month\"."
+  },
+  "sres196": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the University of Oklahoma women's gymnastics team for winning the 2025 National Collegiate Athletic Association Championship, the seventh national title in program history."
+  },
+  "sres197": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending and congratulating the University of Connecticut's women's basketball team for winning the 2025 National Collegiate Athletic Association Division I Women's Basketball National Championship."
+  },
+  "sres200": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of May 5, 2025, as the \"National Day of Awareness for Missing and Murdered Indigenous Women and Girls\"."
+  },
+  "sres201": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of the week of May 4, 2025, through May 10, 2025, as \"National Small Business Week\" to celebrate the contributions of small businesses and entrepreneurs in every community in the United States."
+  },
+  "sres202": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the significance of \"Community College Month\" in April 2025 as a celebration of the more than 1,000 community colleges throughout the United States that support access to higher education, workforce training, and more, and broadly sustain and advance the economic prosperity of the United States."
+  },
+  "sres207": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution celebrating the 100th anniversary of the Grand Ole Opry."
+  },
+  "sres209": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending Southeastern Louisiana University on the occasion of its Centennial and its years of service to the State of Louisiana and the United States."
+  },
+  "sres210": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring and commending the 80th anniversary of the Blinded Veterans Association."
+  },
+  "sres211": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating May 10, 2025, as \"World Migratory Bird Day\"."
   },
   "sres214": {
    "names": [],

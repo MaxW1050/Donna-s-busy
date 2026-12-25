@@ -1,64 +1,76 @@
 {
  "hits": [
   {
-   "bill": "s1071",
+   "at": "2026-12-24T23:39:27Z",
+   "bill": "s4784",
    "date": "2026-12-24",
    "source": "Fox News Politics",
-   "title": "The Hitchhiker\u2019s Guide to the stalled defense bill and why congress can\u2019t be recalled to pass it"
+   "title": "The Hitchhiker\u2019s Guide to the stalled defense bill and why Congress can\u2019t be recalled to pass it",
+   "url": "https://www.foxnews.com/politics/hitchhikers-guide-stalled-defense-bill-why-congress-cant-be-recalled-pass-it"
   },
   {
+   "at": "2026-12-24T23:39:27Z",
+   "bill": "hr8800",
+   "date": "2026-12-24",
+   "source": "Fox News Politics",
+   "title": "The Hitchhiker\u2019s Guide to the stalled defense bill and why Congress can\u2019t be recalled to pass it",
+   "url": "https://www.foxnews.com/politics/hitchhikers-guide-stalled-defense-bill-why-congress-cant-be-recalled-pass-it"
+  },
+  {
+   "at": "2026-12-24T13:49:53Z",
    "bill": "hr11270",
    "date": "2026-12-24",
    "source": "The Guardian US Politics",
-   "title": "Trump signs sweeping farm bill into law as Snap cuts delayed"
+   "title": "Trump signs sweeping farm bill into law as Snap cuts delayed",
+   "url": "https://www.theguardian.com/us-news/2026/dec/24/trump-farm-bill"
   },
   {
+   "at": "2026-12-24T11:42:57Z",
    "bill": "hr11270",
    "date": "2026-12-24",
    "source": "CBS News Politics",
-   "title": "Trump signs sweeping 5-year farm bill"
+   "title": "Trump signs sweeping 5-year farm bill",
+   "url": "https://www.cbsnews.com/news/trump-signs-farm-bill/"
   },
   {
+   "at": "2026-12-24T00:25:29Z",
    "bill": "hr11270",
    "date": "2026-12-24",
    "source": "CBS News Politics",
-   "title": "Trump signs farm bill, thanking Democrats and Republicans for its passage"
+   "title": "Trump signs farm bill, thanking Democrats and Republicans for its passage",
+   "url": "https://www.cbsnews.com/video/trump-signs-farm-bill-thanking-democrats-republicans-passage/"
   },
   {
+   "at": "2026-12-24T15:18:37Z",
    "bill": "hr11270",
    "date": "2026-12-24",
    "source": "The Hill",
-   "title": "Trump orders EPA to finish 4 pesticide reviews by early 2029 amid MAHA ire over farm bill deadline extension"
+   "title": "Trump orders EPA to finish 4 pesticide reviews by early 2029 amid MAHA ire over farm bill deadline extension",
+   "url": "https://thehill.com/policy/energy-environment/6301319-epa-to-expedite-herbicide-assessments/"
   },
   {
+   "at": "2026-12-24T14:15:00Z",
    "bill": "hr11270",
    "date": "2026-12-24",
    "source": "Washington Post Politics",
-   "title": "Italian authorities say U.S. farm bill allows food identity theft"
+   "title": "Italian authorities say U.S. farm bill allows food identity theft",
+   "url": "https://www.washingtonpost.com/world/2026/12/24/italian-authorities-say-us-farm-bill-allows-food-identity-theft/"
   },
   {
-   "bill": "s2557",
-   "date": "2026-12-23",
-   "source": "NPR Politics",
-   "title": "Reporter who broke the Epstein story discusses the Epstein Files Transparency Act II"
-  },
-  {
-   "bill": "hr4405",
-   "date": "2026-12-23",
-   "source": "NPR Politics",
-   "title": "Reporter who broke the Epstein story discusses the Epstein Files Transparency Act II"
-  },
-  {
+   "at": "2026-12-23T20:12:32Z",
    "bill": "hr185",
    "date": "2026-12-23",
    "source": "The Hill",
-   "title": "Majority believes Trump vetoed Epstein bill to protect himself, others: Poll"
+   "title": "Majority believes Trump vetoed Epstein bill to protect himself, others: Poll",
+   "url": "https://thehill.com/homenews/administration/6300099-trump-epstein-files-disapproval/"
   },
   {
+   "at": "2026-12-23T20:30:00Z",
    "bill": "hr11270",
    "date": "2026-12-23",
    "source": "The Hill",
-   "title": "Watch: Trump to sign $1.4 trillion farm bill into law"
+   "title": "Watch: Trump to sign $1.4 trillion farm bill into law",
+   "url": "https://thehill.com/homenews/administration/6299872-watch-live-donald-trump-farm-bill-signing-ceremony/"
   },
   {
    "bill": "hr11270",
@@ -67,10 +79,12 @@
    "title": "Watch live: Trump to sign $1.4 trillion farm bill into law"
   },
   {
+   "at": "2026-12-23T19:18:42Z",
    "bill": "hr11270",
    "date": "2026-12-23",
    "source": "PBS NewsHour Politics",
-   "title": "WATCH: Trump signs 5-year farm bill to expand ethanol in gasoline and delay SNAP changes"
+   "title": "WATCH: Trump signs 5-year farm bill to expand ethanol in gasoline and delay SNAP changes",
+   "url": "https://www.pbs.org/newshour/politics/watch-live-trump-expected-to-sign-farm-bill-at-mar-a-lago"
   },
   {
    "bill": "hr11270",
@@ -97,16 +111,20 @@
    "title": "Trump signs sweeping farm bill"
   },
   {
+   "at": "2026-12-23T11:03:00Z",
    "bill": "hr11270",
    "date": "2026-12-23",
    "source": "Reuters",
-   "title": "Trump signs first US farm bill since 2018 as growers struggle with high costs"
+   "title": "Trump signs first US farm bill since 2018 as growers struggle with high costs",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPeDVZVVBzbW5oZmR1d0RLVExBSDlhQ0ZESXlMYm1fMzQ3QWZKdWFSb3RaNjV2VWhMZnJ0a1o5Sjc4S0xhdnZob2RTYTkwNUYxdGx5cUdKeElUVjNhaVFRYUgyTEY4YzFqMmt1N3hyRWVsR3pJbnpHVWZTQXFGb1V3MzU5LXZZbEtEcWdlS3Q4a0w4UGFMR2ZNNkRnb0xtd1B3WnlF?oc=5"
   },
   {
+   "at": "2026-12-23T22:17:29Z",
    "bill": "hr11270",
    "date": "2026-12-23",
    "source": "The Hill",
-   "title": "Trump signs farm bill, food stamp fraud executive order"
+   "title": "Trump signs farm bill, food stamp fraud executive order",
+   "url": "https://thehill.com/homenews/administration/6300512-trump-farm-bill-executive-order-fraud/"
   },
   {
    "bill": "hr11270",
@@ -115,10 +133,12 @@
    "title": "Trump signs farm bill, delaying SNAP cuts for two years"
   },
   {
+   "at": "2026-12-23T23:33:26Z",
    "bill": "hr11270",
    "date": "2026-12-23",
    "source": "Washington Post Politics",
-   "title": "Trump signs farm bill, adding order aimed at food stamp fraud"
+   "title": "Trump signs farm bill, adding order aimed at food stamp fraud",
+   "url": "https://www.washingtonpost.com/politics/2026/12/23/trump-signs-farm-bill-adds-his-own-policy-aimed-rooting-out-fraud/"
   },
   {
    "bill": "hr11270",
@@ -139,10 +159,12 @@
    "title": "Trump Will Sign Farm Bill Into Law After SNAP Cuts Delayed Its Passage"
   },
   {
+   "at": "2026-12-24T00:10:13Z",
    "bill": "hr11270",
    "date": "2026-12-23",
    "source": "NYT Politics",
-   "title": "Trump Signs Sweeping Farm Bill Into Law With SNAP Cuts Delayed"
+   "title": "Trump Signs Sweeping Farm Bill Into Law With SNAP Cuts Delayed",
+   "url": "https://www.nytimes.com/2026/12/23/us/politics/trump-farm-bill-signing.html"
   },
   {
    "bill": "hr11270",
@@ -163,10 +185,12 @@
    "title": "Live updates: Trump courts farmers as he signs farm bill; judge pauses Somali refugee deportation plan"
   },
   {
+   "at": "2026-12-23T22:00:15Z",
    "bill": "hr11270",
    "date": "2026-12-23",
    "source": "The Hill",
-   "title": "Live updates: Trump courts farmers as he signs farm bill; US, China extend trade deal"
+   "title": "Live updates: Trump courts farmers as he signs farm bill; US, China extend trade deal",
+   "url": "https://thehill.com/homenews/administration/6298710-live-updates-trump-farm-bill-dc-red-cross/"
   },
   {
    "bill": "hr11270",
@@ -175,22 +199,36 @@
    "title": "A 5-year farm bill to expand ethanol in gasoline and delay SNAP changes is soon to become law"
   },
   {
+   "at": "2026-12-23T23:51:00Z",
    "bill": "hr11270",
    "date": "2026-12-23",
    "source": "AP News",
-   "title": "A 5-year farm bill to expand ethanol in gasoline and delay SNAP changes becomes law"
+   "title": "A 5-year farm bill to expand ethanol in gasoline and delay SNAP changes becomes law",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYWJBd2l2QW4xUnFFbGg5R0l4UHdHRW04QUdRRVU5UzV4Rzh3TkwzRGNSZ0tkemNTbkVXVFhMZ2Ftbm12WmdDVXVhZTd3SkFoUXhGMkw1LWdGUzZSb3AwY1hLRC1WQU9sSGIxSTRQS1h2VjE0eEJ6WTE5a05YLV9tbWRvS09jYU5qZTJEcW9yOG9IRXNWTUF2eTNRdHVOdGVsV2c?oc=5"
   },
   {
-   "bill": "s1071",
+   "at": "2026-12-22T20:58:03Z",
+   "bill": "s4784",
    "date": "2026-12-22",
    "source": "Federal News Network",
-   "title": "Contractors are heading into the new year with a delayed defense bill and another funding deadline"
+   "title": "Contractors are heading into the new year with a delayed defense bill and another funding deadline",
+   "url": "https://federalnewsnetwork.com/contracting/2026/12/contractors-are-heading-into-the-new-year-with-a-delayed-defense-bill-and-another-funding-deadline/"
   },
   {
+   "at": "2026-12-22T20:58:03Z",
+   "bill": "hr8800",
+   "date": "2026-12-22",
+   "source": "Federal News Network",
+   "title": "Contractors are heading into the new year with a delayed defense bill and another funding deadline",
+   "url": "https://federalnewsnetwork.com/contracting/2026/12/contractors-are-heading-into-the-new-year-with-a-delayed-defense-bill-and-another-funding-deadline/"
+  },
+  {
+   "at": "2026-12-22T21:00:00Z",
    "bill": "hr11270",
    "date": "2026-12-22",
    "source": "CBS News Politics",
-   "title": "Trump to sign first farm bill since 2018"
+   "title": "Trump to sign first farm bill since 2018",
+   "url": "https://www.cbsnews.com/news/trump-farm-bill-2026/"
   },
   {
    "bill": "hr11270",
@@ -199,22 +237,44 @@
    "title": "Trump to sign farm bill on Wednesday, White House official says"
   },
   {
-   "bill": "s1071",
+   "at": "2026-12-20T15:12:15Z",
+   "bill": "s4784",
    "date": "2026-12-20",
    "source": "NBC News Politics",
-   "title": "U.S. spy powers set for temporary extension, but defense bill fails to advance"
+   "title": "U.S. spy powers set for temporary extension, but defense bill fails to advance",
+   "url": "https://www.nbcnews.com/politics/congress/congress-fisa-spy-powers-trump-defense-bill-iran-rcna615594"
   },
   {
-   "bill": "s1071",
+   "at": "2026-12-20T09:27:09Z",
+   "bill": "s4784",
    "date": "2026-12-20",
    "source": "Politico Congress",
-   "title": "Senate wraps up votes for the year, leaving defense bill behind"
+   "title": "Senate wraps up votes for the year, leaving defense bill behind",
+   "url": "https://www.politico.com/news/2026/12/20/senate-final-votes-2026-01222122"
   },
   {
+   "at": "2026-12-20T15:12:15Z",
+   "bill": "hr8800",
+   "date": "2026-12-20",
+   "source": "NBC News Politics",
+   "title": "U.S. spy powers set for temporary extension, but defense bill fails to advance",
+   "url": "https://www.nbcnews.com/politics/congress/congress-fisa-spy-powers-trump-defense-bill-iran-rcna615594"
+  },
+  {
+   "at": "2026-12-20T09:27:09Z",
+   "bill": "hr8800",
+   "date": "2026-12-20",
+   "source": "Politico Congress",
+   "title": "Senate wraps up votes for the year, leaving defense bill behind",
+   "url": "https://www.politico.com/news/2026/12/20/senate-final-votes-2026-01222122"
+  },
+  {
+   "at": "2026-12-20T16:33:38Z",
    "bill": "hr185",
    "date": "2026-12-20",
    "source": "NBC News Politics",
-   "title": "Thomas Massie dismisses Trump\u2019s attacks on the new Epstein files law"
+   "title": "Thomas Massie dismisses Trump\u2019s attacks on the new Epstein files law",
+   "url": "https://www.nbcnews.com/politics/congress/thomas-massie-trump-epstein-files-veto-override-rcna615611"
   },
   {
    "bill": "hr185",
@@ -259,10 +319,12 @@
    "title": "Trump administration gears up for a legal fight over new Epstein files law"
   },
   {
+   "at": "2026-12-18T13:08:51Z",
    "bill": "hr185",
    "date": "2026-12-18",
    "source": "ABC News Politics",
-   "title": "Rebuke of Trump's Epstein veto is a preview how his influence may wane as a lame duck"
+   "title": "Rebuke of Trump's Epstein veto is a preview how his influence may wane as a lame duck",
+   "url": "https://abcnews.com/Politics/wireStory/strong-rebuke-trumps-epstein-veto-preview-influence-wane-139029318"
   },
   {
    "bill": "hr185",
@@ -385,10 +447,12 @@
    "title": "Trump vows to repeatedly veto Epstein files bill even though US Constitution says he can't"
   },
   {
+   "at": "2026-12-17T12:37:44Z",
    "bill": "hr185",
    "date": "2026-12-17",
    "source": "Roll Call",
-   "title": "Rebuking Trump, Congress overrides Epstein veto"
+   "title": "Rebuking Trump, Congress overrides Epstein veto",
+   "url": "https://rollcall.com/2026/12/17/veto-override-epstein-trump"
   },
   {
    "bill": "hr185",
