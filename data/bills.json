@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T03:32:54Z",
+ "generatedAt": "2026-12-25T03:44:41Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -1293,7 +1293,7 @@
    "number": "H.R. 375",
    "origin": "house",
    "title": "Continued Rapid Ohia Death Response Act of 2025",
-   "summary": "This bill establishes requirements to research and control Rapid Ohia Death, which is the disease caused by the fungal pathogen known as Ceratocystis fimbriata that affects the tree of the species Metrosideros polymorpha . Sponsored by Rep. Jill Tokuda (D-HI).",
+   "summary": "This bill establishes requirements to research and control Rapid Ohia Death, which is the disease caused by the fungal pathogen known as Ceratocystis fimbriata that affects the tree of the species Metrosideros polymorpha . Specifically, the Department of the Interior must partner with the Department of Agriculture (USDA) and Hawaii to control and address Rapid Ohia Death. In addition, the U.S. Geological Survey and the Forest Service Institute of Pacific Islands Forestry must continue to research Rapid Ohia Death vectors and transmission. Sponsored by Rep. Jill Tokuda (D-HI).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -1362,7 +1362,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr831",
@@ -1370,7 +1372,7 @@
    "number": "H.R. 831",
    "origin": "house",
    "title": "Lower Colorado River Multi-Species Conservation Program Amendment Act of 2025",
-   "summary": "This bill establishes an interest-bearing account for the nonfederal contributions for the Lower Colorado River Multi-Species Conservation Program, a cooperative effort between federal and nonfederal entities in Arizona, California, and Nevada. Sponsored by Rep. Ken Calvert (R-CA).",
+   "summary": "This bill establishes an interest-bearing account for the nonfederal contributions for the Lower Colorado River Multi-Species Conservation Program, a cooperative effort between federal and nonfederal entities in Arizona, California, and Nevada. The program works to recover multiple species listed under the Endangered Species Act. Currently, the pace of funding exceeds the pace of work. The bill allows the nonfederal contributions deposited in the fund to be made available, without further appropriation, for the program in the future. Sponsored by Rep. Ken Calvert (R-CA).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -1465,7 +1467,9 @@
      "2026-09-17",
      "Placed on Senate Legislative Calendar under General Orders. Calendar No. 630."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr900",
@@ -1473,7 +1477,7 @@
    "number": "H.R. 900",
    "origin": "house",
    "title": "Sinkhole Mapping Act of 2025",
-   "summary": "This bill directs the U.S. Sponsored by Rep. Darren Soto (D-FL).",
+   "summary": "This bill directs the U.S. Geological Survey (USGS) to establish a program to study the short-term and long-term mechanisms that cause sinkholes, including extreme storm events, prolonged droughts causing shifts in water management practices, aquifer depletion, and other major changes in water use; and develop maps, using three-dimensional elevation data, that depict zones that are at greater risk of forming sinkholes. The USGS must establish a public website that displays such maps and other relevant information critical for use by community planners and emergency managers. Sponsored by Rep. Darren Soto (D-FL).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -1558,7 +1562,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr1045",
@@ -1566,7 +1572,7 @@
    "number": "H.R. 1045",
    "origin": "house",
    "title": "Utah Wildfire Research Institute Act of 2025",
-   "summary": "This bill requires the establishment of a Southwest Ecological Restoration Institute in Utah. Sponsored by Rep. Mike Kennedy (R-UT).",
+   "summary": "This bill requires the establishment of a Southwest Ecological Restoration Institute in Utah. Such institutes currently exist in Arizona, New Mexico, and Colorado and promote the use of adaptive ecosystem management to reduce the risk of wildfires and restore the health of forest and woodland ecosystems. Sponsored by Rep. Mike Kennedy (R-UT).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -1669,7 +1675,9 @@
      "2025-02-06",
      "Read twice and referred to the Committee on Energy and Natural Resources."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr1628",
@@ -1677,7 +1685,7 @@
    "number": "H.R. 1628",
    "origin": "house",
    "title": "761st Tank Battalion Congressional Gold Medal Act",
-   "summary": "This bill provides for the award of a Congressional Gold Medal to the 761st Tank Battalion in recognition of their role in the success of Allied forces in Europe during World War II and for the example they set as the first Black soldiers to go to war as part of an American armored unit. Sponsored by Rep. Gary Palmer (R-AL).",
+   "summary": "This bill provides for the award of a Congressional Gold Medal to the 761st Tank Battalion in recognition of their role in the success of Allied forces in Europe during World War II and for the example they set as the first Black soldiers to go to war as part of an American armored unit. Following the award of the gold medal, the gold medal shall be given to the National Museum of African American History and Culture where it shall be available for display and research. Sponsored by Rep. Gary Palmer (R-AL).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -1746,7 +1754,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr1729",
@@ -1754,7 +1764,7 @@
    "number": "H.R. 1729",
    "origin": "house",
    "title": "Bolts Ditch Act",
-   "summary": "This bill allows additional entities—the Eagle River Water and Sanitation District and the Upper Eagle Regional Water Authority—to access and use the Bolts Ditch and its headgate within the Holy Cross Wilderness in Colorado for the purposes of the diversion of water and use, maintenance, and repair... Sponsored by Rep. Joe Neguse (D-CO).",
+   "summary": "This bill allows additional entities—the Eagle River Water and Sanitation District and the Upper Eagle Regional Water Authority—to access and use the Bolts Ditch and its headgate within the Holy Cross Wilderness in Colorado for the purposes of the diversion of water and use, maintenance, and repair of such ditch and headgate. Sponsored by Rep. Joe Neguse (D-CO).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -1857,7 +1867,9 @@
      "2025-02-03",
      "Read twice and referred to the Committee on Energy and Natural Resources."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr1964",
@@ -1926,7 +1938,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr2071",
@@ -1934,7 +1948,7 @@
    "number": "H.R. 2071",
    "origin": "house",
    "title": "Save Our Shrimpers Act",
-   "summary": "This bill prohibits federal funds from being made available to international financial institutions (e.g., the International Monetary Fund) for financing activities related to foreign shrimp farms. The bill also requires an annual report on compliance by U.S. Sponsored by Rep. Troy Nehls (R-TX).",
+   "summary": "This bill prohibits federal funds from being made available to international financial institutions (e.g., the International Monetary Fund) for financing activities related to foreign shrimp farms. The bill also requires an annual report on compliance by U.S. leadership of international financial institutions with policies to oppose financing for certain commodities or minerals. Sponsored by Rep. Troy Nehls (R-TX).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -2037,7 +2051,9 @@
      "2026-06-17",
      "Read twice and referred to the Committee on Foreign Relations."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr2159",
@@ -2045,7 +2061,7 @@
    "number": "H.R. 2159",
    "origin": "house",
    "title": "Count the Crimes to Cut Act",
-   "summary": "This bill establishes public databases of federal criminal offenses. Specifically, the bill requires the Department of Justice to report on and create a public database of all criminal statutory offenses. Sponsored by Rep. Chip Roy (R-TX).",
+   "summary": "This bill establishes public databases of federal criminal offenses. Specifically, the bill requires the Department of Justice to report on and create a public database of all criminal statutory offenses. Additionally, the bill requires federal agencies to report on and create public databases of criminal regulatory offenses that they enforce. Sponsored by Rep. Chip Roy (R-TX).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -2148,7 +2164,9 @@
      "2026-02-12",
      "Read twice and referred to the Committee on the Judiciary."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr2290",
@@ -2156,7 +2174,7 @@
    "number": "H.R. 2290",
    "origin": "house",
    "title": "World War II Women's Memorial Location Act",
-   "summary": "This bill requires the commemorative work for women who worked on the home front during World War II to be located in the Reserve, an area that generally extends from the U. S. Capitol to the Lincoln Memorial and from the White House to the Jefferson Memorial. Sponsored by Rep. Debbie Dingell (D-MI).",
+   "summary": "This bill requires the commemorative work for women who worked on the home front during World War II to be located in the Reserve, an area that generally extends from the U. S. Capitol to the Lincoln Memorial and from the White House to the Jefferson Memorial. (The Reserve is shown in red on this map .) The Department of the Interior and the General Services Administration may not issue a construction permit for the commemorative work, and site preparation or construction may not begin, until Congress approves the final site and design. Sponsored by Rep. Debbie Dingell (D-MI).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -2275,7 +2293,9 @@
      "2025-12-09",
      "Committee on Energy and Natural Resources Subcommittee on National Parks. Hearings held. With printed Hearing: S.Hrg. 119-238."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr2306",
@@ -3779,7 +3799,9 @@
      "2026-11-24",
      "Placed on the Union Calendar, Calendar No. 784."
     ]
-   ]
+   ],
+   "longTitle": "A bill to establish a Task Force for Recognizing and Averting Payment Scams, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "s3923",
@@ -4050,7 +4072,9 @@
      "Held at the desk."
     ],
     null
-   ]
+   ],
+   "longTitle": "A bill to amend the United States-Mexico Transboundary Aquifer Assessment Act to reauthorize the United States-Mexico transboundary aquifer assessment program.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "s5241",
@@ -4321,7 +4345,9 @@
      "Held at the desk."
     ],
     null
-   ]
+   ],
+   "longTitle": "A bill to authorize the Administrator of the National Aeronautics and Space Administration to conduct a pilot program for investment in common use infrastructure projects at NASA Centers, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "s6085",
@@ -4370,7 +4396,9 @@
      "Held at the desk."
     ],
     null
-   ]
+   ],
+   "longTitle": "A bill to amend title 18, United States Code, to modify delayed notice requirements, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "sres763",
@@ -4483,7 +4511,9 @@
      "Resolution agreed to in Senate without amendment and with a preamble by Unanimous Consent."
     ],
     null
-   ]
+   ],
+   "longTitle": "A resolution recognizing the 85th anniversary of the Civil Air Patrol.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "sres1011",
@@ -4532,7 +4562,9 @@
      "Submitted in the Senate, considered, and agreed to without amendment by Unanimous Consent."
     ],
     null
-   ]
+   ],
+   "longTitle": "A resolution amending the Standing Rules of the Senate to ban sexual relationships between Senators and Senate employees.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "sres1012",
@@ -4581,7 +4613,9 @@
      "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent."
     ],
     null
-   ]
+   ],
+   "longTitle": "A resolution honoring the courage and humanitarian legacy of Archbishop Damaskinos of Athens during the Holocaust.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr1919",
@@ -4702,7 +4736,9 @@
      "Resolution agreed to in Senate without amendment and with a preamble by Unanimous Consent."
     ],
     null
-   ]
+   ],
+   "longTitle": "A resolution remembering the December 6, 2019, terrorist attack at Naval Air Station Pensacola and commemorating those who lost their lives, and those who were injured, in the line of duty.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "sres1005",
@@ -4751,7 +4787,9 @@
      "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent."
     ],
     null
-   ]
+   ],
+   "longTitle": "A resolution commending and congratulating the Golden State Valkyries for winning the 2026 Women's National Basketball Association Finals.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "sres1006",
@@ -4800,7 +4838,9 @@
      "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent."
     ],
     null
-   ]
+   ],
+   "longTitle": "A resolution congratulating Adams State University's men's and women's cross country teams for winning the 2026 National Collegiate Athletic Association Division II Cross Country Championships.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr185",
