@@ -22,6 +22,25 @@ final class ListQueryTests: XCTestCase {
         XCTAssertEqual(found("women's health"), [])
     }
 
+    func testSearchLooksInTheOfficialLongTitle() {
+        let bills = [
+            Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "Other Act",
+                 longTitle: "To protect coastal lighthouses.", stage: "law"),
+            Bill(id: "hr2", number: "H.R. 2", origin: "house", title: "Coastal Lighthouses Act", stage: "introduced"),
+        ]
+        let rules = Rules(snapshot: Snapshot(tracker: TrackerData(bills: bills)), now: .now)
+        func found(_ query: String) -> [String] { rules.bills(query: query, chamber: .all, sort: .buzz).map(\.id) }
+        XCTAssertEqual(found("coastal lighthouses"), ["hr2", "hr1"])
+        XCTAssertEqual(found("lighthouses protect"), ["hr1"])
+    }
+
+    func testABillThatHasBeenSignedIsNotTheSameAsBefore() {
+        let before = Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "T", stage: "second")
+        var after = before
+        after.signed = true
+        XCTAssertNotEqual(before, after)
+    }
+
     func testIdentifiers() {
         XCTAssertEqual(Chamber.house.id, "house")
         XCTAssertEqual(BillSort.updated.id, "updated")

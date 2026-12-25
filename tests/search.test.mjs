@@ -807,5 +807,12 @@ await test("an apostrophe or a dotted abbreviation does not turn into one-letter
   assert.deepEqual(await results(page, "u.s. ports"), ["hr3"]);
 });
 
+await test("words of the official long title are found, ranked like a summary match", async () => {
+  const bill = (id, title, extra) => ({ id, number: "H.R. " + id.slice(2), origin: "house", title, stage: "introduced", updated: "2026-03-01", status: "Referred.", tips: {}, events: [], congressUrl: "https://www.congress.gov/x", ...extra });
+  const page = await open({ bills: { bills: [bill("hr1", "Other Act", { longTitle: "To protect coastal lighthouses." }), bill("hr2", "Coastal Lighthouses Act")] }, index: rows() });
+  assert.deepEqual(await results(page, "coastal lighthouses"), ["hr2", "hr1"]);
+  assert.deepEqual(await results(page, "lighthouses protect"), ["hr1"]);
+});
+
 await browser.close();
 process.exit(failed ? 1 : 0);

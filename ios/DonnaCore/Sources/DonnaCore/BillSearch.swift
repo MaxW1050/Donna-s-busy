@@ -76,8 +76,9 @@ struct SearchText: Sendable {
         digits = String(bill.number.drop { !$0.isNumber })
         title = bill.title.lowercased()
         words = spaced(bill.title)
-        hay = "\(bill.number) \(code) \(bill.title) \(bill.summary ?? "")".lowercased()
-        all = words + spaced("\(bill.number) \(code) \(bill.summary ?? "")").dropFirst()
+        let more = [bill.summary, bill.longTitle].compactMap { $0 }.joined(separator: " ")  // what a match ranks lowest in
+        hay = "\(bill.number) \(code) \(bill.title) \(more)".lowercased()
+        all = words + spaced("\(bill.number) \(code) \(more)").dropFirst()
         kind = Text.matches(bill.title, amendsTitle) ? 0 : Text.matches(bill.title, namedTitle) ? 2 : 1
         acronyms = kind == 0 ? "" : initials(words)
         names = nicknames.isEmpty ? "" : "|" + nicknames.map { spaced($0).trimmingCharacters(in: .whitespaces) }.joined(separator: "|") + "|"
@@ -86,7 +87,7 @@ struct SearchText: Sendable {
 
     /// 0 is no match. Its own number comes first, then numbers that start that way. Then, in this order: how it
     /// matched (its title holds what a common name stands for; a name it goes by or whole words of its title; the
-    /// start of words in the title; letters inside the title; only the summary), named acts before other titles and
+    /// start of words in the title; letters inside the title; only the summary or long title), named acts before other titles and
     /// "To amend ..." last, and the furthest along.
     func relevance(to want: SearchQuery) -> Int {
         if code == want.code || digits == want.code { return 100 }

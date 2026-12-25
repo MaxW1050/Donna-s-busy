@@ -205,7 +205,7 @@ public struct Bill: Codable, Equatable, Sendable {
             && lhs.origin == rhs.origin && lhs.title == rhs.title && lhs.summary == rhs.summary && lhs.longTitle == rhs.longTitle
             && lhs.stage == rhs.stage && lhs.updated == rhs.updated && lhs.next == rhs.next
             && lhs.tips == rhs.tips && lhs.congressUrl == rhs.congressUrl && lhs.events == rhs.events
-            && lhs.status == rhs.status && lhs.cleared == rhs.cleared && lhs.presented == rhs.presented && lhs.signBy == rhs.signBy
+            && lhs.status == rhs.status && lhs.cleared == rhs.cleared && lhs.presented == rhs.presented && lhs.signed == rhs.signed && lhs.signBy == rhs.signBy
             && lhs.vetoed == rhs.vetoed && lhs.overridden == rhs.overridden && lhs.vetoFinal == rhs.vetoFinal && lhs.pocketVetoed == rhs.pocketVetoed && lhs.rejected == rhs.rejected
             && lhs.stalled == rhs.stalled
             && lhs.voteAt == rhs.voteAt && lhs.how == rhs.how && lhs.twin == rhs.twin

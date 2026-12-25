@@ -54,9 +54,10 @@
     b._n = b.number.replace(/^\D+/, "");
     b._title = b.title.toLowerCase();
     b._words = spaced(b.title);
-    b._hay = (b.number + " " + b._code + " " + b.title + " " + (b.summary || "")).toLowerCase();
+    const more = [b.summary, b.longTitle].filter(Boolean).join(" ");  // what a match ranks lowest in
+    b._hay = (b.number + " " + b._code + " " + b.title + " " + more).toLowerCase();
     /* every word of the hay, for matching in any order; the title's are already split */
-    b._all = b._words + spaced(b.number + " " + b._code + " " + (b.summary || "")).slice(1);
+    b._all = b._words + spaced(b.number + " " + b._code + " " + more).slice(1);
     b._kind = AMENDS.test(b.title) ? 0 : NAMED.test(b.title) ? 2 : 1;
     b._acr = b._kind ? initials(b._words) : "";
   }
@@ -646,8 +647,8 @@
 
   /* How well a bill answers a search. 0 is no match. Its own number comes first, then numbers that start that way.
      Then, in this order: how it matched (its title holds what a common name stands for; a name it goes by or whole
-     words of its title; the start of words in the title; letters inside the title; only the summary), named acts before other titles and "To amend ..." last, and
-     the furthest along. */
+     words of its title; the start of words in the title; letters inside the title; only the summary or long title),
+     named acts before other titles and "To amend ..." last, and the furthest along. */
   function relevance(b, want) {
     const { q, code } = want;
     if (b._code === code || b._n === code) return 100;

@@ -61,12 +61,12 @@ A bill shows as **voted down** (red line) once a chamber fails to pass it and th
 A search covers every bill. It finds a bill by:
 
 - its number (`hr 1`, `H.R.1` or just `1`), listed first;
-- words from its title or summary, in any order (`health premium`);
+- words from its title, summary or official long title, in any order (`health premium`);
 - the initials of its title up to “Act” (`NDAA`);
 - a nickname headlines use, from `data/names.json` (see [news buzz](#news-buzz));
 - a common name in `data/common_names.json`, a short hand-kept list (`obamacare` finds “Affordable Care Act”). It changes no bill's data.
 
-Title and name matches come before summary matches. Within each, named acts come first and “To amend …” bills last, then the furthest along, then the newest. Words are searched from the third letter.
+Title and name matches come before matches in the summary or long title. Within each, named acts come first and “To amend …” bills last, then the furthest along, then the newest. Words are searched from the third letter.
 
 ### How a bill's step is decided
 
