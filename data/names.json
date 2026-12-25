@@ -266,6 +266,30 @@
    "suggested": [],
    "title": "Relating to a national emergency by the President on February 1, 2025."
   },
+  "hjres87": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Motor Vehicle and Engine Pollution Control Standards; Heavy-Duty Vehicle and Engine Emission Warranty and Maintenance Provisions; Advanced Clean Trucks; Zero Emission Airport Shuttle; Zero-Emission Power Train Certification; Waiver of Preemption; Notice of Decision\"."
+  },
+  "hjres88": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Motor Vehicle and Engine Pollution Control Standards; Advanced Clean Cars II; Waiver of Preemption; Notice of Decision\"."
+  },
+  "hjres89": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Providing congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"California State Motor Vehicle and Engine and Nonroad Engine Pollution Control Standards; The 'Omnibus' Low NOX Regulation; Waiver of Preemption; Notice of Decision\"."
+  },
+  "hjres93": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Withdrawing approval of the Agreement Establishing the World Trade Organization."
+  },
   "hr1": {
    "names": [],
    "stage": "law",
@@ -2033,6 +2057,16 @@
    "suggested": [],
    "title": "ACRES Act"
   },
+  "hr2056": {
+   "names": [
+    "dc immigration compliance act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "dc immigration compliance act"
+   ],
+   "title": "District of Columbia Federal Immigration Compliance Act of 2025"
+  },
   "hr2066": {
    "names": [],
    "stage": "law",
@@ -2838,6 +2872,16 @@
    ],
    "title": "Fallen Servicemembers Religious Heritage Restoration Act"
   },
+  "hr2702": {
+   "names": [
+    "firm act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "firm act"
+   ],
+   "title": "FIRM Act"
+  },
   "hr2709": {
    "names": [
     "sequoia bill"
@@ -3333,6 +3377,12 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 80 Prospect Street in Avon, New York, as the \"Officer Anthony Mazurkiewicz Memorial Post Office Building\"."
   },
+  "hr3230": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Financial Institution Regulatory Tailoring Enhancement Act"
+  },
   "hr3234": {
    "names": [
     "reciprocal deposits act"
@@ -3525,6 +3575,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 12208 North 19th Avenue in Phoenix, Arizona, as the \"Officer Zane T. Coolidge Post Office\"."
   },
+  "hr3394": {
+   "names": [
+    "accredited investor bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "accredited investor bill"
+   ],
+   "title": "Fair Investment Opportunities for Professional Experts Act"
+  },
   "hr3395": {
    "names": [
     "ipo cost act"
@@ -3573,6 +3633,12 @@
     "intellectual disability act"
    ],
    "title": "Words Matter Act of 2025"
+  },
+  "hr3422": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Promoting Opportunities for Non-Traditional Capital Formation Act"
   },
   "hr3423": {
    "names": [],
@@ -9688,12 +9754,14 @@
   },
   "hr910": {
    "names": [
-    "taiwan non bill"
+    "taiwan non bill",
+    "taiwan non discrimination bill"
    ],
    "stage": "first",
    "suggested": [
     "taiwan bill",
-    "taiwan non bill"
+    "taiwan non bill",
+    "taiwan non discrimination bill"
    ],
    "title": "Taiwan Non-Discrimination Act of 2025"
   },
@@ -11158,6 +11226,24 @@
    "suggested": [],
    "title": "Condemning the attacks on Minnesota lawmakers in Brooklyn Park and Champlin, Minnesota, and calling for unity and the rejection of political violence in Minnesota and across the United States."
   },
+  "hres530": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 3944) making appropriations for military construction, the Department of Veterans Affairs, and related agencies for the fiscal year ending September 30, 2026, and for other purposes; providing for consideration of the bill (H.R. 275) to require the Secretary of Homeland Security to publish on a monthly basis the number of special interest aliens encountered attempting to unlawfully enter the United States, and for other purposes; providing for consideration of the bill (H.R. 875) to amend the Immigration and Nationality Act to provide that aliens who have been convicted of or who have committed an offense for driving while intoxicated or impaired are inadmissible and deportable; and providing for consideration of the resolution (H. Res. 516) condemning the violent June 2025 riots in Los Angeles, California."
+  },
+  "hres537": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Impeaching Donald J. Trump, President of the United States, for high crimes and misdemeanors."
+  },
+  "hres538": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Ranking a Certain Member on a certain standing committee of the House of Representatives."
+  },
   "hres566": {
    "names": [],
    "stage": "first",
@@ -11841,6 +11927,14 @@
    ],
    "title": "TAME Extreme Weather and Wildfires Act"
   },
+  "s1397": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "quantum act"
+   ],
+   "title": "International Quantum Research Exchange Act"
+  },
   "s140": {
    "names": [
     "wildfire prevention act"
@@ -11931,6 +12025,20 @@
    ],
    "title": "Fix Our Forests Act"
   },
+  "s1463": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Finding ORE Act"
+  },
+  "s1467": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "privacy protection act"
+   ],
+   "title": "Homebuyers Privacy Protection Act"
+  },
   "s1470": {
    "names": [
     "continental divide bill"
@@ -11948,6 +12056,16 @@
     "chip act"
    ],
    "title": "Stop Stealing our Chips Act"
+  },
+  "s1478": {
+   "names": [
+    "wrongful detention act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "wrongful detention act"
+   ],
+   "title": "Countering Wrongful Detention Act of 2025"
   },
   "s1492": {
    "names": [
@@ -12036,6 +12154,18 @@
    "suggested": [],
    "title": "A bill to amend title 38, United States Code, to make permanent and codify the pilot program for use of contract physicians for disability examinations, and for other purposes."
   },
+  "s154": {
+   "names": [
+    "colorado river basin act",
+    "colorado river basin system act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "colorado river basin act",
+    "colorado river basin system act"
+   ],
+   "title": "Colorado River Basin System Conservation Extension Act"
+  },
   "s1542": {
    "names": [],
    "stage": "committee",
@@ -12102,6 +12232,12 @@
     "tribal evidence act"
    ],
    "title": "Tribal Access to Electronic Evidence Act"
+  },
+  "s1579": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "PARTNER with ASEAN, CERN, and PIF Act"
   },
   "s1582": {
    "names": [
@@ -12260,6 +12396,12 @@
    ],
    "title": "Employee Ownership Representation Act of 2025"
   },
+  "s1731": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "COUNTER Act of 2025"
+  },
   "s1735": {
    "names": [],
    "stage": "committee",
@@ -12298,6 +12440,18 @@
    ],
    "title": "Supersonic Aviation Modernization Act"
   },
+  "s1780": {
+   "names": [
+    "mexico security act",
+    "mexico security assistance act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "mexico security act",
+    "mexico security assistance act"
+   ],
+   "title": "Mexico Security Assistance Accountability Act"
+  },
   "s1782": {
    "names": [
     "organ transplant bill"
@@ -12327,6 +12481,16 @@
     "dolores river bill"
    ],
    "title": "Dolores River National Conservation Area and Special Management Area Act"
+  },
+  "s1801": {
+   "names": [
+    "nuclear energy act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "nuclear energy act"
+   ],
+   "title": "International Nuclear Energy Act of 2025"
   },
   "s1809": {
    "names": [
@@ -12422,6 +12586,12 @@
    ],
    "title": "Stratton Ridge Air Force Memorial Act"
   },
+  "s1883": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "DISRUPT Act"
+  },
   "s1884": {
    "names": [
     "holocaust art recovery act"
@@ -12467,6 +12637,15 @@
    "stage": "committee",
    "suggested": [],
    "title": "North Pacific Research Board Enhancement Act"
+  },
+  "s1900": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "taiwan bill",
+    "taiwan non bill"
+   ],
+   "title": "Taiwan Non-Discrimination Act of 2025"
   },
   "s1924": {
    "names": [
@@ -16632,6 +16811,12 @@
    "suggested": [],
    "title": "A concurrent resolution authorizing the use of Emancipation Hall in the Capitol Visitor Center for a ceremony to present the Congressional Gold Medal, collectively, to the United States Army Rangers Veterans of World War II."
   },
+  "sconres15": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A concurrent resolution expressing support for America's law enforcement professionals."
+  },
   "sconres25": {
    "names": [],
    "stage": "first",
@@ -16680,6 +16865,12 @@
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Industry and Security of the Department of Commerce relating to \"One Year Suspension of Expansion of End-User Controls for Affiliates of Certain Listed Entities\"."
   },
+  "sjres13": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of the Comptroller of the Currency of the Department of the Treasury relating to the review of applications under the Bank Merger Act."
+  },
   "sjres192": {
    "names": [],
    "stage": "introduced",
@@ -16691,6 +16882,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A joint resolution providing for the appointment of Rachel Brand, James F. Dicke II, Hope Eccles, and Christine Udvar-Hazy, and the reappointment of Denise O'Leary and Franklin D. Raines, as citizen regents of the Board of Regents of the Smithsonian Institution."
+  },
+  "sjres31": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Review of Final Rule Reclassification of Major Sources as Area Sources Under Section 112 of the Clean Air Act\"."
   },
   "sjres61": {
    "names": [],
@@ -16806,11 +17003,35 @@
    "suggested": [],
    "title": "A resolution condemning the Government of the People's Republic of China for engaging in transnational repression."
   },
+  "sres227": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A resolution condemning Hamas for its premeditated, coordinated, and brutal terrorist attacks on October 7, 2023, against Israel and demanding that Hamas immediately release all remaining hostages and return them to safety, and for other purposes."
+  },
+  "sres247": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating May 2025 as \"National Wildfire Preparedness Month\"."
+  },
+  "sres259": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing June 2, 2025, as the 39th anniversary of C-SPAN chronicling democracy in the Senate."
+  },
   "sres267": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the deep and enduring friendship between the Kingdom of Denmark and the United States on the occasion of Danish Constitution Day celebrations."
+  },
+  "sres275": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the memory of the victims of the heinous attack at the Pulse nightclub on June 12, 2016."
   },
   "sres276": {
    "names": [],
@@ -16818,11 +17039,41 @@
    "suggested": [],
    "title": "A resolution designating June 12, 2025, as \"Women Veterans Appreciation Day\"."
   },
+  "sres279": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating June 2025 as \"Great Outdoors Month\"."
+  },
+  "sres282": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating June 17, 2025, as the tenth anniversary of the Mother Emanuel AME Church shooting."
+  },
   "sres283": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution commemorating the 90th birthday of His Holiness the 14th Dalai Lama on July 6, 2025, as \"A Day of Compassion\" and expressing support for the human rights and distinct religious, cultural, linguistic, and historical identity of the Tibetan people."
+  },
+  "sres284": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating June 10, 2025, as \"DACOR Bacon House Bicentennial Day\"."
+  },
+  "sres285": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating July 16, 2025, as \"Glioblastoma Awareness Day\"."
+  },
+  "sres286": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the life, achievements, and public service of former First Lady Barbara Pierce Bush on the occasion of her 100th birthday."
   },
   "sres288": {
    "names": [],
@@ -16835,6 +17086,36 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution commemorating June 19, 2025, as \"Juneteenth National Independence Day\" in recognition of June 19, 1865, the date on which news of the end of slavery reached the slaves in the Southwestern States."
+  },
+  "sres293": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commending the Minnesota Frost for winning the 2025 Professional Women's Hockey League Championship."
+  },
+  "sres294": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of May 18 through May 24, 2025, as \"National Public Works Week\"."
+  },
+  "sres298": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Oklahoma State University men's golf team for winning the 2025 National Collegiate Athletic Association Division I Men's Golf National Championship."
+  },
+  "sres299": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of July 2025 as \"National Sarcoma Awareness Month\"."
+  },
+  "sres300": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating June 15, 2025, as \"World Elder Abuse Awareness Day\" and the month of June 2025 as \"Elder Abuse Awareness Month\"."
   },
   "sres301": {
    "names": [],
