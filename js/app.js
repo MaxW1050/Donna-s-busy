@@ -30,13 +30,36 @@
   const ended = (b) => Date.now() >= Date.UTC(endYear(congressOf(b)), 0, 3, 17);
   /* Work out progress and search text once, not on every keystroke */
   const squash = (s) => s.toLowerCase().replace(/[.\s]/g, "");  // "H.R. 2347" and "hr 2347" read alike
+  /* Lowercase words with a space around each, so " tax " finds a whole word and " tax" the start of one.
+     Apostrophes close up ("women's" is "womens"). */
+  const spaced = (s) => " " + (s.toLowerCase().replace(/['\u2019]/g, "").match(/[\p{L}\p{N}]+/gu) || []).join(" ") + " ";
+  const NICKNAMES = new Map();  // bill id -> "|farm bill|farm act|" (data/names.json)
+  const AMENDS = /^(a bill )?to amend\b/i;
+  const NAMED = /\bact\b,?( of| for fiscal years?)?( \d{4}([-\u2013]\d{4})?)?( i+)?\.?$/i;  // the title is a name: "... Act of 2025"
+  const SKIPPED = new Set("a an and for in of on the to".split(" "));
+  /* " ndaa " for "National Defense Authorization Act ...": the initials up to each "Act" in the title */
+  function initials(words) {
+    let letters = "", found = " ";
+    for (const word of words.split(" ")) {
+      if (!word || SKIPPED.has(word)) continue;
+      letters += word[0];
+      if (word === "act") found += letters + " ";
+    }
+    return found;
+  }
   function prep(b) {
-    b._pct = (STAGES.findIndex((s) => s.key === b.stage) + 1) / STAGES.length * 100;
+    b._step = STAGES.findIndex((s) => s.key === b.stage) + 1;
+    b._pct = b._step / STAGES.length * 100;
     b._code = squash(b.number);
     b._n = b.number.replace(/^\D+/, "");
     b._title = b.title.toLowerCase();
-    b._words = " " + b._title;  // " veterans" finds the start of a word
-    b._hay = (b.number + " " + b._code + " " + b.title + " " + (b.summary || "")).toLowerCase();
+    b._words = spaced(b.title);
+    const more = [b.summary, b.longTitle].filter(Boolean).join(" ");  // what a match ranks lowest in
+    b._hay = (b.number + " " + b._code + " " + b.title + " " + more).toLowerCase();
+    /* every word of the hay, for matching in any order; the title's are already split */
+    b._all = b._words + spaced(b.number + " " + b._code + " " + more).slice(1);
+    b._kind = AMENDS.test(b.title) ? 0 : NAMED.test(b.title) ? 2 : 1;
+    b._acr = b._kind ? initials(b._words) : "";
   }
   /* News buzz: headlines about each bill in the past 7 days (data/buzz.js, from scripts/poll_buzz.py) */
   let BUZZ = (window.BUZZ && window.BUZZ.counts) || {};
@@ -548,6 +571,20 @@
     learnNames(used);  // once, when the cards arrive
     carded = used.length;
   }
+  /* The names people use for bills: nicknames the data job collects (data/names.json), and a short hand-kept list
+     of common names for what titles call something else (data/common_names.json) */
+  let COMMON = {}, namesAsked = false, namesLoading = false;
+  function loadNames() {
+    namesAsked = namesLoading = true;
+    const get = (name) => download(name, branchUrl("main", "data/" + name)).catch(() => null);  // search works without
+    Promise.all([get("names.json"), get("common_names.json")]).then(([nicknames, common]) => {
+      for (const [id, entry] of Object.entries((nicknames && nicknames.bills) || {}))
+        if (entry.names.length) NICKNAMES.set(id, "|" + entry.names.map((n) => spaced(n).trim()).join("|") + "|");
+      COMMON = common || {};
+      namesLoading = false;
+      if ($("q").value.trim()) repaint();
+    });
+  }
   /* One of the big files: Cloudflare's copy (js/data.js), or GitHub's when that does not answer */
   function download(name, github) {
     const get = (url) => fetch(url).then((r) => r.ok ? r.json() : Promise.reject(new Error(r.status)));
@@ -580,13 +617,21 @@
   }
   /* The matches, best first and newest first among equals: one pass over the pool, a bucket for each score */
   function search(q, inChamber) {
-    const code = squash(q), isCode = /^(h|s)[a-z]*\d+$/.test(code), buckets = [[], [], [], [], [], [], []];
+    const want = query(q), buckets = [];
     for (const b of pool) {
       if (!inChamber(b)) continue;
-      const score = relevance(b, q, code, isCode);
-      if (score) buckets[score].push(b);
+      const score = relevance(b, want);
+      if (score) (buckets[score] || (buckets[score] = [])).push(b);
     }
     return buckets.reverse().flat();
+  }
+  /* What is typed, worked out once for every bill it is held against */
+  function query(q) {
+    const code = squash(q), words = spaced(q).trim(), alias = Object.hasOwn(COMMON, words) ? spaced(COMMON[words]) : "";
+    return { q, code, isCode: /^(h|s)[a-z]*\d+$/.test(code), alias, whole: " " + words + " ", start: " " + words,
+      
+      each: words.split(" ").map((w) => w.length === 1 ? " " + w + " " : " " + w),  /* "u.s." is not any u and any s */
+      name: "|" + words + "|", nameStart: "|" + words };
   }
   function loadList() {
     listAsked = true;
@@ -600,16 +645,24 @@
       .then(() => manyCongresses !== had && !$("q").value.trim() && !show ? repaint() : redraw());  // cards on screen now name their Congress
   }
 
-  /* How well a bill answers a search: its own number first, then numbers that start that way, then its title, then
-     only its summary. 0 is no match. */
-  function relevance(b, q, code, isCode) {
-    if (!b._hay.includes(q) && !(isCode && b._hay.includes(code))) return 0;  // most bills: the number and title are both in here
-    if (b._code === code || b._n === code) return 6;
-    if (isCode && b._code.startsWith(code)) return 5;
-    if (b._title.startsWith(q)) return 4;
-    if (b._words.includes(" " + q)) return 3;
-    if (b._title.includes(q)) return 2;
-    return 1;
+  /* How well a bill answers a search. 0 is no match. Its own number comes first, then numbers that start that way.
+     Then, in this order: how it matched (its title holds what a common name stands for; a name it goes by or whole
+     words of its title; the start of words in the title; letters inside the title; only the summary or long title),
+     named acts before other titles and "To amend ..." last, and the furthest along. */
+  function relevance(b, want) {
+    const { q, code } = want;
+    if (b._code === code || b._n === code) return 100;
+    if (want.isCode && b._code.startsWith(code)) return 99;
+    const words = want.start.length > 1;  // not only punctuation
+    const has = (text) => words && want.each.every((w) => text.includes(w));
+    const names = NICKNAMES.get(b.id) || "";
+    let match = 0;
+    if (want.alias && b._words.includes(want.alias)) match = 5;
+    else if (words && (b._words.includes(want.whole) || b._acr.includes(want.whole) || names.includes(want.name))) match = 4;
+    else if (has(b._words) || (words && names.includes(want.nameStart))) match = 3;
+    else if (b._title.includes(q)) match = 2;
+    else if (b._hay.includes(q) || (want.isCode && b._hay.includes(code)) || has(b._all) || (want.alias && b._all.includes(want.alias))) match = 1;
+    return match && match * 15 + b._kind * 5 + b._step;
   }
 
   /* The counts above the list are running totals: a bill is in every one it got to ("passed both chambers" includes
@@ -680,6 +733,7 @@
     /* The list of every bill and their cards are downloaded only once someone searches */
     if (q && !listAsked) loadList();
     if (q && !cardsAsked) loadCards();
+    if (q && !namesAsked) loadNames();
     if (q && show) { show = ""; markShown(); writeParams(); }  // a search looks through every bill
     $("sort").classList.toggle("on", !q && !show);  // outlined while it is what orders the list
     const view = [q, chamber, show, limit, q || show ? listState + carded + cardsLoading : sort].join("|");
@@ -715,7 +769,7 @@
       rows = found.slice(0, SHOWN_MAX);
       matches = found.length + (found.length === 1 ? " bill found" : " bills found");
       note = found.length > SHOWN_MAX ? "Showing " + SHOWN_MAX + " of " + found.length + ". Type more to narrow it down." :
-        listState === "ready" ? (olderMissing ? "Could not load the " + ordinal(olderMissing) + " Congress\u2019s bills, so they were not all searched. Reload the page to try again." : "") : listState === "failed" ? "Could not load the full list, so only the bills on this page were searched. Reload the page to try again." : "Searching the rest of Congress\u2026";
+        listState === "ready" && !namesLoading ? (olderMissing ? "Could not load the " + ordinal(olderMissing) + " Congress\u2019s bills, so they were not all searched. Reload the page to try again." : "") : listState === "failed" ? "Could not load the full list, so only the bills on this page were searched. Reload the page to try again." : "Searching the rest of Congress\u2026";
     }
     $("found").textContent = matches;  // read out by screen readers
     if (lineObserver) lineObserver.disconnect();

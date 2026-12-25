@@ -1,0 +1,115 @@
+{
+ "bills": {
+  "hr11270": {
+   "names": [
+    "farm bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "farm bill"
+   ],
+   "title": "Farm, Food, and National Security Act of 2026"
+  },
+  "hr185": {
+   "names": [
+    "epstein bill",
+    "epstein files bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "epstein bill",
+    "epstein files bill"
+   ],
+   "title": "Epstein Files Transparency Act II"
+  },
+  "hr2347": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Bipartisan American Affordability and Jobs Act of 2026"
+  },
+  "hr2625": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "VERY Act of 2025"
+  },
+  "hr681": {
+   "names": [
+    "mashpee lease bill",
+    "wampanoag land lease act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "mashpee lease bill",
+    "wampanoag land lease act"
+   ],
+   "title": "To amend the Act of August 9, 1955 (commonly known as the \u201cLong-Term Leasing Act\u201d), to authorize leases of up to 99 years for land in the Mashpee Wampanoag Tribe Reservation and land held in trust for the Wampanoag Tribe of Gay Head (Aquinnah), and for other purposes"
+  },
+  "hr8552": {
+   "names": [
+    "veterans compensation bill",
+    "veterans compensation cost bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "veterans compensation bill",
+    "veterans compensation cost bill"
+   ],
+   "title": "Veterans\u2019 Compensation Cost-of-Living Adjustment Act of 2026"
+  },
+  "hr9624": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Intelligence Authorization Act for Fiscal Year 2027"
+  },
+  "hr9640": {
+   "names": [
+    "earth mri act",
+    "earth mri reauthorization act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "earth mri act",
+    "earth mri reauthorization act"
+   ],
+   "title": "Earth MRI Reauthorization Act of 2026"
+  },
+  "s2437": {
+   "names": [
+    "snow forecasting bill"
+   ],
+   "stage": "second",
+   "suggested": [
+    "snow forecasting bill"
+   ],
+   "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026"
+  },
+  "s2754": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Crystal Reservoir Conveyance Act"
+  },
+  "s4103": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "sequoia bill"
+   ],
+   "title": "Save Our Sequoias Act"
+  },
+  "s4631": {
+   "names": [
+    "whistleblower protection act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "whistleblower protection act"
+   ],
+   "title": "Expanding Whistleblower Protections for Contractors Act of 2026"
+  }
+ },
+ "congress": 119
+}

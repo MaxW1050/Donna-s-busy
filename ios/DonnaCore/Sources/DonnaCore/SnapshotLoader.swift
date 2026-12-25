@@ -25,7 +25,7 @@ public struct URLSessionFetcher: DataFetching {
     }
 }
 
-/// Downloads the three data files, keeps the last good copy on disk, and falls back to the copy bundled in the app.
+/// Downloads the data files, keeps the last good copy on disk, and falls back to the copy bundled in the app.
 public struct SnapshotLoader: Sendable {
     public static let defaultBaseURL = URL(string: "https://maxw1050.github.io/Donna-s-busy/data/") ?? URL(fileURLWithPath: "/")
     public static let liveFileURL = URL(string: "https://donna-live.pages.dev/live.json")
@@ -78,8 +78,11 @@ public struct SnapshotLoader: Sendable {
         async let billsResult = download("bills")
         async let liveResult = download("live")
         async let buzzResult = download("buzz")
+        async let namesResult = download("names")
+        async let commonResult = download("common_names")
         async let watcherResult = downloadWatcher()
         let (bills, live, buzz, watcher) = await (billsResult, liveResult, buzzResult, watcherResult)
+        let (names, common) = await (namesResult, commonResult)
 
         let billsData = try bills.get()
         let tracker = try JSONDecoder().decode(TrackerData.self, from: billsData)
@@ -96,17 +99,23 @@ public struct SnapshotLoader: Sendable {
         }
         if freshLive?.value.isOlder(than: previous?.live) == true { freshLive = nil }
         let freshBuzz = Self.decoded(BuzzData.self, from: buzz)
+        let freshNames = Self.decoded(NamesData.self, from: names)
+        let freshCommon = Self.decoded([String: String].self, from: common)
 
         let snapshot = Snapshot(
             tracker: tracker,
             live: freshLive?.value ?? previous?.live,
-            buzz: freshBuzz?.value ?? previous?.buzz
+            buzz: freshBuzz?.value ?? previous?.buzz,
+            names: freshNames?.value ?? previous?.names,
+            commonNames: freshCommon?.value ?? previous?.commonNames
         )
 
         try FileManager.default.createDirectory(at: cacheDirectory, withIntermediateDirectories: true)
         try save(billsData, as: "bills")
         if let freshLive { try save(freshLive.data, as: "live") }
         if let freshBuzz { try save(freshBuzz.data, as: "buzz") }
+        if let freshNames { try save(freshNames.data, as: "names") }
+        if let freshCommon { try save(freshCommon.data, as: "common_names") }
         return snapshot
     }
 
@@ -175,7 +184,9 @@ public struct SnapshotLoader: Sendable {
         return try? Snapshot.decode(
             bills: bills,
             live: try? Data(contentsOf: fileURL("live")),
-            buzz: try? Data(contentsOf: fileURL("buzz"))
+            buzz: try? Data(contentsOf: fileURL("buzz")),
+            names: try? Data(contentsOf: fileURL("names")),
+            commonNames: try? Data(contentsOf: fileURL("common_names"))
         )
     }
 }

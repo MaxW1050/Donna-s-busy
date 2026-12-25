@@ -51,6 +51,9 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(sorted(self.files()), sorted("/data/" + n for n in pd.DATA_FILES + ("index.json", "cards.json", "stamps.json")))
         self.assertEqual(self.files()["/data/index.json"], b'{"list":1}')
 
+    def test_search_gets_the_names_people_use_for_bills(self):
+        self.assertLessEqual({"/data/names.json", "/data/common_names.json"}, set(self.files()))
+
     def test_the_dates_are_listed_so_the_page_downloads_only_what_is_newer(self):
         self.assertEqual(json.loads(self.files()["/data/stamps.json"]),
                          {"bills": "2026-12-20T05:00:00Z", "live": "2026-12-20T04:00:00Z", "buzz": "2026-12-20T04:00:00Z"})

@@ -65,7 +65,9 @@ final class ParityTests: XCTestCase {
         let snapshot = try Snapshot.decode(
             bills: Fixture.data("bills", folder: folder),
             live: Fixture.data("live", folder: folder),
-            buzz: Fixture.data("buzz", folder: folder)
+            buzz: Fixture.data("buzz", folder: folder),
+            names: folder == nil ? Fixture.data("names") : nil,
+            commonNames: folder == nil ? Fixture.data("common_names") : nil
         )
         let now = try XCTUnwrap(ISO8601DateFormatter().date(from: golden.now))
         return Case(name: name, golden: golden, snapshot: snapshot, rules: Rules(snapshot: snapshot, now: now))

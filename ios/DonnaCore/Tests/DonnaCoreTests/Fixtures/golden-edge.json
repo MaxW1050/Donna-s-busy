@@ -120,20 +120,49 @@
    "q": "act",
    "chamber": "house",
    "ids": [
-    "hr11270",
-    "hr2625",
     "hr185",
     "hr2347",
     "hr8552",
-    "hr9624",
+    "hr11270",
+    "hr2625",
     "hr9640",
-    "hr3857"
+    "hr3857",
+    "hr9624"
    ]
   },
   {
    "q": "zzz",
    "chamber": "all",
    "ids": []
+  },
+  {
+   "q": "efta",
+   "chamber": "all",
+   "ids": [
+    "hr185"
+   ]
+  },
+  {
+   "q": "snow forecasting",
+   "chamber": "all",
+   "ids": [
+    "s2437",
+    "hr3857"
+   ]
+  },
+  {
+   "q": "farm bill",
+   "chamber": "all",
+   "ids": [
+    "hr11270"
+   ]
+  },
+  {
+   "q": "security farm",
+   "chamber": "all",
+   "ids": [
+    "hr11270"
+   ]
   }
  ],
  "bills": [

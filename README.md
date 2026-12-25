@@ -14,7 +14,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 - **Descriptions.** A card shows two lines; **More** opens up to about 600 characters and a link to the bill on Congress.gov. Where Congress.gov has no description yet, the card shows the bill's official long title.
 - **Media buzz.** The page opens on the bills news headlines mentioned this past week, most mentioned first. Their cards list up to three of those headlines under **In the news**, newest first, one per outlet. **Recently moved** shows the 25 newest instead. Search finds any other bill.
 - **Companion bills.** When the House and Senate hold identical bills, the page shows both lines and makes clear only one can be signed.
-- **Search, filter and sort.** By bill number or title, and by chamber. On the website, the counts above the list cover every bill in Congress, as running totals: each includes every bill that got at least that far, so “passed both chambers” includes the laws. “Vetoed” includes vetoes since overridden, and concurrent resolutions, which never go to the President, stop at “passed both chambers”. Tap one to see its 25 newest, then **Show more**; tap it again, or the total, to go back.
+- **Search, filter and sort.** By [bill number, words or the name people use](#search), and by chamber. On the website, the counts above the list cover every bill in Congress, as running totals: each includes every bill that got at least that far, so “passed both chambers” includes the laws. “Vetoed” includes vetoes since overridden, and concurrent resolutions, which never go to the President, stop at “passed both chambers”. Tap one to see its 25 newest, then **Show more**; tap it again, or the total, to go back.
 - **Shareable links.** `#s4631` jumps to a bill, and `?chamber=senate` keeps a filtered view.
 - **An iPhone app** that shows the same bills. See [ios/README.md](ios/README.md).
 
@@ -55,6 +55,18 @@ A bill shows as **voted down** (red line) once a chamber fails to pass it and th
 **Stalled bills.** A bill whose latest floor vote lost, with no later vote passing it, has an orange ring on the station it is waiting on, with the vote above it: "Blocked in Senate, 49-50 (needed 60)" for a failed vote to end debate, "Failed in House, 205-216 (needed two-thirds)" for one under suspension of the rules. Votes on amendments, on sending a bill back to committee and on pulling it out of committee do not count. Once its Congress ends, the line turns grey like any other unfinished bill.
 
 **Where a bill waits in committee.** A bill still at Introduced gets a Committee tooltip from the latest referral to a full committee in its action log, for example "Referred to the Committee on Finance, May 11". A subcommittee never replaces the committee, and a bill sent to several committees names the first.
+
+### Search
+
+A search covers every bill. It finds a bill by:
+
+- its number (`hr 1`, `H.R.1` or just `1`), listed first;
+- words from its title, summary or official long title, in any order (`health premium`);
+- the initials of its title up to “Act” (`NDAA`);
+- a nickname headlines use, from `data/names.json` (see [news buzz](#news-buzz));
+- a common name in `data/common_names.json`, a short hand-kept list (`obamacare` finds “Affordable Care Act”). It changes no bill's data.
+
+Title and name matches come before matches in the summary or long title. Within each, named acts come first and “To amend …” bills last, then the furthest along, then the newest. Words are searched from the third letter.
 
 ### How a bill's step is decided
 
@@ -287,6 +299,7 @@ The page is at the top level, and each other part has its own folder.
 ```
 index.html, css/, js/         The page (no build step)
 data/feeds.json               News feeds for the buzz count
+data/common_names.json        Names people use for bills, for search (hand-kept)
 data/                         Everything else here is generated. Do not edit by hand.
 scripts/                      The data scripts and their helpers
 tests/                        Offline checks using saved responses

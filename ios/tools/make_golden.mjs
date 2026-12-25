@@ -28,10 +28,14 @@ const FILES = { bills: "window.TRACKER = ", live: "window.LIVE = ", buzz: "windo
 const SEARCHES = SET === "expired" ? [] : [  // search is not what that set is for
   { q: "farm", chamber: "all" }, { q: "hr2347", chamber: "all" }, { q: "s. 4631", chamber: "all" },
   { q: "SEQUOIA", chamber: "all" }, { q: "", chamber: "senate" }, { q: "act", chamber: "house" }, { q: "zzz", chamber: "all" },
+  /* initials, a nickname, a common name, words in any order */
+  { q: "efta", chamber: "all" }, { q: "snow forecasting", chamber: "all" }, { q: "farm bill", chamber: "all" },
+  { q: "security farm", chamber: "all" },
 ];
 
+const NAME_FILES = SET ? [] : ["names", "common_names"];  // what search knows bills by, fetched when someone searches
 if (process.argv.includes("--refresh") && !SET) {
-  for (const name of Object.keys(FILES)) cpSync(join(ROOT, "data", name + ".json"), join(FIX, name + ".json"));
+  for (const name of [...Object.keys(FILES), ...NAME_FILES]) cpSync(join(ROOT, "data", name + ".json"), join(FIX, name + ".json"));
 }
 
 const site = mkdtempSync(join(tmpdir(), "golden-"));
@@ -43,7 +47,11 @@ for (const [name, prefix] of Object.entries(FILES)) {
 
 const browser = await chromium.launch();
 const context = await browser.newContext({ timezoneId: "America/New_York", locale: "en-US", viewport: { width: 1000, height: 900 } });
-await context.route(/^https?:/, (route) => route.abort());  // no full bill list: a search covers the fixtures' bills only
+await context.route(/^https?:/, (route) => {
+  const name = NAME_FILES.find((n) => route.request().url().endsWith("/data/" + n + ".json"));
+  if (!name) return route.abort();  // no full bill list: a search covers the fixtures' bills only
+  return route.fulfill({ body: readFileSync(join(FIX, name + ".json")), contentType: "application/json", headers: { "access-control-allow-origin": "*" } });
+});
 const page = await context.newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push(String(e)));
