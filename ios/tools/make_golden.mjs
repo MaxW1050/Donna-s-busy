@@ -95,7 +95,7 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
       hits[i].dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
       const shown = !tip.hidden ? lines(tip) : null;
       return {
-        state: c.contains("gone-stop") ? "goneStop" : c.contains("stop") ? (c.contains("dead") ? "stopDead" : "stop") : c.contains("wait") ? "wait" : c.contains("done") ? "done" : "pending",
+        state: c.contains("gone-stop") ? "goneStop" : c.contains("stop") ? (c.contains("dead") ? "stopDead" : "stop") : c.contains("wait") ? (c.contains("stalled") ? "stalled" : "wait") : c.contains("done") ? "done" : "pending",
         final: c.contains("fin"),
         label: labels[i].textContent,
         labelDone: labels[i].classList.contains("done"),

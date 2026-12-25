@@ -6,7 +6,8 @@ downloads every feed once, matches the headlines against every bill in Congress 
 scripts/update_index.py), and adds the matches to data/headlines.json, a rolling 7-day library. A bill's buzz is how
 many distinct headlines it has there.
   1. Keyword match: a headline only counts if it contains the bill's short title as whole words, a nickname
-     (scripts/name_bills.py), or its bill number.
+     (scripts/name_bills.py), or its bill number. Where one name lies inside a longer one in the headline, only the
+     longer counts. A same-named bill with a floor vote in the past VOTE_DAYS days is counted along with the one named.
      A title that more than two bills share (more than a bill and its companion) counts for none of them. Numbers
      below 100 (like "H.R. 1") are too ambiguous and never count on their own.
   2. De-duplicate: the same headline for the same bill counts once, whichever outlet carried it
@@ -55,6 +56,13 @@ FEED_NAMESPACES = ("", "http://www.w3.org/2005/Atom", "http://purl.org/rss/1.0/"
 FEED_DAYS = 7  # headlines older than this are ignored and dropped from the library
 MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title match
 SHARED_MAX = 2  # bills that may share a title and still count: a bill and its companion
+VOTE_DAYS = 14  # how recent a floor vote must be for a same-named bill to get the headlines too
+# a latest action that is a floor vote, or the paperwork that follows passage and replaces it; committee votes use
+# some of the same words
+FLOOR_VOTE = re.compile(r"Yea-Nay|Yeas and Nays|Record Vote|Roll (?:no\.|Call)|[Rr]ecorded [Vv]ote|[Vv]oice [Vv]ote"
+                        r"|[Cc]loture\b.*\binvoked|^(?:Passed|Failed of passage|Received in the (?:House|Senate)|Held at the desk"
+                        r"|Motion to reconsider laid on the table|Message on (?:House|Senate) action)")
+COMMITTEE = re.compile(r"Ordered to be|Motion to Report|Committee|Subcommittee|Forwarded")
 
 
 def today_eastern():
@@ -134,14 +142,20 @@ NUMBERED = re.compile(r"(?<![\w.])(%s) (\d+)(?!\d)" % "|".join(map(re.escape, so
 class Matcher:
     """Finds the bills a headline names among all of them, built once: a headline is looked up, not compared with each bill."""
 
-    def __init__(self, bills, nicknames=None):
+    def __init__(self, bills, nicknames=None, today=None):
         titles, nicknames, called = {}, nicknames or {}, {}
         self.numbers = {}
+        self.title_of, self.voted, self.titled = {}, {}, {}  # id -> title words, title words -> ids (with a recent vote; all)
+        since = ((today or today_eastern()) - timedelta(days=VOTE_DAYS)).isoformat()
         for b in bills:
             bid = entry_id(b)
             if b["number"] >= MIN_NUMBER:
                 self.numbers[(b["type"], b["number"])] = bid
-            name = words(short_title(b.get("title")))
+            name = self.title_of[bid] = words(short_title(b.get("title")))
+            self.titled.setdefault(name, set()).add(bid)
+            action = b.get("action", "")
+            if b.get("actionDate", "") >= since and FLOOR_VOTE.search(action) and not COMMITTEE.match(action):
+                self.voted.setdefault(name, set()).add(bid)
             if len(name) > 1 and len(" ".join(name)) >= 8:
                 titles.setdefault(name, set()).add(bid)
             for name in nicknames.get(bid, ()):
@@ -152,19 +166,29 @@ class Matcher:
                 for kind in kinds:
                     called.setdefault(said[:-1] + (kind,), set()).add(bid)
         self.starting = {}  # first word -> [(the name's words, ids)]
-        shared = [(n, ids) for n, ids in titles.items() if len(ids) <= SHARED_MAX]
+        # a title too many bills share counts for none, but still hides a shorter name inside it
+        shared = [(n, ids if len(ids) <= SHARED_MAX else set()) for n, ids in titles.items()]
         for name, ids in shared + list(called.items()):  # nicknames were shared out by name_bills.py
             self.starting.setdefault(name[0], []).append((name, ids))
 
-    def match(self, headline):
-        found = {self.numbers.get((LABELS[label], int(number))) for label, number in NUMBERED.findall(headline)}
-        found.discard(None)
+    def match(self, headline, stored=False):
+        """The ids the headline counts for. A stored one may have been credited for a vote that has since aged out, so
+        it stays with any same-titled bill."""
         said = words(headline)
+        spans = []  # (start, end, ids) of every name in the headline
         for i, word in enumerate(said):
             for name, ids in self.starting.get(word, ()):
                 if said[i:i + len(name)] == name:
-                    found |= ids
-        return found
+                    spans.append((i, i + len(name), ids))
+        named = set()
+        for start, end, ids in spans:
+            if not any(a <= start and end <= b and b - a > end - start for a, b, _ in spans):
+                named |= ids
+        siblings = self.titled if stored else self.voted
+        for bid in list(named):
+            named |= siblings.get(self.title_of.get(bid), set())
+        numbered = {self.numbers.get((LABELS[label], int(number))) for label, number in NUMBERED.findall(headline)}
+        return named | (numbered - {None})
 
 
 def nicknames(today):
@@ -257,7 +281,7 @@ def run(argv):
         print("No list of bills yet, no changes made.")
         return 0
     library = read_library()
-    matcher = Matcher(bills, nicknames(today))
+    matcher = Matcher(bills, nicknames(today), today)
     new_hits, readable = [], 0
     for i, feed in enumerate(feeds):
         if i and not offline:
@@ -274,7 +298,7 @@ def run(argv):
     if not readable:
         print("No feed could be read, no changes made.")
         return 1  # a run that learned nothing shows red in GitHub instead of passing quietly
-    kept = [h for h in library if h["bill"] in matcher.match(h["title"])]  # a tightened rule applies to old hits too
+    kept = [h for h in library if h["bill"] in matcher.match(h["title"], stored=True)]  # a tightened rule applies to old hits too
     updated = update_library(kept, new_hits, {entry_id(b) for b in bills}, today)
     if updated != library:
         LIBRARY.write_text(json.dumps({"hits": updated}, indent=1, sort_keys=True) + "\n")

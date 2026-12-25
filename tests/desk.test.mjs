@@ -29,9 +29,11 @@ POCKET.twin = { id: "s9", number: "S. 9", origin: "senate", title: "Desk Act", s
 POCKET.updated = "2026-12-30";
 /* Signed on the record, still waiting for its law number */
 const SIGNED = { ...DESK, id: "hr4", number: "H.R. 4", signBy: "", signed: true, tips: { law: "President signed the bill, Dec 22, 2026." } };
-writeFileSync(join(site, "data", "bills.js"), "window.TRACKER = " + JSON.stringify({ bills: [DESK, POCKET, SIGNED] }) + ";\n");
+/* On the desk after losing a floor vote on the way */
+const LOST = { ...DESK, id: "hr5", number: "H.R. 5", stalled: "Senate cloture rejected 50-45 (Dec 10)" };
+writeFileSync(join(site, "data", "bills.js"), "window.TRACKER = " + JSON.stringify({ bills: [DESK, POCKET, SIGNED, LOST] }) + ";\n");
 /* in the news, so media buzz, which the page opens on, lists both */
-writeFileSync(join(site, "data", "buzz.js"), "window.BUZZ = " + JSON.stringify({ counts: { hr1: 1, hr2: 1, hr4: 1 } }) + ";\n");
+writeFileSync(join(site, "data", "buzz.js"), "window.BUZZ = " + JSON.stringify({ counts: { hr1: 1, hr2: 1, hr4: 1, hr5: 1 } }) + ";\n");
 
 const browser = await chromium.launch();
 let failed = 0;
@@ -67,8 +69,8 @@ await check("once the date passes, no outcome is guessed", () => popup("2026-12-
   ["Window ended Dec 30. Awaiting the record"]);
 
 /* The watcher's live file: what the news reports and the record does not show yet */
-const reported = async (outcome, now = "2026-12-24T17:00:00Z") =>
-  open(now, [{ bill: "hr1", chamber: "President", outcome, outlets: ["AP"], at: "2026-12-24T16:00:00Z" }]);
+const reported = async (outcome, now = "2026-12-24T17:00:00Z", bill = "hr1") =>
+  open(now, [{ bill, chamber: "President", outcome, outlets: ["AP"], at: "2026-12-24T16:00:00Z" }]);
 const reportedPopup = async (outcome, now) => lines((await reported(outcome, now)).locator("#hr1 .pop"));
 await check("a reported signing replaces the deadline, marked unofficial", () => reportedPopup("signed"),
   ["Presented to the President, Dec 18", "Signed, not yet official"]);
@@ -90,6 +92,11 @@ await check("only the unofficial line is orange, like the History note", async (
     return [line?.textContent, !!line && color(line) === color(card.querySelector("li.unofficial")), color(card.querySelector(".pop"))];
   });
 }, ["Signed, not yet official", true, "rgb(255, 255, 255)"]);
+
+await check("a bill on the desk never shows an earlier lost vote over the report", async () => {
+  const page = await reported("signed", undefined, "hr5");
+  return [...await lines(page.locator("#hr5 .pop")), await page.locator("#hr5 .node.stalled").count()];
+}, ["Presented to the President, Dec 18", "Signed, not yet official", 0]);
 
 const LABEL = "Pocket vetoed by the President";
 const state = async (card) => [await card.locator(".main > .meter .track").getAttribute("aria-valuetext"),

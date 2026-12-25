@@ -257,7 +257,7 @@
   function fit(el) {
     el.style.width = "";
     const height = el.offsetHeight;
-    let hi = el.offsetWidth;
+    let hi = el.offsetWidth + 1;  // offsetWidth is rounded: a box cut to 165px when it needs 165.4 would wrap
     el.style.width = "min-content";
     let lo = Math.min(el.offsetWidth, hi) - 1;
     while (hi - lo > 1) {
@@ -326,15 +326,17 @@
        superseded line, and not over the President station of a joined partner line, where the joining line rises.
        An expired line always has one, over its dashed stop, to say why it ends there. */
     const withPop = !isGone && (!joined || step < N - 1);
-    const stageName = (b.vetoed ? (b.pocketVetoed ? "Pocket vetoed" : "Vetoed") + " by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared && !concurrent(b))) + (isExpired ? ", expired" : isGone ? ", superseded" : "");
+    /* Its latest floor vote lost (scripts/update_bills.py): the station it is waiting on is ringed in orange and says so */
+    const stalled = waiting && !b.cleared && !b.presented && b.stalled || "";
+    const stageName = (b.vetoed ? (b.pocketVetoed ? "Pocket vetoed" : "Vetoed") + " by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared && !concurrent(b))) + (isExpired ? ", expired" : isGone ? ", superseded" : "") + (stalled && ". " + stalled);
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     /* Timing of the scroll-in: the line takes longer the further it goes (same speed for every bill), and a station lights up when the line reaches it */
     const key = (isTwin ? "t:" : "") + b.id;
     const arm = canAnimate && !onScreen.has(key);
     const at = (i) => "--at:" + (i / Math.max(reach, 1)).toFixed(3);
-    const nodes = shown.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && isGone ? " gone-stop" : "") + (i === step && waiting ? " wait" : "") + (i === step && stopped ? " stop" + (dead ? " dead" : "") : "") + (i === N - 1 && result === "ok" ? " fin" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
+    const nodes = shown.map((s, i) => '<i class="node' + (i < step ? " done" : "") + (i === step && isGone ? " gone-stop" : "") + (i === step && waiting ? " wait" + (stalled ? " stalled" : "") : "") + (i === step && stopped ? " stop" + (dead ? " dead" : "") : "") + (i === N - 1 && result === "ok" ? " fin" : "") + '" style="left:' + ((i + 0.5) / N * 100) + '%;' + at(i) + '"></i>').join("");
     const spark = reach > 0 ? '<i class="spark" style="--end:' + (10 + reach / N * 100).toFixed(2) + '%"></i>' : "";
-    const text = isExpired ? expiredText(b) : withPop && waiting && popText(b, step);
+    const text = isExpired ? expiredText(b) : withPop && waiting && (stalled.replace(" (", "\n(") || popText(b, step));
     const pop = text ? '<span class="pop' + (text.includes("\n") ? " two" : "") + '" style="left:' + ((step + 0.5) / N * 100) + '%">' + popHtml(b, text) + "</span>" : "";
     const scale = shown.map((s, i) => '<span class="' + (i < step ? "done" : "") + (i === step - 1 ? " cur" : "") + '" style="' + at(i) + '">' + esc(tickLabel(s.key, b.origin)) + "</span>").join("");
     const hits = '<div class="hits">' + shown.map((s, i) =>
@@ -846,6 +848,7 @@
       const b = BY_ID.get(r.bill), station = b && waitingFor(b, r.chamber);
       if (!station) return;
       b.stage = station;
+      b.stalled = "";  // it passed, so the vote it had lost no longer stands in its way
       b.tips = Object.assign({}, b.tips, { [station]: r.note });
       prep(b);
     });

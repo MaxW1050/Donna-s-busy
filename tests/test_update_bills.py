@@ -38,6 +38,114 @@ class PassageWordingTests(unittest.TestCase):
                                     "without amendment by Unanimous Consent."), "first")
 
 
+SENATE_CLOTURE = ("Cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 49 - 50. "
+                  "Record Vote Number: 234. (CR S4706)")
+SUSPENSION = ("On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 205 - 216 "
+              "(Roll no. 366).")
+
+
+def acts(*texts):
+    return [{"actionDate": f"2026-09-{n:02}", "text": t} for n, t in enumerate(texts, 1)]
+
+
+class StalledTests(unittest.TestCase):
+    """A bill whose latest floor vote lost, with no later vote passing it."""
+
+    def test_cloture_names_the_60_it_needed(self):
+        self.assertEqual(ub.stalled(acts(SENATE_CLOTURE)), "Blocked in Senate, 49-50 (needed 60)")
+
+    def test_suspension_needs_two_thirds(self):
+        self.assertEqual(ub.stalled(acts("Failed of passage/not agreed to in House " + SUSPENSION, SUSPENSION)),
+                         "Failed in House, 205-216 (needed two-thirds)")
+
+    def test_an_ordinary_passage_vote(self):
+        self.assertEqual(ub.stalled(acts("Failed of passage in Senate by Yea-Nay Vote. 47 - 53. Record Vote Number: 1.")),
+                         "Failed in Senate, 47-53")
+        self.assertEqual(ub.stalled(acts("On passage Failed by the Yeas and Nays: 210 - 215 (Roll no. 1).")),
+                         "Failed in House, 210-215")
+
+    def test_the_vote_to_take_it_up(self):
+        self.assertEqual(ub.stalled(acts("Motion to proceed to consideration of measure rejected in Senate by Voice Vote.")),
+                         "Blocked in Senate by voice vote")
+
+    def test_a_later_vote_that_passes_it_lifts_the_mark(self):
+        for later in ("Cloture on the motion to proceed to the measure invoked in Senate by Yea-Nay Vote. 61 - 39.",
+                      "Passed Senate without amendment by Voice Vote.",
+                      "On passage Passed by the Yeas and Nays: 220 - 210 (Roll no. 2)."):
+            self.assertEqual(ub.stalled(acts(SENATE_CLOTURE, later)), "", later)
+
+    def test_winning_the_vote_on_the_other_chambers_changes_lifts_the_mark(self):
+        for later in ("Resolving differences -- Senate actions: Senate agreed to the House amendment to S. 5 with an "
+                      "amendment (SA 12) by Yea-Nay Vote. 60 - 40.",
+                      "On motion that the House agree to the Senate amendment Agreed to by the Yeas and Nays: 220 - 200.",
+                      "Passed Senate with an amendment (SA 5) by Voice Vote."):
+            self.assertEqual(ub.stalled(acts(SENATE_CLOTURE, later)), "", later)
+
+    def test_reconsidering_does_not_pass_it(self):
+        again = ("Motion by Senator Thune to reconsider the vote (Record Vote No. 195) by which cloture was not invoked "
+                 "on the motion to proceed to the measure agreed to in Senate by Voice Vote.")
+        self.assertEqual(ub.stalled(acts(SENATE_CLOTURE, again)), "Blocked in Senate, 49-50 (needed 60)")
+
+    def test_a_numbered_cloture_vote(self):
+        for text in ("Third cloture motion on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 47 - 50.",
+                     "Upon reconsideration, the second cloture on the motion to proceed to the measure not invoked in Senate "
+                     "by Yea-Nay Vote. 47 - 50."):
+            self.assertEqual(ub.stalled(acts(text)), "Blocked in Senate, 47-50 (needed 60)", text)
+
+    def test_taking_up_the_motion_to_reconsider_does_not_pass_it(self):
+        again = ("Motion to proceed to consideration of the motion to reconsider the vote by which S. 2882 failed of "
+                 "passage (Record Vote No. 527) agreed to in Senate by Voice Vote.")
+        self.assertEqual(ub.stalled(acts(SENATE_CLOTURE, again)), "Blocked in Senate, 49-50 (needed 60)")
+
+    def test_votes_that_are_not_on_the_bill(self):
+        for text in ("Cloture on amendment SA 12 not invoked in Senate by Yea-Nay Vote. 49 - 50.",
+                     "On motion to recommit Failed by the Yeas and Nays: 210 - 215 (Roll no. 3).",
+                     "On agreeing to the Smith amendment Failed by recorded vote: 1 - 400 (Roll no. 4).",
+                     "Motion to discharge Senate Committee on Finance rejected by Yea-Nay Vote. 47 - 53.",
+                     "Rule H. Res. 1699 failed passage of House.",
+                     "On passage, the objections of the President to the contrary notwithstanding Failed by the Yeas "
+                     "and Nays: (2/3 required): 248 - 177 (Roll no. 9)."):
+            self.assertEqual(ub.stalled(acts(text)), "", text)
+
+
+class FloorVoteStageTests(unittest.TestCase):
+    def analyze(self, origin, *texts):
+        return ub.analyze({"originChamber": origin, "introducedDate": "2026-05-11"}, acts(*texts), origin)
+
+    def test_a_senate_vote_on_a_house_bill_means_it_passed_the_house(self):
+        self.assertEqual(self.analyze("House", SENATE_CLOTURE)[0], "first")
+
+    def test_a_vote_in_its_own_chamber_puts_it_past_committee(self):
+        stage, _events, tips, *_rest = self.analyze("Senate", SENATE_CLOTURE)
+        self.assertEqual(stage, "committee")
+        self.assertEqual(tips["committee"], "Skipped. No committee vote.")
+
+    def test_a_senate_committee_reporting_its_own_bill_is_a_committee_step(self):
+        stage, _events, tips, *_rest = self.analyze(
+            "Senate", "Committee on Armed Services. Original measure reported to Senate by Senator Wicker. With written "
+            "report No. 119-127.", SENATE_CLOTURE)
+        self.assertEqual(stage, "committee")
+        self.assertEqual(tips["committee"], "Reported by the Committee on Armed Services, Sep 1, 2026.")
+
+
+class StalledCardTests(unittest.TestCase):
+    """A card built before the mark existed is built again once."""
+
+    def card(self, **extra):
+        return {"stage": "committee", "listed": [{}, ["2026-09-15", SENATE_CLOTURE], None], **extra}
+
+    def test_a_card_without_its_mark_is_built_again(self):
+        self.assertTrue(ub.miswritten(self.card()))
+        self.assertFalse(ub.miswritten(self.card(stalled="Blocked in Senate, 49-50 (needed 60)")))
+        self.assertFalse(ub.miswritten(self.card(rejected=True)))
+
+    def test_a_lost_vote_followed_by_paperwork_is_found_in_the_history(self):
+        tabled = self.card(listed=[{}, ["2026-09-15", "Motion to reconsider laid on the table Agreed to without objection."], None],
+                           events=[{"text": "House voted the bill down, 210-215."}])
+        self.assertTrue(ub.miswritten(tabled))
+        self.assertFalse(ub.miswritten({**tabled, "stalled": ""}), "and only once")
+
+
 class ReferralTests(unittest.TestCase):
     """A bill still at "Introduced" says which committee it was sent to, and when."""
 
@@ -629,6 +737,6 @@ class RejectedTests(unittest.TestCase):
         bill = {"originChamber": "House", "introducedDate": "2026-01-01"}
         actions = [{"actionDate": "2026-12-16", "text": "Failed of passage/not agreed to in House: On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 204 - 213 (Roll no. 370)."}]
         stage, events = ub.analyze(bill, actions, "House")[:2]
-        self.assertEqual(stage, "introduced")
+        self.assertEqual(stage, "committee")  # it reached a floor vote, though nothing passed
         self.assertIn("House voted the bill down under suspension of the rules (two-thirds needed), 204-213.", [e["text"] for e in events])
 

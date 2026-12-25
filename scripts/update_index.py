@@ -72,7 +72,7 @@ def stage_of(btype, text):
     if re.match(r"(Reported\b|Rules Committee Resolution .* Reported)", text) \
             or re.search(r"ordered to be reported|discharged (by|from)", text, re.I):
         return "committee"
-    return "introduced"
+    return ub.vote_step(text, origin) or "introduced"
 
 
 # ------------------------------------------------------------ building
@@ -180,6 +180,10 @@ def build(previous, congress, now, fetch, page=PAGE, pause=PAUSE):
         if bill["type"].lower() in ub.TYPES:
             key = (bill["type"].lower(), int(bill["number"]))
             rows[key] = to_row(bill, old.get(key))
+    for key, row in rows.items():  # rows already published are judged again, in case the rules have changed
+        stage = max(row[5], stage_of(key[0], row[4]), key=ub.STAGES.index)
+        if stage != row[5]:
+            rows[key] = row[:5] + [stage] + row[6:]
     for mark, args in ((mark_laws, (rows, congress, fetch, page, pause)),
                        (mark_vetoes, (rows, congress, now.date(), fetch, pause)),
                        (mark_overrides, (rows, congress, fetch, pause))):
