@@ -73,10 +73,10 @@ const reported = async (outcome, now = "2026-12-24T17:00:00Z", bill = "hr1") =>
   open(now, [{ bill, chamber: "President", outcome, outlets: ["AP"], at: "2026-12-24T16:00:00Z" }]);
 const reportedPopup = async (outcome, now) => lines((await reported(outcome, now)).locator("#hr1 .pop"));
 await check("a reported signing replaces the deadline, marked unofficial", () => reportedPopup("signed"),
-  ["Presented to the President, Dec 18", "Signed, not yet official"]);
-await check("so does a reported veto", () => reportedPopup("vetoed"), ["Presented to the President, Dec 18", "Vetoed, not yet official"]);
+  ["Presented to the President, Dec 18", "Signed, per news reports"]);
+await check("so does a reported veto", () => reportedPopup("vetoed"), ["Presented to the President, Dec 18", "Vetoed, per news reports"]);
 await check("a report also replaces the note that the window ended", () => reportedPopup("signed", "2026-12-31T05:30:00Z"),
-  ["Presented to the President, Dec 18", "Signed, not yet official"]);
+  ["Presented to the President, Dec 18", "Signed, per news reports"]);
 await check("the line does not move on a report",
   async () => (await reported("signed")).locator("#hr1 .main > .meter .track").getAttribute("aria-valuenow"), "80");
 
@@ -91,12 +91,12 @@ await check("only the unofficial line is orange, like the History note", async (
     const color = (el) => getComputedStyle(el).color, line = card.querySelector(".pop .live");
     return [line?.textContent, !!line && color(line) === color(card.querySelector("li.unofficial")), color(card.querySelector(".pop"))];
   });
-}, ["Signed, not yet official", true, "rgb(255, 255, 255)"]);
+}, ["Signed, per news reports", true, "rgb(255, 255, 255)"]);
 
 await check("a bill on the desk never shows an earlier lost vote over the report", async () => {
   const page = await reported("signed", undefined, "hr5");
   return [...await lines(page.locator("#hr5 .pop")), await page.locator("#hr5 .node.stalled").count()];
-}, ["Presented to the President, Dec 18", "Signed, not yet official", 0]);
+}, ["Presented to the President, Dec 18", "Signed, per news reports", 0]);
 
 const LABEL = "Pocket vetoed by the President";
 const state = async (card) => [await card.locator(".main > .meter .track").getAttribute("aria-valuetext"),
