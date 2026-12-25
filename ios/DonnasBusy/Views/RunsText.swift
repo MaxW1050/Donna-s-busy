@@ -31,7 +31,7 @@ struct RunsText: View {
             result.append(piece)
         }
         if let link, let url = URL(string: link.url) {
-            result.append(AttributedString(" "))
+            if !result.characters.isEmpty { result.append(AttributedString(" ")) }
             result.append(linkPiece(link.label, url: url))
         }
         return result

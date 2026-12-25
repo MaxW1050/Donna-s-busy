@@ -462,8 +462,8 @@ class EarlyDraftTests(unittest.TestCase):
              "Representatives and may differ from the bill text as introduced.")
     WHO = "Sponsored by Rep. Brett Guthrie (R-KY)."
 
-    def described(self, answer, summary=None, tried="2026-12-23"):
-        bill = {"id": "hr3286", "congress": 119, "summary": summary or f"{self.DRAFT} {self.WHO}", "summaryTried": tried}
+    def described(self, answer, summary=None, tried="2026-12-23", **more):
+        bill = {"id": "hr3286", "congress": 119, "summary": summary or f"{self.DRAFT} {self.WHO}", "summaryTried": tried, **more}
         with mock.patch.object(ub, "summary_from_api", return_value=answer) as asked:
             ub.describe([bill], "2026-12-24")
         return bill, asked.call_count
@@ -487,8 +487,120 @@ class EarlyDraftTests(unittest.TestCase):
 
     def test_any_other_description_is_left_alone(self):
         summary = f"This bill updates draft registration. {self.WHO}"
-        bill, asked = self.described("This bill does something else.", summary=summary)
+        bill, asked = self.described("This bill does something else.", summary=summary, summaryLimit=ub.SUMMARY_LIMIT)
         self.assertEqual((bill["summary"], asked), (summary, 0))
+
+
+def answer(text):
+    return mock.patch.object(ub, "fetch", return_value={"summaries": [{"text": text}]})
+
+
+class LongSummaryTests(unittest.TestCase):
+    SENTENCE = "This bill directs the U.S. Department of Energy to report to Congress on grid reliability. "
+
+    def test_it_keeps_up_to_600_characters_ending_on_a_full_sentence(self):
+        with answer(self.SENTENCE * 12):
+            text = ub.summary_from_api(119, "hr", 1)
+        self.assertEqual(text, (self.SENTENCE * 6).strip())
+        self.assertLessEqual(len(text), 600)
+
+    def test_an_abbreviation_is_not_the_end_of_a_sentence(self):
+        with answer("This bill is short. " + "It amends title 42 of the U.S. Code " * 20 + "."):
+            self.assertEqual(ub.summary_from_api(119, "hr", 1), "This bill is short.")
+
+    def test_a_sentence_may_end_inside_brackets_or_quotes(self):
+        self.assertEqual(ub.shortened('It passed (as amended.) Then "more." And the rest of it.', 40),
+                         'It passed (as amended.) Then "more."')
+
+    def test_one_endless_sentence_is_cut_at_a_word(self):
+        with answer("This bill " + "and more " * 100):
+            text = ub.summary_from_api(119, "hr", 1)
+        self.assertRegex(text, r" (and|more)\.\.\.$")  # no half word
+        self.assertLessEqual(len(text), 603)
+
+
+class LengthenTests(unittest.TestCase):
+    WHO = "Sponsored by Rep. Ann Lee (D-ME)."
+
+    def card(self, number=1, **more):
+        return {"id": f"hr{number}", "congress": 119, "summary": f"This bill does a thing. {self.WHO}", **more}
+
+    def describe(self, bills, text="This bill does a thing. It does more too."):
+        with mock.patch.object(ub, "summary_from_api", return_value=text) as asked:
+            ub.describe(bills, "2026-12-24")
+        return asked.call_count
+
+    def test_a_card_cut_the_old_way_is_filled_in(self):
+        bill = self.card()
+        self.describe([bill])
+        self.assertEqual(bill["summary"], f"This bill does a thing. It does more too. {self.WHO}")
+        self.assertEqual(bill["summaryLimit"], 600)
+
+    def test_it_is_not_asked_again_once_filled_in(self):
+        self.assertEqual(self.describe([self.card(summaryLimit=600)]), 0)
+
+    def test_only_a_few_a_run(self):
+        self.assertEqual(self.describe([self.card(n) for n in range(30)]), ub.LENGTHEN_PER_RUN)
+
+    def test_a_description_that_itself_says_sponsored_by_is_not_repeated(self):
+        bill = self.card(summary="This bill renames a program Sponsored by the VA. It also reports.")
+        self.describe([bill], "This bill does more.")
+        self.assertEqual(bill["summary"], "This bill does more.")
+
+    def test_no_answer_keeps_the_old_one_and_waits_a_day(self):
+        bill = self.card()
+        self.describe([bill], "")
+        self.assertEqual((bill["summary"], bill.get("summaryLimit")), (self.card()["summary"], None))
+        self.assertEqual(self.describe([bill]), 0)
+
+    def test_a_newly_built_card_is_marked_and_keeps_the_mark(self):
+        entry = {"congress": 119, "type": "hr", "number": 185}
+        first = ub.build_bill(entry)
+        self.assertEqual(first["summaryLimit"], 600)
+        self.assertEqual(ub.build_bill(entry, first)["summaryLimit"], 600)
+
+
+class LongTitleTests(unittest.TestCase):
+    TITLES = {"titles": [
+        {"titleType": "Display Title", "title": "Lighthouse Act"},
+        {"titleType": "Official Title from EH (Engrossed in House) bill text", "title": "To mend lighthouses, as passed."},
+        {"titleType": "Official Title as Introduced", "title": "To mend lighthouses, and for other purposes."}]}
+    ENTRY = {"congress": 119, "type": "hr", "number": 11270}
+
+    def described(self, **more):
+        bill = {"id": "hr1", "congress": 119, "summary": "Sponsored by Rep. Ann Lee (D-ME).", **more}
+        fetch = lambda path, **p: self.TITLES if path.endswith("/titles") else {"summaries": []}
+        with mock.patch.object(ub, "fetch", fetch):
+            ub.describe([bill], "2026-12-24")
+        return bill
+
+    def test_a_card_with_no_description_gets_the_official_title(self):
+        self.assertEqual(self.described()["longTitle"], "To mend lighthouses, and for other purposes.")
+
+    def test_the_title_as_enacted_wins(self):
+        titles = self.TITLES["titles"] + [{"titleType": "Official Title as Enacted", "title": "An act to mend them."}]
+        with mock.patch.object(ub, "fetch", return_value={"titles": titles}):
+            self.assertEqual(ub.official_title(119, "hr", 1), "An act to mend them.")
+
+    def test_a_failed_request_waits_a_day(self):
+        bill = {"id": "hr1", "congress": 119, "summary": ""}
+        with mock.patch.object(ub, "fetch", side_effect=OSError) as fetch:
+            ub.describe([bill], "2026-12-24")
+            ub.describe([bill], "2026-12-24")
+        self.assertEqual(fetch.call_count, 2)  # the description once and the titles once
+        self.assertNotIn("longTitle", bill)
+
+    def test_it_is_dropped_once_there_is_a_description(self):
+        bill = {"id": "hr1", "congress": 119, "summary": "", "longTitle": "To mend."}
+        with mock.patch.object(ub, "summary_from_api", return_value="This bill mends."):
+            ub.describe([bill], "2026-12-24")
+        self.assertNotIn("longTitle", bill)
+
+    def test_rebuilding_keeps_it(self):
+        old = {"summary": "", "longTitle": "To mend.", "titleTried": "2026-12-24"}
+        with mock.patch.object(ub, "summary_from_api", return_value=""):
+            built = ub.build_bill(self.ENTRY, old)
+        self.assertEqual((built["longTitle"], built["titleTried"]), ("To mend.", "2026-12-24"))
 
 
 class HelperTests(unittest.TestCase):

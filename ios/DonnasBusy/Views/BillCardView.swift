@@ -1,7 +1,7 @@
 import DonnaCore
 import SwiftUI
 
-/// One bill: number and chamber link, title, two-line summary, progress line, History and the latest update.
+/// One bill: number and chamber link, title, description, progress line, History, the latest update and its headlines.
 struct BillCardView: View {
     let bill: Bill
     let rules: Rules
@@ -10,6 +10,8 @@ struct BillCardView: View {
     @Binding var openHistories: Set<String>
     /// The ids of the bills whose companion line is open.
     @Binding var openCompanions: Set<String>
+    /// The ids of the bills whose whole description is open.
+    @Binding var openSummaries: Set<String>
     /// Scroll to another bill's card (clearing the search and filter first if they hide it).
     let onShowCard: (String) -> Void
 
@@ -37,11 +39,12 @@ struct BillCardView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 14)
                     .accessibilityAddTraits(.isHeader)
-                RunsText(runs: rules.rich(bill.summary ?? ""), size: 16, textStyle: .callout)
-                    .foregroundStyle(Theme.muted)
-                    .lineSpacing(5.5)
-                    .lineLimit(2)
-                    .padding(.top, 10)
+                SummaryView(
+                    bill: bill,
+                    rules: rules,
+                    isOpen: openSummaries.contains(bill.id),
+                    onToggle: toggleSummary
+                )
                 ProgressLineView(
                     meter: rules.meter(bill, withPopup: true),
                     title: bill.number,
@@ -70,6 +73,7 @@ struct BillCardView: View {
                     isOpen: openHistories.contains(bill.id),
                     onToggle: toggleHistory
                 )
+                NewsView(headlines: rules.headlines(bill))
             }
             .padding(.top, 12)
             .padding(.bottom, 14)
@@ -99,6 +103,12 @@ struct BillCardView: View {
     private func toggleHistory() {
         if openHistories.remove(bill.id) == nil {
             openHistories.insert(bill.id)
+        }
+    }
+
+    private func toggleSummary() {
+        if openSummaries.remove(bill.id) == nil {
+            openSummaries.insert(bill.id)
         }
     }
 

@@ -40,6 +40,7 @@
   }
   /* News buzz: headlines about each bill in the past 7 days (data/buzz.js, from scripts/poll_buzz.py) */
   let BUZZ = (window.BUZZ && window.BUZZ.counts) || {};
+  let HEADLINES = (window.BUZZ && window.BUZZ.headlines) || {};  // a few linked ones for each
   const buzzOf = (b) => BUZZ[b.id] || 0;
   const BY_ID = new Map();
   const TRACKED = new Set();  // bills that have a card of their own
@@ -286,7 +287,9 @@
     keepInside(pops);
   }
 
-  const srcLink = (e) => e.source ? ' <a href="' + esc(e.source.url) + '" target="_blank" rel="noopener">' + esc(e.source.label) + "</a>" : "";
+  /* A link that leaves the site */
+  const ext = (url, text, attrs = "") => '<a href="' + esc(url) + '" target="_blank" rel="noopener"' + attrs + ">" + text + "</a>";
+  const srcLink = (e) => e.source ? " " + ext(e.source.url, esc(e.source.label)) : "";
 
   /* The progress line for one bill: stations, labels and hover areas. A bill's twin is drawn with the same function. */
   /* Where a bill's line runs to, how it ended and how long it takes to draw: the line and the History arrow share these */
@@ -409,6 +412,35 @@
   const ET_ISO = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" });  // made once: a render asks many times
   const easternDay = (iso) => ET_ISO.format(new Date(iso));  // "2026-12-30"
 
+  /* The card's description. Where Congress.gov has written none yet (only the sponsor line is there), the bill's
+     official long title stands above the sponsor. A longer one than two lines gets a More button (see fitSums). */
+  const bare = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  function description(b) {
+    const sum = b.summary || "";
+    if (!sum || sum.startsWith("Sponsored by ")) {
+      const long = b.longTitle && bare(b.longTitle) !== bare(b.title) ? b.longTitle : "";
+      return (long ? '<p class="longtitle" title="' + esc(long) + '">' + esc(long) + "</p>" : "") +
+        (sum ? '<p class="sum">' + rich(sum) + "</p>" : "");
+    }
+    const id = esc("s-" + b.id);
+    return '<p class="sum" id="' + id + '">' + rich(sum) + ext(b.congressUrl, "Congress.gov", ' class="sumlink" hidden') + "</p>" +
+      '<button type="button" class="fulltoggle" aria-expanded="false" aria-controls="' + id + '" hidden>More</button>';
+  }
+  /* Only a description cut off at two lines has more to show. All are measured before any button appears. */
+  function fitSums() {
+    const toggles = [...document.querySelectorAll('.fulltoggle[aria-expanded="false"]')];
+    const cut = toggles.map((t) => { const p = t.previousElementSibling; return p.scrollHeight > p.clientHeight + 1; });
+    toggles.forEach((t, i) => { t.hidden = !cut[i]; });
+  }
+
+  /* "In the news": the newest headlines about a bill that counts under Media buzz */
+  function news(b) {
+    const items = (buzzOf(b) && HEADLINES[b.id] || []).filter((h) => /^https?:\/\//.test(h.url)).slice(0, 3);
+    if (!items.length) return "";
+    return '<div class="news"><h3>In the news</h3><ul>' + items.map((h) =>
+      '<li><span class="outlet">' + esc(h.source) + ", " + fmt(h.date) + "</span>" + ext(h.url, esc(h.title)) + "</li>").join("") + "</ul></div>";
+  }
+
   function card(b) {
     /* The newest event is already shown as the latest update (with its link), so History leaves it out */
     const latest = b.status ? b.events.filter((e) => e.text === b.status && e.date === b.updated).pop() : null;
@@ -421,14 +453,14 @@
       '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(b.number) + ' on Congress.gov">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a>" +
       (manyCongresses ? '<span class="congress">' + ordinal(congressOf(b)) + " Congress</span>" : "") + "</div>" +
       '<div class="main"><h2 title="' + esc(b.title) + '">' + esc(b.title) + "</h2>" +
-      (b.summary ? '<p class="sum" title="' + esc(b.summary) + '">' + rich(b.summary) + "</p>" : "") +
+      description(b) +
       (b.short && cardsLoading && b.stage !== "introduced" ? '<p class="sum"><span class="spinner" aria-hidden="true"></span>Loading additional information</p>' : "") +
       meter(b, false) + twinBlock(b) +
       (hist ? '<button type="button" class="histtoggle" style="--dur:' + route(b).dur.toFixed(2) + 's" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' : "") +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + rich(b.status) + (latest ? srcLink(latest) : "") + "</p>" : "") + "</div>" +
       (hist ? '<div class="histwrap" id="h-' + esc(b.id) + '" hidden><ol class="hist">' + hist + "</ol></div>" : "") +
-      "</div></li>";
+      news(b) + "</div></li>";
   }
 
   /* Every other bill in the Congress, for search. The list is on its own branch (scripts/update_index.py) and is
@@ -682,6 +714,7 @@
     $("list").innerHTML = rows.map(card).join("") + (more ? '<li class="morerow"><button type="button" class="more">Show more</button></li>' : "") +
       (note ? '<li class="empty">' + note + "</li>" : rows.length || more ? "" : '<li class="empty">No bills match that ' + (q ? "search" : "filter") + ".</li>");
     if (held && more) $("list").querySelector(".more").focus({ preventScroll: true });  // stay at the first new card
+    fitSums();
     fitPops();
     alignTwinHeads();
     watchLines($("list"));
@@ -772,6 +805,18 @@
     const open = t.getAttribute("aria-expanded") !== "true";
     t.setAttribute("aria-expanded", open);
     $(t.getAttribute("aria-controls")).hidden = !open;
+  });
+  /* "More" shows the whole description and its link to the bill on Congress.gov */
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest(".fulltoggle");
+    if (!t) return;
+    const open = t.getAttribute("aria-expanded") !== "true";
+    const p = $(t.getAttribute("aria-controls"));
+    t.setAttribute("aria-expanded", open);
+    t.textContent = open ? "Less" : "More";
+    t.hidden = false;  // a list drawn again while it is open measures no button of its own
+    p.classList.toggle("full", open);
+    p.querySelector(".sumlink").hidden = !open;
   });
   /* "View companion" opens the companion's line under the bill's own; it is not remembered across searches */
   document.addEventListener("click", (e) => {
@@ -879,7 +924,7 @@
   /* Newer files from Cloudflare (js/data.js), taken into the page that is already drawn */
   function refresh({ TRACKER: tracker, LIVE: live, BUZZ: buzz }) {
     if (live && !older(live, github)) github = live;
-    if (buzz) BUZZ = buzz.counts || {};
+    if (buzz) { BUZZ = buzz.counts || {}; HEADLINES = buzz.headlines || {}; }
     if (tracker) {
       TRACKER = tracker;
       BILLS = tracker.bills;
@@ -911,7 +956,7 @@
     fitPill($("q"), $("q").placeholder, 24);
     fitPill($("sort"), $("sort").selectedOptions[0].text, 8);  // the option shown, not the longest one
   };
-  const relayout = () => { alignTwinHeads(); document.querySelectorAll(".twin:not([hidden])").forEach(layoutTwin); keepInside([...document.querySelectorAll(".pop")]); };
+  const relayout = () => { fitSums(); alignTwinHeads(); document.querySelectorAll(".twin:not([hidden])").forEach(layoutTwin); keepInside([...document.querySelectorAll(".pop")]); };
   const refit = () => { popWidths.clear(); fitPops(); relayout(); fitPills(); };  // text widths change once the web font loads
   fitPills();
   let frame = 0;

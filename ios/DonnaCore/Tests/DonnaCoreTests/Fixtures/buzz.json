@@ -16,5 +16,6 @@
   "s4631": 0,
   "sjres49": 0
  },
- "window": "7d"
+ "window": "7d",
+ "headlines": {"hr11270": [{"title": "Headline 4 about the bill", "url": "https://news.example/4", "source": "Outlet 4", "date": "2026-12-18"}, {"title": "Headline 3 about the bill", "url": "https://news.example/3", "source": "Outlet 3", "date": "2026-12-17"}, {"title": "Headline 2 about the bill", "url": "https://news.example/2", "source": "Outlet 2", "date": "2026-12-16"}, {"title": "Headline 1 about the bill", "url": "https://news.example/1", "source": "Outlet 1", "date": "2026-12-15"}], "hr185": [{"title": "Headline 1 about the bill", "url": "javascript:alert(1)", "source": "Outlet 1", "date": "2026-12-15"}]}
 }
