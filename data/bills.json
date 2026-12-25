@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T04:04:26Z",
+ "generatedAt": "2026-12-25T04:34:02Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -12,8 +12,8 @@
    "vetoed": 2,
    "second": 12,
    "first": 1489,
-   "committee": 936,
-   "introduced": 18224,
+   "committee": 937,
+   "introduced": 18223,
    "rejected": 0,
    "agreed": 695,
    "rejectedAfterPassing": 0,
@@ -94,217 +94,119 @@
    "summaryTried": "2026-12-25"
   },
   {
-   "id": "s1071",
+   "id": "hr8800",
    "congress": 119,
-   "number": "S. 1071",
-   "origin": "senate",
-   "title": "National Defense Authorization Act for Fiscal Year 2026",
-   "summary": "This bill sets forth policies and authorities for FY2026 for Department of Defense (DOD) programs and activities, military construction, and the national security programs of the Department of Energy (DOE). The bill also sets forth policies and authorities for the Department of State, the Coast Guard, and the Intelligence Community (IC). Sponsored by Sen. John Cornyn (R-TX).",
-   "stage": "law",
-   "updated": "2025-12-18",
-   "next": "",
+   "number": "H.R. 8800",
+   "origin": "house",
+   "title": "National Defense Authorization Act for Fiscal Year 2027",
+   "summary": "This bill sets forth policies and authorities for FY2027 for Department of Defense (DOD) programs, activities, and military construction as well as the national security programs of the Department of Energy (DOE). Sponsored by Rep. Mike Rogers (R-AL).",
+   "stage": "first",
+   "updated": "2026-07-22",
+   "next": "Next is a vote in the Senate.",
    "tips": {
-    "introduced": "Introduced in the Senate by Sen. John Cornyn (R-TX), Mar 14, 2025.",
-    "committee": "Discharged from the Committee on Veterans' Affairs, Aug 1, 2025.",
-    "first": "Senate agreed to the House amendment, 77-20, Dec 17, 2025.",
-    "second": "House passed the bill, 312-112, Dec 10, 2025.",
-    "law": "President signed the bill. It became Public Law 119-60, Dec 18, 2025."
+    "introduced": "Introduced in the House by Rep. Mike Rogers (R-AL), May 13, 2026.",
+    "committee": "Committee voted to report the bill, 44-12, Jun 4, 2026.",
+    "first": "House passed the bill, 216-212, Jul 22, 2026."
    },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1071",
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8800",
    "events": [
     {
-     "date": "2025-03-14",
-     "text": "Introduced in the Senate by Sen. John Cornyn (R-TX).",
+     "date": "2026-05-13",
+     "text": "Introduced in the House by Rep. Mike Rogers (R-AL).",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"
      }
     },
     {
-     "date": "2025-08-01",
-     "text": "Discharged from the Committee on Veterans' Affairs.",
+     "date": "2026-06-04",
+     "text": "Committee voted to report the bill, 44-12.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"
      }
     },
     {
-     "date": "2025-08-01",
-     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "date": "2026-06-15",
+     "text": "Reported by the Committee on Armed Services.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"
      }
     },
     {
-     "date": "2025-12-10",
-     "text": "House passed the bill, 312-112.",
+     "date": "2026-07-22",
+     "text": "House passed the bill, 216-212.",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
-     }
-    },
-    {
-     "date": "2025-12-17",
-     "text": "Senate agreed to the House amendment, 77-20.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
-     }
-    },
-    {
-     "date": "2025-12-18",
-     "text": "Presented to the President.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
-     }
-    },
-    {
-     "date": "2025-12-18",
-     "text": "President signed the bill. It became Public Law 119-60.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1071/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions"
      }
     }
-   ],
-   "presented": true,
-   "signed": true,
-   "status": "President signed the bill. It became Public Law 119-60.",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "s",
-     "number": 1071
-    },
-    [
-     "2025-12-18",
-     "Became Public Law No: 119-60."
-    ],
-    null
    ],
    "summaryLimit": 600,
-   "summaryTried": "2026-12-25"
-  },
-  {
-   "id": "hr4405",
-   "congress": 119,
-   "number": "H.R. 4405",
-   "origin": "house",
-   "title": "Epstein Files Transparency Act",
-   "summary": "This act requires the Department of Justice (DOJ) to publish (in a searchable and downloadable format) all unclassified records, documents, communications, and investigative materials in DOJ's possession that relate to the investigation and prosecution of Jeffrey Epstein. This includes (1) materials that relate to Ghislaine Maxwell, (2) flight logs and travel records, and (3) individuals named or referenced (including government officials) in connection with the investigation and prosecution of Jeffrey Epstein. Sponsored by Rep. Ro Khanna (D-CA).",
-   "stage": "law",
-   "updated": "2025-11-19",
-   "next": "",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Ro Khanna (D-CA), Jul 15, 2025.",
-    "first": "House passed the bill, 427-1, Nov 18, 2025.",
-    "second": "Senate passed the bill without amendment by unanimous consent, Nov 19, 2025.",
-    "law": "President signed the bill. It became Public Law 119-38, Nov 19, 2025.",
-    "committee": "Skipped. No committee vote."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4405",
-   "events": [
-    {
-     "date": "2025-07-15",
-     "text": "Introduced in the House by Rep. Ro Khanna (D-CA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4405/all-actions"
-     }
-    },
-    {
-     "date": "2025-11-18",
-     "text": "House passed the bill, 427-1.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4405/all-actions"
-     }
-    },
-    {
-     "date": "2025-11-19",
-     "text": "Senate passed the bill without amendment by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4405/all-actions"
-     }
-    },
-    {
-     "date": "2025-11-19",
-     "text": "Presented to the President.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4405/all-actions"
-     }
-    },
-    {
-     "date": "2025-11-19",
-     "text": "President signed the bill. It became Public Law 119-38.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4405/all-actions"
-     }
-    }
-   ],
-   "presented": true,
-   "signed": true,
-   "status": "President signed the bill. It became Public Law 119-38.",
+   "status": "House passed the bill, 216-212.",
+   "stalled": "",
    "listed": [
     {
      "congress": 119,
      "type": "hr",
-     "number": 4405
+     "number": 8800
     },
     [
-     "2025-11-19",
-     "Became Public Law No: 119-38."
+     "2026-09-14",
+     "Received in the Senate."
     ],
     null
-   ],
-   "summaryLimit": 600,
-   "summaryTried": "2026-12-25"
+   ]
   },
   {
-   "id": "s2557",
+   "id": "s4784",
    "congress": 119,
-   "number": "S. 2557",
+   "number": "S. 4784",
    "origin": "senate",
-   "title": "Epstein Files Transparency Act",
-   "summary": "This bill requires the Department of Justice (DOJ) to publish (in a searchable and downloadable format) all unclassified records, documents, communications, and investigative materials in DOJ's possession that relate to the investigation and prosecution of Jeffrey Epstein. This includes (1) materials that relate to Ghislaine Maxwell, (2) flight logs and travel records, and (3) individuals named or referenced (including government officials) in connection with the investigation and prosecution of Jeffrey Epstein. Sponsored by Sen. Jeff Merkley (D-OR).",
-   "stage": "introduced",
-   "updated": "2025-07-30",
-   "next": "Waiting on committee action.",
+   "title": "National Defense Authorization Act for Fiscal Year 2027",
+   "summary": "This bill sets forth policies and authorities for FY2027 for Department of Defense (DOD) programs, activities, and military construction as well as the national security programs of the Department of Energy (DOE). Sponsored by Sen. Roger Wicker (R-MS).",
+   "stage": "committee",
+   "updated": "2026-06-15",
+   "next": "Next is a vote in the full Senate.",
    "tips": {
-    "introduced": "Introduced in the Senate by Sen. Jeff Merkley (D-OR), Jul 30, 2025.",
-    "committee": "Referred to the Committee on the Judiciary, Jul 30, 2025."
+    "introduced": "Introduced in the Senate by Sen. Roger Wicker (R-MS), Jun 15, 2026.",
+    "committee": "Reported by the Committee on Armed Services, Jun 15, 2026."
    },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2557",
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4784",
    "events": [
     {
-     "date": "2025-07-30",
-     "text": "Introduced in the Senate by Sen. Jeff Merkley (D-OR).",
+     "date": "2026-06-15",
+     "text": "Introduced in the Senate by Sen. Roger Wicker (R-MS).",
      "source": {
       "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/2557/all-actions"
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4784/all-actions"
+     }
+    },
+    {
+     "date": "2026-06-15",
+     "text": "Reported by the Committee on Armed Services.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4784/all-actions"
      }
     }
    ],
-   "status": "Introduced in the Senate by Sen. Jeff Merkley (D-OR).",
+   "summaryLimit": 600,
+   "status": "Reported by the Committee on Armed Services.",
+   "stalled": "Blocked in Senate, 50-46 (needed 60)",
    "listed": [
     {
      "congress": 119,
      "type": "s",
-     "number": 2557
+     "number": 4784
     },
     [
-     "2025-07-30",
-     "Read twice and referred to the Committee on the Judiciary."
+     "2026-12-20",
+     "Motion by Senator Thune to reconsider the vote (Record Vote No. 195) by which cloture was not invoked on the motion to proceed to the measure agreed to in Senate by Voice Vote."
     ],
     null
-   ],
-   "summaryLimit": 600,
-   "summaryTried": "2026-12-25"
+   ]
   },
   {
    "id": "hr2001",
@@ -3176,7 +3078,7 @@
    "number": "H.R. 9604",
    "origin": "house",
    "title": "Less Bureaucracy, Better Tribal Education Act",
-   "summary": "This bill transfers specified functions relating to tribal education and job training from the Department of Education (ED) to the Department of the Interior. Sponsored by Rep. Burgess Owens (R-UT).",
+   "summary": "This bill transfers specified functions relating to tribal education and job training from the Department of Education (ED) to the Department of the Interior. Specifically, the bill transfers to Interior all the functions and authorities exercised by ED before the bill's effective date related to Indian elementary and secondary education, higher education, career and technical education, and vocational rehabilitation. Sponsored by Rep. Burgess Owens (R-UT).",
    "stage": "committee",
    "updated": "2026-12-21",
    "next": "Next is a vote in the full House.",
@@ -3241,7 +3143,9 @@
      "2026-11-18",
      "Read twice and referred to the Committee on Health, Education, Labor, and Pensions."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s8",
@@ -3300,7 +3204,7 @@
    "number": "S. 527",
    "origin": "senate",
    "title": "Prescription Pricing for the People Act of 2025",
-   "summary": "This bill requires the Federal Trade Commission (FTC) to report about anticompetitive practices and other trends within the pharmaceutical supply chain that may impact the cost of prescription drugs. Sponsored by Sen. Chuck Grassley (R-IA).",
+   "summary": "This bill requires the Federal Trade Commission (FTC) to report about anticompetitive practices and other trends within the pharmaceutical supply chain that may impact the cost of prescription drugs. The report must address whether pharmacy benefit managers (PBMs) (1) reimburse pharmacies owned by the PBM at a higher price than other pharmacies, and (2) implement formulary designs to increase the market share of higher-cost prescription drugs or depress the market share of lower-cost prescription drugs. Sponsored by Sen. Chuck Grassley (R-IA).",
    "stage": "first",
    "updated": "2026-12-18",
    "next": "Next is a vote in the House.",
@@ -3348,7 +3252,9 @@
      "Held at the desk."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s1052",
@@ -3481,7 +3387,9 @@
      "2025-05-15",
      "Referred to the House Committee on the Judiciary."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s1784",
@@ -3489,7 +3397,7 @@
    "number": "S. 1784",
    "origin": "senate",
    "title": "MAPS Act",
-   "summary": "This bill requires the Food and Drug Administration (FDA) to continually update its essential medicines list and identify risks and vulnerabilities in the associated supply chains. Sponsored by Sen. Gary Peters (D-MI).",
+   "summary": "This bill requires the Food and Drug Administration (FDA) to continually update its essential medicines list and identify risks and vulnerabilities in the associated supply chains. In 2020, in response to an executive order, the FDA published a list of essential medicines deemed medically necessary to have available at all times. Sponsored by Sen. Gary Peters (D-MI).",
    "stage": "first",
    "updated": "2026-12-17",
    "next": "Next is a vote in the House.",
@@ -3537,7 +3445,9 @@
      "Held at the desk."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s1787",
@@ -3545,7 +3455,7 @@
    "number": "S. 1787",
    "origin": "senate",
    "title": "Dolores River National Conservation Area and Special Management Area Act",
-   "summary": "This bill establishes the Dolores River National Conservation Area and the Dolores River Special Management Area in Colorado to protect certain natural, recreational, scenic, cultural, historical, and other values of the areas. Sponsored by Sen. Michael Bennet (D-CO).",
+   "summary": "This bill establishes the Dolores River National Conservation Area and the Dolores River Special Management Area in Colorado to protect certain natural, recreational, scenic, cultural, historical, and other values of the areas. The conservation area must consist of approximately 52,872 acres of Bureau of Land Management land. The special management area must consist of approximately 15,452 acres of federal land in the San Juan National Forest. A management plan must be developed for each area. Sponsored by Sen. Michael Bennet (D-CO).",
    "stage": "first",
    "updated": "2026-12-18",
    "next": "Next is a vote in the House.",
@@ -3593,7 +3503,9 @@
      "Held at the desk."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s1874",
@@ -3601,7 +3513,7 @@
    "number": "S. 1874",
    "origin": "senate",
    "title": "Title VIII Nursing Workforce Reauthorization Act of 2026",
-   "summary": "This bill reauthorizes through FY2031, revises, and establishes programs that support recruitment, education, retention, and advanced practices of nurses and nursing school faculty. Sponsored by Sen. Jeff Merkley (D-OR).",
+   "summary": "This bill reauthorizes through FY2031, revises, and establishes programs that support recruitment, education, retention, and advanced practices of nurses and nursing school faculty. Specifically, the bill reauthorizes programs within the Health Resources and Services Administration that provide grants to support increased enrollment in nursing education (including for individuals from disadvantaged backgrounds), advanced nursing education and specialized training, nurse retention, and enhanced patient care. Sponsored by Sen. Jeff Merkley (D-OR).",
    "stage": "first",
    "updated": "2026-12-19",
    "next": "Next is a vote in the House.",
@@ -3667,7 +3579,9 @@
      "2025-09-10",
      "Forwarded by Subcommittee to Full Committee by Voice Vote."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s1924",
@@ -3829,7 +3743,7 @@
    "number": "S. 3923",
    "origin": "senate",
    "title": "Weather Research and Forecasting Innovation Reauthorization Act of 2026",
-   "summary": "This bill reauthorizes, revises, and establishes several programs related to weather forecasting, monitoring, and research. The bill reauthorizes through FY2031 programs that are administered by the National Oceanic and Atmospheric Administration (NOAA), including the U.S. Sponsored by Sen. Ted Cruz (R-TX).",
+   "summary": "This bill reauthorizes, revises, and establishes several programs related to weather forecasting, monitoring, and research. The bill reauthorizes through FY2031 programs that are administered by the National Oceanic and Atmospheric Administration (NOAA), including the U.S. Weather Research Program and the Integrated Ocean Observing System. It also provides statutory authority for NOAA's Verification of the Origins of Rotation in Tornadoes Experiment (known as VORTEX-USA). Sponsored by Sen. Ted Cruz (R-TX).",
    "stage": "second",
    "updated": "2026-12-21",
    "next": "Next step is presentment to the President for signature.",
@@ -3887,7 +3801,9 @@
      "Motion to reconsider laid on the table Agreed to without objection."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s4110",
@@ -3895,7 +3811,7 @@
    "number": "S. 4110",
    "origin": "senate",
    "title": "EMPOWER for Health Act",
-   "summary": "This bill reauthorizes through FY2031 and revises a range of programs that provide funding and other resources to support recruiting, training, and retaining individuals to work or teach in the health professions. Sponsored by Sen. John Reed (D-RI).",
+   "summary": "This bill reauthorizes through FY2031 and revises a range of programs that provide funding and other resources to support recruiting, training, and retaining individuals to work or teach in the health professions. These programs are administered by the Health Resources and Services Administration (HRSA). For instance, the bill revises an educational loan repayment program for certain pediatric health specialists that agree to practice in areas with shortages of such specialists. Sponsored by Sen. John Reed (D-RI).",
    "stage": "first",
    "updated": "2026-12-18",
    "next": "Next is a vote in the House.",
@@ -3943,7 +3859,9 @@
      "Held at the desk."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s4668",
@@ -3951,7 +3869,7 @@
    "number": "S. 4668",
    "origin": "senate",
    "title": "Protect College Sports Act of 2026",
-   "summary": "This bill establishes requirements for name, image, or likeness (NIL) agreements for college student athletes and provides a limited antitrust exemption for schools and conferences to pool and sell certain college sports media rights. Sponsored by Sen. Ted Cruz (R-TX).",
+   "summary": "This bill establishes requirements for name, image, or likeness (NIL) agreements for college student athletes and provides a limited antitrust exemption for schools and conferences to pool and sell certain college sports media rights. The requirements address elements of the court-approved agreement to settle In re College Athlete NIL Litigation (i.e., House settlement ). The bill also provides competitive grants to eligible Historically Black Colleges and Universities for improvements to broadband, information technology, and media infrastructure. Sponsored by Sen. Ted Cruz (R-TX).",
    "stage": "second",
    "updated": "2026-12-20",
    "next": "Next step is presentment to the President for signature.",
@@ -4035,7 +3953,9 @@
      "2026-11-30",
      "Referred to the Committee on the Judiciary, and in addition to the Committees on Education and Workforce, Energy and Commerce, and Rules, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s4846",
@@ -4168,7 +4088,9 @@
      "2026-05-26",
      "Referred to the House Committee on Oversight and Government Reform."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s5416",
@@ -7375,7 +7297,9 @@
      "2026-12-18",
      "Presented to President."
     ]
-   ]
+   ],
+   "longTitle": "To amend the National Trails System Act to designate the Route 66 National Historic Trail, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr8736",
@@ -7504,7 +7428,9 @@
      "Placed on the Union Calendar, Calendar No. 794."
     ],
     null
-   ]
+   ],
+   "longTitle": "To amend the Thomas R. Carper Water Resources Development Act of 2024 to provide the Comptroller General with certain data, to provide for certain swing space, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr2347",
@@ -9314,7 +9240,9 @@
      "Message on Senate action sent to the House."
     ],
     null
-   ]
+   ],
+   "longTitle": "Allowing Emancipation Hall to be used for a ceremony to dedicate the Semiquincentennial Congressional Time Capsule on Wednesday, June 24, 2026.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hconres73",
@@ -9505,7 +9433,9 @@
      "Motion to reconsider laid on the table Agreed to without objection."
     ],
     null
-   ]
+   ],
+   "longTitle": "A concurrent resolution authorizing the use of Emancipation Hall in the Capitol Visitor Center for an event to celebrate the birthday of King Kamehameha I.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hconres72",
@@ -9564,7 +9494,9 @@
      "Message on Senate action sent to the House."
     ],
     null
-   ]
+   ],
+   "longTitle": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for a ceremony as part of the commemoration of the days of remembrance of victims of the Holocaust.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hconres74",
@@ -9623,7 +9555,9 @@
      "Message on Senate action sent to the House."
     ],
     null
-   ]
+   ],
+   "longTitle": "Providing for a joint session of Congress to receive a message from the President.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr131",
@@ -9934,7 +9868,9 @@
      "Message on Senate action sent to the House."
     ],
     null
-   ]
+   ],
+   "longTitle": "Directing the Secretary of the Senate to make a correction in the enrollment of the bill S. 1071.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hconres62",
@@ -9993,7 +9929,9 @@
      "Message on Senate action sent to the House."
     ],
     null
-   ]
+   ],
+   "longTitle": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for an event to unveil the statue of Barbara Rose Johns.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hconres39",
@@ -10052,7 +9990,9 @@
      "Message on Senate action sent to the House."
     ],
     null
-   ]
+   ],
+   "longTitle": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for a ceremony to present the Congressional Gold Medals awarded under the Harlem Hellfighters Congressional Gold Medal Act.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hconres24",
@@ -10169,7 +10109,9 @@
      "Motion to reconsider laid on the table Agreed to without objection."
     ],
     null
-   ]
+   ],
+   "longTitle": "A concurrent resolution authorizing the use of Emancipation Hall in the Capitol Visitor Center for a ceremony to present the Congressional Gold Medal, collectively, to the United States Army Rangers Veterans of World War II.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hconres9",
