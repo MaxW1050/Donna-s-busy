@@ -242,6 +242,12 @@
    "suggested": [],
    "title": "Proposing an amendment to the Constitution of the United States requiring a balanced budget for the Federal Government."
   },
+  "hjres14": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Proposing an amendment to the Constitution of the United States to repeal the sixteenth article of amendment."
+  },
   "hjres140": {
    "enacted": "2026-04-27",
    "names": [],
@@ -720,6 +726,14 @@
    "suggested": [],
    "title": "504 Modernization and Small Manufacturer Enhancement Act of 2026"
   },
+  "hr1039": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "veterans claims act"
+   ],
+   "title": "Clear Communication for Veterans Claims Act"
+  },
   "hr1041": {
    "names": [
     "2nd amendment protection act"
@@ -776,6 +790,12 @@
     "grid power act"
    ],
    "title": "GRID Power Act"
+  },
+  "hr1048": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "DETERRENT Act"
   },
   "hr1049": {
    "names": [
@@ -1020,6 +1040,16 @@
    ],
    "title": "Veterans Accessibility Advisory Committee Act of 2025"
   },
+  "hr1152": {
+   "names": [
+    "electronic filing act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "electronic filing act"
+   ],
+   "title": "Electronic Filing and Payment Fairness Act"
+  },
   "hr1155": {
    "enacted": "2026-12-09",
    "names": [
@@ -1233,6 +1263,12 @@
    "suggested": [],
    "title": "Expanding Access to Capital for Rural Job Creators Act"
   },
+  "hr1210": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Protecting Taxpayers\u2019 Wallets Act of 2025"
+  },
   "hr1223": {
    "names": [
     "anchor act"
@@ -1252,6 +1288,12 @@
     "veterans survivors act"
    ],
    "title": "Prioritizing Veterans\u2019 Survivors Act"
+  },
+  "hr1234": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To direct the Librarian of Congress to promote the more cost-effective, efficient, and expanded availability of the Annotated Constitution and pocket-part supplements by replacing the hardbound versions with digital versions."
   },
   "hr1262": {
    "names": [],
@@ -1287,9 +1329,7 @@
    "title": "To remove restrictions from a parcel of land in Paducah, Kentucky."
   },
   "hr1286": {
-   "names": [
-    "veterans claims act"
-   ],
+   "names": [],
    "stage": "first",
    "suggested": [
     "veterans claims act"
@@ -1322,6 +1362,12 @@
    ],
    "title": "Maintaining American Superiority by Improving Export Control Transparency Act"
   },
+  "hr1318": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "United States Research Protection Act"
+  },
   "hr1319": {
    "names": [
     "independent contractor bill"
@@ -1337,6 +1383,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Modern Worker Security Act"
+  },
+  "hr1325": {
+   "names": [
+    "remote sensing act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "remote sensing act"
+   ],
+   "title": "Commercial Remote Sensing Amendment Act of 2025"
   },
   "hr1327": {
    "names": [
@@ -1707,6 +1763,16 @@
    ],
    "title": "PROTECT Taiwan Act"
   },
+  "hr1534": {
+   "names": [
+    "low emissions cement act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "low emissions cement act"
+   ],
+   "title": "IMPACT Act"
+  },
   "hr1540": {
    "names": [
     "falun gong act",
@@ -1767,9 +1833,7 @@
    "title": "CATCH Fentanyl Act"
   },
   "hr1578": {
-   "names": [
-    "veterans claims bill"
-   ],
+   "names": [],
    "stage": "first",
    "suggested": [
     "veterans claims bill"
@@ -2691,6 +2755,12 @@
    ],
    "title": "Review Every Veterans Claim Act of 2025"
   },
+  "hr2139": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Strengthening State and Local Efforts to Counter Transnational Repression Act"
+  },
   "hr2140": {
    "names": [
     "diesel emissions reduction act"
@@ -2727,6 +2797,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "AI PLAN Act"
+  },
+  "hr2158": {
+   "names": [
+    "transnational repression act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "transnational repression act"
+   ],
+   "title": "Countering Transnational Repression Act of 2025"
   },
   "hr2159": {
    "names": [],
@@ -2983,6 +3063,12 @@
     "veteran mental health act"
    ],
    "title": "Recognizing Community Organizations for Veteran Engagement and Recovery Act"
+  },
+  "hr2285": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "DHS Basic Training Accreditation Improvement Act of 2025"
   },
   "hr2289": {
    "names": [],
@@ -3536,6 +3622,12 @@
     "gender ideology act"
    ],
    "title": "Say No to Indoctrination Act"
+  },
+  "hr2619": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "No Paydays for Hostage-Takers Act"
   },
   "hr2625": {
    "names": [],
@@ -4804,6 +4896,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Veterans Readiness and Employment Program Integrity Act"
+  },
+  "hr359": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Cost-Share Accountability Act of 2025"
   },
   "hr3592": {
    "names": [],
@@ -7396,6 +7494,12 @@
    ],
    "title": "To amend the Export Control Reform Act of 2018 to increase the civil penalties that may be imposed under such Act."
   },
+  "hr586": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Vietnam Veterans Liver Fluke Cancer Study Act"
+  },
   "hr5877": {
    "names": [
     "money laundering act"
@@ -7495,6 +7599,18 @@
    "stage": "committee",
    "suggested": [],
    "title": "To amend title 38, United States Code, to direct the Secretary of Veterans Affairs to furnish an opioid antagonist to a veteran without requiring a prescription or copayment."
+  },
+  "hr60": {
+   "names": [
+    "knife act",
+    "knife owners act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "knife act",
+    "knife owners act"
+   ],
+   "title": "Knife Owners\u2019 Protection Act of 2025"
   },
   "hr6006": {
    "names": [],
@@ -8933,6 +9049,12 @@
     "ai security act"
    ],
    "title": "AI for Secure Networks Act"
+  },
+  "hr730": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Mathematical and Statistical Modeling Education Act"
   },
   "hr7305": {
    "names": [
@@ -10555,6 +10677,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Jeremy and Angel Seay and Sergeant Brandon Mendoza Protect Our Communities from DUIs Act of 2025"
+  },
+  "hr877": {
+   "names": [
+    "deliver for veterans act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "deliver for veterans act"
+   ],
+   "title": "Deliver for Veterans Act"
   },
   "hr8770": {
    "names": [
@@ -12374,11 +12506,54 @@
    "suggested": [],
    "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments."
   },
+  "hres186": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Of inquiry requesting the President to transmit certain documents to the House of Representatives relating to the conflicts of interest of Elon Musk and related information."
+  },
+  "hres187": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Of inquiry requesting the President to transmit certain information to the House of Representatives referring to the termination, removal, placement on administrative leave, moved to another department of Federal employees and Inspectors General of agencies."
+  },
   "hres237": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "Of inquiry requesting the President and directing the Secretary of Education to transmit, respectively, certain documents to the House of Representatives relating to the reduction in force and other downsizing measures at the Department of Education."
+  },
+  "hres282": {
+   "dead": true,
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Providing for consideration of the joint resolution (S.J. Res. 18) disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Overdraft Lending: Very Large Financial Institutions''; providing for consideration of the joint resolution (S.J. Res. 28) disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to ''Defining Larger Participants of a Market for General-Use Digital Consumer Payment Applications''; providing for consideration of the bill (H.R. 1526) to amend title 28, United States Code, to limit the authority of district courts to provide injunctive relief, and for other purposes; providing for consideration of the bill (H.R. 22) to amend the National Voter Registration Act of 1993 to require proof of United States citizenship to register an individual to vote in elections for Federal office, and for other purposes; and for other purposes."
+  },
+  "hres283": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing a Member to a certain standing committee of the House of Representatives."
+  },
+  "hres293": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for the announcement of pairs from a written list furnished to the Clerk, and for other purposes."
+  },
+  "hres294": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the joint resolution (S.J. Res. 18) disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Overdraft Lending: Very Large Financial Institutions\"; providing for consideration of the joint resolution (S.J. Res. 28) disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Defining Larger Participants of a Market for General-Use Digital Consumer Payment Applications\"; providing for consideration of the bill (H.R. 1526) to amend title 28, United States Code, to limit the authority of district courts to provide injunctive relief, and for other purposes; providing for consideration of the bill (H.R. 22) to amend the National Voter Registration Act of 1993 to require proof of United States citizenship to register an individual to vote in elections for Federal office, and for other purposes; and for other purposes."
+  },
+  "hres300": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
   },
   "hres308": {
    "names": [],
@@ -12895,6 +13070,12 @@
    ],
    "title": "Affordable Prescriptions for Patients Act"
   },
+  "s1047": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Assisting Small Businesses Not Fraudsters Act"
+  },
   "s1049": {
    "names": [
     "anti trafficking act"
@@ -12978,6 +13159,12 @@
     "wipe act"
    ],
    "title": "WIPPES Act"
+  },
+  "s1093": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Coordinated Support for Rural Small Businesses Act"
   },
   "s1095": {
    "names": [
@@ -15683,6 +15870,14 @@
     "sport act"
    ],
    "title": "Veterans SPORT Act"
+  },
+  "s315": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "am radio bill"
+   ],
+   "title": "AM Radio for Every Vehicle Act of 2025"
   },
   "s3172": {
    "names": [],
@@ -18883,6 +19078,16 @@
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Review of Final Rule Reclassification of Major Sources as Area Sources Under Section 112 of the Clean Air Act\"."
   },
+  "sjres37": {
+   "names": [
+    "canada tariff bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "canada tariff bill"
+   ],
+   "title": "A joint resolution terminating the national emergency declared to impose duties on articles imported from Canada."
+  },
   "sjres49": {
    "dead": true,
    "names": [],
@@ -19068,11 +19273,35 @@
    "suggested": [],
    "title": "A resolution supporting the goals of International Women's Day."
   },
+  "sres120": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing Girl Scouts of the United States of America on its 113th birthday and celebrating its founder, Juliette Gordon Low, and the legacy of providing girls with a secure and inclusive space where they can explore their world, build meaningful relationships, and have access to experiences that prepare them for a life of leadership."
+  },
   "sres124": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the 250th anniversary of the United States Marine Corps."
+  },
+  "sres140": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the first week of April 2025 as \"National Asbestos Awareness Week\"."
+  },
+  "sres141": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 204th anniversary of the independence of Greece and celebrating democracy in Greece and the United States."
+  },
+  "sres142": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the heritage, culture, and contributions of American Indian, Alaska Native, and Native Hawaiian women in the United States."
   },
   "sres143": {
    "names": [],
@@ -19080,11 +19309,53 @@
    "suggested": [],
    "title": "A resolution supporting the designation of May 29, 2025, as \"Mental Health Awareness in Agriculture Day\" to raise awareness around mental health in the agricultural industry and workforce and to continue to reduce stigma associated with mental illness."
   },
+  "sres148": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life of the Honorable Alan K. Simpson, former Senator for the State of Wyoming."
+  },
   "sres149": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating April 2025 as \"Second Chance Month\"."
+  },
+  "sres153": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating March 27, 2025, as \"National Women in Agriculture Day\"."
+  },
+  "sres155": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life and legacy of the Honorable Mia Bourdeau Love, former Representative for the State of Utah."
+  },
+  "sres156": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the 50th anniversary of the Indian Self-Determination and Education Assistance Act."
+  },
+  "sres157": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating April 2025 as \"National Native Plant Month\"."
+  },
+  "sres159": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life of the Honorable John Bennett Johnston, Jr., former Senator for the State of Louisiana."
+  },
+  "sres160": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the goals and ideals of National Safe Digging Month."
   },
   "sres170": {
    "names": [],
