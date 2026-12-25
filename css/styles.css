@@ -161,7 +161,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .meter { --tone: var(--law); --shift: calc(var(--dur) + .1s); }
 .meter.ok { --tone: var(--ok); }
 .meter.bad { --tone: var(--bad); }
-.meter.veto { --tone: var(--session); }  /* a veto Congress can still override: the whole line is orange, not just the ring */
+.meter.veto { --tone: var(--session); }  /* held up but still able to move (an open veto, or a lost floor vote): the whole line is orange */
 .meter.gone { --tone: var(--gone); }
 .meter.gone .track::before { right: calc(100% - var(--stop)); }  /* the grey track ends at the dashed stop */
 .meter.gone .pop { color: var(--muted); }  /* an expired line says why, as quietly as the line */

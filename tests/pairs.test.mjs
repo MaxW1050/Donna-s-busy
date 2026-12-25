@@ -197,9 +197,10 @@ const LOST = "Blocked in Senate, 49-50 (needed 60)";
 const stall = (id, label = LOST, more = {}) => (data) => Object.assign(data.bills.find((x) => x.id === id), { stalled: label }, more);
 const popOf = async (page, id) => (await page.$eval(`#${id} .main > .meter .pop`, (p) => p.textContent)).replace(/\u00a0/g, " ").replace("\n", " ");
 
-await test("a stalled bill rings its waiting station in orange and says which vote it lost", async () => {
+await test("a stalled bill turns its line orange and says which vote it lost", async () => {
   const page = await open(stall("hr9640"), REST);  // passed the House, waiting on the Senate
   assert.ok(await page.$("#hr9640 .node.wait.stalled"), "the waiting station is marked stalled");
+  assert.ok(await page.$("#hr9640 .main .meter.veto"), "the whole line is orange");
   assert.equal(await popOf(page, "hr9640"), LOST);
   assert.equal(await page.$eval("#hr9640 .pop", (p) => p.textContent), "Blocked in Senate, 49-50\n(needed 60)", "the tally stays whole");
   const [ring, orange] = await page.$eval("#hr9640 .node.stalled", (n) => [getComputedStyle(n).borderTopColor,

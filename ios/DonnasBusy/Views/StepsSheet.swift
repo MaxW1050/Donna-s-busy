@@ -17,8 +17,8 @@ struct StepsSheet: View {
                     colorRow(MiniLine(color: Theme.law), "Still moving.")
                     colorRow(MiniLine(color: Theme.ok), "Became law.")
                     colorRow(MiniLine(color: Theme.bad), "A final no.")
-                    colorRow(MiniLine(color: Theme.session, end: .ring), "Watch this: a vote fell short, or a veto can still be overridden.")
-                    colorRow(MiniLine(color: Theme.gone, end: .dashed), "Dead: a companion bill went ahead instead, or its Congress ended first.")
+                    colorRow(MiniLine(color: Theme.session, end: .ring), "Stuck: a vote fell short, or a veto can still be overridden.")
+                    colorRow(MiniLine(color: Theme.gone, end: .dashed), "Dead: a companion bill went ahead, or it didn't pass before Congress ended.")
 
                     heading("Filters")
                     filterRow("Type a bill number, title or common name.") {

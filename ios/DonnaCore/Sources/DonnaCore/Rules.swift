@@ -609,9 +609,10 @@ public struct Rules: Sendable {
         let joins = isCompanion && joinsPartner(bill)
         let stopped = bill.vetoed == true || bill.rejected == true
         let dead = bill.rejected == true || bill.vetoFinal == true || (bill.vetoed == true && hasEnded(bill))
-        let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : bill.vetoed == true ? .veto : .none
         let waiting = step < count && !stopped && !gone && !isAdopted(bill) && !(hasEnded(bill) && isAgreedResolution(bill))
         let stalled = waiting && bill.cleared != true && bill.presented != true ? bill.stalled ?? "" : ""
+        // Orange for a bill that is held up but can still move: an open veto, or its latest floor vote lost.
+        let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : bill.vetoed == true || !stalled.isEmpty ? .veto : .none
         let stageName = (bill.vetoed == true ? (bill.pocketVetoed == true ? "Pocket vetoed" : "Vetoed") + " by the President"
             : bill.rejected == true ? "Rejected"
             : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true && !isConcurrent(bill))) + (expired ? ", expired" : gone ? ", superseded" : "")

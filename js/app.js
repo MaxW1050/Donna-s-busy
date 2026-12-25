@@ -326,23 +326,26 @@
     const N = STAGES.length, step = stepOf(b), isExpired = expired(b), isGone = isExpired || gone(b);  // isGone: grey
     const stopped = b.vetoed || b.rejected;  // vetoed, or voted down for good in a chamber
     /* How it ended: green once it is law (a veto override included), red only when nothing can change any more
-       (voted down, or a veto that stands). A veto Congress can still override is not final: the whole line and the ring are orange. */
+       (voted down, or a veto that stands). A bill held up but still able to move is orange, the whole line and its ring: a veto
+       Congress can still override, or a latest floor vote that lost. */
     const dead = b.rejected || b.vetoFinal || (b.vetoed && ended(b));
-    const result = dead ? "bad" : b.stage === "law" ? "ok" : b.vetoed ? "veto" : "";  // a vetoed bill is never at "law"; an open veto is orange, since it can still be overridden
     /* One station per step, centred over its label. The line fills up to the last station reached; the next one,
        where the bill is waiting to be passed, has a purple ring, a hollow center, and radiates. */
     const waiting = step < N && !stopped && !isGone && !adopted(b) && !(ended(b) && agreed(b));  // a bill that is waiting on its next station
+    /* Its latest floor vote lost (scripts/update_bills.py): the station it is waiting on is ringed in orange and says so */
+    const stalled = waiting && !b.cleared && !b.presented && b.stalled || "";
+    const result = dead ? "bad" : b.stage === "law" ? "ok" : b.vetoed || stalled ? "veto" : "";  // a vetoed bill is never at "law"
     /* The line runs to the waiting station, or to the ring where a vetoed or rejected bill was stopped,
        or to the last station reached. */
     const reach = isGone ? step - 1 : preparing(b) && waiting ? step - 1 : waiting || stopped ? step : step - 1;  // no line out to the President while the bill is still being prepared
     const dur = Math.max(0.2, 0.125 * reach);  // the whole line, Introduced to President, takes half a second
-    return { isGone, isExpired, stopped, dead, result, waiting, reach, dur };
+    return { isGone, isExpired, stopped, dead, result, waiting, stalled, reach, dur };
   }
   function meter(b, isTwin) {
     const pct = pctOf(b);
     const N = STAGES.length;
     const step = stepOf(b);
-    const { isGone, isExpired, stopped, dead, result, waiting, reach, dur } = route(b);
+    const { isGone, isExpired, stopped, dead, result, waiting, stalled, reach, dur } = route(b);
     /* A partner's line joins its bill's President station with a rising line, but only while both bills are active.
        Otherwise nothing joins, and the partner's line keeps its own President station. */
     const partner = isTwin && PARTNER.get(b.id);
@@ -352,8 +355,6 @@
        superseded line, and not over the President station of a joined partner line, where the joining line rises.
        An expired line always has one, over its dashed stop, to say why it ends there. */
     const withPop = !isGone && (!joined || step < N - 1);
-    /* Its latest floor vote lost (scripts/update_bills.py): the station it is waiting on is ringed in orange and says so */
-    const stalled = waiting && !b.cleared && !b.presented && b.stalled || "";
     const stageName = (b.vetoed ? (b.pocketVetoed ? "Pocket vetoed" : "Vetoed") + " by the President" : b.rejected ? "Rejected" : stageLabel(b.stage, b.origin, b.cleared && !concurrent(b))) + (isExpired ? ", expired" : isGone ? ", superseded" : "") + (stalled && ". " + stalled);
     const segs = STAGES.slice(0, Math.ceil(reach)).map(() => '<i class="seg"></i>').join("");
     /* Timing of the scroll-in: the line takes longer the further it goes (same speed for every bill), and a station lights up when the line reaches it */

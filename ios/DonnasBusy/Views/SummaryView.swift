@@ -63,6 +63,8 @@ struct SummaryView: View {
                     .contentShape(.rect)
             }
             .buttonStyle(.plain)
+            // The 44 point tap area reaches into the empty room above the line.
+            .padding(.bottom, -12)
             .accessibilityValue(isOpen ? "Expanded" : "Collapsed")
         }
     }
