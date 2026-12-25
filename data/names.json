@@ -266,6 +266,12 @@
    "suggested": [],
    "title": "Relating to a national emergency by the President on February 1, 2025."
   },
+  "hr1": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "An act to provide for reconciliation pursuant to title II of H. Con. Res. 14."
+  },
   "hr1005": {
    "names": [],
    "stage": "first",
@@ -645,6 +651,16 @@
     "eviction act"
    ],
    "title": "Respect State Housing Laws Act"
+  },
+  "hr1082": {
+   "names": [
+    "tissue safety act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "tissue safety act"
+   ],
+   "title": "Shandra Eisenga Human Cell and Tissue Product Safety Act"
   },
   "hr1098": {
    "names": [
@@ -1405,12 +1421,14 @@
   "hr1618": {
    "names": [
     "precision agriculture act",
-    "precision agriculture satellite act"
+    "precision agriculture satellite act",
+    "precision agriculture satellite connectivity act"
    ],
    "stage": "first",
    "suggested": [
     "precision agriculture act",
-    "precision agriculture satellite act"
+    "precision agriculture satellite act",
+    "precision agriculture satellite connectivity act"
    ],
    "title": "Precision Agriculture Satellite Connectivity Act"
   },
@@ -1468,6 +1486,16 @@
    ],
    "title": "VSAFE Act of 2025"
   },
+  "hr1664": {
+   "names": [
+    "blockchain act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "blockchain act"
+   ],
+   "title": "Deploying American Blockchains Act of 2025"
+  },
   "hr1669": {
    "names": [
     "soar act"
@@ -1487,6 +1515,14 @@
     "swaps act"
    ],
    "title": "Make SWAPs Efficient Act of 2025"
+  },
+  "hr1679": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "foreign investment bill"
+   ],
+   "title": "Global Investment in American Jobs Act of 2025"
   },
   "hr1681": {
    "names": [],
@@ -1545,6 +1581,12 @@
     "mobile cybersecurity act"
    ],
    "title": "Understanding Cybersecurity of Mobile Networks Act"
+  },
+  "hr1713": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Agricultural Risk Review Act of 2025"
   },
   "hr1716": {
    "names": [
@@ -1623,6 +1665,12 @@
    ],
    "title": "Generative AI Terrorism Risk Assessment Act"
   },
+  "hr1737": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To direct the Secretary of Commerce to submit to Congress a report containing an assessment of the value, cost, and feasibility of a trans-Atlantic submarine fiber optic cable connecting the contiguous United States, the United States Virgin Islands, Ghana, and Nigeria."
+  },
   "hr1744": {
    "names": [
     "religious freedom act"
@@ -1686,6 +1734,16 @@
     "cybersecurity act"
    ],
    "title": "NTIA Policy and Cybersecurity Coordination Act"
+  },
+  "hr1767": {
+   "names": [
+    "awning safety act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "awning safety act"
+   ],
+   "title": "Awning Safety Act of 2025"
   },
   "hr1770": {
    "names": [
@@ -1919,6 +1977,18 @@
    "suggested": [],
    "title": "25th Anniversary of 9/11 Commemorative Coin Act"
   },
+  "hr1998": {
+   "names": [
+    "sea pirates act",
+    "piracy sanctions act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "sea pirates act",
+    "piracy sanctions act"
+   ],
+   "title": "Sanction Sea Pirates Act of 2025"
+  },
   "hr2001": {
    "names": [
     "dental health act"
@@ -2124,6 +2194,16 @@
    ],
    "title": "Salem Maritime National Historical Park Redesignation and Boundary Study Act"
   },
+  "hr2225": {
+   "names": [
+    "investor capital act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "investor capital act"
+   ],
+   "title": "Access to Small Business Investor Capital Act"
+  },
   "hr224": {
    "names": [
     "disabled veterans housing act"
@@ -2218,6 +2298,14 @@
     "background check bill"
    ],
    "title": "NICS Data Reporting Act of 2026"
+  },
+  "hr2269": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "wipe act"
+   ],
+   "title": "WIPPES Act"
   },
   "hr227": {
    "names": [
@@ -2577,6 +2665,12 @@
    "suggested": [],
    "title": "Freedom of Association in Higher Education Act of 2026"
   },
+  "hr2556": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "CORE Act of 2025"
+  },
   "hr2571": {
    "names": [
     "self insurance act"
@@ -2786,6 +2880,16 @@
    "suggested": [],
    "title": "Honoring Our Heroes Act of 2025"
   },
+  "hr275": {
+   "names": [
+    "alien reporting act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "alien reporting act"
+   ],
+   "title": "Special Interest Alien Reporting Act of 2025"
+  },
   "hr2766": {
    "names": [],
    "stage": "committee",
@@ -2887,12 +2991,14 @@
   "hr2835": {
    "names": [
     "small bank bill",
-    "small bank holding bill"
+    "small bank holding bill",
+    "small bank holding company bill"
    ],
    "stage": "committee",
    "suggested": [
     "small bank bill",
-    "small bank holding bill"
+    "small bank holding bill",
+    "small bank holding company bill"
    ],
    "title": "Small Bank Holding Company Relief Act"
   },
@@ -3189,6 +3295,12 @@
    ],
    "title": "Improving Access to Workers\u2019 Compensation for Injured Federal Workers Act of 2025"
   },
+  "hr3179": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To rename the Anahuac National Wildlife Refuge located in the State of Texas as the \"Jocelyn Nungaray National Wildlife Refuge\"."
+  },
   "hr3187": {
    "names": [],
    "stage": "second",
@@ -3242,6 +3354,12 @@
    "stage": "second",
    "suggested": [],
    "title": "Mammoth Cave National Park Boundary Adjustment Act of 2026"
+  },
+  "hr3301": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "ELEVATE Act of 2025"
   },
   "hr3302": {
    "names": [
@@ -3345,6 +3463,16 @@
    "suggested": [],
    "title": "Improving Access to Small Business Information Act"
   },
+  "hr3352": {
+   "names": [
+    "halos act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "halos act"
+   ],
+   "title": "HALOS Act of 2025"
+  },
   "hr3357": {
    "names": [
     "multi class share act"
@@ -3360,6 +3488,18 @@
    "stage": "law",
    "suggested": [],
    "title": "To authorize the President to award the Medal of Honor to James Capers, Jr., for acts of valor as a member of the Marine Corps during the Vietnam War."
+  },
+  "hr3379": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "HUMPS Act of 2025"
+  },
+  "hr3381": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Encouraging Public Offerings Act of 2025"
   },
   "hr3382": {
    "names": [],
@@ -4007,12 +4147,14 @@
   "hr3858": {
    "names": [
     "sport fish bill",
-    "sport fish restoration bill"
+    "sport fish restoration bill",
+    "sport fish restoration recreational bill"
    ],
    "stage": "committee",
    "suggested": [
     "sport fish bill",
-    "sport fish restoration bill"
+    "sport fish restoration bill",
+    "sport fish restoration recreational bill"
    ],
    "title": "Sport Fish Restoration, Recreational Boating Safety, and Wildlife Restoration Act of 2025"
   },
@@ -4239,6 +4381,14 @@
    "suggested": [],
    "title": "Alaska Native Vietnam Era Veterans Land Allotment Extension Act of 2025"
   },
+  "hr4121": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "agriculture appropriations bill"
+   ],
+   "title": "Agriculture, Rural Development, Food and Drug Administration, and Related Agencies Appropriations Act, 2026"
+  },
   "hr4122": {
    "names": [
     "energy workers act"
@@ -4288,6 +4438,26 @@
     "maritime commission act"
    ],
    "title": "Federal Maritime Commission Reauthorization Act of 2025"
+  },
+  "hr42": {
+   "names": [
+    "alaska native settlement act",
+    "alaska native settlement trust act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "alaska native settlement act",
+    "alaska native settlement trust act"
+   ],
+   "title": "Alaska Native Settlement Trust Eligibility Act"
+  },
+  "hr4213": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "homeland security bill"
+   ],
+   "title": "Department of Homeland Security Appropriations Act, 2026"
   },
   "hr4214": {
    "names": [
@@ -4352,6 +4522,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "Innovate Less Lethal to De-Escalate Tax Modernization Act"
+  },
+  "hr4249": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Legislative Branch Appropriations Act, 2026"
   },
   "hr425": {
    "names": [
@@ -4460,6 +4636,16 @@
    ],
    "title": "MAWS Act of 2026"
   },
+  "hr43": {
+   "names": [
+    "alaska lands act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "alaska lands act"
+   ],
+   "title": "Alaska Native Village Municipal Lands Restoration Act of 2025"
+  },
   "hr4305": {
    "names": [
     "red tape act"
@@ -4519,12 +4705,14 @@
   "hr4335": {
    "names": [
     "abraham accords act",
-    "abraham accords defense act"
+    "abraham accords defense act",
+    "abraham accords defense against act"
    ],
    "stage": "committee",
    "suggested": [
     "abraham accords act",
-    "abraham accords defense act"
+    "abraham accords defense act",
+    "abraham accords defense against act"
    ],
    "title": "Abraham Accords Defense Against Terror Act"
   },
@@ -8560,6 +8748,15 @@
    ],
    "title": "Responsible Cormorant Management and Control Act of 2026"
   },
+  "hr820": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "breast milk bill",
+    "baby formula act"
+   ],
+   "title": "Bottles and Breastfeeding Equipment Screening Enhancement Act"
+  },
   "hr8202": {
    "names": [],
    "stage": "committee",
@@ -9165,6 +9362,12 @@
    "suggested": [],
    "title": "Surface Transportation Research and Development Act of 2026"
   },
+  "hr875": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Jeremy and Angel Seay and Sergeant Brandon Mendoza Protect Our Communities from DUIs Act of 2025"
+  },
   "hr8770": {
    "names": [
     "aviation security act",
@@ -9482,6 +9685,17 @@
     "congressional records act"
    ],
    "title": "Congressional Records Protection Act of 2026"
+  },
+  "hr910": {
+   "names": [
+    "taiwan non bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "taiwan bill",
+    "taiwan non bill"
+   ],
+   "title": "Taiwan Non-Discrimination Act of 2025"
   },
   "hr9148": {
    "names": [
@@ -10926,11 +11140,29 @@
    "suggested": [],
    "title": "Commemorating the 90th birthday of His Holiness the Dalai Lama on July 6, 2025, as \"A Day of Compassion\", and expressing support for the human rights, religious freedom, and cultural and linguistic protection of the Tibetan people."
   },
+  "hres516": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Condemning the violent June 2025 riots in Los Angeles, California."
+  },
   "hres518": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 2913) to authorize support for Ukraine, and for other purposes."
+  },
+  "hres519": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Condemning the attacks on Minnesota lawmakers in Brooklyn Park and Champlin, Minnesota, and calling for unity and the rejection of political violence in Minnesota and across the United States."
+  },
+  "hres566": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the Senate amendment to the bill (H.R. 1) to provide for reconciliation pursuant to title II of H. Con. Res. 14."
   },
   "hres580": {
    "names": [],
@@ -11719,8 +11951,7 @@
   },
   "s1492": {
    "names": [
-    "american blockchain act",
-    "blockchain act"
+    "american blockchain act"
    ],
    "stage": "committee",
    "suggested": [
@@ -12106,6 +12337,16 @@
     "drone espionage act"
    ],
    "title": "Drone Espionage Act"
+  },
+  "s1829": {
+   "names": [
+    "csam act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "csam act"
+   ],
+   "title": "STOP CSAM Act of 2025"
   },
   "s1837": {
    "names": [
@@ -12577,6 +12818,20 @@
    "stage": "committee",
    "suggested": [],
    "title": "Saving Lives and Taxpayer Dollars Act"
+  },
+  "s2256": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "agriculture appropriations bill"
+   ],
+   "title": "Agriculture, Rural Development, Food and Drug Administration, and Related Agencies Appropriations Act, 2026"
+  },
+  "s2257": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Legislative Branch Appropriations Act, 2026"
   },
   "s2262": {
    "names": [
@@ -13307,6 +13562,12 @@
    "stage": "second",
    "suggested": [],
    "title": "A bill to release a Federal reversionary interest and convey mineral interests in Chester County, Tennessee, and for other purposes."
+  },
+  "s278": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Kids Off Social Media Act"
   },
   "s2787": {
    "names": [],
@@ -16569,6 +16830,36 @@
    "suggested": [],
    "title": "A resolution condemning the rise in ideologically motivated attacks on Jewish individuals in the United States, including the recent violent assault in Boulder, Colorado, and reaffirming the commitment of the Senate to combating antisemitism and politically motivated violence."
   },
+  "sres290": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating June 19, 2025, as \"Juneteenth National Independence Day\" in recognition of June 19, 1865, the date on which news of the end of slavery reached the slaves in the Southwestern States."
+  },
+  "sres301": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution condemning the attacks on Minnesota lawmakers in Brooklyn Park and Champlin, Minnesota and calling for unity and the rejection of political violence in Minnesota and across the United States."
+  },
+  "sres303": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of May 17, 2025, as \"DIPG Pediatric Brain Cancer Awareness Day\" to raise awareness of, and encourage research on, diffuse intrinsic pontine glioma tumors and pediatric cancers in general."
+  },
+  "sres304": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the 75th anniversary of the outbreak of the Korean War and reaffirming the critical importance of maintaining military readiness in defense of the United States and its allies."
+  },
+  "sres308": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life, achievements, and legacy of Frederick W. Smith."
+  },
   "sres309": {
    "names": [],
    "stage": "first",
@@ -16580,6 +16871,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the importance of trademarks in the economy and the role of trademarks in protecting consumer safety, by designating the month of July as \"National Anti-Counterfeiting and Consumer Education and Awareness Month\"."
+  },
+  "sres315": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of July 10, 2025, as Journeyman Lineworkers Recognition Day."
+  },
+  "sres319": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing and celebrating 100 years of quantum mechanics."
   },
   "sres321": {
    "names": [],
@@ -17198,6 +17501,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the achievements and contributions of the AH-64 Apache attack helicopter to the national defense of the United States and its allies and honoring the dedication, service, and sacrifice of the United States Army aviators, maintainers, and support personnel who operate and sustain the Apache."
+  },
+  "sres52": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A resolution recognizing religious freedom as a fundamental right, expressing support for international religious freedom as a cornerstone of United States foreign policy, and expressing concern over increased threats to and attacks on religious freedom around the world."
   },
   "sres526": {
    "names": [],
