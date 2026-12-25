@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T09:34:41Z",
+ "generatedAt": "2026-12-25T09:41:12Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -10779,7 +10779,10 @@
      "Referred to the House Permanent Select Committee on Intelligence."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-25",
+   "longTitle": "To direct the Director of National Intelligence to submit to Congress a report assessing the risks to national security posed by non-United States persons accessing network-connected surveillance camera systems and automated license plate reader systems.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr11623",
@@ -10819,7 +10822,10 @@
      "Referred to the House Committee on Veterans' Affairs."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-25",
+   "longTitle": "To direct the Secretary of Veterans Affairs to establish a pilot program to provide appropriate emergency backup power equipment to certain veterans, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hres1711",
@@ -10859,7 +10865,10 @@
      "Referred to the House Committee on Foreign Affairs."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-25",
+   "longTitle": "Original Resolution urging the President of the United States and the United Nations to give peace a chance by recognizing the Palestinian nation's right to exist as a sovereign nation-state, with borders to be negotiated, and to support Palestine's admission to the United Nations as a full member state with voting rights.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hconres130",
