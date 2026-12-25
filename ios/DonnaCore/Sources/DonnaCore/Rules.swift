@@ -2,7 +2,8 @@ import Foundation
 
 public enum StationState: Equatable, Sendable {
     /// `goneStop` is the dashed stop that ends a superseded bill's line: the first station it never reached.
-    case pending, done, wait, stop, stopDead, goneStop
+    /// `stalled` is a waiting station whose latest floor vote lost: an orange ring instead of a purple one.
+    case pending, done, wait, stalled, stop, stopDead, goneStop
 }
 
 public struct Station: Equatable, Sendable {
@@ -107,6 +108,7 @@ public struct Rules: Sendable {
         for result in results where result.passed && result.bill == bill.id {
             guard let station = waitingStage(bill, chamber: result.chamber) else { continue }
             bill.stage = station
+            bill.stalled = nil  // it passed, so the vote it had lost no longer stands in its way
             bill.tips[station] = result.note
         }
         return bill
@@ -582,10 +584,12 @@ public struct Rules: Sendable {
         let stopped = bill.vetoed == true || bill.rejected == true
         let dead = bill.rejected == true || bill.vetoFinal == true || (bill.vetoed == true && hasEnded(bill))
         let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : bill.vetoed == true ? .veto : .none
+        let waiting = step < count && !stopped && !gone && !isAdopted(bill) && !(hasEnded(bill) && isAgreedResolution(bill))
+        let stalled = waiting && bill.cleared != true && bill.presented != true ? bill.stalled ?? "" : ""
         let stageName = (bill.vetoed == true ? (bill.pocketVetoed == true ? "Pocket vetoed" : "Vetoed") + " by the President"
             : bill.rejected == true ? "Rejected"
             : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true && !isConcurrent(bill))) + (expired ? ", expired" : gone ? ", superseded" : "")
-        let waiting = step < count && !stopped && !gone && !isAdopted(bill) && !(hasEnded(bill) && isAgreedResolution(bill))
+            + (stalled.isEmpty ? "" : ". " + stalled)
         let reach = gone ? step - 1 : preparing(bill) && waiting ? step - 1 : waiting || stopped ? step : step - 1
         let duration = (max(0.2, 0.125 * Double(reach)) * 100).rounded() / 100
 
@@ -596,7 +600,7 @@ public struct Rules: Sendable {
             } else if i == step && gone {
                 .goneStop
             } else if i == step && waiting {
-                .wait
+                stalled.isEmpty ? .wait : .stalled
             } else if i < step {
                 .done
             } else {
@@ -621,7 +625,7 @@ public struct Rules: Sendable {
         if withPopup, expired {
             popup = Popup(station: step, runs: popRuns(expiredText(bill), bill))  // over the dashed stop
         } else if withPopup, waiting, !(joins && step >= count - 1) {
-            let text = popText(bill, step)
+            let text = stalled.isEmpty ? popText(bill, step) : stalled.replacing(" (", with: "\n(")
             if !text.isEmpty { popup = Popup(station: step, runs: popRuns(text, bill)) }
         }
         return MeterModel(

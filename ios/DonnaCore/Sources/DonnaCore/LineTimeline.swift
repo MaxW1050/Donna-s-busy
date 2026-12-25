@@ -24,7 +24,7 @@ public struct LineTimeline: Sendable {
     /// Which stations pulse while the bill waits: the waiting one, and the orange one of a veto that can still be
     /// overridden. A station that is final (green, or a final no) does not.
     public var pulses: [Bool] {
-        meter.stations.map { $0.state == .wait || $0.state == .stop }
+        meter.stations.map { $0.state == .wait || $0.state == .stalled || $0.state == .stop }
     }
 
     /// Drawn empty, stations unlit, popup hidden: a line waiting below the screen.
@@ -59,7 +59,7 @@ public struct LineTimeline: Sendable {
         case .done:
             let lit = light(x)
             return LineFrame.Node(lit: lit.lit, scale: lit.scale, glow: lit.glow, halo: station.final ? halo(x) : Self.noHalo)
-        case .wait, .stop, .stopDead:
+        case .wait, .stalled, .stop, .stopDead:
             let landed = land(x)
             return LineFrame.Node(lit: landed.lit, scale: landed.scale, glow: landed.glow, halo: halo(x))
         }

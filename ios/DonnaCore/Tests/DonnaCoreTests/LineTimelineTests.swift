@@ -78,7 +78,7 @@ final class LineTimelineTests: XCTestCase {
             let timeline = LineTimeline(meter: meter)
             for (index, station) in meter.stations.enumerated() {
                 let peak = (0...30).map { timeline.frame(at: meter.duration * station.at + Double($0) * 0.05).nodes[index].halo[0].opacity }.max() ?? 0
-                let expects = station.state == .wait || station.state == .stop || station.state == .stopDead || station.final
+                let expects = station.state == .wait || station.state == .stalled || station.state == .stop || station.state == .stopDead || station.final
                 XCTAssertEqual(peak > 0, expects, "\(bill.id) station \(index) \(station.state)")
             }
         }
@@ -89,7 +89,7 @@ final class LineTimelineTests: XCTestCase {
             let meter = rules.meter(bill, withPopup: true)
             let pulses = LineTimeline(meter: meter).pulses
             for (station, pulse) in zip(meter.stations, pulses) {
-                XCTAssertEqual(pulse, station.state == .wait || station.state == .stop, bill.id)
+                XCTAssertEqual(pulse, station.state == .wait || station.state == .stalled || station.state == .stop, bill.id)
             }
         }
         let (_, rejected) = try timeline("sjres49")
