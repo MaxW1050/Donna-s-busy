@@ -338,6 +338,13 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(reported.history(bill).map { $0.runs.map(\.text).joined() }, ["AP, The Hill and more report the House passed this bill. Not yet official."])
     }
 
+    func testAReportSaysHowTheVoteWasTaken() {
+        let bill = Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "A bill", stage: "committee")
+        let report = LiveReport(bill: "hr1", chamber: "House", outcome: "passed", outlets: ["AP"], at: "2026-12-20T19:59:00Z", how: "by voice vote")
+        let reported = rules(bill, live: LiveData(reports: [report]))
+        XCTAssertEqual(reported.history(bill).map { $0.runs.map(\.text).joined() }, ["AP reports the House passed this bill by voice vote. Not yet official."])
+    }
+
     func testAReportedSigningChangesThePopupAndHistoryOnlyForABillOnTheDesk() {
         let report = LiveReport(bill: "hr1", chamber: "President", outcome: "signed", outlets: ["AP", "UPI"], at: "2026-12-20T19:59:00Z")
         let bill = Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "A bill", stage: "second", presented: true)

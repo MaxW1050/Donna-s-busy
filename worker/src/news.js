@@ -66,7 +66,21 @@ function presidential(title, bill) {
   return "";
 }
 
-/* [{bill, chamber: "house"|"senate", outcome: "passed"|"rejected"}], or {chamber: "president", outcome: "signed"|"vetoed"} */
+/* How a headline says the vote went: a count such as "62-33", "by voice vote" or "by unanimous consent". Anything that
+   could be something else (a date, a sum, "9-11") or two different things is left out. */
+const COUNT = /(?<![\d$.,-])\b(\d{1,3})\s*(?:-|\u2013|\bto\b)\s*(\d{1,3})(?![\d-]|[.,]\d)/gi;
+const SEATS = { house: [218, 435], senate: [51, 101] };  // the fewest and most votes a passage count can add up to
+function howVoted(title, chamber, outcome) {
+  const [least, most] = SEATS[chamber];
+  const said = [...title.matchAll(COUNT)].map(([, yes, no]) => [Number(yes), Number(no)])
+    .filter(([yes, no]) => yes + no >= least && yes + no <= most && (outcome !== "passed" || yes >= no))
+    .map(([yes, no]) => yes + "-" + no);
+  if (/\bvoice vote\b|\bby (a )?voice\b/i.test(title)) said.push("by voice vote");
+  if (/\bunanimous consent\b/i.test(title)) said.push("by unanimous consent");
+  return said.length === 1 ? said[0] : undefined;
+}
+
+/* [{bill, chamber: "house"|"senate", outcome: "passed"|"rejected", how?}], or {chamber: "president", outcome: "signed"|"vetoed"} */
 export function claims(item, bills) {
   const title = item.title.replace(/\bWhite House\b/gi, "the President");
   if (/\/(opinion|opinions|commentary|editorials?)\//i.test(item.url || "") || OPINION.test(title)) return [];
@@ -81,6 +95,7 @@ export function claims(item, bills) {
   const said = !PROCEDURAL.test(title) && SAYS.find(([, re]) => re.test(title));  // most headlines stop here, before any bill is looked for
   if (!said) return found;
   const [outcome, re] = said, chamber = title.match(re)[1].toLowerCase(), lower = title.toLowerCase();
+  const how = howVoted(title, chamber, outcome);
   return found.concat(bills.filter((b) => b.names.some((n) => lower.includes(n)) || b.number?.test(title))
-    .map((b) => ({ bill: b.id, chamber, outcome })));
+    .map((b) => ({ bill: b.id, chamber, outcome, ...(how && { how }) })));
 }

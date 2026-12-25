@@ -313,13 +313,15 @@ public struct LiveReport: Codable, Equatable, Sendable {
     public var outcome: String
     public var outlets: [String]
     public var at: String
+    public var how: String?  // "62-33", "by voice vote" or "by unanimous consent"
 
-    public init(bill: String, chamber: String, outcome: String, outlets: [String], at: String) {
+    public init(bill: String, chamber: String, outcome: String, outlets: [String], at: String, how: String? = nil) {
         self.bill = bill
         self.chamber = chamber
         self.outcome = outcome
         self.outlets = outlets
         self.at = at
+        self.how = how
     }
 }
 

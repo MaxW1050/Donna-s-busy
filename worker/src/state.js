@@ -64,8 +64,19 @@ export function update(prev, input, bills, now) {
   }
 
   const known = matcher(bills);
-  for (const item of input.news || []) {
-    for (const c of claims(item, known)) {
+  const read = (input.news || []).map((item) => [item, claims(item, known)]);
+  /* The Senate's feeds show no voice votes beforehand, so a headline naming one opens the window itself while the
+     Senate sits. All are opened first, so another outlet's plain headline from the same read counts too. */
+  if (senateSitting(s.senate, now)) {
+    const convened = Date.parse(s.senate.next);
+    for (const [item, found] of read) {
+      for (const c of found) {
+        if (c.chamber === "senate" && /^by /.test(c.how) && item.published > convened) open(c.bill, "Senate", convened);
+      }
+    }
+  }
+  for (const [item, found] of read) {
+    for (const c of found) {
       const chamber = c.chamber[0].toUpperCase() + c.chamber.slice(1), key = c.bill + "|" + chamber;
       const window = s.windows[key], bill = byId.get(c.bill);
       let report = s.reports[key];
@@ -84,6 +95,7 @@ export function update(prev, input, bills, now) {
       report.latest = Math.max(report.latest, item.published);
       const name = outlet(item.feed);
       if (!report.outlets.includes(name)) report.outlets.push(name);
+      if (c.how && !report.hows?.includes(c.how)) (report.hows ??= []).push(c.how);
     }
   }
 
@@ -108,6 +120,7 @@ export function pace(s, now, bills = []) {
   if (votes.length) news = due ? 45 : h.series || votes.some((v) => v.state === "underway") ? 120 : 300;
   if (up.length) news = Math.min(news || 90, 90);
   const wires = news ? Math.max(news, 60) : inSenate ? 300 : 3600;
+  if (inSenate) news = news || 300;  // a voice vote is only heard of in the news
   /* A signing can come on any day, in session or not: the feeds are then read every 15 minutes (the GitHub job no faster) */
   const desk = bills.some(onDesk);
   if (desk) news = news || 900;
@@ -132,7 +145,9 @@ export function liveFile(s, bills, now, previous = null) {
   const votes = (houseSitting(s.house, now) ? s.house.votes : []).map(({ bill, chamber, state }) => ({ bill, chamber, state }))
     .concat(stillUp(s, now).map((bill) => ({ bill, chamber: "Senate", state: "underway" })));
   const results = Object.values(s.official).filter((r) => byId.has(r.bill) && !covered(byId.get(r.bill), r.chamber));
-  const held = Object.values(s.reports), reports = held.map(({ seen, latest, ...r }) => r);
+  const held = Object.values(s.reports);
+  /* how the vote went is said only while every headline that says it agrees */
+  const reports = held.map(({ seen, latest, hows, ...r }) => (hows?.length === 1 ? { ...r, how: hows[0] } : r));
   const fresh = held.some((r) => now - r.seen < FRESH_MS);
   const content = {
     bills: Object.fromEntries(Object.entries(notes).sort()),

@@ -38,8 +38,8 @@ the watcher sets its own alarm.
 
 ## Known limits
 
-- The Senate's feeds show no ordered votes, so a Senate report counts only for a bill with Senate action that day.
+- The Senate's feeds show no ordered votes, so a Senate report counts only for a bill with Senate action that day, or for a headline naming a voice vote or unanimous consent while the Senate sits.
 - While a bill is on the President's desk the news feeds are read every 15 minutes, to catch a signing or veto. AP and Reuters stay hourly out of session.
-- A passage by voice or unanimous consent in the Senate is not in its vote list; its report stays until the bill's history shows it.
+- A passage by voice or unanimous consent in the Senate is not in its vote list; it is heard of only if a headline says so, and its report stays until the bill's history shows it.
 - How long a news report stays is described under "Live votes" in the main README.
 - Nothing has been timed on a real vote day.

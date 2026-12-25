@@ -438,7 +438,7 @@
   function unofficial(b) {
     return reportsFor(b)
       .map((r) => '<li class="unofficial"><time datetime="' + esc(r.at) + '">' + fmt(easternDay(r.at)) + "</time><span>" +
-        esc(nameList(r.outlets) + (r.outlets.length > 1 ? " report the " : " reports the ") + r.chamber + " " + r.outcome + " this bill. Not yet official.") + "</span></li>")
+        esc(nameList(r.outlets) + (r.outlets.length > 1 ? " report the " : " reports the ") + r.chamber + " " + r.outcome + " this bill" + (r.how ? " " + r.how : "") + ". Not yet official.") + "</span></li>")
       .join("");
   }
   const ET_ISO = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" });  // made once: a render asks many times
