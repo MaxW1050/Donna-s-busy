@@ -8,27 +8,39 @@ struct HeaderView: View {
     /// True while a refresh that started by itself (launch, returning to the app) runs; pull-to-refresh has its own spinner.
     let isUpdating: Bool
     let refreshFailed: Bool
+    let onShowSteps: () -> Void
 
-    /// "December 20, 2026 at 2:32 PM EST", in the device's time zone.
+    /// "2:32 PM EST, December 20, 2026", in the device's time zone.
     private var updatedText: String? {
         guard let generatedAt, let date = try? Date(generatedAt, strategy: .iso8601) else { return nil }
-        return date.formatted(.dateTime.month(.wide).day().year().hour().minute().timeZone(.specificName(.short)))
+        let time = date.formatted(.dateTime.hour().minute().timeZone(.specificName(.short)))
+        let day = date.formatted(.dateTime.month(.wide).day().year())
+        return "\(time), \(day)"
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("Follow a bill from filing to law")
-                .font(Theme.font(40, .bold, relativeTo: .largeTitle))
-                .tracking(-0.8)
-                .lineSpacing(-6)
-                .foregroundStyle(Theme.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
+            HStack(alignment: .top, spacing: 8) {
+                Text("Follow a bill from filing to law")
+                    .font(Theme.font(28, .bold, relativeTo: .title))
+                    .tracking(-0.5)
+                    .lineSpacing(-4)
+                    .foregroundStyle(Theme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityAddTraits(.isHeader)
+                Button("How it works", systemImage: "info.circle", action: onShowSteps)
+                    .labelStyle(.iconOnly)
+                    .font(.title2)
+                    .foregroundStyle(Theme.law)
+                    .frame(width: 44, height: 44, alignment: .topTrailing)
+                    .contentShape(.rect)
+            }
             if let updatedText {
                 Text("Last update: \(updatedText).")
                     .font(Theme.font(16, .regular, relativeTo: .callout))
                     .foregroundStyle(Theme.muted)
-                    .padding(.top, 20)
+                    .padding(.top, 4)
             }
             if refreshFailed {
                 Text("Couldn't refresh. Showing the last saved bills.")
@@ -42,10 +54,10 @@ struct HeaderView: View {
                     .padding(.top, 4)
             }
             TallyView(tally: tally)
-                .padding(.top, 28)
+                .padding(.top, 21)
                 .padding(.bottom, 18)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, 24)
+        .padding(.top, 4)
     }
 }

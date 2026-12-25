@@ -17,7 +17,7 @@ struct ListToolsView: View {
                         }
                     }
                 } label: {
-                    pill(model.chamber.title, outline: Theme.line)
+                    FilterPill(title: model.chamber.title)
                 }
                 .accessibilityLabel("Filter by chamber")
                 .accessibilityValue(model.chamber.title)
@@ -29,7 +29,7 @@ struct ListToolsView: View {
                     }
                 } label: {
                     // Outlined while it is what orders the list.
-                    pill(model.sort.title, outline: model.query.isEmpty ? Theme.law : Theme.line)
+                    FilterPill(title: model.sort.title, outline: model.query.isEmpty ? Theme.law : Theme.line)
                 }
                 // A search is ordered by how well bills match.
                 .disabled(!model.query.isEmpty)
@@ -73,20 +73,5 @@ struct ListToolsView: View {
         .onTapGesture {
             isSearching = true
         }
-    }
-
-    private func pill(_ title: String, outline: Color) -> some View {
-        HStack(spacing: 8) {
-            Text(title)
-            Image(systemName: "chevron.down")
-                .imageScale(.small)
-                .foregroundStyle(Theme.muted)
-        }
-        .font(Theme.font(15, .regular, relativeTo: .subheadline))
-        .foregroundStyle(Theme.ink)
-        .padding(.horizontal, 16)
-        .frame(minHeight: 44)
-        .background(Theme.surface, in: .capsule)
-        .overlay(Capsule().strokeBorder(outline))
     }
 }

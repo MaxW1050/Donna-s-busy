@@ -16,93 +16,83 @@ struct BillListView: View {
 
     var body: some View {
         let bills = model.visibleBills
-        NavigationStack {
-            ScrollViewReader { proxy in
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        HeaderView(
-                            generatedAt: model.snapshot.tracker.generatedAt,
-                            tally: model.rules.tally(),
-                            isUpdating: model.isUpdating,
-                            refreshFailed: model.refreshFailed
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    HeaderView(
+                        generatedAt: model.snapshot.tracker.generatedAt,
+                        tally: model.rules.tally(),
+                        isUpdating: model.isUpdating,
+                        refreshFailed: model.refreshFailed,
+                        onShowSteps: showSteps
+                    )
+                    ListToolsView(model: model)
+                    ForEach(bills) { bill in
+                        BillCardView(
+                            bill: bill,
+                            rules: model.rules,
+                            activeTip: $activeTip,
+                            openHistories: $openHistories,
+                            openCompanions: $openCompanions,
+                            openSummaries: $openSummaries,
+                            onShowCard: showCard
                         )
-                        ListToolsView(model: model)
-                        ForEach(bills) { bill in
-                            BillCardView(
-                                bill: bill,
-                                rules: model.rules,
-                                activeTip: $activeTip,
-                                openHistories: $openHistories,
-                                openCompanions: $openCompanions,
-                                openSummaries: $openSummaries,
-                                onShowCard: showCard
-                            )
-                            .id(bill.id)
-                        }
-                        if bills.isEmpty {
-                            Text(model.query.isEmpty && model.sort == .buzz
-                                 ? "No bills in the news this past week. Choose Recently moved, or search."
-                                 : "No bills match that search.")
-                                .font(Theme.font(16, .regular, relativeTo: .callout))
-                                .foregroundStyle(Theme.muted)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 40)
-                                .overlay(alignment: .top) {
-                                    Rectangle().fill(Theme.ink).frame(height: 2)
-                                }
-                        }
+                        .id(bill.id)
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 40)
-                    // A tap on a bubble's surroundings hides the tooltip. Buttons and links keep their own taps.
-                    .contentShape(.rect)
-                    .onTapGesture {
-                        activeTip = nil
+                    if bills.isEmpty {
+                        Text(model.query.isEmpty && model.sort == .buzz
+                             ? "No bills in the news this past week. Choose Recently moved, or search."
+                             : "No bills match that search.")
+                            .font(Theme.font(16, .regular, relativeTo: .callout))
+                            .foregroundStyle(Theme.muted)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 40)
+                            .overlay(alignment: .top) {
+                                Rectangle().fill(Theme.ink).frame(height: 2)
+                            }
                     }
                 }
-                .scrollDismissesKeyboard(.interactively)
-                .onScrollPhaseChange { _, newPhase in
-                    if newPhase == .interacting {
-                        lineTracker.hasScrolled = true
-                    }
-                    if newPhase == .interacting || newPhase == .decelerating {
-                        activeTip = nil
-                    }
-                }
-                .onScrollGeometryChange(for: CGFloat.self) { geometry in
-                    geometry.contentOffset.y
-                } action: { oldValue, newValue in
-                    // Which way the list moved decides whether a line coming into view plays or is drawn finished.
-                    guard lineTracker.hasScrolled else { return }
-                    if newValue > oldValue {
-                        lineTracker.scrollingDown = true
-                    } else if newValue < oldValue {
-                        lineTracker.scrollingDown = false
-                    }
-                }
-                .task(id: scrollTarget) {
-                    await scroll(to: scrollTarget, with: proxy)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 40)
+                // A tap on a bubble's surroundings hides the tooltip. Buttons and links keep their own taps.
+                .contentShape(.rect)
+                .onTapGesture {
+                    activeTip = nil
                 }
             }
-            .background(Theme.bg.ignoresSafeArea())
-            .refreshable {
-                await model.refresh()
-            }
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    Text("Federal bill tracker")
-                        .font(Theme.font(16, .heavy, relativeTo: .headline))
-                        .foregroundStyle(Theme.ink)
-                        .accessibilityAddTraits(.isHeader)
+            .scrollDismissesKeyboard(.interactively)
+            .onScrollPhaseChange { _, newPhase in
+                if newPhase == .interacting {
+                    lineTracker.hasScrolled = true
                 }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("The five steps", systemImage: "info.circle", action: showSteps)
+                if newPhase == .interacting || newPhase == .decelerating {
+                    activeTip = nil
                 }
             }
-            .sheet(isPresented: $showingSteps) {
-                StepsSheet(congressEnds: model.rules.congressEnds)
+            .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                geometry.contentOffset.y
+            } action: { oldValue, newValue in
+                // Which way the list moved decides whether a line coming into view plays or is drawn finished.
+                guard lineTracker.hasScrolled else { return }
+                if newValue > oldValue {
+                    lineTracker.scrollingDown = true
+                } else if newValue < oldValue {
+                    lineTracker.scrollingDown = false
+                }
             }
+            .task(id: scrollTarget) {
+                await scroll(to: scrollTarget, with: proxy)
+            }
+        }
+        .background(Theme.bg.ignoresSafeArea())
+        .refreshable {
+            await model.refresh()
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            Color.clear.frame(height: 0).background(Theme.bg)
+        }
+        .sheet(isPresented: $showingSteps) {
+            StepsSheet(congressEnds: model.rules.congressEnds)
         }
         .environment(\.lineTracker, lineTracker)
         .task(id: scenePhase) {
