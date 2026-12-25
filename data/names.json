@@ -37,6 +37,12 @@
    "suggested": [],
    "title": "Expressing the sense of Congress that the public disclosure of confidential national security information by members and staff of Congress should result in a criminal referral to the Department of Justice or a referral to the appropriate ethics committee, and for other purposes."
   },
+  "hconres17": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Authorizing the use of Emancipation Hall in the Capitol Visitor Center for a ceremony as part of the commemoration of the days of remembrance of victims of the Holocaust."
+  },
   "hconres22": {
    "names": [],
    "stage": "second",
@@ -349,6 +355,17 @@
    ],
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Internal Revenue Service relating to \"Gross Proceeds Reporting by Brokers That Regularly Provide Services Effectuating Digital Asset Sales\"."
   },
+  "hjres35": {
+   "enacted": "2025-03-14",
+   "names": [
+    "methane emissions bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "methane emissions bill"
+   ],
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Waste Emissions Charge for Petroleum and Natural Gas Systems: Procedures for Facilitating Compliance, Including Netting and Exemptions\"."
+  },
   "hjres42": {
    "enacted": "2025-05-09",
    "names": [
@@ -359,6 +376,13 @@
     "appliance standards bill"
    ],
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program for Appliance Standards: Certification Requirements, Labeling Requirements, and Enforcement Provisions for Certain Consumer Products and Commercial Equipment\"."
+  },
+  "hjres59": {
+   "dead": true,
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Overdraft Lending: Very Large Financial Institutions\"."
   },
   "hjres60": {
    "enacted": "2025-05-23",
@@ -1063,6 +1087,16 @@
    ],
    "title": "Recovery of Stolen Checks Act"
   },
+  "hr1156": {
+   "names": [
+    "unemployment fraud bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "unemployment fraud bill"
+   ],
+   "title": "Pandemic Unemployment Fraud Enforcement Act"
+  },
   "hr11579": {
    "names": [],
    "stage": "introduced",
@@ -1240,6 +1274,16 @@
    ],
    "title": "Prove It Act"
   },
+  "hr1166": {
+   "names": [
+    "battery dependence act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "battery dependence act"
+   ],
+   "title": "Decoupling from Foreign Adversarial Battery Dependence Act"
+  },
   "hr1181": {
    "names": [],
    "stage": "first",
@@ -1394,6 +1438,12 @@
    ],
    "title": "Commercial Remote Sensing Amendment Act of 2025"
   },
+  "hr1326": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "DOE and USDA Interagency Research Act"
+  },
   "hr1327": {
    "names": [
     "syria terrorism act",
@@ -1447,6 +1497,12 @@
    ],
    "title": "To amend the Clean Air Act with respect to the ethanol waiver for Reid Vapor Pressure under that Act, and for other purposes."
   },
+  "hr1350": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "DOE and NSF Interagency Research Act"
+  },
   "hr1352": {
    "names": [],
    "stage": "first",
@@ -1488,6 +1544,12 @@
     "mining regulatory clarity act"
    ],
    "title": "Mining Regulatory Clarity Act"
+  },
+  "hr1368": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "DOE and NASA Interagency Research Coordination Act"
   },
   "hr1372": {
    "names": [],
@@ -1626,6 +1688,14 @@
     "senior security act"
    ],
    "title": "Senior Security Act of 2025"
+  },
+  "hr1474": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "nuclear energy act"
+   ],
+   "title": "International Nuclear Energy Financing Act of 2025"
   },
   "hr1479": {
    "names": [
@@ -1832,6 +1902,14 @@
    ],
    "title": "CATCH Fentanyl Act"
   },
+  "hr1577": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "fentanyl bill"
+   ],
+   "title": "Stop Fentanyl Money Laundering Act of 2025"
+  },
   "hr1578": {
    "names": [],
    "stage": "first",
@@ -1849,6 +1927,16 @@
     "digital act"
    ],
    "title": "Facilitating DIGITAL Applications Act"
+  },
+  "hr1602": {
+   "names": [
+    "financial privacy act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "financial privacy act"
+   ],
+   "title": "Financial Privacy Act of 2025"
   },
   "hr1605": {
    "names": [
@@ -2062,6 +2150,12 @@
     "haiti tps bill"
    ],
    "title": "To require the Secretary of Homeland Security to designate Haiti for temporary protected status."
+  },
+  "hr1692": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "PATHS Act"
   },
   "hr1693": {
    "dead": true,
@@ -2300,6 +2394,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "To require the Secretary of Agriculture to carry out activities to suppress wildfires, and for other purposes."
+  },
+  "hr1789": {
+   "names": [
+    "political prosecution act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "political prosecution act"
+   ],
+   "title": "Promptly Ending Political Prosecutions and Executive Retaliation Act of 2025"
   },
   "hr179": {
    "names": [
@@ -2560,6 +2664,13 @@
     "bataan memorial clinic act"
    ],
    "title": "Las Cruces Bataan Memorial Clinic Act"
+  },
+  "hr1968": {
+   "enacted": "2025-03-15",
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Full-Year Continuing Appropriations and Extensions Act, 2025"
   },
   "hr1969": {
    "names": [
@@ -2831,6 +2942,16 @@
    "suggested": [],
    "title": "To name the Department of Veterans Affairs community-based outpatient clinic in Toms River, New Jersey, the Leonard G. 'Bud' Lomell, VA Clinic, and for other purposes."
   },
+  "hr2174": {
+   "names": [
+    "paycheck protection act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "paycheck protection act"
+   ],
+   "title": "Paycheck Protection Act"
+  },
   "hr2175": {
    "names": [],
    "stage": "second",
@@ -2852,6 +2973,16 @@
    "stage": "first",
    "suggested": [],
    "title": "To modernize Federal firearms laws to account for advancements in technology and less-than-lethal weapons, and for other purposes."
+  },
+  "hr2193": {
+   "names": [
+    "fehb act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "fehb act"
+   ],
+   "title": "FEHB Protection Act of 2025"
   },
   "hr2196": {
    "enacted": "2026-09-11",
@@ -2951,6 +3082,12 @@
     "pilot bill"
    ],
    "title": "Airmen Certificate Accessibility Act"
+  },
+  "hr2249": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Preserving Presidential Management Authority Act"
   },
   "hr225": {
    "names": [
@@ -3053,6 +3190,16 @@
     "clergy act"
    ],
    "title": "Clergy Act"
+  },
+  "hr2277": {
+   "names": [
+    "pandemic response act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "pandemic response act"
+   ],
+   "title": "FACT Act"
   },
   "hr2283": {
    "names": [
@@ -3467,9 +3614,7 @@
    "title": "Undersea Cable Control Act"
   },
   "hr2504": {
-   "names": [
-    "nuclear energy act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "nuclear energy act"
@@ -6398,6 +6543,16 @@
    ],
    "title": "TRAPS Act"
   },
+  "hr495": {
+   "names": [
+    "border tunnel act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "border tunnel act"
+   ],
+   "title": "Subterranean Border Defense Act"
+  },
   "hr4950": {
    "names": [
     "bridge act"
@@ -8789,6 +8944,26 @@
    ],
    "title": "Foreign Adversary AI Risk Assessment and Diplomacy Act"
   },
+  "hr706": {
+   "names": [
+    "biodetection act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "biodetection act"
+   ],
+   "title": "DHS Biodetection Improvement Act"
+  },
+  "hr708": {
+   "names": [
+    "ccp security act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ccp security act"
+   ],
+   "title": "SHIELD Against CCP Act"
+  },
   "hr7082": {
    "names": [
     "charter school act"
@@ -10495,6 +10670,18 @@
    ],
    "title": "Air Traffic Situational Awareness Enhancement Act"
   },
+  "hr862": {
+   "names": [
+    "tsa commuting bill",
+    "tsa commuting fairness bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "tsa commuting bill",
+    "tsa commuting fairness bill"
+   ],
+   "title": "TSA Commuting Fairness Act"
+  },
   "hr8646": {
    "names": [
     "agriculture appropriations bill"
@@ -10965,6 +11152,16 @@
     "sinkhole mapping act"
    ],
    "title": "Sinkhole Mapping Act of 2025"
+  },
+  "hr901": {
+   "names": [
+    "dhs research security act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "dhs research security act"
+   ],
+   "title": "Research Security and Accountability in DHS Act"
   },
   "hr9010": {
    "names": [],
@@ -12018,6 +12215,12 @@
    "suggested": [],
    "title": "To amend title 36, United States Code, to move the place of incorporation and domicile of the National Woman\u2019s Relief Corps to Illinois, to move the principal office of such Corps to Murphysboro, Illinois, and for other purposes."
   },
+  "hr993": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Emerging Innovative Border Technologies Act"
+  },
   "hr997": {
    "enacted": "2026-11-10",
    "names": [],
@@ -12241,6 +12444,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Expressing the sense of the House of Representatives that the President should prioritize securing the release of Pastor Jin Mingri, Pastor Gao Quanfu and his wife Pang Yu, Dr. Gulshan Abbas, and Jimmy Lai detained by the People\u2019s Republic of China during future engagements with Chinese President Xi Jinping."
+  },
+  "hres127": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Of inquiry requesting the President and directing the Secretary of the Treasury to transmit, respectively, certain documents to the House of Representatives relating to the Department of Government Efficiency's access to the Treasury payment systems and confidential taxpayer information."
   },
   "hres1274": {
    "names": [],
@@ -12518,11 +12727,35 @@
    "suggested": [],
    "title": "Of inquiry requesting the President to transmit certain information to the House of Representatives referring to the termination, removal, placement on administrative leave, moved to another department of Federal employees and Inspectors General of agencies."
   },
+  "hres195": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Of inquiry requesting the President of the United States to furnish certain information to the House of Representatives relating to the operations of the Social Security Administration after January 20, 2025, including information on the Department of Government Efficiency's access to the Social Security Administration and to information in the possession of such Administration."
+  },
+  "hres198": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for the expenses of certain committees of the House of Representatives in the One Hundred Nineteenth Congress."
+  },
   "hres237": {
    "names": [],
    "stage": "committee",
    "suggested": [],
    "title": "Of inquiry requesting the President and directing the Secretary of Education to transmit, respectively, certain documents to the House of Representatives relating to the reduction in force and other downsizing measures at the Department of Education."
+  },
+  "hres240": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing the profound sorrow of the House of Representatives on the death of the Honorable Ra\u00fal M. Grijalva."
+  },
+  "hres242": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the joint resolution (H.J. Res. 24) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Walk-In Coolers and Walk-In Freezers\"; providing for consideration of the joint resolution (H.J. Res. 75) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of Energy Efficiency and Renewable Energy, Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Commercial Refrigerators, Freezers, and Refrigerator-Freezers\"; and providing for consideration of the bill (H.R. 1048) to amend the Higher Education Act of 1965 to strengthen disclosure requirements relating to foreign gifts and contracts, to prohibit contracts between institutions of higher education and certain foreign entities and countries of concern, and for other purposes."
   },
   "hres282": {
    "dead": true,
@@ -13139,6 +13372,12 @@
     "defense bill"
    ],
    "title": "National Defense Authorization Act for Fiscal Year 2026"
+  },
+  "s1077": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "District of Columbia Local Funds Act, 2025"
   },
   "s1081": {
    "names": [
@@ -14106,9 +14345,7 @@
    "title": "Protecting First Responders from Secondary Exposure Act of 2025"
   },
   "s1801": {
-   "names": [
-    "nuclear energy act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "nuclear energy act"
@@ -18622,6 +18859,16 @@
    ],
    "title": "Expanding Whistleblower Protections for Contractors Act of 2025"
   },
+  "s875": {
+   "names": [
+    "firm act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "firm act"
+   ],
+   "title": "FIRM Act"
+  },
   "s879": {
    "names": [
     "veteran caregiver act",
@@ -18691,6 +18938,16 @@
    "suggested": [],
    "title": "A bill to designate the facility of the United States Postal Service located at 620 East Pecan Boulevard in McAllen, Texas, as the \"Agent Raul H. Gonzalez Jr. Memorial Post Office\"."
   },
+  "s919": {
+   "names": [
+    "stablecoin bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "stablecoin bill"
+   ],
+   "title": "GENIUS Act of 2025"
+  },
   "s921": {
    "names": [
     "fentanyl testing bill"
@@ -18719,6 +18976,12 @@
     "nasa authorization bill"
    ],
    "title": "NASA Authorization Act of 2026"
+  },
+  "s960": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Justice for Murder Victims Act"
   },
   "s97": {
    "names": [],
@@ -18825,6 +19088,13 @@
    "stage": "committee",
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Internal Revenue Service relating to \"Beginning of Construction Requirements for Purposes of the Termination of Clean Electricity Production Credits and Clean Electricity Investment Credits for Applicable Wind and Solar Facilities\"."
+  },
+  "sjres11": {
+   "enacted": "2025-03-14",
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Ocean Energy Management relating to \"Protection of Marine Archaeological Resources\"."
   },
   "sjres112": {
    "names": [],
@@ -19284,6 +19554,36 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the 250th anniversary of the United States Marine Corps."
+  },
+  "sres129": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing and honoring teachers who have earned or maintained National Board Certification."
+  },
+  "sres130": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life and legacy of Dr. Mary Edwards Walker."
+  },
+  "sres131": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the third week of March 2025 as \"National CACFP Week\"."
+  },
+  "sres134": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating March 15, 2025, as \"National Osceola Turkey Day\"."
+  },
+  "sres138": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the goals and ideals of \"Deep Vein Thrombosis and Pulmonary Embolism Awareness Month\"."
   },
   "sres140": {
    "names": [],
@@ -21042,6 +21342,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution celebrating the 154th anniversary of Arbor Day."
+  },
+  "sres72": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution affirming that Hamas cannot retain any political or military control in the Gaza Strip."
   },
   "sres720": {
    "names": [],
