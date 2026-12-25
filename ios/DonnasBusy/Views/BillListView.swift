@@ -1,7 +1,7 @@
 import DonnaCore
 import SwiftUI
 
-/// The whole screen: header, search, filter and sort, and a card for each bill.
+/// The whole screen: header, search and filters, and a card for each bill.
 struct BillListView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.scenePhase) private var scenePhase
@@ -15,7 +15,6 @@ struct BillListView: View {
     @State private var showingSteps = false
 
     var body: some View {
-        @Bindable var model = model
         let bills = model.visibleBills
         NavigationStack {
             ScrollViewReader { proxy in
@@ -24,10 +23,10 @@ struct BillListView: View {
                         HeaderView(
                             generatedAt: model.snapshot.tracker.generatedAt,
                             tally: model.rules.tally(),
-                            congresses: model.rules.congressNames,
                             isUpdating: model.isUpdating,
                             refreshFailed: model.refreshFailed
                         )
+                        ListToolsView(model: model)
                         ForEach(bills) { bill in
                             BillCardView(
                                 bill: bill,
@@ -89,11 +88,6 @@ struct BillListView: View {
             .refreshable {
                 await model.refresh()
             }
-            .searchable(
-                text: $model.query,
-                placement: .navigationBarDrawer(displayMode: .always),
-                prompt: "Search by bill number or title"
-            )
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -102,8 +96,7 @@ struct BillListView: View {
                         .foregroundStyle(Theme.ink)
                         .accessibilityAddTraits(.isHeader)
                 }
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    FilterSortMenu(model: model)
+                ToolbarItem(placement: .topBarTrailing) {
                     Button("The five steps", systemImage: "info.circle", action: showSteps)
                 }
             }

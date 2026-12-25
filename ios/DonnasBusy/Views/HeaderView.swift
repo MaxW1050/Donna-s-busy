@@ -1,12 +1,10 @@
 import DonnaCore
 import SwiftUI
 
-/// The top of the page: title, what the lines mean, when the data was last updated, and the tally.
+/// The top of the page: title, when the data was last updated, and the tally.
 struct HeaderView: View {
     let generatedAt: String?
     let tally: Tally
-    /// "the 119th Congress (2025 to 2027)", with every Congress shown.
-    let congresses: String
     /// True while a refresh that started by itself (launch, returning to the app) runs; pull-to-refresh has its own spinner.
     let isUpdating: Bool
     let refreshFailed: Bool
@@ -26,16 +24,11 @@ struct HeaderView: View {
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            Text("Each line shows how far a bill in \(congresses) has travelled. Tap a station to see what happened.")
-                .font(Theme.font(16, .regular, relativeTo: .callout))
-                .lineSpacing(5.5)
-                .foregroundStyle(Theme.muted)
-                .padding(.top, 20)
             if let updatedText {
                 Text("Last update: \(updatedText).")
                     .font(Theme.font(16, .regular, relativeTo: .callout))
                     .foregroundStyle(Theme.muted)
-                    .padding(.top, 4)
+                    .padding(.top, 20)
             }
             if refreshFailed {
                 Text("Couldn't refresh. Showing the last saved bills.")
@@ -50,7 +43,7 @@ struct HeaderView: View {
             }
             TallyView(tally: tally)
                 .padding(.top, 28)
-                .padding(.bottom, 26)
+                .padding(.bottom, 18)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, 24)

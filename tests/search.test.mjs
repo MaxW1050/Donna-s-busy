@@ -701,11 +701,9 @@ await test("a search draws a bill the list marks as vetoed or law that way, what
   assert.equal(await stage("hr9994"), "Became law");
 });
 
-const intro = async (page) => (await page.textContent("main .asof")).replace(/\s+/g, " ");
-
 await test("the page knows of a second Congress before it shows one of its bills", async () => {
   const page = await open({ bills: { ...BILLS, congresses: [120, 119] } });
-  assert.match(await intro(page), /or the 120th Congress/);
+  assert.match(await page.textContent("footer"), /120th Congress/);
 });
 
 await test("the line above the counts says how many bills are loaded", async () => {
@@ -737,13 +735,11 @@ const footer = async (page) => (await page.textContent("footer")).replace(/\s+/g
 
 await test("the page names both Congresses once both are shown", async () => {
   const page = await both();
-  assert.match(await intro(page), /a bill in the 119th Congress \(2025 to 2027\) or the 120th Congress \(2027 to 2029\) has travelled\./);
   assert.match(await footer(page), /The 119th Congress ended on January 3, 2027\. Its bills still in Congress then expired\. The 120th Congress ends on January 3, 2029\. Bills still in Congress then expire\. A bill on the President's desk/);
 });
 
 await test("with one Congress the page names only that one", async () => {
   const page = await open();
-  assert.match(await intro(page), /a bill in the 119th Congress \(2025 to 2027\) has travelled\./);
   assert.match(await footer(page), /The 119th Congress ends on January 3, 2027\. Bills still in Congress then expire\. A bill on/);
   assert.doesNotMatch(await footer(page), /120th/);
 });

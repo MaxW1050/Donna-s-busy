@@ -42,7 +42,6 @@ h1, h2, h3 { text-wrap: balance; margin: 0; }
 .wrap { max-width: 960px; margin: 0 auto; padding: 56px 20px 0; }
 h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: -.02em; max-width: 12ch; }
 .asof { margin: 20px 0 0; color: var(--muted); font-size: 16px; max-width: 58ch; }
-.asof + .asof { margin-top: 4px; }
 /* Turns while a newer copy of the data is on its way (js/data.js) */
 .spinner { display: inline-block; width: 12px; height: 12px; margin-left: 8px; vertical-align: -1px; border: 2px solid var(--law-soft); border-top-color: var(--law); border-radius: 50%; animation: spin .8s linear infinite; }
 .spinner[hidden] { display: none; }
