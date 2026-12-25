@@ -14,7 +14,7 @@
   --law-soft: #2a2640;
   --track: #35373c;
   --gone: #7d8087;  /* neutral grey: this bill's partner became law, so it can no longer move */
-  --session: #ff9a2e;  /* "In session" popup: orange */
+  --session: #ff9a2e;  /* "In session" and "not yet official" popups: orange */
   --mark: #ffb84d;
   --total: #ffb84d;
   --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -110,7 +110,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
    pulse: a final no (voted down, or a veto that stands) is a solid station, red once the line has shifted, and a signed
    bill's President station (.fin) is solid green. */
 .node.wait, .node.stop { --ring: var(--law); background: var(--bg); border-color: var(--ring); }
-.node.stop { --ring: var(--session); }  /* vetoed, but Congress can still override: orange, not red */
+.node.stop, .node.wait.stalled { --ring: var(--session); }  /* vetoed but open to an override, or the latest floor vote lost: orange, not red */
 .node.stop.dead { --ring: var(--tone); background: var(--ring); }
 .node.fin { --ring: var(--tone); }
 .node.wait::before, .node.wait::after, .node.stop::before, .node.stop::after, .node.fin::before, .node.fin::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0; animation: radiate 4.8s ease-out infinite; }
@@ -191,7 +191,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .card.tipping .pop { display: none; }
 #tip[hidden] { display: none; }
 #tip b, .pop b { font-weight: 700; color: var(--p); }
-.pop b.live { color: var(--session); }
+.pop .live { color: var(--session); }
 
 .now { margin: 10px 0 0; font-size: 14px; }  /* same look as a History entry */
 .nowhead, .act { margin: 0; }

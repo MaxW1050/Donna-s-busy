@@ -31,7 +31,7 @@ struct LineNodeView: View {
             }
             if pulses {
                 PulseRingView(color: ringColor)
-            } else if showsStaticRing && (station.state == .wait || station.state == .stop) {
+            } else if showsStaticRing && (station.state == .wait || station.state == .stalled || station.state == .stop) {
                 Circle()
                     .strokeBorder(ringColor, lineWidth: 2)
                     .frame(width: 20, height: 20)
@@ -71,14 +71,14 @@ struct LineNodeView: View {
 
     /// Waiting and stopped stations have a colored ring; a final no is drawn solid.
     private var hasRing: Bool {
-        station.state == .wait || station.state == .stop || station.state == .stopDead
+        station.state == .wait || station.state == .stalled || station.state == .stop || station.state == .stopDead
     }
 
     /// The ring color of the glow, the halo and the pulse. The halo of a final station follows the line's color as it shifts.
     private var ringColor: Color {
         switch station.state {
         case .wait: Theme.law
-        case .stop: Theme.session
+        case .stalled, .stop: Theme.session
         default: tone
         }
     }
@@ -87,7 +87,7 @@ struct LineNodeView: View {
         switch station.state {
         case .pending, .goneStop: Theme.surface
         case .done, .stopDead: tone
-        case .wait, .stop: Theme.bg
+        case .wait, .stalled, .stop: Theme.bg
         }
     }
 
@@ -96,7 +96,7 @@ struct LineNodeView: View {
         case .pending, .goneStop: Theme.track
         case .done, .stopDead: tone
         case .wait: Theme.law
-        case .stop: Theme.session
+        case .stalled, .stop: Theme.session
         }
     }
 }

@@ -337,6 +337,76 @@ def with_sponsor(summary, who):
     return f"{summary} Sponsored by {who}.".strip()
 
 
+# --------------------------------------------------------------- floor votes
+NOT_ON_THE_BILL = re.compile(r"Motion (by .+? )?to (reconsider|table|recommit|discharge)|.*consideration of the motion to reconsider"
+                             r"|.*[Cc]loture (motion )?on (the )?(amendment )?SA ?\d|.*objections of the President")
+# Agreeing to the other chamber's changes
+CONCURRED = re.compile(r"(?:Resolving differences -- (House|Senate) actions: (?!.*(?:disagree|[Ff]ailed|not agreed)).*\b(?:agreed|concurred)\b"
+                       r"|(House|Senate) (?:agreed to|concurred in) the (?:House|Senate) amendment)")
+HOUSE_VOTE = re.compile(r"(On passage|On motion (that the House )?(to )?suspend the rules and (pass|agree|concur)"
+                        r"|On agreeing to the resolution"
+                        r"|On motion that the House (agree|concur))\b.*\b(Passed|Agreed to|Failed)\b")
+# A vote on the other chamber's changes: both chambers had passed the bill by then
+BETWEEN_CHAMBERS = re.compile(r"Senate amendments?|House amendment|House message")
+# Senate motions that look back at a lost vote without being one
+ABOUT_A_LOST_VOTE = re.compile(r"(by which .*cloture|vote \(Record Vote No\. \d+\) by which cloture|by which .*failed of passage)", re.I)
+
+
+def floor_vote(text):
+    """(chamber, passed, what to say if it lost) for a floor vote on the bill itself; None for any other action."""
+    text = clean(text)
+    if NOT_ON_THE_BILL.match(text):
+        return None
+    verb, needed = "Failed", ""
+    m = re.match(r"(?:Passed/agreed to in|Passed|Agreed to in) (House|Senate)(?! over veto)", text)
+    if m:
+        chamber, passed = m[1], True
+    elif CONCURRED.match(text):
+        chamber, passed = CONCURRED.match(text).group(1, 2)
+        chamber, passed = chamber or passed, True
+    elif re.match(r"(?:Upon reconsideration, )?(?:(?:the )?\w+ )?cloture\b", text, re.I) and "invoked" in text:
+        chamber, passed, verb, needed = "Senate", "not invoked" not in text, "Blocked", "60"
+    elif re.match(r"Motion to proceed to .*\b(rejected|agreed to)\b", text):
+        chamber, passed, verb = "Senate", "rejected" not in text, "Blocked"
+    else:
+        m = re.match(r"Failed of passage(?:/not agreed to)? in (House|Senate)(?! over veto)", text)
+        if m:
+            chamber, passed = m[1], False
+        elif HOUSE_VOTE.match(text):
+            chamber, passed = "House", "Failed" not in text
+        else:
+            return None
+        if re.search(r"suspend the rules|2/3 required", text):
+            needed = "two-thirds"
+        elif "60 votes" in text:
+            needed = "60"
+    tally = re.search(r"\b(\d+) - (\d+)\b", text)
+    how = f", {tally[1]}-{tally[2]}" if tally else " by voice vote" if re.search("voice vote", text, re.I) else ""
+    return chamber, passed, f"{verb} in {chamber}{how}" + (f" (needed {needed})" if needed else "")
+
+
+def vote_step(text, origin):
+    """The station a floor vote shows the bill had reached, or None. A vote in its own chamber means it is out of
+    committee; one in the other chamber means the first passed it."""
+    vote = floor_vote(text)
+    chamber = vote[0] if vote else "Senate" if ABOUT_A_LOST_VOTE.search(text) else None
+    if not chamber:
+        return None
+    if BETWEEN_CHAMBERS.search(text):
+        return "second"
+    return "committee" if chamber == origin else "first"
+
+
+def stalled(actions):
+    """"Blocked in Senate, 49-50 (needed 60)" when the latest floor vote on the bill lost, else ""."""
+    label = ""
+    for a in actions:
+        vote = floor_vote(a["text"])
+        if vote:
+            label = "" if vote[1] else vote[2]
+    return label
+
+
 # ----------------------------------------------------- stage and event logic
 def signature_recorded(actions):
     """Whether Congress.gov records that the President signed. A bill can become law without a signature."""
@@ -370,6 +440,7 @@ def analyze(bill, actions, default_origin):
         if stage and stage not in stage_info:
             stage_info[stage] = (day, text)
 
+    voted = []  # stations the floor votes show were reached
     signed = signature_recorded(actions)
     who = sponsor_name(bill)
     if bill.get("introducedDate"):
@@ -377,6 +448,7 @@ def analyze(bill, actions, default_origin):
 
     for a in actions:
         t, day = a["text"], a["actionDate"]
+        voted.append(vote_step(t, origin))
 
         # "Referred to the Committee on Ways and Means, and in addition to ..." names the first committee only. Some
         # names hold commas ("Commerce, Science, and Transportation"), so the name runs to the end of the sentence
@@ -406,6 +478,11 @@ def analyze(bill, actions, default_origin):
 
         if re.search(r"ordered to be reported", t, re.I):
             add("ordered", day, f"Committee voted to report the bill{vote_phrase(t)}.", "committee")
+            continue
+        # A Senate committee words it "Committee on Armed Services. Original measure reported to Senate by ..."
+        m = re.match(r"(?:Senate )?Committee on ([^.]+)\. (?:Original measure )?[Rr]eported (?:to Senate )?by", t)
+        if m:
+            add("reported", day, f"Reported by the Committee on {m[1]}.", "committee")
             continue
         if re.match(r"Reported\b", t) or re.search(r"discharged (by|from)", t, re.I):
             c = re.search(r"Committee on ([A-Z][^.,(]*?)(?= discharged|[.,(]|$)", t)
@@ -482,7 +559,7 @@ def analyze(bill, actions, default_origin):
         # is what that chamber did, so the station gets no text of its own until its vote is listed.
         stage_info["second"] = stage_info.get("cleared") or stage_info["presented"]
         tipless.add("second")
-    reached = [STAGES.index(s) for s in stage_info if s in STAGES]
+    reached = [STAGES.index(s) for s in [*stage_info, *voted] if s in STAGES]
     stage = STAGES[max(reached)] if reached else "introduced"
     idx = STAGES.index(stage)
 
@@ -493,7 +570,8 @@ def analyze(bill, actions, default_origin):
         tips[s] = f"{text.rstrip('.')}, {nice_date(day)}."
     if presented and "law" not in tips:
         tips["law"] = f"Presented to the President, {nice_date(presented)}."  # until it is signed or vetoed
-    if idx > STAGES.index("committee") and "committee" not in tips:
+    if (idx > STAGES.index("committee") and "committee" not in tips) \
+            or (idx == STAGES.index("committee") and "committee" not in stage_info):
         tips["committee"] = "Skipped. No committee vote."
     if idx == 0 and referral and "committee" not in tips:
         tips["committee"] = f"Referred to the {referral[1]}, {nice_date(referral[0])}."  # still waiting in committee
@@ -706,7 +784,14 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         failed = next((e for e in reversed(events) if " voted the bill down" in e["text"]), None)
         if failed and stage != "law":
             out["tips"][STAGES[STAGES.index(stage) + 1]] = f"{failed['text'].rstrip('.')}, {nice_date(failed['date'])}."
+    if not over(out):
+        out["stalled"] = stalled(actions)  # "" says it was looked at, so unmarked() asks only once
     return out
+
+
+def over(card):
+    """Whether no chamber vote is left for this bill to be stuck on."""
+    return card.get("stage") == "law" or any(card.get(k) for k in ("rejected", "vetoed", "cleared", "presented"))
 
 
 # ------------------------------------------------------------------ twin records
@@ -718,7 +803,7 @@ def is_settled(b):
 def slim_twin(b, how):
     """The part of a built bill the page needs to draw its twin's progress line."""
     keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "signed",
-            "signBy", "vetoed", "vetoFinal", "pocketVetoed", "overridden", "rejected")
+            "signBy", "vetoed", "vetoFinal", "pocketVetoed", "overridden", "rejected", "stalled")
     return {**{k: b[k] for k in keys if k in b}, "how": how}
 
 
@@ -906,6 +991,17 @@ def desk_stale(card, today, congress):
     return bool(deadline and window_closed(date.fromisoformat(deadline), today, congress))
 
 
+def unmarked(card):
+    """A card built before stalled bills were marked, with a lost vote in its history or its latest listed action."""
+    if "stalled" in card or over(card):
+        return False
+    listed = card.get("listed")
+    action = listed[1][1] if listed and listed[1] else ""
+    vote = floor_vote(action)
+    return bool(vote and not vote[1] or ABOUT_A_LOST_VOTE.search(action)
+                or any(" voted the bill down" in e.get("text", "") for e in card.get("events", [])))
+
+
 def miswritten(card, today=None):
     """A card or companion with a mistake since fixed (its title repeated in the description, a veto override or an
     unrecorded signature worded as a signature), or stale on the President's desk: built again although its bill has
@@ -913,6 +1009,8 @@ def miswritten(card, today=None):
     today = today or date.today()
     congress = card.get("congress") or current_congress(today)
     if desk_stale(card, today, congress) or desk_stale(card.get("twin") or {}, today, congress):
+        return True
+    if unmarked(card):
         return True
     summary = card.get("summary", "")
     if untitled(summary) != summary:

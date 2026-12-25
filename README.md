@@ -9,7 +9,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 ### Features
 
 - **A five-station progress line for every bill.** Introduced, Committee, First chamber, Second chamber, President. Hover or tap a station to see what happened there.
-- **A popup over the next step.** It shows the latest floor action ("Senate cloture agreed 92-7, Dec 17") or when the chamber votes next ("Next session Dec 21, 9 AM ET"). A bill on the President's desk shows when it was presented and the last day to sign it ("Sign by Dec 30"): the tenth day after presentment, not counting Sundays. Once that passes, it says the outcome is awaited and names none.
+- **A popup over the next step.** It shows the latest floor action ("Senate cloture agreed 92-7, Dec 17") or when the chamber votes next ("Next session Dec 21, 9 AM ET"). A bill on the President's desk shows when it was presented and the last day to sign it ("Sign by Dec 30"): the tenth day after presentment, not counting Sundays. Once that passes, it says the outcome is awaited and names none. When a news report says the President signed or vetoed it and the record does not yet, it reads "Signed, not yet official" or "Vetoed, not yet official" in orange; the line itself does not move.
 - **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
 - **Descriptions.** A card shows two lines; **More** opens up to about 600 characters and a link to the bill on Congress.gov. Where Congress.gov has no description yet, the card shows the bill's official long title.
 - **Media buzz.** The page opens on the bills news headlines mentioned this past week, most mentioned first. Their cards list up to three of those headlines under **In the news**, newest first, one per outlet. **Recently moved** shows the 25 newest instead. Search finds any other bill.
@@ -41,7 +41,7 @@ The color of a line says where the bill stands at a glance.
 | 🟣 **Purple** | In progress |
 | 🟢 **Green** | Became law, including over a veto |
 | 🔴 **Red** | Final no: voted down, or a veto that stands |
-| 🟠 **Orange** | A veto Congress can still override. The President station is a hollow, pulsing ring. |
+| 🟠 **Orange** | A veto Congress can still override (the whole line; the President station is a hollow, pulsing ring), or a stalled bill (only the ring on its waiting station) |
 | ⚪ **Grey** | Superseded (the bill's partner was presented to the President or became law) or expired with its Congress |
 
 Orange also marks the "In session" popup, which says a chamber is sitting, not that this bill is being voted on.
@@ -50,7 +50,9 @@ Orange also marks the "In session" popup, which says a chamber is sitting, not t
 
 Every bill in Congress is listed and searchable. The page loads the 25 bills that moved most recently, the 25 newest of each status, and up to 20 others in the news this week. Nothing is picked, renamed or corrected by hand: titles, summaries, steps and history all come from the official record.
 
-A bill shows as **voted down** (red line) once a chamber fails to pass it and then tables the motion to reconsider, so it cannot vote again. A failed vote alone can be retried, and a failed vote under suspension of the rules never counts. A veto turns final when its Congress ends. A bill shows as **pocket vetoed** (red line) only once one has happened: its ten days closed with no signature after Congress had adjourned for good, or the record says so. Congress.gov's list of sessions gives the adjournment date. A date that has merely passed proves nothing, since with Congress still meeting the bill becomes law, and a signature gets a week to show up in the record before the label appears.
+A bill shows as **voted down** (red line) once a chamber fails to pass it and then tables the motion to reconsider, so it cannot vote again. A failed vote alone can be retried, and a failed vote under suspension of the rules never counts toward this. A veto turns final when its Congress ends. A bill shows as **pocket vetoed** (red line) only once one has happened: its ten days closed with no signature after Congress had adjourned for good, or the record says so. Congress.gov's list of sessions gives the adjournment date. A date that has merely passed proves nothing, since with Congress still meeting the bill becomes law, and a signature gets a week to show up in the record before the label appears.
+
+**Stalled bills.** A bill whose latest floor vote lost, with no later vote passing it, has an orange ring on the station it is waiting on, with the vote above it: "Blocked in Senate, 49-50 (needed 60)" for a failed vote to end debate, "Failed in House, 205-216 (needed two-thirds)" for one under suspension of the rules. Votes on amendments, on sending a bill back to committee and on pulling it out of committee do not count. Once its Congress ends, the line turns grey like any other unfinished bill.
 
 **Where a bill waits in committee.** A bill still at Introduced gets a Committee tooltip from the latest referral to a full committee in its action log, for example "Referred to the Committee on Finance, May 11". A subcommittee never replaces the committee, and a bill sent to several committees names the first.
 
@@ -59,8 +61,8 @@ A bill shows as **voted down** (red line) once a chamber fails to pass it and th
 From the bill's recorded actions:
 
 - **Introduced** by default.
-- **Committee** once it is reported or discharged.
-- **First chamber** when the chamber it started in passes it.
+- **Committee** once it is reported or discharged, or its own chamber takes a floor vote on it.
+- **First chamber** when the chamber it started in passes it, which a vote on it in the other chamber also shows.
 - **Second chamber** when the other one does.
 - **President** once it becomes law. The page says the President signed it only when Congress.gov records a signature; otherwise it says "It became Public Law".
 
@@ -203,7 +205,7 @@ flowchart TD
 - The Senate's feeds do not show when a vote is ordered, so a Senate report counts only for a bill with Senate action that day.
 - A report stays until the official record or the bill's own history replaces it. A newer headline saying the opposite replaces it too. A wrong report, or a "rejected" that never changes the bill's step, can stay until the Congress ends.
 - A news report never moves a bill's line. Only an official result does.
-- A signing or veto is reported too, for a bill on the President's desk, from news published since it got there: the history reads "AP reports the President signed this bill. Not yet official." Nothing on the progress line or its popups changes. The report goes once the record shows the bill became law or was vetoed. While any bill is on the desk the news feeds are read every 15 minutes, in session or not.
+- A signing or veto is reported too, for a bill on the President's desk, from news published since it got there: the history reads "AP reports the President signed this bill. Not yet official." The popup over the President station reads "Signed, not yet official" (or "Vetoed, not yet official") in place of the deadline; the progress line does not move. The report goes once the record shows the bill became law or was vetoed. While any bill is on the desk the news feeds are read every 15 minutes, in session or not.
 
 ### Popup text
 
@@ -211,7 +213,7 @@ A recent action reads like "Senate cloture agreed 92-7, Dec 17". Otherwise it sh
 
 ### News buzz
 
-A headline counts when it contains a bill's official title (without the year), a nickname, or its bill number (numbers under 100 are never matched alone). A title that more than two bills share counts for none of them. Nicknames such as "farm bill" are filled in automatically: once for each bill with a full card, an AI model on Cloudflare suggests what headlines would call it (`scripts/name_bills.py`). A name ending in "bill" also counts as "act", "law" or "veto"; one ending in "act" counts only as written. A suggestion is kept only if it is built from the bill's own words and says which bill it is, and a name several bills claim goes to the one furthest along. They are stored in `data/names.json`; some will be missed. Bills with equal buzz sort by progress. To add or drop a source, edit `data/feeds.json`. Each run's log prints one line per feed, and one failing feed never stops the others.
+A headline counts when it contains a bill's official title (without the year), a nickname, or its bill number (numbers under 100 are never matched alone). A title that more than two bills share counts for none of them. When one name sits inside a longer one, as “Epstein Files Transparency Act” does inside “Epstein Files Transparency Act II”, only the longer one counts. A bill with the same title as the one named also gets the headline if it had a floor vote in the past two weeks. Nicknames such as "farm bill" are filled in automatically: once for each bill with a full card, an AI model on Cloudflare suggests what headlines would call it (`scripts/name_bills.py`). A name ending in "bill" also counts as "act", "law" or "veto"; one ending in "act" counts only as written. A suggestion is kept only if it is built from the bill's own words and says which bill it is, and a name several bills claim goes to the one furthest along. A law keeps a shared name for 30 days after it is enacted; then a bill still in play takes it. They are stored in `data/names.json`; some will be missed. Bills with equal buzz sort by progress. To add or drop a source, edit `data/feeds.json`. Each run's log prints one line per feed, and one failing feed never stops the others.
 
 ### When a Congress ends
 
