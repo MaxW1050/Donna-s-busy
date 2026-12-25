@@ -11,8 +11,8 @@
 		D0B5A0010000000000000002 /* bills.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000002 /* bills.json */; };
 		D0B5A0010000000000000003 /* live.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000003 /* live.json */; };
 		D0B5A0010000000000000004 /* buzz.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000004 /* buzz.json */; };
-		D0B5A0010000000000000005 /* names.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000005 /* names.json */; };
-		D0B5A0010000000000000006 /* common_names.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000006 /* common_names.json */; };
+		D0B5A0010000000000000005 /* names.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000007 /* names.json */; };
+		D0B5A0010000000000000006 /* common_names.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000008 /* common_names.json */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -20,8 +20,8 @@
 		D0B5F0010000000000000002 /* bills.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = bills.json; path = ../data/bills.json; sourceTree = SOURCE_ROOT; };
 		D0B5F0010000000000000003 /* live.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = live.json; path = ../data/live.json; sourceTree = SOURCE_ROOT; };
 		D0B5F0010000000000000004 /* buzz.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = buzz.json; path = ../data/buzz.json; sourceTree = SOURCE_ROOT; };
-		D0B5F0010000000000000005 /* names.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = names.json; path = ../data/names.json; sourceTree = SOURCE_ROOT; };
-		D0B5F0010000000000000006 /* common_names.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = common_names.json; path = ../data/common_names.json; sourceTree = SOURCE_ROOT; };
+		D0B5F0010000000000000007 /* names.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = names.json; path = ../data/names.json; sourceTree = SOURCE_ROOT; };
+		D0B5F0010000000000000008 /* common_names.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = common_names.json; path = ../data/common_names.json; sourceTree = SOURCE_ROOT; };
 		D0B5F0010000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		D0B5F0010000000000000006 /* DonnaCore */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = DonnaCore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -71,8 +71,8 @@
 				D0B5F0010000000000000002 /* bills.json */,
 				D0B5F0010000000000000003 /* live.json */,
 				D0B5F0010000000000000004 /* buzz.json */,
-				D0B5F0010000000000000005 /* names.json */,
-				D0B5F0010000000000000006 /* common_names.json */,
+				D0B5F0010000000000000007 /* names.json */,
+				D0B5F0010000000000000008 /* common_names.json */,
 			);
 			name = Snapshot;
 			sourceTree = "<group>";
