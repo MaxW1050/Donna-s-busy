@@ -1,7 +1,7 @@
 import DonnaCore
 import SwiftUI
 
-/// "The five steps" and the notes under them, from the site's footer.
+/// How to read a bill's line and use the filters, then the five steps and the notes from the site's footer.
 struct StepsSheet: View {
     /// When each Congress shown ends, or ended.
     let congressEnds: String
@@ -11,6 +11,32 @@ struct StepsSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
+                    Text("Tap a station on a bill's line to see what happened there. Pull down to refresh.")
+
+                    heading("Colors")
+                    colorRow(MiniLine(color: Theme.law), "Still moving.")
+                    colorRow(MiniLine(color: Theme.ok), "Became law.")
+                    colorRow(MiniLine(color: Theme.bad), "A final no.")
+                    colorRow(MiniLine(color: Theme.session, end: .ring), "Watch this: a vote fell short, or a veto can still be overridden.")
+                    colorRow(MiniLine(color: Theme.gone, end: .dashed), "Dead: a companion bill went ahead instead, or its Congress ended first.")
+
+                    heading("Filters")
+                    filterRow("Type a bill number, title or common name.") {
+                        Label("Search", systemImage: "magnifyingglass")
+                            .font(Theme.font(15, .regular, relativeTo: .subheadline))
+                            .padding(.horizontal, 16)
+                            .frame(minWidth: 180, minHeight: 44, alignment: .leading)
+                            .background(Theme.surface, in: .capsule)
+                            .overlay(Capsule().strokeBorder(Theme.line))
+                    }
+                    filterRow("Show only House bills or only Senate bills.") {
+                        FilterPill(title: Chamber.all.title)
+                    }
+                    filterRow("Media buzz: bills in the news this week. Recently moved: the latest action. Off while you search.") {
+                        FilterPill(title: BillSort.buzz.title, outline: Theme.law)
+                    }
+
+                    heading("The five steps")
                     ForEach(Stage.allCases) { stage in
                         HStack(alignment: .firstTextBaseline, spacing: 12) {
                             Text("\(stage.rawValue + 1)")
@@ -37,7 +63,7 @@ struct StepsSheet: View {
                 .padding(20)
             }
             .background(Theme.bg)
-            .navigationTitle("The five steps")
+            .navigationTitle("How it works")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -49,6 +75,42 @@ struct StepsSheet: View {
         }
         .presentationDetents([.large])
         .presentationBackground(Theme.bg)
+    }
+
+    private func heading(_ title: String) -> some View {
+        Text(title)
+            .font(Theme.font(17, .bold, relativeTo: .headline))
+            .foregroundStyle(Theme.ink)
+            .padding(.top, 10)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private func colorRow(_ line: MiniLine, _ meaning: String) -> some View {
+        HStack(spacing: 14) {
+            line.frame(width: 62, alignment: .leading)
+            Text(meaning)
+        }
+        // The picture is hidden from VoiceOver, so the color is named for it.
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(colorName(line.color)): \(meaning)")
+    }
+
+    private func colorName(_ color: Color) -> String {
+        switch color {
+        case Theme.ok: "Green"
+        case Theme.bad: "Red"
+        case Theme.session: "Orange"
+        case Theme.gone: "Grey"
+        default: "Purple"
+        }
+    }
+
+    /// A picture of the control, not a working one, above what it does.
+    private func filterRow(_ meaning: String, @ViewBuilder picture: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            picture().accessibilityHidden(true)
+            Text(meaning)
+        }
     }
 
     /// "Introduced. A member files the bill." with the name in bright type.
