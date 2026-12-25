@@ -1,12 +1,21 @@
 window.BUZZ = {
-  "checkedAt": "2026-12-25T05:08:15Z",
+  "checkedAt": "2026-12-25T22:18:32Z",
   "counts": {
+    "hjres78": 1,
     "hr11270": 43,
     "hr185": 14,
     "hr8800": 4,
     "s4784": 4
   },
   "headlines": {
+    "hjres78": [
+      {
+        "date": "2026-12-25",
+        "source": "PBS NewsHour Politics",
+        "title": "U.S. wildlife officials were left in the dark when Trump upended the Endangered Species Act",
+        "url": "https://www.pbs.org/newshour/nation/u-s-wildlife-officials-were-left-in-the-dark-when-trump-upended-the-endangered-species-act"
+      }
+    ],
     "hr11270": [
       {
         "date": "2026-12-24",
