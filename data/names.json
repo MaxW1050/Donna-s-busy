@@ -13,6 +13,12 @@
    "suggested": [],
    "title": "Allowing Emancipation Hall to be used for a ceremony to dedicate the Semiquincentennial Congressional Time Capsule on Wednesday, June 24, 2026."
   },
+  "hconres11": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Providing for a joint session of Congress to receive a message from the President."
+  },
   "hconres113": {
    "names": [],
    "stage": "first",
@@ -3314,6 +3320,12 @@
    ],
    "title": "Adams Memorial-Great American Heroes Act"
   },
+  "hr231": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Colorado River Basin System Conservation Extension Act of 2025"
+  },
   "hr2313": {
    "names": [],
    "stage": "committee",
@@ -3748,6 +3760,12 @@
    ],
    "title": "Aviation Medication Transparency Act of 2025"
   },
+  "hr26": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Protecting American Energy Production Act"
+  },
   "hr260": {
    "names": [],
    "stage": "first",
@@ -3887,6 +3905,19 @@
    "stage": "committee",
    "suggested": [],
    "title": "District of Columbia Electronic Transmittal of Legislation Act"
+  },
+  "hr27": {
+   "dead": true,
+   "names": [
+    "halt act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "fentanyl act",
+    "halt act",
+    "halt fentanyl act"
+   ],
+   "title": "HALT Fentanyl Act"
   },
   "hr2701": {
    "names": [
@@ -4151,6 +4182,17 @@
    "stage": "first",
    "suggested": [],
    "title": "University of Utah Research Park Act"
+  },
+  "hr29": {
+   "dead": true,
+   "names": [
+    "laken riley act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "laken riley act"
+   ],
+   "title": "Laken Riley Act"
   },
   "hr2913": {
    "names": [
@@ -5032,6 +5074,16 @@
    ],
    "title": "Medal of Sacrifice Act"
   },
+  "hr35": {
+   "names": [
+    "border patrol safety act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "border patrol safety act"
+   ],
+   "title": "Agent Raul Gonzalez Officer Safety Act"
+  },
   "hr3514": {
    "names": [],
    "stage": "first",
@@ -5427,6 +5479,16 @@
     "sport fish restoration recreational bill"
    ],
    "title": "Sport Fish Restoration, Recreational Boating Safety, and Wildlife Restoration Act of 2025"
+  },
+  "hr386": {
+   "names": [
+    "chinese currency act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "chinese currency act"
+   ],
+   "title": "Chinese Currency Accountability Act of 2025"
   },
   "hr3863": {
    "names": [
@@ -8793,6 +8855,12 @@
    "suggested": [],
    "title": "Federal Program Integrity and Fraud Prevention Act of 2026"
   },
+  "hr692": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "China Exchange Rate Transparency Act of 2025"
+  },
   "hr6938": {
    "enacted": "2026-01-23",
    "names": [],
@@ -9307,6 +9375,16 @@
    "suggested": [],
    "title": "Foster Youth Workforce Opportunity Act"
   },
+  "hr736": {
+   "names": [
+    "paperwork act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "paperwork act"
+   ],
+   "title": "Protect Small Businesses from Excessive Paperwork Act of 2025"
+  },
   "hr7362": {
    "names": [],
    "stage": "committee",
@@ -9776,6 +9854,16 @@
    "suggested": [],
    "title": "DPA Modernization Act of 2026"
   },
+  "hr77": {
+   "names": [
+    "midnight rules act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "midnight rules act"
+   ],
+   "title": "Midnight Rules Relief Act"
+  },
   "hr7720": {
    "names": [
     "child care payment act",
@@ -9874,6 +9962,16 @@
     "kids act"
    ],
    "title": "KIDS Act"
+  },
+  "hr776": {
+   "names": [
+    "nutria control act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "nutria control act"
+   ],
+   "title": "Nutria Eradication and Control Reauthorization Act of 2025"
   },
   "hr7809": {
    "names": [],
@@ -10486,12 +10584,14 @@
   },
   "hr832": {
    "names": [
-    "small business advocacy act"
+    "small business advocacy act",
+    "small business advocacy improvements act"
    ],
    "stage": "first",
    "suggested": [
     "small business act",
-    "small business advocacy act"
+    "small business advocacy act",
+    "small business advocacy improvements act"
    ],
    "title": "Small Business Advocacy Improvements Act of 2025"
   },
@@ -10526,6 +10626,16 @@
    "suggested": [],
    "title": "RURAL Healthcare Act"
   },
+  "hr835": {
+   "names": [
+    "9 11 museum act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "9 11 museum act"
+   ],
+   "title": "9/11 Memorial and Museum Act"
+  },
   "hr8352": {
    "enacted": "2026-11-20",
    "names": [
@@ -10544,6 +10654,12 @@
    "stage": "first",
    "suggested": [],
    "title": "To change the address of the postal facility designated in honor of Specialist Jeffrey L. White, Jr."
+  },
+  "hr836": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Emergency Wildfire Fighting Technology Act of 2025"
   },
   "hr8364": {
    "names": [],
@@ -11440,12 +11556,14 @@
   "hr919": {
    "names": [
     "chronic disease act",
-    "chronic disease flexible act"
+    "chronic disease flexible act",
+    "chronic disease flexible coverage act"
    ],
    "stage": "first",
    "suggested": [
     "chronic disease act",
-    "chronic disease flexible act"
+    "chronic disease flexible act",
+    "chronic disease flexible coverage act"
    ],
    "title": "Chronic Disease Flexible Coverage Act"
   },
@@ -12177,6 +12295,12 @@
    "suggested": [],
    "title": "Health Care Price Certainty for All Americans Act"
   },
+  "hr965": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Housing Unhoused Disabled Veterans Act"
+  },
   "hr970": {
    "enacted": "2025-12-12",
    "names": [],
@@ -12251,6 +12375,18 @@
    "stage": "law",
    "suggested": [],
    "title": "Setting Consumer Standards for Lithium-Ion Batteries Act"
+  },
+  "hr975": {
+   "names": [
+    "credit union bill",
+    "credit union board bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "credit union bill",
+    "credit union board bill"
+   ],
+   "title": "Credit Union Board Modernization Act"
   },
   "hr976": {
    "names": [
@@ -12446,11 +12582,23 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (S. 1383) to establish the Veterans Advisory Committee on Equal Access, and for other purposes; providing for consideration of the bill (H.R. 2189) to modernize Federal firearms laws to account for advancements in technology and less-than-lethal weapons, and for other purposes; providing for consideration of the bill (H.R. 261) to amend the National Marine Sanctuaries Act to prohibit requiring an authorization for the installation, continued presence, operation, maintenance, repair, or recovery of undersea fiber optic cables in a national marine sanctuary if such activities have previously been authorized by a Federal or State agency; providing for consideration of the bill (H.R. 3617) to amend the Department of Energy Organization Act to secure the supply of critical energy resources, including critical minerals and other materials, and for other purposes; and waiving a requirement of clause 6(a) of rule XIII with respect to consideration of certain resolutions reported from the Committee on Rules."
   },
+  "hres107": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing a Member to a certain standing committee of the House of Representatives."
+  },
   "hres1075": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 4626) to amend the Energy Policy and Conservation Act to prohibit the Secretary of Energy from prescribing any new or amended energy conservation standard for a product that is not technologically feasible and economically justified, and for other purposes, and providing for consideration of the bill (H.R. 4758) to repeal provisions of Public Law 117\u2013169 relating to taxpayer subsidies for home electrification, and for other purposes."
+  },
+  "hres108": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Ranking a Member on a certain standing committee of the House of Representatives."
   },
   "hres1095": {
    "names": [],
@@ -12524,6 +12672,12 @@
    "suggested": [],
    "title": "Expressing support for tax policies that support working families."
   },
+  "hres117": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing a Member to a certain standing committee of the House of Representatives."
+  },
   "hres1174": {
    "names": [],
    "stage": "first",
@@ -12579,6 +12733,12 @@
    "suggested": [],
    "title": "Expressing the profound sorrow of the House of Representatives on the death of the Honorable David Scott."
   },
+  "hres122": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 77) to amend chapter 8 of title 5, United States Code, to provide for en bloc consideration in resolutions of disapproval for \"midnight rules\", and for other purposes."
+  },
   "hres1224": {
    "names": [],
    "stage": "first",
@@ -12594,6 +12754,12 @@
     "concurrent receipt act"
    ],
    "title": "Providing for consideration of the bill (H.R. 2102) to amend title 10, United States Code, to provide for concurrent receipt of veterans' disability compensation and retired pay for disability retirees with combat-related disabilities, and for other purposes."
+  },
+  "hres125": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
   },
   "hres1251": {
    "names": [],
@@ -12774,6 +12940,18 @@
    "stage": "first",
    "suggested": [],
    "title": "Electing a Member to a certain standing committee of the House of Representatives."
+  },
+  "hres161": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the joint resolution (H.J. Res. 20) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \u2018\u2018Energy Conservation Program: Energy Conservation Standards for Consumer Gas-fired Instantaneous Water Heaters\u2019\u2019; providing for consideration of the joint resolution (H.J. Res. 35) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \u2018\u2018Waste Emissions Charge for Petroleum and Natural Gas Systems: Procedures for Facilitating Compliance, Including Netting and Exemptions\u2019\u2019; and providing for consideration of the concurrent resolution (H. Con. Res. 14) establishing the congressional budget for the United States Government for fiscal year 2025 and setting forth the appropriate budgetary levels for fiscal years 2026 through 2034."
+  },
+  "hres162": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
   },
   "hres1650": {
    "names": [],
@@ -13336,6 +13514,16 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the service and sacrifice of United States Army Specialist Sarah Beckstrom and United States Air Force Staff Sergeant Andrew Wolfe, who were tragically shot in Washington, D.C., in a targeted assault against United States service members on November 26, 2025."
+  },
+  "hres93": {
+   "names": [
+    "halt fentanyl act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "halt fentanyl act"
+   ],
+   "title": "Providing for consideration of the bill (H.R. 27) to amend the Controlled Substances Act with respect to the scheduling of fentanyl-related substances, and for other purposes."
   },
   "hres936": {
    "names": [],
@@ -14354,9 +14542,7 @@
    "title": "National Landslide Preparedness Act Reauthorization Act of 2025"
   },
   "s164": {
-   "names": [
-    "midnight rules act"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "midnight rules act"
@@ -15796,6 +15982,14 @@
     "taiwan energy security act"
    ],
    "title": "Taiwan Energy Security and Anti-Embargo Act of 2026"
+  },
+  "s273": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "child care act"
+   ],
+   "title": "Small Business Child Care Investment Act"
   },
   "s2732": {
    "names": [
@@ -18681,6 +18875,16 @@
    "suggested": [],
    "title": "Theodore Roosevelt Presidential Library Act"
   },
+  "s68": {
+   "names": [
+    "covid bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "covid bill"
+   ],
+   "title": "Complete COVID Collections Act"
+  },
   "s688": {
    "names": [
     "illegal seafood act"
@@ -19324,6 +19528,12 @@
    "suggested": [],
    "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036."
   },
+  "sconres7": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "An original concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2025 and setting forth the appropriate budgetary levels for fiscal years 2026 through 2034."
+  },
   "sjres10": {
    "names": [],
    "stage": "committee",
@@ -19623,6 +19833,15 @@
     "canada tariff bill"
    ],
    "title": "A joint resolution terminating the national emergency declared to impose duties on articles imported from Canada."
+  },
+  "sjres4": {
+   "dead": true,
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "water heater bill"
+   ],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Consumer Gas-fired Instantaneous Water Heaters\"."
   },
   "sjres49": {
    "dead": true,
@@ -21075,6 +21294,12 @@
    "suggested": [],
    "title": "A resolution supporting after-school programs and Lights On Afterschool, a national celebration of after-school programs held on October 23, 2025."
   },
+  "sres53": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 80th anniversary of the amphibious landing on the Japanese island of Iwo Jima during World War II and the raisings of the flag of the United States on Mount Suribachi."
+  },
   "sres532": {
    "names": [],
    "stage": "first",
@@ -21375,6 +21600,12 @@
    "suggested": [],
    "title": "A resolution honoring the life and legacy of Reverend Jesse Louis Jackson, Sr., and commending him for his significant leadership during the Civil Rights Movement and his decades of advocacy in pursuit of justice, equality, and human rights."
   },
+  "sres64": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the memory of the victims of the tragic mid-air collision between American Airlines Flight 5342 and United States Army Aviation Brigade Priority Air Transport 25 on January 29, 2025."
+  },
   "sres642": {
    "names": [],
    "stage": "first",
@@ -21434,6 +21665,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating the third week of March 2026 as \"National CACFP Week\"."
+  },
+  "sres66": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the goals and ideals of \"Career and Technical Education Month\"."
   },
   "sres660": {
    "names": [],
@@ -21885,6 +22122,12 @@
    "suggested": [],
    "title": "A resolution designating July 15, 2026, as \"Glioblastoma Awareness Day\"."
   },
+  "sres79": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the memories of the victims of the senseless attack at Marjory Stoneman Douglas High School on February 14, 2018."
+  },
   "sres792": {
    "names": [],
    "stage": "first",
@@ -21920,6 +22163,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution expressing the condolences of the Senate and honoring the memory of the victims on the fourth anniversary of the mass shooting at the Fourth of July parade in Highland Park, Illinois, on July 4, 2022."
+  },
+  "sres80": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing gratitude to the Joint Congressional Committee on Inaugural Ceremonies, the Architect of the Capitol, the Sergeant at Arms, the Secretary of the Senate, law enforcement officers, emergency personnel, and volunteers for their support in making the Presidential Inauguration a success."
   },
   "sres803": {
    "names": [],
@@ -22065,6 +22314,12 @@
    "suggested": [],
    "title": "A resolution to authorize representation by the Senate Legal Counsel in Federal Trade Commission v. Key Investment Group, LLC, et al."
   },
+  "sres84": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Philadelphia Eagles on their victory in Super Bowl LIX in the successful 105th season of the National Football League."
+  },
   "sres840": {
    "names": [],
    "stage": "first",
@@ -22106,6 +22361,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution expressing support for the designation of the week of September 11 through September 17, 2026, as \"Patriot Week\"."
+  },
+  "sres85": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Jackson State University Tigers for winning the 2024 Celebration Bowl."
   },
   "sres858": {
    "names": [],
@@ -22155,6 +22416,12 @@
    "suggested": [],
    "title": "A resolution supporting the designation of October 2026 as \"Substance Use & Misuse Prevention Month\" to raise awareness of substance use and misuse in the United States."
   },
+  "sres87": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating February 2025 as \"American Heart Month\"."
+  },
   "sres870": {
    "names": [],
    "stage": "first",
@@ -22167,11 +22434,23 @@
    "suggested": [],
    "title": "A resolution supporting the goals and ideals of National Purple Heart Recognition Day."
   },
+  "sres88": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating March 7, 2025, as \"National Speech and Debate Education Day\"."
+  },
   "sres888": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution congratulating the Paseo Verde Little League baseball team on winning the 2026 Little League World Series United States Championship."
+  },
+  "sres89": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of February 15 through February 22, 2025, as \"National FFA Week\", recognizing the important role of the National FFA Organization in developing the next generation of leaders who will change the world, and celebrating the 90th anniversary of New Farmers of America and the 75th anniversary of the Future Farmers of America Federal charter."
   },
   "sres892": {
    "names": [],
@@ -22268,6 +22547,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution expressing support for the designation of September as \"Dystonia Awareness Month\" to promote public awareness and understanding of dystonia."
+  },
+  "sres92": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating February 16, 2025, as \"National Elizabeth Peratrovich Day\"."
   },
   "sres922": {
    "names": [],
@@ -22455,6 +22740,12 @@
    "suggested": [],
    "title": "A resolution recognizing the death of John Davison \"Jay\" Rockefeller IV, former Senator for the State of West Virginia."
   },
+  "sres96": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of February 24 through February 28, 2025, as \"Public Schools Week\"."
+  },
   "sres964": {
    "names": [],
    "stage": "first",
@@ -22484,6 +22775,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing National Native American Heritage Month and celebrating the heritages and cultures of Native Americans and the contributions of Native Americans to the United States."
+  },
+  "sres97": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life of Nebraska community leader Howard L. Hawks."
   },
   "sres970": {
    "names": [],
