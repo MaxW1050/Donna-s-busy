@@ -215,7 +215,8 @@ flowchart TD
   class Y done
 ```
 
-- The Senate's feeds do not show when a vote is ordered, so a Senate report counts only for a bill with Senate action that day.
+- The Senate's feeds do not show when a vote is ordered, so a Senate report counts only for a bill with Senate action that day, or when a headline says it was a voice vote or unanimous consent while the Senate is sitting. The news is read every 5 minutes while it sits.
+- A report adds the count ("passed this bill 62-33") or "by voice vote" or "by unanimous consent" when a headline says so. If headlines disagree, it says neither.
 - The history line names up to two news outlets. With more, it names two and says "and more".
 - A report stays until the official record or the bill's own history replaces it. A newer headline saying the opposite replaces it too. A wrong report, or a "rejected" that never changes the bill's step, can stay until the Congress ends.
 - A news report never moves a bill's line. Only an official result does.

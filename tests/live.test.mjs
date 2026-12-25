@@ -88,6 +88,12 @@ await test("more than two outlets: two are named, then \"and more\"", async () =
   assert.deepEqual(await unofficial(page), ["AP, The Hill and more report the House passed this bill. Not yet official."]);
 });
 
+await test("a report says the count or how the vote was taken, when the file has it", async () => {
+  const page = await open({ live: copy("20:00:00", { reports: [report({ how: "218-210" })] }) });
+  await later(page, 1);
+  assert.deepEqual(await unofficial(page), ["AP reports the House passed this bill 218-210. Not yet official."]);
+});
+
 /* A bill on the President's desk */
 const DESK = data("bills").bills.find((b) => b.presented && b.stage !== "law" && !b.vetoed).id;
 const meterOf = (page) => page.$eval(`#${DESK} .main > .meter`, (m) => { const copy = m.cloneNode(true); copy.querySelector(".pop")?.remove(); return copy.outerHTML; });

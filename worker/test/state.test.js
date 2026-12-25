@@ -197,3 +197,30 @@ test("while a bill is on the President's desk the news is read gently, out of se
   assert.equal(p.wires, 3600, "the GitHub job is not run any faster");
   assert.equal(pace(empty(), at("14:05:00"), BILLS).news, 0);
 });
+
+const hows = (...titles) => liveFile(run([["14:11:00", { house: ordered(), news: titles.map((t, i) => item(t, at("14:10:00"), "Feed" + i)) }]]), BILLS, at("14:11:00")).reports[0].how;
+
+test("a report carries the count only when the headlines that give one agree", () => {
+  assert.equal(hows("House passes Farm Act", "House passes Farm Act 218-210"), "218-210");
+  assert.equal(hows("House passes Farm Act 218-210", "House passes Farm Act 219-210"), undefined);
+  assert.equal(hows("House passes Farm Act 219-210", "House passes Farm Act 218-210", "House passes Farm Act 219-210"), undefined);
+});
+
+const quiet = { next: "2026-12-16T10:00:00-05:00", notes: {}, results: {} };
+
+test("a Senate voice vote counts while the Senate sits, though no roll call put the bill up", () => {
+  const plain = item("Senate passes Save Our Sequoias Act", at("14:09:00"), "UPI");
+  const voice = item("Senate passes Save Our Sequoias Act by voice vote");
+  const s = run([["14:11:00", { senate: quiet, news: [plain, voice] }]]);
+  assert.deepEqual(liveFile(s, BILLS, at("14:11:00")).reports.map((r) => [r.how, r.outlets]), [["by voice vote", ["UPI", "AP"]]]);
+});
+
+test("a voice vote headline from before the Senate met, or while it is out, does not count", () => {
+  const count = (senate, published) => liveFile(run([["14:11:00", { senate, news: [item("Senate passes Save Our Sequoias Act by unanimous consent", published)] }]]), BILLS, at("14:11:00")).reports.length;
+  assert.equal(count(quiet, at("09:00:00")), 0);
+  assert.equal(count({ ...quiet, next: "2026-12-17T10:00:00-05:00" }, at("14:10:00")), 0);
+});
+
+test("while the Senate sits the news is read, to catch a voice vote", () => {
+  assert.equal(pace(update(empty(), { senate: quiet }, BILLS, at("14:05:00")), at("14:05:00")).news, 300);
+});

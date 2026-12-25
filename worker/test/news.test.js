@@ -102,3 +102,15 @@ test("a signing still to come, or of something else, does not count", () => {
     "Trump threatens veto of farm bill", "Trump says he won't sign farm bill", "Farm bill not signed into law",
     "Governor signs state farm bill", "State farm bill signed into law by governor", "Opinion: Trump signs farm bill and shames himself"]) assert.deepEqual(signed(t), [], t);
 });
+
+test("a headline's count or voice vote is read, when it can only be one", () => {
+  const how = (title) => claims({ title, url: "https://x.test/a" }, matcher([{ id: "hr11270", number: "H.R. 11270", title: "Farm Act of 2026" }]))[0]?.how;
+  assert.equal(how("House passes Farm Act 218-210"), "218-210");
+  assert.equal(how("Senate passes Farm Act, 62 to 33"), "62-33");
+  assert.equal(how("House passes Farm Act by voice vote"), "by voice vote");
+  assert.equal(how("Senate passes Farm Act by unanimous consent"), "by unanimous consent");
+  for (const title of ["House passes Farm Act", "House passes Farm Act 9-11 families back", "House passes $1-2 trillion Farm Act",
+    "Senate passes Farm Act on Jan. 5-6", "House passes Farm Act 62-33", "Senate passes Farm Act 33-62", "Senate unanimously passes Farm Act"]) {
+    assert.equal(how(title), undefined, title);
+  }
+});
