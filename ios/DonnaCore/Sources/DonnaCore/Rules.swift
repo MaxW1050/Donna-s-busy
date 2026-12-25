@@ -561,7 +561,7 @@ public struct Rules: Sendable {
     /// outcome, so none is named here, unless the news reports a signing or veto the record does not show yet.
     private func deskText(_ bill: Bill, law: String) -> String {
         if let said = reports(bill).first(where: { $0.chamber == "President" }) {
-            return concise(law) + "\n" + glue(said.outcome.prefix(1).uppercased() + said.outcome.dropFirst() + ", not yet official")
+            return concise(law) + "\n" + glue(said.outcome.prefix(1).uppercased() + said.outcome.dropFirst() + ", per news reports")
         }
         guard let signBy = bill.signBy, !signBy.isEmpty else { return concise(law) }
         let monthDay = String(Rules.formatDate(signBy).prefix { $0 != "," })
@@ -591,7 +591,7 @@ public struct Rules: Sendable {
 
     private func popRuns(_ text: String, _ bill: Bill) -> [Run] {
         if text == Rules.inSession { return [Run(text: text, bold: true, live: true)] }
-        if text.hasSuffix("not yet official"), let split = text.lastIndex(of: "\n") {
+        if text.hasSuffix("per news reports"), let split = text.lastIndex(of: "\n") {
             let start = text.index(after: split)  // the news's line is orange, like its History note
             return [Run(text: String(text[..<start])), Run(text: String(text[start...]), live: true)]
         }

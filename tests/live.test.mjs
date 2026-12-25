@@ -108,7 +108,7 @@ await test("a reported signing shows in History and the popup, and the progress 
   assert.deepEqual(await page.$$eval(`#${DESK} .hist li.unofficial`, (li) => li.map((x) => x.lastChild.textContent)),
     ["AP and UPI report the President signed this bill. Not yet official."]);
   assert.equal(await meterOf(page), before);
-  assert.match(await page.$eval(`#${DESK} .main .pop`, (pop) => pop.textContent), /\nSigned, not yet official$/);
+  assert.match(await page.$eval(`#${DESK} .main .pop`, (pop) => pop.textContent), /\nSigned, per news reports$/);
 });
 
 await test("a reported veto is not shown for a bill that is not on the President's desk", async () => {

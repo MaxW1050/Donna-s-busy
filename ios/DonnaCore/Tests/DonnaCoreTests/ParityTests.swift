@@ -240,7 +240,7 @@ final class ParityTests: XCTestCase {
         XCTAssertTrue(popups.contains { $0.hasPrefix("Vote scheduled") })
         XCTAssertTrue(popups.contains { $0.contains("\nSign by") })
         XCTAssertTrue(popups.contains { $0.hasPrefix("Window ended") })
-        XCTAssertTrue(popups.contains { $0.hasSuffix("\nSigned, not yet official") })
+        XCTAssertTrue(popups.contains { $0.hasSuffix("\nSigned, per news reports") })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Vetoed by the President" && $0.meter.outcome == "veto" })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Rejected" })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Pocket vetoed by the President" && $0.meter.outcome == "bad" })

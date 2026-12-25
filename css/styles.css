@@ -14,7 +14,7 @@
   --law-soft: #2a2640;
   --track: #35373c;
   --gone: #7d8087;  /* neutral grey: this bill's partner became law, so it can no longer move */
-  --session: #ff9a2e;  /* "In session" and "not yet official" popups: orange */
+  --session: #ff9a2e;  /* "In session" and news-reported popups: orange */
   --mark: #ffb84d;
   --total: #ffb84d;
   --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;

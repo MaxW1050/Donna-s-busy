@@ -357,16 +357,16 @@ final class RulesTests: XCTestCase {
         var lost = desk
         lost.stalled = "Senate cloture rejected 50-45 (Dec 10)"
         let both = rules(lost, live: LiveData(reports: [report])).meter(lost, withPopup: true)
-        XCTAssertEqual(both.popup?.runs.filter(\.live).map(\.text), ["Signed, not yet official"])
+        XCTAssertEqual(both.popup?.runs.filter(\.live).map(\.text), ["Signed, per news reports"])
         XCTAssertFalse(both.stations.contains { $0.state == .stalled })
 
         for outcome in ["signed", "vetoed"] {
             let said = LiveReport(bill: "hr1", chamber: "President", outcome: outcome, outlets: ["AP"], at: "2026-12-20T19:59:00Z")
             let popup = rules(desk, live: LiveData(reports: [said])).meter(desk, withPopup: true).popup
             let text = popup?.runs.map(\.text).joined().replacingOccurrences(of: "\u{a0}", with: " ")
-            XCTAssertEqual(popup?.runs.filter(\.live).map(\.text), ["\(outcome.capitalized), not yet official"])
+            XCTAssertEqual(popup?.runs.filter(\.live).map(\.text), ["\(outcome.capitalized), per news reports"])
             XCTAssertEqual(popup?.runs.contains(where: \.bold), false)
-            XCTAssertEqual(text, "Presented to the President, Dec 18\n\(outcome.capitalized), not yet official")
+            XCTAssertEqual(text, "Presented to the President, Dec 18\n\(outcome.capitalized), per news reports")
         }
 
         for settled in [Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "A bill", stage: "second"),

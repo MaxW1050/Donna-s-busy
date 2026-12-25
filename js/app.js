@@ -245,7 +245,7 @@
   function deskText(b) {
     const said = reportsFor(b).find((r) => r.chamber === "President");
     const under = (line) => concise(b.tips.law) + "\n" + glue(line);
-    if (said) return under(said.outcome.charAt(0).toUpperCase() + said.outcome.slice(1) + ", not yet official");
+    if (said) return under(said.outcome.charAt(0).toUpperCase() + said.outcome.slice(1) + ", per news reports");
     if (!b.signBy) return concise(b.tips.law);
     return easternDay(Date.now()) > b.signBy ? glue("Window ended " + monthDay(b.signBy) + ". Awaiting the record")
       : under("Sign by " + monthDay(b.signBy));
@@ -270,7 +270,7 @@
   /* A popup that opens with "House" or "Senate" colors that word by the party in control of the chamber */
   function popHtml(b, text) {
     if (text === IN_SESSION) return '<b class="live">' + text + "</b>";  // orange
-    const u = text.match(/^([\s\S]*\n)(.*not yet official)$/);  // the news's line is orange, like its History note
+    const u = text.match(/^([\s\S]*\n)(.*per news reports)$/);  // the news's line is orange, like its History note
     if (u) return esc(u[1]) + '<span class="live">' + esc(u[2]) + "</span>";
     const m = text.match(/^(House|Senate)\b([\s\S]*)$/);
     return m ? partyWord(b, m[1]) + esc(m[2]) : esc(text);
