@@ -8,17 +8,21 @@ public struct TrackerData: Codable, Equatable, Sendable {
     public var congresses: [Int]?
     /// What the data job counted in each whole Congress: {"congress": 119, "law": 166, ...}.
     public var counts: [[String: Int]]?
+    /// "Recently moved", as the data job groups it: who acted -> chamber filter -> the day and its bills.
+    public var moved: [String: [String: MovedGroup]]?
     public var bills: [Bill]
 
-    public init(generatedAt: String? = nil, source: String? = nil, congresses: [Int]? = nil, counts: [[String: Int]]? = nil, bills: [Bill]) {
+    public init(generatedAt: String? = nil, source: String? = nil, congresses: [Int]? = nil, counts: [[String: Int]]? = nil,
+                moved: [String: [String: MovedGroup]]? = nil, bills: [Bill]) {
         self.generatedAt = generatedAt
         self.source = source
         self.congresses = congresses
         self.counts = counts
+        self.moved = moved
         self.bills = bills
     }
 
-    private enum CodingKeys: String, CodingKey { case generatedAt, source, congresses, counts, bills }
+    private enum CodingKeys: String, CodingKey { case generatedAt, source, congresses, counts, moved, bills }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -26,6 +30,7 @@ public struct TrackerData: Codable, Equatable, Sendable {
         source = try c.decodeIfPresent(String.self, forKey: .source)
         congresses = try c.decodeIfPresent([Int].self, forKey: .congresses)
         counts = try c.decodeIfPresent([[String: Int]].self, forKey: .counts)
+        moved = try c.decodeIfPresent([String: [String: MovedGroup]].self, forKey: .moved)
         bills = try c.decodeIfPresent([Bill].self, forKey: .bills) ?? []
     }
 }

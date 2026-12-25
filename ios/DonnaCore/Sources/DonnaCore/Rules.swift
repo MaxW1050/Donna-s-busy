@@ -85,6 +85,7 @@ public struct Rules: Sendable {
     /// The bill each bill is paired with: a tracked bill's own twin, and the tracked bill for a twin with no card.
     private let partners: [String: Bill]
     private let trackedIDs: Set<String>
+    private let otherByID: [String: Bill]
     private let members: [Member]
     private let searchTexts: [SearchText]
     private let yearPatterns: YearPatterns
@@ -115,13 +116,13 @@ public struct Rules: Sendable {
     }
 
     /// Numbers start over each Congress; an entry without one is of the first Congress tracked.
-    private static let firstCongress = 119
+    static let firstCongress = 119
 
     private static func congress(of bill: Bill) -> Int {
         bill.congress ?? firstCongress
     }
 
-    private static func ordinal(_ n: Int) -> String {
+    static func ordinal(_ n: Int) -> String {
         let suffix = n % 100 > 10 && n % 100 < 14 ? "th" : [1: "st", 2: "nd", 3: "rd"][n % 10] ?? "th"
         return "\(n)\(suffix)"
     }
@@ -129,10 +130,11 @@ public struct Rules: Sendable {
     /// The Congresses whose bills are shown, oldest first. With more than one, each card has to name its own.
     private let shownCongresses: [Int]
 
-    public init(snapshot original: Snapshot, now: Date) {
+    /// `others` are bills not on the page, shown under "Recently moved": they are looked up, never listed or searched.
+    public init(snapshot original: Snapshot, others: [Bill] = [], now: Date) {
         var snapshot = original
         // A companion is always of the same Congress as its bill.
-        snapshot.tracker.bills = snapshot.tracker.bills.map { bill in
+        func paired(_ bill: Bill) -> Bill {
             var bill = bill
             if var twin = bill.twin {
                 twin.congress = Rules.congress(of: bill)
@@ -140,31 +142,37 @@ public struct Rules: Sendable {
             }
             return bill
         }
+        snapshot.tracker.bills = snapshot.tracker.bills.map(paired)
+        // A copy read earlier of a bill that is on the page by now would be older than the page's.
+        let onPage = Set(snapshot.tracker.bills.map(\.id))
+        let others = others.filter { !onPage.contains($0.id) }.map(paired)
         if let results = snapshot.live?.results, !results.isEmpty {
             snapshot.tracker.bills = snapshot.tracker.bills.map { Rules.applying(results, to: $0) }
         }
         self.snapshot = snapshot
         self.now = now
         let bills = snapshot.tracker.bills
-        let congresses = Set(bills.map(Rules.congress(of:)) + (snapshot.tracker.congresses ?? [])).sorted()
+        let everyBill = bills + others
+        let congresses = Set(everyBill.map(Rules.congress(of:)) + (snapshot.tracker.congresses ?? [])).sorted()
         shownCongresses = congresses.isEmpty ? [Rules.firstCongress] : congresses
 
         var map: [String: Bill] = [:]
-        for bill in bills { map[bill.id] = bill }
-        for bill in bills {
+        for bill in everyBill { map[bill.id] = bill }
+        for bill in everyBill {
             if let twin = bill.twin, map[twin.id] == nil { map[twin.id] = twin }
         }
         byID = map
-        var paired: [String: Bill] = [:]
-        for bill in bills { if let twin = bill.twin { paired[bill.id] = twin } }
-        for bill in bills { if let twin = bill.twin, paired[twin.id] == nil { paired[twin.id] = bill } }
-        partners = paired
+        otherByID = Dictionary(others.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
+        var pairs: [String: Bill] = [:]
+        for bill in everyBill { if let twin = bill.twin { pairs[bill.id] = twin } }
+        for bill in everyBill { if let twin = bill.twin, pairs[twin.id] == nil { pairs[twin.id] = bill } }
+        partners = pairs
         trackedIDs = Set(bills.map(\.id))
 
         // Every "Rep. Name (R-ST)" in the data (bills and their twins) teaches a member's party.
         var party: [String: Party] = [:]
         var corpus: [String] = []
-        for bill in bills {
+        for bill in everyBill {
             Rules.collectStrings(bill, into: &corpus)
             if let twin = bill.twin { Rules.collectStrings(twin, into: &corpus) }
         }
@@ -203,6 +211,17 @@ public struct Rules: Sendable {
     public func bill(id: String) -> Bill? { byID[id] }
 
     public func isTracked(_ id: String) -> Bool { trackedIDs.contains(id) }
+
+    /// A bill of a "Recently moved" group: the page's own, or one from the full list.
+    func movedBill(_ id: String) -> Bill? {
+        trackedIDs.contains(id) ? byID[id] : otherByID[id]
+    }
+
+    /// Who held a chamber or the presidency in the newest Congress the site reads.
+    func sittingParty(_ actor: MovedActor) -> Party? {
+        let congress = max(Rules.firstCongress, snapshot.tracker.congresses?.max() ?? 0)
+        return Rules.controlParty(actor.title, congress: congress)
+    }
 
     /// A bill is superseded once its partner has been presented to the President or has become law. Both chambers have
     /// then passed identical text, so there is nothing left to vote on, and a veto would be fought on the vetoed bill,
@@ -524,7 +543,11 @@ public struct Rules: Sendable {
 
     /// The party that held the House, Senate or presidency in the bill's own Congress.
     private func controlParty(_ word: String, _ bill: Bill) -> Party? {
-        guard let control = Control.byCongress[Rules.congress(of: bill)] else { return nil }
+        Rules.controlParty(word, congress: Rules.congress(of: bill))
+    }
+
+    private static func controlParty(_ word: String, congress: Int) -> Party? {
+        guard let control = Control.byCongress[congress] else { return nil }
         return switch word {
         case "House": control.house
         case "Senate": control.senate

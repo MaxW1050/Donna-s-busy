@@ -33,6 +33,9 @@ The app downloads them from `https://maxw1050.github.io/Donna-s-busy/data/` when
 refresh, and when you come back to it after 10 minutes. It keeps the last copy for offline use, and the app also ships
 with the copy that was in the repository when it was built, so the first launch is never empty.
 
+"Recently moved" can list bills that are not in `bills.json`. Only then, the app reads the list of every bill
+(`index.json`) and the full cards (`cards.json`) from their branches, several megabytes, and saves neither.
+
 ## Tests
 
 ```bash

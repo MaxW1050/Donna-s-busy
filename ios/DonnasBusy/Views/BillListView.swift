@@ -15,7 +15,8 @@ struct BillListView: View {
     @State private var showingSteps = false
 
     var body: some View {
-        let bills = model.visibleBills
+        let sections = model.movedSections
+        let bills = sections == nil ? model.visibleBills : []
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
@@ -27,22 +28,21 @@ struct BillListView: View {
                         onShowSteps: showSteps
                     )
                     ListToolsView(model: model)
-                    ForEach(bills) { bill in
-                        BillCardView(
-                            bill: bill,
-                            rules: model.rules,
-                            activeTip: $activeTip,
-                            openHistories: $openHistories,
-                            openCompanions: $openCompanions,
-                            openSummaries: $openSummaries,
-                            onShowCard: showCard
-                        )
-                        .id(bill.id)
+                    if let sections {
+                        ForEach(sections) { section in
+                            MovedHeaderView(section: section, isFirst: section.id == sections.first?.id)
+                            ForEach(section.cards) { moved in
+                                card(moved.bill, key: moved.key)
+                            }
+                            movedFooter(section)
+                        }
+                    } else {
+                        ForEach(bills) { bill in
+                            card(bill, key: bill.id)
+                        }
                     }
-                    if bills.isEmpty {
-                        Text(model.query.isEmpty && model.sort == .buzz
-                             ? "No bills in the news this past week. Choose Recently moved, or search."
-                             : "No bills match that search.")
+                    if sections?.isEmpty ?? bills.isEmpty {
+                        Text(emptyText(grouped: sections != nil))
                             .font(Theme.font(16, .regular, relativeTo: .callout))
                             .foregroundStyle(Theme.muted)
                             .frame(maxWidth: .infinity)
@@ -80,6 +80,11 @@ struct BillListView: View {
                     lineTracker.scrollingDown = false
                 }
             }
+            .onChange(of: model.needsList, initial: true) { _, needed in
+                if needed {
+                    model.loadOtherBills()
+                }
+            }
             .task(id: scrollTarget) {
                 await scroll(to: scrollTarget, with: proxy)
             }
@@ -101,6 +106,58 @@ struct BillListView: View {
                 await model.keepClockFresh()
             }
         }
+    }
+
+    private func card(_ bill: Bill, key: String) -> some View {
+        BillCardView(
+            bill: bill,
+            key: key,
+            rules: model.rules,
+            activeTip: $activeTip,
+            openHistories: $openHistories,
+            openCompanions: $openCompanions,
+            openSummaries: $openSummaries,
+            onShowCard: showCard
+        )
+        .id(key)
+    }
+
+    /// Under a group's cards: that its other bills are on the way, or "Show more".
+    @ViewBuilder
+    private func movedFooter(_ section: MovedSection) -> some View {
+        if model.isWaiting(section) {
+            Text(model.listFailed ? "Could not load the rest of these bills. Pull down to try again." : "Loading more bills\u{2026}")
+                .font(Theme.font(15, .regular, relativeTo: .subheadline))
+                .foregroundStyle(Theme.muted)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .padding(.top, 16)
+                .padding(.bottom, 24)
+        } else if section.hasMore {
+            Button {
+                model.showMore(of: section.actor)
+            } label: {
+                Text("Show more")
+                    .font(Theme.font(16, .regular, relativeTo: .callout))
+                    .foregroundStyle(Theme.ink)
+                    .padding(.horizontal, 22)
+                    .frame(minHeight: 44)
+                    .overlay(Capsule().strokeBorder(Theme.line))
+                    .contentShape(.capsule)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Show more \(section.actor.title) bills")
+            .frame(maxWidth: .infinity)
+            .padding(.top, 16)
+            .padding(.bottom, 24)
+        }
+    }
+
+    private func emptyText(grouped: Bool) -> String {
+        if grouped { return "No bills match that filter." }
+        return model.query.isEmpty && model.sort == .buzz
+            ? "No bills in the news this past week. Choose Recently moved, or search."
+            : "No bills match that search."
     }
 
     /// Scrolls to a bill's card. If the search or the chamber filter hides it, they are cleared first.

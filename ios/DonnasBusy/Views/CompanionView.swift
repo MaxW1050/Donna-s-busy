@@ -4,7 +4,8 @@ import SwiftUI
 /// A bill's companion in the other chamber: the toggle row under the card's line and, when open, the companion's own
 /// line below it. (The connector between the two lines is drawn by `CompanionLayoutView` over the whole card.)
 struct CompanionView: View {
-    let bill: Bill
+    /// The card's own key: the bill's id, with a suffix on its second card.
+    let cardKey: String
     let twin: Bill
     let rules: Rules
     let metrics: CompanionMetrics
@@ -17,7 +18,7 @@ struct CompanionView: View {
 
     /// The station of the companion's line whose tooltip is showing, if any.
     private var activeStation: Int? {
-        guard let activeTip, activeTip.cardID == bill.id, activeTip.billID == twin.id else { return nil }
+        guard let activeTip, activeTip.cardID == cardKey, activeTip.billID == twin.id else { return nil }
         return activeTip.station
     }
 
@@ -37,7 +38,7 @@ struct CompanionView: View {
                 ProgressLineView(
                     meter: rules.meter(twin, withPopup: true, isCompanion: true),
                     title: twin.number,
-                    trackerKey: "t:" + twin.id,
+                    trackerKey: "t:" + cardKey,
                     tip: activeStation.flatMap { rules.tip(billID: twin.id, station: $0) },
                     activeStation: activeStation,
                     onSelect: select,
@@ -59,7 +60,7 @@ struct CompanionView: View {
     }
 
     private func select(_ station: Int) {
-        let target = StationTipTarget(cardID: bill.id, billID: twin.id, station: station)
+        let target = StationTipTarget(cardID: cardKey, billID: twin.id, station: station)
         activeTip = activeTip == target ? nil : target
     }
 }

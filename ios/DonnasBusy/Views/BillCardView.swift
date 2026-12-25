@@ -4,13 +4,15 @@ import SwiftUI
 /// One bill: number and chamber link, title, description, progress line, History, the latest update and its headlines.
 struct BillCardView: View {
     let bill: Bill
+    /// Names this card: the bill's id, with a suffix on its second card (two "Recently moved" groups).
+    let key: String
     let rules: Rules
     @Binding var activeTip: StationTipTarget?
-    /// The ids of the bills whose History is open. The list owns it, so it survives the card scrolling away.
+    /// The keys of the cards whose History is open. The list owns it, so it survives the card scrolling away.
     @Binding var openHistories: Set<String>
-    /// The ids of the bills whose companion line is open.
+    /// The keys of the cards whose companion line is open.
     @Binding var openCompanions: Set<String>
-    /// The ids of the bills whose whole description is open.
+    /// The keys of the cards whose whole description is open.
     @Binding var openSummaries: Set<String>
     /// Scroll to another bill's card (clearing the search and filter first if they hide it).
     let onShowCard: (String) -> Void
@@ -19,7 +21,7 @@ struct BillCardView: View {
 
     /// The station of this card's own line whose tooltip is showing, if any.
     private var activeStation: Int? {
-        guard let activeTip, activeTip.cardID == bill.id, activeTip.billID == bill.id else { return nil }
+        guard let activeTip, activeTip.cardID == key, activeTip.billID == bill.id else { return nil }
         return activeTip.station
     }
 
@@ -42,13 +44,13 @@ struct BillCardView: View {
                 SummaryView(
                     bill: bill,
                     rules: rules,
-                    isOpen: openSummaries.contains(bill.id),
+                    isOpen: openSummaries.contains(key),
                     onToggle: toggleSummary
                 )
                 ProgressLineView(
                     meter: rules.meter(bill, withPopup: true),
                     title: bill.number,
-                    trackerKey: bill.id,
+                    trackerKey: key,
                     tip: activeStation.flatMap { rules.tip(billID: bill.id, station: $0) },
                     activeStation: activeStation,
                     onSelect: select,
@@ -56,11 +58,11 @@ struct BillCardView: View {
                 )
                 if let twin = bill.twin {
                     CompanionView(
-                        bill: bill,
+                        cardKey: key,
                         twin: twin,
                         rules: rules,
                         metrics: metrics,
-                        isOpen: openCompanions.contains(bill.id),
+                        isOpen: openCompanions.contains(key),
                         onToggle: toggleCompanion,
                         onShowCard: onShowCard,
                         activeTip: $activeTip
@@ -70,7 +72,7 @@ struct BillCardView: View {
                     latest: rules.latest(bill),
                     hasHistory: rules.hasHistory(bill),
                     history: { rules.history(bill) },
-                    isOpen: openHistories.contains(bill.id),
+                    isOpen: openHistories.contains(key),
                     onToggle: toggleHistory
                 )
                 NewsView(headlines: rules.headlines(bill))
@@ -81,9 +83,9 @@ struct BillCardView: View {
                 if let twin = bill.twin {
                     CompanionLayoutView(
                         marks: marks,
-                        mainKey: bill.id,
-                        companionKey: "t:" + twin.id,
-                        showsConnector: openCompanions.contains(bill.id) && rules.joinsPartner(twin),
+                        mainKey: key,
+                        companionKey: "t:" + key,
+                        showsConnector: openCompanions.contains(key) && rules.joinsPartner(twin),
                         reached: rules.twinReachedPresident(twin)
                     )
                 }
@@ -95,26 +97,26 @@ struct BillCardView: View {
     }
 
     private func toggleCompanion() {
-        if openCompanions.remove(bill.id) == nil {
-            openCompanions.insert(bill.id)
+        if openCompanions.remove(key) == nil {
+            openCompanions.insert(key)
         }
     }
 
     private func toggleHistory() {
-        if openHistories.remove(bill.id) == nil {
-            openHistories.insert(bill.id)
+        if openHistories.remove(key) == nil {
+            openHistories.insert(key)
         }
     }
 
     private func toggleSummary() {
-        if openSummaries.remove(bill.id) == nil {
-            openSummaries.insert(bill.id)
+        if openSummaries.remove(key) == nil {
+            openSummaries.insert(key)
         }
     }
 
     /// Tapping the showing station again hides its tooltip.
     private func select(_ station: Int) {
-        let target = StationTipTarget(cardID: bill.id, billID: bill.id, station: station)
+        let target = StationTipTarget(cardID: key, billID: bill.id, station: station)
         activeTip = activeTip == target ? nil : target
     }
 }

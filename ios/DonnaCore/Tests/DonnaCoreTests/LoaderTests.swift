@@ -222,4 +222,38 @@ final class LoaderTests: XCTestCase {
         same.tracker.bills = []
         XCTAssertEqual(loader([:], bundled: same).cached()?.tracker.bills.count, saved.tracker.bills.count)
     }
+
+    // MARK: The full list, for bills not on the page
+
+    private let branches = URL(string: "https://raw.test/repo/")!
+    private let mirror = URL(string: "https://mirror.test/data/")!
+
+    private func list(_ congress: Int, number: Int) -> Data {
+        Data(#"{"congress":\#(congress),"fields":["type","number","title","actionDate","action","stage"],"bills":[["hr",\#(number),"Act","2026-12-22","Passed House.","first"]]}"#.utf8)
+    }
+
+    private func otherBills(_ responses: [URL: Data], ids: Set<String>) async throws -> [String] {
+        let loader = SnapshotLoader(baseURL: base, mirrorURL: mirror, branchURL: branches, cacheDirectory: directory,
+                                    bundled: nil, fetcher: FakeFetcher(responses: responses))
+        return try await loader.otherBills(ids).map(\.id).sorted()
+    }
+
+    func testOtherBillsComeFromTheBranchesOrTheMirror() async throws {
+        let branch = try await otherBills([branches.appending(path: "bill-index/index.json"): list(119, number: 7)], ids: ["hr7"])
+        XCTAssertEqual(branch, ["hr7"])
+        let copy = try await otherBills([mirror.appending(path: "index.json"): list(119, number: 7)], ids: ["hr7"])
+        XCTAssertEqual(copy, ["hr7"])
+    }
+
+    func testAfterANewCongressTheLastOnesListIsReadToo() async throws {
+        let found = try await otherBills([
+            branches.appending(path: "bill-index/index.json"): list(120, number: 1),
+            branches.appending(path: "bill-index-119/index.json"): list(119, number: 7),
+        ], ids: ["hr7", "120-hr1"])
+        XCTAssertEqual(found, ["120-hr1", "hr7"])
+    }
+
+    func testNoListIsAFailure() async {
+        do { _ = try await otherBills([:], ids: ["hr7"]); XCTFail("expected a throw") } catch {}
+    }
 }

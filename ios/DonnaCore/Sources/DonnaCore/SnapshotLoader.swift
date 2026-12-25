@@ -31,12 +31,15 @@ public struct SnapshotLoader: Sendable {
     public static let liveFileURL = URL(string: "https://donna-live.pages.dev/live.json")
 
     public static let cloudflareURL = URL(string: "https://donna-data.pages.dev/data/")
+    /// Where the files too big for the site's own folder are published, each on a branch of its own.
+    public static let defaultBranchURL = URL(string: "https://raw.githubusercontent.com/MaxW1050/Donna-s-busy/") ?? URL(fileURLWithPath: "/")
 
     public let baseURL: URL
     /// Cloudflare's copy of the same files, which can be minutes newer. Nil: not read.
     public let mirrorURL: URL?
     /// The vote watcher's live file (worker/), added to GitHub's copy. Nil: not read.
     public let watcherURL: URL?
+    public let branchURL: URL
     public let cacheDirectory: URL
     public let bundled: Snapshot?
     private let fetcher: DataFetching
@@ -45,6 +48,7 @@ public struct SnapshotLoader: Sendable {
         baseURL: URL = SnapshotLoader.defaultBaseURL,
         mirrorURL: URL? = nil,
         watcherURL: URL? = nil,
+        branchURL: URL = SnapshotLoader.defaultBranchURL,
         cacheDirectory: URL,
         bundled: Snapshot?,
         fetcher: DataFetching = URLSessionFetcher()
@@ -52,6 +56,7 @@ public struct SnapshotLoader: Sendable {
         self.baseURL = baseURL
         self.mirrorURL = mirrorURL
         self.watcherURL = watcherURL
+        self.branchURL = branchURL
         self.cacheDirectory = cacheDirectory
         self.bundled = bundled
         self.fetcher = fetcher
@@ -117,6 +122,38 @@ public struct SnapshotLoader: Sendable {
         if let freshNames { try save(freshNames.data, as: "names") }
         if let freshCommon { try save(freshCommon.data, as: "common_names") }
         return snapshot
+    }
+
+    /// The bills of `ids` from the list of every bill, for those not on the page. The files are several megabytes, so
+    /// they are read only when asked and nothing of them is saved. Throws when the list cannot be read; without the
+    /// cards the bills still show, with less on them.
+    public func otherBills(_ ids: Set<String>) async throws -> [Bill] {
+        async let lists = bothCongresses(BillList.self, "index", branch: "bill-index", congress: \.congress)
+        async let cards = bothCongresses(CardSet.self, "cards", branch: "bill-cards", congress: \.congress)
+        let found = try await lists
+        return OtherBills.build(ids: ids, lists: found, cards: (try? await cards) ?? [])
+    }
+
+    /// A file of the sitting Congress and, once there is one, the same file of the last.
+    private func bothCongresses<T: Decodable>(_ type: T.Type, _ name: String, branch: String,
+                                              congress: (T) -> Int) async throws -> [T] {
+        let now = try await big(type, name, branch: branch)
+        let last = congress(now) - 1
+        guard last >= Rules.firstCongress else { return [now] }
+        let older = try? await big(type, "\(name)-\(last)", file: name, branch: "\(branch)-\(last)")
+        return [now] + (older.map { [$0] } ?? [])
+    }
+
+    /// The branch's own copy, or Cloudflare's when that does not answer. `file` is the name on the branch.
+    private func big<T: Decodable>(_ type: T.Type, _ name: String, file: String? = nil, branch: String) async throws -> T {
+        let data: Data
+        do {
+            data = try await fetcher.data(from: branchURL.appending(path: "\(branch)/\(file ?? name).json"))
+        } catch {
+            guard let mirrorURL else { throw error }
+            data = try await fetcher.data(from: mirrorURL.appending(path: "\(name).json"))
+        }
+        return try JSONDecoder().decode(type, from: data)
     }
 
     private func downloadWatcher() async -> Result<Data, Error>? {
