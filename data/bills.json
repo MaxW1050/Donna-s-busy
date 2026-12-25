@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T00:32:24Z",
+ "generatedAt": "2026-12-25T00:56:42Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -5057,7 +5057,7 @@
     "status": "Introduced in the Senate by Sen. John Hickenlooper (D-CO).",
     "how": "congress.gov"
    },
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -5116,7 +5116,7 @@
     }
    ],
    "status": "Reported by the Committee on Natural Resources.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -5357,7 +5357,7 @@
     }
    ],
    "status": "Committee voted to report the bill.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -5405,7 +5405,7 @@
     }
    ],
    "status": "Committee voted to report the bill.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -5471,7 +5471,7 @@
     }
    ],
    "status": "Committee voted to report the bill.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -5519,7 +5519,7 @@
     }
    ],
    "status": "Committee voted to report the bill.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -5831,7 +5831,7 @@
    "presented": true,
    "signed": true,
    "status": "President signed the bill. It became Public Law 119-163.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -6045,7 +6045,7 @@
     }
    ],
    "status": "Committee voted to report the bill by voice vote.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -7003,7 +7003,7 @@
     }
    ],
    "status": "Committee voted to report the bill.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -7080,7 +7080,7 @@
     "signBy": "2026-12-30",
     "how": "text"
    },
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
