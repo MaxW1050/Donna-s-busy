@@ -106,6 +106,14 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(model.stageName, "Rejected")
     }
 
+    func testStalledBillRingsItsWaitingStationAndSaysWhichVoteItLost() {
+        let bill = waiting { $0.stalled = "Blocked in Senate, 49-50 (needed 60)" }
+        let model = rules(bill).meter(bill, withPopup: true)
+        XCTAssertEqual(model.stations[3].state, .stalled)
+        XCTAssertEqual(model.popup?.runs, [Run(text: "Blocked in Senate, 49-50\n(needed 60)")])
+        XCTAssertTrue(model.stageName.hasSuffix(". Blocked in Senate, 49-50 (needed 60)"))
+    }
+
     func testClearedBillBeingPreparedStopsTheLineShort() {
         let bill = waiting { $0.stage = "second"; $0.cleared = true }
         let model = rules(bill).meter(bill, withPopup: true)

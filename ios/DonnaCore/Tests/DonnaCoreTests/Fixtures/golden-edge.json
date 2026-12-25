@@ -2779,7 +2779,7 @@
     "reach": 3,
     "percent": 60,
     "outcome": "",
-    "stageName": "Passed the House",
+    "stageName": "Passed the House. Blocked in Senate, 49-50 (needed 60)",
     "duration": 0.38,
     "stations": [
      {
@@ -2861,7 +2861,7 @@
       ]
      },
      {
-      "state": "wait",
+      "state": "stalled",
       "final": false,
       "label": "Senate",
       "labelDone": false,
@@ -2887,7 +2887,7 @@
      "station": 3,
      "runs": [
       {
-       "text": "Next session Dec 21, 10 AM ET",
+       "text": "Blocked in Senate, 49-50\n(needed 60)",
        "party": null,
        "bold": false,
        "live": false

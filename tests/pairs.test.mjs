@@ -189,6 +189,30 @@ await test("a veto that stands is red, and a normal bill is still purple", async
   assert.equal(await segColor(plain, "#s2754 > .main > .meter"), PURPLE_RGB);
 });
 
+const LOST = "Blocked in Senate, 49-50 (needed 60)";
+const stall = (id, label = LOST, more = {}) => (data) => Object.assign(data.bills.find((x) => x.id === id), { stalled: label }, more);
+const popOf = async (page, id) => (await page.$eval(`#${id} .main > .meter .pop`, (p) => p.textContent)).replace(/\u00a0/g, " ").replace("\n", " ");
+
+await test("a stalled bill rings its waiting station in orange and says which vote it lost", async () => {
+  const page = await open(stall("hr9640"), REST);  // passed the House, waiting on the Senate
+  assert.ok(await page.$("#hr9640 .node.wait.stalled"), "the waiting station is marked stalled");
+  assert.equal(await popOf(page, "hr9640"), LOST);
+  assert.equal(await page.$eval("#hr9640 .pop", (p) => p.textContent), "Blocked in Senate, 49-50\n(needed 60)", "the tally stays whole");
+  const [ring, orange] = await page.$eval("#hr9640 .node.stalled", (n) => [getComputedStyle(n).borderTopColor,
+    getComputedStyle(document.documentElement).getPropertyValue("--session").trim()]);
+  assert.equal(ring, "rgb(255, 154, 46)");
+  assert.equal(orange, "#ff9a2e");
+  assert.match(await page.$eval("#hr9640 .main > .meter .track", (t) => t.getAttribute("aria-valuetext")), /Blocked in Senate, 49-50/);
+});
+
+await test("a bill voted down for good, or expired with its Congress, has no stalled mark", async () => {
+  for (const [id, more] of [["sjres49", {}], ["hr9640", { congress: 118 }]]) {
+    const page = await open(stall(id, LOST, more));
+    assert.ok(!(await page.$(`#${id} .node.stalled`)), id);
+    assert.ok(!(await page.$eval("#" + id, (c) => c.innerText.includes("49-50"))), id);
+  }
+});
+
 await browser.close();
 if (failed) { console.log(`\n${failed} failed`); process.exit(1); }
 console.log("\nall passed");

@@ -102,6 +102,7 @@ final class ParityTests: XCTestCase {
         case .pending: "pending"
         case .done: "done"
         case .wait: "wait"
+        case .stalled: "stalled"
         case .stop: "stop"
         case .stopDead: "stopDead"
         case .goneStop: "goneStop"
@@ -220,7 +221,7 @@ final class ParityTests: XCTestCase {
     func testEdgeGoldenExercisesTheRarerStates() throws {
         let edge = try XCTUnwrap(cases.first { $0.name == "edge" }).golden
         let states = Set(edge.bills.flatMap(\.meter.stations).map(\.state))
-        XCTAssertTrue(states.isSuperset(of: ["stop", "stopDead", "wait"]))
+        XCTAssertTrue(states.isSuperset(of: ["stop", "stopDead", "wait", "stalled"]))
         let popups = edge.bills.compactMap { $0.meter.popup?.runs.map(\.text).joined() }
         XCTAssertTrue(popups.contains("In session"))
         XCTAssertTrue(popups.contains { $0.hasPrefix("Vote scheduled") })

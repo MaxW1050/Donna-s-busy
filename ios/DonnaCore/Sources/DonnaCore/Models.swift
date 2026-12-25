@@ -56,6 +56,8 @@ public struct Bill: Codable, Equatable, Sendable {
     /// The window closed unsigned after Congress had adjourned for good: a veto that stands.
     public var pocketVetoed: Bool?
     public var rejected: Bool?
+    /// The latest floor vote on the bill lost: what to say over the station it is waiting on.
+    public var stalled: String?
     /// When the next vote is scheduled (ISO 8601 with offset); the page shows "Vote scheduled ...".
     public var voteAt: String?
     /// How a companion bill was found. Only present on a twin.
@@ -91,6 +93,7 @@ public struct Bill: Codable, Equatable, Sendable {
         vetoFinal: Bool? = nil,
         pocketVetoed: Bool? = nil,
         rejected: Bool? = nil,
+        stalled: String? = nil,
         voteAt: String? = nil,
         how: String? = nil,
         twin: Bill? = nil
@@ -116,6 +119,7 @@ public struct Bill: Codable, Equatable, Sendable {
         self.vetoFinal = vetoFinal
         self.pocketVetoed = pocketVetoed
         self.rejected = rejected
+        self.stalled = stalled
         self.voteAt = voteAt
         self.how = how
         self.twinBox = twin.map(TwinBox.init)
@@ -123,7 +127,7 @@ public struct Bill: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case id, congress, number, origin, title, summary, stage, updated, next, tips, congressUrl, events
-        case status, cleared, presented, signBy, vetoed, overridden, vetoFinal, pocketVetoed, rejected, voteAt, how, twin
+        case status, cleared, presented, signBy, vetoed, overridden, vetoFinal, pocketVetoed, rejected, stalled, voteAt, how, twin
     }
 
     public init(from decoder: Decoder) throws {
@@ -149,6 +153,7 @@ public struct Bill: Codable, Equatable, Sendable {
         vetoFinal = try c.decodeIfPresent(Bool.self, forKey: .vetoFinal)
         pocketVetoed = try c.decodeIfPresent(Bool.self, forKey: .pocketVetoed)
         rejected = try c.decodeIfPresent(Bool.self, forKey: .rejected)
+        stalled = try c.decodeIfPresent(String.self, forKey: .stalled)
         voteAt = try c.decodeIfPresent(String.self, forKey: .voteAt)
         how = try c.decodeIfPresent(String.self, forKey: .how)
         twinBox = try c.decodeIfPresent(Bill.self, forKey: .twin).map(TwinBox.init)
@@ -177,6 +182,7 @@ public struct Bill: Codable, Equatable, Sendable {
         try c.encodeIfPresent(vetoFinal, forKey: .vetoFinal)
         try c.encodeIfPresent(pocketVetoed, forKey: .pocketVetoed)
         try c.encodeIfPresent(rejected, forKey: .rejected)
+        try c.encodeIfPresent(stalled, forKey: .stalled)
         try c.encodeIfPresent(voteAt, forKey: .voteAt)
         try c.encodeIfPresent(how, forKey: .how)
         try c.encodeIfPresent(twin, forKey: .twin)
@@ -189,6 +195,7 @@ public struct Bill: Codable, Equatable, Sendable {
             && lhs.tips == rhs.tips && lhs.congressUrl == rhs.congressUrl && lhs.events == rhs.events
             && lhs.status == rhs.status && lhs.cleared == rhs.cleared && lhs.presented == rhs.presented && lhs.signBy == rhs.signBy
             && lhs.vetoed == rhs.vetoed && lhs.overridden == rhs.overridden && lhs.vetoFinal == rhs.vetoFinal && lhs.pocketVetoed == rhs.pocketVetoed && lhs.rejected == rhs.rejected
+            && lhs.stalled == rhs.stalled
             && lhs.voteAt == rhs.voteAt && lhs.how == rhs.how && lhs.twin == rhs.twin
     }
 }
