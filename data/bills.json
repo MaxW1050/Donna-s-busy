@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T04:49:45Z",
+ "generatedAt": "2026-12-25T05:03:24Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -5847,7 +5847,7 @@
    "number": "S. 1116",
    "origin": "senate",
    "title": "Ensuring Veterans’ Final Resting Place Act of 2026",
-   "summary": "This bill provides that the provision of an urn or commemorative plaque does not prohibit an individual from receiving a headstone or marker or other burial benefits (i.e., interment at a national cemetery) from the Department of Veterans Affairs. Sponsored by Sen. Jim Banks (R-IN).",
+   "summary": "This bill provides that the provision of an urn or commemorative plaque does not prohibit an individual from receiving a headstone or marker or other burial benefits (i.e., interment at a national cemetery) from the Department of Veterans Affairs. Under current law, individuals who request an urn or plaque do so in lieu of being furnished a headstone or burial benefit. Sponsored by Sen. Jim Banks (R-IN).",
    "stage": "committee",
    "updated": "2026-03-18",
    "next": "Next is a vote in the full Senate.",
@@ -5886,7 +5886,9 @@
      "Placed on Senate Legislative Calendar under General Orders. Calendar No. 775."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s2309",
@@ -6130,7 +6132,7 @@
    "number": "H.R. 7432",
    "origin": "house",
    "title": "Fostering the Future Act",
-   "summary": "This bill expands states' permissible uses of federal funds under the John H. Chafee Foster Care Program for Successful Transition to Adulthood (Chafee program), including for supportive housing services, education and training vouchers, and workforce development opportunities. Sponsored by Rep. Darin LaHood (R-IL).",
+   "summary": "This bill expands states' permissible uses of federal funds under the John H. Chafee Foster Care Program for Successful Transition to Adulthood (Chafee program), including for supportive housing services, education and training vouchers, and workforce development opportunities. The Chafee program is administered by the Department of Health and Human Services (HHS) Children's Bureau and provides funding to support youth and young adults who are in, or were formerly in, foster care with the transition to adulthood. Sponsored by Rep. Darin LaHood (R-IL).",
    "stage": "second",
    "updated": "2026-12-14",
    "next": "Next step is presentment to the President for signature.",
@@ -6222,7 +6224,9 @@
      "2026-06-23",
      "Read twice and referred to the Committee on Finance."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hres1696",
@@ -6280,7 +6284,7 @@
    "number": "H.R. 11245",
    "origin": "house",
    "title": "Foreign Intelligence Accountability Act",
-   "summary": "This bill reauthorizes Title VII of the Foreign Intelligence Surveillance Act (FISA) until September 30, 2027. (Among other things, Title VII authorizes the United States to conduct programmatic surveillance [i.e., surveillance without individual court orders] targeting non-U.S. Sponsored by Rep. Eric Crawford (R-AR).",
+   "summary": "This bill reauthorizes Title VII of the Foreign Intelligence Surveillance Act (FISA) until September 30, 2027. (Among other things, Title VII authorizes the United States to conduct programmatic surveillance [i.e., surveillance without individual court orders] targeting non-U.S. persons abroad.) The bill also expands related privacy and civil liberties protections. In general, Title VII addresses electronic surveillance and other methods of acquiring foreign intelligence information that are directed at targets outside the United States. Sponsored by Rep. Eric Crawford (R-AR).",
    "stage": "introduced",
    "updated": "2026-12-08",
    "next": "Waiting on committee action.",
@@ -6311,7 +6315,9 @@
      "Rules Committee Resolution H. Res. 1700 Reported to House. Rule provides for consideration of H.R. 11245 with 1 hour of general debate. Motion to recommit allowed. Bill is closed to amendments. The resolution provides that the amendment printed in the Rules Committee report is considered adopted and the bill, as amended shall be considered as read."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr1520",
@@ -6486,7 +6492,9 @@
      "Message on Senate action sent to the House."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr4624",
@@ -6494,7 +6502,7 @@
    "number": "H.R. 4624",
    "origin": "house",
    "title": "Muhammad Ali American Boxing Revival Act of 2026",
-   "summary": "This bill authorizes the establishment of private-sector Unified Boxing Organizations (UBOs) and otherwise expands the regulatory framework for professional boxing. Sponsored by Rep. Brian Jack (R-GA).",
+   "summary": "This bill authorizes the establishment of private-sector Unified Boxing Organizations (UBOs) and otherwise expands the regulatory framework for professional boxing. (See CRS Report IF12982 for an overview of the federal regulation of professional boxing in the United States.) Under the bill, UBOs may organize matches involving boxers contracted with the UBO and must comply with other regulations with respect to such matches (e.g., conduct matches under the authority of a state boxing commission). Sponsored by Rep. Brian Jack (R-GA).",
    "stage": "law",
    "updated": "2026-12-10",
    "next": "",
@@ -6594,7 +6602,9 @@
      "Became Public Law No: 119-162."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr973",
@@ -6602,7 +6612,7 @@
    "number": "H.R. 973",
    "origin": "house",
    "title": "Setting Consumer Standards for Lithium-Ion Batteries Act",
-   "summary": "This act requires the Consumer Product Safety Commission to issue a final consumer product safety rule for rechargeable lithium-ion batteries used in micromobility devices, such as electric bikes and electric scooters. Sponsored by Rep. Ritchie Torres (D-NY).",
+   "summary": "This act requires the Consumer Product Safety Commission to issue a final consumer product safety rule for rechargeable lithium-ion batteries used in micromobility devices, such as electric bikes and electric scooters. Specifically, the rule must require manufacturers and distributors of such products to comply with the applicable safety standards jointly established by the American National Standards Institute, the Standards Council of Canada, and UL Solutions Inc. Sponsored by Rep. Ritchie Torres (D-NY).",
    "stage": "law",
    "updated": "2026-12-09",
    "next": "",
@@ -6704,7 +6714,9 @@
      "2025-07-29",
      "Placed on Senate Legislative Calendar under General Orders. Calendar No. 133."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr1155",
@@ -6712,7 +6724,7 @@
    "number": "H.R. 1155",
    "origin": "house",
    "title": "Recovery of Stolen Checks Act",
-   "summary": "This bill requires the Department of the Treasury to establish procedures that allow an eligible taxpayer to elect to receive by direct deposit a replacement of a federal tax refund amount that was originally issued as a paper check and was lost or stolen. Sponsored by Rep. Nicole Malliotakis (R-NY).",
+   "summary": "This bill requires the Department of the Treasury to establish procedures that allow an eligible taxpayer to elect to receive by direct deposit a replacement of a federal tax refund amount that was originally issued as a paper check and was lost or stolen. (Currently, taxpayers eligible to receive a replacement of a lost or stolen federal tax refund check are generally issued another paper check.) Sponsored by Rep. Nicole Malliotakis (R-NY).",
    "stage": "law",
    "updated": "2026-12-09",
    "next": "",
@@ -6822,7 +6834,9 @@
      "2025-07-24",
      "Read twice and referred to the Committee on Finance."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr1190",
@@ -6940,7 +6954,9 @@
      "2025-02-13",
      "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr2400",
@@ -6948,7 +6964,7 @@
    "number": "H.R. 2400",
    "origin": "house",
    "title": "Pit River Land Transfer Act of 2026",
-   "summary": "This bill takes approximately 557 acres of specified federal land in Shasta County, California, into trust for the benefit of the Pit River Tribe. The land, known as the Four Corners Property, is currently administered and managed by the Forest Service. Sponsored by Rep. Doug LaMalfa (R-CA).",
+   "summary": "This bill takes approximately 557 acres of specified federal land in Shasta County, California, into trust for the benefit of the Pit River Tribe. The land, known as the Four Corners Property, is currently administered and managed by the Forest Service. Administrative jurisdiction over the land must be transferred to the Department of the Interior. Interior must then take the land into trust for the benefit of the Tribe. The land taken into trust shall be part of the Tribe's reservation. The bill also prohibits gaming on the land taken into trust. Sponsored by Rep. Doug LaMalfa (R-CA).",
    "stage": "law",
    "updated": "2026-12-02",
    "next": "",
@@ -7048,7 +7064,9 @@
      "Star Print ordered on report 119-147."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr2478",
@@ -7148,7 +7166,9 @@
      "Became Public Law No: 119-159."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr5235",
@@ -10594,7 +10614,9 @@
     ],
     null
    ],
-   "summaryTried": "2026-12-25"
+   "summaryTried": "2026-12-25",
+   "longTitle": "To amend the Public Health Service Act to establish within the National Institutes of Health the Office of Infection-Associated Chronic Conditions and Illnesses, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr11587",
@@ -10634,7 +10656,9 @@
      "Referred to the Committee on Natural Resources, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
     ],
     null
-   ]
+   ],
+   "longTitle": "To amend the National Oceans and Coastal Security Act to make improvements to that Act, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr11588",
@@ -10674,7 +10698,9 @@
      "Referred to the House Committee on Ways and Means."
     ],
     null
-   ]
+   ],
+   "longTitle": "To amend the Internal Revenue Code of 1986 to exclude greenhouse gas emissions from the combustion or gasification of biomass from the calculation of greenhouse gas emissions for purposes of the clean electricity production credit and the clean electricity investment credit, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr11589",
@@ -10714,7 +10740,9 @@
      "Referred to the House Committee on Education and Workforce."
     ],
     null
-   ]
+   ],
+   "longTitle": "To ensure that Federal work-study funding is available for students enrolled in residency programs for teachers, principals, or school leaders, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr11590",
@@ -10754,7 +10782,9 @@
      "Referred to the House Committee on Ways and Means."
     ],
     null
-   ]
+   ],
+   "longTitle": "To amend the Internal Revenue Code of 1986 to provide an additional allocation under the low-income housing tax credit for certain populations who face unique barriers to affordable housing.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr11591",
@@ -10794,7 +10824,9 @@
      "Referred to the House Committee on Energy and Commerce."
     ],
     null
-   ]
+   ],
+   "longTitle": "To amend the Public Health Service Act to authorize a scholarship and loan repayment program to incentivize physicians to enter into the field of sickle cell disease research, treatment, and patient care, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr11592",
@@ -10834,7 +10866,9 @@
     ],
     null
    ],
-   "summaryTried": "2026-12-25"
+   "summaryTried": "2026-12-25",
+   "longTitle": "To make permanent the program titled \"Assessing the Security and Quality of the U.S. Military Health System Pharmaceutical Supply Chain\", to direct the Secretary of Defense to prioritize purchasing medicines with a National Drug Code categorized as low-risk on the Department Essential Medicine list, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr11593",
@@ -10874,7 +10908,9 @@
     ],
     null
    ],
-   "summaryTried": "2026-12-25"
+   "summaryTried": "2026-12-25",
+   "longTitle": "To amend the Child Nutrition Act of 1966 to increase the age of eligibility for children to receive benefits under the special supplemental nutrition program for women, infants, and children, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr11594",
@@ -10914,7 +10950,9 @@
     ],
     null
    ],
-   "summaryTried": "2026-12-25"
+   "summaryTried": "2026-12-25",
+   "longTitle": "To direct the Secretary of Defense to publish a Department-wide best practices guide for individuals seeking to establish and operate a Family Child Care home on a military installation, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr11595",
@@ -10954,7 +10992,9 @@
     ],
     null
    ],
-   "summaryTried": "2026-12-25"
+   "summaryTried": "2026-12-25",
+   "longTitle": "To amend the National Defense Authorization Act for Fiscal Year 2023 to extend the assessments and reports of the Comptroller General of the United States relating to compliance with procurement requirements relating to rare earth elements and strategic and critical materials, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr11596",
