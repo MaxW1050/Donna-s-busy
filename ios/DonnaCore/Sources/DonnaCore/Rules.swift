@@ -85,7 +85,7 @@ public struct Rules: Sendable {
     private let partners: [String: Bill]
     private let trackedIDs: Set<String>
     private let members: [Member]
-    private let haystacks: [String]
+    private let searchTexts: [SearchText]
     private let yearPatterns: YearPatterns
 
     private struct Member: Sendable {
@@ -180,9 +180,8 @@ public struct Rules: Sendable {
             )
         }
 
-        haystacks = bills.map { bill in
-            return "\(bill.number) \(Rules.squash(bill.number)) \(bill.title) \(bill.summary ?? "")".lowercased()
-        }
+        let nicknames = snapshot.names?.bills ?? [:]
+        searchTexts = bills.map { SearchText($0, nicknames: nicknames[$0.id]?.names ?? []) }
 
         yearPatterns = YearPatterns.forYear(String(Rules.easternCalendar.component(.year, from: now)))
     }
@@ -406,12 +405,12 @@ public struct Rules: Sendable {
         static let tipWord = Text.regex(#"^(House|Senate|President)\b([\s\S]*)$"#)
     }
 
-    private func stepOf(_ bill: Bill) -> Int {
+    static func stepOf(_ bill: Bill) -> Int {
         (Stage(key: bill.stage)?.rawValue).map { $0 + 1 } ?? 0
     }
 
     private func percentValue(_ bill: Bill) -> Double {
-        Double(stepOf(bill)) / Double(Stage.allCases.count) * 100
+        Double(Rules.stepOf(bill)) / Double(Stage.allCases.count) * 100
     }
 
     /// A concurrent resolution never goes to the President: once both chambers have passed it, it is finished.
@@ -458,10 +457,10 @@ public struct Rules: Sendable {
 
     private func tipText(_ bill: Bill, _ i: Int) -> String {
         guard let stage = Stage(rawValue: i) else { return "" }
-        if isSuperseded(bill), i == stepOf(bill) { return supersededText(bill) }  // the dashed stop says why the line ends
-        if i == stepOf(bill), isExpired(bill) { return expiredText(bill) }
+        if isSuperseded(bill), i == Rules.stepOf(bill) { return supersededText(bill) }  // the dashed stop says why the line ends
+        if i == Rules.stepOf(bill), isExpired(bill) { return expiredText(bill) }
         if let own = bill.tips[stage.key], !own.isEmpty { return own }
-        if i >= stepOf(bill) { return "" }
+        if i >= Rules.stepOf(bill) { return "" }
         // A chamber that has voted but is not in the bill's history yet takes its note from the floor feed.
         let live = snapshot.live?.bills[bill.id]
         if let note = live?.note, !note.isEmpty, let chamber = chamber(of: bill, station: i),
@@ -575,7 +574,7 @@ public struct Rules: Sendable {
     /// the President station of a joined line, where the line joining the two bills rises.
     public func meter(_ bill: Bill, withPopup: Bool, isCompanion: Bool = false) -> MeterModel {
         let count = Stage.allCases.count
-        let step = stepOf(bill)
+        let step = Rules.stepOf(bill)
         let expired = isExpired(bill)
         let gone = expired || isSuperseded(bill)  // drawn grey
         let joins = isCompanion && joinsPartner(bill)
@@ -756,8 +755,7 @@ public struct Rules: Sendable {
     public func bills(query: String, chamber: Chamber, sort: BillSort) -> [Bill] {
         let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         let buzz = snapshot.buzz?.counts ?? [:]
-        let code = Rules.squash(q)
-        let isCode = code.range(of: "^[hs][a-z]*[0-9]+$", options: .regularExpression) != nil
+        let want = SearchQuery(q, commonNames: snapshot.commonNames ?? [:])
         var listed: Set<Int>?
         if q.isEmpty && sort == .updated {
             let newest = snapshot.tracker.bills.enumerated().sorted { a, b in
@@ -771,7 +769,7 @@ public struct Rules: Sendable {
             if let listed, !listed.contains(index) { return nil }
             if q.isEmpty && sort == .buzz && (buzz[bill.id] ?? 0) == 0 { return nil }
             guard chamber == .all || bill.origin == chamber.rawValue else { return nil }
-            let score = q.isEmpty ? 0 : relevance(bill, haystacks[index], q, code: code, isCode: isCode)
+            let score = q.isEmpty ? 0 : searchTexts[index].relevance(to: want)
             return q.isEmpty || score > 0 ? (index, bill, score) : nil
         }
         let sorted = rows.sorted { a, b in
@@ -795,22 +793,8 @@ public struct Rules: Sendable {
     }
 
     /// "H.R. 2347" and "hr 2347" read alike.
-    private static func squash(_ text: String) -> String {
+    static func squash(_ text: String) -> String {
         text.lowercased().filter { $0 != "." && !$0.isWhitespace }
-    }
-
-    /// How well a bill answers a search, as on the site: its own number first, then numbers that start that way, then
-    /// its title, then only its summary. 0 is no match.
-    private func relevance(_ bill: Bill, _ haystack: String, _ q: String, code: String, isCode: Bool) -> Int {
-        func has(_ text: String, _ part: String) -> Bool { text.range(of: part, options: .literal) != nil }
-        guard has(haystack, q) || (isCode && has(haystack, code)) else { return 0 }
-        let number = Rules.squash(bill.number), title = bill.title.lowercased()
-        if number == code || String(bill.number.drop { !$0.isNumber }) == code { return 6 }
-        if isCode && number.hasPrefix(code) { return 5 }
-        if title.hasPrefix(q) { return 4 }
-        if has(" " + title, " " + q) { return 3 }
-        if has(title, q) { return 2 }
-        return 1
     }
 
     private func compare(_ a: Double, _ b: Double) -> Int {

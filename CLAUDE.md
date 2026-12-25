@@ -42,7 +42,7 @@ No build, lint or install step. `index.html` opens straight from disk. `update_b
 ## Gotchas
 
 - The page draws at once from GitHub's copy. `js/data.js` then asks Cloudflare for `stamps.json`, downloads only newer files, and `refresh()` in `js/app.js` takes them in. A new data file the page or app reads must be added to `scripts/publish_data.py`.
-- Scheduled workflows commit generated data straight to `main` all day. Everything in `data/` except `feeds.json` is generated. There is no hand-kept list of bills and no hand corrections: fix the rule in `scripts/`, not one bill.
+- Scheduled workflows commit generated data straight to `main` all day. Everything in `data/` except `feeds.json` and `common_names.json` is generated. `common_names.json` is a short hand-kept list for search (a name people use → words the titles use, such as "obamacare" → "affordable care act"); it changes no bill's data. There is no hand-kept list of bills and no hand corrections: fix the rule in `scripts/`, not one bill.
 - The list of every bill is not in `data/`: `scripts/update_index.py` replaces the single commit on the `bill-index` branch. Full cards for search results work the same way (`scripts/update_cards.py`, `bill-cards` branch).
 - Each generated `data/*.js` file (what the page loads) has a `.json` twin (what the iPhone app downloads). `scripts/datafiles.py` keeps them in step.
 - Every workflow runs the unit tests first, so a failing test stops data from publishing.

@@ -92,6 +92,7 @@ final class AppModel {
             Bundle.main.url(forResource: name, withExtension: "json").flatMap { try? Data(contentsOf: $0) }
         }
         guard let bills = contents(of: "bills") else { return nil }
-        return try? Snapshot.decode(bills: bills, live: contents(of: "live"), buzz: contents(of: "buzz"))
+        return try? Snapshot.decode(bills: bills, live: contents(of: "live"), buzz: contents(of: "buzz"),
+                                    names: contents(of: "names"), commonNames: contents(of: "common_names"))
     }
 }

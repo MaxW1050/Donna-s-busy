@@ -35,7 +35,7 @@ const CARD = {
 const CARDS = { congress: 119, bills: [CARD] };
 /* One headline for every bill, so media buzz, which the page opens on, lists them all. `buzz: null` for none. */
 const all = (bills) => ({ counts: Object.fromEntries(bills.bills.map((b) => [b.id, 1])) });
-async function open({ index = INDEX, url = "", bills = BILLS, buzz = all(bills), cards = null, older = null, olderCards = null, live = null, asked = [], hold = null, now = null } = {}) {
+async function open({ index = INDEX, url = "", bills = BILLS, buzz = all(bills), cards = null, older = null, olderCards = null, live = null, asked = [], hold = null, now = null, names = null, common = null } = {}) {
   const site = mkdtempSync(join(tmpdir(), "search-"));
   for (const part of ["index.html", "css", "js"]) cpSync(join(ROOT, part), join(site, part), { recursive: true });
   mkdirSync(join(site, "data"));
@@ -46,6 +46,8 @@ async function open({ index = INDEX, url = "", bills = BILLS, buzz = all(bills),
   contexts.push(context);
   await context.route(/^https:/, async (route) => {
     const url = route.request().url(), headers = { "access-control-allow-origin": "*" };
+    if (url.endsWith("/data/names.json")) return names ? route.fulfill({ json: names, headers }) : route.abort();
+    if (url.endsWith("/data/common_names.json")) return common ? route.fulfill({ json: common, headers }) : route.abort();
     const data = url.includes("bill-index-119") ? older : url.includes("bill-cards-119") ? olderCards
       : url.includes("bill-index") ? index : url.includes("bill-cards") ? cards : undefined;
     if (data === undefined) return route.abort();
@@ -744,6 +746,65 @@ await test("with one Congress the page names only that one", async () => {
   assert.match(await intro(page), /a bill in the 119th Congress \(2025 to 2027\) has travelled\./);
   assert.match(await footer(page), /The 119th Congress ends on January 3, 2027\. Bills still in Congress then expire\. A bill on/);
   assert.doesNotMatch(await footer(page), /120th/);
+});
+
+/* Searching by the names people use */
+const rows = (...list) => ({ ...INDEX, bills: list.map(([number, title, stage = "introduced", updated = "2026-03-01"]) => ["hr", number, title, updated, "Referred.", stage]) });
+const results = async (page, q) => {
+  await page.fill("#q", q);
+  await page.waitForTimeout(400);  // the page searches once typing pauses
+  return drawnIds(page);
+};
+const searching = async (options) => {
+  const page = await open({ bills: { bills: [] }, ...options });
+  await page.fill("#q", "warm up");
+  await page.waitForFunction(() => !/searching the rest/i.test(document.getElementById("list").innerText));
+  return page;
+};
+
+await test("an act is found by the initials of its title", async () => {
+  const page = await searching({ index: rows([1, "National Defense Authorization Act for Fiscal Year 2026"], [2, "Infrastructure Investment and Jobs Act"], [3, "To amend the Nothing Done Act"]) });
+  assert.deepEqual(await results(page, "NDAA"), ["hr1"]);
+  assert.deepEqual(await results(page, "iija"), ["hr2"]);
+});
+
+await test("a bill is found by a nickname from names.json", async () => {
+  const page = await searching({ index: rows([1, "Common Cents Act"], [2, "Other Act"]), names: { congress: 119, bills: { hr1: { names: ["penny act"] }, hr2: { names: [] } } } });
+  assert.deepEqual(await results(page, "penny act"), ["hr1"]);
+  assert.deepEqual(await results(page, "Penny"), ["hr1"]);
+});
+
+await test("a common name finds what its official words find", async () => {
+  const page = await searching({ index: rows([1, "Lower Costs under the Affordable Care Act"], [2, "Affordable Housing Act"]), common: { obamacare: "affordable care act" } });
+  assert.deepEqual(await results(page, "Obamacare"), ["hr1"]);
+});
+
+await test("words match in any order, each from the start of a word", async () => {
+  const page = await searching({ index: rows([1, "Health Insurance Premium Relief Act"], [2, "Premium Health Act"], [3, "Unhealthy Premiums Act"]) });
+  assert.deepEqual((await results(page, "health premium")).sort(), ["hr1", "hr2"]);
+});
+
+await test("named acts come first, the furthest along first, and bills to amend something come last", async () => {
+  const page = await searching({ index: rows(
+    [1, "To amend the Water Act", "law", "2026-12-01"], [2, "Providing for consideration of the water bill", "first"],
+    [3, "Water Supply Act", "introduced", "2026-12-01"], [4, "Water Quality Act of 2025", "law"], [5, "A bill to amend water law", "introduced"]) });
+  assert.deepEqual(await results(page, "water"), ["hr4", "hr3", "hr2", "hr1", "hr5"]);
+});
+
+await test("the whole word ranks above the same letters inside another word", async () => {
+  const page = await searching({ index: rows([1, "Vacancy Act", "law"], [2, "Lower Costs under the Affordable Care Act"]), common: { aca: "affordable care act" } });
+  assert.deepEqual(await results(page, "aca"), ["hr2", "hr1"]);
+});
+
+await test("what a common name stands for comes before a title that merely has those initials", async () => {
+  const page = await searching({ index: rows([1, "American Citizenship Act", "law"], [2, "Lower Costs under the Affordable Care Act"]), common: { aca: "affordable care act" } });
+  assert.deepEqual(await results(page, "aca"), ["hr2", "hr1"]);
+});
+
+await test("an apostrophe or a dotted abbreviation does not turn into one-letter beginnings", async () => {
+  const page = await searching({ index: rows([1, "Women's Health Act"], [2, "Women and Health Savings Act"], [3, "U.S. Ports Act"], [4, "Uniform Safety Ports Act"]) });
+  assert.deepEqual(await results(page, "women's health"), ["hr1"]);
+  assert.deepEqual(await results(page, "u.s. ports"), ["hr3"]);
 });
 
 await browser.close();

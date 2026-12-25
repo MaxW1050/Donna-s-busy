@@ -338,25 +338,43 @@ public struct BuzzData: Codable, Equatable, Sendable {
     }
 }
 
+/// The contents of `names.json`: the nicknames the data job collects.
+public struct NamesData: Codable, Equatable, Sendable {
+    public struct Entry: Codable, Equatable, Sendable {
+        public var names: [String]
+    }
+
+    public var bills: [String: Entry]
+}
+
 /// Everything the app shows, from one download or the bundled copy.
 public struct Snapshot: Codable, Equatable, Sendable {
     public var tracker: TrackerData
     public var live: LiveData?
     public var buzz: BuzzData?
+    public var names: NamesData?
+    /// The hand-kept `common_names.json`: a common name -> the words titles use for it.
+    public var commonNames: [String: String]?
 
-    public init(tracker: TrackerData, live: LiveData? = nil, buzz: BuzzData? = nil) {
+    public init(tracker: TrackerData, live: LiveData? = nil, buzz: BuzzData? = nil, names: NamesData? = nil,
+                commonNames: [String: String]? = nil) {
         self.tracker = tracker
         self.live = live
         self.buzz = buzz
+        self.names = names
+        self.commonNames = commonNames
     }
 
-    /// Decodes raw JSON files. `bills` must decode; `live` and `buzz` become nil if absent or unreadable.
-    public static func decode(bills: Data, live: Data?, buzz: Data?) throws -> Snapshot {
+    /// Decodes raw JSON files. `bills` must decode; all but `bills` become nil if absent or unreadable.
+    public static func decode(bills: Data, live: Data?, buzz: Data?, names: Data? = nil,
+                              commonNames: Data? = nil) throws -> Snapshot {
         let decoder = JSONDecoder()
         return Snapshot(
             tracker: try decoder.decode(TrackerData.self, from: bills),
             live: live.flatMap { try? decoder.decode(LiveData.self, from: $0) },
-            buzz: buzz.flatMap { try? decoder.decode(BuzzData.self, from: $0) }
+            buzz: buzz.flatMap { try? decoder.decode(BuzzData.self, from: $0) },
+            names: names.flatMap { try? decoder.decode(NamesData.self, from: $0) },
+            commonNames: commonNames.flatMap { try? decoder.decode([String: String].self, from: $0) }
         )
     }
 }

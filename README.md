@@ -13,7 +13,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 - **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
 - **Media buzz.** The page opens on the bills news headlines mentioned this past week, most mentioned first. **Recently moved** shows the 25 newest instead. Search finds any other bill.
 - **Companion bills.** When the House and Senate hold identical bills, the page shows both lines and makes clear only one can be signed.
-- **Search, filter and sort.** By bill number or title, and by chamber. On the website, the counts above the list cover every bill in Congress, as running totals: each includes every bill that got at least that far, so “passed both chambers” includes the laws. “Vetoed” includes vetoes since overridden, and concurrent resolutions, which never go to the President, stop at “passed both chambers”. Tap one to see its 25 newest, then **Show more**; tap it again, or the total, to go back.
+- **Search, filter and sort.** By [bill number, words or the name people use](#search), and by chamber. On the website, the counts above the list cover every bill in Congress, as running totals: each includes every bill that got at least that far, so “passed both chambers” includes the laws. “Vetoed” includes vetoes since overridden, and concurrent resolutions, which never go to the President, stop at “passed both chambers”. Tap one to see its 25 newest, then **Show more**; tap it again, or the total, to go back.
 - **Shareable links.** `#s4631` jumps to a bill, and `?chamber=senate` keeps a filtered view.
 - **An iPhone app** that shows the same bills. See [ios/README.md](ios/README.md).
 
@@ -52,6 +52,18 @@ Every bill in Congress is listed and searchable. The page loads the 25 bills tha
 A bill shows as **voted down** (red line) once a chamber fails to pass it and then tables the motion to reconsider, so it cannot vote again. A failed vote alone can be retried, and a failed vote under suspension of the rules never counts. A veto turns final when its Congress ends. A bill shows as **pocket vetoed** (red line) only once one has happened: its ten days closed with no signature after Congress had adjourned for good, or the record says so. Congress.gov's list of sessions gives the adjournment date. A date that has merely passed proves nothing, since with Congress still meeting the bill becomes law, and a signature gets a week to show up in the record before the label appears.
 
 **Where a bill waits in committee.** A bill still at Introduced gets a Committee tooltip from the latest referral to a full committee in its action log, for example "Referred to the Committee on Finance, May 11". A subcommittee never replaces the committee, and a bill sent to several committees names the first.
+
+### Search
+
+A search covers every bill. It finds a bill by:
+
+- its number (`hr 1`, `H.R.1` or just `1`), listed first;
+- words from its title or summary, in any order (`health premium`);
+- the initials of its title up to “Act” (`NDAA`);
+- a nickname headlines use, from `data/names.json` (see [news buzz](#news-buzz));
+- a common name in `data/common_names.json`, a short hand-kept list (`obamacare` finds “Affordable Care Act”). It changes no bill's data.
+
+Title and name matches come before summary matches. Within each, named acts come first and “To amend …” bills last, then the furthest along, then the newest. Words are searched from the third letter.
 
 ### How a bill's step is decided
 
@@ -284,6 +296,7 @@ The page is at the top level, and each other part has its own folder.
 ```
 index.html, css/, js/         The page (no build step)
 data/feeds.json               News feeds for the buzz count
+data/common_names.json        Names people use for bills, for search (hand-kept)
 data/                         Everything else here is generated. Do not edit by hand.
 scripts/                      The data scripts and their helpers
 tests/                        Offline checks using saved responses

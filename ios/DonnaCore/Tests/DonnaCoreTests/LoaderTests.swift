@@ -77,6 +77,18 @@ final class LoaderTests: XCTestCase {
         XCTAssertEqual(again, snapshot)
     }
 
+    func testTheNamesBillsGoByAreDownloadedAndKept() async throws {
+        var files = try fixtures()
+        files["names"] = Data(#"{"congress":119,"bills":{"hr1":{"names":["penny act"]}}}"#.utf8)
+        files["common_names"] = Data(#"{"obamacare":"affordable care act"}"#.utf8)
+        let snapshot = try await loader(files).refresh()
+        XCTAssertEqual(snapshot.names?.bills["hr1"]?.names, ["penny act"])
+        XCTAssertEqual(snapshot.commonNames, ["obamacare": "affordable care act"])
+        XCTAssertEqual(try XCTUnwrap(loader([:]).cached()), snapshot)
+        let offline = try await loader(try fixtures()).refresh()  // the two do not download: the last ones stay
+        XCTAssertEqual(offline.commonNames, snapshot.commonNames)
+    }
+
     func testLiveFailureKeepsCachedLive() async throws {
         var files = try fixtures()
         _ = try await loader(files).refresh()

@@ -24,7 +24,7 @@ from update_index import older_branch
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.cloudflare.com/client/v4"
 PROJECT = "donna-data"
-DATA_FILES = ("bills.js", "bills.json", "live.js", "live.json", "buzz.js", "buzz.json")
+DATA_FILES = ("bills.js", "bills.json", "live.js", "live.json", "buzz.js", "buzz.json", "names.json", "common_names.json")
 BRANCH_FILES = (("bill-index", "index.json"), ("bill-cards", "cards.json"))
 STAMPS = (("bills", "generatedAt"), ("live", "checkedAt"), ("buzz", "checkedAt"))
 HEADERS = "/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: no-cache\n"
