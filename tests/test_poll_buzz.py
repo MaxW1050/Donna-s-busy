@@ -110,6 +110,12 @@ class RecentVoteTests(unittest.TestCase):
         matcher = pb.Matcher([house, senate, other], {"hr8800": ["defense bill"]}, date(2026, 12, 25))
         return sorted(matcher.match(headline))
 
+    def test_the_record_of_s_4784_on_dec_24_is_a_floor_vote(self):
+        action = ("Motion by Senator Thune to reconsider the vote (Record Vote No. 195) by which cloture was not invoked "
+                  "on the motion to proceed to the measure agreed to in Senate by Voice Vote.")
+        self.assertEqual(self.match("Senate wraps up votes for the year, leaving defense bill behind", action),
+                         ["hr8800", "s4784"])
+
     def test_it_gets_the_nickname_headlines(self):
         self.assertEqual(self.match("Senate leaves defense bill behind"), ["hr8800", "s4784"])
 

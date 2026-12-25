@@ -108,6 +108,12 @@ class OldLawTests(unittest.TestCase):
         fix = self.entry("committee", "A bill to make technical corrections to the " + self.NDAA + "2026")
         self.assertEqual(self.holders(s1=self.law("2025-12-18"), s2=fix), ["s2"])
 
+    def test_a_live_bill_keeps_it_when_its_title_only_resembles_a_law(self):
+        law = self.entry("law", "Privacy Protection Act", enacted="2025-01-01")
+        longer = self.entry("first", "Homebuyers Privacy Protection Act")  # ends with the law's title, not "and <title>"
+        self.assertEqual(self.holders(s1=law, hr2=longer), ["hr2"])
+        self.assertEqual(self.holders(s1=self.law("2025-12-18"), hr2=self.live()), ["hr2"])  # a later year's bill
+
     def test_a_follow_up_act_is_live(self):
         first = self.entry("law", "Files Act", enacted="2025-11-19")
         self.assertEqual(self.holders(hr1=first, hr2=self.entry("committee", "Files Act II")), ["hr2"])
