@@ -298,6 +298,17 @@
    ],
    "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Energy relating to \"Energy Conservation Program: Energy Conservation Standards for Walk-In Coolers and Walk-In Freezers\"."
   },
+  "hjres25": {
+   "enacted": "2025-04-10",
+   "names": [
+    "defi bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "defi bill"
+   ],
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Internal Revenue Service relating to \"Gross Proceeds Reporting by Brokers That Regularly Provide Services Effectuating Digital Asset Sales\"."
+  },
   "hjres42": {
    "enacted": "2025-05-09",
    "names": [
@@ -1148,6 +1159,16 @@
    ],
    "title": "ANCHOR Act"
   },
+  "hr1228": {
+   "names": [
+    "veterans survivors act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "veterans survivors act"
+   ],
+   "title": "Prioritizing Veterans\u2019 Survivors Act"
+  },
   "hr1262": {
    "names": [],
    "stage": "first",
@@ -1572,6 +1593,12 @@
    "stage": "law",
    "suggested": [],
    "title": "Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027"
+  },
+  "hr1526": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "NORRA of 2025"
   },
   "hr1531": {
    "names": [
@@ -2649,6 +2676,16 @@
    "suggested": [],
    "title": "National Emergency Medical Services Memorial Extension Act"
   },
+  "hr22": {
+   "names": [
+    "citizenship act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "citizenship act"
+   ],
+   "title": "SAVE Act"
+  },
   "hr2201": {
    "names": [
     "military sexual trauma act"
@@ -3029,6 +3066,13 @@
    ],
    "title": "STABLE Act of 2025"
   },
+  "hr2399": {
+   "dead": true,
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Rural Broadband Protection Act of 2025"
+  },
   "hr2400": {
    "enacted": "2026-12-02",
    "names": [
@@ -3089,6 +3133,31 @@
     "investor disclosure act"
    ],
    "title": "Improving Disclosure for Investors Act of 2025"
+  },
+  "hr2444": {
+   "dead": true,
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "supply chain act"
+   ],
+   "title": "Promoting Resilient Supply Chains Act of 2025"
+  },
+  "hr2449": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "FUTURE Networks Act"
+  },
+  "hr2458": {
+   "names": [
+    "secure space act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "secure space act"
+   ],
+   "title": "Secure Space Act of 2025"
   },
   "hr2462": {
    "names": [
@@ -3158,12 +3227,24 @@
    ],
    "title": "Romance Scam Prevention Act"
   },
+  "hr2482": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "NTIA Reauthorization Act of 2025"
+  },
   "hr2483": {
    "enacted": "2025-12-01",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "SUPPORT for Patients and Communities Reauthorization Act of 2025"
+  },
+  "hr2484": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Seniors\u2019 Access to Critical Medications Act of 2025"
   },
   "hr2488": {
    "names": [],
@@ -3329,6 +3410,12 @@
     "undersea cable act"
    ],
    "title": "Undersea Cable Protection Act of 2025"
+  },
+  "hr2613": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Next Generation Pipelines Research and Development Act"
   },
   "hr2616": {
    "names": [],
@@ -3753,6 +3840,16 @@
     "guard act"
    ],
    "title": "GUARD Act"
+  },
+  "hr2984": {
+   "names": [
+    "astro act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "astro act"
+   ],
+   "title": "ASTRO Act"
   },
   "hr2985": {
    "names": [],
@@ -7575,6 +7672,15 @@
    ],
    "title": "Information Quality Assurance Act of 2025"
   },
+  "hr633": {
+   "dead": true,
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "take it down act"
+   ],
+   "title": "TAKE IT DOWN Act"
+  },
   "hr6330": {
    "names": [
     "relocation pay bill"
@@ -10604,12 +10710,14 @@
   "hr906": {
    "names": [
     "foreign act",
-    "foreign adversary act"
+    "foreign adversary act",
+    "foreign adversary communications act"
    ],
    "stage": "first",
    "suggested": [
     "foreign act",
-    "foreign adversary act"
+    "foreign adversary act",
+    "foreign adversary communications act"
    ],
    "title": "Foreign Adversary Communications Transparency Act"
   },
@@ -11590,6 +11698,16 @@
    "suggested": [],
    "title": "Veterans Readiness and Employment Improvement Act of 2025"
   },
+  "hr981": {
+   "names": [
+    "vett act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "vett act"
+   ],
+   "title": "VETT Act"
+  },
   "hr983": {
    "enacted": "2025-12-12",
    "names": [
@@ -12093,6 +12211,12 @@
    "suggested": [],
    "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 2317, with an amendment."
   },
+  "hres237": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Of inquiry requesting the President and directing the Secretary of Education to transmit, respectively, certain documents to the House of Representatives relating to the reduction in force and other downsizing measures at the Department of Education."
+  },
   "hres308": {
    "names": [],
    "stage": "first",
@@ -12586,6 +12710,18 @@
    ],
    "title": "TRACE Act"
   },
+  "s1040": {
+   "names": [
+    "drug competition act",
+    "drug competition enhancement act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "drug competition act",
+    "drug competition enhancement act"
+   ],
+   "title": "Drug Competition Enhancement Act"
+  },
   "s1041": {
    "names": [
     "biosimilar bill"
@@ -12679,6 +12815,36 @@
     "wipe act"
    ],
    "title": "WIPPES Act"
+  },
+  "s1095": {
+   "names": [
+    "stop stalling act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "stop stalling act"
+   ],
+   "title": "Stop STALLING Act"
+  },
+  "s1096": {
+   "names": [
+    "affordable generics act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "affordable generics act"
+   ],
+   "title": "Preserve Access to Affordable Generics and Biosimilars Act"
+  },
+  "s1097": {
+   "names": [
+    "patent coordination act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "patent coordination act"
+   ],
+   "title": "Interagency Patent Coordination and Improvement Act of 2025"
   },
   "s1098": {
    "names": [
@@ -14914,6 +15080,14 @@
    ],
    "title": "Grasslands Grazing Act of 2025"
   },
+  "s28": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "smart device act"
+   ],
+   "title": "Informing Consumers about Smart Devices Act"
+  },
   "s2801": {
    "names": [],
    "stage": "committee",
@@ -14925,6 +15099,14 @@
    "stage": "first",
    "suggested": [],
    "title": "RESPECT Act of 2026"
+  },
+  "s281": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "ticket act"
+   ],
+   "title": "TICKET Act"
   },
   "s282": {
    "names": [
@@ -17208,6 +17390,12 @@
    ],
    "title": "Agricultural Act of 2026"
   },
+  "s555": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Korean American Divided Families National Registry Act"
+  },
   "s5600": {
    "dead": true,
    "names": [],
@@ -17795,6 +17983,16 @@
    "suggested": [],
    "title": "A bill to designate the outdoor amphitheater at the Blue Ridge Music Center in Galax, Virginia, as the \"Rick Boucher Amphitheater\"."
   },
+  "s821": {
+   "dead": true,
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "taiwan assurance act",
+    "taiwan assurance implementation act"
+   ],
+   "title": "Taiwan Assurance Implementation Act"
+  },
   "s825": {
    "names": [],
    "stage": "first",
@@ -17842,6 +18040,16 @@
     "romance scam prevention act"
    ],
    "title": "Romance Scam Prevention Act"
+  },
+  "s842": {
+   "names": [
+    "hezbollah bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "hezbollah bill"
+   ],
+   "title": "No Hezbollah In Our Hemisphere Act"
   },
   "s843": {
    "names": [
@@ -17909,6 +18117,14 @@
    "suggested": [],
    "title": "Hershel \u2018Woody' Williams National Medal of Honor Monument Location Act"
   },
+  "s860": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "fentanyl act"
+   ],
+   "title": "BUST FENTANYL Act"
+  },
   "s861": {
    "names": [
     "disaster assistance simplification act"
@@ -17929,6 +18145,12 @@
     "lobbying disclosure act"
    ],
    "title": "Lobbying Disclosure Improvement Act"
+  },
+  "s868": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "MEGOBARI Act"
   },
   "s872": {
    "dead": true,
@@ -18293,6 +18515,12 @@
    "suggested": [],
    "title": "A resolution honoring the courage and humanitarian legacy of Archbishop Damaskinos of Athens during the Holocaust."
   },
+  "sres106": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A resolution supporting the goals of International Women's Day."
+  },
   "sres124": {
    "names": [],
    "stage": "first",
@@ -18304,6 +18532,72 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution supporting the designation of May 29, 2025, as \"Mental Health Awareness in Agriculture Day\" to raise awareness around mental health in the agricultural industry and workforce and to continue to reduce stigma associated with mental illness."
+  },
+  "sres149": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating April 2025 as \"Second Chance Month\"."
+  },
+  "sres170": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to authorize representation by the Senate Legal Counsel in the case of Desmond Bellard v. Ronald Wyden, U.S. Senator."
+  },
+  "sres174": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the 30th anniversary of the attack on the Alfred P. Murrah Federal Building."
+  },
+  "sres175": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing April 14, 2025, as \"World Quantum Day\", and commemorating and supporting the goals of World Quantum Day."
+  },
+  "sres176": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating April 5, 2025, as \"Gold Star Wives Day\"."
+  },
+  "sres177": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the 200th anniversary of the incorporation of the city of Vicksburg, Mississippi, and the historical significance of the city."
+  },
+  "sres179": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing and supporting the goals and ideals of National Sexual Assault Awareness and Prevention Month."
+  },
+  "sres184": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of April 2025 as \"National Child Abuse Prevention Month\", and the goals and ideals of National Child Abuse Prevention Month."
+  },
+  "sres185": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of April 21 through April 25, 2025, as \"National Home Visiting Week\"."
+  },
+  "sres186": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the mission and goals of National Fentanyl Awareness Day in 2025, including increasing individual and public awareness of the impact of fake or counterfeit fentanyl pills on families and young people."
+  },
+  "sres187": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution celebrating the 153rd anniversary of Arbor Day."
   },
   "sres191": {
    "names": [],
@@ -20399,6 +20693,12 @@
    "suggested": [],
    "title": "A resolution recognizing the 25th anniversary of the terrorist attacks of September 11, 2001, honoring the memory of the victims, recognizing the courage and sacrifice of the heroes who answered the call to serve, acknowledging the charitable organizations that continue to support survivors and victims' families, and reaffirming the enduring commitment of the United States to never forget."
   },
+  "sres86": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A resolution expressing the sense of the Senate regarding United Nations General Assembly Resolution 2758 (XXVI) and the harmful conflation of China's \"One China Principle\" and the United States'\"One China Policy\"."
+  },
   "sres860": {
    "names": [],
    "stage": "first",
@@ -20794,6 +21094,12 @@
    "stage": "first",
    "suggested": [],
    "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar."
+  },
+  "sres98": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A resolution condemning Beijing's destruction of Hong Kong's democracy and rule of law."
   },
   "sres980": {
    "names": [],
