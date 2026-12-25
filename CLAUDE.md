@@ -32,6 +32,7 @@ node tests/pairs.test.mjs                                 # browser check of pai
 node tests/live.test.mjs                                  # browser check of the watcher's live file on the page
 node tests/data.test.mjs                                  # browser check of GitHub's copy against Cloudflare's
 node tests/search.test.mjs                                # browser check of page order and search
+node tests/desk.test.mjs                                  # browser check of bills on the President's desk
 node tests/card_text.test.mjs                             # browser check of headlines, More and official titles
 (cd worker && npm test)                                   # vote watcher tests (Node only, no packages)
 cd ios/DonnaCore && swift test                            # iOS rules and parity tests (also builds on Linux)

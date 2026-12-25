@@ -9,6 +9,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 ### Features
 
 - **A five-station progress line for every bill.** Introduced, Committee, First chamber, Second chamber, President. Hover or tap a station to see what happened there.
+- **Stalled bills stand out.** A bill that lost its latest floor vote has an [orange ring](#which-bills-show) with the vote above it, such as "Blocked in Senate, 49-50 (needed 60)".
 - **A popup over the next step.** It shows the latest floor action ("Senate cloture agreed 92-7, Dec 17") or when the chamber votes next ("Next session Dec 21, 9 AM ET"). A bill on the President's desk shows when it was presented and the last day to sign it ("Sign by Dec 30"): the tenth day after presentment, not counting Sundays. Once that passes, it says the outcome is awaited and names none. When a news report says the President signed or vetoed it and the record does not yet, it reads "Signed, not yet official" or "Vetoed, not yet official" in orange; the line itself does not move.
 - **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
 - **Descriptions.** A card shows two lines; **More** opens up to about 600 characters and a link to the bill on Congress.gov. Where Congress.gov has no description yet, the card shows the bill's official long title.
@@ -284,7 +285,7 @@ python3 -m unittest discover -s tests     # data scripts
 (cd ios/DonnaCore && swift test)          # iPhone app rules
 ```
 
-The page has four browser checks, which need Playwright:
+The page has six browser checks, which need Playwright:
 
 ```bash
 for t in tests/*.test.mjs; do node "$t"; done
