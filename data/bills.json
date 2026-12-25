@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T05:32:08Z",
+ "generatedAt": "2026-12-25T05:47:02Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -8233,7 +8233,9 @@
      "Became Public Law No: 119-147."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr4930",
@@ -8241,7 +8243,7 @@
    "number": "H.R. 4930",
    "origin": "house",
    "title": "To expand the sharing of information with respect to suspected violations of intellectual property rights in trade.",
-   "summary": "This bill expands the authority of U.S. Customs and Border Protection (CBP) to provide information to certain persons (e.g., trademark or copyright owners) regarding suspected violations of intellectual property rights in trade. Sponsored by Rep. Blake Moore (R-UT).",
+   "summary": "This bill expands the authority of U.S. Customs and Border Protection (CBP) to provide information to certain persons (e.g., trademark or copyright owners) regarding suspected violations of intellectual property rights in trade. Under current law, if CBP suspects that merchandise is being imported in violation of certain trademark and copyright laws, it may request assistance from specified persons when determining whether the merchandise is imported in violation of these laws. Sponsored by Rep. Blake Moore (R-UT).",
    "stage": "law",
    "updated": "2026-11-23",
    "next": "",
@@ -8352,7 +8354,9 @@
      "2026-08-10",
      "Held at the desk."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr8552",
@@ -8360,7 +8364,7 @@
    "number": "H.R. 8552",
    "origin": "house",
    "title": "Veterans’ Compensation Cost-of-Living Adjustment Act of 2026",
-   "summary": "This bill requires the Department of Veterans Affairs (VA) to increase the amounts payable for wartime disability compensation, additional compensation for dependents, the clothing allowance for certain disabled veterans, and dependency and indemnity compensation for surviving spouses and children. Sponsored by Rep. Morgan Luttrell (R-TX).",
+   "summary": "This bill requires the Department of Veterans Affairs (VA) to increase the amounts payable for wartime disability compensation, additional compensation for dependents, the clothing allowance for certain disabled veterans, and dependency and indemnity compensation for surviving spouses and children. Specifically, the VA must increase the amounts by the same percentage as the cost-of-living increase in benefits for Social Security recipients that is effective on December 1, 2026. The act requires the VA to publish the amounts payable, as increased, in the Federal Register. Sponsored by Rep. Morgan Luttrell (R-TX).",
    "stage": "law",
    "updated": "2026-11-23",
    "next": "",
@@ -8446,7 +8450,9 @@
      "2026-05-11",
      "Read twice and referred to the Committee on Veterans' Affairs."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr5284",
@@ -8454,7 +8460,7 @@
    "number": "H.R. 5284",
    "origin": "house",
    "title": "Claiming Age Clarity Act",
-   "summary": "This bill changes certain terms that are used by the Social Security Administration (SSA) to describe the ages at which a worker may claim Social Security retirement benefits. First, the SSA must use minimum monthly benefit age instead of early eligibility age . Sponsored by Rep. Lloyd Smucker (R-PA).",
+   "summary": "This bill changes certain terms that are used by the Social Security Administration (SSA) to describe the ages at which a worker may claim Social Security retirement benefits. First, the SSA must use minimum monthly benefit age instead of early eligibility age . This refers to the earliest age (62 under current law) at which a worker may claim benefits. (Currently, the benefit amount of a worker who claims benefits early is reduced to account for the longer period during which the worker is expected to receive benefits.) Sponsored by Rep. Lloyd Smucker (R-PA).",
    "stage": "law",
    "updated": "2026-11-20",
    "next": "",
@@ -8564,7 +8570,9 @@
      "2025-04-29",
      "Read twice and referred to the Committee on Finance."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr8352",
@@ -8572,7 +8580,7 @@
    "number": "H.R. 8352",
    "origin": "house",
    "title": "Criminal History Access Act of 2026",
-   "summary": "This act authorizes a new type of entity—peace officer standards and training agencies—to access criminal history record information maintained by the Federal Bureau of Investigation. Sponsored by Rep. Derek Schmidt (R-KS).",
+   "summary": "This act authorizes a new type of entity—peace officer standards and training agencies—to access criminal history record information maintained by the Federal Bureau of Investigation. The term peace officer standards and training agency means an agency of a state, the District of Columbia, or a U.S. territory that is authorized to set standards for the hiring, training, ethical conduct, and retention of its law enforcement officers through certification, licensing, or other similar qualification processes. Sponsored by Rep. Derek Schmidt (R-KS).",
    "stage": "law",
    "updated": "2026-11-20",
    "next": "",
@@ -8664,7 +8672,9 @@
      "Became Public Law No: 119-145."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr10159",
@@ -8672,7 +8682,7 @@
    "number": "H.R. 10159",
    "origin": "house",
    "title": "To authorize the Secretary of the Army to convey to the State of North Carolina a certain parcel of real property located at Fort Bragg, North Carolina, on which the State shall construct a veterans’ State home, and for other purposes.",
-   "summary": "This act authorizes the Department of the Army to transfer, without compensation or other consideration, all right, title, and interest to a specified 20-acre parcel of land on Fort Bragg to the State of North Carolina for the purpose of constructing a state home under the jurisdiction of the North... Sponsored by Rep. Richard Hudson (R-NC).",
+   "summary": "This act authorizes the Department of the Army to transfer, without compensation or other consideration, all right, title, and interest to a specified 20-acre parcel of land on Fort Bragg to the State of North Carolina for the purpose of constructing a state home under the jurisdiction of the North Carolina Department of Military and Veterans Affairs. (A state home is a home established by a state for veterans who are disabled by age, disease, or otherwise and are incapable of earning a living because of such disability. Sponsored by Rep. Richard Hudson (R-NC).",
    "stage": "law",
    "updated": "2026-11-20",
    "next": "",
@@ -8748,7 +8758,9 @@
      "Became Public Law No: 119-146."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr10167",
@@ -8756,7 +8768,7 @@
    "number": "H.R. 10167",
    "origin": "house",
    "title": "Common Cents Act",
-   "summary": "This act ends the production of the penny for general circulation, requires rounding to an amount divisible by five for the payment or transfer of cash, and allows the nickel to be composed of different material. Sponsored by Rep. Lisa McClain (R-MI).",
+   "summary": "This act ends the production of the penny for general circulation, requires rounding to an amount divisible by five for the payment or transfer of cash, and allows the nickel to be composed of different material. The Department of the Treasury must stop producing the penny, except to meet collector needs. The penny shall continue to be legal tender. Any person selling goods or services in a cash transaction, entering into other transfers of cash, or paying cash wages to an employee must round the payment up or down in accordance with the act. Sponsored by Rep. Lisa McClain (R-MI).",
    "stage": "law",
    "updated": "2026-11-20",
    "next": "",
@@ -8851,7 +8863,9 @@
      "2026-08-10",
      "Held at the desk."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr997",
@@ -8969,7 +8983,8 @@
      "2025-05-08",
      "Read twice and referred to the Committee on Finance."
     ]
-   ]
+   ],
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr1703",
@@ -9069,7 +9084,8 @@
      "Became Public Law No: 119-140."
     ],
     null
-   ]
+   ],
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr1945",
@@ -9077,7 +9093,7 @@
    "number": "H.R. 1945",
    "origin": "house",
    "title": "America's National Churchill Museum National Historic Landmark Act",
-   "summary": "This act designates the America’s National Churchill Museum, including the Winston Churchill Memorial, located at Westminster College in Fulton, Missouri, as the America’s National Churchill Museum National Historic Landmark. Sponsored by Rep. Robert Onder (R-MO).",
+   "summary": "This act designates the America’s National Churchill Museum, including the Winston Churchill Memorial, located at Westminster College in Fulton, Missouri, as the America’s National Churchill Museum National Historic Landmark. (Former British Prime Minister Winston Churchill gave a speech titled The Sinews of Peace , also widely known as the Iron Curtain Speech, at the college in 1946.) Sponsored by Rep. Robert Onder (R-MO).",
    "stage": "law",
    "updated": "2026-11-10",
    "next": "",
@@ -9179,7 +9195,9 @@
      "2025-02-20",
      "Read twice and referred to the Committee on Energy and Natural Resources."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "sconres37",
