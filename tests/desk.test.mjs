@@ -27,19 +27,22 @@ const LIST = { congress: 119, fields: ["type", "number", "title", "actionDate", 
 /* A companion of the pocket-vetoed bill, one step behind */
 POCKET.twin = { id: "s9", number: "S. 9", origin: "senate", title: "Desk Act", stage: "first", updated: "2026-12-01", tips: {}, how: "text" };
 POCKET.updated = "2026-12-30";
-writeFileSync(join(site, "data", "bills.js"), "window.TRACKER = " + JSON.stringify({ bills: [DESK, POCKET] }) + ";\n");
+/* Signed on the record, still waiting for its law number */
+const SIGNED = { ...DESK, id: "hr4", number: "H.R. 4", signBy: "", signed: true, tips: { law: "President signed the bill, Dec 22, 2026." } };
+writeFileSync(join(site, "data", "bills.js"), "window.TRACKER = " + JSON.stringify({ bills: [DESK, POCKET, SIGNED] }) + ";\n");
 /* in the news, so media buzz, which the page opens on, lists both */
-writeFileSync(join(site, "data", "buzz.js"), "window.BUZZ = " + JSON.stringify({ counts: { hr1: 1, hr2: 1 } }) + ";\n");
+writeFileSync(join(site, "data", "buzz.js"), "window.BUZZ = " + JSON.stringify({ counts: { hr1: 1, hr2: 1, hr4: 1 } }) + ";\n");
 
 const browser = await chromium.launch();
 let failed = 0;
 
 /* What the popup reads at this moment, one entry to a line */
-async function open(now) {
+async function open(now, reports) {
   const context = await browser.newContext({ timezoneId: "America/Los_Angeles", locale: "en-US" });
   await context.route(/^https?:/, (route) => route.request().url().endsWith("/index.json") ? route.fulfill({ json: LIST }) : route.abort());
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date(now));
+  if (reports) await page.addInitScript((live) => { window.LIVE = live; }, { bills: {}, reports });
   await page.goto("file://" + join(site, "index.html"));
   return page;
 }
@@ -62,6 +65,23 @@ await check("the window is still open late on its last day, Eastern time", () =>
   ["Presented to the President, Dec 18", "Sign by Dec 30"]);
 await check("once the date passes, no outcome is guessed", () => popup("2026-12-31T05:30:00Z"),
   ["Window ended Dec 30. Awaiting the record"]);
+
+/* The watcher's live file: what the news reports and the record does not show yet */
+const reported = async (outcome, now = "2026-12-24T17:00:00Z") =>
+  open(now, [{ bill: "hr1", chamber: "President", outcome, outlets: ["AP"], at: "2026-12-24T16:00:00Z" }]);
+const reportedPopup = async (outcome, now) => lines((await reported(outcome, now)).locator("#hr1 .pop"));
+await check("a reported signing replaces the deadline, marked unofficial", () => reportedPopup("signed"),
+  ["Presented to the President, Dec 18", "Signed, not yet official"]);
+await check("so does a reported veto", () => reportedPopup("vetoed"), ["Presented to the President, Dec 18", "Vetoed, not yet official"]);
+await check("a report also replaces the note that the window ended", () => reportedPopup("signed", "2026-12-31T05:30:00Z"),
+  ["Presented to the President, Dec 18", "Signed, not yet official"]);
+await check("the line does not move on a report",
+  async () => (await reported("signed")).locator("#hr1 .main > .meter .track").getAttribute("aria-valuenow"), "80");
+
+await check("once the record shows the signature, no report is called unofficial", async () => {
+  const page = await open("2026-12-24T17:00:00Z", [{ bill: "hr4", chamber: "President", outcome: "signed", outlets: ["AP"], at: "2026-12-22T16:00:00Z" }]);
+  return [...await lines(page.locator("#hr4 .pop")), await page.locator("#hr4 .unofficial").count()];
+}, ["President signed, Dec 22", 0]);
 
 const LABEL = "Pocket vetoed by the President";
 const state = async (card) => [await card.locator(".main > .meter .track").getAttribute("aria-valuetext"),

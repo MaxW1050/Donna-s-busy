@@ -323,15 +323,25 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(failed.snapshot.tracker.bills[0].stage, "committee")
     }
 
-    func testAReportedSigningIsOnlyInHistoryAndOnlyForABillOnTheDesk() {
+    func testAReportedSigningChangesThePopupAndHistoryOnlyForABillOnTheDesk() {
         let report = LiveReport(bill: "hr1", chamber: "President", outcome: "signed", outlets: ["AP", "UPI"], at: "2026-12-20T19:59:00Z")
         let bill = Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "A bill", stage: "second", presented: true)
         let reported = rules(bill, live: LiveData(reports: [report]))
         XCTAssertEqual(reported.history(bill).map { $0.runs.map(\.text).joined() }, ["AP and UPI report the President signed this bill. Not yet official."])
         XCTAssertEqual(reported.meter(bill, withPopup: true).step, rules(bill).meter(bill, withPopup: true).step)
 
+        let desk = Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "A bill", stage: "second",
+                        tips: ["law": "Presented to the President, Dec 18."], presented: true, signBy: "2026-12-30")
+        for outcome in ["signed", "vetoed"] {
+            let said = LiveReport(bill: "hr1", chamber: "President", outcome: outcome, outlets: ["AP"], at: "2026-12-20T19:59:00Z")
+            let popup = rules(desk, live: LiveData(reports: [said])).meter(desk, withPopup: true).popup
+            let text = popup?.runs.map(\.text).joined().replacingOccurrences(of: "\u{a0}", with: " ")
+            XCTAssertEqual(text, "Presented to the President, Dec 18\n\(outcome.capitalized), not yet official")
+        }
+
         for settled in [Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "A bill", stage: "second"),
                         Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "A bill", stage: "law", presented: true),
+                        Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "A bill", stage: "second", presented: true, signed: true),
                         Bill(id: "hr1", number: "H.R. 1", origin: "house", title: "A bill", stage: "second", presented: true, vetoed: true)] {
             XCTAssertFalse(rules(settled, live: LiveData(reports: [report])).hasHistory(settled))
         }
