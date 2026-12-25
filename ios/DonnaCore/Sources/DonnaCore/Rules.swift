@@ -533,8 +533,11 @@ public struct Rules: Sendable {
     private static let sessionLength: TimeInterval = 12 * 3600
 
     /// On the desk: when it was presented and the last day to sign or veto it. After that day the record decides the
-    /// outcome, so none is named here.
+    /// outcome, so none is named here, unless the news reports a signing or veto the record does not show yet.
     private func deskText(_ bill: Bill, law: String) -> String {
+        if let said = reports(bill).first(where: { $0.chamber == "President" }) {
+            return concise(law) + "\n" + glue(said.outcome.prefix(1).uppercased() + said.outcome.dropFirst() + ", not yet official")
+        }
         guard let signBy = bill.signBy, !signBy.isEmpty else { return concise(law) }
         let monthDay = String(Rules.formatDate(signBy).prefix { $0 != "," })
         return Rules.easternDay(now) > signBy ? glue("Window ended \(monthDay). Awaiting the record")
@@ -563,6 +566,10 @@ public struct Rules: Sendable {
 
     private func popRuns(_ text: String, _ bill: Bill) -> [Run] {
         if text == Rules.inSession { return [Run(text: text, bold: true, live: true)] }
+        if text.hasSuffix("not yet official"), let split = text.lastIndex(of: "\n") {
+            let start = text.index(after: split)  // the news's line is orange, like its History note
+            return [Run(text: String(text[..<start])), Run(text: String(text[start...]), live: true)]
+        }
         let ns = text as NSString
         if let m = Patterns.chamberWord.firstMatch(in: text, range: Text.fullRange(text)) {
             let word = ns.substring(with: m.range(at: 1))
@@ -673,14 +680,14 @@ public struct Rules: Sendable {
         bill.events.count - (latestIndex(bill) == nil ? 0 : 1) > 0 || !reports(bill).isEmpty
     }
 
-    /// What the news reports for this bill, while the bill still waits on that chamber, or for a signing or veto while it
-    /// is on the President's desk.
+    /// What the news reports for this bill, while the bill still waits on that chamber, or for a signing or veto until
+    /// the record shows either.
     private func reports(_ bill: Bill) -> [LiveReport] {
         // The bill as the rules hold it, so an official result already applied hides the report.
         let current = byID[bill.id] ?? bill
         return (snapshot.live?.reports ?? []).filter { report in
             report.bill == bill.id && (report.chamber == "President"
-                ? current.presented == true && current.stage != "law" && current.vetoed != true
+                ? current.presented == true && current.signed != true && current.stage != "law" && current.vetoed != true
                 : Rules.waitingStage(current, chamber: report.chamber) != nil)
         }
     }

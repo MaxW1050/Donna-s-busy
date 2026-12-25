@@ -215,12 +215,16 @@
      the originating chamber prepares the final copy and its leaders sign it. */
   const preparing = (b) => b.cleared && !b.presented && !concurrent(b);
   /* On the desk: when it was presented and the last day to sign or veto it (not counting Sundays, worked out by
-     scripts/update_bills.py). After that day the record decides the outcome, so none is named here. */
+     scripts/update_bills.py). After that day the record decides the outcome, so none is named here, unless the news
+     reports a signing or veto the record does not show yet. */
   const monthDay = (iso) => ET_DAY.format(new Date(iso + "T12:00:00Z"));  // "Dec 30": noon UTC is the same day in Eastern time
   function deskText(b) {
+    const said = reportsFor(b).find((r) => r.chamber === "President");
+    const under = (line) => concise(b.tips.law) + "\n" + glue(line);
+    if (said) return under(said.outcome.charAt(0).toUpperCase() + said.outcome.slice(1) + ", not yet official");
     if (!b.signBy) return concise(b.tips.law);
     return easternDay(Date.now()) > b.signBy ? glue("Window ended " + monthDay(b.signBy) + ". Awaiting the record")
-      : concise(b.tips.law) + "\n" + glue("Sign by " + monthDay(b.signBy));
+      : under("Sign by " + monthDay(b.signBy));
   }
   function popText(b, i) {
     if (preparing(b)) return "Being prepared for the President";
@@ -242,6 +246,8 @@
   /* A popup that opens with "House" or "Senate" colors that word by the party in control of the chamber */
   function popHtml(b, text) {
     if (text === IN_SESSION) return '<b class="live">' + text + "</b>";  // orange
+    const u = text.match(/^([\s\S]*\n)(.*not yet official)$/);  // the news's line is orange, like its History note
+    if (u) return esc(u[1]) + '<span class="live">' + esc(u[2]) + "</span>";
     const m = text.match(/^(House|Senate)\b([\s\S]*)$/);
     return m ? partyWord(b, m[1]) + esc(m[2]) : esc(text);
   }
@@ -399,11 +405,12 @@
 
   /* What the news reports and the official record does not show yet: its own line in the history, in orange */
   const nameList = (names) => names.length < 3 ? names.join(" and ") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  const reportsFor = (b) => ((window.LIVE && window.LIVE.reports) || [])
+    .filter((r) => r.bill === b.id && (r.chamber === "President"
+      ? b.presented && !b.signed && b.stage !== "law" && !b.vetoed  // a signing or veto: until the record shows either
+      : waitingFor(b, r.chamber)));
   function unofficial(b) {
-    return ((window.LIVE && window.LIVE.reports) || [])
-      .filter((r) => r.bill === b.id && (r.chamber === "President"
-        ? b.presented && b.stage !== "law" && !b.vetoed  // a signing or veto: while the bill is on the President's desk
-        : waitingFor(b, r.chamber)))
+    return reportsFor(b)
       .map((r) => '<li class="unofficial"><time datetime="' + esc(r.at) + '">' + fmt(easternDay(r.at)) + "</time><span>" +
         esc(nameList(r.outlets) + (r.outlets.length > 1 ? " report the " : " reports the ") + r.chamber + " " + r.outcome + " this bill. Not yet official.") + "</span></li>")
       .join("");
@@ -480,7 +487,7 @@
         const presented = r[at.stage] !== "law" && /^(Presented to|Signed by) President/.test(action), pocket = r[at.veto] === "pocket" || /^Pocket Vetoed/i.test(action);
         /* shaped like the page's own bills, so it is drawn the same way; it has no summary or history */
         const o = { id, congress: list.congress, number: prefix + " " + r[at.number], title: r[at.title], origin, stage: r[at.stage],
-          updated: r[at.actionDate], status: action, vetoed: pocket || r[at.veto] === "veto" || /^Vetoed by President/.test(action), overridden: r[at.veto] === "override", pocketVetoed: pocket, vetoFinal: pocket, presented,
+          updated: r[at.actionDate], status: action, vetoed: pocket || r[at.veto] === "veto" || /^Vetoed by President/.test(action), overridden: r[at.veto] === "override", pocketVetoed: pocket, vetoFinal: pocket, presented, signed: /^Signed by President/.test(action),
           cleared: presented || /^Cleared for White House/.test(action), summary: "", events: [], tips: {}, short: true,
           congressUrl: "https://www.congress.gov/bill/" + ordinal(list.congress) + "-congress/" + slug + "/" + r[at.number] };
         prep(o);

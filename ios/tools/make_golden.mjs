@@ -71,7 +71,7 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
       else if (n.nodeName === "BR") out.push([]);
       else if (n.nodeName === "A") continue;
       else if (n.nodeName === "B") push(n.textContent, partyOf(n), true, n.classList.contains("live"));
-      else push(n.textContent, partyOf(n), false, false);
+      else push(n.textContent, partyOf(n), false, n.classList.contains("live"));
     }
     return out;
   }

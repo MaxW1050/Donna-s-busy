@@ -649,7 +649,7 @@
      "station": 4,
      "runs": [
       {
-       "text": "Presented to the President, Dec 18",
+       "text": "Window ended Dec 19. Awaiting the record",
        "party": null,
        "bold": false,
        "live": false
@@ -1514,10 +1514,16 @@
      "station": 4,
      "runs": [
       {
-       "text": "Window ended Dec 15. Awaiting the record",
+       "text": "Presented to the President, Dec 18\n",
        "party": null,
        "bold": false,
        "live": false
+      },
+      {
+       "text": "Signed, not yet official",
+       "party": null,
+       "bold": false,
+       "live": true
       }
      ]
     }

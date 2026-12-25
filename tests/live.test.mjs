@@ -84,9 +84,9 @@ await test("two outlets are named together", async () => {
 
 /* A bill on the President's desk */
 const DESK = data("bills").bills.find((b) => b.presented && b.stage !== "law" && !b.vetoed).id;
-const meterOf = (page) => page.$eval(`#${DESK} .main > .meter`, (m) => m.outerHTML);
+const meterOf = (page) => page.$eval(`#${DESK} .main > .meter`, (m) => { const copy = m.cloneNode(true); copy.querySelector(".pop")?.remove(); return copy.outerHTML; });
 
-await test("a reported signing is written in History and nothing on the progress line changes", async () => {
+await test("a reported signing shows in History and the popup, and the progress line does not move", async () => {
   const world = { live: copy("20:00:00") };
   const page = await open(world);
   await later(page, 1);
@@ -96,6 +96,7 @@ await test("a reported signing is written in History and nothing on the progress
   assert.deepEqual(await page.$$eval(`#${DESK} .hist li.unofficial`, (li) => li.map((x) => x.lastChild.textContent)),
     ["AP and UPI report the President signed this bill. Not yet official."]);
   assert.equal(await meterOf(page), before);
+  assert.match(await page.$eval(`#${DESK} .main .pop`, (pop) => pop.textContent), /\nSigned, not yet official$/);
 });
 
 await test("a reported veto is not shown for a bill that is not on the President's desk", async () => {

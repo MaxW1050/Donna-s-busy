@@ -9,7 +9,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 ### Features
 
 - **A five-station progress line for every bill.** Introduced, Committee, First chamber, Second chamber, President. Hover or tap a station to see what happened there.
-- **A popup over the next step.** It shows the latest floor action ("Senate cloture agreed 92-7, Dec 17") or when the chamber votes next ("Next session Dec 21, 9 AM ET"). A bill on the President's desk shows when it was presented and the last day to sign it ("Sign by Dec 30"): the tenth day after presentment, not counting Sundays. Once that passes, it says the outcome is awaited and names none.
+- **A popup over the next step.** It shows the latest floor action ("Senate cloture agreed 92-7, Dec 17") or when the chamber votes next ("Next session Dec 21, 9 AM ET"). A bill on the President's desk shows when it was presented and the last day to sign it ("Sign by Dec 30"): the tenth day after presentment, not counting Sundays. Once that passes, it says the outcome is awaited and names none. When a news report says the President signed or vetoed it and the record does not yet, it reads "Signed, not yet official" or "Vetoed, not yet official" in orange; the line itself does not move.
 - **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
 - **Media buzz.** The page opens on the bills news headlines mentioned this past week, most mentioned first. **Recently moved** shows the 25 newest instead. Search finds any other bill.
 - **Companion bills.** When the House and Senate hold identical bills, the page shows both lines and makes clear only one can be signed.
@@ -204,7 +204,7 @@ flowchart TD
 - The Senate's feeds do not show when a vote is ordered, so a Senate report counts only for a bill with Senate action that day.
 - A report stays until the official record or the bill's own history replaces it. A newer headline saying the opposite replaces it too. A wrong report, or a "rejected" that never changes the bill's step, can stay until the Congress ends.
 - A news report never moves a bill's line. Only an official result does.
-- A signing or veto is reported too, for a bill on the President's desk, from news published since it got there: the history reads "AP reports the President signed this bill. Not yet official." Nothing on the progress line or its popups changes. The report goes once the record shows the bill became law or was vetoed. While any bill is on the desk the news feeds are read every 15 minutes, in session or not.
+- A signing or veto is reported too, for a bill on the President's desk, from news published since it got there: the history reads "AP reports the President signed this bill. Not yet official." The popup over the President station reads "Signed, not yet official" (or "Vetoed, not yet official") in place of the deadline; the progress line does not move. The report goes once the record shows the bill became law or was vetoed. While any bill is on the desk the news feeds are read every 15 minutes, in session or not.
 
 ### Popup text
 
