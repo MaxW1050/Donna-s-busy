@@ -1633,6 +1633,16 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 2407 State Route 71, Suite 1, in Spring Lake, New Jersey, as the \"James J. Howard Post Office\"."
   },
+  "hr144": {
+   "names": [
+    "tva transparency act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "tva transparency act"
+   ],
+   "title": "Tennessee Valley Authority Salary Transparency Act"
+  },
   "hr1442": {
    "names": [],
    "stage": "first",
@@ -1844,6 +1854,14 @@
    "suggested": [],
    "title": "NORRA of 2025"
   },
+  "hr153": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "disaster assistance act"
+   ],
+   "title": "Post-Disaster Assistance Online Accountability Act"
+  },
   "hr1531": {
    "names": [
     "protect act",
@@ -2051,6 +2069,16 @@
     "disability employment act"
    ],
    "title": "ThinkDIFFERENTLY About Disability Employment Act"
+  },
+  "hr164": {
+   "names": [
+    "power act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "power act"
+   ],
+   "title": "POWER Act of 2025"
   },
   "hr1640": {
    "names": [
@@ -2604,6 +2632,16 @@
    ],
    "title": "Amtrak Transparency and Accountability for Passengers and Taxpayers Act"
   },
+  "hr189": {
+   "names": [
+    "sec leasing act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "sec leasing act"
+   ],
+   "title": "Securities and Exchange Commission Real Estate Leasing Authority Revocation Act"
+  },
   "hr1897": {
    "names": [
     "esa bill",
@@ -2655,6 +2693,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Anti-CBDC Surveillance State Act"
+  },
+  "hr192": {
+   "names": [
+    "amtrak bonus disclosure act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "amtrak bonus disclosure act"
+   ],
+   "title": "Amtrak Executive Bonus Disclosure Act"
   },
   "hr1945": {
    "enacted": "2026-11-10",
@@ -2829,6 +2877,16 @@
    ],
    "title": "Stop Secret Spending Act of 2025"
   },
+  "hr207": {
+   "names": [
+    "shark act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "shark act"
+   ],
+   "title": "SHARKED Act of 2025"
+  },
   "hr2071": {
    "names": [
     "shrimp act"
@@ -2864,6 +2922,18 @@
     "dc police bill"
    ],
    "title": "Protecting Our Nation\u2019s Capital Emergency Act"
+  },
+  "hr21": {
+   "names": [
+    "born alive act",
+    "born alive abortion act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "born alive act",
+    "born alive abortion act"
+   ],
+   "title": "Born-Alive Abortion Survivors Protection Act"
   },
   "hr2102": {
    "names": [
@@ -3296,6 +3366,16 @@
     "paid act"
    ],
    "title": "Ensuring Workers Get PAID Act of 2025"
+  },
+  "hr23": {
+   "names": [
+    "icc counteraction act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "icc counteraction act"
+   ],
+   "title": "Illegitimate Court Counteraction Act"
   },
   "hr2302": {
    "enacted": "2026-12-02",
@@ -4034,6 +4114,12 @@
    ],
    "title": "Homes for Heroes Act"
   },
+  "hr28": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Protection of Women and Girls in Sports Act of 2025"
+  },
   "hr2804": {
    "names": [],
    "stage": "committee",
@@ -4185,9 +4271,7 @@
   },
   "hr29": {
    "dead": true,
-   "names": [
-    "laken riley act"
-   ],
+   "names": [],
    "stage": "first",
    "suggested": [
     "laken riley act"
@@ -4299,6 +4383,16 @@
     "retirement savings act"
    ],
    "title": "Protecting Prudent Investment of Retirement Savings Act"
+  },
+  "hr30": {
+   "names": [
+    "violence against women act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "violence against women act"
+   ],
+   "title": "Preventing Violence Against Women by Illegal Aliens Act"
   },
   "hr301": {
    "names": [],
@@ -4564,6 +4658,12 @@
    "stage": "second",
    "suggested": [],
    "title": "Mammoth Cave National Park Boundary Adjustment Act of 2026"
+  },
+  "hr33": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To amend the Internal Revenue Code of 1986 to provide special rules for the taxation of certain residents of Taiwan with income from sources within the United States."
   },
   "hr3301": {
    "names": [],
@@ -13115,6 +13215,12 @@
    "suggested": [],
    "title": "Providing for the expenses of certain committees of the House of Representatives in the One Hundred Nineteenth Congress."
   },
+  "hres21": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
   "hres237": {
    "names": [],
    "stage": "committee",
@@ -13176,6 +13282,12 @@
    "suggested": [],
    "title": "Dismissing the election contest relating to the office of Representative from the Twenty-eighth Congressional District of Texas."
   },
+  "hres31": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
   "hres310": {
    "names": [],
    "stage": "first",
@@ -13218,17 +13330,47 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 276) to rename the Gulf of Mexico as the \u2018\u2018Gulf of America\u201d, and providing for consideration of the bill (H.R. 881) to establish Department of Homeland Security funding restrictions on institutions of higher education that have a relationship with Confucius Institutes, and for other purposes."
   },
+  "hres38": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
+  "hres39": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Ranking a Member on a certain standing committee of the House of Representatives."
+  },
+  "hres40": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
   "hres405": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 2240) to require the Attorney General to develop reports relating to violent attacks against law enforcement officers, and for other purposes; providing for consideration of the bill (H.R. 2243) to amend title 18, United States Code, to improve the Law Enforcement Officer Safety Act and provisions relating to the carrying of concealed weapons by law enforcement officers, and for other purposes; and providing for consideration of the bill (H.R. 2255) to allow Federal law enforcement officers to purchase retired service weapons, and for other purposes."
   },
+  "hres42": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
   "hres426": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Providing for consideration of the joint resolution (S.J. Res. 13) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of the Comptroller of the Currency of the Department of the Treasury relating to the review of applications under the Bank Merger Act; providing for consideration of the joint resolution (S.J. Res. 31) providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Review of Final Rule Reclassification of Major Sources as Area Sources Under Section 112 of the Clean Air Act\"; and waiving a requirement of clause 6(a) of rule XIII with respect to consideration of certain resolutions reported from the Committee on Rules."
+  },
+  "hres43": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for the attendance of the House at the Inaugural Ceremonies of the President and Vice President of the United States."
   },
   "hres430": {
    "names": [],
@@ -13253,6 +13395,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 1) to provide for reconciliation pursuant to title II of H. Con. Res. 14."
+  },
+  "hres44": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
   },
   "hres458": {
    "names": [],
@@ -13326,6 +13474,12 @@
    "suggested": [],
    "title": "Condemning the attacks on Minnesota lawmakers in Brooklyn Park and Champlin, Minnesota, and calling for unity and the rejection of political violence in Minnesota and across the United States."
   },
+  "hres53": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 471) to expedite under the National Environmental Policy Act of 1969 and improve forest management activities on National Forest System lands, on public lands under the jurisdiction of the Bureau of Land Management, and on Tribal lands to return resilience to overgrown, fire-prone forested lands, and for other purposes, and providing for consideration of the bill (S. 5) to require the Secretary of Homeland Security to take into custody aliens who have been charged in the United States with theft, and for other purposes."
+  },
   "hres530": {
    "names": [],
    "stage": "first",
@@ -13343,6 +13497,18 @@
    "stage": "first",
    "suggested": [],
    "title": "Ranking a Certain Member on a certain standing committee of the House of Representatives."
+  },
+  "hres54": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
+  "hres55": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
   },
   "hres566": {
    "names": [],
@@ -15342,9 +15508,7 @@
    "title": "Veteran Burial Timeliness and Death Certificate Accountability Act"
   },
   "s2314": {
-   "names": [
-    "shark bill"
-   ],
+   "names": [],
    "stage": "committee",
    "suggested": [
     "shark bill"
@@ -16881,6 +17045,18 @@
    "suggested": [],
    "title": "National Programmable Cloud Laboratories Network Act of 2025"
   },
+  "s347": {
+   "names": [
+    "brownfields act",
+    "brownfields reauthorization act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "brownfields act",
+    "brownfields reauthorization act"
+   ],
+   "title": "Brownfields Reauthorization Act of 2025"
+  },
   "s3475": {
    "dead": true,
    "names": [],
@@ -18221,6 +18397,17 @@
    "suggested": [],
    "title": "Making America's Food Safer Act"
   },
+  "s5": {
+   "enacted": "2025-01-29",
+   "names": [
+    "laken riley act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "laken riley act"
+   ],
+   "title": "Laken Riley Act"
+  },
   "s5026": {
    "names": [],
    "stage": "committee",
@@ -18638,6 +18825,15 @@
    "stage": "second",
    "suggested": [],
    "title": "A bill to extend the authority of the Export-Import Bank of the United States, and for other purposes."
+  },
+  "s6": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "born alive act",
+    "born alive abortion act"
+   ],
+   "title": "Born-Alive Abortion Survivors Protection Act"
   },
   "s601": {
    "names": [],
@@ -20466,6 +20662,12 @@
    "suggested": [],
    "title": "A resolution recognizing June 2, 2025, as the 39th anniversary of C-SPAN chronicling democracy in the Senate."
   },
+  "sres26": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to constitute the majority party's membership on certain committees for the One Hundred Nineteenth Congress, or until their successors are chosen."
+  },
   "sres262": {
    "names": [],
    "stage": "first",
@@ -20489,6 +20691,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing the 250th birthday of the United States Army."
+  },
+  "sres27": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the North Dakota State University Bison football team for winning the 2024 National Collegiate Athletic Association Division I Football Championship Subdivision title."
   },
   "sres270": {
    "names": [],
@@ -20561,6 +20769,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution condemning the rise in ideologically motivated attacks on Jewish individuals in the United States, including the recent violent assault in Boulder, Colorado, and reaffirming the commitment of the Senate to combating antisemitism and politically motivated violence."
+  },
+  "sres29": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "An original resolution expressing the sense of the Senate that the President of the United States possesses legal authority under existing law to take immediate and necessary action to secure the southwest border of the United States."
   },
   "sres290": {
    "names": [],
@@ -20688,6 +20902,12 @@
    "suggested": [],
    "title": "A resolution recognizing the 250th anniversary of the postal service of the United States."
   },
+  "sres34": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the Washington University in St. Louis Bears women's soccer team for winning the 2024 NCAA Division III Women's Soccer Championship."
+  },
   "sres340": {
    "names": [],
    "stage": "first",
@@ -20766,6 +20986,12 @@
    "suggested": [],
    "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar."
   },
+  "sres38": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to constitute the majority party's membership on certain committees for the One Hundred Nineteenth Congress, or until their successors are chosen."
+  },
   "sres383": {
    "names": [],
    "stage": "first",
@@ -20783,6 +21009,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing September 16, 2025, as \"National Voter Registration Day\"."
+  },
+  "sres39": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the observation of National Trafficking and Modern Slavery Prevention Month during the period beginning on January 1, 2025, and ending on February 1, 2025, to raise awareness of, and opposition to, human trafficking and modern slavery."
   },
   "sres391": {
    "names": [],
@@ -20826,6 +21058,12 @@
    "suggested": [],
    "title": "A resolution congratulating the people of North Macedonia on the 34th anniversary of their independence and celebrating the 30th anniversary of diplomatic relations between North Macedonia and the United States."
   },
+  "sres40": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the 80th anniversary of the liberation of the Auschwitz extermination camp in Nazi-occupied Poland and International Holocaust Remembrance Day."
+  },
   "sres400": {
    "names": [],
    "stage": "first",
@@ -20849,6 +21087,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "A resolution recognizing the 74th anniversary of the signing of the Mutual Defense Treaty between the United States and the Philippines and the strong bilateral security alliance between our two nations in the wake of escalating aggression and political lawfare by the People's Republic of China in the South China Sea."
+  },
+  "sres41": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution authorizing the Sergeant at Arms and Doorkeeper of the Senate to conduct quarterly blood donation drives during the 119th Congress."
   },
   "sres412": {
    "names": [],
@@ -21012,6 +21256,12 @@
    "suggested": [],
    "title": "A resolution designating the week beginning on October 12, 2025, as \"National Wildlife Refuge Week\"."
   },
+  "sres45": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the contributions of Catholic schools in the United States and celebrating the 51st annual National Catholic Schools Week."
+  },
   "sres452": {
    "names": [],
    "stage": "first",
@@ -21047,6 +21297,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the strategic importance of the C5+1 diplomatic platform and recognizing the deepening partnership between the United States and the nations of Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, and Uzbekistan."
+  },
+  "sres46": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution raising awareness and encouraging the prevention of stalking by designating January 2025 as \"National Stalking Awareness Month\"."
   },
   "sres463": {
    "names": [],
@@ -21120,6 +21376,12 @@
    "suggested": [],
    "title": "A resolution supporting the goals and ideals of Red Ribbon Week during the period of October 23 through October 31, 2025."
   },
+  "sres48": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating The Ohio State University football team for winning the 2025 College Football Playoff National Championship."
+  },
   "sres482": {
    "names": [],
    "stage": "first",
@@ -21149,6 +21411,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution commending Delta State University in Cleveland, Mississippi, for 100 years of service to the State of Mississippi and the United States."
+  },
+  "sres49": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week beginning February 3, 2025, as \"National Tribal Colleges and Universities Week\"."
   },
   "sres492": {
    "names": [],
@@ -21185,6 +21453,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring Dr. Jane Goodall and her legacy as an ethologist, conservationist, and activist."
+  },
+  "sres50": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of February 3 through 7, 2025, as \"National School Counseling Week\"."
   },
   "sres501": {
    "names": [],
@@ -21359,6 +21633,18 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating November 2025 as \"National Hospice and Palliative Care Month\"."
+  },
+  "sres55": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing January 2025 as \"National Mentoring Month\"."
+  },
+  "sres56": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating the University of Vermont men's soccer team on winning the 2024 National Collegiate Athletic Association Division I men's soccer national championship."
   },
   "sres566": {
    "names": [],
