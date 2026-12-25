@@ -558,6 +558,12 @@
    "suggested": [],
    "title": "La Paz County Solar Energy and Job Creation Act"
   },
+  "hr1044": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To amend Public Law 99\u2013338 with respect to Kaweah Project permits."
+  },
   "hr10443": {
    "names": [
     "abilityone bill"
@@ -1166,6 +1172,12 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 2407 State Route 71, Suite 1, in Spring Lake, New Jersey, as the \"James J. Howard Post Office\"."
   },
+  "hr1442": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To ban the sale of products with a high concentration of sodium nitrite to individuals, and for other purposes."
+  },
   "hr1450": {
    "names": [
     "ofac licensure act"
@@ -1175,6 +1187,12 @@
     "ofac licensure act"
    ],
    "title": "OFAC Licensure for Investigators Act"
+  },
+  "hr1455": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "ITS Codification Act"
   },
   "hr1458": {
    "names": [
@@ -1384,6 +1402,18 @@
    ],
    "title": "Flatside Wilderness Additions Act"
   },
+  "hr1618": {
+   "names": [
+    "precision agriculture act",
+    "precision agriculture satellite act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "precision agriculture act",
+    "precision agriculture satellite act"
+   ],
+   "title": "Precision Agriculture Satellite Connectivity Act"
+  },
   "hr1628": {
    "names": [
     "761st tank battalion bill",
@@ -1506,16 +1536,38 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 1200 William Street, Room 200, in Buffalo, New York, as the \"William J. Donovan Post Office Building\"."
   },
+  "hr1709": {
+   "names": [
+    "mobile cybersecurity act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "mobile cybersecurity act"
+   ],
+   "title": "Understanding Cybersecurity of Mobile Networks Act"
+  },
   "hr1716": {
    "names": [
-    "taiwan conflict bill"
+    "taiwan conflict bill",
+    "taiwan conflict deterrence bill"
    ],
    "stage": "first",
    "suggested": [
     "taiwan bill",
-    "taiwan conflict bill"
+    "taiwan conflict bill",
+    "taiwan conflict deterrence bill"
    ],
    "title": "Taiwan Conflict Deterrence Act of 2025"
+  },
+  "hr1717": {
+   "names": [
+    "communications security act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "communications security act"
+   ],
+   "title": "Communications Security Act"
   },
   "hr1721": {
    "names": [],
@@ -1616,6 +1668,34 @@
     "world bank bill"
    ],
    "title": "Aligning SEC Regulations for the World Bank\u2019s International Development Association Act"
+  },
+  "hr1765": {
+   "names": [
+    "wireless leadership act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "wireless leadership act"
+   ],
+   "title": "Promoting United States Wireless Leadership Act of 2025"
+  },
+  "hr1766": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "cybersecurity act"
+   ],
+   "title": "NTIA Policy and Cybersecurity Coordination Act"
+  },
+  "hr1770": {
+   "names": [
+    "consumer safety act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "consumer safety act"
+   ],
+   "title": "Consumer Safety Technology Act"
   },
   "hr178": {
    "names": [],
@@ -1865,6 +1945,18 @@
    ],
    "title": "Edith Nourse Rogers STEM Scholarship Opportunity Act"
   },
+  "hr2037": {
+   "names": [
+    "open ran act",
+    "open ran outreach act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "open ran act",
+    "open ran outreach act"
+   ],
+   "title": "Open RAN Outreach Act"
+  },
   "hr204": {
    "names": [],
    "stage": "first",
@@ -2021,6 +2113,16 @@
     "intelligence rotational assignment act"
    ],
    "title": "DHS Intelligence Rotational Assignment Program and Law Enforcement Support Act"
+  },
+  "hr2215": {
+   "names": [
+    "salem maritime act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "salem maritime act"
+   ],
+   "title": "Salem Maritime National Historical Park Redesignation and Boundary Study Act"
   },
   "hr224": {
    "names": [
@@ -2782,6 +2884,18 @@
    "suggested": [],
    "title": "To provide for the equitable settlement of certain Indian land disputes regarding land in Illinois, and for other purposes."
   },
+  "hr2835": {
+   "names": [
+    "small bank bill",
+    "small bank holding bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "small bank bill",
+    "small bank holding bill"
+   ],
+   "title": "Small Bank Holding Company Relief Act"
+  },
   "hr2844": {
    "names": [
     "voluntary protection program act"
@@ -3225,6 +3339,12 @@
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 340 East 1st Street in Tustin, California, as the \"Ursula Ellen Kennedy Post Office Building\"."
   },
+  "hr3351": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Improving Access to Small Business Information Act"
+  },
   "hr3357": {
    "names": [
     "multi class share act"
@@ -3240,6 +3360,12 @@
    "stage": "law",
    "suggested": [],
    "title": "To authorize the President to award the Medal of Honor to James Capers, Jr., for acts of valor as a member of the Marine Corps during the Vietnam War."
+  },
+  "hr3382": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Small Entity Update Act"
   },
   "hr3383": {
    "names": [],
@@ -3258,6 +3384,16 @@
    "stage": "second",
    "suggested": [],
    "title": "To designate the facility of the United States Postal Service located at 12208 North 19th Avenue in Phoenix, Arizona, as the \"Officer Zane T. Coolidge Post Office\"."
+  },
+  "hr3395": {
+   "names": [
+    "ipo cost act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ipo cost act"
+   ],
+   "title": "Middle Market IPO Cost Act"
   },
   "hr3400": {
    "names": [
@@ -3574,6 +3710,16 @@
    "suggested": [],
    "title": "Protect LNG Act of 2025"
   },
+  "hr3613": {
+   "names": [
+    "foreign military sales act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "foreign military sales act"
+   ],
+   "title": "Streamlining Foreign Military Sales Act of 2025"
+  },
   "hr3616": {
    "names": [
     "reliability act"
@@ -3630,6 +3776,16 @@
    ],
    "title": "Electric Supply Chain Act"
   },
+  "hr3645": {
+   "names": [
+    "access act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "access act"
+   ],
+   "title": "ACCESS Act of 2025"
+  },
   "hr3657": {
    "names": [
     "hydropower licensing act"
@@ -3649,6 +3805,12 @@
     "pipeline review act"
    ],
    "title": "Improving Interagency Coordination for Pipeline Reviews Act"
+  },
+  "hr3672": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Securities Research Modernization Act"
   },
   "hr3673": {
    "names": [],
@@ -3841,6 +4003,18 @@
    "stage": "first",
    "suggested": [],
    "title": "Modernizing All Veterans and Survivors"
+  },
+  "hr3858": {
+   "names": [
+    "sport fish bill",
+    "sport fish restoration bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "sport fish bill",
+    "sport fish restoration bill"
+   ],
+   "title": "Sport Fish Restoration, Recreational Boating Safety, and Wildlife Restoration Act of 2025"
   },
   "hr3863": {
    "names": [
@@ -4089,6 +4263,16 @@
    ],
    "title": "Small Business Relief Act"
   },
+  "hr4140": {
+   "names": [
+    "burma gap act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "burma gap act"
+   ],
+   "title": "Burma GAP Act"
+  },
   "hr4171": {
    "names": [],
    "stage": "committee",
@@ -4332,6 +4516,18 @@
    "suggested": [],
    "title": "YALI Act of 2025"
   },
+  "hr4335": {
+   "names": [
+    "abraham accords act",
+    "abraham accords defense act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "abraham accords act",
+    "abraham accords defense act"
+   ],
+   "title": "Abraham Accords Defense Against Terror Act"
+  },
   "hr4346": {
    "names": [],
    "stage": "committee",
@@ -4440,6 +4636,16 @@
     "burma act"
    ],
    "title": "No New Burma Funds Act"
+  },
+  "hr4427": {
+   "names": [
+    "syria sanctions act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "syria sanctions act"
+   ],
+   "title": "Syria Sanctions Accountability Act of 2025"
   },
   "hr4429": {
    "names": [
@@ -4636,6 +4842,14 @@
     "grain standards act"
    ],
    "title": "United States Grain Standards Reauthorization Act of 2025"
+  },
+  "hr4552": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [
+    "transportation bill"
+   ],
+   "title": "Transportation, Housing and Urban Development, and Related Agencies Appropriations Act, 2026"
   },
   "hr4553": {
    "names": [],
@@ -6139,6 +6353,12 @@
     "pueblo lands act"
    ],
    "title": "Albuquerque Indian School Act of 2025"
+  },
+  "hr618": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Apex Area Technical Corrections Act"
   },
   "hr6194": {
    "names": [],
@@ -9289,9 +9509,7 @@
    "title": "Small Business Technological Advancement Act"
   },
   "hr9170": {
-   "names": [
-    "transportation bill"
-   ],
+   "names": [],
    "stage": "introduced",
    "suggested": [
     "transportation bill"
@@ -10714,6 +10932,34 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 2913) to authorize support for Ukraine, and for other purposes."
   },
+  "hres580": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 4016) making appropriations for the Department of Defense for the fiscal year ending September 30, 2026, and for other purposes; providing for consideration of the bill (H.R. 3633) to provide for a system of regulation of the offer and sale of digital commodities by the Securities and Exchange Commission and the Commodity Futures Trading Commission, and for other purposes; providing for consideration of the bill (H.R. 1919) to amend the Federal Reserve Act to prohibit the Federal reserve banks from offering certain products or services directly to an individual, to prohibit the use of central bank digital currency for monetary policy, and for other purposes; providing for consideration of the bill (S. 1582) to provide for the regulation of payment stablecoins, and for other purposes; and waiving a requirement of clause 6(a) of rule XIII with respect to consideration of certain resolutions reported from the Committee on Rules."
+  },
+  "hres589": {
+   "names": [
+    "epstein documents bill"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "epstein documents bill"
+   ],
+   "title": "Providing for the public release of certain documents, records, and communications related to the investigation of Jeffrey Epstein."
+  },
+  "hres590": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Relating to consideration of the Senate amendment to the bill (H.R. 4) to rescind certain budget authority proposed to be rescinded in special messages transmitted to the Congress by the President on June 3, 2025, in accordance with section 1012(a) of the Congressional Budget and Impoundment Control Act of 1974."
+  },
+  "hres600": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
   "hres605": {
    "names": [],
    "stage": "introduced",
@@ -11088,12 +11334,14 @@
   "s1098": {
    "names": [
     "opioid overdose bill",
-    "opioid overdose data bill"
+    "opioid overdose data bill",
+    "opioid overdose data collection bill"
    ],
    "stage": "committee",
    "suggested": [
     "opioid overdose bill",
-    "opioid overdose data bill"
+    "opioid overdose data bill",
+    "opioid overdose data collection bill"
    ],
    "title": "Opioid Overdose Data Collection Enhancement Act"
   },
@@ -11623,6 +11871,16 @@
     "tribal evidence act"
    ],
    "title": "Tribal Access to Electronic Evidence Act"
+  },
+  "s1582": {
+   "names": [
+    "stablecoin act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "stablecoin act"
+   ],
+   "title": "GENIUS Act"
   },
   "s1591": {
    "names": [],
@@ -12468,6 +12726,12 @@
    ],
    "title": "Space Exploration Research Act"
   },
+  "s2354": {
+   "names": [],
+   "stage": "introduced",
+   "suggested": [],
+   "title": "Commerce, Justice, Science, and Related Agencies Appropriations Act, 2026"
+  },
   "s2355": {
    "names": [],
    "stage": "committee",
@@ -12634,9 +12898,7 @@
    "title": "Interstate Transport Act of 2025"
   },
   "s2465": {
-   "names": [
-    "transportation bill"
-   ],
+   "names": [],
    "stage": "introduced",
    "suggested": [
     "transportation bill"
@@ -13587,6 +13849,16 @@
    "suggested": [],
    "title": "LINC VA Act"
   },
+  "s331": {
+   "names": [
+    "fentanyl act"
+   ],
+   "stage": "law",
+   "suggested": [
+    "fentanyl act"
+   ],
+   "title": "HALT Fentanyl Act"
+  },
   "s3313": {
    "names": [],
    "stage": "committee",
@@ -14493,6 +14765,12 @@
     "fort ontario holocaust refugee bill"
    ],
    "title": "Fort Ontario Holocaust Refugee Shelter National Historical Park Establishment Act"
+  },
+  "s433": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "National Manufacturing Advisory Council Act"
   },
   "s434": {
    "names": [
@@ -15740,6 +16018,12 @@
    "suggested": [],
    "title": "Billion Dollar Boondoggle Act of 2025"
   },
+  "s769": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "United States Research Protection Act of 2025"
+  },
   "s778": {
    "names": [
     "lactation act",
@@ -15969,12 +16253,14 @@
   "s879": {
    "names": [
     "veteran caregiver act",
-    "veteran caregiver reeducation act"
+    "veteran caregiver reeducation act",
+    "veteran caregiver reeducation reemployment act"
    ],
    "stage": "committee",
    "suggested": [
     "veteran caregiver act",
-    "veteran caregiver reeducation act"
+    "veteran caregiver reeducation act",
+    "veteran caregiver reeducation reemployment act"
    ],
    "title": "Veteran Caregiver Reeducation, Reemployment, and Retirement Act"
   },
@@ -16265,6 +16551,18 @@
    "suggested": [],
    "title": "A resolution honoring the deep and enduring friendship between the Kingdom of Denmark and the United States on the occasion of Danish Constitution Day celebrations."
   },
+  "sres276": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating June 12, 2025, as \"Women Veterans Appreciation Day\"."
+  },
+  "sres283": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution commemorating the 90th birthday of His Holiness the 14th Dalai Lama on July 6, 2025, as \"A Day of Compassion\" and expressing support for the human rights and distinct religious, cultural, linguistic, and historical identity of the Tibetan people."
+  },
   "sres288": {
    "names": [],
    "stage": "first",
@@ -16277,11 +16575,41 @@
    "suggested": [],
    "title": "A resolution commemorating the 65th anniversary of the Marshall Space Flight Center and recognizing its continued leadership in the development of the Space Launch System and human space exploration."
   },
+  "sres314": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the importance of trademarks in the economy and the role of trademarks in protecting consumer safety, by designating the month of July as \"National Anti-Counterfeiting and Consumer Education and Awareness Month\"."
+  },
   "sres321": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution commemorating 30 years of diplomatic relations between the United States and Vietnam on July 11, 2025."
+  },
+  "sres322": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing support for the designation of the month of June 2025 as \"National Post-Traumatic Stress Awareness Month\" and June 27, 2025, as \"National Post-Traumatic Stress Awareness Day\"."
+  },
+  "sres328": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating Louisiana State University in Shreveport for the first undefeated season in collegiate baseball history and for winning the 2025 National Association of Intercollegiate Athletics Baseball World Series."
+  },
+  "sres329": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating Louisiana State University on their victory in the 2025 National Collegiate Athletic Association Division I College World Series."
+  },
+  "sres330": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating June 23, 2025, as \"Social Media Harms Victim Remembrance Day\"."
   },
   "sres333": {
    "names": [],
