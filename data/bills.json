@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T02:02:35Z",
+ "generatedAt": "2026-12-25T03:32:54Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -28,7 +28,7 @@
    "number": "H.R. 11270",
    "origin": "house",
    "title": "Farm, Food, and National Security Act of 2026",
-   "summary": "This bill (commonly known as the farm bill) reauthorizes through FY2031 and modifies Department of Agriculture programs that address commodity support, conservation, trade and international food aid, nutrition assistance, farm credit, rural development, research and extension activities, forestry,... Sponsored by Rep. Glenn Thompson (R-PA).",
+   "summary": "This bill (commonly known as the farm bill) reauthorizes through FY2031 and modifies Department of Agriculture programs that address commodity support, conservation, trade and international food aid, nutrition assistance, farm credit, rural development, research and extension activities, forestry, energy, horticulture, crop insurance, livestock and other animals, and foreign investments in U.S. agricultural land. Sponsored by Rep. Glenn Thompson (R-PA).",
    "stage": "second",
    "updated": "2026-12-18",
    "next": "Presented to the President. Awaiting a signature.",
@@ -89,7 +89,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s1071",
@@ -97,7 +99,7 @@
    "number": "S. 1071",
    "origin": "senate",
    "title": "National Defense Authorization Act for Fiscal Year 2026",
-   "summary": "This bill sets forth policies and authorities for FY2026 for Department of Defense (DOD) programs and activities, military construction, and the national security programs of the Department of Energy (DOE). Sponsored by Sen. John Cornyn (R-TX).",
+   "summary": "This bill sets forth policies and authorities for FY2026 for Department of Defense (DOD) programs and activities, military construction, and the national security programs of the Department of Energy (DOE). The bill also sets forth policies and authorities for the Department of State, the Coast Guard, and the Intelligence Community (IC). Sponsored by Sen. John Cornyn (R-TX).",
    "stage": "law",
    "updated": "2025-12-18",
    "next": "",
@@ -181,7 +183,9 @@
      "Became Public Law No: 119-60."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr4405",
@@ -189,7 +193,7 @@
    "number": "H.R. 4405",
    "origin": "house",
    "title": "Epstein Files Transparency Act",
-   "summary": "This act requires the Department of Justice (DOJ) to publish (in a searchable and downloadable format) all unclassified records, documents, communications, and investigative materials in DOJ's possession that relate to the investigation and prosecution of Jeffrey... Sponsored by Rep. Ro Khanna (D-CA).",
+   "summary": "This act requires the Department of Justice (DOJ) to publish (in a searchable and downloadable format) all unclassified records, documents, communications, and investigative materials in DOJ's possession that relate to the investigation and prosecution of Jeffrey Epstein. This includes (1) materials that relate to Ghislaine Maxwell, (2) flight logs and travel records, and (3) individuals named or referenced (including government officials) in connection with the investigation and prosecution of Jeffrey Epstein. Sponsored by Rep. Ro Khanna (D-CA).",
    "stage": "law",
    "updated": "2025-11-19",
    "next": "",
@@ -257,7 +261,9 @@
      "Became Public Law No: 119-38."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "s2557",
@@ -265,7 +271,7 @@
    "number": "S. 2557",
    "origin": "senate",
    "title": "Epstein Files Transparency Act",
-   "summary": "This bill requires the Department of Justice (DOJ) to publish (in a searchable and downloadable format) all unclassified records, documents, communications, and investigative materials in DOJ's possession that relate to the investigation and prosecution of Jeffrey Epstein. Sponsored by Sen. Jeff Merkley (D-OR).",
+   "summary": "This bill requires the Department of Justice (DOJ) to publish (in a searchable and downloadable format) all unclassified records, documents, communications, and investigative materials in DOJ's possession that relate to the investigation and prosecution of Jeffrey Epstein. This includes (1) materials that relate to Ghislaine Maxwell, (2) flight logs and travel records, and (3) individuals named or referenced (including government officials) in connection with the investigation and prosecution of Jeffrey Epstein. Sponsored by Sen. Jeff Merkley (D-OR).",
    "stage": "introduced",
    "updated": "2025-07-30",
    "next": "Waiting on committee action.",
@@ -296,7 +302,9 @@
      "Read twice and referred to the Committee on the Judiciary."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr2001",
@@ -304,7 +312,7 @@
    "number": "H.R. 2001",
    "origin": "house",
    "title": "Action for Dental Health Act",
-   "summary": "This bill reauthorizes through FY2031 grants to states for developing the dental workforce and increasing access to oral health services in designated dental health professional shortage areas. Sponsored by Rep. Robin Kelly (D-IL).",
+   "summary": "This bill reauthorizes through FY2031 grants to states for developing the dental workforce and increasing access to oral health services in designated dental health professional shortage areas. This program is administered by the Bureau of Health Workforce within the Health Resources and Services Administration. Sponsored by Rep. Robin Kelly (D-IL).",
    "stage": "second",
    "updated": "2026-12-23",
    "next": "Presented to the President. Awaiting a signature.",
@@ -397,7 +405,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr2846",
@@ -405,7 +415,7 @@
    "number": "H.R. 2846",
    "origin": "house",
    "title": "To amend title II of the Public Health Service Act to include as an additional right or privilege of commissioned officers of the Public Health Service (and their beneficiaries) certain leave provided under title 10, United States Code to commissioned officers of the Army (or their beneficiaries).",
-   "summary": "This bill entitles officers of the U.S. Public Health Service (USPHS) Commissioned Corps to the same leave benefits provided to officers of the armed forces. Sponsored by Rep. Chrissy Houlahan (D-PA).",
+   "summary": "This bill entitles officers of the U.S. Public Health Service (USPHS) Commissioned Corps to the same leave benefits provided to officers of the armed forces. Specifically, the bill expands the leave available to USPHS officers with respect to parental leave, emergency leave, and rest and recuperation leave. Sponsored by Rep. Chrissy Houlahan (D-PA).",
    "stage": "second",
    "updated": "2026-12-23",
    "next": "Presented to the President. Awaiting a signature.",
@@ -482,7 +492,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr6332",
@@ -586,7 +598,9 @@
      "2026-12-09",
      "Held at the desk."
     ]
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hjres223",
@@ -656,7 +670,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "longTitle": "Providing for the appointment of Christine Udvar-Hazy as a citizen regent of the Board of Regents of the Smithsonian Institution.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hjres224",
@@ -726,7 +742,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "longTitle": "Providing for the appointment of Rachel Brand as a citizen regent of the Board of Regents of the Smithsonian Institution.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hjres225",
@@ -796,7 +814,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "longTitle": "Providing for the appointment of James Dicke II as a citizen regent of the Board of Regents of the Smithsonian Institution.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hjres226",
@@ -866,7 +886,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "longTitle": "Providing for the appointment of Hope Eccles as a citizen regent of the Board of Regents of the Smithsonian Institution.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hjres227",
@@ -936,7 +958,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "longTitle": "Providing for the reappointment of Franklin D. Raines as a citizen Regent of the Board of Regents of the Smithsonian Institution.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hjres228",
@@ -1006,7 +1030,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "longTitle": "Providing for the reappointment of Denise O'Leary as a citizen Regent of the Board of Regents of the Smithsonian Institution.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr197",
@@ -1014,7 +1040,7 @@
    "number": "H.R. 197",
    "origin": "house",
    "title": "Lake Winnibigoshish Land Exchange Act of 2025",
-   "summary": "This bill directs the Forest Service to exchange specified land along the shoreline of Lake Winnibigoshish (commonly known as Lake Winnie) in the Chippewa National Forest in Minnesota for specified land owned by Big Winnie Land and Timber, LLC (BWLT), if BWLT offers to make the exchange. Sponsored by Rep. Pete Stauber (R-MN).",
+   "summary": "This bill directs the Forest Service to exchange specified land along the shoreline of Lake Winnibigoshish (commonly known as Lake Winnie) in the Chippewa National Forest in Minnesota for specified land owned by Big Winnie Land and Timber, LLC (BWLT), if BWLT offers to make the exchange. The land acquired by the Forest Service must be added to and managed as part of Chippewa National Forest. The bill outlines requirements and conditions for the exchange. For example, the Forest Service must reserve an easement for road access to certain land in the forest. Sponsored by Rep. Pete Stauber (R-MN).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -1083,7 +1109,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr255",
@@ -1160,7 +1188,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr331",
@@ -1253,7 +1283,9 @@
      "Presented to President."
     ],
     null
-   ]
+   ],
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   },
   {
    "id": "hr375",
@@ -2830,7 +2862,9 @@
      "Placed on the Union Calendar, Calendar No. 822."
     ],
     null
-   ]
+   ],
+   "longTitle": "To amend title 49, United States Code, with respect to requirements for States issuing commercial driver's licenses to non-domiciled individuals, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "hr6470",
@@ -3216,7 +3250,9 @@
      "Held at the desk."
     ],
     null
-   ]
+   ],
+   "longTitle": "A bill to ensure that nitrile glove procurements comply with the requirements of the Make PPE in America Act, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "s527",
@@ -3329,7 +3365,9 @@
      "Held at the desk."
     ],
     null
-   ]
+   ],
+   "longTitle": "A bill to amend the John D. Dingell, Jr. Conservation, Management, and Recreation Act to reauthorize the National Volcano Early Warning and Monitoring System, and for other purposes.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "s1316",
@@ -3664,7 +3702,9 @@
      "2025-05-29",
      "Referred to the House Committee on Education and Workforce."
     ]
-   ]
+   ],
+   "longTitle": "A bill to add suicide prevention resources to school identification cards.",
+   "titleTried": "2026-12-25"
   },
   {
    "id": "s2019",
@@ -10292,6 +10332,7 @@
     }
    ],
    "status": "Senate passed the bill with an amendment by unanimous consent.",
+   "stalled": "Failed in House, 182-150 (needed two-thirds)",
    "listed": [
     {
      "congress": 119,
