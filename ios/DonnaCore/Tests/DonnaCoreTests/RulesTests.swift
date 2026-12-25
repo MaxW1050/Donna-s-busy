@@ -106,10 +106,11 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(model.stageName, "Rejected")
     }
 
-    func testStalledBillRingsItsWaitingStationAndSaysWhichVoteItLost() {
+    func testStalledBillTurnsOrangeAndSaysWhichVoteItLost() {
         let bill = waiting { $0.stalled = "Blocked in Senate, 49-50 (needed 60)" }
         let model = rules(bill).meter(bill, withPopup: true)
         XCTAssertEqual(model.stations[3].state, .stalled)
+        XCTAssertEqual(model.outcome, .veto)  // the whole line is orange, as for an open veto
         XCTAssertEqual(model.popup?.runs, [Run(text: "Blocked in Senate, 49-50\n(needed 60)")])
         XCTAssertTrue(model.stageName.hasSuffix(". Blocked in Senate, 49-50 (needed 60)"))
     }

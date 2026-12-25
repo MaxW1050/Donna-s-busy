@@ -2822,7 +2822,7 @@
     "step": 3,
     "reach": 3,
     "percent": 60,
-    "outcome": "",
+    "outcome": "veto",
     "stageName": "Passed the House. Blocked in Senate, 49-50 (needed 60)",
     "duration": 0.38,
     "stations": [

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// A small picture of a bill's line in one color, for the info sheet: a filled station, the line, and the last
-/// station as the list draws it (filled, a ring, or a dashed stop).
+/// A small picture of a bill's line, for the info sheet: a filled station, the line, and the last station as the
+/// list draws it (filled, a ring, or a dashed stop).
 struct MiniLine: View {
     enum End {
         case filled, ring, dashed

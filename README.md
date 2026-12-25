@@ -9,7 +9,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 ### Features
 
 - **A five-station progress line for every bill.** Introduced, Committee, First chamber, Second chamber, President. Hover or tap a station to see what happened there.
-- **Stalled bills stand out.** A bill that lost its latest floor vote has an [orange ring](#which-bills-show) with the vote above it, such as "Blocked in Senate, 49-50 (needed 60)".
+- **Stalled bills stand out.** A bill that lost its latest floor vote has an [orange line](#which-bills-show) with the vote above its next step, such as "Blocked in Senate, 49-50 (needed 60)".
 - **A popup over the next step.** It shows the latest floor action ("Senate cloture agreed 92-7, Dec 17") or when the chamber votes next ("Next session Dec 21, 9 AM ET"). A bill on the President's desk shows when it was presented and the last day to sign it ("Sign by Dec 30"): the tenth day after presentment, not counting Sundays. Once that passes, it says the outcome is awaited and names none. When a news report says the President signed or vetoed it and the record does not yet, it reads "Signed, per news reports" or "Vetoed, per news reports" in orange; the line itself does not move.
 - **Live votes.** A news report of a result shows in the bill's history, marked "Not yet official", until the official record has it.
 - **Descriptions.** A card shows two lines; **More** opens up to about 600 characters and a link to the bill on Congress.gov. Where Congress.gov has no description yet, the card shows the bill's official long title.
@@ -42,7 +42,7 @@ The color of a line says where the bill stands at a glance.
 | 🟣 **Purple** | In progress |
 | 🟢 **Green** | Became law, including over a veto |
 | 🔴 **Red** | Final no: voted down, or a veto that stands |
-| 🟠 **Orange** | A veto Congress can still override (the whole line; the President station is a hollow, pulsing ring), or a stalled bill (only the ring on its waiting station) |
+| 🟠 **Orange** | Held up but still able to move, shown on the whole line: a veto Congress can still override (the President station is a hollow, pulsing ring), or a stalled bill (the ring is on its waiting station) |
 | ⚪ **Grey** | Superseded (the bill's partner was presented to the President or became law) or expired with its Congress |
 
 Orange also marks the "In session" popup, which says a chamber is sitting, not that this bill is being voted on.
@@ -53,7 +53,7 @@ Every bill in Congress is listed and searchable. The page loads the 25 bills tha
 
 A bill shows as **voted down** (red line) once a chamber fails to pass it and then tables the motion to reconsider, so it cannot vote again. A failed vote alone can be retried, and a failed vote under suspension of the rules never counts toward this. A veto turns final when its Congress ends. A bill shows as **pocket vetoed** (red line) only once one has happened: its ten days closed with no signature after Congress had adjourned for good, or the record says so. Congress.gov's list of sessions gives the adjournment date. A date that has merely passed proves nothing, since with Congress still meeting the bill becomes law, and a signature gets a week to show up in the record before the label appears.
 
-**Stalled bills.** A bill whose latest floor vote lost, with no later vote passing it, has an orange ring on the station it is waiting on, with the vote above it: "Blocked in Senate, 49-50 (needed 60)" for a failed vote to end debate, "Failed in House, 205-216 (needed two-thirds)" for one under suspension of the rules. Votes on amendments, on sending a bill back to committee and on pulling it out of committee do not count. Once its Congress ends, the line turns grey like any other unfinished bill.
+**Stalled bills.** A bill whose latest floor vote lost, with no later vote passing it, has an orange line, with an orange ring on the station it is waiting on, with the vote above it: "Blocked in Senate, 49-50 (needed 60)" for a failed vote to end debate, "Failed in House, 205-216 (needed two-thirds)" for one under suspension of the rules. Votes on amendments, on sending a bill back to committee and on pulling it out of committee do not count. Once its Congress ends, the line turns grey like any other unfinished bill.
 
 **Where a bill waits in committee.** A bill still at Introduced gets a Committee tooltip from the latest referral to a full committee in its action log, for example "Referred to the Committee on Finance, May 11". A subcommittee never replaces the committee, and a bill sent to several committees names the first.
 

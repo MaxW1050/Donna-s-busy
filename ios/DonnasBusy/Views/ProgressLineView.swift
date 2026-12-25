@@ -32,7 +32,7 @@ struct ProgressLineView: View {
     @Environment(\.lineTracker) private var tracker
     /// Room above the line for the popup, as the site leaves; grows with the text size.
     @ScaledMetric(relativeTo: .footnote) private var roomWithPopup: CGFloat = 56
-    @ScaledMetric(relativeTo: .footnote) private var roomWithoutPopup: CGFloat = 22
+    @ScaledMetric(relativeTo: .footnote) private var roomWithoutPopup: CGFloat = 10
 
     private var isShowingTooltip: Bool {
         activeStation != nil && tip != nil
