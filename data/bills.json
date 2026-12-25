@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T21:13:04Z",
+ "generatedAt": "2026-12-25T00:03:21Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -640,7 +640,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -710,7 +710,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -780,7 +780,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -850,7 +850,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -920,7 +920,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -990,7 +990,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -2818,7 +2818,7 @@
     }
    ],
    "status": "Reported by the Committee on Transportation and Infrastructure.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -3204,7 +3204,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -3317,7 +3317,7 @@
     }
    ],
    "status": "Senate passed the bill with an amendment by unanimous consent.",
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
@@ -3649,7 +3649,7 @@
     "status": "Introduced in the House by Rep. J. Correa (D-CA).",
     "how": "congress.gov"
    },
-   "summaryTried": "2026-12-24",
+   "summaryTried": "2026-12-25",
    "listed": [
     {
      "congress": 119,
