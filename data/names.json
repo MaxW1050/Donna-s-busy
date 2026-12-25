@@ -1,5 +1,11 @@
 {
  "bills": {
+  "hconres1": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Regarding consent to assemble outside the seat of government."
+  },
   "hconres108": {
    "dead": true,
    "names": [],
@@ -2926,12 +2932,14 @@
   "hr21": {
    "names": [
     "born alive act",
-    "born alive abortion act"
+    "born alive abortion act",
+    "born alive abortion survivors act"
    ],
    "stage": "first",
    "suggested": [
     "born alive act",
-    "born alive abortion act"
+    "born alive abortion act",
+    "born alive abortion survivors act"
    ],
    "title": "Born-Alive Abortion Survivors Protection Act"
   },
@@ -12633,6 +12641,12 @@
    ],
    "title": "Internal Revenue Service Math and Taxpayer Help Act"
   },
+  "hres1": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing officers of the House of Representatives."
+  },
   "hres1007": {
    "names": [],
    "stage": "committee",
@@ -12903,6 +12917,12 @@
    "suggested": [],
    "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6644, with amendment."
   },
+  "hres13": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
   "hres1300": {
    "names": [],
    "stage": "first",
@@ -12956,6 +12976,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Directing the Committee on Ethics to preserve and publicly release records relating to monetary settlements involving acts of sexual harassment."
+  },
+  "hres14": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
   },
   "hres1423": {
    "names": [],
@@ -13215,7 +13241,19 @@
    "suggested": [],
    "title": "Providing for the expenses of certain committees of the House of Representatives in the One Hundred Nineteenth Congress."
   },
+  "hres2": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "To inform the Senate that a quorum of the House has assembled and of the election of the Speaker and the Clerk."
+  },
   "hres21": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Electing Members to certain standing committees of the House of Representatives."
+  },
+  "hres22": {
    "names": [],
    "stage": "first",
    "suggested": [],
@@ -13263,6 +13301,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Providing for consideration of the joint resolution (S.J. Res. 18) disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Overdraft Lending: Very Large Financial Institutions\"; providing for consideration of the joint resolution (S.J. Res. 28) disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Defining Larger Participants of a Market for General-Use Digital Consumer Payment Applications\"; providing for consideration of the bill (H.R. 1526) to amend title 28, United States Code, to limit the authority of district courts to provide injunctive relief, and for other purposes; providing for consideration of the bill (H.R. 22) to amend the National Voter Registration Act of 1993 to require proof of United States citizenship to register an individual to vote in elections for Federal office, and for other purposes; and for other purposes."
+  },
+  "hres3": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Authorizing the Speaker to appoint a committee to notify the President of the assembly of the Congress."
   },
   "hres300": {
    "names": [],
@@ -13341,6 +13385,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Ranking a Member on a certain standing committee of the House of Representatives."
+  },
+  "hres4": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Authorizing the Clerk to inform the President of the election of the Speaker and the Clerk."
   },
   "hres40": {
    "names": [],
@@ -13450,6 +13500,12 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 4) to rescind certain budget authority proposed to be rescinded in special messages transmitted to the Congress by the President on June 3, 2025, in accordance with section 1012(a) of the Congressional Budget and Impoundment Control Act of 1974, and for other purposes."
   },
+  "hres5": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Adopting the Rules of the House of Representatives for the One Hundred Nineteenth Congress, and for other purposes."
+  },
   "hres515": {
    "names": [],
    "stage": "committee",
@@ -13537,6 +13593,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Relating to consideration of the Senate amendment to the bill (H.R. 4) to rescind certain budget authority proposed to be rescinded in special messages transmitted to the Congress by the President on June 3, 2025, in accordance with section 1012(a) of the Congressional Budget and Impoundment Control Act of 1974."
+  },
+  "hres6": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Fixing the daily hour of meeting of the First Session of the One Hundred Nineteenth Congress."
   },
   "hres600": {
    "names": [],
@@ -18831,7 +18893,8 @@
    "stage": "committee",
    "suggested": [
     "born alive act",
-    "born alive abortion act"
+    "born alive abortion act",
+    "born alive abortion survivors act"
    ],
    "title": "Born-Alive Abortion Survivors Protection Act"
   },
@@ -19664,6 +19727,12 @@
    "suggested": [],
    "title": "Strengthening Support for American Manufacturing Act"
   },
+  "sconres1": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A concurrent resolution extending the life of the Joint Congressional Committee on Inaugural Ceremonies."
+  },
   "sconres12": {
    "names": [],
    "stage": "second",
@@ -19675,6 +19744,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A concurrent resolution expressing support for America's law enforcement professionals."
+  },
+  "sconres2": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A concurrent resolution to provide for the counting on January 6, 2025, of the electoral votes for President and Vice President of the United States."
   },
   "sconres22": {
    "names": [],
@@ -19693,6 +19768,12 @@
    "stage": "second",
    "suggested": [],
    "title": "A concurrent resolution authorizing the use of Emancipation Hall in the Capitol Visitor Center for an event to celebrate the birthday of King Kamehameha I."
+  },
+  "sconres3": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "A concurrent resolution authorizing the use of the rotunda of the Capitol for the lying in state of the remains of the late James Earl Carter, Jr., 39th President of the United States."
   },
   "sconres33": {
    "names": [],
@@ -20182,6 +20263,18 @@
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by U.S. Citizenship and Immigration Services relating to \"Removal of the Automatic Extension of Employment Authorization Documents\"."
   },
+  "sres1": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution establishing a Committee to Inform the President of the United States that a quorum of each House is assembled."
+  },
+  "sres10": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution notifying the House of Representatives of the election of a Secretary of the Senate."
+  },
   "sres1000": {
    "names": [],
    "stage": "first",
@@ -20230,6 +20323,12 @@
    "suggested": [],
    "title": "A resolution supporting the goals of International Women's Day."
   },
+  "sres11": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution electing Jennifer A. Hemingway as Sergeant at Arms and Doorkeeper of the Senate."
+  },
   "sres115": {
    "names": [],
    "stage": "first",
@@ -20248,6 +20347,12 @@
    "suggested": [],
    "title": "A resolution designating March 6, 2025, as \"National Slam the Scam Day\" to raise awareness about pervasive scams and to promote education to prevent government imposter scams and other types of scams."
   },
+  "sres12": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution notifying the President of the United States of the election of a Sergeant at Arms and Doorkeeper of the Senate."
+  },
   "sres120": {
    "names": [],
    "stage": "first",
@@ -20265,6 +20370,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing and honoring teachers who have earned or maintained National Board Certification."
+  },
+  "sres13": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution notifying the House of Representatives of the election of a Sergeant at Arms and Doorkeeper of the Senate."
   },
   "sres130": {
    "names": [],
@@ -20289,6 +20400,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution supporting the goals and ideals of \"Deep Vein Thrombosis and Pulmonary Embolism Awareness Month\"."
+  },
+  "sres14": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution electing Robert M. Duncan, of the District of Columbia, as Secretary for the Majority of the Senate."
   },
   "sres140": {
    "names": [],
@@ -20326,6 +20443,12 @@
    "suggested": [],
    "title": "A resolution designating April 2025 as \"Second Chance Month\"."
   },
+  "sres15": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution electing Gary B. Myrick, of Virginia, as Secretary for the Minority of the Senate."
+  },
   "sres153": {
    "names": [],
    "stage": "first",
@@ -20356,11 +20479,23 @@
    "suggested": [],
    "title": "A resolution honoring the life of the Honorable John Bennett Johnston, Jr., former Senator for the State of Louisiana."
   },
+  "sres16": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to constitute the majority party's membership on certain committees for the One Hundred Nineteenth Congress, or until their successors are chosen."
+  },
   "sres160": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution supporting the goals and ideals of National Safe Digging Month."
+  },
+  "sres17": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to constitute the minority party's membership on certain committees for the One Hundred Nineteenth Congress, or until their successors are chosen."
   },
   "sres170": {
    "names": [],
@@ -20428,6 +20563,12 @@
    "suggested": [],
    "title": "A resolution celebrating the 153rd anniversary of Arbor Day."
   },
+  "sres19": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life and legacy of President Jimmy Carter and commending President Jimmy Carter for his life-long career of public service, humanitarian leadership, diplomacy, and courageous advocacy."
+  },
   "sres191": {
    "names": [],
    "stage": "first",
@@ -20457,6 +20598,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution commending and congratulating the University of Connecticut's women's basketball team for winning the 2025 National Collegiate Athletic Association Division I Women's Basketball National Championship."
+  },
+  "sres2": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution informing the House of Representatives that a quorum of the Senate is assembled."
   },
   "sres200": {
    "names": [],
@@ -20806,6 +20953,12 @@
    "suggested": [],
    "title": "A resolution expressing support for the designation of July 2025 as \"National Sarcoma Awareness Month\"."
   },
+  "sres3": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to elect Charles E. Grassley, a Senator from the State of Iowa, to be President pro tempore of the Senate of the United States."
+  },
   "sres300": {
    "names": [],
    "stage": "first",
@@ -21057,6 +21210,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution congratulating the people of North Macedonia on the 34th anniversary of their independence and celebrating the 30th anniversary of diplomatic relations between North Macedonia and the United States."
+  },
+  "sres4": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution notifying the President of the United States of the election of a President pro tempore."
   },
   "sres40": {
    "names": [],
@@ -21454,6 +21613,12 @@
    "suggested": [],
    "title": "A resolution honoring Dr. Jane Goodall and her legacy as an ethologist, conservationist, and activist."
   },
+  "sres5": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution notifying the House of Representatives of the election of a President pro tempore."
+  },
   "sres50": {
    "names": [],
    "stage": "first",
@@ -21765,6 +21930,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating the week of February 2 through 6, 2026, as \"National School Counseling Week\"."
+  },
+  "sres6": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution expressing the thanks of the Senate to the Honorable Patty Murray for her service as President Pro Tempore of the United States Senate and to designate Senator Murray as President Pro Tempore Emerita of the United States Senate."
   },
   "sres600": {
    "names": [],
@@ -22095,6 +22266,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution welcoming Their Majesties King Charles III and Queen Camilla of the United Kingdom to the United States on the occasion of His Majesty's address to a joint meeting of Congress, and recognizing the historic global significance of the United States-United Kingdom relationship."
+  },
+  "sres7": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution fixing the hour of daily meeting of the Senate."
   },
   "sres701": {
    "names": [],
@@ -22450,6 +22627,12 @@
    "suggested": [],
    "title": "A resolution expressing the condolences of the Senate and honoring the memory of the victims on the fourth anniversary of the mass shooting at the Fourth of July parade in Highland Park, Illinois, on July 4, 2022."
   },
+  "sres8": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution electing Jackie Barber as Secretary of the Senate."
+  },
   "sres80": {
    "names": [],
    "stage": "first",
@@ -22773,6 +22956,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution honoring the life, service, and legacy of the Honorable Jon Llewellyn Kyl, former Senator for the State of Arizona."
+  },
+  "sres9": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution notifying the President of the United States of the election of a Secretary of the Senate."
   },
   "sres902": {
    "names": [],
