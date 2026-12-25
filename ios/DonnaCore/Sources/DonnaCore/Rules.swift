@@ -564,6 +564,10 @@ public struct Rules: Sendable {
 
     private func popRuns(_ text: String, _ bill: Bill) -> [Run] {
         if text == Rules.inSession { return [Run(text: text, bold: true, live: true)] }
+        if text.hasSuffix("not yet official"), let split = text.lastIndex(of: "\n") {
+            let start = text.index(after: split)  // the news's line is orange, like its History note
+            return [Run(text: String(text[..<start])), Run(text: String(text[start...]), live: true)]
+        }
         let ns = text as NSString
         if let m = Patterns.chamberWord.firstMatch(in: text, range: Text.fullRange(text)) {
             let word = ns.substring(with: m.range(at: 1))

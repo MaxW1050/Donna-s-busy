@@ -83,6 +83,14 @@ await check("once the record shows the signature, no report is called unofficial
   return [...await lines(page.locator("#hr4 .pop")), await page.locator("#hr4 .unofficial").count()];
 }, ["President signed, Dec 22", 0]);
 
+await check("only the unofficial line is orange, like the History note", async () => {
+  const page = await reported("signed");
+  return page.locator("#hr1").evaluate((card) => {
+    const color = (el) => getComputedStyle(el).color, line = card.querySelector(".pop .live");
+    return [line?.textContent, !!line && color(line) === color(card.querySelector("li.unofficial")), color(card.querySelector(".pop"))];
+  });
+}, ["Signed, not yet official", true, "rgb(255, 255, 255)"]);
+
 const LABEL = "Pocket vetoed by the President";
 const state = async (card) => [await card.locator(".main > .meter .track").getAttribute("aria-valuetext"),
   await card.locator(".main > .meter").evaluate((m) => m.classList.contains("bad")), await card.locator(".pop").count()];

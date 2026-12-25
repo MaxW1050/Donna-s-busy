@@ -1514,10 +1514,16 @@
      "station": 4,
      "runs": [
       {
-       "text": "Presented to the President, Dec 18\nSigned, not yet official",
+       "text": "Presented to the President, Dec 18\n",
        "party": null,
        "bold": false,
        "live": false
+      },
+      {
+       "text": "Signed, not yet official",
+       "party": null,
+       "bold": false,
+       "live": true
       }
      ]
     }

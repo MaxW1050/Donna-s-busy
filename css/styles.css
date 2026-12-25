@@ -14,7 +14,7 @@
   --law-soft: #2a2640;
   --track: #35373c;
   --gone: #7d8087;  /* neutral grey: this bill's partner became law, so it can no longer move */
-  --session: #ff9a2e;  /* "In session" popup: orange */
+  --session: #ff9a2e;  /* "In session" and "not yet official" popups: orange */
   --mark: #ffb84d;
   --total: #ffb84d;
   --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -185,7 +185,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .card.tipping .pop { display: none; }
 #tip[hidden] { display: none; }
 #tip b, .pop b { font-weight: 700; color: var(--p); }
-.pop b.live { color: var(--session); }
+.pop .live { color: var(--session); }
 
 .now { margin: 10px 0 0; font-size: 14px; }  /* same look as a History entry */
 .nowhead, .act { margin: 0; }

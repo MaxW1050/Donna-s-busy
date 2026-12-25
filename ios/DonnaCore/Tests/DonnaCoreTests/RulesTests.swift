@@ -336,6 +336,8 @@ final class RulesTests: XCTestCase {
             let said = LiveReport(bill: "hr1", chamber: "President", outcome: outcome, outlets: ["AP"], at: "2026-12-20T19:59:00Z")
             let popup = rules(desk, live: LiveData(reports: [said])).meter(desk, withPopup: true).popup
             let text = popup?.runs.map(\.text).joined().replacingOccurrences(of: "\u{a0}", with: " ")
+            XCTAssertEqual(popup?.runs.filter(\.live).map(\.text), ["\(outcome.capitalized), not yet official"])
+            XCTAssertEqual(popup?.runs.contains(where: \.bold), false)
             XCTAssertEqual(text, "Presented to the President, Dec 18\n\(outcome.capitalized), not yet official")
         }
 
