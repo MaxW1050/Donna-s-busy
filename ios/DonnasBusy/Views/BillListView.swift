@@ -9,6 +9,7 @@ struct BillListView: View {
     @State private var activeTip: StationTipTarget?
     @State private var openHistories: Set<String> = []
     @State private var openCompanions: Set<String> = []
+    @State private var openSummaries: Set<String> = []
     @State private var scrollTarget: String?
     @State private var lineTracker = LineTracker()
     @State private var showingSteps = false
@@ -34,6 +35,7 @@ struct BillListView: View {
                                 activeTip: $activeTip,
                                 openHistories: $openHistories,
                                 openCompanions: $openCompanions,
+                                openSummaries: $openSummaries,
                                 onShowCard: showCard
                             )
                             .id(bill.id)

@@ -295,6 +295,32 @@ public struct Rules: Sendable {
         bill.origin == "house" ? "House bill" : "Senate bill"
     }
 
+    // MARK: Description and news
+
+    /// Whether Congress.gov has written a description: otherwise there is nothing, or only the sponsor line.
+    public static func isDescribed(_ bill: Bill) -> Bool {
+        let summary = bill.summary ?? ""
+        return !summary.isEmpty && !summary.hasPrefix("Sponsored by ")
+    }
+
+    private static func bare(_ text: String) -> String {
+        String(text.lowercased().filter { $0.isASCII && ($0.isLetter || $0.isNumber) })
+    }
+
+    /// The official long title, shown in place of a missing description unless it only repeats the heading.
+    public func longTitle(_ bill: Bill) -> String? {
+        guard !Rules.isDescribed(bill), let long = bill.longTitle, !long.isEmpty,
+              Rules.bare(long) != Rules.bare(bill.title) else { return nil }
+        return long
+    }
+
+    /// Up to three headlines for a bill that counts under Media buzz.
+    public func headlines(_ bill: Bill) -> [Headline] {
+        guard let buzz = snapshot.buzz, (buzz.counts[bill.id] ?? 0) > 0 else { return [] }
+        let linked = (buzz.headlines[bill.id] ?? []).filter { $0.url.hasPrefix("https://") || $0.url.hasPrefix("http://") }
+        return Array(linked.prefix(3))
+    }
+
     // MARK: Text with member colors
 
     /// Splits text into runs, coloring each known member's name (never the "Rep." title).

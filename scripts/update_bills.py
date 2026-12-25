@@ -42,6 +42,9 @@ HOME_BUZZ = 20  # most bills added to them for being in the news
 HOME_BUILDS = 20  # most of them built in one run: a fresh request can take 10 seconds
 RECORD_GRACE_DAYS = 7  # days past the deadline for a signature to show up before the window is judged
 DESCRIBE_PER_RUN = 10  # missing descriptions asked for again in one run
+LENGTHEN_PER_RUN = 10  # descriptions cut shorter than SUMMARY_LIMIT fetched again in one run
+TITLES_PER_RUN = 10  # official titles asked for in one run, for bills with no description
+SUMMARY_LIMIT = 600  # most characters kept of a description
 MAX_COMPARISONS_PER_RUN = 5  # new text comparisons per run; any more wait for the next run
 API = "https://api.congress.gov/v3"
 PREFIX = "window.TRACKER = "
@@ -287,11 +290,31 @@ def summary_from_api(congress, btype, number):
         return ""
     text = re.sub(r"<[^>]+>", " ", items[-1].get("text", ""))
     text = re.sub(r"\s+", " ", html.unescape(text).replace("\xa0", " ")).strip()
-    text = untitled(text)
-    if len(text) > 300:
-        cut = text[:300]
-        text = cut[: cut.rfind(". ") + 1] if ". " in cut else cut.rsplit(" ", 1)[0] + "..."
-    return text
+    return shortened(untitled(text))
+
+
+# A period that ends a sentence: not the one in "U.S.", "H.R.", "No. 5" or "Rep. Lee"
+SENTENCE_END = re.compile(r"(?<!\b[A-Za-z]\.)(?<!\b(?:No|St|Dr|Mr|Ms)\.)(?<!\b(?:Sec|Rep|Sen|Del|Res)\.)(?<=[.!?])[)\"\u201d]*(\s+)(?=[A-Z(\"\u201c])")
+
+
+def shortened(text, limit=SUMMARY_LIMIT):
+    """At most `limit` characters, ending on a full sentence; a first sentence longer than that is cut at a word."""
+    if len(text) <= limit:
+        return text
+    ends = [m.start(1) for m in SENTENCE_END.finditer(text, 0, limit + 2) if m.start(1) <= limit]
+    return text[:ends[-1]] if ends else text[:limit].rsplit(" ", 1)[0] + "..."
+
+
+def official_title(congress, btype, number):
+    """The bill's official long title ("To ... and for other purposes."): as enacted, else as introduced, else any.
+    "" when there is none or it cannot be read."""
+    try:
+        titles = fetch(f"bill/{congress}/{btype}/{number}/titles", limit=250).get("titles", [])
+    except Exception:
+        return ""
+    official = {t.get("titleType", ""): t.get("title", "") for t in titles if t.get("titleType", "").startswith("Official Title")}
+    text = official.get("Official Title as Enacted") or official.get("Official Title as Introduced") or next(iter(official.values()), "")
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
 def undescribed(summary):
@@ -704,15 +727,14 @@ def build_bill(entry, old=None, with_summary=True, today=None):
     by_hand = "summary" in ((old or {}).get("listed") or [{}])[0]  # one typed in, from before there were none
     if by_hand or undescribed(kept_summary):
         kept_summary = ""
+    fetched = "" if kept_summary or not with_summary else summary_from_api(congress, btype, number)
     out = {
         "id": entry_id(entry),
         "congress": congress,
         "number": f"{label} {number}",
         "origin": origin.lower(),
         "title": bill.get("title", f"{label} {number}"),
-        "summary": with_sponsor(
-            kept_summary or (summary_from_api(congress, btype, number) if with_summary else ""),
-            sponsor_name(bill)),
+        "summary": with_sponsor(kept_summary or fetched, sponsor_name(bill)),
         "stage": stage,
         "updated": last["date"] if last else latest.get("actionDate", ""),
         "next": next_step(stage, presented, origin, other, cleared),
@@ -720,8 +742,14 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         "congressUrl": f"https://www.congress.gov/bill/{congress}th-congress/{slug}/{number}",
         "events": events,
     }
-    if (old or {}).get("summaryTried"):
-        out["summaryTried"] = old["summaryTried"]  # still once a day for a bill that moves every run
+    carried = ["summaryTried"]  # still once a day for a bill that moves every run
+    if kept_summary:
+        carried.append("summaryLimit")
+    elif not fetched:
+        carried += ["longTitle", "titleTried"]  # still undescribed
+    out.update({k: old[k] for k in carried if (old or {}).get(k)})
+    if fetched:
+        out["summaryLimit"] = SUMMARY_LIMIT
     if cleared and stage == "second":
         out["cleared"] = True  # both chambers agree on identical text
     if presented:
@@ -1019,21 +1047,41 @@ def to_build(entries, old_by_id, lines, limit=None):
     return build, keep, behind
 
 
+# The sponsor line with_sponsor() adds, not a description that happens to say "Sponsored by"
+SPONSOR_LINE = re.compile(r"Sponsored by (?:Rep|Sen|Del|Resident)\b.*\([A-Z]+-[A-Z]{2}\)[^()]*$")
+
+
 def describe(bills, today):
-    """Ask again for the descriptions Congress.gov had not written yet, or wrote about an early draft: one request per
-    such bill, once a day. An early draft's stays until there is one about the bill."""
-    asked = 0
+    """Ask again for the descriptions Congress.gov had not written yet, or wrote about an early draft, and for those
+    saved shorter than SUMMARY_LIMIT: one request per such bill, once a day. An early draft's stays until there is one
+    about the bill. A bill with no description at all also gets its official long title, to show in its place."""
+    asked = lengthened = titled = 0
     for bill in bills:
         ref = parse_ref(bill["id"])
+        if not ref:
+            continue
         summary = bill.get("summary", "")
         wanted = undescribed(summary) or about_a_draft(summary)
-        if ref and asked < DESCRIBE_PER_RUN and wanted and bill.get("summaryTried") != today:
-            asked += 1
+        longer = not wanted and bill.get("summaryLimit") != SUMMARY_LIMIT
+        if (wanted and asked < DESCRIBE_PER_RUN or longer and lengthened < LENGTHEN_PER_RUN) \
+                and bill.get("summaryTried") != today:
+            asked += wanted
+            lengthened += longer
             text = summary_from_api(bill.get("congress"), *ref)
             if text and not about_a_draft(text):
-                _, mark, who = summary.partition("Sponsored by ")
-                bill["summary"] = f"{text} {mark}{who}".strip()
+                who = summary if summary.startswith("Sponsored by ") else (SPONSOR_LINE.search(summary) or [""])[0]
+                bill["summary"] = f"{text} {who}".strip()
+                bill["summaryLimit"] = SUMMARY_LIMIT
             bill["summaryTried"] = today
+        if not undescribed(bill.get("summary", "")):
+            bill.pop("longTitle", None)
+            bill.pop("titleTried", None)
+        elif "longTitle" not in bill and bill.get("titleTried") != today and titled < TITLES_PER_RUN:
+            titled += 1
+            title = official_title(bill.get("congress"), *ref)
+            if title:
+                bill["longTitle"] = title
+            bill["titleTried"] = today
 
 
 # ------------------------------------------------------------------ building

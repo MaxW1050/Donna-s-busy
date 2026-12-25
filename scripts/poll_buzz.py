@@ -14,7 +14,8 @@ many distinct headlines it has there.
      (Google News style " - Reuters" endings are stripped first).
 Feeds only show recent items, so a count builds up from the day a headline is first seen.
 
-Writes data/buzz.js (window.BUZZ = {...}) with a count per bill id that has any. Both data files are rewritten only when they change.
+Writes data/buzz.js (window.BUZZ = {...}) with a count per bill id that has any, and up to HEADLINES linked headlines
+for it, newest first, from different outlets. Both data files are rewritten only when they change.
 One request per feed, 2 seconds apart. A feed that fails is skipped and named in the log; the run exits with an error
 (so GitHub shows it as failed) only if no feed could be read.
 
@@ -56,6 +57,7 @@ FEED_NAMESPACES = ("", "http://www.w3.org/2005/Atom", "http://purl.org/rss/1.0/"
 FEED_DAYS = 7  # headlines older than this are ignored and dropped from the library
 MIN_NUMBER = 100  # "H.R. 1" matches too much unrelated text, so low numbers need a title match
 SHARED_MAX = 2  # bills that may share a title and still count: a bill and its companion
+HEADLINES = 3  # linked headlines published for each bill
 VOTE_DAYS = 14  # how recent a floor vote must be for a same-named bill to get the headlines too
 # a latest action that is a floor vote, or the paperwork that follows passage and replaces it; committee votes use
 # some of the same words
@@ -88,8 +90,8 @@ def norm(title):
     return re.sub(r"\W+", "", title.lower())
 
 
-def _feed_date(text, today):
-    """'YYYY-MM-DD' for an RSS (RFC 822) or Atom (ISO 8601) timestamp; today if it is missing or unreadable."""
+def _feed_time(text):
+    """An RSS (RFC 822) or Atom (ISO 8601) timestamp, in UTC when it names a zone; None if missing or unreadable."""
     text = (text or "").strip()
     try:
         when = email.utils.parsedate_to_datetime(text)
@@ -97,14 +99,12 @@ def _feed_date(text, today):
         try:
             when = datetime.fromisoformat(text.replace("Z", "+00:00"))
         except ValueError:
-            return today.isoformat()
-    if when.tzinfo:
-        when = when.astimezone(timezone.utc)
-    return when.date().isoformat()
+            return None
+    return when.astimezone(timezone.utc) if when.tzinfo else when
 
 
 def parse_feed(xml, today):
-    """[{"title", "source", "date"}] for the items of an RSS 2.0 or Atom feed from the last FEED_DAYS days.
+    """[{"title", "source", "date"}, plus "url" and "at" (the time) where the feed gives them] for the items of an RSS 2.0 or Atom feed from the last FEED_DAYS days.
 
     A Google News style <source> element names the outlet, and a trailing " - <outlet>" is stripped from the title.
     Raises ValueError if the XML does not parse."""
@@ -119,7 +119,13 @@ def parse_feed(xml, today):
         field = {}
         for c in node:  # only the feed's own tags (not media:title, dc:title ...), and the first of each wins
             ns, _, local = c.tag.rpartition("}")
-            if ns.lstrip("{") in FEED_NAMESPACES:
+            if ns.lstrip("{") not in FEED_NAMESPACES:
+                continue
+            if local == "link":  # Atom puts it in href, and also links to the feed itself
+                url = (c.get("href") or c.text or "").strip()
+                if c.get("rel", "alternate") == "alternate" and re.match(r"https?://", url):
+                    field.setdefault(local, url)
+            else:
                 field.setdefault(local, c.text or "")
         title = re.sub(r"\s+", " ", field.get("title", "")).strip()
         source = field.get("source", "").strip() or None
@@ -127,10 +133,16 @@ def parse_feed(xml, today):
             title = title[: -len(" - " + source)].rstrip()
         if not title:
             continue
-        day = _feed_date(field.get("pubDate") or field.get("updated") or field.get("published"), today)
-        if (today - date.fromisoformat(day)).days > FEED_DAYS:
+        when = _feed_time(field.get("pubDate") or field.get("updated") or field.get("published"))
+        day = when.date() if when else today
+        if (today - day).days > FEED_DAYS:
             continue
-        items.append({"title": title, "source": source, "date": day})
+        item = {"title": title, "source": source, "date": day.isoformat()}
+        if "link" in field:
+            item["url"] = field["link"]
+        if when:
+            item["at"] = when.strftime("%Y-%m-%dT%H:%M:%SZ")
+        items.append(item)
     return items
 
 
@@ -206,25 +218,44 @@ def read_buzz():
 
 
 def hits_from(items, feed_name, matcher):
-    """Library entries for the items that name a bill: {"bill", "title", "source", "date"}. One item can name several."""
-    return [{"bill": bid, "title": it["title"], "source": it["source"] or feed_name, "date": it["date"]}
+    """Library entries for the items that name a bill: {"bill", "title", "source", "date"}, with "url" and "at" when
+    the item has them. One item can name several."""
+    return [{"bill": bid, "title": it["title"], "source": it["source"] or feed_name, "date": it["date"],
+             **{k: it[k] for k in ("url", "at") if k in it}}
             for it in items for bid in sorted(matcher.match(it["title"]))]
 
 
 def update_library(library, hits, ids, today):
     """The library plus the new hits, minus duplicates (same bill and headline), old hits and hits for bills not listed."""
     cutoff = (today - timedelta(days=FEED_DAYS)).isoformat()
-    seen, out = set(), []
+    seen, out = {}, []
     for h in list(library) + list(hits):
         key = (h["bill"], norm(h["title"]))
-        if h["bill"] in ids and h["date"] >= cutoff and key not in seen:
-            seen.add(key)
+        if h["bill"] not in ids or h["date"] < cutoff:
+            continue
+        kept = seen.get(key)
+        if kept is None:
+            seen[key] = len(out)
             out.append(h)
+        # saved without a link (from before there were any, say): a linked copy takes its place
+        elif "url" not in out[kept] and "url" in h:
+            out[kept] = {**h, "date": out[kept]["date"]}
     return sorted(out, key=lambda h: (h["date"], h["bill"], h["title"]), reverse=True)
 
 
 def counts_from(library):
     return dict(Counter(h["bill"] for h in library))
+
+
+def headlines_from(library):
+    """{bill: [{"title", "url", "source", "date"}]}: its newest linked headlines, at most HEADLINES, one per outlet."""
+    out, outlets = {}, set()
+    for h in sorted(library, key=lambda h: h.get("at") or h["date"], reverse=True):
+        bid = h["bill"]
+        if "url" in h and (bid, h["source"]) not in outlets and len(out.get(bid, ())) < HEADLINES:
+            outlets.add((bid, h["source"]))
+            out.setdefault(bid, []).append({k: h[k] for k in ("title", "url", "source", "date")})
+    return out
 
 
 def every_bill(offline, today):
@@ -302,7 +333,7 @@ def run(argv):
     updated = update_library(kept, new_hits, {entry_id(b) for b in bills}, today)
     if updated != library:
         LIBRARY.write_text(json.dumps({"hits": updated}, indent=1, sort_keys=True) + "\n")
-    data = {"window": WINDOW, "counts": counts_from(updated)}
+    data = {"window": WINDOW, "counts": counts_from(updated), "headlines": headlines_from(updated)}
     old = read_buzz()
     old.pop("checkedAt", None)
     if old == data:

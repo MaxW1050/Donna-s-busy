@@ -38,6 +38,8 @@ public struct Bill: Codable, Equatable, Sendable {
     public var origin: String
     public var title: String
     public var summary: String?
+    /// The bill's official long title, saved for one with no description.
+    public var longTitle: String?
     public var stage: String
     public var updated: String
     public var next: String?
@@ -80,6 +82,7 @@ public struct Bill: Codable, Equatable, Sendable {
         origin: String,
         title: String,
         summary: String? = nil,
+        longTitle: String? = nil,
         stage: String,
         updated: String = "",
         next: String? = nil,
@@ -107,6 +110,7 @@ public struct Bill: Codable, Equatable, Sendable {
         self.origin = origin
         self.title = title
         self.summary = summary
+        self.longTitle = longTitle
         self.stage = stage
         self.updated = updated
         self.next = next
@@ -130,7 +134,7 @@ public struct Bill: Codable, Equatable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, congress, number, origin, title, summary, stage, updated, next, tips, congressUrl, events
+        case id, congress, number, origin, title, summary, longTitle, stage, updated, next, tips, congressUrl, events
         case status, cleared, presented, signed, signBy, vetoed, overridden, vetoFinal, pocketVetoed, rejected, stalled, voteAt, how, twin
     }
 
@@ -142,6 +146,7 @@ public struct Bill: Codable, Equatable, Sendable {
         origin = try c.decodeIfPresent(String.self, forKey: .origin) ?? ""
         title = try c.decodeIfPresent(String.self, forKey: .title) ?? number
         summary = try c.decodeIfPresent(String.self, forKey: .summary)
+        longTitle = try c.decodeIfPresent(String.self, forKey: .longTitle)
         stage = try c.decodeIfPresent(String.self, forKey: .stage) ?? "introduced"
         updated = try c.decodeIfPresent(String.self, forKey: .updated) ?? ""
         next = try c.decodeIfPresent(String.self, forKey: .next)
@@ -172,6 +177,7 @@ public struct Bill: Codable, Equatable, Sendable {
         try c.encode(origin, forKey: .origin)
         try c.encode(title, forKey: .title)
         try c.encodeIfPresent(summary, forKey: .summary)
+        try c.encodeIfPresent(longTitle, forKey: .longTitle)
         try c.encode(stage, forKey: .stage)
         try c.encode(updated, forKey: .updated)
         try c.encodeIfPresent(next, forKey: .next)
@@ -196,7 +202,7 @@ public struct Bill: Codable, Equatable, Sendable {
 
     public static func == (lhs: Bill, rhs: Bill) -> Bool {
         lhs.id == rhs.id && lhs.congress == rhs.congress && lhs.number == rhs.number
-            && lhs.origin == rhs.origin && lhs.title == rhs.title && lhs.summary == rhs.summary
+            && lhs.origin == rhs.origin && lhs.title == rhs.title && lhs.summary == rhs.summary && lhs.longTitle == rhs.longTitle
             && lhs.stage == rhs.stage && lhs.updated == rhs.updated && lhs.next == rhs.next
             && lhs.tips == rhs.tips && lhs.congressUrl == rhs.congressUrl && lhs.events == rhs.events
             && lhs.status == rhs.status && lhs.cleared == rhs.cleared && lhs.presented == rhs.presented && lhs.signBy == rhs.signBy
@@ -329,25 +335,45 @@ public struct LiveNote: Codable, Equatable, Sendable {
     }
 }
 
+/// A news headline about a bill, with the article's address.
+public struct Headline: Codable, Equatable, Sendable {
+    public var title: String
+    public var url: String
+    public var source: String
+    public var date: String
+
+    public init(title: String, url: String, source: String, date: String) {
+        self.title = title
+        self.url = url
+        self.source = source
+        self.date = date
+    }
+}
+
 /// The contents of `buzz.json`: news mentions per bill.
 public struct BuzzData: Codable, Equatable, Sendable {
     public var counts: [String: Int]
     public var checkedAt: String?
     public var window: String?
+    /// The newest linked headlines for each bill.
+    public var headlines: [String: [Headline]]
 
-    public init(counts: [String: Int] = [:], checkedAt: String? = nil, window: String? = nil) {
+    public init(counts: [String: Int] = [:], checkedAt: String? = nil, window: String? = nil,
+                headlines: [String: [Headline]] = [:]) {
+        self.headlines = headlines
         self.counts = counts
         self.checkedAt = checkedAt
         self.window = window
     }
 
-    private enum CodingKeys: String, CodingKey { case counts, checkedAt, window }
+    private enum CodingKeys: String, CodingKey { case counts, checkedAt, window, headlines }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         counts = try c.decodeIfPresent([String: Int].self, forKey: .counts) ?? [:]
         checkedAt = try c.decodeIfPresent(String.self, forKey: .checkedAt)
         window = try c.decodeIfPresent(String.self, forKey: .window)
+        headlines = try c.decodeIfPresent([String: [Headline]].self, forKey: .headlines) ?? [:]
     }
 }
 

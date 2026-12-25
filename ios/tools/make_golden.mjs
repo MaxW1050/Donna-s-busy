@@ -143,8 +143,12 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
         url: card.querySelector(".top .origin").getAttribute("href"),
         congress: card.querySelector(".top .congress")?.textContent,
         title: card.querySelector("h2").textContent,
-        summary: lines(card.querySelector(".sum"))[0],
+        summary: card.querySelector(".sum") ? lines(card.querySelector(".sum"))[0] : [],
+        longTitle: card.querySelector(".longtitle")?.textContent,
       },
+      news: [...card.querySelectorAll(".news li")].map((li) => ({
+        label: li.querySelector(".outlet").textContent, title: li.querySelector("a").textContent, url: li.querySelector("a").getAttribute("href"),
+      })),
       meter: meter(card.querySelector(".main > .meter")),
       twin,
       latest: act ? { date: card.querySelector(".now time").textContent, ...item(act) } : null,
