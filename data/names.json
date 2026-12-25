@@ -150,17 +150,39 @@
    ],
    "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran."
   },
+  "hconres89": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran."
+  },
   "hconres9": {
    "names": [],
    "stage": "second",
    "suggested": [],
    "title": "Authorizing the use of the Capitol Grounds for the National Peace Officers Memorial Service and the National Honor Guard and Pipe Band Exhibition."
   },
+  "hconres93": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Directing the President, pursuant to section 5(c) of the War Powers Resolution, to remove United States Armed Forces from hostilities with Iran."
+  },
   "hconres96": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Expressing support for law enforcement officers."
+  },
+  "hjres1": {
+   "names": [
+    "supreme court justices bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "supreme court justices bill"
+   ],
+   "title": "Proposing an amendment to the Constitution of the United States to require that the Supreme Court of the United States be composed of nine justices."
   },
   "hjres104": {
    "enacted": "2025-12-11",
@@ -227,6 +249,12 @@
    "stage": "law",
    "suggested": [],
    "title": "Disapproving the action of the District of Columbia Council in approving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025."
+  },
+  "hjres152": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Proposing an amendment to the Constitution of the United States to ensure that only citizens are eligible to vote in Federal elections."
   },
   "hjres20": {
    "enacted": "2025-05-09",
@@ -833,6 +861,12 @@
    ],
    "title": "Grazing for Wildfire Risk Reduction Act"
   },
+  "hr11115": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Fuel Freedom Act of 2026"
+  },
   "hr11142": {
    "names": [],
    "stage": "introduced",
@@ -841,6 +875,16 @@
     "stock act"
    ],
    "title": "Stop Insider Trading Act"
+  },
+  "hr11158": {
+   "names": [
+    "unaccompanied children act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "unaccompanied children act"
+   ],
+   "title": "Unaccompanied Children Protection and Accountability Act"
   },
   "hr1118": {
    "names": [],
@@ -860,6 +904,16 @@
    ],
    "title": "Stop Insider Trading Act"
   },
+  "hr11236": {
+   "names": [
+    "stock trading act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "stock trading act"
+   ],
+   "title": "Banning Congressional, Presidential and Judicial Stock Trading Act"
+  },
   "hr11242": {
    "names": [],
    "stage": "committee",
@@ -867,6 +921,14 @@
     "coast guard bill"
    ],
    "title": "Coast Guard Support and Marine Safety Improvement Act of 2026"
+  },
+  "hr11244": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "defense bill"
+   ],
+   "title": "Michael D. Rogers National Defense Authorization Act for Fiscal Year 2027"
   },
   "hr11245": {
    "names": [
@@ -897,6 +959,12 @@
     "glyphosate bill"
    ],
    "title": "Registration Review of Glyphosate Act of 2026"
+  },
+  "hr11346": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "D.C. Violent Crime Accountability Act"
   },
   "hr11373": {
    "names": [
@@ -1115,6 +1183,16 @@
     "blue carbon bill"
    ],
    "title": "To require the Administrator of the National Oceanic and Atmospheric Administration to establish a Blue Carbon Program to conserve and restore blue carbon ecosystems, and for other purposes."
+  },
+  "hr11602": {
+   "names": [
+    "gun safety act"
+   ],
+   "stage": "introduced",
+   "suggested": [
+    "gun safety act"
+   ],
+   "title": "Gun Violence Prevention and Community Safety Act of 2026"
   },
   "hr1163": {
    "names": [
@@ -3777,6 +3855,16 @@
    "suggested": [],
    "title": "University of Utah Research Park Act"
   },
+  "hr2913": {
+   "names": [
+    "ukraine support act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "ukraine support act"
+   ],
+   "title": "Ukraine Support Act"
+  },
   "hr2916": {
    "names": [],
    "stage": "second",
@@ -4759,6 +4847,18 @@
     "power plant reliability act"
    ],
    "title": "Power Plant Reliability Act of 2025"
+  },
+  "hr3633": {
+   "names": [
+    "digital asset bill",
+    "digital asset market bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "digital asset bill",
+    "digital asset market bill"
+   ],
+   "title": "Digital Asset Market Clarity Act"
   },
   "hr3638": {
    "names": [
@@ -6153,6 +6253,16 @@
     "intellectual property bill"
    ],
    "title": "To expand the sharing of information with respect to suspected violations of intellectual property rights in trade."
+  },
+  "hr4931": {
+   "names": [
+    "national park lease act"
+   ],
+   "stage": "second",
+   "suggested": [
+    "national park lease act"
+   ],
+   "title": "National Park System Long-Term Lease Investment Act"
   },
   "hr4936": {
    "names": [],
@@ -8452,6 +8562,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Financial Services and General Government and National Security, Department of State, and Related Programs Appropriations Act, 2026"
+  },
+  "hr7008": {
+   "names": [
+    "insider trading act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "insider trading act"
+   ],
+   "title": "Stop Insider Trading Act"
   },
   "hr7022": {
    "enacted": "2026-10-22",
@@ -10853,6 +10973,12 @@
    "suggested": [],
    "title": "Major Richard Star Take Care of America\u2019s Veterans Act"
   },
+  "hr9238": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "To amend the FISA Amendments Act of 2008 to extend the authorities of title VII of the Foreign Intelligence Surveillance Act of 1978, and for other purposes."
+  },
   "hr9250": {
    "names": [],
    "stage": "committee",
@@ -12174,6 +12300,12 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 11270) to provide for the reform and continuation of agricultural and other programs of the Department of Agriculture through fiscal year 2031, and for other purposes."
   },
+  "hres1696": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Amending the Rules of the House of Representatives to provide for criminal background checks of certain employees of the House, and for other purposes."
+  },
   "hres1697": {
    "names": [],
    "stage": "first",
@@ -12210,6 +12342,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 2317, with an amendment."
+  },
+  "hres1704": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments."
   },
   "hres237": {
    "names": [],
@@ -13060,6 +13198,12 @@
     "community policing bill"
    ],
    "title": "Strong Communities Act of 2025"
+  },
+  "s1318": {
+   "names": [],
+   "stage": "second",
+   "suggested": [],
+   "title": "Fallen Servicemembers Religious Heritage Restoration Act"
   },
   "s1320": {
    "names": [
@@ -14618,6 +14762,12 @@
     "routers act"
    ],
    "title": "ROUTERS Act"
+  },
+  "s2440": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A bill to direct the Secretary of Agriculture to convey certain National Forest System land located in Franklin County, Mississippi, and for other purposes."
   },
   "s245": {
    "names": [
@@ -17000,6 +17150,14 @@
    "suggested": [],
    "title": "Renewing the African American Civil Rights Network Act"
   },
+  "s4784": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "defense bill"
+   ],
+   "title": "National Defense Authorization Act for Fiscal Year 2027"
+  },
   "s4802": {
    "names": [
     "hurricane hunter act",
@@ -17243,6 +17401,12 @@
     "drug pricing bill"
    ],
    "title": "Prescription Pricing for the People Act of 2025"
+  },
+  "s5271": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A bill to amend the Help America Vote Act of 2002 to require voters to provide photo identification."
   },
   "s528": {
    "names": [
@@ -18342,6 +18506,12 @@
    "suggested": [],
    "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036."
   },
+  "sconres40": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036."
+  },
   "sjres102": {
    "dead": true,
    "names": [],
@@ -18355,12 +18525,48 @@
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Industry and Security of the Department of Commerce relating to \"One Year Suspension of Expansion of End-User Controls for Affiliates of Certain Listed Entities\"."
   },
+  "sjres125": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Debt Collection Practices (Regulation F); Pay-to-Pay Fees\"."
+  },
+  "sjres126": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Fair Debt Collection Practices Act (Regulation F); Time-Barred Debt\"."
+  },
+  "sjres127": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Fair Credit Reporting; File Disclosure\"."
+  },
+  "sjres128": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Consumer Financial Protection Circular 2024-03: Unlawful and Unenforceable Contract Terms and Conditions\"."
+  },
+  "sjres129": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"The Fair Credit Reporting Act's Limited Preemption of State Laws\"."
+  },
   "sjres13": {
    "enacted": "2025-06-20",
    "names": [],
    "stage": "law",
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of the Comptroller of the Currency of the Department of the Treasury relating to the review of applications under the Bank Merger Act."
+  },
+  "sjres130": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to withdrawal of the rule relating to \"Consumer Financial Protection Circular 2024-05: Improper Overdraft Opt-In Practices\"."
   },
   "sjres18": {
    "enacted": "2025-05-09",
@@ -18373,11 +18579,87 @@
    ],
    "title": "A joint resolution disapproving the rule submitted by the Bureau of Consumer Financial Protection relating to \"Overdraft Lending: Very Large Financial Institutions\"."
   },
+  "sjres182": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Education relating to \"William D. Ford Federal Direct Loan (Direct Loan) Program\"."
+  },
+  "sjres185": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution to direct the removal of United States Armed Forces from hostilities within or against the Islamic Republic of Iran that have not been authorized by Congress."
+  },
+  "sjres187": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Modification to the Start of the Submission Period for Perfluoroalkyl and Polyfluoroalkyl Substances (PFAS) Reporting and Recordkeeping Under TSCA 8(a)(7)\"."
+  },
+  "sjres188": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"National Emission Standards for Hazardous Air Pollutants: Coal- and Oil-Fired Electric Utility Steam Generating Units: Final Repeal\"."
+  },
+  "sjres190": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Executive Office for Immigration Review relating to \"Appellate Procedures for the Board of Immigration Appeals\"."
+  },
   "sjres192": {
    "names": [],
    "stage": "introduced",
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Centers for Medicare & Medicaid Services of the Department of Health and Human Services relating to \"Medicare Program; Implementation of Prior Authorization for Select Services for the Wasteful and Inappropriate Services Reduction (WISeR) Model\"."
+  },
+  "sjres196": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Education relating to \"Reimagining and Improving Student Education-Federal Student Loan Program Final Regulations\"."
+  },
+  "sjres197": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Centers for Medicare & Medicaid Services of the Department of Health and Human Services relating to \"Patient Protection and Affordable Care Act, HHS Notice of Benefit and Payment Parameters for 2027; and Basic Health Program\"."
+  },
+  "sjres198": {
+   "names": [
+    "prior authorization bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "prior authorization bill"
+   ],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Centers for Medicare & Medicaid Services of the Department of Health and Human Services relating to \"Medicare Program; Implementation of Prior Authorization for Select Services for the Wasteful and Inappropriate Services Reduction (WISeR) Model\"."
+  },
+  "sjres199": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Health and Human Services relating to \"Restoring Flexibility in the Child Care and Development Fund (CCDF)\"."
+  },
+  "sjres204": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the United States Fish and Wildlife Service and the National Oceanic and Atmospheric Administration relating to \"Rescinding the Definition of 'Harm' Under the Endangered Species Act\"."
+  },
+  "sjres213": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by U.S. Immigration and Customs Enforcement of the Department of Homeland Security relating to \"Establishing a Fixed Time Period of Admission and an Extension of Stay Procedure for Nonimmigrant Academic Students, Exchange Visitors, and Representatives of Foreign Information Media\"."
+  },
+  "sjres221": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval of the agreement for civilian nuclear cooperation between the United States and the Kingdom of Saudi Arabia pursuant to section 123 of the Atomic Energy Act of 1954."
   },
   "sjres222": {
    "names": [],
