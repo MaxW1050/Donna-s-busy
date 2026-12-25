@@ -1,7 +1,7 @@
 import DonnaCore
 import SwiftUI
 
-/// Text built from runs: a member's name in its party color, bold words, and the orange "In session".
+/// Text built from runs: a member's name in its party color, bold words, and orange live text ("In session", "not yet official").
 /// Plain runs take the color the caller sets with `foregroundStyle`.
 struct RunsText: View {
     let runs: [Run]
@@ -22,7 +22,7 @@ struct RunsText: View {
         for run in runs {
             var piece = AttributedString(run.text)
             if run.live {
-                style(&piece, color: Theme.session, weight: .bold)
+                style(&piece, color: Theme.session, weight: run.bold ? .bold : weight)
             } else if run.bold {
                 style(&piece, color: run.party.map(Theme.color(for:)), weight: .bold)
             } else if let party = run.party {
@@ -31,7 +31,7 @@ struct RunsText: View {
             result.append(piece)
         }
         if let link, let url = URL(string: link.url) {
-            result.append(AttributedString(" "))
+            if !result.characters.isEmpty { result.append(AttributedString(" ")) }
             result.append(linkPiece(link.label, url: url))
         }
         return result

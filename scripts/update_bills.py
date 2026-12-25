@@ -42,6 +42,9 @@ HOME_BUZZ = 20  # most bills added to them for being in the news
 HOME_BUILDS = 20  # most of them built in one run: a fresh request can take 10 seconds
 RECORD_GRACE_DAYS = 7  # days past the deadline for a signature to show up before the window is judged
 DESCRIBE_PER_RUN = 10  # missing descriptions asked for again in one run
+LENGTHEN_PER_RUN = 10  # descriptions cut shorter than SUMMARY_LIMIT fetched again in one run
+TITLES_PER_RUN = 10  # official titles asked for in one run, for bills with no description
+SUMMARY_LIMIT = 600  # most characters kept of a description
 MAX_COMPARISONS_PER_RUN = 5  # new text comparisons per run; any more wait for the next run
 API = "https://api.congress.gov/v3"
 PREFIX = "window.TRACKER = "
@@ -287,11 +290,31 @@ def summary_from_api(congress, btype, number):
         return ""
     text = re.sub(r"<[^>]+>", " ", items[-1].get("text", ""))
     text = re.sub(r"\s+", " ", html.unescape(text).replace("\xa0", " ")).strip()
-    text = untitled(text)
-    if len(text) > 300:
-        cut = text[:300]
-        text = cut[: cut.rfind(". ") + 1] if ". " in cut else cut.rsplit(" ", 1)[0] + "..."
-    return text
+    return shortened(untitled(text))
+
+
+# A period that ends a sentence: not the one in "U.S.", "H.R.", "No. 5" or "Rep. Lee"
+SENTENCE_END = re.compile(r"(?<!\b[A-Za-z]\.)(?<!\b(?:No|St|Dr|Mr|Ms)\.)(?<!\b(?:Sec|Rep|Sen|Del|Res)\.)(?<=[.!?])[)\"\u201d]*(\s+)(?=[A-Z(\"\u201c])")
+
+
+def shortened(text, limit=SUMMARY_LIMIT):
+    """At most `limit` characters, ending on a full sentence; a first sentence longer than that is cut at a word."""
+    if len(text) <= limit:
+        return text
+    ends = [m.start(1) for m in SENTENCE_END.finditer(text, 0, limit + 2) if m.start(1) <= limit]
+    return text[:ends[-1]] if ends else text[:limit].rsplit(" ", 1)[0] + "..."
+
+
+def official_title(congress, btype, number):
+    """The bill's official long title ("To ... and for other purposes."): as enacted, else as introduced, else any.
+    "" when there is none or it cannot be read."""
+    try:
+        titles = fetch(f"bill/{congress}/{btype}/{number}/titles", limit=250).get("titles", [])
+    except Exception:
+        return ""
+    official = {t.get("titleType", ""): t.get("title", "") for t in titles if t.get("titleType", "").startswith("Official Title")}
+    text = official.get("Official Title as Enacted") or official.get("Official Title as Introduced") or next(iter(official.values()), "")
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
 def undescribed(summary):
@@ -312,6 +335,76 @@ def with_sponsor(summary, who):
     if summary and not summary.endswith((".", "!", "?")):
         summary += "."
     return f"{summary} Sponsored by {who}.".strip()
+
+
+# --------------------------------------------------------------- floor votes
+NOT_ON_THE_BILL = re.compile(r"Motion (by .+? )?to (reconsider|table|recommit|discharge)|.*consideration of the motion to reconsider"
+                             r"|.*[Cc]loture (motion )?on (the )?(amendment )?SA ?\d|.*objections of the President")
+# Agreeing to the other chamber's changes
+CONCURRED = re.compile(r"(?:Resolving differences -- (House|Senate) actions: (?!.*(?:disagree|[Ff]ailed|not agreed)).*\b(?:agreed|concurred)\b"
+                       r"|(House|Senate) (?:agreed to|concurred in) the (?:House|Senate) amendment)")
+HOUSE_VOTE = re.compile(r"(On passage|On motion (that the House )?(to )?suspend the rules and (pass|agree|concur)"
+                        r"|On agreeing to the resolution"
+                        r"|On motion that the House (agree|concur))\b.*\b(Passed|Agreed to|Failed)\b")
+# A vote on the other chamber's changes: both chambers had passed the bill by then
+BETWEEN_CHAMBERS = re.compile(r"Senate amendments?|House amendment|House message")
+# Senate motions that look back at a lost vote without being one
+ABOUT_A_LOST_VOTE = re.compile(r"(by which .*cloture|vote \(Record Vote No\. \d+\) by which cloture|by which .*failed of passage)", re.I)
+
+
+def floor_vote(text):
+    """(chamber, passed, what to say if it lost) for a floor vote on the bill itself; None for any other action."""
+    text = clean(text)
+    if NOT_ON_THE_BILL.match(text):
+        return None
+    verb, needed = "Failed", ""
+    m = re.match(r"(?:Passed/agreed to in|Passed|Agreed to in) (House|Senate)(?! over veto)", text)
+    if m:
+        chamber, passed = m[1], True
+    elif CONCURRED.match(text):
+        chamber, passed = CONCURRED.match(text).group(1, 2)
+        chamber, passed = chamber or passed, True
+    elif re.match(r"(?:Upon reconsideration, )?(?:(?:the )?\w+ )?cloture\b", text, re.I) and "invoked" in text:
+        chamber, passed, verb, needed = "Senate", "not invoked" not in text, "Blocked", "60"
+    elif re.match(r"Motion to proceed to .*\b(rejected|agreed to)\b", text):
+        chamber, passed, verb = "Senate", "rejected" not in text, "Blocked"
+    else:
+        m = re.match(r"Failed of passage(?:/not agreed to)? in (House|Senate)(?! over veto)", text)
+        if m:
+            chamber, passed = m[1], False
+        elif HOUSE_VOTE.match(text):
+            chamber, passed = "House", "Failed" not in text
+        else:
+            return None
+        if re.search(r"suspend the rules|2/3 required", text):
+            needed = "two-thirds"
+        elif "60 votes" in text:
+            needed = "60"
+    tally = re.search(r"\b(\d+) - (\d+)\b", text)
+    how = f", {tally[1]}-{tally[2]}" if tally else " by voice vote" if re.search("voice vote", text, re.I) else ""
+    return chamber, passed, f"{verb} in {chamber}{how}" + (f" (needed {needed})" if needed else "")
+
+
+def vote_step(text, origin):
+    """The station a floor vote shows the bill had reached, or None. A vote in its own chamber means it is out of
+    committee; one in the other chamber means the first passed it."""
+    vote = floor_vote(text)
+    chamber = vote[0] if vote else "Senate" if ABOUT_A_LOST_VOTE.search(text) else None
+    if not chamber:
+        return None
+    if BETWEEN_CHAMBERS.search(text):
+        return "second"
+    return "committee" if chamber == origin else "first"
+
+
+def stalled(actions):
+    """"Blocked in Senate, 49-50 (needed 60)" when the latest floor vote on the bill lost, else ""."""
+    label = ""
+    for a in actions:
+        vote = floor_vote(a["text"])
+        if vote:
+            label = "" if vote[1] else vote[2]
+    return label
 
 
 # ----------------------------------------------------- stage and event logic
@@ -347,6 +440,7 @@ def analyze(bill, actions, default_origin):
         if stage and stage not in stage_info:
             stage_info[stage] = (day, text)
 
+    voted = []  # stations the floor votes show were reached
     signed = signature_recorded(actions)
     who = sponsor_name(bill)
     if bill.get("introducedDate"):
@@ -354,6 +448,7 @@ def analyze(bill, actions, default_origin):
 
     for a in actions:
         t, day = a["text"], a["actionDate"]
+        voted.append(vote_step(t, origin))
 
         # "Referred to the Committee on Ways and Means, and in addition to ..." names the first committee only. Some
         # names hold commas ("Commerce, Science, and Transportation"), so the name runs to the end of the sentence
@@ -383,6 +478,11 @@ def analyze(bill, actions, default_origin):
 
         if re.search(r"ordered to be reported", t, re.I):
             add("ordered", day, f"Committee voted to report the bill{vote_phrase(t)}.", "committee")
+            continue
+        # A Senate committee words it "Committee on Armed Services. Original measure reported to Senate by ..."
+        m = re.match(r"(?:Senate )?Committee on ([^.]+)\. (?:Original measure )?[Rr]eported (?:to Senate )?by", t)
+        if m:
+            add("reported", day, f"Reported by the Committee on {m[1]}.", "committee")
             continue
         if re.match(r"Reported\b", t) or re.search(r"discharged (by|from)", t, re.I):
             c = re.search(r"Committee on ([A-Z][^.,(]*?)(?= discharged|[.,(]|$)", t)
@@ -459,7 +559,7 @@ def analyze(bill, actions, default_origin):
         # is what that chamber did, so the station gets no text of its own until its vote is listed.
         stage_info["second"] = stage_info.get("cleared") or stage_info["presented"]
         tipless.add("second")
-    reached = [STAGES.index(s) for s in stage_info if s in STAGES]
+    reached = [STAGES.index(s) for s in [*stage_info, *voted] if s in STAGES]
     stage = STAGES[max(reached)] if reached else "introduced"
     idx = STAGES.index(stage)
 
@@ -470,7 +570,8 @@ def analyze(bill, actions, default_origin):
         tips[s] = f"{text.rstrip('.')}, {nice_date(day)}."
     if presented and "law" not in tips:
         tips["law"] = f"Presented to the President, {nice_date(presented)}."  # until it is signed or vetoed
-    if idx > STAGES.index("committee") and "committee" not in tips:
+    if (idx > STAGES.index("committee") and "committee" not in tips) \
+            or (idx == STAGES.index("committee") and "committee" not in stage_info):
         tips["committee"] = "Skipped. No committee vote."
     if idx == 0 and referral and "committee" not in tips:
         tips["committee"] = f"Referred to the {referral[1]}, {nice_date(referral[0])}."  # still waiting in committee
@@ -626,15 +727,14 @@ def build_bill(entry, old=None, with_summary=True, today=None):
     by_hand = "summary" in ((old or {}).get("listed") or [{}])[0]  # one typed in, from before there were none
     if by_hand or undescribed(kept_summary):
         kept_summary = ""
+    fetched = "" if kept_summary or not with_summary else summary_from_api(congress, btype, number)
     out = {
         "id": entry_id(entry),
         "congress": congress,
         "number": f"{label} {number}",
         "origin": origin.lower(),
         "title": bill.get("title", f"{label} {number}"),
-        "summary": with_sponsor(
-            kept_summary or (summary_from_api(congress, btype, number) if with_summary else ""),
-            sponsor_name(bill)),
+        "summary": with_sponsor(kept_summary or fetched, sponsor_name(bill)),
         "stage": stage,
         "updated": last["date"] if last else latest.get("actionDate", ""),
         "next": next_step(stage, presented, origin, other, cleared),
@@ -642,8 +742,14 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         "congressUrl": f"https://www.congress.gov/bill/{congress}th-congress/{slug}/{number}",
         "events": events,
     }
-    if (old or {}).get("summaryTried"):
-        out["summaryTried"] = old["summaryTried"]  # still once a day for a bill that moves every run
+    carried = ["summaryTried"]  # still once a day for a bill that moves every run
+    if kept_summary:
+        carried.append("summaryLimit")
+    elif not fetched:
+        carried += ["longTitle", "titleTried"]  # still undescribed
+    out.update({k: old[k] for k in carried if (old or {}).get(k)})
+    if fetched:
+        out["summaryLimit"] = SUMMARY_LIMIT
     if cleared and stage == "second":
         out["cleared"] = True  # both chambers agree on identical text
     if presented:
@@ -678,7 +784,14 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         failed = next((e for e in reversed(events) if " voted the bill down" in e["text"]), None)
         if failed and stage != "law":
             out["tips"][STAGES[STAGES.index(stage) + 1]] = f"{failed['text'].rstrip('.')}, {nice_date(failed['date'])}."
+    if not over(out):
+        out["stalled"] = stalled(actions)  # "" says it was looked at, so unmarked() asks only once
     return out
+
+
+def over(card):
+    """Whether no chamber vote is left for this bill to be stuck on."""
+    return card.get("stage") == "law" or any(card.get(k) for k in ("rejected", "vetoed", "cleared", "presented"))
 
 
 # ------------------------------------------------------------------ twin records
@@ -690,7 +803,7 @@ def is_settled(b):
 def slim_twin(b, how):
     """The part of a built bill the page needs to draw its twin's progress line."""
     keys = ("id", "number", "origin", "title", "stage", "updated", "tips", "congressUrl", "status", "cleared", "presented", "signed",
-            "signBy", "vetoed", "vetoFinal", "pocketVetoed", "overridden", "rejected")
+            "signBy", "vetoed", "vetoFinal", "pocketVetoed", "overridden", "rejected", "stalled")
     return {**{k: b[k] for k in keys if k in b}, "how": how}
 
 
@@ -878,6 +991,17 @@ def desk_stale(card, today, congress):
     return bool(deadline and window_closed(date.fromisoformat(deadline), today, congress))
 
 
+def unmarked(card):
+    """A card built before stalled bills were marked, with a lost vote in its history or its latest listed action."""
+    if "stalled" in card or over(card):
+        return False
+    listed = card.get("listed")
+    action = listed[1][1] if listed and listed[1] else ""
+    vote = floor_vote(action)
+    return bool(vote and not vote[1] or ABOUT_A_LOST_VOTE.search(action)
+                or any(" voted the bill down" in e.get("text", "") for e in card.get("events", [])))
+
+
 def miswritten(card, today=None):
     """A card or companion with a mistake since fixed (its title repeated in the description, a veto override or an
     unrecorded signature worded as a signature), or stale on the President's desk: built again although its bill has
@@ -885,6 +1009,8 @@ def miswritten(card, today=None):
     today = today or date.today()
     congress = card.get("congress") or current_congress(today)
     if desk_stale(card, today, congress) or desk_stale(card.get("twin") or {}, today, congress):
+        return True
+    if unmarked(card):
         return True
     summary = card.get("summary", "")
     if untitled(summary) != summary:
@@ -921,21 +1047,41 @@ def to_build(entries, old_by_id, lines, limit=None):
     return build, keep, behind
 
 
+# The sponsor line with_sponsor() adds, not a description that happens to say "Sponsored by"
+SPONSOR_LINE = re.compile(r"Sponsored by (?:Rep|Sen|Del|Resident)\b.*\([A-Z]+-[A-Z]{2}\)[^()]*$")
+
+
 def describe(bills, today):
-    """Ask again for the descriptions Congress.gov had not written yet, or wrote about an early draft: one request per
-    such bill, once a day. An early draft's stays until there is one about the bill."""
-    asked = 0
+    """Ask again for the descriptions Congress.gov had not written yet, or wrote about an early draft, and for those
+    saved shorter than SUMMARY_LIMIT: one request per such bill, once a day. An early draft's stays until there is one
+    about the bill. A bill with no description at all also gets its official long title, to show in its place."""
+    asked = lengthened = titled = 0
     for bill in bills:
         ref = parse_ref(bill["id"])
+        if not ref:
+            continue
         summary = bill.get("summary", "")
         wanted = undescribed(summary) or about_a_draft(summary)
-        if ref and asked < DESCRIBE_PER_RUN and wanted and bill.get("summaryTried") != today:
-            asked += 1
+        longer = not wanted and bill.get("summaryLimit") != SUMMARY_LIMIT
+        if (wanted and asked < DESCRIBE_PER_RUN or longer and lengthened < LENGTHEN_PER_RUN) \
+                and bill.get("summaryTried") != today:
+            asked += wanted
+            lengthened += longer
             text = summary_from_api(bill.get("congress"), *ref)
             if text and not about_a_draft(text):
-                _, mark, who = summary.partition("Sponsored by ")
-                bill["summary"] = f"{text} {mark}{who}".strip()
+                who = summary if summary.startswith("Sponsored by ") else (SPONSOR_LINE.search(summary) or [""])[0]
+                bill["summary"] = f"{text} {who}".strip()
+                bill["summaryLimit"] = SUMMARY_LIMIT
             bill["summaryTried"] = today
+        if not undescribed(bill.get("summary", "")):
+            bill.pop("longTitle", None)
+            bill.pop("titleTried", None)
+        elif "longTitle" not in bill and bill.get("titleTried") != today and titled < TITLES_PER_RUN:
+            titled += 1
+            title = official_title(bill.get("congress"), *ref)
+            if title:
+                bill["longTitle"] = title
+            bill["titleTried"] = today
 
 
 # ------------------------------------------------------------------ building

@@ -189,6 +189,7 @@
      }
     ]
    },
+   "news": [],
    "meter": {
     "step": 5,
     "reach": 4,
@@ -548,6 +549,23 @@
      }
     ]
    },
+   "news": [
+    {
+     "label": "Outlet 4, Dec 18, 2026",
+     "title": "Headline 4 about the bill",
+     "url": "https://news.example/4"
+    },
+    {
+     "label": "Outlet 3, Dec 17, 2026",
+     "title": "Headline 3 about the bill",
+     "url": "https://news.example/3"
+    },
+    {
+     "label": "Outlet 2, Dec 16, 2026",
+     "title": "Headline 2 about the bill",
+     "url": "https://news.example/2"
+    }
+   ],
    "meter": {
     "step": 4,
     "reach": 4,
@@ -761,6 +779,7 @@
      }
     ]
    },
+   "news": [],
    "meter": {
     "step": 5,
     "reach": 4,
@@ -1066,6 +1085,7 @@
      }
     ]
    },
+   "news": [],
    "meter": {
     "step": 5,
     "reach": 4,
@@ -1413,6 +1433,7 @@
      }
     ]
    },
+   "news": [],
    "meter": {
     "step": 4,
     "reach": 4,
@@ -1792,6 +1813,7 @@
      }
     ]
    },
+   "news": [],
    "meter": {
     "step": 4,
     "reach": 4,
@@ -2137,7 +2159,7 @@
     "title": "Veterans Employment Readiness Yield Act of 2025",
     "summary": [
      {
-      "text": "Replaces the term \"employment handicap\" with \"employment barrier\" in the VA's Veteran Readiness and Employment program. Sponsored by Rep. ",
+      "text": "Sponsored by Rep. ",
       "party": null,
       "bold": false,
       "live": false
@@ -2154,8 +2176,10 @@
       "bold": false,
       "live": false
      }
-    ]
+    ],
+    "longTitle": "To amend title 38, United States Code, to improve the programs of the Department of Veterans Affairs, and for other purposes."
    },
+   "news": [],
    "meter": {
     "step": 4,
     "reach": 3,
@@ -2426,6 +2450,7 @@
      }
     ]
    },
+   "news": [],
    "meter": {
     "step": 4,
     "reach": 4,
@@ -2790,6 +2815,7 @@
      }
     ]
    },
+   "news": [],
    "meter": {
     "step": 3,
     "reach": 3,
@@ -3015,6 +3041,7 @@
      }
     ]
    },
+   "news": [],
    "meter": {
     "step": 3,
     "reach": 3,
@@ -3255,6 +3282,7 @@
      }
     ]
    },
+   "news": [],
    "meter": {
     "step": 3,
     "reach": 2,
@@ -3634,6 +3662,7 @@
      }
     ]
    },
+   "news": [],
    "meter": {
     "step": 2,
     "reach": 2,
@@ -3944,6 +3973,7 @@
      }
     ]
    },
+   "news": [],
    "meter": {
     "step": 2,
     "reach": 2,
@@ -4129,6 +4159,7 @@
      }
     ]
    },
+   "news": [],
    "meter": {
     "step": 2,
     "reach": 2,

@@ -14,7 +14,7 @@
   --law-soft: #2a2640;
   --track: #35373c;
   --gone: #7d8087;  /* neutral grey: this bill's partner became law, so it can no longer move */
-  --session: #ff9a2e;  /* "In session" popup: orange */
+  --session: #ff9a2e;  /* "In session" and "not yet official" popups: orange */
   --mark: #ffb84d;
   --total: #ffb84d;
   --font-ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -83,7 +83,13 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .congress { color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1; }  /* named once two Congresses are shown */
 .card h2 { font: 700 clamp(22px, 3.4vw, 28px)/1.18 var(--font-display); letter-spacing: -.01em; }
 .card h2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
-.sum { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.sum, .longtitle { margin: 10px 0 0; color: var(--muted); font-size: 16px; max-width: 62ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.longtitle + .sum { margin-top: 2px; }
+.sum.full { display: block; }  /* "More": every line */
+.sumlink { margin-left: .35em; }
+.sumlink[hidden], .fulltoggle[hidden] { display: none; }
+.fulltoggle { display: block; margin: 2px 0 0; padding: 4px 0; min-width: 44px; text-align: left; background: none; border: 0; cursor: pointer; font: 600 14px var(--font-ui); color: var(--ink); }
+.fulltoggle:hover { color: var(--law); }
 
 /* The route: a line with five stations. Reached ones are filled; the one the bill is waiting on is hollow and radiates */
 .meter { position: relative; margin-top: 22px; }
@@ -104,7 +110,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
    pulse: a final no (voted down, or a veto that stands) is a solid station, red once the line has shifted, and a signed
    bill's President station (.fin) is solid green. */
 .node.wait, .node.stop { --ring: var(--law); background: var(--bg); border-color: var(--ring); }
-.node.stop { --ring: var(--session); }  /* vetoed, but Congress can still override: orange, not red */
+.node.stop, .node.wait.stalled { --ring: var(--session); }  /* vetoed but open to an override, or the latest floor vote lost: orange, not red */
 .node.stop.dead { --ring: var(--tone); background: var(--ring); }
 .node.fin { --ring: var(--tone); }
 .node.wait::before, .node.wait::after, .node.stop::before, .node.stop::after, .node.fin::before, .node.fin::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--ring); opacity: 0; animation: radiate 4.8s ease-out infinite; }
@@ -185,7 +191,7 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .card.tipping .pop { display: none; }
 #tip[hidden] { display: none; }
 #tip b, .pop b { font-weight: 700; color: var(--p); }
-.pop b.live { color: var(--session); }
+.pop .live { color: var(--session); }
 
 .now { margin: 10px 0 0; font-size: 14px; }  /* same look as a History entry */
 .nowhead, .act { margin: 0; }
@@ -226,6 +232,11 @@ h1 { font: 700 clamp(40px, 8vw, 68px)/1.05 var(--font-display); letter-spacing: 
 .hist li { font-size: 14px; }
 .hist li.unofficial, .hist li.unofficial time { color: var(--session); }  /* reported by the news, not yet official */
 .now time, .hist time { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
+.news { margin: 18px 0 0; }
+.news h3 { font: 600 14px var(--font-ui); }
+.news ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.news li { font-size: 14px; }
+.outlet { display: block; font: 600 12px var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }  /* like a History entry's date */
 .morerow { text-align: center; padding: 16px 0 24px; list-style: none; }
 .more { font: inherit; color: var(--ink); background: none; min-height: 42px; padding: 4px 22px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
 .more:hover { border-color: var(--track); }

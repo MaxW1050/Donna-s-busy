@@ -2,7 +2,8 @@ import Foundation
 
 public enum StationState: Equatable, Sendable {
     /// `goneStop` is the dashed stop that ends a superseded bill's line: the first station it never reached.
-    case pending, done, wait, stop, stopDead, goneStop
+    /// `stalled` is a waiting station whose latest floor vote lost: an orange ring instead of a purple one.
+    case pending, done, wait, stalled, stop, stopDead, goneStop
 }
 
 public struct Station: Equatable, Sendable {
@@ -107,6 +108,7 @@ public struct Rules: Sendable {
         for result in results where result.passed && result.bill == bill.id {
             guard let station = waitingStage(bill, chamber: result.chamber) else { continue }
             bill.stage = station
+            bill.stalled = nil  // it passed, so the vote it had lost no longer stands in its way
             bill.tips[station] = result.note
         }
         return bill
@@ -290,6 +292,32 @@ public struct Rules: Sendable {
 
     public static func originLabel(_ bill: Bill) -> String {
         bill.origin == "house" ? "House bill" : "Senate bill"
+    }
+
+    // MARK: Description and news
+
+    /// Whether Congress.gov has written a description: otherwise there is nothing, or only the sponsor line.
+    public static func isDescribed(_ bill: Bill) -> Bool {
+        let summary = bill.summary ?? ""
+        return !summary.isEmpty && !summary.hasPrefix("Sponsored by ")
+    }
+
+    private static func bare(_ text: String) -> String {
+        String(text.lowercased().filter { $0.isASCII && ($0.isLetter || $0.isNumber) })
+    }
+
+    /// The official long title, shown in place of a missing description unless it only repeats the heading.
+    public func longTitle(_ bill: Bill) -> String? {
+        guard !Rules.isDescribed(bill), let long = bill.longTitle, !long.isEmpty,
+              Rules.bare(long) != Rules.bare(bill.title) else { return nil }
+        return long
+    }
+
+    /// Up to three headlines for a bill that counts under Media buzz.
+    public func headlines(_ bill: Bill) -> [Headline] {
+        guard let buzz = snapshot.buzz, (buzz.counts[bill.id] ?? 0) > 0 else { return [] }
+        let linked = (buzz.headlines[bill.id] ?? []).filter { $0.url.hasPrefix("https://") || $0.url.hasPrefix("http://") }
+        return Array(linked.prefix(3))
     }
 
     // MARK: Text with member colors
@@ -530,8 +558,11 @@ public struct Rules: Sendable {
     private static let sessionLength: TimeInterval = 12 * 3600
 
     /// On the desk: when it was presented and the last day to sign or veto it. After that day the record decides the
-    /// outcome, so none is named here.
+    /// outcome, so none is named here, unless the news reports a signing or veto the record does not show yet.
     private func deskText(_ bill: Bill, law: String) -> String {
+        if let said = reports(bill).first(where: { $0.chamber == "President" }) {
+            return concise(law) + "\n" + glue(said.outcome.prefix(1).uppercased() + said.outcome.dropFirst() + ", not yet official")
+        }
         guard let signBy = bill.signBy, !signBy.isEmpty else { return concise(law) }
         let monthDay = String(Rules.formatDate(signBy).prefix { $0 != "," })
         return Rules.easternDay(now) > signBy ? glue("Window ended \(monthDay). Awaiting the record")
@@ -560,6 +591,10 @@ public struct Rules: Sendable {
 
     private func popRuns(_ text: String, _ bill: Bill) -> [Run] {
         if text == Rules.inSession { return [Run(text: text, bold: true, live: true)] }
+        if text.hasSuffix("not yet official"), let split = text.lastIndex(of: "\n") {
+            let start = text.index(after: split)  // the news's line is orange, like its History note
+            return [Run(text: String(text[..<start])), Run(text: String(text[start...]), live: true)]
+        }
         let ns = text as NSString
         if let m = Patterns.chamberWord.firstMatch(in: text, range: Text.fullRange(text)) {
             let word = ns.substring(with: m.range(at: 1))
@@ -581,10 +616,12 @@ public struct Rules: Sendable {
         let stopped = bill.vetoed == true || bill.rejected == true
         let dead = bill.rejected == true || bill.vetoFinal == true || (bill.vetoed == true && hasEnded(bill))
         let outcome: Outcome = dead ? .bad : bill.stage == "law" ? .ok : bill.vetoed == true ? .veto : .none
+        let waiting = step < count && !stopped && !gone && !isAdopted(bill) && !(hasEnded(bill) && isAgreedResolution(bill))
+        let stalled = waiting && bill.cleared != true && bill.presented != true ? bill.stalled ?? "" : ""
         let stageName = (bill.vetoed == true ? (bill.pocketVetoed == true ? "Pocket vetoed" : "Vetoed") + " by the President"
             : bill.rejected == true ? "Rejected"
             : stageLabel(bill.stage, origin: bill.origin, cleared: bill.cleared == true && !isConcurrent(bill))) + (expired ? ", expired" : gone ? ", superseded" : "")
-        let waiting = step < count && !stopped && !gone && !isAdopted(bill) && !(hasEnded(bill) && isAgreedResolution(bill))
+            + (stalled.isEmpty ? "" : ". " + stalled)
         let reach = gone ? step - 1 : preparing(bill) && waiting ? step - 1 : waiting || stopped ? step : step - 1
         let duration = (max(0.2, 0.125 * Double(reach)) * 100).rounded() / 100
 
@@ -595,7 +632,7 @@ public struct Rules: Sendable {
             } else if i == step && gone {
                 .goneStop
             } else if i == step && waiting {
-                .wait
+                stalled.isEmpty ? .wait : .stalled
             } else if i < step {
                 .done
             } else {
@@ -620,7 +657,7 @@ public struct Rules: Sendable {
         if withPopup, expired {
             popup = Popup(station: step, runs: popRuns(expiredText(bill), bill))  // over the dashed stop
         } else if withPopup, waiting, !(joins && step >= count - 1) {
-            let text = popText(bill, step)
+            let text = stalled.isEmpty ? popText(bill, step) : stalled.replacing(" (", with: "\n(")
             if !text.isEmpty { popup = Popup(station: step, runs: popRuns(text, bill)) }
         }
         return MeterModel(
@@ -668,14 +705,14 @@ public struct Rules: Sendable {
         bill.events.count - (latestIndex(bill) == nil ? 0 : 1) > 0 || !reports(bill).isEmpty
     }
 
-    /// What the news reports for this bill, while the bill still waits on that chamber, or for a signing or veto while it
-    /// is on the President's desk.
+    /// What the news reports for this bill, while the bill still waits on that chamber, or for a signing or veto until
+    /// the record shows either.
     private func reports(_ bill: Bill) -> [LiveReport] {
         // The bill as the rules hold it, so an official result already applied hides the report.
         let current = byID[bill.id] ?? bill
         return (snapshot.live?.reports ?? []).filter { report in
             report.bill == bill.id && (report.chamber == "President"
-                ? current.presented == true && current.stage != "law" && current.vetoed != true
+                ? current.presented == true && current.signed != true && current.stage != "law" && current.vetoed != true
                 : Rules.waitingStage(current, chamber: report.chamber) != nil)
         }
     }

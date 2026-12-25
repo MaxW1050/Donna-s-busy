@@ -77,6 +77,79 @@ class BuzzTests(unittest.TestCase):
 FIX = HERE / "fixtures" / "rss"
 
 
+class LongestNameTests(unittest.TestCase):
+    FIRST = bill("hr", 4405, "Epstein Files Transparency Act")
+    SECOND = bill("hr", 185, "Epstein Files Transparency Act II")
+    HEADLINE = "Reporter who broke the Epstein story discusses the Epstein Files Transparency Act II"
+
+    def test_a_shorter_title_inside_a_longer_one_does_not_count(self):
+        self.assertEqual(found(self.HEADLINE, self.FIRST, self.SECOND), ["hr185"])
+
+    def test_the_shorter_title_counts_when_it_also_appears_on_its_own(self):
+        headline = "Epstein Files Transparency Act II would tighten the Epstein Files Transparency Act"
+        self.assertEqual(found(headline, self.FIRST, self.SECOND), ["hr185", "hr4405"])
+
+    def test_a_longer_title_too_shared_to_count_still_hides_the_shorter(self):
+        shared = [bill("hr", n, "Epstein Files Transparency Act II") for n in (185, 186, 187)]
+        self.assertEqual(found(self.HEADLINE, self.FIRST, *shared), [])
+
+    def test_a_nickname_inside_a_longer_title_does_not_count(self):
+        matcher = pb.Matcher([bill("hr", 1111, "Farm Bill Extension Act"), bill("hr", 9, "Farm Act")], {"hr9": ["farm bill"]})
+        self.assertEqual(matcher.match("Farm Bill Extension Act passes"), {"hr1111"})
+
+
+class RecentVoteTests(unittest.TestCase):
+    """A same-named bill with a floor vote in the past two weeks gets the headlines too."""
+    TITLE = "National Defense Authorization Act for Fiscal Year 2027"
+    CLOTURE = "Cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 52 - 45."
+
+    def match(self, headline, action=CLOTURE, day="2026-12-20"):
+        house = bill("hr", 8800, self.TITLE)
+        senate = dict(bill("s", 4784, self.TITLE), action=action, actionDate=day)
+        other = bill("s", 2222, self.TITLE)  # three share the title, so it alone counts for none
+        matcher = pb.Matcher([house, senate, other], {"hr8800": ["defense bill"]}, date(2026, 12, 25))
+        return sorted(matcher.match(headline))
+
+    def test_the_record_of_s_4784_on_dec_24_is_a_floor_vote(self):
+        action = ("Motion by Senator Thune to reconsider the vote (Record Vote No. 195) by which cloture was not invoked "
+                  "on the motion to proceed to the measure agreed to in Senate by Voice Vote.")
+        self.assertEqual(self.match("Senate wraps up votes for the year, leaving defense bill behind", action),
+                         ["hr8800", "s4784"])
+
+    def test_it_gets_the_nickname_headlines(self):
+        self.assertEqual(self.match("Senate leaves defense bill behind"), ["hr8800", "s4784"])
+
+    def test_a_vote_two_weeks_old_counts_and_an_older_one_does_not(self):
+        self.assertEqual(self.match("defense bill stalls", day="2026-12-11"), ["hr8800", "s4784"])
+        self.assertEqual(self.match("defense bill stalls", day="2026-12-10"), ["hr8800"])
+
+    def test_a_committee_vote_is_not_a_floor_vote(self):
+        action = "Ordered to be Reported (Amended) by the Yeas and Nays: 44 - 12."
+        self.assertEqual(self.match("defense bill stalls", action), ["hr8800"])
+
+    def test_a_committee_that_refuses_to_report_is_not_a_floor_vote(self):
+        action = "Motion to Report Measure Defeated by the Yeas and Nays: 21 - 28."
+        self.assertEqual(self.match("defense bill stalls", action), ["hr8800"])
+
+    def test_a_stored_headline_stays_after_the_vote_has_aged_out(self):
+        house = bill("hr", 8800, self.TITLE)
+        senate = bill("s", 4784, self.TITLE)  # no recent action
+        matcher = pb.Matcher([house, senate], {"hr8800": ["defense bill"]}, date(2027, 1, 20))
+        self.assertEqual(matcher.match("defense bill stalls", stored=True), {"hr8800", "s4784"})
+
+    def test_paperwork_that_follows_passage_counts_as_a_floor_vote(self):
+        for action in ("Received in the House.", "Message on Senate action sent to the House.", "Held at the desk.",
+                       "Motion to reconsider laid on the table Agreed to without objection."):
+            self.assertEqual(self.match("defense bill stalls", action), ["hr8800", "s4784"])
+
+    def test_a_referral_is_not_a_floor_vote(self):
+        action = "Read twice and referred to the Committee on Armed Services."
+        self.assertEqual(self.match("defense bill stalls", action), ["hr8800"])
+
+    def test_a_bill_number_names_only_that_bill(self):
+        self.assertEqual(self.match("H.R. 8800 stalls"), ["hr8800"])
+
+
 class ParseFeedTests(unittest.TestCase):
     TODAY = __import__("datetime").date(2026, 12, 19)
 
@@ -85,7 +158,8 @@ class ParseFeedTests(unittest.TestCase):
 
     def test_rss_items_titles_and_dates(self):
         items = self.parse("sample_rss.xml")
-        self.assertEqual(items[0], {"title": "Senate passes Save Our Sequoias Act", "source": None, "date": "2026-12-18"})
+        self.assertEqual({k: items[0][k] for k in ("title", "source", "date")},
+                         {"title": "Senate passes Save Our Sequoias Act", "source": None, "date": "2026-12-18"})
         self.assertEqual(items[1]["title"], "House votes on H.R. 4103 again")  # whitespace collapsed
         self.assertEqual(items[1]["date"], "2026-12-17")
 
@@ -107,7 +181,8 @@ class ParseFeedTests(unittest.TestCase):
 
     def test_google_news_source_is_stripped_from_title(self):
         items = self.parse("sample_google_news.xml")
-        self.assertEqual(items[0], {"title": "Senate passes farm bill", "source": "Reuters", "date": "2026-12-18"})
+        self.assertEqual({k: items[0][k] for k in ("title", "source", "date")},
+                         {"title": "Senate passes farm bill", "source": "Reuters", "date": "2026-12-18"})
         self.assertEqual(items[1]["source"], None)
 
     def test_bad_xml_raises_value_error(self):
@@ -237,6 +312,13 @@ class MainTests(unittest.TestCase):
         self.assertEqual(len(json.loads(pb.LIBRARY.read_text())["hits"]), 3)
         self.assertIn("Roll Call: ok, 2 item(s), 2 match(es)", log)
 
+    def test_headlines_are_published_with_their_links(self):
+        self.put("the_hill", b"<rss><channel><item><title>Bipartisan Farm Act stalls</title>"
+                             b"<link>https://news.example/farm</link></item></channel></rss>")
+        self.assertEqual(self.run_main()[0], 0)
+        published = json.loads(pb.OUT.with_suffix(".json").read_text())["headlines"]
+        self.assertEqual([(h["url"], h["source"]) for h in published["s777"]], [("https://news.example/farm", "The Hill")])
+
     def test_one_feed_missing_others_stand_exit_0(self):
         self.put("roll_call", rss("Senate passes Save Our Sequoias Act"))
         code, log = self.run_main()
@@ -288,6 +370,57 @@ class MainTests(unittest.TestCase):
         self.run_main()
         self.assertEqual(self.counts()["hr4103"], 1)
 
+
+
+def linked_hit(title, source="The Hill", day="2026-12-18", bill="s777", url="https://news.example/a", **extra):
+    return {"bill": bill, "title": title, "source": source, "date": day, **({"url": url} if url else {}), **extra}
+
+
+class HeadlineTests(unittest.TestCase):
+    TODAY = date(2026, 12, 19)
+
+    def parse(self, item_xml):
+        return pb.parse_feed(("<rss><channel><item>%s</item></channel></rss>" % item_xml).encode(), self.TODAY)[0]
+
+    def test_an_rss_items_link_and_time_are_kept(self):
+        got = self.parse("<title>X story</title><link> https://news.example/x </link>"
+                         "<pubDate>Fri, 18 Dec 2026 15:30:00 -0500</pubDate>")
+        self.assertEqual((got["url"], got["at"], got["date"]),
+                         ("https://news.example/x", "2026-12-18T20:30:00Z", "2026-12-18"))
+
+    def test_an_atom_entrys_link_is_its_href_and_not_the_feed_itself(self):
+        atom = (b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>X story</title>'
+                b'<link rel="self" href="https://news.example/feed"/>'
+                b'<link rel="alternate" href="https://news.example/x"/></entry></feed>')
+        self.assertEqual(pb.parse_feed(atom, self.TODAY)[0]["url"], "https://news.example/x")
+
+    def test_only_web_addresses_are_links(self):
+        self.assertNotIn("url", self.parse("<title>X story</title><link>javascript:alert(1)</link>"))
+
+    def test_a_hit_carries_the_link(self):
+        items = [dict(item("Bipartisan Farm Act stalls"), url="https://news.example/f", at="2026-12-18T01:00:00Z")]
+        self.assertEqual(pb.hits_from(items, "The Hill", pb.Matcher([FARM]))[0]["url"], "https://news.example/f")
+
+    def test_a_link_is_filled_in_on_a_headline_saved_without_one(self):
+        out = pb.update_library([linked_hit("A headline", url=None)], [linked_hit("A headline")], {"s777"}, self.TODAY)
+        self.assertEqual([h["url"] for h in out], ["https://news.example/a"])
+
+    def test_another_outlets_linked_copy_takes_its_place(self):
+        out = pb.update_library([linked_hit("A headline", url=None)], [linked_hit("A headline", source="CBS")], {"s777"}, self.TODAY)
+        self.assertEqual([(h["source"], h["url"]) for h in out], [("CBS", "https://news.example/a")])
+
+    def test_three_newest_from_different_outlets(self):
+        library = [linked_hit("Old", source="A", day="2026-12-14"), linked_hit("Morning", source="B", at="2026-12-18T08:00:00Z"),
+                   linked_hit("Evening", source="B", at="2026-12-18T20:00:00Z"), linked_hit("Noon", source="C", at="2026-12-18T12:00:00Z"),
+                   linked_hit("Fourth", source="D", day="2026-12-15"), linked_hit("No link", source="E", day="2026-12-19", url=None),
+                   linked_hit("Other bill", bill="hr4103", source="A")]
+        got = pb.headlines_from(library)
+        self.assertEqual([(h["title"], h["source"]) for h in got["s777"]], [("Evening", "B"), ("Noon", "C"), ("Fourth", "D")])
+        self.assertEqual(got["s777"][0], {"title": "Evening", "url": "https://news.example/a", "source": "B", "date": "2026-12-18"})
+        self.assertEqual([h["title"] for h in got["hr4103"]], ["Other bill"])
+
+    def test_a_bill_with_no_linked_headline_is_left_out(self):
+        self.assertEqual(pb.headlines_from([linked_hit("No link", url=None)]), {})
 
 
 class FeedsFileTests(unittest.TestCase):

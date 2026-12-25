@@ -38,6 +38,8 @@ public struct Bill: Codable, Equatable, Sendable {
     public var origin: String
     public var title: String
     public var summary: String?
+    /// The bill's official long title, saved for one with no description.
+    public var longTitle: String?
     public var stage: String
     public var updated: String
     public var next: String?
@@ -47,6 +49,8 @@ public struct Bill: Codable, Equatable, Sendable {
     public var status: String?
     public var cleared: Bool?
     public var presented: Bool?
+    /// The record shows the President's signature; a bill can wait days more for its law number.
+    public var signed: Bool?
     /// The President's last day to sign or veto a bill on the desk ("2026-12-30").
     public var signBy: String?
     public var vetoed: Bool?
@@ -56,6 +60,8 @@ public struct Bill: Codable, Equatable, Sendable {
     /// The window closed unsigned after Congress had adjourned for good: a veto that stands.
     public var pocketVetoed: Bool?
     public var rejected: Bool?
+    /// The latest floor vote on the bill lost: what to say over the station it is waiting on.
+    public var stalled: String?
     /// When the next vote is scheduled (ISO 8601 with offset); the page shows "Vote scheduled ...".
     public var voteAt: String?
     /// How a companion bill was found. Only present on a twin.
@@ -76,6 +82,7 @@ public struct Bill: Codable, Equatable, Sendable {
         origin: String,
         title: String,
         summary: String? = nil,
+        longTitle: String? = nil,
         stage: String,
         updated: String = "",
         next: String? = nil,
@@ -85,12 +92,14 @@ public struct Bill: Codable, Equatable, Sendable {
         status: String? = nil,
         cleared: Bool? = nil,
         presented: Bool? = nil,
+        signed: Bool? = nil,
         signBy: String? = nil,
         vetoed: Bool? = nil,
         overridden: Bool? = nil,
         vetoFinal: Bool? = nil,
         pocketVetoed: Bool? = nil,
         rejected: Bool? = nil,
+        stalled: String? = nil,
         voteAt: String? = nil,
         how: String? = nil,
         twin: Bill? = nil
@@ -101,6 +110,7 @@ public struct Bill: Codable, Equatable, Sendable {
         self.origin = origin
         self.title = title
         self.summary = summary
+        self.longTitle = longTitle
         self.stage = stage
         self.updated = updated
         self.next = next
@@ -110,20 +120,22 @@ public struct Bill: Codable, Equatable, Sendable {
         self.status = status
         self.cleared = cleared
         self.presented = presented
+        self.signed = signed
         self.signBy = signBy
         self.vetoed = vetoed
         self.overridden = overridden
         self.vetoFinal = vetoFinal
         self.pocketVetoed = pocketVetoed
         self.rejected = rejected
+        self.stalled = stalled
         self.voteAt = voteAt
         self.how = how
         self.twinBox = twin.map(TwinBox.init)
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, congress, number, origin, title, summary, stage, updated, next, tips, congressUrl, events
-        case status, cleared, presented, signBy, vetoed, overridden, vetoFinal, pocketVetoed, rejected, voteAt, how, twin
+        case id, congress, number, origin, title, summary, longTitle, stage, updated, next, tips, congressUrl, events
+        case status, cleared, presented, signed, signBy, vetoed, overridden, vetoFinal, pocketVetoed, rejected, stalled, voteAt, how, twin
     }
 
     public init(from decoder: Decoder) throws {
@@ -134,6 +146,7 @@ public struct Bill: Codable, Equatable, Sendable {
         origin = try c.decodeIfPresent(String.self, forKey: .origin) ?? ""
         title = try c.decodeIfPresent(String.self, forKey: .title) ?? number
         summary = try c.decodeIfPresent(String.self, forKey: .summary)
+        longTitle = try c.decodeIfPresent(String.self, forKey: .longTitle)
         stage = try c.decodeIfPresent(String.self, forKey: .stage) ?? "introduced"
         updated = try c.decodeIfPresent(String.self, forKey: .updated) ?? ""
         next = try c.decodeIfPresent(String.self, forKey: .next)
@@ -143,12 +156,14 @@ public struct Bill: Codable, Equatable, Sendable {
         status = try c.decodeIfPresent(String.self, forKey: .status)
         cleared = try c.decodeIfPresent(Bool.self, forKey: .cleared)
         presented = try c.decodeIfPresent(Bool.self, forKey: .presented)
+        signed = try c.decodeIfPresent(Bool.self, forKey: .signed)
         signBy = try c.decodeIfPresent(String.self, forKey: .signBy)
         vetoed = try c.decodeIfPresent(Bool.self, forKey: .vetoed)
         overridden = try c.decodeIfPresent(Bool.self, forKey: .overridden)
         vetoFinal = try c.decodeIfPresent(Bool.self, forKey: .vetoFinal)
         pocketVetoed = try c.decodeIfPresent(Bool.self, forKey: .pocketVetoed)
         rejected = try c.decodeIfPresent(Bool.self, forKey: .rejected)
+        stalled = try c.decodeIfPresent(String.self, forKey: .stalled)
         voteAt = try c.decodeIfPresent(String.self, forKey: .voteAt)
         how = try c.decodeIfPresent(String.self, forKey: .how)
         twinBox = try c.decodeIfPresent(Bill.self, forKey: .twin).map(TwinBox.init)
@@ -162,6 +177,7 @@ public struct Bill: Codable, Equatable, Sendable {
         try c.encode(origin, forKey: .origin)
         try c.encode(title, forKey: .title)
         try c.encodeIfPresent(summary, forKey: .summary)
+        try c.encodeIfPresent(longTitle, forKey: .longTitle)
         try c.encode(stage, forKey: .stage)
         try c.encode(updated, forKey: .updated)
         try c.encodeIfPresent(next, forKey: .next)
@@ -171,12 +187,14 @@ public struct Bill: Codable, Equatable, Sendable {
         try c.encodeIfPresent(status, forKey: .status)
         try c.encodeIfPresent(cleared, forKey: .cleared)
         try c.encodeIfPresent(presented, forKey: .presented)
+        try c.encodeIfPresent(signed, forKey: .signed)
         try c.encodeIfPresent(signBy, forKey: .signBy)
         try c.encodeIfPresent(vetoed, forKey: .vetoed)
         try c.encodeIfPresent(overridden, forKey: .overridden)
         try c.encodeIfPresent(vetoFinal, forKey: .vetoFinal)
         try c.encodeIfPresent(pocketVetoed, forKey: .pocketVetoed)
         try c.encodeIfPresent(rejected, forKey: .rejected)
+        try c.encodeIfPresent(stalled, forKey: .stalled)
         try c.encodeIfPresent(voteAt, forKey: .voteAt)
         try c.encodeIfPresent(how, forKey: .how)
         try c.encodeIfPresent(twin, forKey: .twin)
@@ -184,11 +202,12 @@ public struct Bill: Codable, Equatable, Sendable {
 
     public static func == (lhs: Bill, rhs: Bill) -> Bool {
         lhs.id == rhs.id && lhs.congress == rhs.congress && lhs.number == rhs.number
-            && lhs.origin == rhs.origin && lhs.title == rhs.title && lhs.summary == rhs.summary
+            && lhs.origin == rhs.origin && lhs.title == rhs.title && lhs.summary == rhs.summary && lhs.longTitle == rhs.longTitle
             && lhs.stage == rhs.stage && lhs.updated == rhs.updated && lhs.next == rhs.next
             && lhs.tips == rhs.tips && lhs.congressUrl == rhs.congressUrl && lhs.events == rhs.events
             && lhs.status == rhs.status && lhs.cleared == rhs.cleared && lhs.presented == rhs.presented && lhs.signBy == rhs.signBy
             && lhs.vetoed == rhs.vetoed && lhs.overridden == rhs.overridden && lhs.vetoFinal == rhs.vetoFinal && lhs.pocketVetoed == rhs.pocketVetoed && lhs.rejected == rhs.rejected
+            && lhs.stalled == rhs.stalled
             && lhs.voteAt == rhs.voteAt && lhs.how == rhs.how && lhs.twin == rhs.twin
     }
 }
@@ -316,25 +335,45 @@ public struct LiveNote: Codable, Equatable, Sendable {
     }
 }
 
+/// A news headline about a bill, with the article's address.
+public struct Headline: Codable, Equatable, Sendable {
+    public var title: String
+    public var url: String
+    public var source: String
+    public var date: String
+
+    public init(title: String, url: String, source: String, date: String) {
+        self.title = title
+        self.url = url
+        self.source = source
+        self.date = date
+    }
+}
+
 /// The contents of `buzz.json`: news mentions per bill.
 public struct BuzzData: Codable, Equatable, Sendable {
     public var counts: [String: Int]
     public var checkedAt: String?
     public var window: String?
+    /// The newest linked headlines for each bill.
+    public var headlines: [String: [Headline]]
 
-    public init(counts: [String: Int] = [:], checkedAt: String? = nil, window: String? = nil) {
+    public init(counts: [String: Int] = [:], checkedAt: String? = nil, window: String? = nil,
+                headlines: [String: [Headline]] = [:]) {
+        self.headlines = headlines
         self.counts = counts
         self.checkedAt = checkedAt
         self.window = window
     }
 
-    private enum CodingKeys: String, CodingKey { case counts, checkedAt, window }
+    private enum CodingKeys: String, CodingKey { case counts, checkedAt, window, headlines }
 
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         counts = try c.decodeIfPresent([String: Int].self, forKey: .counts) ?? [:]
         checkedAt = try c.decodeIfPresent(String.self, forKey: .checkedAt)
         window = try c.decodeIfPresent(String.self, forKey: .window)
+        headlines = try c.decodeIfPresent([String: [Headline]].self, forKey: .headlines) ?? [:]
     }
 }
 

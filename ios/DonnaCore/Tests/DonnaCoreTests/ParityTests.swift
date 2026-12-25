@@ -16,8 +16,10 @@ private struct Golden: Decodable {
         var duration: Double; var stations: [GStation]; var popup: GPopup?
     }
     struct GTwin: Decodable { var number: String; var linked: Bool; var reached: Bool; var meter: GMeter }
-    struct GHeader: Decodable { var number: String; var originLabel: String; var url: String; var title: String; var summary: [GRun]; var congress: String? }
+    struct GHeader: Decodable { var number: String; var originLabel: String; var url: String; var title: String; var summary: [GRun]; var longTitle: String?; var congress: String? }
+    struct GNews: Decodable { var label: String; var title: String; var url: String }
     struct GBill: Decodable {
+        var news: [GNews]
         var id: String; var header: GHeader; var meter: GMeter; var twin: GTwin?; var latest: GItem?; var history: [GItem]
     }
     struct GStep: Decodable { var name: String; var desc: String }
@@ -104,6 +106,7 @@ final class ParityTests: XCTestCase {
         case .pending: "pending"
         case .done: "done"
         case .wait: "wait"
+        case .stalled: "stalled"
         case .stop: "stop"
         case .stopDead: "stopDead"
         case .goneStop: "goneStop"
@@ -158,6 +161,10 @@ final class ParityTests: XCTestCase {
             XCTAssertGreaterThan(tips, 20, "the golden file should exercise tooltips")
             let colored = golden.bills.flatMap(\.header.summary).count { $0.party != nil }
             XCTAssertGreaterThan(colored, 5, "the golden file should exercise party colors")
+            if caseName == "main" {
+                XCTAssertTrue(golden.bills.contains { $0.header.longTitle != nil }, "a bill with no description")
+                XCTAssertTrue(golden.bills.contains { $0.news.count == 3 }, "a bill with headlines")
+            }
             XCTAssertEqual(golden.bills.count { $0.twin != nil }, snapshot.tracker.bills.count { $0.twin != nil })
         }
     }
@@ -172,6 +179,11 @@ final class ParityTests: XCTestCase {
                 check(rules.congressLabel(bill), g.header.congress, "\(g.id): Congress label")
                 check(bill.title, g.header.title, "\(g.id): title")
                 check(rules.rich(bill.summary ?? ""), runs(g.header.summary), "\(g.id): summary runs")
+                check(rules.longTitle(bill), g.header.longTitle, "\(g.id): long title")
+                let news = rules.headlines(bill)
+                check(news.map { "\($0.source), \(Rules.formatDate($0.date))" }, g.news.map(\.label), "\(g.id): news labels")
+                check(news.map(\.title), g.news.map(\.title), "\(g.id): headlines")
+                check(news.map(\.url), g.news.map(\.url), "\(g.id): headline links")
             }
         }
     }
@@ -222,12 +234,13 @@ final class ParityTests: XCTestCase {
     func testEdgeGoldenExercisesTheRarerStates() throws {
         let edge = try XCTUnwrap(cases.first { $0.name == "edge" }).golden
         let states = Set(edge.bills.flatMap(\.meter.stations).map(\.state))
-        XCTAssertTrue(states.isSuperset(of: ["stop", "stopDead", "wait"]))
+        XCTAssertTrue(states.isSuperset(of: ["stop", "stopDead", "wait", "stalled"]))
         let popups = edge.bills.compactMap { $0.meter.popup?.runs.map(\.text).joined() }
         XCTAssertTrue(popups.contains("In session"))
         XCTAssertTrue(popups.contains { $0.hasPrefix("Vote scheduled") })
         XCTAssertTrue(popups.contains { $0.contains("\nSign by") })
         XCTAssertTrue(popups.contains { $0.hasPrefix("Window ended") })
+        XCTAssertTrue(popups.contains { $0.hasSuffix("\nSigned, not yet official") })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Vetoed by the President" && $0.meter.outcome == "veto" })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Rejected" })
         XCTAssertTrue(edge.bills.contains { $0.meter.stageName == "Pocket vetoed by the President" && $0.meter.outcome == "bad" })

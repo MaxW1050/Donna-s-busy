@@ -15,6 +15,17 @@ import update_index as ui  # noqa: E402
 NOW = datetime(2026, 12, 21, 12, tzinfo=timezone.utc)
 
 
+class PublishedRowTests(unittest.TestCase):
+    """A row already published is judged again, not only one Congress.gov has updated since."""
+
+    def test_a_row_published_at_the_wrong_step_is_moved_on(self):
+        stuck = ["hr", 3633, "Clarity", "2026-09-15", "Cloture on the motion to proceed to the measure not invoked in "
+                 "Senate by Yea-Nay Vote. 49 - 50.", "introduced"]
+        previous = {"congress": 119, "generatedAt": "2026-12-21T11:00:00Z", "fields": ui.FIELDS, "bills": [stuck]}
+        index = build(previous, Api([]))
+        self.assertEqual(index["bills"][0][5], "first")
+
+
 class StageTests(unittest.TestCase):
     def check(self, btype, text, stage):
         self.assertEqual(ui.stage_of(btype, text), stage, f"{btype}: {text}")
@@ -53,12 +64,32 @@ class StageTests(unittest.TestCase):
         self.check("s", "Presented to President.", "second")
         self.check("hr", "Became Public Law No: 119-12.", "law")
 
+    def test_a_vote_in_the_other_chamber_means_the_first_passed_it(self):
+        self.check("hr", "Cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 49 - 50.", "first")
+        self.check("hr", "Motion by Senator Tillis to reconsider the vote by which cloture on the motion to proceed to the "
+                         "measure was not invoked (Record Vote No. 234) entered in Senate.", "first")
+        self.check("s", "On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): "
+                        "205 - 216 (Roll no. 366).", "first")
+
+    def test_a_vote_in_its_own_chamber_means_it_is_out_of_committee(self):
+        self.check("s", "Motion by Senator Thune to reconsider the vote (Record Vote No. 195) by which cloture was not "
+                        "invoked on the motion to proceed to the measure agreed to in Senate by Voice Vote.", "committee")
+        self.check("hr", "On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): "
+                         "205 - 216 (Roll no. 366).", "committee")
+        self.check("sjres", "Motion to proceed to consideration of measure rejected in Senate by Voice Vote.", "committee")
+        self.check("sjres", "Failed of passage in Senate by Yea-Nay Vote. 47 - 53. Record Vote Number: 1.", "committee")
+
+    def test_a_failed_vote_on_the_other_chambers_amendment_means_both_passed_it(self):
+        self.check("hr", "On motion that the House suspend the rules and agree to the Senate amendment Failed by the Yeas "
+                         "and Nays: (2/3 required): 216 - 208 (Roll no. 373).", "second")
+        self.check("s", "Motion to proceed to consideration of the House message to accompany S. 1318 rejected in Senate "
+                        "by Yea-Nay Vote. 47 - 50. Record Vote Number: 2.", "second")
+
     def test_a_failed_or_unknown_action_advances_nothing(self):
-        self.check("hr", "On motion to suspend the rules and pass the bill Failed by the Yeas and Nays.", "introduced")
+        self.check("hr", "Rule H. Res. 1699 failed passage of House.", "introduced")
         self.check("sjres", "Motion to discharge Senate Committee on Finance rejected.", "introduced")
         self.check("hr", "", "introduced")
-        self.check("s", "Motion by Senator Thune to reconsider the vote by which cloture was not invoked on the motion "
-                        "to proceed to the measure agreed to in Senate by Voice Vote.", "introduced")
+        self.check("s", "Cloture motion on the motion to proceed to the measure presented in Senate.", "introduced")
 
 
 def bill(number, action="Referred to the House Committee on Rules.", btype="HR"):

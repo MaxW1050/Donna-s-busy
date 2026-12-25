@@ -34,6 +34,8 @@ async function open(world) {
   contexts.push(context);
   const page = await context.newPage();
   world.asked = 0;
+  const bills = data("bills");
+  if (world.stalled) bills.bills.find((b) => b.id === BILL).stalled = world.stalled;
   await page.route("**/*", (route) => {
     const url = new URL(route.request().url());
     if (url.host === "watch.test") {
@@ -45,7 +47,7 @@ async function open(world) {
     const name = path.match(/^\/data\/(\w+)\.(js|json)$/);
     let body;
     if (name && name[1] === "live" && name[2] === "json") body = JSON.stringify(world.github || data("live"));
-    else if (name) body = PREFIX[name[1]] + JSON.stringify(data(name[1])) + ";\n";
+    else if (name) body = PREFIX[name[1]] + JSON.stringify(name[1] === "bills" ? bills : data(name[1])) + ";\n";
     else body = readFileSync(join(ROOT, path));
     return route.fulfill({ body, contentType: TYPES[extname(path)] });
   });
@@ -82,9 +84,9 @@ await test("two outlets are named together", async () => {
 
 /* A bill on the President's desk */
 const DESK = data("bills").bills.find((b) => b.presented && b.stage !== "law" && !b.vetoed).id;
-const meterOf = (page) => page.$eval(`#${DESK} .main > .meter`, (m) => m.outerHTML);
+const meterOf = (page) => page.$eval(`#${DESK} .main > .meter`, (m) => { const copy = m.cloneNode(true); copy.querySelector(".pop")?.remove(); return copy.outerHTML; });
 
-await test("a reported signing is written in History and nothing on the progress line changes", async () => {
+await test("a reported signing shows in History and the popup, and the progress line does not move", async () => {
   const world = { live: copy("20:00:00") };
   const page = await open(world);
   await later(page, 1);
@@ -94,6 +96,7 @@ await test("a reported signing is written in History and nothing on the progress
   assert.deepEqual(await page.$$eval(`#${DESK} .hist li.unofficial`, (li) => li.map((x) => x.lastChild.textContent)),
     ["AP and UPI report the President signed this bill. Not yet official."]);
   assert.equal(await meterOf(page), before);
+  assert.match(await page.$eval(`#${DESK} .main .pop`, (pop) => pop.textContent), /\nSigned, not yet official$/);
 });
 
 await test("a reported veto is not shown for a bill that is not on the President's desk", async () => {
@@ -146,6 +149,17 @@ await test("with the watcher unreachable the page reads the GitHub copy", async 
   const page = await open(world);
   await later(page, 2);
   assert.equal((await page.textContent(`#${BILL} .main > .meter .pop`)).replace(/\u00a0/g, " "), "House began debate, Dec 20");
+});
+
+await test("an official passage vote lifts the stalled mark at once", async () => {
+  const world = { live: copy("20:00:00"), stalled: "Failed in House, 205-216 (needed two-thirds)" };
+  const page = await open(world);
+  await later(page, 1);
+  assert.ok(await page.$(`#${BILL} .node.wait.stalled`), "marked while the failed vote is the latest");
+  world.live = copy("20:01:00", { voteOn: false, results: [result()] });
+  await later(page, 11);
+  assert.equal(await done(page), 3, "the line moved");
+  assert.ok(!(await page.$(`#${BILL} .node.stalled`)), "the next station is not marked");
 });
 
 await browser.close();

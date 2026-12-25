@@ -177,6 +177,7 @@
    "stage": "second",
    "updated": "2026-12-18",
    "next": "Presented to the President. Awaiting a signature.",
+   "signBy": "2026-12-19",
    "tips": {
     "introduced": "Introduced in the House by Rep. Glenn Thompson (R-PA), Dec 9, 2026.",
     "law": "Presented to the President, Dec 18, 2026.",
@@ -302,6 +303,7 @@
   },
   {
    "id": "hr9640",
+   "stalled": "Blocked in Senate, 49-50 (needed 60)",
    "number": "H.R. 9640",
    "origin": "house",
    "title": "Earth MRI Reauthorization Act of 2026",

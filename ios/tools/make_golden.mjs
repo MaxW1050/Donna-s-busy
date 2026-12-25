@@ -79,7 +79,7 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
       else if (n.nodeName === "BR") out.push([]);
       else if (n.nodeName === "A") continue;
       else if (n.nodeName === "B") push(n.textContent, partyOf(n), true, n.classList.contains("live"));
-      else push(n.textContent, partyOf(n), false, false);
+      else push(n.textContent, partyOf(n), false, n.classList.contains("live"));
     }
     return out;
   }
@@ -103,7 +103,7 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
       hits[i].dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
       const shown = !tip.hidden ? lines(tip) : null;
       return {
-        state: c.contains("gone-stop") ? "goneStop" : c.contains("stop") ? (c.contains("dead") ? "stopDead" : "stop") : c.contains("wait") ? "wait" : c.contains("done") ? "done" : "pending",
+        state: c.contains("gone-stop") ? "goneStop" : c.contains("stop") ? (c.contains("dead") ? "stopDead" : "stop") : c.contains("wait") ? (c.contains("stalled") ? "stalled" : "wait") : c.contains("done") ? "done" : "pending",
         final: c.contains("fin"),
         label: labels[i].textContent,
         labelDone: labels[i].classList.contains("done"),
@@ -151,8 +151,12 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
         url: card.querySelector(".top .origin").getAttribute("href"),
         congress: card.querySelector(".top .congress")?.textContent,
         title: card.querySelector("h2").textContent,
-        summary: lines(card.querySelector(".sum"))[0],
+        summary: card.querySelector(".sum") ? lines(card.querySelector(".sum"))[0] : [],
+        longTitle: card.querySelector(".longtitle")?.textContent,
       },
+      news: [...card.querySelectorAll(".news li")].map((li) => ({
+        label: li.querySelector(".outlet").textContent, title: li.querySelector("a").textContent, url: li.querySelector("a").getAttribute("href"),
+      })),
       meter: meter(card.querySelector(".main > .meter")),
       twin,
       latest: act ? { date: card.querySelector(".now time").textContent, ...item(act) } : null,

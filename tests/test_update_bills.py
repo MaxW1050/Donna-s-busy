@@ -38,6 +38,114 @@ class PassageWordingTests(unittest.TestCase):
                                     "without amendment by Unanimous Consent."), "first")
 
 
+SENATE_CLOTURE = ("Cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 49 - 50. "
+                  "Record Vote Number: 234. (CR S4706)")
+SUSPENSION = ("On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 205 - 216 "
+              "(Roll no. 366).")
+
+
+def acts(*texts):
+    return [{"actionDate": f"2026-09-{n:02}", "text": t} for n, t in enumerate(texts, 1)]
+
+
+class StalledTests(unittest.TestCase):
+    """A bill whose latest floor vote lost, with no later vote passing it."""
+
+    def test_cloture_names_the_60_it_needed(self):
+        self.assertEqual(ub.stalled(acts(SENATE_CLOTURE)), "Blocked in Senate, 49-50 (needed 60)")
+
+    def test_suspension_needs_two_thirds(self):
+        self.assertEqual(ub.stalled(acts("Failed of passage/not agreed to in House " + SUSPENSION, SUSPENSION)),
+                         "Failed in House, 205-216 (needed two-thirds)")
+
+    def test_an_ordinary_passage_vote(self):
+        self.assertEqual(ub.stalled(acts("Failed of passage in Senate by Yea-Nay Vote. 47 - 53. Record Vote Number: 1.")),
+                         "Failed in Senate, 47-53")
+        self.assertEqual(ub.stalled(acts("On passage Failed by the Yeas and Nays: 210 - 215 (Roll no. 1).")),
+                         "Failed in House, 210-215")
+
+    def test_the_vote_to_take_it_up(self):
+        self.assertEqual(ub.stalled(acts("Motion to proceed to consideration of measure rejected in Senate by Voice Vote.")),
+                         "Blocked in Senate by voice vote")
+
+    def test_a_later_vote_that_passes_it_lifts_the_mark(self):
+        for later in ("Cloture on the motion to proceed to the measure invoked in Senate by Yea-Nay Vote. 61 - 39.",
+                      "Passed Senate without amendment by Voice Vote.",
+                      "On passage Passed by the Yeas and Nays: 220 - 210 (Roll no. 2)."):
+            self.assertEqual(ub.stalled(acts(SENATE_CLOTURE, later)), "", later)
+
+    def test_winning_the_vote_on_the_other_chambers_changes_lifts_the_mark(self):
+        for later in ("Resolving differences -- Senate actions: Senate agreed to the House amendment to S. 5 with an "
+                      "amendment (SA 12) by Yea-Nay Vote. 60 - 40.",
+                      "On motion that the House agree to the Senate amendment Agreed to by the Yeas and Nays: 220 - 200.",
+                      "Passed Senate with an amendment (SA 5) by Voice Vote."):
+            self.assertEqual(ub.stalled(acts(SENATE_CLOTURE, later)), "", later)
+
+    def test_reconsidering_does_not_pass_it(self):
+        again = ("Motion by Senator Thune to reconsider the vote (Record Vote No. 195) by which cloture was not invoked "
+                 "on the motion to proceed to the measure agreed to in Senate by Voice Vote.")
+        self.assertEqual(ub.stalled(acts(SENATE_CLOTURE, again)), "Blocked in Senate, 49-50 (needed 60)")
+
+    def test_a_numbered_cloture_vote(self):
+        for text in ("Third cloture motion on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 47 - 50.",
+                     "Upon reconsideration, the second cloture on the motion to proceed to the measure not invoked in Senate "
+                     "by Yea-Nay Vote. 47 - 50."):
+            self.assertEqual(ub.stalled(acts(text)), "Blocked in Senate, 47-50 (needed 60)", text)
+
+    def test_taking_up_the_motion_to_reconsider_does_not_pass_it(self):
+        again = ("Motion to proceed to consideration of the motion to reconsider the vote by which S. 2882 failed of "
+                 "passage (Record Vote No. 527) agreed to in Senate by Voice Vote.")
+        self.assertEqual(ub.stalled(acts(SENATE_CLOTURE, again)), "Blocked in Senate, 49-50 (needed 60)")
+
+    def test_votes_that_are_not_on_the_bill(self):
+        for text in ("Cloture on amendment SA 12 not invoked in Senate by Yea-Nay Vote. 49 - 50.",
+                     "On motion to recommit Failed by the Yeas and Nays: 210 - 215 (Roll no. 3).",
+                     "On agreeing to the Smith amendment Failed by recorded vote: 1 - 400 (Roll no. 4).",
+                     "Motion to discharge Senate Committee on Finance rejected by Yea-Nay Vote. 47 - 53.",
+                     "Rule H. Res. 1699 failed passage of House.",
+                     "On passage, the objections of the President to the contrary notwithstanding Failed by the Yeas "
+                     "and Nays: (2/3 required): 248 - 177 (Roll no. 9)."):
+            self.assertEqual(ub.stalled(acts(text)), "", text)
+
+
+class FloorVoteStageTests(unittest.TestCase):
+    def analyze(self, origin, *texts):
+        return ub.analyze({"originChamber": origin, "introducedDate": "2026-05-11"}, acts(*texts), origin)
+
+    def test_a_senate_vote_on_a_house_bill_means_it_passed_the_house(self):
+        self.assertEqual(self.analyze("House", SENATE_CLOTURE)[0], "first")
+
+    def test_a_vote_in_its_own_chamber_puts_it_past_committee(self):
+        stage, _events, tips, *_rest = self.analyze("Senate", SENATE_CLOTURE)
+        self.assertEqual(stage, "committee")
+        self.assertEqual(tips["committee"], "Skipped. No committee vote.")
+
+    def test_a_senate_committee_reporting_its_own_bill_is_a_committee_step(self):
+        stage, _events, tips, *_rest = self.analyze(
+            "Senate", "Committee on Armed Services. Original measure reported to Senate by Senator Wicker. With written "
+            "report No. 119-127.", SENATE_CLOTURE)
+        self.assertEqual(stage, "committee")
+        self.assertEqual(tips["committee"], "Reported by the Committee on Armed Services, Sep 1, 2026.")
+
+
+class StalledCardTests(unittest.TestCase):
+    """A card built before the mark existed is built again once."""
+
+    def card(self, **extra):
+        return {"stage": "committee", "listed": [{}, ["2026-09-15", SENATE_CLOTURE], None], **extra}
+
+    def test_a_card_without_its_mark_is_built_again(self):
+        self.assertTrue(ub.miswritten(self.card()))
+        self.assertFalse(ub.miswritten(self.card(stalled="Blocked in Senate, 49-50 (needed 60)")))
+        self.assertFalse(ub.miswritten(self.card(rejected=True)))
+
+    def test_a_lost_vote_followed_by_paperwork_is_found_in_the_history(self):
+        tabled = self.card(listed=[{}, ["2026-09-15", "Motion to reconsider laid on the table Agreed to without objection."], None],
+                           events=[{"text": "House voted the bill down, 210-215."}])
+        self.assertTrue(ub.miswritten(tabled))
+        self.assertFalse(ub.miswritten({**tabled, "stalled": ""}), "and only once")
+
+
 class ReferralTests(unittest.TestCase):
     """A bill still at "Introduced" says which committee it was sent to, and when."""
 
@@ -462,8 +570,8 @@ class EarlyDraftTests(unittest.TestCase):
              "Representatives and may differ from the bill text as introduced.")
     WHO = "Sponsored by Rep. Brett Guthrie (R-KY)."
 
-    def described(self, answer, summary=None, tried="2026-12-23"):
-        bill = {"id": "hr3286", "congress": 119, "summary": summary or f"{self.DRAFT} {self.WHO}", "summaryTried": tried}
+    def described(self, answer, summary=None, tried="2026-12-23", **more):
+        bill = {"id": "hr3286", "congress": 119, "summary": summary or f"{self.DRAFT} {self.WHO}", "summaryTried": tried, **more}
         with mock.patch.object(ub, "summary_from_api", return_value=answer) as asked:
             ub.describe([bill], "2026-12-24")
         return bill, asked.call_count
@@ -487,8 +595,120 @@ class EarlyDraftTests(unittest.TestCase):
 
     def test_any_other_description_is_left_alone(self):
         summary = f"This bill updates draft registration. {self.WHO}"
-        bill, asked = self.described("This bill does something else.", summary=summary)
+        bill, asked = self.described("This bill does something else.", summary=summary, summaryLimit=ub.SUMMARY_LIMIT)
         self.assertEqual((bill["summary"], asked), (summary, 0))
+
+
+def answer(text):
+    return mock.patch.object(ub, "fetch", return_value={"summaries": [{"text": text}]})
+
+
+class LongSummaryTests(unittest.TestCase):
+    SENTENCE = "This bill directs the U.S. Department of Energy to report to Congress on grid reliability. "
+
+    def test_it_keeps_up_to_600_characters_ending_on_a_full_sentence(self):
+        with answer(self.SENTENCE * 12):
+            text = ub.summary_from_api(119, "hr", 1)
+        self.assertEqual(text, (self.SENTENCE * 6).strip())
+        self.assertLessEqual(len(text), 600)
+
+    def test_an_abbreviation_is_not_the_end_of_a_sentence(self):
+        with answer("This bill is short. " + "It amends title 42 of the U.S. Code " * 20 + "."):
+            self.assertEqual(ub.summary_from_api(119, "hr", 1), "This bill is short.")
+
+    def test_a_sentence_may_end_inside_brackets_or_quotes(self):
+        self.assertEqual(ub.shortened('It passed (as amended.) Then "more." And the rest of it.', 40),
+                         'It passed (as amended.) Then "more."')
+
+    def test_one_endless_sentence_is_cut_at_a_word(self):
+        with answer("This bill " + "and more " * 100):
+            text = ub.summary_from_api(119, "hr", 1)
+        self.assertRegex(text, r" (and|more)\.\.\.$")  # no half word
+        self.assertLessEqual(len(text), 603)
+
+
+class LengthenTests(unittest.TestCase):
+    WHO = "Sponsored by Rep. Ann Lee (D-ME)."
+
+    def card(self, number=1, **more):
+        return {"id": f"hr{number}", "congress": 119, "summary": f"This bill does a thing. {self.WHO}", **more}
+
+    def describe(self, bills, text="This bill does a thing. It does more too."):
+        with mock.patch.object(ub, "summary_from_api", return_value=text) as asked:
+            ub.describe(bills, "2026-12-24")
+        return asked.call_count
+
+    def test_a_card_cut_the_old_way_is_filled_in(self):
+        bill = self.card()
+        self.describe([bill])
+        self.assertEqual(bill["summary"], f"This bill does a thing. It does more too. {self.WHO}")
+        self.assertEqual(bill["summaryLimit"], 600)
+
+    def test_it_is_not_asked_again_once_filled_in(self):
+        self.assertEqual(self.describe([self.card(summaryLimit=600)]), 0)
+
+    def test_only_a_few_a_run(self):
+        self.assertEqual(self.describe([self.card(n) for n in range(30)]), ub.LENGTHEN_PER_RUN)
+
+    def test_a_description_that_itself_says_sponsored_by_is_not_repeated(self):
+        bill = self.card(summary="This bill renames a program Sponsored by the VA. It also reports.")
+        self.describe([bill], "This bill does more.")
+        self.assertEqual(bill["summary"], "This bill does more.")
+
+    def test_no_answer_keeps_the_old_one_and_waits_a_day(self):
+        bill = self.card()
+        self.describe([bill], "")
+        self.assertEqual((bill["summary"], bill.get("summaryLimit")), (self.card()["summary"], None))
+        self.assertEqual(self.describe([bill]), 0)
+
+    def test_a_newly_built_card_is_marked_and_keeps_the_mark(self):
+        entry = {"congress": 119, "type": "hr", "number": 185}
+        first = ub.build_bill(entry)
+        self.assertEqual(first["summaryLimit"], 600)
+        self.assertEqual(ub.build_bill(entry, first)["summaryLimit"], 600)
+
+
+class LongTitleTests(unittest.TestCase):
+    TITLES = {"titles": [
+        {"titleType": "Display Title", "title": "Lighthouse Act"},
+        {"titleType": "Official Title from EH (Engrossed in House) bill text", "title": "To mend lighthouses, as passed."},
+        {"titleType": "Official Title as Introduced", "title": "To mend lighthouses, and for other purposes."}]}
+    ENTRY = {"congress": 119, "type": "hr", "number": 11270}
+
+    def described(self, **more):
+        bill = {"id": "hr1", "congress": 119, "summary": "Sponsored by Rep. Ann Lee (D-ME).", **more}
+        fetch = lambda path, **p: self.TITLES if path.endswith("/titles") else {"summaries": []}
+        with mock.patch.object(ub, "fetch", fetch):
+            ub.describe([bill], "2026-12-24")
+        return bill
+
+    def test_a_card_with_no_description_gets_the_official_title(self):
+        self.assertEqual(self.described()["longTitle"], "To mend lighthouses, and for other purposes.")
+
+    def test_the_title_as_enacted_wins(self):
+        titles = self.TITLES["titles"] + [{"titleType": "Official Title as Enacted", "title": "An act to mend them."}]
+        with mock.patch.object(ub, "fetch", return_value={"titles": titles}):
+            self.assertEqual(ub.official_title(119, "hr", 1), "An act to mend them.")
+
+    def test_a_failed_request_waits_a_day(self):
+        bill = {"id": "hr1", "congress": 119, "summary": ""}
+        with mock.patch.object(ub, "fetch", side_effect=OSError) as fetch:
+            ub.describe([bill], "2026-12-24")
+            ub.describe([bill], "2026-12-24")
+        self.assertEqual(fetch.call_count, 2)  # the description once and the titles once
+        self.assertNotIn("longTitle", bill)
+
+    def test_it_is_dropped_once_there_is_a_description(self):
+        bill = {"id": "hr1", "congress": 119, "summary": "", "longTitle": "To mend."}
+        with mock.patch.object(ub, "summary_from_api", return_value="This bill mends."):
+            ub.describe([bill], "2026-12-24")
+        self.assertNotIn("longTitle", bill)
+
+    def test_rebuilding_keeps_it(self):
+        old = {"summary": "", "longTitle": "To mend.", "titleTried": "2026-12-24"}
+        with mock.patch.object(ub, "summary_from_api", return_value=""):
+            built = ub.build_bill(self.ENTRY, old)
+        self.assertEqual((built["longTitle"], built["titleTried"]), ("To mend.", "2026-12-24"))
 
 
 class HelperTests(unittest.TestCase):
@@ -629,6 +849,6 @@ class RejectedTests(unittest.TestCase):
         bill = {"originChamber": "House", "introducedDate": "2026-01-01"}
         actions = [{"actionDate": "2026-12-16", "text": "Failed of passage/not agreed to in House: On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 204 - 213 (Roll no. 370)."}]
         stage, events = ub.analyze(bill, actions, "House")[:2]
-        self.assertEqual(stage, "introduced")
+        self.assertEqual(stage, "committee")  # it reached a floor vote, though nothing passed
         self.assertIn("House voted the bill down under suspension of the rules (two-thirds needed), 204-213.", [e["text"] for e in events])
 
