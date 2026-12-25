@@ -77,6 +77,79 @@ class BuzzTests(unittest.TestCase):
 FIX = HERE / "fixtures" / "rss"
 
 
+class LongestNameTests(unittest.TestCase):
+    FIRST = bill("hr", 4405, "Epstein Files Transparency Act")
+    SECOND = bill("hr", 185, "Epstein Files Transparency Act II")
+    HEADLINE = "Reporter who broke the Epstein story discusses the Epstein Files Transparency Act II"
+
+    def test_a_shorter_title_inside_a_longer_one_does_not_count(self):
+        self.assertEqual(found(self.HEADLINE, self.FIRST, self.SECOND), ["hr185"])
+
+    def test_the_shorter_title_counts_when_it_also_appears_on_its_own(self):
+        headline = "Epstein Files Transparency Act II would tighten the Epstein Files Transparency Act"
+        self.assertEqual(found(headline, self.FIRST, self.SECOND), ["hr185", "hr4405"])
+
+    def test_a_longer_title_too_shared_to_count_still_hides_the_shorter(self):
+        shared = [bill("hr", n, "Epstein Files Transparency Act II") for n in (185, 186, 187)]
+        self.assertEqual(found(self.HEADLINE, self.FIRST, *shared), [])
+
+    def test_a_nickname_inside_a_longer_title_does_not_count(self):
+        matcher = pb.Matcher([bill("hr", 1111, "Farm Bill Extension Act"), bill("hr", 9, "Farm Act")], {"hr9": ["farm bill"]})
+        self.assertEqual(matcher.match("Farm Bill Extension Act passes"), {"hr1111"})
+
+
+class RecentVoteTests(unittest.TestCase):
+    """A same-named bill with a floor vote in the past two weeks gets the headlines too."""
+    TITLE = "National Defense Authorization Act for Fiscal Year 2027"
+    CLOTURE = "Cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 52 - 45."
+
+    def match(self, headline, action=CLOTURE, day="2026-12-20"):
+        house = bill("hr", 8800, self.TITLE)
+        senate = dict(bill("s", 4784, self.TITLE), action=action, actionDate=day)
+        other = bill("s", 2222, self.TITLE)  # three share the title, so it alone counts for none
+        matcher = pb.Matcher([house, senate, other], {"hr8800": ["defense bill"]}, date(2026, 12, 25))
+        return sorted(matcher.match(headline))
+
+    def test_the_record_of_s_4784_on_dec_24_is_a_floor_vote(self):
+        action = ("Motion by Senator Thune to reconsider the vote (Record Vote No. 195) by which cloture was not invoked "
+                  "on the motion to proceed to the measure agreed to in Senate by Voice Vote.")
+        self.assertEqual(self.match("Senate wraps up votes for the year, leaving defense bill behind", action),
+                         ["hr8800", "s4784"])
+
+    def test_it_gets_the_nickname_headlines(self):
+        self.assertEqual(self.match("Senate leaves defense bill behind"), ["hr8800", "s4784"])
+
+    def test_a_vote_two_weeks_old_counts_and_an_older_one_does_not(self):
+        self.assertEqual(self.match("defense bill stalls", day="2026-12-11"), ["hr8800", "s4784"])
+        self.assertEqual(self.match("defense bill stalls", day="2026-12-10"), ["hr8800"])
+
+    def test_a_committee_vote_is_not_a_floor_vote(self):
+        action = "Ordered to be Reported (Amended) by the Yeas and Nays: 44 - 12."
+        self.assertEqual(self.match("defense bill stalls", action), ["hr8800"])
+
+    def test_a_committee_that_refuses_to_report_is_not_a_floor_vote(self):
+        action = "Motion to Report Measure Defeated by the Yeas and Nays: 21 - 28."
+        self.assertEqual(self.match("defense bill stalls", action), ["hr8800"])
+
+    def test_a_stored_headline_stays_after_the_vote_has_aged_out(self):
+        house = bill("hr", 8800, self.TITLE)
+        senate = bill("s", 4784, self.TITLE)  # no recent action
+        matcher = pb.Matcher([house, senate], {"hr8800": ["defense bill"]}, date(2027, 1, 20))
+        self.assertEqual(matcher.match("defense bill stalls", stored=True), {"hr8800", "s4784"})
+
+    def test_paperwork_that_follows_passage_counts_as_a_floor_vote(self):
+        for action in ("Received in the House.", "Message on Senate action sent to the House.", "Held at the desk.",
+                       "Motion to reconsider laid on the table Agreed to without objection."):
+            self.assertEqual(self.match("defense bill stalls", action), ["hr8800", "s4784"])
+
+    def test_a_referral_is_not_a_floor_vote(self):
+        action = "Read twice and referred to the Committee on Armed Services."
+        self.assertEqual(self.match("defense bill stalls", action), ["hr8800"])
+
+    def test_a_bill_number_names_only_that_bill(self):
+        self.assertEqual(self.match("H.R. 8800 stalls"), ["hr8800"])
+
+
 class ParseFeedTests(unittest.TestCase):
     TODAY = __import__("datetime").date(2026, 12, 19)
 
