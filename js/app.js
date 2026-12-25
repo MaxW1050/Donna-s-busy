@@ -430,7 +430,7 @@
   }
 
   /* What the news reports and the official record does not show yet: its own line in the history, in orange */
-  const nameList = (names) => names.length < 3 ? names.join(" and ") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  const nameList = (names) => names.length < 3 ? names.join(" and ") : names[0] + ", " + names[1] + " and more";  // two outlets named at most
   const reportsFor = (b) => ((window.LIVE && window.LIVE.reports) || [])
     .filter((r) => r.bill === b.id && (r.chamber === "President"
       ? b.presented && !b.signed && b.stage !== "law" && !b.vetoed  // a signing or veto: until the record shows either

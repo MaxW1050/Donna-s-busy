@@ -719,7 +719,7 @@ public struct Rules: Sendable {
 
     private func unofficial(_ report: LiveReport) -> HistoryItem {
         let names = report.outlets.count < 3 ? report.outlets.joined(separator: " and ")
-            : report.outlets.dropLast().joined(separator: ", ") + " and " + (report.outlets.last ?? "")
+            : report.outlets.prefix(2).joined(separator: ", ") + " and more"  // two outlets named at most
         let verb = report.outlets.count > 1 ? " report the " : " reports the "
         let text = names + verb + report.chamber + " " + report.outcome + " this bill. Not yet official."
         let day = Rules.parseDate(report.at).map(Rules.easternDay) ?? ""

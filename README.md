@@ -216,6 +216,7 @@ flowchart TD
 ```
 
 - The Senate's feeds do not show when a vote is ordered, so a Senate report counts only for a bill with Senate action that day.
+- The history line names up to two news outlets. With more, it names two and says "and more".
 - A report stays until the official record or the bill's own history replaces it. A newer headline saying the opposite replaces it too. A wrong report, or a "rejected" that never changes the bill's step, can stay until the Congress ends.
 - A news report never moves a bill's line. Only an official result does.
 - A signing or veto is reported too, for a bill on the President's desk, from news published since it got there: the history reads "AP reports the President signed this bill. Not yet official." The popup over the President station reads "Signed, not yet official" (or "Vetoed, not yet official") in place of the deadline; the progress line does not move. The report goes once the record shows the bill became law or was vetoed. While any bill is on the desk the news feeds are read every 15 minutes, in session or not.
