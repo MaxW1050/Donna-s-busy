@@ -236,6 +236,12 @@
    "suggested": [],
    "title": "Requesting the Secretary of the Interior to authorize unique and one-time arrangements for displays on the National Mall and the Washington Monument during the period beginning on December 31, 2025, and ending on January 5, 2026."
   },
+  "hjres139": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Proposing an amendment to the Constitution of the United States requiring a balanced budget for the Federal Government."
+  },
   "hjres140": {
    "enacted": "2026-04-27",
    "names": [],
@@ -1637,6 +1643,16 @@
    ],
    "title": "Stop Forced Organ Harvesting Act of 2025"
   },
+  "hr1508": {
+   "names": [
+    "special events bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "special events bill"
+   ],
+   "title": "DHS Special Events Program and Support Act"
+  },
   "hr151": {
    "names": [],
    "stage": "committee",
@@ -2649,6 +2665,16 @@
     "major richard star act"
    ],
    "title": "Major Richard Star Act"
+  },
+  "hr2116": {
+   "names": [
+    "transnational repression act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "transnational repression act"
+   ],
+   "title": "Law Enforcement Support and Counter Transnational Repression Act"
   },
   "hr2130": {
    "dead": true,
@@ -4851,12 +4877,14 @@
   "hr3633": {
    "names": [
     "digital asset bill",
-    "digital asset market bill"
+    "digital asset market bill",
+    "digital asset market clarity bill"
    ],
    "stage": "first",
    "suggested": [
     "digital asset bill",
-    "digital asset market bill"
+    "digital asset market bill",
+    "digital asset market clarity bill"
    ],
    "title": "Digital Asset Market Clarity Act"
   },
@@ -6915,7 +6943,6 @@
   "hr5371": {
    "enacted": "2025-11-12",
    "names": [
-    "continuing appropriations act",
     "continuing appropriations agriculture act",
     "continuing appropriations agriculture legislative act"
    ],
@@ -8077,9 +8104,7 @@
   },
   "hr6500": {
    "enacted": "2026-09-02",
-   "names": [
-    "continuing appropriations act"
-   ],
+   "names": [],
    "stage": "law",
    "suggested": [
     "continuing appropriations act"
@@ -14819,6 +14844,14 @@
    "suggested": [],
    "title": "National Park System Long-Term Lease Investment Act"
   },
+  "s2503": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "rotor act"
+   ],
+   "title": "ROTOR Act"
+  },
   "s2511": {
    "names": [
     "college transparency act"
@@ -15244,6 +15277,16 @@
    "suggested": [],
    "title": "Canterbury Shaker Village National Heritage Area Study Authorization Act"
   },
+  "s2806": {
+   "names": [
+    "shutdown act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "shutdown act"
+   ],
+   "title": "Eliminate Shutdowns Act"
+  },
   "s2807": {
    "names": [],
    "stage": "first",
@@ -15318,6 +15361,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "A bill to provide for the transfer of administrative jurisdiction over certain Federal land in the State of California, and for other purposes."
+  },
+  "s2882": {
+   "names": [
+    "continuing appropriations act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "continuing appropriations act"
+   ],
+   "title": "Continuing Appropriations and Extensions and Other Matters Act, 2026"
   },
   "s2883": {
    "names": [
@@ -15493,6 +15546,16 @@
     "dyslexia act"
    ],
    "title": "21st Century Dyslexia Act"
+  },
+  "s3012": {
+   "names": [
+    "shutdown fairness act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "shutdown fairness act"
+   ],
+   "title": "Shutdown Fairness Act"
   },
   "s3018": {
    "names": [
@@ -15894,6 +15957,28 @@
    "suggested": [],
    "title": "Unlocking Native Lands and Opportunities for Commerce and Key Economic Developments Act of 2025"
   },
+  "s3385": {
+   "names": [
+    "health care costs act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "health care costs act"
+   ],
+   "title": "Lower Health Care Costs Act"
+  },
+  "s3386": {
+   "names": [
+    "health care bill",
+    "health care freedom bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "health care bill",
+    "health care freedom bill"
+   ],
+   "title": "Health Care Freedom for Patients Act of 2025"
+  },
   "s3404": {
    "names": [
     "satellite cybersecurity act"
@@ -16101,6 +16186,15 @@
    "stage": "committee",
    "suggested": [],
    "title": "A bill to allow certain Federal minerals to be mined consistent with the Bull Mountains Mining Plan Modification, and for other purposes."
+  },
+  "s3627": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "pregnant students act",
+    "pregnant students rights act"
+   ],
+   "title": "Pregnant Students\u2019 Rights Act"
   },
   "s3630": {
    "dead": true,
@@ -18470,6 +18564,12 @@
    "suggested": [],
    "title": "A concurrent resolution expressing support for America's law enforcement professionals."
   },
+  "sconres22": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2026 and setting forth the appropriate budgetary levels for fiscal years 2027 through 2035."
+  },
   "sconres25": {
    "names": [],
    "stage": "first",
@@ -18519,6 +18619,18 @@
    "suggested": [],
    "title": "A joint resolution disapproving the action of the District of Columbia Council in approving the D.C. Income and Franchise Tax Conformity and Revision Temporary Amendment Act of 2025."
   },
+  "sjres103": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Department of Veterans Affairs relating to \"Reproductive Health Services\"."
+  },
+  "sjres107": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Internal Revenue Service relating to \"Beginning of Construction Requirements for Purposes of the Termination of Clean Electricity Production Credits and Clean Electricity Investment Credits for Applicable Wind and Solar Facilities\"."
+  },
   "sjres112": {
    "names": [],
    "stage": "introduced",
@@ -18567,6 +18679,96 @@
    "stage": "committee",
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to withdrawal of the rule relating to \"Consumer Financial Protection Circular 2024-05: Improper Overdraft Opt-In Practices\"."
+  },
+  "sjres131": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Consumer Financial Protection Circular 2024-02: Deceptive Marketing Practices About the Speed or Cost of Sending a Remittance Transfer\"."
+  },
+  "sjres132": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Examinations for Risks to Active-Duty Servicemembers and Their Covered Dependents\"."
+  },
+  "sjres133": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Fair Credit Reporting; Background Screening\"."
+  },
+  "sjres134": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Truth in Lending (Regulation Z); Use of Digital User Accounts to Access Buy Now, Pay Later Loans\"."
+  },
+  "sjres135": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Consumer Financial Protection Circular 2024-04: Whistleblower Protections Under CFPA Section 1057\"."
+  },
+  "sjres139": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Air Plan Disapproval; Colorado; Regional Haze Plan for the Second Implementation Period\"."
+  },
+  "sjres140": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of  title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Fair Credit Reporting; Name-Only Matching Procedures\"."
+  },
+  "sjres141": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Debt Collection Practices (Regulation F); Deceptive and Unfair Collection of Medical Debt\"."
+  },
+  "sjres145": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Fair Credit Reporting; Permissible Purposes for Furnishing, Using, and Obtaining Consumer Reports\"."
+  },
+  "sjres147": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Statement of Policy Regarding Prohibition on Abusive Acts or Practices\"."
+  },
+  "sjres149": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Truth in Lending (Regulation Z); Consumer Protections for Home Sales Financed Under Contracts for Deed\"."
+  },
+  "sjres150": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Limited Applicability of Consumer Financial Protection Act's 'Time or Space' Exception With Respect to Digital Marketing Providers\"."
+  },
+  "sjres154": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Equal Credit Opportunity (Regulation B); Revocations or Unfavorable Changes to the Terms of Existing Credit Arrangements\"."
+  },
+  "sjres155": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to \"Fair Credit Reporting Act; Preemption of State Laws\"."
+  },
+  "sjres156": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Bureau of Consumer Financial Protection relating to the withdrawal of the rule relating to \"Truth in Lending (Regulation Z); Consumer Credit Offered to Borrowers in Advance of Expected Receipt of Compensation for Work\"."
   },
   "sjres18": {
    "enacted": "2025-05-09",
@@ -18681,6 +18883,15 @@
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Review of Final Rule Reclassification of Major Sources as Area Sources Under Section 112 of the Clean Air Act\"."
   },
+  "sjres49": {
+   "dead": true,
+   "names": [],
+   "stage": "committee",
+   "suggested": [
+    "tariff emergency act"
+   ],
+   "title": "A joint resolution terminating the national emergency declared to impose global tariffs."
+  },
   "sjres55": {
    "names": [
     "hydrogen vehicle safety bill"
@@ -18690,6 +18901,12 @@
     "hydrogen vehicle safety bill"
    ],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Highway Traffic Safety Administration relating to \"Federal Motor Vehicle Safety Standards; Fuel System Integrity of Hydrogen Vehicles; Compressed Hydrogen Storage System Integrity; Incorporation by Reference\"."
+  },
+  "sjres60": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Emissions Budget and Allowance Allocations for Indiana Under the Revised Cross-State Air Pollution Rule Update\"."
   },
   "sjres61": {
    "dead": true,
@@ -18718,11 +18935,29 @@
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Air Plan Approval; Florida; Revisions to Stationary Sources-Removal of Clean Air Interstate Rule Provisions\"."
   },
+  "sjres69": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the United States Fish and Wildlife Service relating to \"Record of Decision for the Barred Owl Management Strategy; Washington, Oregon, and California\"."
+  },
   "sjres7": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Federal Communications Commission relating to \"Addressing the Homework Gap Through the E-Rate Program\"."
+  },
+  "sjres71": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution terminating the national emergency declared with respect to energy."
+  },
+  "sjres76": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Extension of Deadlines in Standards of Performance for New, Reconstructed, and Modified Sources and Emissions Guidelines for Existing Sources: Oil and Natural Gas Sector Climate Review Final Rule\"."
   },
   "sjres77": {
    "names": [
@@ -18751,6 +18986,24 @@
    "suggested": [],
    "title": "A joint resolution terminating the national emergency declared to impose duties on articles imported from Brazil."
   },
+  "sjres82": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Office of the Secretary of the Department of Health and Human Services relating to \"Policy on Adhering to the Text of the Administrative Procedure Act\"."
+  },
+  "sjres84": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Centers for Medicare & Medicaid Services relating to \"Patient Protection and Affordable Care Act; Marketplace Integrity and Affordability\"."
+  },
+  "sjres86": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Air Plan Approval; South Dakota; Regional Haze Plan for the Second Implementation Period\"."
+  },
   "sjres88": {
    "names": [
     "tariff emergency act"
@@ -18760,6 +19013,18 @@
     "tariff emergency act"
    ],
    "title": "A joint resolution terminating the national emergency declared to impose global tariffs."
+  },
+  "sjres95": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Internal Revenue Service relating to \"Interim Guidance Simplifying Application of the Corporate Alternative Minimum Tax to Partnerships\"."
+  },
+  "sjres99": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by U.S. Citizenship and Immigration Services relating to \"Removal of the Automatic Extension of Employment Authorization Documents\"."
   },
   "sres1000": {
    "names": [],
@@ -18856,6 +19121,12 @@
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing and supporting the goals and ideals of National Sexual Assault Awareness and Prevention Month."
+  },
+  "sres180": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating the week of April 19 through April 27, 2025, as \"National Park Week\"."
   },
   "sres184": {
    "names": [],
@@ -19918,6 +20189,12 @@
    "stage": "committee",
    "suggested": [],
    "title": "A resolution recognizing religious freedom as a fundamental right, expressing support for international religious freedom as a cornerstone of United States foreign policy, and expressing concern over increased threats to and attacks on religious freedom around the world."
+  },
+  "sres520": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "An executive resolution authorizing the en bloc consideration in Executive Session of certain nominations on the Executive Calendar."
   },
   "sres526": {
    "names": [],
