@@ -45,9 +45,13 @@ async function openTwin(page, id) {
   await page.waitForSelector(`#tw-${id} .meter`);
   return `#tw-${id}`;
 }
+/* Hover and read in one step: a late scroll event (from the click before) hides the popup in between */
 async function tipOver(page, selector, i) {
-  await page.dispatchEvent(`${selector} .hit:nth-child(${i + 1})`, "mouseover");
-  return page.evaluate(() => { const t = document.getElementById("tip"); return t.hidden ? null : t.innerText.replace(/\u00a0/g, " "); });
+  return page.$eval(`${selector} .hit:nth-child(${i + 1})`, (hit) => {
+    hit.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+    const t = document.getElementById("tip");
+    return t.hidden ? null : t.innerText.replace(/\u00a0/g, " ");
+  });
 }
 async function test(name, fn) {
   if (process.env.ONLY && !name.includes(process.env.ONLY)) return;  // ONLY="text" runs just the tests whose name contains it
