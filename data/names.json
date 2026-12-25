@@ -260,6 +260,22 @@
    "suggested": [],
    "title": "Providing for the reappointment of Denise O\u2019Leary as a citizen Regent of the Board of Regents of the Smithsonian Institution."
   },
+  "hjres60": {
+   "names": [],
+   "stage": "law",
+   "suggested": [],
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Park Service relating to \"Glen Canyon National Recreation Area: Motor Vehicles\"."
+  },
+  "hjres61": {
+   "names": [
+    "tire emissions bill"
+   ],
+   "stage": "law",
+   "suggested": [
+    "tire emissions bill"
+   ],
+   "title": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"National Emission Standards for Hazardous Air Pollutants: Rubber Tire Manufacturing\"."
+  },
   "hjres72": {
    "names": [],
    "stage": "first",
@@ -817,6 +833,18 @@
    ],
    "title": "Frederick Douglass Trafficking Victims Prevention and Protection Reauthorization Act of 2025"
   },
+  "hr1147": {
+   "names": [
+    "veterans accessibility act",
+    "veterans accessibility advisory act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "veterans accessibility act",
+    "veterans accessibility advisory act"
+   ],
+   "title": "Veterans Accessibility Advisory Committee Act of 2025"
+  },
   "hr1155": {
    "names": [
     "stolen check act",
@@ -1018,11 +1046,31 @@
    "suggested": [],
    "title": "Expanding Access to Capital for Rural Job Creators Act"
   },
+  "hr1223": {
+   "names": [
+    "anchor act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "anchor act"
+   ],
+   "title": "ANCHOR Act"
+  },
   "hr1262": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "Mikaela Naylon Give Kids a Chance Act"
+  },
+  "hr1263": {
+   "names": [
+    "quad act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "quad act"
+   ],
+   "title": "Strengthening the Quad Act"
   },
   "hr1266": {
    "names": [
@@ -1039,6 +1087,16 @@
    "stage": "law",
    "suggested": [],
    "title": "To remove restrictions from a parcel of land in Paducah, Kentucky."
+  },
+  "hr1286": {
+   "names": [
+    "veterans claims act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "veterans claims act"
+   ],
+   "title": "Simplifying Forms for Veterans Claims Act"
   },
   "hr1295": {
    "names": [],
@@ -1152,6 +1210,16 @@
    ],
    "title": "Weatherization Enhancement and Readiness Act of 2025"
   },
+  "hr1364": {
+   "names": [
+    "automotive act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "automotive act"
+   ],
+   "title": "Automotive Support Services to Improve Safe Transportation Act of 2025"
+  },
   "hr1366": {
    "names": [
     "mining act",
@@ -1247,6 +1315,18 @@
     "ofac licensure act"
    ],
    "title": "OFAC Licensure for Investigators Act"
+  },
+  "hr1453": {
+   "names": [
+    "clean energy act",
+    "clean energy demonstration act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "clean energy act",
+    "clean energy demonstration act"
+   ],
+   "title": "Clean Energy Demonstration Transparency Act of 2025"
   },
   "hr1455": {
    "names": [],
@@ -1430,6 +1510,18 @@
    ],
    "title": "Facilitating DIGITAL Applications Act"
   },
+  "hr1605": {
+   "names": [
+    "separation of powers act",
+    "separation of powers restoration act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "separation of powers act",
+    "separation of powers restoration act"
+   ],
+   "title": "Separation of Powers Restoration Act of 2025"
+  },
   "hr1608": {
    "names": [
     "vehicular terrorism act"
@@ -1517,6 +1609,12 @@
     "heirs act"
    ],
    "title": "HEIRS Act of 2025"
+  },
+  "hr1642": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Connecting Small Businesses with Career and Technical Education Graduates Act of 2025"
   },
   "hr165": {
    "names": [
@@ -1619,6 +1717,18 @@
    "stage": "committee",
    "suggested": [],
    "title": "To redesignate the National Historic Trails Interpretive Center in Casper, Wyoming, as the \"Barbara L. Cubin National Historic Trails Interpretive Center\"."
+  },
+  "hr1701": {
+   "names": [
+    "strategic ports act",
+    "strategic ports reporting act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "strategic ports act",
+    "strategic ports reporting act"
+   ],
+   "title": "Strategic Ports Reporting Act"
   },
   "hr1703": {
    "names": [
@@ -1841,6 +1951,12 @@
    "suggested": [],
    "title": "Financial Reporting Threshold Modernization Act"
   },
+  "hr1804": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "7(a) Loan Agent Oversight Act"
+  },
   "hr1809": {
    "names": [],
    "stage": "committee",
@@ -1870,6 +1986,16 @@
     "va home loan program bill"
    ],
    "title": "VA Home Loan Program Reform Act"
+  },
+  "hr1816": {
+   "names": [
+    "women owned business act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "women owned business act"
+   ],
+   "title": "WOSB Accountability Act"
   },
   "hr1823": {
    "names": [
@@ -1975,6 +2101,16 @@
    ],
    "title": "ESA Amendments Act of 2025"
   },
+  "hr1900": {
+   "names": [
+    "bank merger bill"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "bank merger bill"
+   ],
+   "title": "Bank Failure Prevention Act of 2025"
+  },
   "hr1912": {
    "names": [
     "veteran fraud bill",
@@ -2045,6 +2181,16 @@
    ],
    "title": "Las Cruces Bataan Memorial Clinic Act"
   },
+  "hr1969": {
+   "names": [
+    "suicide prevention act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "suicide prevention act"
+   ],
+   "title": "No Wrong Door for Veterans Act"
+  },
   "hr197": {
    "names": [],
    "stage": "second",
@@ -2084,6 +2230,12 @@
    "stage": "first",
    "suggested": [],
    "title": "Tyler\u2019s Law"
+  },
+  "hr2027": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Returning SBA to Main Street Act of 2025"
   },
   "hr2034": {
    "names": [
@@ -2249,6 +2401,16 @@
    "stage": "second",
    "suggested": [],
    "title": "Count the Crimes to Cut Act"
+  },
+  "hr217": {
+   "names": [
+    "chip in act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "chip in act"
+   ],
+   "title": "CHIP IN for Veterans Act of 2025"
   },
   "hr2170": {
    "names": [],
@@ -2640,6 +2802,16 @@
     "guidance clarity act"
    ],
    "title": "Guidance Clarity Act of 2025"
+  },
+  "hr2441": {
+   "names": [
+    "investor disclosure act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "investor disclosure act"
+   ],
+   "title": "Improving Disclosure for Investors Act of 2025"
   },
   "hr2462": {
    "names": [
@@ -3528,12 +3700,14 @@
   "hr3259": {
    "names": [
     "post quantum act",
-    "post quantum cybersecurity act"
+    "post quantum cybersecurity act",
+    "post quantum cybersecurity standards act"
    ],
    "stage": "committee",
    "suggested": [
     "post quantum act",
-    "post quantum cybersecurity act"
+    "post quantum cybersecurity act",
+    "post quantum cybersecurity standards act"
    ],
    "title": "Post Quantum Cybersecurity Standards Act"
   },
@@ -3582,6 +3756,16 @@
     "aquifer recharge bill"
    ],
    "title": "To amend the Aquifer Recharge Flexibility Act to clarify a provision relating to conveyances for aquifer recharge purposes."
+  },
+  "hr3323": {
+   "names": [
+    "startup act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "startup act"
+   ],
+   "title": "Helping Startups Continue To Grow Act"
   },
   "hr3331": {
    "names": [
@@ -3645,6 +3829,17 @@
    ],
    "title": "Greenlighting Growth Act"
   },
+  "hr3348": {
+   "names": [
+    "accredited investor definition act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "accredited investor act",
+    "accredited investor definition act"
+   ],
+   "title": "Accredited Investor Definition Review Act"
+  },
   "hr3350": {
    "names": [],
    "stage": "second",
@@ -3688,6 +3883,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "HUMPS Act of 2025"
+  },
+  "hr3380": {
+   "names": [
+    "tailor act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "tailor act"
+   ],
+   "title": "TAILOR Act of 2025"
   },
   "hr3381": {
    "names": [],
@@ -7486,6 +7691,12 @@
     "veterans appeals act"
    ],
    "title": "Board of Veterans Appeals Annual Report Transparency Act of 2025"
+  },
+  "hr67": {
+   "names": [],
+   "stage": "committee",
+   "suggested": [],
+   "title": "Modernizing Retrospective Regulatory Review"
   },
   "hr6703": {
    "names": [
@@ -11440,6 +11651,30 @@
    "suggested": [],
    "title": "Providing for consideration of the bill (H.R. 2550) to nullify the Executive order relating to Exclusions from Federal Labor-Management Relations Programs, and for other purposes."
   },
+  "hres435": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Expressing the profound sorrow of the House of Representatives on the death of the Honorable Gerald E. Connolly."
+  },
+  "hres436": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 1) to provide for reconciliation pursuant to title II of H. Con. Res. 14."
+  },
+  "hres458": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Providing for consideration of the bill (H.R. 2483) to reauthorize certain programs that provide for opioid use disorder prevention, treatment, and recovery, and for other purposes; providing for consideration of the bill (H.R. 2931) to direct the Administrator of the Small Business Administration to relocate certain offices of the Small Business Administration in sanctuary jurisdictions, and for other purposes; providing for consideration of the bill (H.R. 2966) to require the Administrator of the Small Business Administration to require an applicant for certain loans of the Administration to provide certain citizenship status documentation, and for other purposes; and providing for consideration of the bill (H.R. 2987) to amend the Small Business Act to require a limit on the number of small business lending companies, and for other purposes."
+  },
+  "hres469": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "Permitting official photographs of the House of Representatives to be taken while the House is in actual session on a date designated by the Speaker."
+  },
   "hres480": {
    "names": [],
    "stage": "first",
@@ -12118,6 +12353,16 @@
    "stage": "first",
    "suggested": [],
    "title": "Finger Lakes National Heritage Area Act"
+  },
+  "s129": {
+   "names": [
+    "tip tax act"
+   ],
+   "stage": "first",
+   "suggested": [
+    "tip tax act"
+   ],
+   "title": "No Tax on Tips Act"
   },
   "s1316": {
    "names": [
@@ -13618,6 +13863,16 @@
    ],
    "title": "Snow Water Supply Forecasting Program Reauthorization Act of 2026"
   },
+  "s244": {
+   "names": [
+    "routers act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "routers act"
+   ],
+   "title": "ROUTERS Act"
+  },
   "s245": {
    "names": [
     "cyber insurance bill"
@@ -13802,6 +14057,16 @@
    "stage": "committee",
    "suggested": [],
    "title": "Strengthening the Rule of Law in the Brazilian Amazon Act"
+  },
+  "s258": {
+   "names": [
+    "tornado act"
+   ],
+   "stage": "committee",
+   "suggested": [
+    "tornado act"
+   ],
+   "title": "TORNADO Act"
   },
   "s2584": {
    "names": [],
@@ -17094,6 +17359,14 @@
    ],
    "title": "NASA Authorization Act of 2026"
   },
+  "s97": {
+   "names": [],
+   "stage": "first",
+   "suggested": [
+    "semiconductor act"
+   ],
+   "title": "Securing Semiconductor Supply Chains Act"
+  },
   "s972": {
    "names": [],
    "stage": "committee",
@@ -17195,6 +17468,16 @@
    "stage": "law",
    "suggested": [],
    "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the Environmental Protection Agency relating to \"Review of Final Rule Reclassification of Major Sources as Area Sources Under Section 112 of the Clean Air Act\"."
+  },
+  "sjres55": {
+   "names": [
+    "hydrogen vehicle safety bill"
+   ],
+   "stage": "first",
+   "suggested": [
+    "hydrogen vehicle safety bill"
+   ],
+   "title": "A joint resolution providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Highway Traffic Safety Administration relating to \"Federal Motor Vehicle Safety Standards; Fuel System Integrity of Hydrogen Vehicles; Compressed Hydrogen Storage System Integrity; Incorporation by Reference\"."
   },
   "sjres61": {
    "names": [],
@@ -17298,6 +17581,12 @@
    "suggested": [],
    "title": "A resolution recognizing the 250th anniversary of the United States Marine Corps."
   },
+  "sres214": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the significance of Asian American, Native Hawaiian, and Pacific Islander Heritage Month as an important time to celebrate the significant contributions of Asian Americans, Native Hawaiians, and Pacific Islanders to the history of the United States."
+  },
   "sres225": {
    "names": [],
    "stage": "first",
@@ -17316,17 +17605,65 @@
    "suggested": [],
    "title": "A resolution condemning Hamas for its premeditated, coordinated, and brutal terrorist attacks on October 7, 2023, against Israel and demanding that Hamas immediately release all remaining hostages and return them to safety, and for other purposes."
   },
+  "sres246": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing the significance of Jewish American Heritage Month and calling on elected officials and civil society leaders to counter antisemitism."
+  },
   "sres247": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution designating May 2025 as \"National Wildfire Preparedness Month\"."
   },
+  "sres250": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution recognizing National Foster Care Month as an opportunity to raise awareness about the challenges of children in the foster care system, and encouraging Congress to implement policies to improve the lives of children in the foster care system."
+  },
+  "sres251": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution supporting the designation of May 4 through May 10, 2025, as \"Children's Mental Health Awareness Week\"."
+  },
+  "sres252": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating May 2025 as \"Older Americans Month\"."
+  },
+  "sres253": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution congratulating His Holiness Pope Leo XIV on his election to the papacy."
+  },
+  "sres254": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution designating June 12, 2025, as \"National Seersucker Day\", designating every Thursday after National Seersucker Day through the last Thursday in August 2025 as \"Seersucker Thursday\", and designating June 2025 as \"Seersucker Appreciation Month\"."
+  },
+  "sres255": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution honoring the life, achievements, and legacy of former United States Senator Christopher \"Kit\" Bond of Missouri."
+  },
   "sres259": {
    "names": [],
    "stage": "first",
    "suggested": [],
    "title": "A resolution recognizing June 2, 2025, as the 39th anniversary of C-SPAN chronicling democracy in the Senate."
+  },
+  "sres262": {
+   "names": [],
+   "stage": "first",
+   "suggested": [],
+   "title": "A resolution to authorize testimony, document production, and representation by the Senate Legal Counsel in the case of In re Architect of the Capitol Employment Dispute."
   },
   "sres266": {
    "names": [],
