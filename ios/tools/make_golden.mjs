@@ -202,7 +202,6 @@ const golden = await page.evaluate(async ({ NOW, SEARCHES }) => {
   const tally = document.getElementById("tally");
   return {
     now: NOW,
-    congresses: document.getElementById("congresses").textContent,
     congressEnds: document.getElementById("congress-ends").textContent,
     steps: [...document.querySelectorAll("#key li")].map((li) => ({
       name: li.querySelector("strong").textContent.replace(/\.$/, ""),

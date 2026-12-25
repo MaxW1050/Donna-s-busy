@@ -251,12 +251,6 @@ public struct Rules: Sendable {
         shownCongresses.count > 1 ? "\(Rules.ordinal(Rules.congress(of: bill))) Congress" : nil
     }
 
-    /// "the 119th Congress (2025 to 2027)", with every Congress shown, for the line at the top of the page.
-    public var congressNames: String {
-        shownCongresses.map { "the \(Rules.ordinal($0)) Congress (\(Rules.endYear($0) - 2) to \(Rules.endYear($0)))" }
-            .joined(separator: " or ")
-    }
-
     /// When each Congress shown ends, or ended, and what that does to its bills.
     public var congressEnds: String {
         shownCongresses.map { congress in

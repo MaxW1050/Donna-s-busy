@@ -188,7 +188,7 @@ final class RulesTests: XCTestCase {
         var tracker = try JSONDecoder().decode(TrackerData.self, from: Data(json.utf8))
         tracker.bills = [waiting()]
         let rules = Rules(snapshot: Snapshot(tracker: tracker), now: now)
-        XCTAssertEqual(rules.congressNames, "the 119th Congress (2025 to 2027) or the 120th Congress (2027 to 2029)")
+        XCTAssertTrue(rules.congressEnds.contains("120th Congress"))
         XCTAssertEqual(rules.congressLabel(waiting()), "119th Congress")
     }
 

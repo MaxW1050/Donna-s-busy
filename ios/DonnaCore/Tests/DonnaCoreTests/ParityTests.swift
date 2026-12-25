@@ -30,7 +30,6 @@ private struct Golden: Decodable {
     var now: String
     var steps: [GStep]
     var tally: GTally
-    var congresses: String
     var congressEnds: String
     var order: [String: [String]]
     var searches: [GSearch]
@@ -96,7 +95,6 @@ final class ParityTests: XCTestCase {
 
     func testThePageNamesTheSameCongresses() throws {
         try eachCase {
-            check(rules.congressNames, golden.congresses, "congresses")
             check(rules.congressEnds, golden.congressEnds, "congress ends")
         }
     }

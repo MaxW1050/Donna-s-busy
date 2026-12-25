@@ -519,9 +519,8 @@
     manyCongresses = shown.length > 1;
     if (shown.length) nameCongresses(shown);
   }
-  /* The intro and the footer name the Congresses whose bills are shown, and say whether each has ended */
+  /* The footer names the Congresses whose bills are shown, and says whether each has ended */
   function nameCongresses(shown) {
-    $("congresses").textContent = shown.map((c) => "the " + ordinal(c) + " Congress (" + (endYear(c) - 2) + " to " + endYear(c) + ")").join(" or ");
     $("congress-ends").textContent = shown.map((c) => ended({ congress: c })
       ? "The " + ordinal(c) + " Congress ended on January 3, " + endYear(c) + ". Its bills still in Congress then expired."
       : "The " + ordinal(c) + " Congress ends on January 3, " + endYear(c) + ". Bills still in Congress then expire.").join(" ");
