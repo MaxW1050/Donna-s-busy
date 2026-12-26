@@ -1,9 +1,9 @@
 {
- "checkedAt": "2026-12-25T22:18:32Z",
+ "checkedAt": "2026-12-26T05:18:36Z",
  "counts": {
   "hjres78": 1,
-  "hr11270": 43,
-  "hr185": 14,
+  "hr11270": 28,
+  "hr185": 8,
   "hr8800": 4,
   "s4784": 4
  },
@@ -48,12 +48,6 @@
     "source": "NBC News Politics",
     "title": "Thomas Massie dismisses Trump’s attacks on the new Epstein files law",
     "url": "https://www.nbcnews.com/politics/congress/thomas-massie-trump-epstein-files-veto-override-rcna615611"
-   },
-   {
-    "date": "2026-12-18",
-    "source": "ABC News Politics",
-    "title": "Rebuke of Trump's Epstein veto is a preview how his influence may wane as a lame duck",
-    "url": "https://abcnews.com/Politics/wireStory/strong-rebuke-trumps-epstein-veto-preview-influence-wane-139029318"
    }
   ],
   "hr8800": [
