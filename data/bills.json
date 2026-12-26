@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T22:31:09Z",
+ "generatedAt": "2026-12-26T00:02:56Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -785,7 +785,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-25",
+   "summaryTried": "2026-12-26",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -857,7 +857,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-25",
+   "summaryTried": "2026-12-26",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -929,7 +929,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-25",
+   "summaryTried": "2026-12-26",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -1001,7 +1001,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-25",
+   "summaryTried": "2026-12-26",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -1073,7 +1073,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-25",
+   "summaryTried": "2026-12-26",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -1145,7 +1145,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-25",
+   "summaryTried": "2026-12-26",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -3013,7 +3013,7 @@
     }
    ],
    "status": "Reported by the Committee on Transportation and Infrastructure.",
-   "summaryTried": "2026-12-25",
+   "summaryTried": "2026-12-26",
    "listed": [
     {
      "congress": 119,
@@ -3495,7 +3495,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-25",
+   "summaryTried": "2026-12-26",
    "listed": [
     {
      "congress": 119,
@@ -3612,7 +3612,7 @@
     }
    ],
    "status": "Senate passed the bill with an amendment by unanimous consent.",
-   "summaryTried": "2026-12-25",
+   "summaryTried": "2026-12-26",
    "listed": [
     {
      "congress": 119,
@@ -3954,7 +3954,7 @@
     "status": "Introduced in the House by Rep. J. Correa (D-CA).",
     "how": "congress.gov"
    },
-   "summaryTried": "2026-12-25",
+   "summaryTried": "2026-12-26",
    "listed": [
     {
      "congress": 119,
@@ -8942,7 +8942,7 @@
    "number": "H.R. 997",
    "origin": "house",
    "title": "National Taxpayer Advocate Enhancement Act of 2025",
-   "summary": "This act authorizes the National Taxpayer Advocate to appoint legal counsel within the Taxpayer Advocate Service (TAS) to report directly to the National Taxpayer Advocate. Sponsored by Rep. Randy Feenstra (R-IA).",
+   "summary": "This act authorizes the National Taxpayer Advocate to appoint legal counsel within the Taxpayer Advocate Service (TAS) to report directly to the National Taxpayer Advocate. The act also expands the authority of the National Taxpayer Advocate to take personnel actions with respect to local taxpayer advocates (located in each state) to include actions with respect to any employee of TAS. Sponsored by Rep. Randy Feenstra (R-IA).",
    "stage": "law",
    "updated": "2026-11-10",
    "next": "",
@@ -9053,7 +9053,8 @@
      "Read twice and referred to the Committee on Finance."
     ]
    ],
-   "summaryTried": "2026-12-25"
+   "summaryTried": "2026-12-26",
+   "summaryLimit": 600
   },
   {
    "id": "hr1703",
@@ -9061,7 +9062,7 @@
    "number": "H.R. 1703",
    "origin": "house",
    "title": "Choices for Increased Mobility Act of 2026",
-   "summary": "This act requires the Centers for Medicare & Medicaid Services (CMS) to establish specific billing codes under Medicare for certain materials used in ultralightweight manual wheelchairs. Sponsored by Rep. John Joyce (R-PA).",
+   "summary": "This act requires the Centers for Medicare & Medicaid Services (CMS) to establish specific billing codes under Medicare for certain materials used in ultralightweight manual wheelchairs. Specifically, the CMS must establish at least two billing codes for the base of the wheelchair, with at least one code for a base with titanium or carbon fiber construction material and at least one code for a base without these materials. Sponsored by Rep. John Joyce (R-PA).",
    "stage": "law",
    "updated": "2026-11-10",
    "next": "",
@@ -9154,7 +9155,8 @@
     ],
     null
    ],
-   "summaryTried": "2026-12-25"
+   "summaryTried": "2026-12-26",
+   "summaryLimit": 600
   },
   {
    "id": "hr1945",
@@ -11085,7 +11087,8 @@
     ],
     null
    ],
-   "titleTried": "2026-12-25"
+   "titleTried": "2026-12-26",
+   "longTitle": "To amend the Epstein Files Transparency Act with respect to victim access."
   },
   {
    "id": "hr11582",
