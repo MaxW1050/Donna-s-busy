@@ -5,9 +5,7 @@ on:
     - cron: "17 * * * *"
   workflow_dispatch: {}
 
-permissions:
-  contents: write
-  id-token: write  # so the watcher can check who is asking for nicknames
+permissions: {}  # each job asks for what it needs
 
 concurrency:
   group: poll-buzz
@@ -16,11 +14,20 @@ concurrency:
 jobs:
   poll:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write  # so the watcher can check who is asking for nicknames
+    environment:
+      name: data-jobs  # holds the keys; see docs/security-setup.md
+      deployment: false
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Pushes with the deploy key once that secret exists. Empty until then, and checkout uses the job's token.
+          ssh-key: ${{ secrets.DATA_DEPLOY_KEY }}
 
       - name: Check the tests still pass
         run: python3 -m unittest discover -s tests
@@ -54,5 +61,9 @@ jobs:
   publish:
     needs: poll
     if: needs.poll.outputs.changed == 'true'
+    permissions:
+      contents: read
     uses: ./.github/workflows/publish-data.yml
-    secrets: inherit
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

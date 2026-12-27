@@ -5,9 +5,7 @@ on:
     - cron: "41 */4 * * *"
   workflow_dispatch: {}
 
-# Needed to replace the bill-index branch.
-permissions:
-  contents: write
+permissions: {}  # each job asks for what it needs
 
 concurrency:
   group: update-index
@@ -16,6 +14,11 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # to replace the bill-index branch
+    environment:
+      name: data-jobs  # holds the keys; see docs/security-setup.md
+      deployment: false
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
@@ -30,5 +33,9 @@ jobs:
 
   publish:
     needs: update
+    permissions:
+      contents: read
     uses: ./.github/workflows/publish-data.yml
-    secrets: inherit
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

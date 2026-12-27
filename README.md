@@ -176,7 +176,7 @@ flowchart LR
 
 ### Loading the page
 
-When a job changes data, `publish-data.yml` uploads the whole set to Cloudflare Pages (`donna-data`, `scripts/publish_data.py`), which updates within seconds. The page and app use whichever copy is newer, and fall back to GitHub's. The page draws from GitHub's copy at once and takes in anything newer when it arrives: a small circle turns beside "Last update" meanwhile, and a note there says when Cloudflare can't be reached. It needs two repository secrets, `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`; without them nothing is uploaded. If the list of every bill or the full cards on Cloudflare stop updating, the run fails and GitHub emails you.
+When a job changes data, `publish-data.yml` uploads the whole set to Cloudflare Pages (`donna-data`, `scripts/publish_data.py`), which updates within seconds. The page and app use whichever copy is newer, and fall back to GitHub's. The page draws from GitHub's copy at once and takes in anything newer when it arrives: a small circle turns beside "Last update" meanwhile, and a note there says when Cloudflare can't be reached. It needs two secrets, `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`, kept in the `publish` environment ([docs/security-setup.md](docs/security-setup.md)); without them nothing is uploaded and the run shows a warning. If the list of every bill or the full cards on Cloudflare stop updating, the run fails and GitHub emails you.
 
 In short, the page shows what it has, catches up, then keeps checking:
 
@@ -262,13 +262,13 @@ Only for the task you are doing:
 Viewing the site never needs a key. Congress.gov asks for one when the data scripts fetch bills, so set it up if you run your own copy and want it to update.
 
 1. Get a free key at <https://api.congress.gov/sign-up/>. It is emailed to you.
-2. Save it as a repository secret. In a terminal, run the command below, then paste the key when asked (it does not show on screen):
+2. Save it as a secret in the `data-jobs` environment, which only jobs on `main` can read ([docs/security-setup.md](docs/security-setup.md) creates it). In a terminal, run the command below, then paste the key when asked (it does not show on screen):
 
    ```bash
-   ~/.local/bin/gh secret set CONGRESS_API_KEY --repo MaxW1050/Donna-s-busy
+   ~/.local/bin/gh secret set CONGRESS_API_KEY --env data-jobs --repo MaxW1050/Donna-s-busy
    ```
 
-   Or on github.com: Settings → Secrets and variables → Actions → New repository secret, name `CONGRESS_API_KEY`.
+   Or on github.com: Settings → Environments → `data-jobs` → Add environment secret, name `CONGRESS_API_KEY`.
 
 Never put the key in a file in the repository. The repository is public.
 

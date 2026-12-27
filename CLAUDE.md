@@ -58,7 +58,7 @@ No build, lint or install step. `index.html` opens straight from disk. `update_b
 - A display-rule change in `js/app.js` is not done until it is ported to `Rules.swift` and `golden.json` is regenerated.
 - Keep the pollers gentle: few requests, pauses between them, stop quietly on any error. One failing feed must not stop the others.
 - Keep scripts standard-library only and tests offline (saved responses in `tests/fixtures`).
-- The repository is public. The API key lives only in the `CONGRESS_API_KEY` repository secret, never in a file.
+- The repository is public. Keys live only in GitHub Actions secrets (`docs/security-setup.md`), never in a file.
 - For visual changes (`css/styles.css`, how `js/app.js` draws a card, the iOS views, README layout), start with the `frontend-design:frontend-design` skill. Review with `design:design-critique`, and run `design:accessibility-review` after changes to colors, contrast or touch targets.
 - Before calling a change finished, run `simplify`; run `code-review` before a pull request. Avoid per-keystroke or per-frame work that could be done once (see `prep()` in `js/app.js`).
 - Use the superpowers skills: `superpowers:brainstorming` before building anything new, `superpowers:systematic-debugging` for bugs and failing tests, `superpowers:test-driven-development` for behavior changes, and `superpowers:verification-before-completion` before saying work is done.

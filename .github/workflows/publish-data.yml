@@ -2,7 +2,12 @@ name: Copy the data files to Cloudflare
 
 # Run by each data job when it is done. Uploads the newest files on main, always as a complete set.
 on:
-  workflow_call: {}
+  workflow_call:
+    secrets:  # passed by name, so the job also gets the ones saved in its `publish` environment
+      CLOUDFLARE_API_TOKEN:
+        required: false
+      CLOUDFLARE_ACCOUNT_ID:
+        required: false
   workflow_dispatch: {}
 
 permissions:
@@ -15,6 +20,9 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment:
+      name: publish  # holds the keys; see docs/security-setup.md
+      deployment: false
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5

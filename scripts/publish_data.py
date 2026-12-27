@@ -112,7 +112,7 @@ def main():
     if publish(collect(), os.environ):
         print("Published the data files to Cloudflare.")
     else:
-        print("No Cloudflare key: nothing published.")
+        print("::warning::No Cloudflare key: nothing published.")  # shows on the run, which stays green
 
 
 if __name__ == "__main__":

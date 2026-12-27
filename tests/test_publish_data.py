@@ -1,10 +1,14 @@
 """The data files are copied to Cloudflare as one complete set."""
 import base64
+import io
 import json
+import os
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import publish_data as pd  # noqa: E402
@@ -83,6 +87,12 @@ class PublishTests(unittest.TestCase):
 
     def test_without_the_key_nothing_is_sent(self):
         self.assertFalse(pd.publish(self.files(), {}, lambda *a, **k: self.fail("asked Cloudflare")))
+
+    def test_without_the_key_the_run_shows_a_warning(self):
+        out = io.StringIO()
+        with mock.patch.object(pd, "collect", dict), mock.patch.dict(os.environ, {}, clear=True), redirect_stdout(out):
+            pd.main()
+        self.assertTrue(out.getvalue().startswith("::warning::No Cloudflare key"), out.getvalue())
 
 
 if __name__ == "__main__":

@@ -6,9 +6,7 @@ on:
     - cron: "*/30 * * * *"
   workflow_dispatch: {}   # lets you run it by hand from the Actions tab
 
-# The job only needs to write to this repository's contents.
-permissions:
-  contents: write
+permissions: {}  # each job asks for what it needs
 
 # Never run two updates at once.
 concurrency:
@@ -18,11 +16,19 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    environment:
+      name: data-jobs  # holds the keys; see docs/security-setup.md
+      deployment: false
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Pushes with the deploy key once that secret exists. Empty until then, and checkout uses the job's token.
+          ssh-key: ${{ secrets.DATA_DEPLOY_KEY }}
 
       - name: Check the tests still pass
         run: python3 -m unittest discover -s tests
@@ -62,5 +68,9 @@ jobs:
   publish:
     needs: update
     if: needs.update.outputs.changed == 'true'
+    permissions:
+      contents: read
     uses: ./.github/workflows/publish-data.yml
-    secrets: inherit
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
