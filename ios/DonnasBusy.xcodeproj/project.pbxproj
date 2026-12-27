@@ -10,16 +10,14 @@
 		D0B5A0010000000000000001 /* DonnaCore in Frameworks */ = {isa = PBXBuildFile; productRef = D0B5C0010000000000000001 /* DonnaCore */; };
 		D0B5A0010000000000000002 /* bills.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000002 /* bills.json */; };
 		D0B5A0010000000000000003 /* live.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000003 /* live.json */; };
-		D0B5A0010000000000000004 /* buzz.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000004 /* buzz.json */; };
 		D0B5A0010000000000000005 /* names.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000007 /* names.json */; };
 		D0B5A0010000000000000006 /* common_names.json in Resources */ = {isa = PBXBuildFile; fileRef = D0B5F0010000000000000008 /* common_names.json */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		D0B5F0010000000000000001 /* DonnasBusy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DonnasBusy.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		D0B5F0010000000000000002 /* bills.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = bills.json; path = ../data/bills.json; sourceTree = SOURCE_ROOT; };
+		D0B5F0010000000000000002 /* bills.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = bills.json; path = ../data/app/bills.json; sourceTree = SOURCE_ROOT; };
 		D0B5F0010000000000000003 /* live.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = live.json; path = ../data/live.json; sourceTree = SOURCE_ROOT; };
-		D0B5F0010000000000000004 /* buzz.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = buzz.json; path = ../data/buzz.json; sourceTree = SOURCE_ROOT; };
 		D0B5F0010000000000000007 /* names.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = names.json; path = ../data/names.json; sourceTree = SOURCE_ROOT; };
 		D0B5F0010000000000000008 /* common_names.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = common_names.json; path = ../data/common_names.json; sourceTree = SOURCE_ROOT; };
 		D0B5F0010000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -70,7 +68,6 @@
 			children = (
 				D0B5F0010000000000000002 /* bills.json */,
 				D0B5F0010000000000000003 /* live.json */,
-				D0B5F0010000000000000004 /* buzz.json */,
 				D0B5F0010000000000000007 /* names.json */,
 				D0B5F0010000000000000008 /* common_names.json */,
 			);
@@ -155,7 +152,6 @@
 			files = (
 				D0B5A0010000000000000002 /* bills.json in Resources */,
 				D0B5A0010000000000000003 /* live.json in Resources */,
-				D0B5A0010000000000000004 /* buzz.json in Resources */,
 				D0B5A0010000000000000005 /* names.json in Resources */,
 				D0B5A0010000000000000006 /* common_names.json in Resources */,
 			);
@@ -244,7 +240,7 @@
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Donna's busy";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.reference";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -279,7 +275,7 @@
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Donna's busy";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.reference";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

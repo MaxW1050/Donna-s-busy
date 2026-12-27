@@ -3,6 +3,9 @@
 <plist version="1.0">
 <dict>
 	<!-- Merged with the keys Xcode generates from the build settings (GENERATE_INFOPLIST_FILE). Only what has no build setting lives here. -->
+	<!-- Only the https built into iOS, which is exempt from export paperwork. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Figtree-Regular.ttf</string>

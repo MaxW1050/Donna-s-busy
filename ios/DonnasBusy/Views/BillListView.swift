@@ -42,7 +42,7 @@ struct BillListView: View {
                         }
                     }
                     if sections?.isEmpty ?? bills.isEmpty {
-                        Text(emptyText(grouped: sections != nil))
+                        Text(model.hasQuery ? "No bills match that search." : "No bills match that filter.")
                             .font(Theme.font(16, .regular, relativeTo: .callout))
                             .foregroundStyle(Theme.muted)
                             .frame(maxWidth: .infinity)
@@ -138,13 +138,6 @@ struct BillListView: View {
             .padding(.top, 16)
             .padding(.bottom, 24)
         }
-    }
-
-    private func emptyText(grouped: Bool) -> String {
-        if grouped { return "No bills match that filter." }
-        return model.query.isEmpty && model.sort == .buzz
-            ? "No bills in the news this past week. Choose Recently moved, or search."
-            : "No bills match that search."
     }
 
     /// Scrolls to a bill's card. If the search or the chamber filter hides it, they are cleared first.

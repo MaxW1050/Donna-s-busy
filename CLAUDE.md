@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-A static tracker for 119th Congress bills (GitHub Pages) plus a native iPhone app that shows the same data. `README.md` explains the user-facing behavior (colors, companions, superseded bills, how a step is decided); read it before changing display or status rules.
+A static tracker for 119th Congress bills (GitHub Pages) plus a native iPhone app that shows the same bills without anything from the news. `README.md` explains the user-facing behavior (colors, companions, superseded bills, how a step is decided); read it before changing display or status rules.
 
 **Stack:** plain HTML, CSS and JavaScript (no framework or build), Python 3 standard library for the data scripts, SwiftUI for the iPhone app.
 
@@ -46,7 +46,7 @@ No build, lint or install step. `index.html` opens straight from disk. `update_b
 - The page draws at once from GitHub's copy. `js/data.js` then asks Cloudflare for `stamps.json`, downloads only newer files, and `refresh()` in `js/app.js` takes them in. A new data file the page or app reads must be added to `scripts/publish_data.py`.
 - Scheduled workflows commit generated data straight to `main` all day. Everything in `data/` except `feeds.json` and `common_names.json` is generated. `common_names.json` is a short hand-kept list for search (a name people use → words the titles use, such as "obamacare" → "affordable care act"); it changes no bill's data. There is no hand-kept list of bills and no hand corrections: fix the rule in `scripts/`, not one bill.
 - The list of every bill is not in `data/`: `scripts/update_index.py` replaces the single commit on the `bill-index` branch. Full cards for search results work the same way (`scripts/update_cards.py`, `bill-cards` branch).
-- Each generated `data/*.js` file (what the page loads) has a `.json` twin (what the iPhone app downloads). `scripts/datafiles.py` keeps them in step.
+- Each generated `data/*.js` file (what the page loads) has a `.json` twin (what the iPhone app downloads, except the bill list: the app's own is `data/app/bills.json`). `scripts/datafiles.py` keeps them in step.
 - Every workflow runs the unit tests first, so a failing test stops data from publishing.
 - The display rules exist twice: `js/app.js` and `ios/DonnaCore/Sources/DonnaCore/Rules.swift`. `ParityTests` checks the Swift side against `golden.json`. The Swift code may not have been compiled in Xcode, since it was edited without a Mac.
 - Party colors come from `CONTROL` at the top of `js/app.js`, keyed by Congress, and `Control.byCongress` in `Stage.swift`. Add a line to both for each new Congress.
@@ -56,6 +56,7 @@ No build, lint or install step. `index.html` opens straight from disk. `update_b
 
 - Run the Python tests and `git pull --rebase` before every push.
 - A display-rule change in `js/app.js` is not done until it is ported to `Rules.swift` and `golden.json` is regenerated.
+- The website and the app stay in step **except for news**. The app reads one source (addresses only in `AppAddresses.swift`): `data/app/bills.json` and the watcher's `live-app.json`, never `buzz.json` or news reports. Don't add anything from a news feed to what the app downloads, bundles or shows.
 - Keep the pollers gentle: few requests, pauses between them, stop quietly on any error. One failing feed must not stop the others.
 - Keep scripts standard-library only and tests offline (saved responses in `tests/fixtures`).
 - The repository is public. The API key lives only in the `CONGRESS_API_KEY` repository secret, never in a file.

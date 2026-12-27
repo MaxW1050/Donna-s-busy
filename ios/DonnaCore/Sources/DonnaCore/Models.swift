@@ -289,12 +289,12 @@ public struct LiveData: Codable, Equatable, Sendable {
         return (checkedAt ?? "") < theirs
     }
 
-    /// GitHub's copy and the watcher's: the newer note wins for each bill, and the newer file says when a chamber
+    /// The published copy and the watcher's: the newer note wins for each bill, and the newer file says when a chamber
     /// meets. Only the watcher has results and reports.
-    static func combined(github: LiveData, watcher: LiveData) -> LiveData {
-        let newest = watcher.isOlder(than: github) ? github : watcher
+    static func combined(published: LiveData, watcher: LiveData) -> LiveData {
+        let newest = watcher.isOlder(than: published) ? published : watcher
         return LiveData(
-            bills: github.bills.merging(watcher.bills) { old, new in (old.at ?? "") > (new.at ?? "") ? old : new },
+            bills: published.bills.merging(watcher.bills) { old, new in (old.at ?? "") > (new.at ?? "") ? old : new },
             checkedAt: newest.checkedAt, houseNext: newest.houseNext, senateNext: newest.senateNext,
             results: watcher.results, reports: watcher.reports
         )
@@ -402,6 +402,7 @@ public struct NamesData: Codable, Equatable, Sendable {
 public struct Snapshot: Codable, Equatable, Sendable {
     public var tracker: TrackerData
     public var live: LiveData?
+    /// The website's headlines. The app never loads them; the parity tests do, to check the rules against the page.
     public var buzz: BuzzData?
     public var names: NamesData?
     /// The hand-kept `common_names.json`: a common name -> the words titles use for it.
@@ -417,7 +418,7 @@ public struct Snapshot: Codable, Equatable, Sendable {
     }
 
     /// Decodes raw JSON files. `bills` must decode; all but `bills` become nil if absent or unreadable.
-    public static func decode(bills: Data, live: Data?, buzz: Data?, names: Data? = nil,
+    public static func decode(bills: Data, live: Data?, buzz: Data? = nil, names: Data? = nil,
                               commonNames: Data? = nil) throws -> Snapshot {
         let decoder = JSONDecoder()
         return Snapshot(

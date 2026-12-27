@@ -18,7 +18,7 @@ It updates itself through the day and follows floor votes as they happen. The pa
 - **Companion bills.** When the House and Senate hold identical bills, the page shows both lines and makes clear only one can be signed.
 - **Search, filter and sort.** By [bill number, words or the name people use](#search), and by chamber. On the website, the counts above the list cover every bill in Congress, as running totals: each includes every bill that got at least that far, so “passed both chambers” includes the laws. “Vetoed” includes vetoes since overridden, and concurrent resolutions, which never go to the President, stop at “passed both chambers”. Tap one to see its 25 newest, then **Show more**; tap it again, or the total, to go back.
 - **Shareable links.** `#s4631` jumps to a bill, and `?chamber=senate` keeps a filtered view.
-- **An iPhone app** that shows the same bills. See [ios/README.md](ios/README.md).
+- **An iPhone app** that shows the same bills from government sources only: no headlines, no news reports, and it opens on Recently moved. See [ios/README.md](ios/README.md).
 
 ### Contents
 
@@ -106,7 +106,7 @@ GitHub builds the data and serves the site. Cloudflare keeps a fresher copy of t
 ```mermaid
 flowchart TD
   accTitle: How the pieces fit together
-  accDescr: Data jobs on GitHub read Congress.gov, floor feeds and news, and publish to GitHub Pages. A copy goes to Cloudflare. The vote watcher on Cloudflare reads the House floor record and the news, and gets AP, Reuters and Senate reads from GitHub. The page and app show GitHub's data first, use Cloudflare's copy if newer, and take live votes from the watcher.
+  accDescr: Data jobs on GitHub read Congress.gov, floor feeds and news, and publish to GitHub Pages. A copy goes to Cloudflare. The vote watcher on Cloudflare reads the House floor record and the news, and gets AP, Reuters and Senate reads from GitHub. The page shows GitHub's data first, uses Cloudflare's copy if newer, and takes live votes from the watcher. The iPhone app reads only Cloudflare's copy and the watcher, both without news.
   S["Congress.gov, floor feeds, news"]
   H["House floor record, news"]
   subgraph gh[GitHub]
@@ -116,7 +116,8 @@ flowchart TD
     D["donna-data<br/>fresher copy"]
     W["Vote watcher"] --> L["donna-live<br/>live votes"]
   end
-  V["Web page and iPhone app"]
+  V["Web page"]
+  A["iPhone app<br/>without the news"]
   S --> J
   H --> W
   J -->|copy| D
@@ -124,6 +125,8 @@ flowchart TD
   P -->|shown first| V
   D -->|if newer| V
   L --> V
+  D --> A
+  L --> A
 ```
 
 ### Scheduled updates
@@ -176,7 +179,7 @@ flowchart LR
 
 ### Loading the page
 
-When a job changes data, `publish-data.yml` uploads the whole set to Cloudflare Pages (`donna-data`, `scripts/publish_data.py`), which updates within seconds. The page and app use whichever copy is newer, and fall back to GitHub's. The page draws from GitHub's copy at once and takes in anything newer when it arrives: a small circle turns beside "Last update" meanwhile, and a note there says when Cloudflare can't be reached. It needs two repository secrets, `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`; without them nothing is uploaded. If the list of every bill or the full cards on Cloudflare stop updating, the run fails and GitHub emails you.
+When a job changes data, `publish-data.yml` uploads the whole set to Cloudflare Pages (`donna-data`, `scripts/publish_data.py`), which updates within seconds. The page uses whichever copy is newer, and falls back to GitHub's. The iPhone app reads only the Cloudflare copy, taking its bill list from `data/app/bills.json` and its live file from the watcher's `live-app.json`, neither of which holds anything from the news. The page draws from GitHub's copy at once and takes in anything newer when it arrives: a small circle turns beside "Last update" meanwhile, and a note there says when Cloudflare can't be reached. It needs two repository secrets, `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`; without them nothing is uploaded. If the list of every bill or the full cards on Cloudflare stop updating, the run fails and GitHub emails you.
 
 In short, the page shows what it has, catches up, then keeps checking:
 
@@ -309,7 +312,7 @@ scripts/                      The data scripts and their helpers
 tests/                        Offline checks using saved responses
 .github/workflows/            The data jobs and their two helpers
 worker/                       The vote watcher and job timer on Cloudflare (see worker/README.md)
-docs/                         Design notes and plans
+docs/                         Design notes, plans and App Store drafts
 ios/                          The iPhone app (see ios/README.md)
 ```
 

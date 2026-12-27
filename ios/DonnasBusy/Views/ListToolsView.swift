@@ -1,7 +1,7 @@
 import DonnaCore
 import SwiftUI
 
-/// Search, the chamber filter and the sort order, under the tally as on the website.
+/// Search, then the list's name beside the chamber filter, under the tally.
 struct ListToolsView: View {
     @Bindable var model: AppModel
     @FocusState private var isSearching: Bool
@@ -9,36 +9,41 @@ struct ListToolsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             searchField
-            FlowLayout(horizontalSpacing: 10, verticalSpacing: 10) {
-                Menu {
-                    Picker("Filter by chamber", selection: $model.chamber) {
-                        ForEach(Chamber.allCases) { chamber in
-                            Text(chamber.title).tag(chamber)
-                        }
-                    }
-                } label: {
-                    FilterPill(title: model.chamber.title)
+            // Side by side, or stacked when the text is too large for one line.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) {
+                    listName
+                    Spacer(minLength: 0)
+                    chamberMenu
                 }
-                .accessibilityLabel("Filter by chamber")
-                .accessibilityValue(model.chamber.title)
-                Menu {
-                    Picker("Sort bills", selection: $model.sort) {
-                        ForEach(BillSort.allCases) { order in
-                            Text(order.title).tag(order)
-                        }
-                    }
-                } label: {
-                    // Outlined while it is what orders the list.
-                    FilterPill(title: model.sort.title, outline: model.query.isEmpty ? Theme.law : Theme.line)
+                VStack(alignment: .leading, spacing: 6) {
+                    listName
+                    chamberMenu
                 }
-                // A search is ordered by how well bills match.
-                .disabled(!model.query.isEmpty)
-                .opacity(model.query.isEmpty ? 1 : 0.45)
-                .accessibilityLabel("Sort bills")
-                .accessibilityValue(model.sort.title)
             }
         }
         .padding(.bottom, 26)
+    }
+
+    private var listName: some View {
+        Text(model.hasQuery ? "Search results" : "Recently moved")
+            .font(Theme.font(17, .bold, relativeTo: .headline))
+            .foregroundStyle(Theme.ink)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var chamberMenu: some View {
+        Menu {
+            Picker("Filter by chamber", selection: $model.chamber) {
+                ForEach(Chamber.allCases) { chamber in
+                    Text(chamber.title).tag(chamber)
+                }
+            }
+        } label: {
+            FilterPill(title: model.chamber.title)
+        }
+        .accessibilityLabel("Filter by chamber")
+        .accessibilityValue(model.chamber.title)
     }
 
     private var searchField: some View {
