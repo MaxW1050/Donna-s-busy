@@ -15,8 +15,7 @@ struct BillListView: View {
     @State private var showingSteps = false
 
     var body: some View {
-        let sections = model.movedSections
-        let bills = sections == nil ? model.visibleBills : []
+        let (bills, sections) = model.listing
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
@@ -28,21 +27,20 @@ struct BillListView: View {
                         onShowSteps: showSteps
                     )
                     ListToolsView(model: model)
+                    ForEach(bills) { bill in
+                        card(bill, key: bill.id)
+                    }
                     if let sections {
                         ForEach(sections) { section in
-                            MovedHeaderView(section: section, isFirst: section.id == sections.first?.id)
+                            MovedHeaderView(section: section, isFirst: bills.isEmpty && section.id == sections.first?.id)
                             ForEach(section.cards) { moved in
                                 card(moved.bill, key: moved.key)
                             }
                             movedFooter(section)
                         }
-                    } else {
-                        ForEach(bills) { bill in
-                            card(bill, key: bill.id)
-                        }
                     }
-                    if sections?.isEmpty ?? bills.isEmpty {
-                        Text(emptyText(grouped: sections != nil))
+                    if bills.isEmpty && sections?.isEmpty != false {
+                        Text("No bills match that search or filter.")
                             .font(Theme.font(16, .regular, relativeTo: .callout))
                             .foregroundStyle(Theme.muted)
                             .frame(maxWidth: .infinity)
@@ -138,13 +136,6 @@ struct BillListView: View {
             .padding(.top, 16)
             .padding(.bottom, 24)
         }
-    }
-
-    private func emptyText(grouped: Bool) -> String {
-        if grouped { return "No bills match that filter." }
-        return model.query.isEmpty && model.sort == .buzz
-            ? "No bills in the news this past week. Choose Recently moved, or search."
-            : "No bills match that search."
     }
 
     /// Scrolls to a bill's card. If the search or the chamber filter hides it, they are cleared first.

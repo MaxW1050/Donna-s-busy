@@ -3,7 +3,6 @@ import SwiftUI
 /// The rounded menu button for a filter. The info sheet shows the same one as a picture of the control.
 struct FilterPill: View {
     let title: String
-    var outline = Theme.line
 
     var body: some View {
         HStack(spacing: 8) {
@@ -17,6 +16,6 @@ struct FilterPill: View {
         .padding(.horizontal, 16)
         .frame(minHeight: 44)
         .background(Theme.surface, in: .capsule)
-        .overlay(Capsule().strokeBorder(outline))
+        .overlay(Capsule().strokeBorder(Theme.line))
     }
 }

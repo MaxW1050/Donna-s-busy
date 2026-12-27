@@ -21,9 +21,6 @@ final class AppModel {
     var chamber = Chamber.all {
         didSet { if chamber != oldValue { movedShown = [:] } }
     }
-    var sort = BillSort.buzz {
-        didSet { if sort != oldValue { movedShown = [:] } }
-    }
     /// How many bills of each "Recently moved" group are drawn, once "Show more" has added to it.
     private(set) var movedShown: [MovedActor: Int] = [:]
     private let loader: SnapshotLoader
@@ -44,16 +41,24 @@ final class AppModel {
         rules = Rules(snapshot: start, now: .now)
     }
 
-    /// The "Recently moved" groups, when they are what the list shows. Nil for search, Media buzz, and data from
-    /// before the groups.
-    var movedSections: [MovedSection]? {
-        guard sort == .updated, query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
-        return rules.movedSections(chamber: chamber, shown: movedShown)
+    /// What the list draws: `lead` cards, the most talked-about first, then the "Recently moved" groups. A search,
+    /// and data from before the groups, is all `lead`.
+    var listing: (lead: [Bill], sections: [MovedSection]?) {
+        if !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return (rules.bills(query: query, chamber: chamber, sort: .buzz), nil)
+        }
+        let top = rules.bills(query: "", chamber: chamber, sort: .buzz)
+        let shown = Set(top.map(\.id))
+        if let sections = rules.movedSections(chamber: chamber, shown: movedShown, byCounts: true, alreadyShown: shown) {
+            return (top, sections)
+        }
+        return (top + rules.bills(query: "", chamber: chamber, sort: .updated).filter { !shown.contains($0.id) }, nil)
     }
 
     /// The bills the list shows right now.
     var visibleBills: [Bill] {
-        movedSections?.flatMap { $0.cards.map(\.bill) } ?? rules.bills(query: query, chamber: chamber, sort: sort)
+        let (lead, sections) = listing
+        return lead + (sections ?? []).flatMap { $0.cards.map(\.bill) }
     }
 
     func showMore(of actor: MovedActor) {
@@ -109,7 +114,7 @@ final class AppModel {
             Bundle.main.url(forResource: name, withExtension: "json").flatMap { try? Data(contentsOf: $0) }
         }
         guard let bills = contents(of: "bills") else { return nil }
-        return try? Snapshot.decode(bills: bills, live: contents(of: "live"), buzz: contents(of: "buzz"),
+        return try? Snapshot.decode(bills: bills, live: contents(of: "live"), buzz: contents(of: "app_buzz"),
                                     names: contents(of: "names"), commonNames: contents(of: "common_names"))
     }
 }

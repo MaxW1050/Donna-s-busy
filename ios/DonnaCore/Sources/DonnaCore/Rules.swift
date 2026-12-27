@@ -325,7 +325,7 @@ public struct Rules: Sendable {
         return long
     }
 
-    /// Up to three headlines for a bill that counts under Media buzz.
+    /// Up to three headlines for a bill in the news. The app shows none; this keeps the rule checked against the website.
     public func headlines(_ bill: Bill) -> [Headline] {
         guard let buzz = snapshot.buzz, (buzz.counts[bill.id] ?? 0) > 0 else { return [] }
         let linked = (buzz.headlines[bill.id] ?? []).filter { $0.url.hasPrefix("https://") || $0.url.hasPrefix("http://") }

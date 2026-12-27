@@ -11,6 +11,24 @@ final class MovedTests: XCTestCase {
         Rules(snapshot: Snapshot(tracker: TrackerData(moved: moved, movedCards: others, bills: bills)), now: .now)
     }
 
+    func testABillAlreadyAboveTheGroupsGetsItsOwnKey() throws {
+        let moved = ["senate": ["all": MovedGroup(date: "2026-12-22", ids: ["hr1", "hr2"])]]
+        let sections = try XCTUnwrap(rules(moved, bills: [bill("hr1"), bill("hr2")])
+            .movedSections(chamber: .all, shown: [:], alreadyShown: ["hr1"]))
+        XCTAssertEqual(sections[0].cards.map(\.key), ["hr1~senate", "hr2"])
+    }
+
+    func testAGroupIsReorderedByTheAppsCounts() throws {
+        let moved = ["senate": ["all": MovedGroup(date: "2026-12-22", ids: ["hr1", "hr2", "hr3"])]]
+        var law = bill("hr3")
+        law.stage = "law"
+        let snapshot = Snapshot(tracker: TrackerData(moved: moved, bills: [bill("hr1"), bill("hr2"), law]),
+                                buzz: BuzzData(counts: ["hr2": 3]))
+        let sections = try XCTUnwrap(Rules(snapshot: snapshot, now: .now)
+            .movedSections(chamber: .all, shown: [:], byCounts: true))
+        XCTAssertEqual(sections[0].cards.map(\.bill.id), ["hr2", "hr3", "hr1"])  // most counted, then furthest along
+    }
+
     func testBillsFileCarriesTheGroups() throws {
         let json = #"{"bills":[],"moved":{"senate":{"all":{"date":"2026-12-22","ids":["s1","hr2"]}}}}"#
         let tracker = try JSONDecoder().decode(TrackerData.self, from: Data(json.utf8))

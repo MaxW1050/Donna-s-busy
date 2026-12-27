@@ -1,7 +1,7 @@
 import DonnaCore
 import SwiftUI
 
-/// One bill: number and chamber link, title, description, progress line, History, the latest update and its headlines.
+/// One bill: number and chamber link, title, description, progress line, History and the latest update.
 struct BillCardView: View {
     let bill: Bill
     /// Names this card: the bill's id, with a suffix on its second card (two "Recently moved" groups).
@@ -32,7 +32,10 @@ struct BillCardView: View {
                 .frame(height: 2)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
-                BillTopRow(bill: bill, congress: rules.congressLabel(bill))
+                HStack(alignment: .top, spacing: 8) {
+                    BillTopRow(bill: bill, congress: rules.congressLabel(bill))
+                    ShareBillButton(bill: bill)
+                }
                 Text(bill.title)
                     .font(Theme.font(22, .bold, relativeTo: .title3))
                     .tracking(-0.22)
@@ -75,7 +78,6 @@ struct BillCardView: View {
                     isOpen: openHistories.contains(key),
                     onToggle: toggleHistory
                 )
-                NewsView(headlines: rules.headlines(bill))
             }
             .padding(.top, 12)
             .padding(.bottom, 14)

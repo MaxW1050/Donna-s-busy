@@ -57,13 +57,17 @@ extension Rules {
     public static let movedStep = 25
 
     /// The groups under a chamber filter, or nil for data from before them. `shown` is how many of each are drawn.
-    public func movedSections(chamber: Chamber, shown: [MovedActor: Int]) -> [MovedSection]? {
+    /// `byCounts` reorders each group by this snapshot's news counts (the app's leave out Google News, the data job's
+    /// order does not). `alreadyShown` are the bills with a card above the groups, so theirs here get their own key.
+    public func movedSections(chamber: Chamber, shown: [MovedActor: Int], byCounts: Bool = false,
+                              alreadyShown: Set<String> = []) -> [MovedSection]? {
         guard let moved = snapshot.tracker.moved else { return nil }
-        var drawn: Set<String> = []
+        var drawn = alreadyShown
         return MovedActor.allCases.compactMap { actor in
             guard let group = moved[actor.rawValue]?[chamber.rawValue] else { return nil }
             var cards: [MovedCard] = []
-            let wanted = group.ids.prefix(shown[actor] ?? Rules.movedShown)
+            let ids = byCounts ? orderedByCounts(group.ids) : group.ids
+            let wanted = ids.prefix(shown[actor] ?? Rules.movedShown)
             for id in wanted {
                 guard let bill = movedBill(id) else { continue }
                 let again = !drawn.insert(id).inserted
@@ -72,5 +76,21 @@ extension Rules {
             return MovedSection(actor: actor, party: sittingParty(actor), date: group.date, count: group.ids.count,
                                 cards: cards, hasMore: group.ids.count > wanted.count)
         }
+    }
+
+    /// moved_order in scripts/update_bills.py: the most counted, then the furthest along, then by type and number.
+    private func orderedByCounts(_ ids: [String]) -> [String] {
+        let counts = snapshot.buzz?.counts ?? [:]
+        let types = ["hr", "s", "hjres", "sjres", "hconres", "sconres", "hres", "sres"]
+        func key(_ id: String) -> [Int] {
+            let bill = movedBill(id)
+            let furthest = [bill?.stage == "law", bill?.vetoed == true,
+                            bill?.presented == true || bill?.cleared == true, bill?.stage == "second"]
+            let name = id.split(separator: "-").last.map(String.init) ?? id
+            let type = String(name.prefix { $0.isLetter })
+            return [-(counts[id] ?? 0)] + furthest.map { $0 ? 0 : 1 }
+                + [types.firstIndex(of: type) ?? types.count, Int(name.dropFirst(type.count)) ?? 0]
+        }
+        return ids.map { ($0, key($0)) }.sorted { $0.1.lexicographicallyPrecedes($1.1) }.map(\.0)
     }
 }

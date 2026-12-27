@@ -393,6 +393,11 @@ class AppCountTests(unittest.TestCase):
         library = [self.hit("one", self.GOOGLE), self.hit("two", "https://a.example/2"), self.hit("three", self.GOOGLE, "s2")]
         self.assertEqual(pb.app_counts_from(library), {"hr1": 1})
 
+    def test_a_story_first_saved_without_a_link_still_counts_after_google_links_it(self):
+        day = pb.date(2026, 12, 20)
+        library = pb.update_library([self.hit("Same story")], [self.hit("Same story", self.GOOGLE)], {"hr1"}, day)
+        self.assertEqual(pb.app_counts_from(library), {"hr1": 1})
+
     def test_a_story_another_outlet_also_carried_counts(self):
         day = pb.date(2026, 12, 20)
         for first, second in ((self.GOOGLE, "https://a.example/1"), ("https://a.example/1", self.GOOGLE)):

@@ -77,7 +77,7 @@ public struct SnapshotLoader: Sendable {
     public func refresh() async throws -> Snapshot {
         async let billsResult = download("bills")
         async let liveResult = download("live")
-        async let buzzResult = download("buzz")
+        async let buzzResult = download("app_buzz")
         async let namesResult = download("names")
         async let commonResult = download("common_names")
         async let watcherResult = downloadWatcher()
@@ -93,7 +93,9 @@ public struct SnapshotLoader: Sendable {
         }
 
         var freshLive = Self.decoded(LiveData.self, from: live)
-        if let watched = watcher.flatMap({ Self.decoded(LiveData.self, from: $0) })?.value {
+        if var watched = watcher.flatMap({ Self.decoded(LiveData.self, from: $0) })?.value {
+            // The app shows no news: what the watcher read in news reports is dropped, and never saved.
+            watched.reports = []
             let both = freshLive.map { LiveData.combined(github: $0.value, watcher: watched) } ?? watched
             freshLive = (try? JSONEncoder().encode(both)).map { ($0, both) }
         }
@@ -113,7 +115,7 @@ public struct SnapshotLoader: Sendable {
         try FileManager.default.createDirectory(at: cacheDirectory, withIntermediateDirectories: true)
         try save(billsData, as: "bills")
         if let freshLive { try save(freshLive.data, as: "live") }
-        if let freshBuzz { try save(freshBuzz.data, as: "buzz") }
+        if let freshBuzz { try save(freshBuzz.data, as: "app_buzz") }
         if let freshNames { try save(freshNames.data, as: "names") }
         if let freshCommon { try save(freshCommon.data, as: "common_names") }
         return snapshot
@@ -184,7 +186,7 @@ public struct SnapshotLoader: Sendable {
         return try? Snapshot.decode(
             bills: bills,
             live: try? Data(contentsOf: fileURL("live")),
-            buzz: try? Data(contentsOf: fileURL("buzz")),
+            buzz: try? Data(contentsOf: fileURL("app_buzz")),
             names: try? Data(contentsOf: fileURL("names")),
             commonNames: try? Data(contentsOf: fileURL("common_names"))
         )

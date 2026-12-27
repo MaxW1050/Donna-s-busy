@@ -1,5 +1,6 @@
 import DonnaCore
 import SwiftUI
+import UIKit
 
 /// The site's colors and font (css/styles.css).
 enum Theme {
@@ -20,14 +21,14 @@ enum Theme {
     static let rep = hex(0xF2575C)
     static let dem = hex(0x2F8DFF)
     /// Purple: links, the progress line, the waiting station.
-    static let law = hex(rawLaw)
+    static let law = hex(rawLaw, increasedContrast: 0xB9A0F5)
     /// Green: became law.
     static let ok = hex(rawOk)
     /// Electric red: a final no.
-    static let bad = hex(rawBad)
-    static let track = hex(0x35373C)
+    static let bad = hex(rawBad, increasedContrast: 0xFF6B7F)
+    static let track = hex(0x35373C, increasedContrast: 0x6B6E76)
     /// Neutral grey: this bill's partner became law, so it can no longer move.
-    static let gone = hex(0x7D8087)
+    static let gone = hex(0x7D8087, increasedContrast: 0xA6A9B0)
     /// Orange: "In session" and a veto Congress can still override.
     static let session = hex(rawSession)
     static let total = hex(0xFFB84D)
@@ -83,6 +84,13 @@ enum Theme {
             return (a + (b - a) * t) / 255
         }
         return Color(.sRGB, red: channel(16), green: channel(8), blue: channel(0), opacity: 1)
+    }
+
+    /// A color with a brighter form for the Increase Contrast setting.
+    private static func hex(_ value: UInt32, increasedContrast: UInt32) -> Color {
+        let normal = UIColor(hex(value))
+        let strong = UIColor(hex(increasedContrast))
+        return Color(uiColor: UIColor { $0.accessibilityContrast == .high ? strong : normal })
     }
 
     private static func hex(_ value: UInt32) -> Color {

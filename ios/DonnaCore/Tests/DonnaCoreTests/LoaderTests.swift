@@ -33,7 +33,7 @@ final class LoaderTests: XCTestCase {
     }
 
     private func fixtures() throws -> [String: Data] {
-        ["bills": try Fixture.data("bills"), "live": try Fixture.data("live"), "buzz": try Fixture.data("buzz")]
+        ["bills": try Fixture.data("bills"), "live": try Fixture.data("live"), "app_buzz": try Fixture.data("buzz")]
     }
 
     private func saved(_ name: String) -> Data? {
@@ -72,7 +72,7 @@ final class LoaderTests: XCTestCase {
         XCTAssertEqual(snapshot.buzz?.counts["hr185"], 37)
         XCTAssertEqual(saved("bills"), files["bills"])
         XCTAssertEqual(saved("live"), files["live"])
-        XCTAssertEqual(saved("buzz"), files["buzz"])
+        XCTAssertEqual(saved("app_buzz"), files["app_buzz"])
         let again = try XCTUnwrap(loader([:]).cached())
         XCTAssertEqual(again, snapshot)
     }
@@ -94,7 +94,7 @@ final class LoaderTests: XCTestCase {
         _ = try await loader(files).refresh()
         let oldLive = try JSONDecoder().decode(LiveData.self, from: files["live"]!)
         files["live"] = nil  // 404
-        files["buzz"] = Data(#"{"counts":{"hr185":99},"window":"7d"}"#.utf8)
+        files["app_buzz"] = Data(#"{"counts":{"hr185":99},"window":"7d"}"#.utf8)
         let snapshot = try await loader(files).refresh()
         XCTAssertEqual(snapshot.live, oldLive)
         XCTAssertEqual(snapshot.buzz?.counts["hr185"], 99)
@@ -106,12 +106,12 @@ final class LoaderTests: XCTestCase {
         let first = try await loader(files).refresh()
         var broken = files
         broken["live"] = Data("<html>not json</html>".utf8)
-        broken["buzz"] = Data("[]".utf8)
+        broken["app_buzz"] = Data("[]".utf8)
         let second = try await loader(broken).refresh()
         XCTAssertEqual(second.live, first.live)
         XCTAssertEqual(second.buzz, first.buzz)
         XCTAssertEqual(saved("live"), files["live"])
-        XCTAssertEqual(saved("buzz"), files["buzz"])
+        XCTAssertEqual(saved("app_buzz"), files["app_buzz"])
     }
 
     func testAnOlderLiveCopyIsIgnored() async throws {
@@ -136,7 +136,7 @@ final class LoaderTests: XCTestCase {
         XCTAssertEqual(live?.bills["a"]?.note, "new")
         XCTAssertEqual(live?.bills["b"]?.note, "g")
         XCTAssertEqual(live?.houseNext, "w")
-        XCTAssertEqual(live?.reports.count, 1)
+        XCTAssertEqual(live?.reports, [])  // the app shows no news
         XCTAssertEqual(loader.cached()?.live, live)
     }
 
@@ -144,7 +144,7 @@ final class LoaderTests: XCTestCase {
         let bundled = try Snapshot.decode(bills: Fixture.data("bills"), live: Fixture.data("live"), buzz: Fixture.data("buzz"))
         var files = try fixtures()
         files["live"] = nil
-        files["buzz"] = nil
+        files["app_buzz"] = nil
         let snapshot = try await loader(files, bundled: bundled).refresh()
         XCTAssertEqual(snapshot.live, bundled.live)
         XCTAssertEqual(snapshot.buzz, bundled.buzz)
@@ -167,7 +167,7 @@ final class LoaderTests: XCTestCase {
 
         XCTAssertEqual(saved("bills"), before)
         XCTAssertEqual(saved("live"), files["live"])
-        XCTAssertEqual(saved("buzz"), files["buzz"])
+        XCTAssertEqual(saved("app_buzz"), files["app_buzz"])
     }
 
     func testBillsFailureOnFirstRunCreatesNothing() async {

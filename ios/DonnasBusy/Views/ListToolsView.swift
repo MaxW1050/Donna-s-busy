@@ -1,7 +1,7 @@
 import DonnaCore
 import SwiftUI
 
-/// Search, the chamber filter and the sort order, under the tally as on the website.
+/// Search and the chamber filter, under the tally.
 struct ListToolsView: View {
     @Bindable var model: AppModel
     @FocusState private var isSearching: Bool
@@ -21,21 +21,6 @@ struct ListToolsView: View {
                 }
                 .accessibilityLabel("Filter by chamber")
                 .accessibilityValue(model.chamber.title)
-                Menu {
-                    Picker("Sort bills", selection: $model.sort) {
-                        ForEach(BillSort.allCases) { order in
-                            Text(order.title).tag(order)
-                        }
-                    }
-                } label: {
-                    // Outlined while it is what orders the list.
-                    FilterPill(title: model.sort.title, outline: model.query.isEmpty ? Theme.law : Theme.line)
-                }
-                // A search is ordered by how well bills match.
-                .disabled(!model.query.isEmpty)
-                .opacity(model.query.isEmpty ? 1 : 0.45)
-                .accessibilityLabel("Sort bills")
-                .accessibilityValue(model.sort.title)
             }
         }
         .padding(.bottom, 26)

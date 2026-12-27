@@ -32,12 +32,9 @@ struct StepsSheet: View {
                     filterRow("Show only House bills or only Senate bills.") {
                         FilterPill(title: Chamber.all.title)
                     }
-                    filterRow("Bills in the news this past week, most mentioned first.") {
-                        FilterPill(title: BillSort.buzz.title, outline: Theme.law)
-                    }
-                    filterRow("What the Senate, the House and the President each did on their last active day.") {
-                        FilterPill(title: BillSort.updated.title, outline: Theme.law)
-                    }
+
+                    heading("Order")
+                    Text("The most talked-about bills come first. Below them: what the Senate, the House and the President each did on their last active day.")
 
                     heading("The five steps")
                     ForEach(Stage.allCases) { stage in
@@ -59,6 +56,12 @@ struct StepsSheet: View {
                     Text("Bill status is pulled automatically from the Congress.gov API, which is run by the Library of Congress. The step shown is worked out from each bill’s recorded actions, so check Congress.gov for the official record.")
                         .font(Theme.font(13, .regular, relativeTo: .footnote))
                         .padding(.top, 8)
+                    Text("This app is not affiliated with, or endorsed by, any government agency.")
+                        .font(Theme.font(13, .regular, relativeTo: .footnote))
+                    DashedLink(title: "Privacy policy", url: "https://maxw1050.github.io/Donna-s-busy/privacy.html")
+                        .padding(.top, 8)
+                    DashedLink(title: "Support", url: "https://maxw1050.github.io/Donna-s-busy/support.html")
+                        .padding(.top, 16)
                 }
                 .font(Theme.font(14, .regular, relativeTo: .subheadline))
                 .foregroundStyle(Theme.muted)

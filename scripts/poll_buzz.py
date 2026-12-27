@@ -234,15 +234,17 @@ def update_library(library, hits, ids, today):
         if h["bill"] not in ids or h["date"] < cutoff:
             continue
         kept = seen.get(key)
-        # a story carried by Google News and by an outlet's own feed still counts for the app (app_counts_from)
-        if kept is not None and _google(out[kept]) != _google(h):
-            out[kept] = {**out[kept], "elsewhere": True}
+        # only while every copy seen came through Google News is a story left out of the app's counts
+        only = _google_only(h) and (kept is None or _google_only(out[kept]))
         if kept is None:
             seen[key] = len(out)
             out.append(h)
         # saved without a link (from before there were any, say): a linked copy takes its place
         elif "url" not in out[kept] and "url" in h:
             out[kept] = {**h, "date": out[kept]["date"]}
+        where = seen[key]
+        if only != _google_only(out[where]):
+            out[where] = {**out[where], "google_only": only}
     return sorted(out, key=lambda h: (h["date"], h["bill"], h["title"]), reverse=True)
 
 
@@ -250,13 +252,13 @@ def counts_from(library):
     return dict(Counter(h["bill"] for h in library))
 
 
-def _google(hit):
-    return hit.get("url", "").startswith("https://news.google.com/")
+def _google_only(hit):
+    return hit.get("google_only", hit.get("url", "").startswith("https://news.google.com/"))
 
 
 def app_counts_from(library):
     """The counts the iPhone app ranks by: without the headlines only Google News carried."""
-    return counts_from([h for h in library if not _google(h) or h.get("elsewhere")])
+    return counts_from([h for h in library if not _google_only(h)])
 
 
 def write_app_counts(library):
