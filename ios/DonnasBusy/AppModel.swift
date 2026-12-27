@@ -17,9 +17,15 @@ final class AppModel {
     private(set) var refreshFailed = false
 
     var query = ""
-    var chamber = Chamber.all
-    var sort = BillSort.buzz
-
+    // A change goes back to five bills a group. Setting the same value again (showCard does) is not one.
+    var chamber = Chamber.all {
+        didSet { if chamber != oldValue { movedShown = [:] } }
+    }
+    var sort = BillSort.buzz {
+        didSet { if sort != oldValue { movedShown = [:] } }
+    }
+    /// How many bills of each "Recently moved" group are drawn, once "Show more" has added to it.
+    private(set) var movedShown: [MovedActor: Int] = [:]
     private let loader: SnapshotLoader
     @ObservationIgnored private var lastRefresh: Date?
     @ObservationIgnored private var isLoading = false
@@ -38,9 +44,20 @@ final class AppModel {
         rules = Rules(snapshot: start, now: .now)
     }
 
+    /// The "Recently moved" groups, when they are what the list shows. Nil for search, Media buzz, and data from
+    /// before the groups.
+    var movedSections: [MovedSection]? {
+        guard sort == .updated, query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return rules.movedSections(chamber: chamber, shown: movedShown)
+    }
+
     /// The bills the list shows right now.
     var visibleBills: [Bill] {
-        rules.bills(query: query, chamber: chamber, sort: sort)
+        movedSections?.flatMap { $0.cards.map(\.bill) } ?? rules.bills(query: query, chamber: chamber, sort: sort)
+    }
+
+    func showMore(of actor: MovedActor) {
+        movedShown[actor, default: Rules.movedShown] += Rules.movedStep
     }
 
     /// Downloads fresh data for a pull-to-refresh.

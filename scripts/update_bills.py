@@ -407,6 +407,17 @@ def stalled(actions):
     return label
 
 
+def floor_days(actions):
+    """{"house": day, "senate": day}: each chamber's latest floor vote on the bill. The history leaves some of these
+    out, such as a cloture vote."""
+    days = {}
+    for a in actions:
+        vote = floor_vote(a["text"])
+        if vote:
+            days[vote[0].lower()] = max(a["actionDate"], days.get(vote[0].lower(), ""))
+    return days
+
+
 # ----------------------------------------------------- stage and event logic
 def signature_recorded(actions):
     """Whether Congress.gov records that the President signed. A bill can become law without a signature."""
@@ -784,6 +795,8 @@ def build_bill(entry, old=None, with_summary=True, today=None):
         failed = next((e for e in reversed(events) if " voted the bill down" in e["text"]), None)
         if failed and stage != "law":
             out["tips"][STAGES[STAGES.index(stage) + 1]] = f"{failed['text'].rstrip('.')}, {nice_date(failed['date'])}."
+    if stage in PAST_FIRST:
+        out["voted"] = floor_days(actions)
     if not over(out):
         out["stalled"] = stalled(actions)  # "" says it was looked at, so unmarked() asks only once
     return out
@@ -877,6 +890,85 @@ def save_twins(cache):
     text = json.dumps(cache, indent=2, sort_keys=True) + "\n"
     if not TWINS.exists() or TWINS.read_text() != text:
         TWINS.write_text(text)
+
+
+# ----------------------------------------------------------- recently moved
+ACTORS = ("senate", "house", "president")  # the groups under "Recently moved", in the order shown
+PAST_FIRST = STAGES[STAGES.index("first"):]
+# How a line of a bill's history begins when the President acted: the bill reached the desk, or was settled there
+PRESIDENT_ACTED = re.compile(r"Presented to the President|President |Pocket vetoed|It became|Became law")
+
+
+def acted(card):
+    """{actor: the latest day it acted on the bill}, from the bill's history and its floor votes. A chamber acts when it
+    votes on the bill: passing it, agreeing to the other's amendment, voting it down, a cloture vote or a vote to
+    override. Referrals, committee work and paperwork between the chambers are not actions. The President acts when
+    the bill is presented, signed, vetoed or becomes law, except over a veto, which is Congress's doing."""
+    days = dict(card.get("voted") or {})
+    for event in card.get("events", []):
+        text = event["text"]
+        if text.startswith(("House ", "Senate ")):
+            actor = text.split()[0].lower()
+        elif PRESIDENT_ACTED.match(text) and not text.endswith("over the veto."):
+            actor = "president"
+        else:
+            continue
+        days[actor] = max(event["date"], days.get(actor, ""))
+    return days
+
+
+def moved_order(card, counts):
+    """Where a bill comes within its group: the most in the news first, then the furthest along, then by type and number."""
+    furthest = (card["stage"] == "law", bool(card.get("vetoed")), bool(card.get("presented") or card.get("cleared")),
+                card["stage"] == "second")
+    btype, number = parse_ref(card["id"])
+    return -counts.get(card["id"], 0), [not f for f in furthest], list(TYPES).index(btype), number
+
+
+def moved_groups(cards, counts):
+    """{actor: {chamber: {"date", "ids"}}}: for each actor, the last day it acted on a bill past its first chamber, and
+    every such bill it acted on that day. `chamber` is the page's filter: "all", or the chamber the bills started in,
+    each with its own last day. An actor or chamber with no such bill is left out.
+
+    `cards` is every full card there is, one per bill."""
+    past = sorted((c for c in cards if c["stage"] in PAST_FIRST), key=lambda c: moved_order(c, counts))
+    days = [(c, acted(c)) for c in past]
+    moved = {}
+    for actor in ACTORS:
+        for chamber in ("all", "house", "senate"):
+            found = [(c["id"], d[actor]) for c, d in days if actor in d and chamber in ("all", c["origin"])]
+            day = max((d for _, d in found), default="")
+            ids = [i for i, d in found if d == day]
+            if ids:
+                moved.setdefault(actor, {})[chamber] = {"date": day, "ids": ids}
+    return moved
+
+
+def moved_cards(groups, bills, *sets):
+    """The cards of the grouped bills that are not among the page's `bills`, to be published beside them, so the page
+    and the app need no other file to draw the groups. `sets` hold the cards: a later set's copy wins."""
+    on_page = {b["id"] for b in bills}
+    wanted = {i for chambers in groups.values() for group in chambers.values() for i in group["ids"]} - on_page
+    return [{k: v for k, v in c.items() if k != "listed"}
+            for c in sorted(every_card(*sets), key=lambda c: c["id"]) if c["id"] in wanted]
+
+
+def published_cards(listed, older):
+    """The cards scripts/update_cards.py has published for the Congresses of these lists."""
+    import update_cards  # here, since it imports this module
+    import update_index
+    cards = []
+    for data, branch in ((listed, update_cards.BRANCH), (older, older and update_index.older_branch(update_cards.BRANCH, older["congress"]))):
+        if data:
+            published = update_index.read_published("origin", branch, update_cards.NAME) or {}
+            if published.get("congress") == data["congress"]:
+                cards += published["bills"]
+    return cards
+
+
+def every_card(*sets):
+    """One card per bill: a later set's copy wins."""
+    return list({c["id"]: c for cards in sets for c in cards}.values())
 
 
 # ------------------------------------------------------------- which bills
@@ -1158,6 +1250,7 @@ def run(argv):
 
     previous = load_previous()
     listed = older = None
+    cards = []  # the published ones; None when they could not be read
     if OFFLINE_DIR:  # the saved responses cover the bills already on the page
         entries = followed()
     else:
@@ -1182,7 +1275,18 @@ def run(argv):
     # the Congresses search reads, so the page can name them before it shows one of their bills
     congresses = [x["congress"] for x in (listed, older) if x] if listed else previous.get("congresses", [])
     counts = congress_counts([x for x in (listed, older) if x], bills) if listed else previous.get("counts", [])
-    if (bills, congresses, counts) == (previous.get("bills"), previous.get("congresses", []), previous.get("counts", [])):
+    if listed:
+        try:
+            cards = published_cards(listed, older)
+        except (subprocess.CalledProcessError, ValueError) as err:  # the groups stay as they were
+            print(f"::warning::cards not read ({type(err).__name__}); Recently moved is left as it was", file=sys.stderr)
+            cards = None
+    # the last run's cards first, so a bill that just left the page keeps one until it is published again
+    sets = [previous.get("movedCards", []), cards or [], previous.get("bills", []), bills]
+    moved = previous.get("moved", {}) if cards is None else moved_groups(every_card(*sets), buzz_counts())
+    extra = moved_cards(moved, bills, *sets)
+    if (bills, congresses, counts, moved, extra) == (previous.get("bills"), previous.get("congresses", []),
+            previous.get("counts", []), previous.get("moved", {}), previous.get("movedCards", [])):
         print("No changes.")
         return 0
 
@@ -1191,6 +1295,8 @@ def run(argv):
         "source": "Congress.gov API",
         "congresses": congresses,
         "counts": counts,
+        "moved": moved,
+        "movedCards": extra,
         "bills": bills,
     }
     header = "/* AUTO-GENERATED by scripts/update_bills.py. Do not edit by hand. */\n"

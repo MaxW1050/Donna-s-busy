@@ -67,6 +67,7 @@
   const buzzOf = (b) => BUZZ[b.id] || 0;
   const BY_ID = new Map();
   const TRACKED = new Set();  // bills that have a card of their own
+  const EXTRA = new Map();  // id -> a bill published for "Recently moved" only
   /* A bill's companion is drawn like a bill, so its tooltips need to find it by id. A twin that is also
      tracked keeps its own, fuller record.
      PARTNER is the bill each bill is paired with: a bill's own twin, and the bill for a twin that has no card. */
@@ -121,7 +122,12 @@
     BY_ID.clear(); TRACKED.clear(); PARTNER.clear();
     BILLS.forEach((b) => { prep(b); BY_ID.set(b.id, b); TRACKED.add(b.id); });
     BILLS.forEach(pair);
-    learnNames(BILLS);
+    /* The bills of "Recently moved" that are not on the page: drawn there, but not otherwise listed or counted */
+    EXTRA.clear();
+    const extra = TRACKER.movedCards || [];
+    extra.forEach((b) => { prep(b); EXTRA.set(b.id, b); BY_ID.set(b.id, b); });
+    extra.forEach(pair);
+    learnNames(BILLS.concat(extra));
   }
   indexBills();
   /* Escape text for HTML and color any known member name in it */
@@ -380,10 +386,10 @@
      under that row. The bill's own line stays as it is. The companion's line runs right to the same column as the
      President station, then a perpendicular line rises to that station, broken where the label "President" sits
      (see layoutTwin). */
-  function twinBlock(b) {
+  function twinBlock(b, key) {
     const t = b.twin;
     if (!t) return "";
-    const id = "tw-" + b.id;
+    const id = "tw-" + key;
     const r = route(BY_ID.get(t.id) || t);  // a card of its own may be newer than the copy here
     const tone = r.isGone ? "gone" : r.result;  // the companion line's color, worn by the toggle's arrow
     return '<div class="twinhead' + (tone && " " + tone) + '">' +
@@ -411,7 +417,7 @@
      the bill's own "President" label. Needs the companion on screen, so it runs when the companion opens and again
      when the window or fonts change the layout. Positions are measured, not assumed. */
   function layoutTwin(box) {
-    const card = box.closest(".card"), t = BY_ID.get(card.id).twin;
+    const card = box.closest(".card"), t = BY_ID.get(card.dataset.id).twin;
     const mid = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
     const mainTrack = card.querySelector(".main > .meter .track");
     const w = mainTrack.getBoundingClientRect().width, top = mid(mainTrack), h = mid(box.querySelector(".track")) - top;
@@ -448,14 +454,14 @@
   /* The card's description. Where Congress.gov has written none yet (only the sponsor line is there), the bill's
      official long title stands above the sponsor. A longer one than two lines gets a More button (see fitSums). */
   const bare = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
-  function description(b) {
+  function description(b, key) {
     const sum = b.summary || "";
     if (!sum || sum.startsWith("Sponsored by ")) {
       const long = b.longTitle && bare(b.longTitle) !== bare(b.title) ? b.longTitle : "";
       return (long ? '<p class="longtitle" title="' + esc(long) + '">' + esc(long) + "</p>" : "") +
         (sum ? '<p class="sum">' + rich(sum) + "</p>" : "");
     }
-    const id = esc("s-" + b.id);
+    const id = esc("s-" + key);
     return '<p class="sum" id="' + id + '">' + rich(sum) + ext(b.congressUrl, "Congress.gov", ' class="sumlink" hidden') + "</p>" +
       '<button type="button" class="fulltoggle" aria-expanded="false" aria-controls="' + id + '" hidden>More</button>';
   }
@@ -474,7 +480,8 @@
       '<li><span class="outlet">' + esc(h.source) + ", " + fmt(h.date) + "</span>" + ext(h.url, esc(h.title)) + "</li>").join("") + "</ul></div>";
   }
 
-  function card(b) {
+  /* `key` names the card's elements: the bill's id, with a suffix on its second card (two "Recently moved" groups) */
+  function card(b, key = b.id) {
     /* The newest event is already shown as the latest update (with its link), so History leaves it out */
     const latest = b.status ? b.events.filter((e) => e.text === b.status && e.date === b.updated).pop() : null;
     const hist = unofficial(b) + b.events.filter((e) => e !== latest).reverse().map((e) =>
@@ -482,17 +489,17 @@
       srcLink(e) + "</li>"
     ).join("");
 
-    return '<li class="card" id="' + esc(b.id) + '">' +
+    return '<li class="card" id="' + esc(key) + '" data-id="' + esc(b.id) + '">' +
       '<div class="top"><span class="num">' + esc(b.number) + '</span><a class="origin" href="' + esc(b.congressUrl) + '" target="_blank" rel="noopener" aria-label="' + esc(b.number) + ' on Congress.gov">' + (b.origin === "house" ? "House bill" : "Senate bill") + "</a>" +
       (manyCongresses ? '<span class="congress">' + ordinal(congressOf(b)) + " Congress</span>" : "") + "</div>" +
       '<div class="main"><h2 title="' + esc(b.title) + '">' + esc(b.title) + "</h2>" +
-      description(b) +
+      description(b, key) +
       (b.short && cardsLoading && b.stage !== "introduced" ? '<p class="sum"><span class="spinner" aria-hidden="true"></span>Loading additional information</p>' : "") +
-      meter(b, false) + twinBlock(b) +
-      (hist ? '<button type="button" class="histtoggle" style="--dur:' + route(b).dur.toFixed(2) + 's" aria-expanded="false" aria-controls="h-' + esc(b.id) + '">History</button>' : "") +
+      meter(b, false) + twinBlock(b, key) +
+      (hist ? '<button type="button" class="histtoggle" style="--dur:' + route(b).dur.toFixed(2) + 's" aria-expanded="false" aria-controls="h-' + esc(key) + '">History</button>' : "") +
       '<div class="now"><p class="nowhead"><time datetime="' + esc(b.updated) + '">' + fmt(b.updated) + "</time></p>" +
         (b.status ? '<p class="act">' + rich(b.status) + (latest ? srcLink(latest) : "") + "</p>" : "") + "</div>" +
-      (hist ? '<div class="histwrap" id="h-' + esc(b.id) + '" hidden><ol class="hist">' + hist + "</ol></div>" : "") +
+      (hist ? '<div class="histwrap" id="h-' + esc(key) + '" hidden><ol class="hist">' + hist + "</ol></div>" : "") +
       news(b) + "</div></li>";
   }
 
@@ -665,6 +672,7 @@
     return match && match * 15 + b._kind * 5 + b._step;
   }
 
+  const moreRow = (actor) => '<li class="morerow"><button type="button" class="more"' + (actor ? ' data-actor="' + actor + '"' : "") + ">Show more</button></li>";
   /* The counts above the list are running totals: a bill is in every one it got to ("passed both chambers" includes
      the laws), and in one for how it ended, if it has. Tapping a count shows just those bills. */
   const RUNGS = ["first", "second", "cleared"];
@@ -674,9 +682,30 @@
   const LABELS = { first: "passed at least one chamber", second: "passed both chambers", cleared: "sent or cleared to the President",
     law: "became law", vetoed: "vetoed by the President", rejected: "voted down", expired: "expired" };  // in the order shown
   let show = "";  // the status picked, "" for the whole page
-  const PAGE_SIZE = 25;  // bills a status or "Recently moved" draws; the data job preloads as many (HOME_COUNT)
+  const PAGE_SIZE = 25;  // bills a status draws, and each "Show more" adds; the data job preloads as many (HOME_COUNT)
   let limit = PAGE_SIZE;  // how many of a status are drawn: "Show more" adds to it
   const figure = (n) => n.toLocaleString("en-US");
+  /* "Recently moved": the bills each of these acted on, on the last day it acted. The data job works the groups out
+     (moved_groups in scripts/update_bills.py), for both chambers' bills and for each chamber's. */
+  const ACTORS = ["Senate", "House", "President"];
+  const MOVED_SHOWN = 5;  // bills of a group drawn before "Show more"
+  let movedShown = {};  // actor -> how many of its bills are drawn, once "Show more" has added to it
+  /* The rows of the three groups: each a heading, its cards and its own "Show more" */
+  function movedRows(chamber) {
+    const drawnIds = new Set();
+    const congress = Math.max(FIRST_CONGRESS, ...(TRACKER.congresses || []));
+    return ACTORS.map((name) => {
+      const actor = name.toLowerCase(), group = (TRACKER.moved[actor] || {})[chamber];
+      if (!group) return "";
+      const wanted = group.ids.slice(0, movedShown[actor] || MOVED_SHOWN);
+      const bills = wanted.map((id) => (TRACKED.has(id) ? BY_ID : EXTRA).get(id)).filter(Boolean);
+      return '<li class="group"><h2>' + partyWord({ congress }, name) + ' <time datetime="' + esc(group.date) + '">' + fmt(group.date) + "</time></h2>" +
+        "<span>" + figure(group.ids.length) + (group.ids.length === 1 ? " bill" : " bills") + "</span></li>" +
+        bills.map((b) => { const again = drawnIds.has(b.id); drawnIds.add(b.id); return card(b, again ? b.id + "~" + actor : b.id); }).join("") +
+        (group.ids.length > wanted.length ? moreRow(actor) : "");
+    }).join("");
+  }
+
   /* {total, counts} for the whole Congress, from what scripts/update_bills.py counted (each bill once, by where it is
      now), or null from older data */
   function wholeCounts() {
@@ -736,10 +765,11 @@
     if (q && !namesAsked) loadNames();
     if (q && show) { show = ""; markShown(); writeParams(); }  // a search looks through every bill
     $("sort").classList.toggle("on", !q && !show);  // outlined while it is what orders the list
-    const view = [q, chamber, show, limit, q || show ? listState + carded + cardsLoading : sort].join("|");
+    const grouped = !q && !show && sort === "updated" && !!TRACKER.moved;
+    const view = [q, chamber, show, limit, q || show ? listState + carded + cardsLoading : sort, JSON.stringify(movedShown)].join("|");
     if (view === drawn) return;
     drawn = view;
-    let rows, note = "", matches = "", more = false;
+    let rows = [], note = "", matches = "", more = false, groups = "";
     $("sort").disabled = !!q;  // a search is ordered by how well bills match
     if (show) {
       /* the newest of the status: from the preloaded bills, and from every bill once the list is here */
@@ -756,8 +786,11 @@
       if (sort === "buzz") {
         rows = BILLS.filter((b) => inChamber(b) && buzzOf(b)).sort((a, b) => (buzzOf(b) - buzzOf(a)) || (pctOf(b) - pctOf(a)));
         note = rows.length ? "Search to find any other bill." : "No bills in the news this past week. Choose Recently moved, or search.";
+      } else if (grouped) {
+        groups = movedRows(chamber);
+        note = "Search to find any other bill.";
       } else {
-        /* the newest of the whole page, then filtered: an older bill preloaded for its status is not "recent" */
+        /* data from before the groups: the newest of the whole page */
         const moved = newestFirst(BILLS).sort((a, b) => (a.stage === "introduced") - (b.stage === "introduced"));
         rows = moved.slice(0, PAGE_SIZE).filter(inChamber);
         note = "Search to find any other bill.";
@@ -773,10 +806,11 @@
     }
     $("found").textContent = matches;  // read out by screen readers
     if (lineObserver) lineObserver.disconnect();
-    const held = document.activeElement && document.activeElement.classList.contains("more");
-    $("list").innerHTML = rows.map(card).join("") + (more ? '<li class="morerow"><button type="button" class="more">Show more</button></li>' : "") +
+    const held = document.activeElement && document.activeElement.classList.contains("more") && (document.activeElement.dataset.actor || "");
+    $("list").innerHTML = groups + rows.map((b) => card(b)).join("") + (more ? moreRow() : "") +
       (note ? '<li class="empty">' + note + "</li>" : rows.length || more ? "" : '<li class="empty">No bills match that ' + (q ? "search" : "filter") + ".</li>");
-    if (held && more) $("list").querySelector(".more").focus({ preventScroll: true });  // stay at the first new card
+    const again = typeof held === "string" && $("list").querySelector(held ? '.more[data-actor="' + held + '"]' : ".more");
+    if (again) again.focus({ preventScroll: true });  // stay at the first new card
     fitSums();
     fitPops();
     alignTwinHeads();
@@ -799,7 +833,14 @@
     $("tally").querySelectorAll(".parts button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.show === show));
   }
   $("list").addEventListener("click", (e) => {
-    if (!e.target.closest(".more")) return;
+    const button = e.target.closest(".more");
+    if (!button) return;
+    const actor = button.dataset.actor;
+    if (actor) {  // the data already holds every card of a group
+      movedShown[actor] = (movedShown[actor] || MOVED_SHOWN) + PAGE_SIZE;
+      repaint(false);
+      return;
+    }
     limit += PAGE_SIZE;
     if (!listAsked) loadList();
     if (!cardsAsked) loadCards();
@@ -889,7 +930,7 @@
     const box = $(t.getAttribute("aria-controls"));
     t.setAttribute("aria-expanded", open);
     t.textContent = open ? "Hide companion" : "View companion";
-    if (open && !box.querySelector(".meter")) { box.insertAdjacentHTML("beforeend", meter(BY_ID.get(box.closest(".card").id).twin, true)); watchLines(box); }
+    if (open && !box.querySelector(".meter")) { box.insertAdjacentHTML("beforeend", meter(BY_ID.get(box.closest(".card").dataset.id).twin, true)); watchLines(box); }
     box.hidden = !open;
     if (open) { fitPops(); layoutTwin(box); }  // fit once the box is visible: a hidden popup has no width to measure
   });
@@ -916,7 +957,7 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
   window.addEventListener("scroll", hideTip, { passive: true });
 
-  ["chamber", "sort"].forEach((id) => $(id).addEventListener("change", () => { writeParams(); render(); }));
+  ["chamber", "sort"].forEach((id) => $(id).addEventListener("change", () => { movedShown = {}; writeParams(); render(); }));
   let typing = 0;
   $("q").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(() => { writeParams(); render(); }, TYPING_MS); });
 

@@ -141,14 +141,15 @@ class RunTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        self.out, self.built, self.listed = root / "bills.js", [], None
+        self.out, self.built, self.listed, self.cards = root / "bills.js", [], None, None
         for patch in (mock.patch.object(ub, "ROOT", root), mock.patch.object(ub, "OUT", self.out),
                       mock.patch.object(ub, "TWINS", root / "twins.json"), mock.patch.object(ub, "OFFLINE_DIR", None),
                       mock.patch.object(ub, "build_bill", self.build_bill),
                       mock.patch.object(ub, "find_twin", lambda *a, **k: None),
                       mock.patch.object(ub, "summary_from_api", lambda *a: ""),
                       mock.patch.object(ub, "fetch", side_effect=OSError("no network in tests")),
-                      mock.patch.object(ui, "read_published", lambda remote, branch=ui.BRANCH: self.listed if branch == ui.BRANCH else None),
+                      mock.patch.object(ui, "read_published", lambda remote, branch=ui.BRANCH, name=ui.NAME:
+                                        self.listed if branch == ui.BRANCH else self.cards if branch == "bill-cards" else None),
                       mock.patch.dict("os.environ", {"CONGRESS_API_KEY": "x"})):
             patch.start()
             self.addCleanup(patch.stop)
@@ -227,6 +228,19 @@ class RunTests(unittest.TestCase):
         data = ub.read_js(self.out, ub.PREFIX)
         self.assertEqual(data["congresses"], [119])
         self.assertEqual([(c["congress"], c["committee"]) for c in data["counts"]], [(119, 1)])  # for the status buttons
+
+    def test_the_data_holds_the_recently_moved_groups_from_the_published_cards(self):
+        self.listed = index(row("hr", 1, "2026-12-02"))
+        passed = {"id": "hr7", "origin": "house", "stage": "first", "events": [{"date": "2026-12-09", "text": "House passed the bill."}]}
+        self.cards = {"congress": 119, "bills": [passed]}
+        self.run_once()
+        group = {"date": "2026-12-09", "ids": ["hr7"]}
+        self.assertEqual(ub.read_js(self.out, ub.PREFIX)["moved"], {"house": {"all": group, "house": group}})
+        self.assertEqual([c["id"] for c in ub.read_js(self.out, ub.PREFIX)["movedCards"]], ["hr7"])  # it is not on the page
+        with mock.patch.object(ub, "published_cards", side_effect=ValueError("bad")), contextlib.redirect_stderr(io.StringIO()):
+            self.run_once()
+        self.assertEqual(ub.read_js(self.out, ub.PREFIX)["moved"]["house"]["all"], group)  # left as it was
+        self.assertEqual([c["id"] for c in ub.read_js(self.out, ub.PREFIX)["movedCards"]], ["hr7"])
 
     def test_one_broken_bill_does_not_fail_the_run(self):
         self.listed = index(row("hr", 1, "2026-12-02"))

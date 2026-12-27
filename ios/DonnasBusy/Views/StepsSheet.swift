@@ -32,8 +32,11 @@ struct StepsSheet: View {
                     filterRow("Show only House bills or only Senate bills.") {
                         FilterPill(title: Chamber.all.title)
                     }
-                    filterRow("Media buzz: bills in the news this week. Recently moved: the latest action. Off while you search.") {
+                    filterRow("Bills in the news this past week, most mentioned first.") {
                         FilterPill(title: BillSort.buzz.title, outline: Theme.law)
+                    }
+                    filterRow("What the Senate, the House and the President each did on their last active day.") {
+                        FilterPill(title: BillSort.updated.title, outline: Theme.law)
                     }
 
                     heading("The five steps")
