@@ -162,3 +162,11 @@ export function liveFile(s, bills, now, previous = null) {
   const after = previous ? Date.parse(previous.checkedAt) + 1000 : 0;
   return { ...content, checkedAt: iso(Math.max(now, after)) };
 }
+
+/* The iPhone app's copy of the live file, with nothing from the news: no reports, and `voteOn` rests on votes alone.
+   Its time moves only when the rest does, so a report arriving changes nothing. Returns `previous` itself then. */
+export function liveAppFile(live, previous = null) {
+  const app = { ...live, reports: [], voteOn: live.votes.length > 0 };
+  if (previous && JSON.stringify({ ...previous, checkedAt: app.checkedAt }) === JSON.stringify(app)) return previous;
+  return app;
+}

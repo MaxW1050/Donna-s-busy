@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { empty, update, pace, liveFile } from "../src/state.js";
+import { empty, update, pace, liveFile, liveAppFile } from "../src/state.js";
 import { at } from "./util.js";
 
 const BILLS = [
@@ -223,4 +223,39 @@ test("a voice vote headline from before the Senate met, or while it is out, does
 
 test("while the Senate sits the news is read, to catch a voice vote", () => {
   assert.equal(pace(update(empty(), { senate: quiet }, BILLS, at("14:05:00")), at("14:05:00")).news, 300);
+});
+
+/* live-app.json is what the iPhone app reads: nothing in it may come from the news */
+const live = (steps, now, previous) => liveFile(run(steps), BILLS, at(now), previous);
+
+test("live-app has no reports", () => {
+  const website = live([["14:11:00", { house: ordered(), news: [item("House passes Farm Act")] }]], "14:11:00");
+  const app = liveAppFile(website);
+  assert.deepEqual(app.reports, []);
+  assert.deepEqual(app, { ...website, reports: [] });
+});
+
+test("live-app voteOn is false when only a report is fresh", () => {
+  const website = liveFile(update(reported(), { house: house() }, BILLS, after(1)), BILLS, after(1));
+  assert.equal(website.voteOn, true);
+  assert.equal(liveAppFile(website).voteOn, false);
+});
+
+test("live.json is unchanged by making the app's file", () => {
+  const website = live([["14:11:00", { house: ordered(), news: [item("House passes Farm Act")] }]], "14:11:00");
+  const before = structuredClone(website);
+  liveAppFile(website);
+  assert.deepEqual(website, before);
+  assert.equal(website.reports.length, 1);
+});
+
+test("a news report does not change the app's file, its time included", () => {
+  const quietly = live([["14:05:00", { house: ordered() }]], "14:05:00");
+  const app = liveAppFile(quietly);
+  const heard = live([["14:05:00", { house: ordered() }], ["14:11:00", { news: [item("House passes Farm Act")] }]], "14:11:00", quietly);
+  assert.ok(heard.checkedAt > quietly.checkedAt);
+  assert.equal(liveAppFile(heard, app), app);
+  const voted = live([["18:01:00", { house: house({ results: { hr11270: result() } }) }]], "18:01:00", heard);
+  assert.equal(liveAppFile(voted, app).checkedAt, voted.checkedAt);
+  assert.equal(liveAppFile(voted, app).results.length, 1);
 });

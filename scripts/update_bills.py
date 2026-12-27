@@ -3,7 +3,8 @@
 
 Picks bills from the list of every bill (the bill-index branch), asks the Congress.gov API for
 each one's details and full action history, works out which of the five tracker
-steps the bill has reached, and writes data/bills.js (which the website loads).
+steps the bill has reached, and writes data/bills.js (which the website loads) and data/app/bills.json (which the
+iPhone app downloads: the same, worked out as if nothing were in the news).
 
 Needs only the Python standard library. The API key comes from the
 CONGRESS_API_KEY environment variable (free: https://api.congress.gov/sign-up/).
@@ -32,7 +33,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import twins
-from datafiles import mirror_json, read_js
+from datafiles import as_json, mirror_json, read_js
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "bills.js"
@@ -971,6 +972,62 @@ def every_card(*sets):
     return list({c["id"]: c for cards in sets for c in cards}.values())
 
 
+# ------------------------------------------------------------ the app's file
+# What the job notes for itself on a card. The app reads none of it, and the news can change which cards get it first.
+JOB_NOTES = ("listed", "twinPending", "summaryTried", "titleTried", "summaryLimit")
+
+
+def app_path():
+    """data/app/bills.json, the iPhone app's bills. It is beside the website's file."""
+    return OUT.parent / "app" / "bills.json"
+
+
+def load_app():
+    """The app's last file, or {} when there is none to read."""
+    try:
+        data = json.loads(app_path().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def app_data(listed, older, sets, previous, cards_read):
+    """What data/app/bills.json holds, bar its date: the website's data worked out as if nothing were in the news.
+
+    `sets` hold this run's cards (a later set's copy wins) and `previous` is the app's last file. The bills are those
+    home_entries picks with no news counts. One still waiting to be built takes any card there is, so that news bills
+    using up a run's builds do not leave it out. When the published cards could not be read, the app's own groups
+    stay, never the website's, which are in news order."""
+    every = every_card(previous.get("movedCards", []), previous.get("bills", []), *sets)
+    # by id, so that which set held a card never decides the order of two that tie
+    pool = sorted(({k: v for k, v in c.items() if k not in JOB_NOTES} for c in every), key=lambda c: c["id"])
+    by_id = {c["id"]: c for c in pool}
+    bills = [by_id[i] for i in map(entry_id, home_entries(listed, {}, older)) if i in by_id]
+    moved = moved_groups(pool, {}) if cards_read else previous.get("moved", {})
+    lists = [x for x in (listed, older) if x]
+    return {
+        "source": "Congress.gov API",
+        "congresses": [x["congress"] for x in lists],
+        "counts": congress_counts(lists, bills),
+        "moved": moved,
+        "movedCards": moved_cards(moved, bills, pool),
+        "bills": bills,
+    }
+
+
+def save_app(listed, older, sets, cards_read):
+    """Write the app's file when what it holds changed or it is missing, so news alone never touches it."""
+    previous = load_app()
+    data = app_data(listed, older, sets, previous, cards_read)
+    previous.pop("generatedAt", None)
+    if previous == data:
+        return
+    path = app_path()
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(as_json({"generatedAt": now_stamp(), **data}), encoding="utf-8")
+    print(f"Wrote the app's file with {len(data['bills'])} bills.")
+
+
 # ------------------------------------------------------------- which bills
 def list_rows(listed):
     """The rows of the list of every bill, by field name, each with the list's Congress."""
@@ -1229,6 +1286,10 @@ def refresh(entries, previous, lines, cache, limit=None):
 
 
 # --------------------------------------------------------------------- main
+def now_stamp():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def load_previous():
     return read_js(OUT, PREFIX) or {"bills": []}
 
@@ -1285,13 +1346,15 @@ def run(argv):
     sets = [previous.get("movedCards", []), cards or [], previous.get("bills", []), bills]
     moved = previous.get("moved", {}) if cards is None else moved_groups(every_card(*sets), buzz_counts())
     extra = moved_cards(moved, bills, *sets)
+    if listed:  # before the check below: the app's file can need writing when the website's does not
+        save_app(listed, older, sets, cards is not None)
     if (bills, congresses, counts, moved, extra) == (previous.get("bills"), previous.get("congresses", []),
             previous.get("counts", []), previous.get("moved", {}), previous.get("movedCards", [])):
         print("No changes.")
         return 0
 
     data = {
-        "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generatedAt": now_stamp(),
         "source": "Congress.gov API",
         "congresses": congresses,
         "counts": counts,

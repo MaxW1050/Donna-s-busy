@@ -144,18 +144,60 @@ test("a send is accepted only with GitHub's signature for this repository's main
   assert.equal(await allowed(null, fetcher, 0), false);
 });
 
-test("publishing uploads the one file and deploys it", async () => {
+const PAGES = { PAGES_TOKEN: "p", CF_ACCOUNT_ID: "a", PAGES_PROJECT: "donna-live" };
+const pagesAnswer = (url) => Response.json({ success: true, result: String(url).endsWith("upload-token") ? { jwt: "j" } : {} });
+/* What the deployments among `calls` serve: [{path: text}] */
+function deployed(calls) {
+  const texts = {};
+  const out = [];
+  for (const { url, init } of calls) {
+    if (url.endsWith("/assets/upload")) for (const a of JSON.parse(init.body)) texts[a.key] = Buffer.from(a.value, "base64").toString();
+    if (url.endsWith("/deployments")) out.push(Object.fromEntries(Object.entries(JSON.parse(init.body.get("manifest"))).map(([path, hash]) => [path, texts[hash]])));
+  }
+  return out;
+}
+
+test("both files are in one deployment", async () => {
   const calls = [];
-  const fetcher = async (url, init) => { calls.push([String(url), init]); return Response.json({ success: true, result: String(url).endsWith("upload-token") ? { jwt: "j" } : {} }); };
-  const env = { PAGES_TOKEN: "p", CF_ACCOUNT_ID: "a", PAGES_PROJECT: "donna-live" };
-  assert.equal(await publish(env, '{"x":1}', fetcher), true);
-  assert.deepEqual(calls.map(([u]) => u.split("/client/v4")[1]), ["/accounts/a/pages/projects/donna-live/upload-token", "/pages/assets/upload", "/accounts/a/pages/projects/donna-live/deployments"]);
-  const [asset] = JSON.parse(calls[1][1].body);
-  assert.equal(Buffer.from(asset.value, "base64").toString(), '{"x":1}');
-  assert.equal(JSON.parse(calls[2][1].body.get("manifest"))["/live.json"], asset.key);
-  assert.match(await calls[2][1].body.get("_headers").text(), /Access-Control-Allow-Origin: \*/);
-  assert.equal(await publish({}, "{}", fetcher), false, "not set up");
-  await assert.rejects(publish(env, "{}", async () => new Response("no", { status: 403 })));
+  const fetcher = async (url, init) => { calls.push({ url: String(url), init }); return pagesAnswer(url); };
+  const files = { "/live.json": '{"x":1}', "/live-app.json": '{"x":2}' };
+  assert.equal(await publish(PAGES, files, fetcher), true);
+  assert.deepEqual(calls.map((c) => c.url.split("/client/v4")[1]), ["/accounts/a/pages/projects/donna-live/upload-token", "/pages/assets/upload", "/accounts/a/pages/projects/donna-live/deployments"]);
+  assert.deepEqual(deployed(calls), [files]);
+  assert.match(await calls[2].init.body.get("_headers").text(), /Access-Control-Allow-Origin: \*/);
+  assert.equal(await publish({}, files, fetcher), false, "not set up");
+  await assert.rejects(publish(PAGES, files, async () => new Response("no", { status: 403 })));
+});
+
+test("two files that read the same are uploaded once and both served", async () => {
+  const calls = [];
+  const fetcher = async (url, init) => { calls.push({ url: String(url), init }); return pagesAnswer(url); };
+  await publish(PAGES, { "/live.json": "{}", "/live-app.json": "{}" }, fetcher);
+  assert.equal(JSON.parse(calls[1].init.body).length, 1);
+  assert.deepEqual(deployed(calls), [{ "/live.json": "{}", "/live-app.json": "{}" }]);
+});
+
+test("the watcher publishes the app's file, without the news, beside the live file", async () => {
+  const w = world({ answer: (url) => url.startsWith("https://api.cloudflare.com/") ? pagesAnswer(url) : undefined });
+  const watcher = w.watcher(PAGES);
+  await watcher.alarm();
+  const [files] = deployed(w.calls);
+  assert.equal(JSON.parse(files["/live.json"]).reports.length, 1);
+  assert.deepEqual(JSON.parse(files["/live-app.json"]).reports, []);
+  assert.deepEqual(JSON.parse(files["/live-app.json"]).votes, JSON.parse(files["/live.json"]).votes);
+});
+
+test("a watcher that last published before the app had a file publishes both at once, though nothing changed", async () => {
+  const w = world({ answer: (url) => url.startsWith("https://api.cloudflare.com/") ? pagesAnswer(url) : undefined });
+  await w.watcher(PAGES).alarm();
+  const saved = w.saved.get("memory");
+  delete saved.liveApp;  // as the earlier version saved it
+  w.calls.length = 0;
+  w.now += 120e3;
+  await w.watcher(PAGES).alarm();
+  assert.equal(deployed(w.calls).length, 1);
+  assert.ok("/live-app.json" in deployed(w.calls)[0]);
+  assert.equal(w.saved.get("memory").live.checkedAt, saved.live.checkedAt);
 });
 
 test("while the House is out, its record is read at most every 5 minutes, even with the Senate up", async () => {

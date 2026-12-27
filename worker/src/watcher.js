@@ -1,7 +1,7 @@
-/* The Durable Object. Each alarm reads what is due, updates the live file, and sets the next alarm. */
+/* The Durable Object. Each alarm reads what is due, updates the live files, and sets the next alarm. */
 import { parseHouse } from "./house.js";
 import { parseFeed } from "./news.js";
-import { empty, update, pace, liveFile, congressOn } from "./state.js";
+import { empty, update, pace, liveFile, liveAppFile, congressOn } from "./state.js";
 import { publish } from "./publish.js";
 import { dispatch } from "./github.js";
 
@@ -140,6 +140,8 @@ export class Watcher {
     const m = this.memory, now = this.now();
     m.state = update(m.state, input, m.bills, now);
     m.live = liveFile(m.state, m.bills, now, m.live);
+    if (!m.liveApp) m.published = "";  // saved before the app had its file: publish both now
+    m.liveApp = liveAppFile(m.live, m.liveApp);
     await this.ctx.storage.put("memory", m);
     await this.publishLatest();
   }
@@ -150,7 +152,8 @@ export class Watcher {
       const m = this.memory, live = m.live;
       if (!live || m.published === live.checkedAt) return;
       try {
-        if (await publish(this.env, JSON.stringify(live), this.fetcher)) {
+        const files = { "/live.json": JSON.stringify(live), "/live-app.json": JSON.stringify(m.liveApp) };
+        if (await publish(this.env, files, this.fetcher)) {
           m.published = live.checkedAt;
           await this.ctx.storage.put("memory", m);
         }

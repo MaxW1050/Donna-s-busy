@@ -3,6 +3,9 @@
 A Cloudflare Durable Object that checks the House floor record and the news, and writes a small live file the page
 and app read. Design and plan are kept in Claude Docs, not in this repository.
 
+It publishes a second file in the same deployment, `live-app.json`, for the iPhone app: the same without news reports,
+with `voteOn` and its time resting on the rest alone.
+
 ```bash
 npm test                 # offline, Node only
 npx wrangler dev         # run it on your machine
