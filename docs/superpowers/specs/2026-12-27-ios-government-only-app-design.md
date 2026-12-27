@@ -10,7 +10,7 @@ Ship the iPhone app with nothing that comes from news feeds, so it can be submit
 - The app shows and ranks only what comes from Congress.gov, the House Clerk and the Senate.
 - The app keeps its design, progress lines, companion and superseded bills, search, live House votes and official
   results.
-- One repository and one app.
+- One repository and one app (decided December 27).
 
 ## Non-goals
 
@@ -31,30 +31,8 @@ Ship the iPhone app with nothing that comes from news feeds, so it can be submit
 | Same repository; the app gets its own news-free files | Two extra outputs to keep working | **Chosen** |
 | Long-lived app branch | Data is committed to `main` all day, so the branch needs constant merging | Rejected |
 | Separate repository | Every rule fix twice, and a second set of data jobs or a dependency on this one | Rejected |
+| Two apps: a public one, and a private one that keeps the news | Two targets to build and check after every change | Rejected |
 | Same files, app hides the news | News still decides which bills load and their order | Rejected |
-
-## Alternative: keep both app versions (not yet decided)
-
-The same data work (sections 1 and 2 below), with two targets in the one Xcode project:
-
-| | Public app (App Store) | Private app (your own phone) |
-|---|---|---|
-| Reads | `app/bills.json`, `live-app.json` | today's files, including `buzz.json` |
-| Opens on | Recently moved | Media buzz |
-| Headlines and news result lines | none | as today |
-| News code and files | not compiled in or bundled | included |
-
-- A second target, not only a build setting, because each target carries its own bundled files. It also gets its own
-  app identifier and name, so both can be installed at once.
-- One setting, `NEWS`, set on the private target only, picks the files and shows the sort pill and `NewsView`.
-- The display rules and nearly all the views are shared.
-- Cost: two targets to build and check after every app change, and two sets of loader paths to test.
-- The private app still rests on the news feeds, so their terms still apply to that data. It only keeps them out of
-  what Apple reviews.
-- With a free Apple ID, an app installed on your own phone expires after a few days and has to be installed again
-  (not checked here).
-
-The sections below describe the single app.
 
 ## What news touches today
 
@@ -121,6 +99,30 @@ headlines.
    check both files are served.
 3. Pull request 2: the app. In the same change, update `CLAUDE.md` (the app and website stay in step **except for
    news**), `README.md` and `ios/README.md`.
+
+## Getting the repository ready for release (proposed, not yet agreed)
+
+**Before the first submission**, because these are hard to change once people have the app:
+
+- **Data address.** The app has `maxw1050.github.io` and `donna-data.pages.dev` written into it. Use a domain you own,
+  so hosting or the account name can change without stranding installed apps.
+- **App identifier** (`io.github.maxw1050.DonnasBusy`) and the app's name and icon (the icon is a placeholder).
+- **Privacy policy and support pages**, and a check of whether the app needs a privacy manifest (`PrivacyInfo.xcprivacy`).
+- **Licence.** There is none. Decide whether others may reuse the code.
+- **Your details in history.** Some commits carry a personal email address or your computer's name. Turn on GitHub's
+  private email setting and set the same address in git on your Mac. That covers new commits only.
+- **Old branches.** About 70. Delete each after checking its pull request merged; most do not show as merged in git.
+
+**Before wide use:**
+
+- The app fetches each data file from both GitHub and Cloudflare. Read one, to halve the traffic. GitHub Pages has a
+  soft limit of 100 GB a month.
+- Find out when the watcher's GitHub token expires: the Senate reads stop silently then.
+
+**Not proposed:** rewriting git history. It would not remove copies others already have, and it breaks existing
+clones and pull request links.
+
+No passwords or keys turned up in a pattern search of the history. That is not a full secret scan.
 
 ## Left to the builder
 
