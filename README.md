@@ -179,7 +179,9 @@ flowchart LR
 
 ### Loading the page
 
-When a job changes data, `publish-data.yml` uploads the whole set to Cloudflare Pages (`donna-data`, `scripts/publish_data.py`), which updates within seconds. The page uses whichever copy is newer, and falls back to GitHub's. The iPhone app reads only the Cloudflare copy, taking its bill list from `data/app/bills.json` and its live file from the watcher's `live-app.json`, neither of which holds anything from the news. The page draws from GitHub's copy at once and takes in anything newer when it arrives: a small circle turns beside "Last update" meanwhile, and a note there says when Cloudflare can't be reached. It needs two repository secrets, `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`; without them nothing is uploaded. If the list of every bill or the full cards on Cloudflare stop updating, the run fails and GitHub emails you.
+When a job changes data, `publish-data.yml` uploads the whole set to Cloudflare Pages (`donna-data`, `scripts/publish_data.py`), which updates within seconds. The page and app use whichever copy is newer, and fall back to GitHub's. The page draws from GitHub's copy at once and takes in anything newer when it arrives: a small circle turns beside "Last update" meanwhile, and a note there says when Cloudflare can't be reached. It needs two repository secrets, `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`; without them nothing is uploaded. If the list of every bill or the full cards on Cloudflare stop updating, the run fails and GitHub emails you.
+
+The iPhone app is the exception: it reads only the Cloudflare copy, taking its bill list from `data/app/bills.json` and its live file from the watcher's `live-app.json`, neither of which holds anything from the news.
 
 In short, the page shows what it has, catches up, then keeps checking:
 
