@@ -1,9 +1,9 @@
 window.BUZZ = {
-  "checkedAt": "2026-12-27T05:01:07Z",
+  "checkedAt": "2026-12-27T10:18:35Z",
   "counts": {
     "hjres78": 1,
     "hr11270": 28,
-    "hr185": 3,
+    "hr185": 4,
     "hr8800": 4,
     "s4784": 4
   },
@@ -37,6 +37,12 @@ window.BUZZ = {
       }
     ],
     "hr185": [
+      {
+        "date": "2026-12-27",
+        "source": "Washington Post Politics",
+        "title": "Trump\u2019s Epstein veto signals broader fight over executive power",
+        "url": "https://www.washingtonpost.com/national-security/2026/12/27/new-epstein-files-law-could-turn-into-test-executive-privilege/"
+      },
       {
         "date": "2026-12-23",
         "source": "The Hill",

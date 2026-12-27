@@ -1,6 +1,14 @@
 {
  "hits": [
   {
+   "at": "2026-12-27T10:00:00Z",
+   "bill": "hr185",
+   "date": "2026-12-27",
+   "source": "Washington Post Politics",
+   "title": "Trump\u2019s Epstein veto signals broader fight over executive power",
+   "url": "https://www.washingtonpost.com/national-security/2026/12/27/new-epstein-files-law-could-turn-into-test-executive-privilege/"
+  },
+  {
    "at": "2026-12-25T22:09:10Z",
    "bill": "hjres78",
    "date": "2026-12-25",
