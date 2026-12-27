@@ -46,9 +46,7 @@ public struct MovedSection: Equatable, Identifiable, Sendable {
     /// Every bill of the group, shown or not.
     public var count: Int
     public var cards: [MovedCard]
-    /// The ids of the bills that should be shown but are not on the page: the full list has them.
-    public var missing: [String]
-    public var hasMore: Bool { count > cards.count + missing.count }
+    public var hasMore: Bool
 
     public var id: MovedActor { actor }
 }
@@ -58,12 +56,6 @@ extension Rules {
     public static let movedShown = 5
     public static let movedStep = 25
 
-    /// Every bill of every group that only the full list has, under any filter and however many are drawn, so that
-    /// one download answers them all.
-    public var untrackedMovedIDs: Set<String> {
-        Set((snapshot.tracker.moved ?? [:]).values.flatMap { $0.values.flatMap(\.ids) }.filter { !isTracked($0) })
-    }
-
     /// The groups under a chamber filter, or nil for data from before them. `shown` is how many of each are drawn.
     public func movedSections(chamber: Chamber, shown: [MovedActor: Int]) -> [MovedSection]? {
         guard let moved = snapshot.tracker.moved else { return nil }
@@ -71,18 +63,14 @@ extension Rules {
         return MovedActor.allCases.compactMap { actor in
             guard let group = moved[actor.rawValue]?[chamber.rawValue] else { return nil }
             var cards: [MovedCard] = []
-            var missing: [String] = []
             let wanted = group.ids.prefix(shown[actor] ?? Rules.movedShown)
             for id in wanted {
-                guard let bill = movedBill(id) else {
-                    missing.append(id)
-                    continue
-                }
+                guard let bill = movedBill(id) else { continue }
                 let again = !drawn.insert(id).inserted
                 cards.append(MovedCard(key: again ? "\(id)~\(actor.rawValue)" : id, bill: bill))
             }
             return MovedSection(actor: actor, party: sittingParty(actor), date: group.date, count: group.ids.count,
-                                cards: cards, missing: missing)
+                                cards: cards, hasMore: group.ids.count > wanted.count)
         }
     }
 }

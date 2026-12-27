@@ -116,13 +116,13 @@ public struct Rules: Sendable {
     }
 
     /// Numbers start over each Congress; an entry without one is of the first Congress tracked.
-    static let firstCongress = 119
+    private static let firstCongress = 119
 
     private static func congress(of bill: Bill) -> Int {
         bill.congress ?? firstCongress
     }
 
-    static func ordinal(_ n: Int) -> String {
+    private static func ordinal(_ n: Int) -> String {
         let suffix = n % 100 > 10 && n % 100 < 14 ? "th" : [1: "st", 2: "nd", 3: "rd"][n % 10] ?? "th"
         return "\(n)\(suffix)"
     }
@@ -130,8 +130,7 @@ public struct Rules: Sendable {
     /// The Congresses whose bills are shown, oldest first. With more than one, each card has to name its own.
     private let shownCongresses: [Int]
 
-    /// `others` are bills not on the page, shown under "Recently moved": they are looked up, never listed or searched.
-    public init(snapshot original: Snapshot, others: [Bill] = [], now: Date) {
+    public init(snapshot original: Snapshot, now: Date) {
         var snapshot = original
         // A companion is always of the same Congress as its bill.
         func paired(_ bill: Bill) -> Bill {
@@ -143,9 +142,9 @@ public struct Rules: Sendable {
             return bill
         }
         snapshot.tracker.bills = snapshot.tracker.bills.map(paired)
-        // A copy read earlier of a bill that is on the page by now would be older than the page's.
+        // Bills of "Recently moved" that are not on the page are looked up by id, never listed or searched.
         let onPage = Set(snapshot.tracker.bills.map(\.id))
-        let others = others.filter { !onPage.contains($0.id) }.map(paired)
+        let others = (snapshot.tracker.movedCards ?? []).filter { !onPage.contains($0.id) }.map(paired)
         if let results = snapshot.live?.results, !results.isEmpty {
             snapshot.tracker.bills = snapshot.tracker.bills.map { Rules.applying(results, to: $0) }
         }

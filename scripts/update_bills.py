@@ -38,7 +38,6 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "bills.js"
 TWINS = ROOT / "data" / "twins.json"
 HOME_COUNT = 25  # recently moved bills on the home screen, and the newest of each status
-MOVED_SHOWN = 5  # bills of each "Recently moved" group drawn before "Show more" (the same in js/app.js)
 HOME_BUZZ = 20  # most bills added to them for being in the news
 HOME_BUILDS = 20  # most of them built in one run: a fresh request can take 10 seconds
 RECORD_GRACE_DAYS = 7  # days past the deadline for a signature to show up before the window is judged
@@ -926,14 +925,12 @@ def moved_order(card, counts):
     return -counts.get(card["id"], 0), [not f for f in furthest], list(TYPES).index(btype), number
 
 
-def moved_groups(cards, counts, previous=None):
+def moved_groups(cards, counts):
     """{actor: {chamber: {"date", "ids"}}}: for each actor, the last day it acted on a bill past its first chamber, and
     every such bill it acted on that day. `chamber` is the page's filter: "all", or the chamber the bills started in,
     each with its own last day. An actor or chamber with no such bill is left out.
 
-    `cards` is every full card there is, one per bill. `previous` is the last result: a bill in it that has no card
-    right now (it just left the home page) keeps its place while its day is still the latest."""
-    known = {c["id"] for c in cards}
+    `cards` is every full card there is, one per bill."""
     past = sorted((c for c in cards if c["stage"] in PAST_FIRST), key=lambda c: moved_order(c, counts))
     days = [(c, acted(c)) for c in past]
     moved = {}
@@ -941,14 +938,19 @@ def moved_groups(cards, counts, previous=None):
         for chamber in ("all", "house", "senate"):
             found = [(c["id"], d[actor]) for c, d in days if actor in d and chamber in ("all", c["origin"])]
             day = max((d for _, d in found), default="")
-            before = ((previous or {}).get(actor) or {}).get(chamber) or {}
-            kept = [i for i in before.get("ids", []) if i not in known and before["date"] >= day]
-            if kept:
-                day = before["date"]
-            ids = [i for i, d in found if d == day] + kept
+            ids = [i for i, d in found if d == day]
             if ids:
                 moved.setdefault(actor, {})[chamber] = {"date": day, "ids": ids}
     return moved
+
+
+def moved_cards(groups, bills, *sets):
+    """The cards of the grouped bills that are not among the page's `bills`, to be published beside them, so the page
+    and the app need no other file to draw the groups. `sets` hold the cards: a later set's copy wins."""
+    on_page = {b["id"] for b in bills}
+    wanted = {i for chambers in groups.values() for group in chambers.values() for i in group["ids"]} - on_page
+    return [{k: v for k, v in c.items() if k != "listed"}
+            for c in sorted(every_card(*sets), key=lambda c: c["id"]) if c["id"] in wanted]
 
 
 def published_cards(listed, older):
@@ -994,17 +996,15 @@ def card_status(bill):
     return bill["stage"]
 
 
-def home_entries(listed, counts, older=None, moved=None):
+def home_entries(listed, counts, older=None):
     """The bills to build, from `listed` (the list of every bill) and `older` (the last Congress's, once there is one),
     taken together: the HOME_COUNT that moved past introduction most recently (topped up with the newest introductions
-    early in a Congress), the newest HOME_COUNT of each status, the first MOVED_SHOWN of each "Recently moved" group
-    (`moved`, from moved_groups), and up to HOME_BUZZ others that are in the news. `counts` is {id: headlines this week}."""
+    early in a Congress), the newest HOME_COUNT of each status, and up to HOME_BUZZ others that are in the news.
+    `counts` is {id: headlines this week}."""
     rows = list_rows(listed) + (list_rows(older) if older else [])
     rows.sort(key=lambda r: r["actionDate"], reverse=True)  # stable: a day's bills keep the list's order
     rows.sort(key=lambda r: r["stage"] == STAGES[0])  # bills that moved first
     home, taken = {entry_id(r): r for r in rows[:HOME_COUNT]}, {}
-    shown = {i for chambers in (moved or {}).values() for group in chambers.values() for i in group["ids"][:MOVED_SHOWN]}
-    home.update({entry_id(r): r for r in rows if entry_id(r) in shown})
     for r in rows:  # newest first within each status
         status = row_status(r)
         taken[status] = taken.get(status, 0) + 1
@@ -1250,8 +1250,7 @@ def run(argv):
 
     previous = load_previous()
     listed = older = None
-    cards, buzz = [], buzz_counts()
-    moved = previous.get("moved", {})
+    cards = []  # the published ones; None when they could not be read
     if OFFLINE_DIR:  # the saved responses cover the bills already on the page
         entries = followed()
     else:
@@ -1261,15 +1260,7 @@ def run(argv):
         except (subprocess.CalledProcessError, ValueError) as err:  # keep the page as it is
             print(f"::error::Could not read the list of bills ({type(err).__name__})", file=sys.stderr)
             return 1
-        entries, preload = [], moved
-        if listed:
-            try:
-                cards = published_cards(listed, older)
-                preload = moved_groups(every_card(cards, previous.get("bills", [])), buzz, moved)
-            except (subprocess.CalledProcessError, ValueError) as err:  # the groups stay as they were
-                print(f"::warning::cards not read ({type(err).__name__}); Recently moved is left as it was", file=sys.stderr)
-                cards = None
-            entries = home_entries(listed, buzz, older, preload)
+        entries = home_entries(listed, buzz_counts(), older) if listed else []
         if not entries:  # no list yet, or the first days of a Congress
             print("No bills in the list yet; the page is left as it is.")
             return 0
@@ -1284,9 +1275,18 @@ def run(argv):
     # the Congresses search reads, so the page can name them before it shows one of their bills
     congresses = [x["congress"] for x in (listed, older) if x] if listed else previous.get("congresses", [])
     counts = congress_counts([x for x in (listed, older) if x], bills) if listed else previous.get("counts", [])
-    if cards is not None:
-        moved = moved_groups(every_card(cards, previous.get("bills", []), bills), buzz, moved)
-    if (bills, congresses, counts, moved) == (previous.get("bills"), previous.get("congresses", []), previous.get("counts", []), previous.get("moved", {})):
+    if listed:
+        try:
+            cards = published_cards(listed, older)
+        except (subprocess.CalledProcessError, ValueError) as err:  # the groups stay as they were
+            print(f"::warning::cards not read ({type(err).__name__}); Recently moved is left as it was", file=sys.stderr)
+            cards = None
+    # the last run's cards first, so a bill that just left the page keeps one until it is published again
+    sets = [previous.get("movedCards", []), cards or [], previous.get("bills", []), bills]
+    moved = previous.get("moved", {}) if cards is None else moved_groups(every_card(*sets), buzz_counts())
+    extra = moved_cards(moved, bills, *sets)
+    if (bills, congresses, counts, moved, extra) == (previous.get("bills"), previous.get("congresses", []),
+            previous.get("counts", []), previous.get("moved", {}), previous.get("movedCards", [])):
         print("No changes.")
         return 0
 
@@ -1296,6 +1296,7 @@ def run(argv):
         "congresses": congresses,
         "counts": counts,
         "moved": moved,
+        "movedCards": extra,
         "bills": bills,
     }
     header = "/* AUTO-GENERATED by scripts/update_bills.py. Do not edit by hand. */\n"

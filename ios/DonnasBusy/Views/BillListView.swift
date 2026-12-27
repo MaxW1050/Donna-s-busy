@@ -80,11 +80,6 @@ struct BillListView: View {
                     lineTracker.scrollingDown = false
                 }
             }
-            .onChange(of: model.needsList, initial: true) { _, needed in
-                if needed {
-                    model.loadOtherBills()
-                }
-            }
             .task(id: scrollTarget) {
                 await scroll(to: scrollTarget, with: proxy)
             }
@@ -122,18 +117,10 @@ struct BillListView: View {
         .id(key)
     }
 
-    /// Under a group's cards: that its other bills are on the way, or "Show more".
+    /// Under a group's cards, while it has more of them.
     @ViewBuilder
     private func movedFooter(_ section: MovedSection) -> some View {
-        if model.isWaiting(section) {
-            Text(model.listFailed ? "Could not load the rest of these bills. Pull down to try again." : "Loading more bills\u{2026}")
-                .font(Theme.font(15, .regular, relativeTo: .subheadline))
-                .foregroundStyle(Theme.muted)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
-                .padding(.top, 16)
-                .padding(.bottom, 24)
-        } else if section.hasMore {
+        if section.hasMore {
             Button {
                 model.showMore(of: section.actor)
             } label: {

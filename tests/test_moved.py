@@ -96,28 +96,23 @@ class MovedGroupsTests(unittest.TestCase):
         self.assertEqual(ub.moved_groups(cards, {"hr6": 4})["house"]["all"]["ids"],
                          ["hr6", "hr5", "hr4", "hr3", "hr2", "hr9", "hr10", "s1"])
 
-    def test_a_bill_between_the_home_page_and_its_card_stays_listed(self):
-        before = ub.moved_groups([card("hr1", [("2026-12-09", "House passed the bill.")]),
-                                  card("hr2", [("2026-12-09", "House passed the bill.")])], {})
-        moved = ub.moved_groups([card("hr2", [("2026-12-09", "House passed the bill.")])], {}, before)
-        self.assertEqual(moved["house"]["all"], {"date": "2026-12-09", "ids": ["hr2", "hr1"]})
-        # a later day, or a card that no longer says so, drops it
-        newer = ub.moved_groups([card("hr2", [("2026-12-10", "House passed the bill.")])], {}, before)
-        self.assertEqual(newer["house"]["all"]["ids"], ["hr2"])
-        corrected = ub.moved_groups([card("hr1"), card("hr2", [("2026-12-09", "House passed the bill.")])], {}, before)
-        self.assertEqual(corrected["house"]["all"]["ids"], ["hr2"])
 
+class MovedCardsTests(unittest.TestCase):
+    """The cards of group bills that are not on the page are published with the data."""
 
-class PreloadTests(unittest.TestCase):
-    def test_the_first_few_of_each_group_come_with_the_page(self):
-        laws = [["hr", n, f"Bill {n}", "2026-12-20", "text", "law"] for n in range(100, 140)]
-        old = [["hr", n, f"Bill {n}", "2025-01-01", "text", "law"] for n in range(1, 9)]
-        listed = {"congress": 119, "fields": ui.FIELDS, "bills": laws + old}
-        ids = [f"hr{n}" for n in range(1, 9)]
-        moved = {"house": {"all": {"date": "2025-01-01", "ids": ids}}}
-        names = {ub.entry_id(e) for e in ub.home_entries(listed, {}, None, moved)}
-        self.assertLessEqual(set(ids[:ub.MOVED_SHOWN]), names)
-        self.assertNotIn(ids[ub.MOVED_SHOWN], names)
+    def test_every_listed_bill_off_the_page_comes_with_its_card(self):
+        groups = {"house": {"all": {"date": "2026-12-09", "ids": ["hr2", "hr1"]}, "house": {"date": "2026-12-09", "ids": ["hr1"]}},
+                  "senate": {"all": {"date": "2026-12-08", "ids": ["s3"]}}}
+        cards = [card("hr1", listed=["x"]), card("hr2"), card("s3"), card("hr4")]
+        extra = ub.moved_cards(groups, [card("hr2")], cards)
+        self.assertEqual([c["id"] for c in extra], ["hr1", "s3"])
+        self.assertNotIn("listed", extra[0])
+        self.assertIn("listed", cards[0])  # the card it was copied from is left alone
+
+    def test_a_later_sets_card_wins(self):
+        groups = {"house": {"all": {"date": "2026-12-09", "ids": ["hr1"]}}}
+        extra = ub.moved_cards(groups, [], [card("hr1", title="old")], [card("hr1", title="new")])
+        self.assertEqual([c["title"] for c in extra], ["new"])
 
 
 if __name__ == "__main__":

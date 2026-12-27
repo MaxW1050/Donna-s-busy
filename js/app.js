@@ -67,6 +67,7 @@
   const buzzOf = (b) => BUZZ[b.id] || 0;
   const BY_ID = new Map();
   const TRACKED = new Set();  // bills that have a card of their own
+  const EXTRA = new Map();  // id -> a bill published for "Recently moved" only
   /* A bill's companion is drawn like a bill, so its tooltips need to find it by id. A twin that is also
      tracked keeps its own, fuller record.
      PARTNER is the bill each bill is paired with: a bill's own twin, and the bill for a twin that has no card. */
@@ -121,7 +122,12 @@
     BY_ID.clear(); TRACKED.clear(); PARTNER.clear();
     BILLS.forEach((b) => { prep(b); BY_ID.set(b.id, b); TRACKED.add(b.id); });
     BILLS.forEach(pair);
-    learnNames(BILLS);
+    /* The bills of "Recently moved" that are not on the page: drawn there, but not otherwise listed or counted */
+    EXTRA.clear();
+    const extra = TRACKER.movedCards || [];
+    extra.forEach((b) => { prep(b); EXTRA.set(b.id, b); BY_ID.set(b.id, b); });
+    extra.forEach(pair);
+    learnNames(BILLS.concat(extra));
   }
   indexBills();
   /* Escape text for HTML and color any known member name in it */
@@ -600,7 +606,7 @@
   }
   /* Redraw a search because a download arrived: what was opened stays open */
   function redraw() {
-    if ($("q").value.trim() || show || $("sort").value === "updated") repaint(false);
+    if ($("q").value.trim() || show) repaint(false);
   }
   /* Draw the list again, keeping what was opened. `changed`: the bills themselves changed, so the same view is redrawn. */
   function repaint(changed = true) {
@@ -666,7 +672,6 @@
     return match && match * 15 + b._kind * 5 + b._step;
   }
 
-  const restNote = () => listState === "failed" ? "Could not load the rest of these bills. Reload the page to try again." : "Loading more bills\u2026";
   const moreRow = (actor) => '<li class="morerow"><button type="button" class="more"' + (actor ? ' data-actor="' + actor + '"' : "") + ">Show more</button></li>";
   /* The counts above the list are running totals: a bill is in every one it got to ("passed both chambers" includes
      the laws), and in one for how it ended, if it has. Tapping a count shows just those bills. */
@@ -683,16 +688,8 @@
   /* "Recently moved": the bills each of these acted on, on the last day it acted. The data job works the groups out
      (moved_groups in scripts/update_bills.py), for both chambers' bills and for each chamber's. */
   const ACTORS = ["Senate", "House", "President"];
-  const MOVED_SHOWN = 5;  // bills of a group drawn before "Show more"; the data job preloads as many
+  const MOVED_SHOWN = 5;  // bills of a group drawn before "Show more"
   let movedShown = {};  // actor -> how many of its bills are drawn, once "Show more" has added to it
-  let poolIds = null, poolById = new Map();
-  /* A bill of a group: the page's own, or from the list of every bill once it is here */
-  function findBill(id) {
-    if (TRACKED.has(id)) return BY_ID.get(id);
-    if (listState !== "ready") return null;
-    if (poolIds !== pool) { poolIds = pool; poolById = new Map(pool.map((b) => [b.id, b])); }
-    return poolById.get(id);
-  }
   /* The rows of the three groups: each a heading, its cards and its own "Show more" */
   function movedRows(chamber) {
     const drawnIds = new Set();
@@ -701,15 +698,11 @@
       const actor = name.toLowerCase(), group = (TRACKER.moved[actor] || {})[chamber];
       if (!group) return "";
       const wanted = group.ids.slice(0, movedShown[actor] || MOVED_SHOWN);
-      const bills = wanted.map(findBill).filter(Boolean);
-      const missing = bills.length < wanted.length && listState !== "ready";
-      if (missing && !listAsked) loadList();
-      if (missing && !cardsAsked) loadCards();
+      const bills = wanted.map((id) => (TRACKED.has(id) ? BY_ID : EXTRA).get(id)).filter(Boolean);
       return '<li class="group"><h2>' + partyWord({ congress }, name) + ' <time datetime="' + esc(group.date) + '">' + fmt(group.date) + "</time></h2>" +
         "<span>" + figure(group.ids.length) + (group.ids.length === 1 ? " bill" : " bills") + "</span></li>" +
         bills.map((b) => { const again = drawnIds.has(b.id); drawnIds.add(b.id); return card(b, again ? b.id + "~" + actor : b.id); }).join("") +
-        (missing ? '<li class="morerow">' + restNote() + "</li>"
-          : group.ids.length > wanted.length ? moreRow(actor) : "");
+        (group.ids.length > wanted.length ? moreRow(actor) : "");
     }).join("");
   }
 
@@ -773,7 +766,7 @@
     if (q && show) { show = ""; markShown(); writeParams(); }  // a search looks through every bill
     $("sort").classList.toggle("on", !q && !show);  // outlined while it is what orders the list
     const grouped = !q && !show && sort === "updated" && !!TRACKER.moved;
-    const view = [q, chamber, show, limit, sort, q || show || grouped ? listState + carded + cardsLoading : "", JSON.stringify(movedShown)].join("|");
+    const view = [q, chamber, show, limit, q || show ? listState + carded + cardsLoading : sort, JSON.stringify(movedShown)].join("|");
     if (view === drawn) return;
     drawn = view;
     let rows = [], note = "", matches = "", more = false, groups = "";
@@ -787,7 +780,7 @@
       matches = rows.length + (rows.length === 1 ? " bill shown" : " bills shown");
       if (more && limit > PAGE_SIZE && listState !== "ready") {
         more = false;
-        note = restNote();
+        note = listState === "failed" ? "Could not load the rest of these bills. Reload the page to try again." : "Loading more bills\u2026";
       }
     } else if (!q) {
       if (sort === "buzz") {
@@ -843,8 +836,12 @@
     const button = e.target.closest(".more");
     if (!button) return;
     const actor = button.dataset.actor;
-    if (actor) movedShown[actor] = (movedShown[actor] || MOVED_SHOWN) + PAGE_SIZE;
-    else limit += PAGE_SIZE;
+    if (actor) {  // the data already holds every card of a group
+      movedShown[actor] = (movedShown[actor] || MOVED_SHOWN) + PAGE_SIZE;
+      repaint(false);
+      return;
+    }
+    limit += PAGE_SIZE;
     if (!listAsked) loadList();
     if (!cardsAsked) loadCards();
     repaint(false);

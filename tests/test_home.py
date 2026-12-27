@@ -236,9 +236,11 @@ class RunTests(unittest.TestCase):
         self.run_once()
         group = {"date": "2026-12-09", "ids": ["hr7"]}
         self.assertEqual(ub.read_js(self.out, ub.PREFIX)["moved"], {"house": {"all": group, "house": group}})
+        self.assertEqual([c["id"] for c in ub.read_js(self.out, ub.PREFIX)["movedCards"]], ["hr7"])  # it is not on the page
         with mock.patch.object(ub, "published_cards", side_effect=ValueError("bad")), contextlib.redirect_stderr(io.StringIO()):
             self.run_once()
         self.assertEqual(ub.read_js(self.out, ub.PREFIX)["moved"]["house"]["all"], group)  # left as it was
+        self.assertEqual([c["id"] for c in ub.read_js(self.out, ub.PREFIX)["movedCards"]], ["hr7"])
 
     def test_one_broken_bill_does_not_fail_the_run(self):
         self.listed = index(row("hr", 1, "2026-12-02"))
