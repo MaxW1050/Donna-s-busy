@@ -143,7 +143,7 @@ final class AppModel {
         do {
             let fresh = try await loader.refresh()
             // Bills read from the full list may have moved since: read it again, showing them as they were meanwhile.
-            let outdated = !otherBills.isEmpty && fresh.tracker.generatedAt != snapshot.tracker.generatedAt
+            let outdated = !otherBills.isEmpty && !Rules(snapshot: fresh, now: .now).untrackedMovedIDs.isEmpty && fresh.tracker.generatedAt != snapshot.tracker.generatedAt
             snapshot = fresh
             rebuildRules()
             if outdated { loadOtherBills() }

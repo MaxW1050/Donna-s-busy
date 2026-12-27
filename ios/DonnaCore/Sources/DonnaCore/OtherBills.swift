@@ -10,10 +10,10 @@ struct BillList: Decodable {
 
         init(from decoder: Decoder) throws {
             let value = try decoder.singleValueContainer()
-            if let number = try? value.decode(Int.self) {
-                self = .number(number)
+            if let text = try? value.decode(String.self) {
+                self = .text(text)
             } else {
-                self = (try? value.decode(String.self)).map(Cell.text) ?? .empty
+                self = (try? value.decode(Int.self)).map(Cell.number) ?? .empty
             }
         }
 

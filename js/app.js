@@ -666,6 +666,8 @@
     return match && match * 15 + b._kind * 5 + b._step;
   }
 
+  const restNote = () => listState === "failed" ? "Could not load the rest of these bills. Reload the page to try again." : "Loading more bills\u2026";
+  const moreRow = (actor) => '<li class="morerow"><button type="button" class="more"' + (actor ? ' data-actor="' + actor + '"' : "") + ">Show more</button></li>";
   /* The counts above the list are running totals: a bill is in every one it got to ("passed both chambers" includes
      the laws), and in one for how it ended, if it has. Tapping a count shows just those bills. */
   const RUNGS = ["first", "second", "cleared"];
@@ -706,8 +708,8 @@
       return '<li class="group"><h2>' + partyWord({ congress }, name) + ' <time datetime="' + esc(group.date) + '">' + fmt(group.date) + "</time></h2>" +
         "<span>" + figure(group.ids.length) + (group.ids.length === 1 ? " bill" : " bills") + "</span></li>" +
         bills.map((b) => { const again = drawnIds.has(b.id); drawnIds.add(b.id); return card(b, again ? b.id + "~" + actor : b.id); }).join("") +
-        (missing ? '<li class="morerow">' + (listState === "failed" ? "Could not load the rest of these bills. Reload the page to try again." : "Loading more bills\u2026") + "</li>"
-          : group.ids.length > wanted.length ? '<li class="morerow"><button type="button" class="more" data-actor="' + actor + '">Show more</button></li>' : "");
+        (missing ? '<li class="morerow">' + restNote() + "</li>"
+          : group.ids.length > wanted.length ? moreRow(actor) : "");
     }).join("");
   }
 
@@ -771,7 +773,7 @@
     if (q && show) { show = ""; markShown(); writeParams(); }  // a search looks through every bill
     $("sort").classList.toggle("on", !q && !show);  // outlined while it is what orders the list
     const grouped = !q && !show && sort === "updated" && !!TRACKER.moved;
-    const view = [q, chamber, show, limit, q || show ? listState + carded + cardsLoading : sort, grouped ? listState + carded + cardsLoading + JSON.stringify(movedShown) : ""].join("|");
+    const view = [q, chamber, show, limit, sort, q || show || grouped ? listState + carded + cardsLoading : "", JSON.stringify(movedShown)].join("|");
     if (view === drawn) return;
     drawn = view;
     let rows = [], note = "", matches = "", more = false, groups = "";
@@ -785,7 +787,7 @@
       matches = rows.length + (rows.length === 1 ? " bill shown" : " bills shown");
       if (more && limit > PAGE_SIZE && listState !== "ready") {
         more = false;
-        note = listState === "failed" ? "Could not load the rest of these bills. Reload the page to try again." : "Loading more bills\u2026";
+        note = restNote();
       }
     } else if (!q) {
       if (sort === "buzz") {
@@ -812,7 +814,7 @@
     $("found").textContent = matches;  // read out by screen readers
     if (lineObserver) lineObserver.disconnect();
     const held = document.activeElement && document.activeElement.classList.contains("more") && (document.activeElement.dataset.actor || "");
-    $("list").innerHTML = groups + rows.map((b) => card(b)).join("") + (more ? '<li class="morerow"><button type="button" class="more">Show more</button></li>' : "") +
+    $("list").innerHTML = groups + rows.map((b) => card(b)).join("") + (more ? moreRow() : "") +
       (note ? '<li class="empty">' + note + "</li>" : rows.length || more ? "" : '<li class="empty">No bills match that ' + (q ? "search" : "filter") + ".</li>");
     const again = typeof held === "string" && $("list").querySelector(held ? '.more[data-actor="' + held + '"]' : ".more");
     if (again) again.focus({ preventScroll: true });  // stay at the first new card

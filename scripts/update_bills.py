@@ -943,7 +943,7 @@ def moved_groups(cards, counts, previous=None):
             day = max((d for _, d in found), default="")
             before = ((previous or {}).get(actor) or {}).get(chamber) or {}
             kept = [i for i in before.get("ids", []) if i not in known and before["date"] >= day]
-            if kept and before["date"] > day:
+            if kept:
                 day = before["date"]
             ids = [i for i, d in found if d == day] + kept
             if ids:

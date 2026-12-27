@@ -48,7 +48,7 @@ public struct MovedSection: Equatable, Identifiable, Sendable {
     public var cards: [MovedCard]
     /// The ids of the bills that should be shown but are not on the page: the full list has them.
     public var missing: [String]
-    public var hasMore: Bool
+    public var hasMore: Bool { count > cards.count + missing.count }
 
     public var id: MovedActor { actor }
 }
@@ -82,7 +82,7 @@ extension Rules {
                 cards.append(MovedCard(key: again ? "\(id)~\(actor.rawValue)" : id, bill: bill))
             }
             return MovedSection(actor: actor, party: sittingParty(actor), date: group.date, count: group.ids.count,
-                                cards: cards, missing: missing, hasMore: group.ids.count > wanted.count)
+                                cards: cards, missing: missing)
         }
     }
 }
