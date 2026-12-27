@@ -311,6 +311,12 @@ class MainTests(unittest.TestCase):
         self.assertEqual(self.counts(), {"hr4103": 2, "s777": 1})
         self.assertEqual(len(json.loads(pb.LIBRARY.read_text())["hits"]), 3)
         self.assertIn("Roll Call: ok, 2 item(s), 2 match(es)", log)
+        app = json.loads((self.tmp / "app_buzz.json").read_text())
+        self.assertEqual(sorted(app), ["checkedAt", "counts"])
+        self.assertEqual(app["counts"], {"hr4103": 2, "s777": 1})
+        first = (self.tmp / "app_buzz.json").read_text()
+        self.run_main()
+        self.assertEqual((self.tmp / "app_buzz.json").read_text(), first)
 
     def test_headlines_are_published_with_their_links(self):
         self.put("the_hill", b"<rss><channel><item><title>Bipartisan Farm Act stalls</title>"
@@ -374,6 +380,25 @@ class MainTests(unittest.TestCase):
 
 def linked_hit(title, source="The Hill", day="2026-12-18", bill="s777", url="https://news.example/a", **extra):
     return {"bill": bill, "title": title, "source": source, "date": day, **({"url": url} if url else {}), **extra}
+
+
+class AppCountTests(unittest.TestCase):
+    """data/app_buzz.json: what the iPhone app ranks by. No headlines, and nothing counted from Google News alone."""
+    GOOGLE = "https://news.google.com/rss/articles/x"
+
+    def hit(self, title, url=None, bill="hr1"):
+        return {"bill": bill, "title": title, "source": "x", "date": "2026-12-20", **({"url": url} if url else {})}
+
+    def test_google_news_hits_do_not_count(self):
+        library = [self.hit("one", self.GOOGLE), self.hit("two", "https://a.example/2"), self.hit("three", self.GOOGLE, "s2")]
+        self.assertEqual(pb.app_counts_from(library), {"hr1": 1})
+
+    def test_a_story_another_outlet_also_carried_counts(self):
+        day = pb.date(2026, 12, 20)
+        for first, second in ((self.GOOGLE, "https://a.example/1"), ("https://a.example/1", self.GOOGLE)):
+            library = pb.update_library([self.hit("Same story", first)], [self.hit("Same story", second)], {"hr1"}, day)
+            self.assertEqual(pb.app_counts_from(library), {"hr1": 1})
+        self.assertEqual(pb.app_counts_from(pb.update_library([], [self.hit("Same story", self.GOOGLE)] * 2, {"hr1"}, day)), {})
 
 
 class HeadlineTests(unittest.TestCase):

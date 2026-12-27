@@ -234,6 +234,9 @@ def update_library(library, hits, ids, today):
         if h["bill"] not in ids or h["date"] < cutoff:
             continue
         kept = seen.get(key)
+        # a story carried by Google News and by an outlet's own feed still counts for the app (app_counts_from)
+        if kept is not None and _google(out[kept]) != _google(h):
+            out[kept] = {**out[kept], "elsewhere": True}
         if kept is None:
             seen[key] = len(out)
             out.append(h)
@@ -245,6 +248,27 @@ def update_library(library, hits, ids, today):
 
 def counts_from(library):
     return dict(Counter(h["bill"] for h in library))
+
+
+def _google(hit):
+    return hit.get("url", "").startswith("https://news.google.com/")
+
+
+def app_counts_from(library):
+    """The counts the iPhone app ranks by: without the headlines only Google News carried."""
+    return counts_from([h for h in library if not _google(h) or h.get("elsewhere")])
+
+
+def write_app_counts(library):
+    """data/app_buzz.json, beside buzz.js: counts and no headlines, rewritten only when the counts change."""
+    out, counts = OUT.with_name("app_buzz.json"), app_counts_from(library)
+    try:
+        if json.loads(out.read_text())["counts"] == counts:
+            return
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    checked = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out.write_text(json.dumps({"checkedAt": checked, "counts": counts}, indent=1, sort_keys=True) + "\n")
 
 
 def headlines_from(library):
@@ -333,6 +357,7 @@ def run(argv):
     updated = update_library(kept, new_hits, {entry_id(b) for b in bills}, today)
     if updated != library:
         LIBRARY.write_text(json.dumps({"hits": updated}, indent=1, sort_keys=True) + "\n")
+    write_app_counts(updated)
     data = {"window": WINDOW, "counts": counts_from(updated), "headlines": headlines_from(updated)}
     old = read_buzz()
     old.pop("checkedAt", None)

@@ -39,8 +39,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain data/buzz.js data/buzz.json data/headlines.json data/names.json)" ]; then
-            git add data/buzz.js data/buzz.json data/headlines.json
+          if [ -n "$(git status --porcelain data/buzz.js data/buzz.json data/app_buzz.json data/headlines.json data/names.json)" ]; then
+            git add data/buzz.js data/buzz.json data/app_buzz.json data/headlines.json
             [ ! -f data/names.json ] || git add data/names.json
             git commit -m "Update news buzz"
             pushed=""
