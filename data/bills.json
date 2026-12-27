@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T01:49:23Z",
+ "generatedAt": "2026-12-27T17:24:03Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -19,6 +19,1741 @@
    "rejectedAfterPassing": 0,
    "overridden": 1,
    "concurrent": 13
+  }
+ ],
+ "moved": {
+  "senate": {
+   "all": {
+    "date": "2026-12-22",
+    "ids": [
+     "s282"
+    ]
+   },
+   "house": {
+    "date": "2026-12-20",
+    "ids": [
+     "hr255",
+     "hr2290",
+     "hr3307",
+     "hr4465",
+     "hr4499",
+     "hr4523",
+     "hr4584",
+     "hr5174",
+     "hr5182",
+     "hr5210",
+     "hjres223",
+     "hjres224",
+     "hjres225",
+     "hjres226",
+     "hjres227",
+     "hjres228",
+     "hr9600"
+    ]
+   },
+   "senate": {
+    "date": "2026-12-22",
+    "ids": [
+     "s282"
+    ]
+   }
+  },
+  "house": {
+   "all": {
+    "date": "2026-12-21",
+    "ids": [
+     "hr8770",
+     "s71",
+     "s277",
+     "s282",
+     "s296",
+     "s620",
+     "s1262",
+     "s1514",
+     "s3467",
+     "s3923",
+     "s4035",
+     "s5691",
+     "s6088",
+     "s2440"
+    ]
+   },
+   "house": {
+    "date": "2026-12-21",
+    "ids": [
+     "hr8770"
+    ]
+   },
+   "senate": {
+    "date": "2026-12-21",
+    "ids": [
+     "s71",
+     "s277",
+     "s282",
+     "s296",
+     "s620",
+     "s1262",
+     "s1514",
+     "s3467",
+     "s3923",
+     "s4035",
+     "s5691",
+     "s6088",
+     "s2440"
+    ]
+   }
+  },
+  "president": {
+   "all": {
+    "date": "2026-12-23",
+    "ids": [
+     "hr2001",
+     "hr2846",
+     "hr6332"
+    ]
+   },
+   "house": {
+    "date": "2026-12-23",
+    "ids": [
+     "hr2001",
+     "hr2846",
+     "hr6332"
+    ]
+   },
+   "senate": {
+    "date": "2026-12-22",
+    "ids": [
+     "s71",
+     "s257",
+     "s277",
+     "s282",
+     "s296",
+     "s620",
+     "s1262",
+     "s1514",
+     "s3467",
+     "s4035",
+     "s5691"
+    ]
+   }
+  }
+ },
+ "movedCards": [
+  {
+   "id": "hr3307",
+   "congress": 119,
+   "number": "H.R. 3307",
+   "origin": "house",
+   "title": "Eastern Mediterranean Gateway Act",
+   "summary": "This bill requires the Department of State to prioritize the Eastern Mediterranean region in foreign policy, with a focus on energy security and defense cooperation with countries in that region. It also expressly authorizes the State Department to establish or expand multilateral strategic dialogues between the United States and countries in the India-Middle East-Europe Economic Corridor (IMEC) with which the United States has a bilateral strategic dialogue, including dedicated formats for the Eastern Mediterranean countries of Cyprus, Egypt, Greece, and Israel. Sponsored by Rep. Bradley Schneider (D-IL).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Bradley Schneider (D-IL), May 8, 2025.",
+    "committee": "Committee voted to report the bill, 45-2, Jan 21, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, Dec 16, 2026.",
+    "second": "Senate passed the bill without amendment by voice vote, Dec 20, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3307",
+   "events": [
+    {
+     "date": "2025-05-08",
+     "text": "Introduced in the House by Rep. Bradley Schneider (D-IL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3307/all-actions"
+     }
+    },
+    {
+     "date": "2026-01-21",
+     "text": "Committee voted to report the bill, 45-2.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3307/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3307/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3307/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3307/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "twin": {
+    "id": "s4443",
+    "number": "S. 4443",
+    "origin": "senate",
+    "title": "Eastern Mediterranean Gateway Act",
+    "stage": "committee",
+    "updated": "2026-06-17",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Cory Booker (D-NJ), Apr 29, 2026.",
+     "committee": "Committee voted to report the bill, Jun 17, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4443",
+    "status": "Committee voted to report the bill.",
+    "how": "text"
+   },
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "hr4465",
+   "congress": 119,
+   "number": "H.R. 4465",
+   "origin": "house",
+   "title": "To amend chapters 4, 10, and 131 of title 5, United States Code, as necessary to keep those chapters current and to correct related technical errors.",
+   "summary": "This bill amends Chapter 4 (Inspectors General), Chapter 10 (Federal Advisory Committees), and Chapter 131 (Ethics in Government) of Title 5 of the U.S. Code . The amendments (1) incorporate laws enacted after October 19, 2021, that amend or repeal provisions of those chapters, and (2) make related technical corrections. Sponsored by Rep. Derek Schmidt (R-KS).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Derek Schmidt (R-KS), Jul 16, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4465",
+   "events": [
+    {
+     "date": "2025-07-16",
+     "text": "Introduced in the House by Rep. Derek Schmidt (R-KS).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4465/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4465/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4465/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4465/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4465/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4465/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "hr4499",
+   "congress": 119,
+   "number": "H.R. 4499",
+   "origin": "house",
+   "title": "To make technical amendments to update statutory references to provisions reclassified to title 34, United States Code, and to correct related technical errors.",
+   "summary": "This bill makes technical amendments to the U.S. Code to revise references to statutory provisions reclassified to Title 34 (Crime Control and Law Enforcement). Sponsored by Rep. Mark Harris (R-NC).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Mark Harris (R-NC), Jul 17, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill with an amendment by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4499",
+   "events": [
+    {
+     "date": "2025-07-17",
+     "text": "Introduced in the House by Rep. Mark Harris (R-NC).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4499/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4499/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4499/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4499/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4499/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4499/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "hr4523",
+   "congress": 119,
+   "number": "H.R. 4523",
+   "origin": "house",
+   "title": "To make technical amendments to title 49, United States Code, as necessary to improve the Code.",
+   "summary": "This bill makes technical amendments to Title 49 (Transportation) of the U.S. Code , including amendments related to the Railroad Rehabilitation and Improvement Financing program. Sponsored by Rep. Robert Onder (R-MO).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Robert Onder (R-MO), Jul 17, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4523",
+   "events": [
+    {
+     "date": "2025-07-17",
+     "text": "Introduced in the House by Rep. Robert Onder (R-MO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4523/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4523/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4523/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4523/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4523/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4523/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "hr4584",
+   "congress": 119,
+   "number": "H.R. 4584",
+   "origin": "house",
+   "title": "To make technical amendments to update statutory references to certain provisions which were formerly classified to chapters 14 and 19 of title 25, United States Code, and to correct related technical errors.",
+   "summary": "This bill updates references in the U.S. Code to certain provisions in Title 25 (Indians). In 2016, Congress transferred certain provisions in Chapter 14 (Miscellaneous) and Chapter 19 (Indian Land Claims Settlements) of Title 25 to new chapters at the end of the title as part of an effort to reclassify the code. To reflect the reclassification of the code, this bill updates references to Title 25. Sponsored by Rep. Michael Baumgartner (R-WA).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Michael Baumgartner (R-WA), Jul 22, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4584",
+   "events": [
+    {
+     "date": "2025-07-22",
+     "text": "Introduced in the House by Rep. Michael Baumgartner (R-WA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4584/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4584/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4584/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4584/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4584/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4584/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "hr5174",
+   "congress": 119,
+   "number": "H.R. 5174",
+   "origin": "house",
+   "title": "To make revisions in title 51, United States Code, as necessary to keep the title current, and to make technical amendments to improve the United States Code.",
+   "summary": "This bill restates current law concerning specified U.S. space programs and related activities. Those provisions are consolidated into title 51 of the United States Code (National and Commercial Space Programs). Sponsored by Rep. Jasmine Crockett (D-TX).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Jasmine Crockett (D-TX), Sep 8, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5174",
+   "events": [
+    {
+     "date": "2025-09-08",
+     "text": "Introduced in the House by Rep. Jasmine Crockett (D-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5174/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5174/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5174/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5174/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5174/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5174/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "hr5182",
+   "congress": 119,
+   "number": "H.R. 5182",
+   "origin": "house",
+   "title": "To make improvements in the enactment of title 54, United States Code, into a positive law title and to correct related technical errors.",
+   "summary": "This bill makes technical corrections and other modifications to Title 54 of the U.S. Code and related laws. (Title 54 addresses the National Park Service .) Sponsored by Rep. Daniel Goldman (D-NY).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Daniel Goldman (D-NY), Sep 8, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill with an amendment by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5182",
+   "events": [
+    {
+     "date": "2025-09-08",
+     "text": "Introduced in the House by Rep. Daniel Goldman (D-NY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5182/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5182/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5182/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5182/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5182/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5182/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "hr5210",
+   "congress": 119,
+   "number": "H.R. 5210",
+   "origin": "house",
+   "title": "To make technical amendments to update statutory references to certain provisions classified to title 2, United States Code, title 50, United States Code, and title 52, United States Code, and to correct related technical errors.",
+   "summary": "This bill makes technical amendments to various titles of the U.S. Code to reflect reclassification of provisions of Title 2 (The Congress), Title 50 (War And National Defense), and Title 52 (Voting And Elections). (Reclassification is the transfer of provisions from one place in the code to another.) Sponsored by Rep. Jamie Raskin (D-MD).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Jamie Raskin (D-MD), Sep 8, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 10, 2025.",
+    "first": "House passed the bill by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5210",
+   "events": [
+    {
+     "date": "2025-09-08",
+     "text": "Introduced in the House by Rep. Jamie Raskin (D-MD).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5210/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-10",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5210/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5210/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5210/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5210/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5210/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "hr8770",
+   "congress": 119,
+   "number": "H.R. 8770",
+   "origin": "house",
+   "title": "SAFEGUARDS Act of 2026",
+   "summary": "This bill allocates additional funding for the Transportation Security Administration (TSA) for aviation security, including checked baggage explosives detection equipment and security checkpoint technology. As background, TSA collects passenger civil aviation security service fees (often referred to as the 9/11 security fee or passenger security fee) on air carrier passengers originating at airports in the United States. In general, these fees are deposited into the Department of the Treasury general fund and applied towards debt reduction. Sponsored by Rep. Dale Strong (R-AL).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Dale Strong (R-AL), May 12, 2026.",
+    "committee": "Committee voted to report the bill, 26-3, Jun 24, 2026.",
+    "first": "House agreed to the Senate amendment by voice vote, Dec 21, 2026.",
+    "second": "Senate passed the bill with an amendment by voice vote, Dec 16, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8770",
+   "events": [
+    {
+     "date": "2026-05-12",
+     "text": "Introduced in the House by Rep. Dale Strong (R-AL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8770/all-actions"
+     }
+    },
+    {
+     "date": "2026-06-24",
+     "text": "Committee voted to report the bill, 26-3.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8770/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-09",
+     "text": "Reported by the Committee on Homeland Security.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8770/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-13",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8770/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Discharged from the Committee on Commerce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8770/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Senate passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8770/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House agreed to the Senate amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8770/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8770/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "s1262",
+   "congress": 119,
+   "number": "S. 1262",
+   "origin": "senate",
+   "title": "A bill to require the Secretary of Agriculture to release a reversionary interest in certain land in the Black River State Forest in Millston, Wisconsin, and for other purposes.",
+   "summary": "This bill directs the Forest Service to release its reversionary interest in approximately 31.83 acres in the Black River State Forest if the State of Wisconsin offers to exchange those acres for approximately 37.27 acres of land owned by Deli, Inc., a sphagnum moss production business located in Millston, Wisconsin. The Forest Service's reversionary interest requires the state forest land to be used for public purposes. After the release, the Forest Service must provide a quitclaim deed of the release as expeditiously as practicable. Sponsored by Sen. Ron Johnson (R-WI).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Ron Johnson (R-WI), Apr 2, 2025.",
+    "committee": "Committee voted to report the bill, Oct 21, 2025.",
+    "first": "Senate passed the bill without amendment by unanimous consent, Dec 11, 2026.",
+    "second": "House passed the bill by voice vote, Dec 21, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1262",
+   "events": [
+    {
+     "date": "2025-04-02",
+     "text": "Introduced in the Senate by Sen. Ron Johnson (R-WI).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1262/all-actions"
+     }
+    },
+    {
+     "date": "2025-10-21",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1262/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-11",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1262/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1262/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1262/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "s1514",
+   "congress": 119,
+   "number": "S. 1514",
+   "origin": "senate",
+   "title": "Quinault Indian Nation Land Transfer Act",
+   "summary": "This bill administratively transfers approximately 72 acres of specified lands in Washington from the U.S. Forest Service to the Department of the Interior. Interior must take this land into trust for the benefit of the Quinault Indian Nation. Sponsored by Sen. Maria Cantwell (D-WA).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Maria Cantwell (D-WA), Apr 29, 2025.",
+    "committee": "Committee voted to report the bill, Aug 5, 2026.",
+    "first": "Senate passed the bill by unanimous consent, Sep 30, 2026.",
+    "second": "House passed the bill by voice vote, Dec 21, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1514",
+   "events": [
+    {
+     "date": "2025-04-29",
+     "text": "Introduced in the Senate by Sen. Maria Cantwell (D-WA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1514/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-05",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1514/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-30",
+     "text": "Senate passed the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1514/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1514/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/1514/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "twin": {
+    "id": "hr2389",
+    "number": "H.R. 2389",
+    "origin": "house",
+    "title": "Quinault Indian Nation Land Transfer Act",
+    "stage": "first",
+    "updated": "2025-12-09",
+    "tips": {
+     "introduced": "Introduced in the House by Rep. Emily Randall (D-WA), Mar 26, 2025.",
+     "committee": "Committee voted to report the bill by unanimous consent, Jun 25, 2025.",
+     "first": "House passed the bill by voice vote, Dec 9, 2025."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2389",
+    "status": "House passed the bill by voice vote.",
+    "how": "text"
+   },
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "s257",
+   "congress": 119,
+   "number": "S. 257",
+   "origin": "senate",
+   "title": "Promoting Resilient Supply Chains Act of 2025",
+   "summary": "This bill requires the Industry and Analysis office of the International Trade Administration of the Department of Commerce to promote the resilience of critical industries and supply chains and respond to disruptions. Sponsored by Sen. Maria Cantwell (D-WA).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Maria Cantwell (D-WA), Jan 27, 2025.",
+    "committee": "Committee voted to report the bill, Feb 5, 2025.",
+    "first": "Senate passed the bill by unanimous consent, Jun 26, 2025.",
+    "second": "House passed the bill by voice vote, Dec 9, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/257",
+   "events": [
+    {
+     "date": "2025-01-27",
+     "text": "Introduced in the Senate by Sen. Maria Cantwell (D-WA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/257/all-actions"
+     }
+    },
+    {
+     "date": "2025-02-05",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/257/all-actions"
+     }
+    },
+    {
+     "date": "2025-06-26",
+     "text": "Senate passed the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/257/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/257/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/257/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "twin": {
+    "id": "hr2444",
+    "number": "H.R. 2444",
+    "origin": "house",
+    "title": "Promoting Resilient Supply Chains Act of 2025",
+    "stage": "first",
+    "updated": "2025-04-28",
+    "tips": {
+     "introduced": "Introduced in the House by Rep. John James (R-MI), Mar 27, 2025.",
+     "committee": "Committee voted to report the bill, 50-1, Apr 8, 2025.",
+     "first": "House passed the bill by voice vote, Apr 28, 2025."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2444",
+    "status": "House passed the bill by voice vote.",
+    "how": "text"
+   },
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "s277",
+   "congress": 119,
+   "number": "S. 277",
+   "origin": "senate",
+   "title": "A bill to release a Federal reversionary interest and convey mineral interests in Chester County, Tennessee, and for other purposes.",
+   "summary": "This bill provides for the transfer of the Forest Service's interest in the approximately 0.62-acre parcel of land within the Chickasaw State Forest to the state of Tennessee in order to resolve the encroachment of Bethel Baptist Church on that parcel. Both the parcel and the church are located in Chester County, Tennessee. On August 12, 1955, the Forest Service conveyed the parcel to the state but retained a reversionary interest in the land that takes effect if the state forest land ceases to be used for public purposes. Sponsored by Sen. Marsha Blackburn (R-TN).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Marsha Blackburn (R-TN), Jan 28, 2025.",
+    "committee": "Committee voted to report the bill, Oct 21, 2025.",
+    "first": "Senate passed the bill without amendment by unanimous consent, Dec 15, 2026.",
+    "second": "House passed the bill by voice vote, Dec 21, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/277",
+   "events": [
+    {
+     "date": "2025-01-28",
+     "text": "Introduced in the Senate by Sen. Marsha Blackburn (R-TN).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/277/all-actions"
+     }
+    },
+    {
+     "date": "2025-10-21",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/277/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/277/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/277/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/277/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "s282",
+   "congress": 119,
+   "number": "S. 282",
+   "origin": "senate",
+   "title": "Katahdin Woods and Waters National Monument Access Act",
+   "summary": "This bill permits the Department of the Interior to acquire specified land to expand the boundaries of the Katahdin Woods and Waters National Monument in Maine. Interior may not use eminent domain to acquire such land. Interior must allow hunting, fishing, and any other outdoor recreation activity on the newly acquired land provided the activity was in existence before the acquisition. Sponsored by Sen. Angus King (I-ME).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Angus King (I-ME), Jan 28, 2025.",
+    "committee": "Discharged from the Committee on Energy and Natural Resources, Jun 18, 2025.",
+    "first": "Senate agreed to the House amendment by unanimous consent, Dec 22, 2026.",
+    "second": "House passed the bill with an amendment by voice vote, Dec 21, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/282",
+   "events": [
+    {
+     "date": "2025-01-28",
+     "text": "Introduced in the Senate by Sen. Angus King (I-ME).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2025-06-18",
+     "text": "Discharged from the Committee on Energy and Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2025-06-18",
+     "text": "Senate passed the bill without amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Senate agreed to the House amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/282/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "s296",
+   "congress": 119,
+   "number": "S. 296",
+   "origin": "senate",
+   "title": "Finish the Arkansas Valley Conduit Act",
+   "summary": "This bill reduces payments that communities within the Arkansas River Valley must pay to the Bureau of Reclamation for the construction of the Arkansas Valley Conduit, a pipeline in Colorado for delivering water from the Pueblo Reservoir to such communities. Specifically, it removes interest payments and extends the repayment period to 100 years. Sponsored by Sen. Michael Bennet (D-CO).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Michael Bennet (D-CO), Jan 29, 2025.",
+    "committee": "Discharged from the Committee on Energy and Natural Resources, Dec 16, 2026.",
+    "first": "Senate passed the bill without amendment by unanimous consent, Dec 16, 2026.",
+    "second": "House passed the bill by voice vote, Dec 21, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/296",
+   "events": [
+    {
+     "date": "2025-01-29",
+     "text": "Introduced in the Senate by Sen. Michael Bennet (D-CO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/296/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Discharged from the Committee on Energy and Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/296/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/296/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/296/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/296/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "twin": {
+    "id": "hr131",
+    "number": "H.R. 131",
+    "origin": "house",
+    "title": "Finish the Arkansas Valley Conduit Act",
+    "stage": "second",
+    "updated": "2026-01-08",
+    "tips": {
+     "introduced": "Introduced in the House by Rep. Lauren Boebert (R-CO), Jan 3, 2025.",
+     "committee": "Committee voted to report the bill by unanimous consent, Jun 25, 2025.",
+     "first": "House passed the bill with an amendment by voice vote, Jul 21, 2025.",
+     "second": "Senate passed the bill without amendment by voice vote, Dec 16, 2025.",
+     "law": "President vetoed the bill, Dec 29, 2025."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/131",
+    "status": "House voted the bill down, 248-177.",
+    "cleared": true,
+    "presented": true,
+    "vetoed": true,
+    "how": "congress.gov"
+   },
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "s3467",
+   "congress": 119,
+   "number": "S. 3467",
+   "origin": "senate",
+   "title": "Virginia Graeme Baker Pool and Spa Safety Reauthorization Act",
+   "summary": "This bill reauthorizes through FY2030 and expands the Pool Safely Grant Program and related education and awareness activities. The grant program assists states and tribes that have enacted certain safety requirements for swimming pools and spas (e.g. barriers to prevent drowning and drain entrapment of small children). Specifically, the bill requires the Consumer Product Safety Commission to (1) prioritize awarding grants in areas with a high number of drowning or entrapment incidents, and (2) conduct outreach about the availability of the grants. Sponsored by Sen. Amy Klobuchar (D-MN).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Amy Klobuchar (D-MN), Dec 11, 2025.",
+    "committee": "Committee voted to report the bill, Sep 16, 2026.",
+    "first": "Senate passed the bill with an amendment by unanimous consent, Dec 11, 2026.",
+    "second": "House passed the bill by voice vote, Dec 21, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3467",
+   "events": [
+    {
+     "date": "2025-12-11",
+     "text": "Introduced in the Senate by Sen. Amy Klobuchar (D-MN).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3467/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-16",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3467/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-11",
+     "text": "Senate passed the bill with an amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3467/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3467/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/3467/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "s4035",
+   "congress": 119,
+   "number": "S. 4035",
+   "origin": "senate",
+   "title": "DEATH BETS Act",
+   "summary": "This bill prohibits entities registered with the Commodity Futures Trading Commission from listing or accepting an agreement, contract, transaction, or swap (1) that references terrorism, assassination, war, a U.S. Armed Forces military operation, or similar activity; or (2) in which the event for the contract at the time of listing is reasonably expected to resolve principally based on the death of an individual. Sponsored by Sen. Adam Schiff (D-CA).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Adam Schiff (D-CA), Mar 10, 2026.",
+    "committee": "Discharged from the Committee on Agriculture, Nov 19, 2026.",
+    "first": "Senate passed the bill with an amendment by voice vote, Nov 19, 2026.",
+    "second": "House passed the bill by voice vote, Dec 21, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/4035",
+   "events": [
+    {
+     "date": "2026-03-10",
+     "text": "Introduced in the Senate by Sen. Adam Schiff (D-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4035/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-19",
+     "text": "Discharged from the Committee on Agriculture.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4035/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-19",
+     "text": "Senate passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4035/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4035/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/4035/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "twin": {
+    "id": "hr7942",
+    "number": "H.R. 7942",
+    "origin": "house",
+    "title": "DEATH BETS Act",
+    "stage": "introduced",
+    "updated": "2026-03-16",
+    "tips": {
+     "introduced": "Introduced in the House by Rep. Mike Levin (D-CA), Mar 16, 2026.",
+     "committee": "Referred to the House Committee on Agriculture, Mar 16, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7942",
+    "status": "Introduced in the House by Rep. Mike Levin (D-CA).",
+    "how": "congress.gov"
+   },
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "s5691",
+   "congress": 119,
+   "number": "S. 5691",
+   "origin": "senate",
+   "title": "Memorializing Peace Corps Service Act",
+   "summary": "This bill authorizes the use of the Peace Corps name and logo on any death announcement, gravestone, plaque, or other grave marker for a person who served as a Peace Corps volunteer, officer, or employee. Sponsored by Sen. Tina Smith (D-MN).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Tina Smith (D-MN), Nov 9, 2026.",
+    "committee": "Discharged from the Committee on Foreign Relations, Dec 8, 2026.",
+    "first": "Senate passed the bill with an amendment by unanimous consent, Dec 8, 2026.",
+    "second": "House passed the bill by voice vote, Dec 21, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5691",
+   "events": [
+    {
+     "date": "2026-11-09",
+     "text": "Introduced in the Senate by Sen. Tina Smith (D-MN).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5691/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Discharged from the Committee on Foreign Relations.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5691/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Senate passed the bill with an amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5691/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5691/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5691/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "twin": {
+    "id": "hr11130",
+    "number": "H.R. 11130",
+    "origin": "house",
+    "title": "To authorize certain death-related commemorative uses of the Peace Corps seal, emblem, logo, and name.",
+    "stage": "introduced",
+    "updated": "2026-11-20",
+    "tips": {
+     "introduced": "Introduced in the House by Rep. John Garamendi (D-CA), Nov 20, 2026.",
+     "committee": "Referred to the House Committee on Foreign Affairs, Nov 20, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11130",
+    "status": "Introduced in the House by Rep. John Garamendi (D-CA).",
+    "how": "congress.gov"
+   },
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "s6088",
+   "congress": 119,
+   "number": "S. 6088",
+   "origin": "senate",
+   "title": "Export Controls Modernization Act of 2026",
+   "summary": "Sponsored by Sen. Tom Cotton (R-AR).",
+   "stage": "second",
+   "updated": "2026-12-21",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Tom Cotton (R-AR), Dec 20, 2026.",
+    "first": "Senate passed the bill without amendment by unanimous consent, Dec 20, 2026.",
+    "second": "House passed the bill, 331-0, Dec 21, 2026.",
+    "law": "Presented to the President, Dec 21, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/6088",
+   "events": [
+    {
+     "date": "2026-12-20",
+     "text": "Introduced in the Senate by Sen. Tom Cotton (R-AR).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House passed the bill, 331-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/all-actions"
+     }
+    }
+   ],
+   "summaryTried": "2026-12-25",
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-01",
+   "longTitle": "A bill to require the Under Secretary of Commerce for Industry and Security to require a license for the export, reexport, or in-country transfer of certain integrated circuits, and for other purposes.",
+   "titleTried": "2026-12-25"
+  },
+  {
+   "id": "s620",
+   "congress": 119,
+   "number": "S. 620",
+   "origin": "senate",
+   "title": "Veterinary Services to Improve Public Health in Rural Communities Act",
+   "summary": "This bill expands support for public health veterinary services (e.g., disease surveillance or vaccination) in tribal communities to address zoonotic infectious diseases (i.e., diseases that spread between humans and animals). Specifically, the bill authorizes the Department of Health and Human Services (HHS), acting through the Indian Health Service (IHS), to expend funds for public health veterinary services to prevent and control zoonotic disease infection and transmission in IHS areas where the risk for disease occurrence in humans and wildlife is endemic. Sponsored by Sen. Lisa Murkowski (R-AK).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Lisa Murkowski (R-AK), Feb 18, 2025.",
+    "committee": "Committee voted to report the bill, Mar 5, 2025.",
+    "first": "Senate passed the bill without amendment by unanimous consent, Dec 11, 2025.",
+    "second": "House passed the bill by voice vote, Dec 21, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/620",
+   "events": [
+    {
+     "date": "2025-02-18",
+     "text": "Introduced in the Senate by Sen. Lisa Murkowski (R-AK).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/620/all-actions"
+     }
+    },
+    {
+     "date": "2025-03-05",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/620/all-actions"
+     }
+    },
+    {
+     "date": "2025-12-11",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/620/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/620/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/620/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "twin": {
+    "id": "hr8473",
+    "number": "H.R. 8473",
+    "origin": "house",
+    "title": "Veterinary Services to Improve Public Health in Rural Communities Act",
+    "stage": "committee",
+    "updated": "2026-11-18",
+    "tips": {
+     "introduced": "Introduced in the House by Rep. Nicholas Begich (R-AK), Apr 23, 2026.",
+     "committee": "Committee voted to report the bill by unanimous consent, Nov 18, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8473",
+    "status": "Committee voted to report the bill by unanimous consent.",
+    "how": "congress.gov"
+   },
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
+  },
+  {
+   "id": "s71",
+   "congress": 119,
+   "number": "S. 71",
+   "origin": "senate",
+   "title": "Baby Changing on Board Act",
+   "summary": "This bill requires Amtrak passenger rail trains to have a baby changing table in at least one restroom in each car, including in an Americans with Disabilities Act of 1990-compliant restroom. The bill applies to passenger rail trains that are (1) owned and operated by Amtrak, and (2) solicited for purchase after the bill's enactment for use by Amtrak. Sponsored by Sen. Peter Welch (D-VT).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the Senate by Sen. Peter Welch (D-VT), Jan 13, 2025.",
+    "committee": "Committee voted to report the bill, Feb 12, 2026.",
+    "first": "Senate passed the bill with an amendment by unanimous consent, May 11, 2026.",
+    "second": "House passed the bill by voice vote, Dec 21, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/71",
+   "events": [
+    {
+     "date": "2025-01-13",
+     "text": "Introduced in the Senate by Sen. Peter Welch (D-VT).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/71/all-actions"
+     }
+    },
+    {
+     "date": "2026-02-12",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/71/all-actions"
+     }
+    },
+    {
+     "date": "2026-05-11",
+     "text": "Senate passed the bill with an amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/71/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/71/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/71/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "summaryLimit": 600,
+   "summaryTried": "2026-12-25"
   }
  ],
  "bills": [
