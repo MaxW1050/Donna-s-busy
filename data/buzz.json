@@ -1,11 +1,11 @@
 {
- "checkedAt": "2026-12-27T10:18:35Z",
+ "checkedAt": "2026-12-27T18:18:38Z",
  "counts": {
   "hjres78": 1,
   "hr11270": 28,
   "hr185": 4,
-  "hr8800": 4,
-  "s4784": 4
+  "hr8800": 5,
+  "s4784": 5
  },
  "headlines": {
   "hjres78": [
@@ -70,10 +70,10 @@
     "url": "https://federalnewsnetwork.com/contracting/2026/12/contractors-are-heading-into-the-new-year-with-a-delayed-defense-bill-and-another-funding-deadline/"
    },
    {
-    "date": "2026-12-20",
-    "source": "NBC News Politics",
-    "title": "U.S. spy powers set for temporary extension, but defense bill fails to advance",
-    "url": "https://www.nbcnews.com/politics/congress/congress-fisa-spy-powers-trump-defense-bill-iran-rcna615594"
+    "date": "2026-12-21",
+    "source": "CBS News Politics",
+    "title": "Senate approves spy authority while defense bill falls short",
+    "url": "https://www.cbsnews.com/news/senate-fisa-ndaa-iran-war/"
    }
   ],
   "s4784": [
@@ -90,10 +90,10 @@
     "url": "https://federalnewsnetwork.com/contracting/2026/12/contractors-are-heading-into-the-new-year-with-a-delayed-defense-bill-and-another-funding-deadline/"
    },
    {
-    "date": "2026-12-20",
-    "source": "NBC News Politics",
-    "title": "U.S. spy powers set for temporary extension, but defense bill fails to advance",
-    "url": "https://www.nbcnews.com/politics/congress/congress-fisa-spy-powers-trump-defense-bill-iran-rcna615594"
+    "date": "2026-12-21",
+    "source": "CBS News Politics",
+    "title": "Senate approves spy authority while defense bill falls short",
+    "url": "https://www.cbsnews.com/news/senate-fisa-ndaa-iran-war/"
    }
   ]
  },
