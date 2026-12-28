@@ -3,8 +3,10 @@ import Foundation
 /// Every address the app reads from or links to, in this one place. An installed app cannot be told a new address
 /// without an update.
 ///
-/// BEFORE THE FIRST APP STORE UPLOAD: replace the two Cloudflare addresses with the domain you own, and set the
-/// privacy and support pages.
+/// The data addresses are free Cloudflare Pages ones (no domain of our own), so those two projects have to stay, even
+/// if a later update moves to a domain.
+///
+/// BEFORE THE FIRST APP STORE UPLOAD: set the privacy and support pages.
 public enum AppAddresses {
     /// The folder of data files. No second copy: the app reads this one source.
     public static let data = URL(string: "https://donna-data.pages.dev/data/") ?? URL(fileURLWithPath: "/")
