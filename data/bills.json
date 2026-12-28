@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T00:32:00Z",
+ "generatedAt": "2026-12-28T00:51:19Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -7437,7 +7437,7 @@
     }
    ],
    "status": "Reported by the Committee on Natural Resources.",
-   "summaryTried": "2026-12-27",
+   "summaryTried": "2026-12-28",
    "listed": [
     {
      "congress": 119,
@@ -7639,7 +7639,7 @@
    "summaryLimit": 600,
    "status": "House voted the bill down under suspension of the rules (two-thirds needed), 117-301.",
    "stalled": "Failed in House, 117-301 (needed two-thirds)",
-   "summaryTried": "2026-12-27",
+   "summaryTried": "2026-12-28",
    "listed": [
     {
      "congress": 119,
@@ -7786,7 +7786,7 @@
    ],
    "status": "House voted the bill down under suspension of the rules (two-thirds needed), 217-206.",
    "stalled": "Failed in House, 217-206 (needed two-thirds)",
-   "summaryTried": "2026-12-27",
+   "summaryTried": "2026-12-28",
    "longTitle": "To amend the definition of youth offender in the District of Columbia, and for other purposes.",
    "titleTried": "2026-12-25",
    "listed": [
@@ -7838,7 +7838,7 @@
    ],
    "status": "House passed the bill, 408-15.",
    "stalled": "",
-   "summaryTried": "2026-12-27",
+   "summaryTried": "2026-12-28",
    "longTitle": "Providing for the concurrence by the House in the Senate amendment to H.R. 6703, with amendments.",
    "titleTried": "2026-12-25",
    "listed": [
@@ -7937,7 +7937,7 @@
     }
    ],
    "status": "Committee voted to report the bill.",
-   "summaryTried": "2026-12-27",
+   "summaryTried": "2026-12-28",
    "listed": [
     {
      "congress": 119,
@@ -7987,7 +7987,7 @@
     }
    ],
    "status": "Committee voted to report the bill.",
-   "summaryTried": "2026-12-27",
+   "summaryTried": "2026-12-28",
    "listed": [
     {
      "congress": 119,
@@ -8226,7 +8226,7 @@
    "presented": true,
    "signed": true,
    "status": "President signed the bill. It became Public Law 119-163.",
-   "summaryTried": "2026-12-27",
+   "summaryTried": "2026-12-28",
    "listed": [
     {
      "congress": 119,
@@ -11170,7 +11170,7 @@
    ],
    "cleared": true,
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-27",
+   "summaryTried": "2026-12-28",
    "listed": [
     {
      "congress": 119,
@@ -11462,7 +11462,7 @@
    ],
    "cleared": true,
    "status": "House passed the bill.",
-   "summaryTried": "2026-12-27",
+   "summaryTried": "2026-12-28",
    "listed": [
     {
      "congress": 119,
@@ -11523,7 +11523,7 @@
    ],
    "cleared": true,
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-27",
+   "summaryTried": "2026-12-28",
    "listed": [
     {
      "congress": 119,
