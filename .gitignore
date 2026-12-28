@@ -7,3 +7,18 @@ xcuserdata/
 .swiftpm/
 worker/.wrangler/
 worker/node_modules/
+
+# Signing files and local secrets: never commit these
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.pem
+*_deploy_key
+*_deploy_key.pub
+.env
+.env.*
+*.env
+.dev.vars
+.dev.vars.*
