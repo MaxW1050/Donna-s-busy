@@ -37,5 +37,8 @@ With these answers Apple's table gives **9+**.
 - **Content rights:** yes, the app shows third-party content and you may use it: public U.S. government records. The
   Figtree font is under the SIL Open Font License, which ships inside the app.
 - **Export compliance:** answered in the app (`ITSAppUsesNonExemptEncryption` is false: only the https built into iOS).
-- **EU trader status:** required to sell in the European Union. A trader's address, phone and email show on the store
-  page. Leaving the EU out at first is the simplest.
+- **EU trader status:** App Store Connect asks every developer to declare it, even one who does not sell in the EU.
+  A trader is someone acting for a trade, business, craft or profession. **Your call:** if you are not one, choose
+  "This is not a trader account": you give no contact details, the app can still be sold in the EU, and EU users are
+  told that consumer protection law does not apply. A trader's address (or P.O. box), phone and email show on the app's
+  EU store pages.
