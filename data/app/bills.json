@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T16:02:22Z",
+ "generatedAt": "2026-12-28T17:31:14Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -5522,8 +5522,12 @@
      }
     }
    ],
+   "longTitle": "A resolution amending the Standing Rules of the Senate to ban sexual relationships between Senators and Senate employees.",
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "longTitle": "A resolution amending the Standing Rules of the Senate to ban sexual relationships between Senators and Senate employees."
+   "voted": {
+    "senate": "2026-12-20"
+   },
+   "stalled": ""
   },
   {
    "id": "sres1012",
