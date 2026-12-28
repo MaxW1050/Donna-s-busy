@@ -48,7 +48,7 @@ No build, lint or install step. `index.html` opens straight from disk. `update_b
 - The list of every bill is not in `data/`: `scripts/update_index.py` replaces the single commit on the `bill-index` branch. Full cards for search results work the same way (`scripts/update_cards.py`, `bill-cards` branch).
 - Each generated `data/*.js` file (what the page loads) has a `.json` twin (what the iPhone app downloads, except the bill list: the app's own is `data/app/bills.json`). `scripts/datafiles.py` keeps them in step.
 - Every workflow runs the unit tests first, so a failing test stops data from publishing.
-- The display rules exist twice: `js/app.js` and `ios/DonnaCore/Sources/DonnaCore/Rules.swift`. `ParityTests` checks the Swift side against `golden.json`. The Swift code may not have been compiled in Xcode, since it was edited without a Mac.
+- The display rules exist twice: `js/app.js` and `ios/DonnaCore/Sources/DonnaCore/Rules.swift`. `ParityTests` checks the Swift side against `golden.json`. `main` built and ran in the Xcode 27.3 simulator on 2026-12-28; Swift edited since then without a Mac is not compiled until someone builds it.
 - Party colors come from `CONTROL` at the top of `js/app.js`, keyed by Congress, and `Control.byCongress` in `Stage.swift`. Add a line to both for each new Congress.
 - Bill numbers repeat each Congress. A 119th bill's id is bare (`hr1`); later ones carry the Congress (`120-hr1`): use `entry_id` in `scripts/update_bills.py`, never type + number. After Jan 3, 2027 the finished list and cards stay on the `bill-index-119` and `bill-cards-119` branches, and the pollers credit only the sitting Congress.
 
