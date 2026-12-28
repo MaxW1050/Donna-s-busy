@@ -33,6 +33,10 @@ struct ProgressLineView: View {
     /// Room above the line for the popup, as the site leaves; grows with the text size.
     @ScaledMetric(relativeTo: .footnote) private var roomWithPopup: CGFloat = 56
     @ScaledMetric(relativeTo: .footnote) private var roomWithoutPopup: CGFloat = 10
+    /// The bubble's widest, growing with its text so large text does not stack it high. The desk popup holds two facts,
+    /// one to a line, so it is wider, as on the site.
+    @ScaledMetric(relativeTo: .footnote) private var oneFactWidth: CGFloat = 180
+    @ScaledMetric(relativeTo: .footnote) private var twoFactWidth: CGFloat = 240
 
     private var isShowingTooltip: Bool {
         activeStation != nil && tip != nil
@@ -56,6 +60,10 @@ struct ProgressLineView: View {
         return meter.stations.count - (meter.joinsPartner ? 2 : 1)
     }
 
+    private func bubbleWidth(_ lines: [[Run]]) -> CGFloat {
+        lines.joined().contains { $0.text.contains("\n") } ? twoFactWidth : oneFactWidth
+    }
+
     private var spokenStatus: String {
         guard let popup = meter.popup else { return meter.stageName }
         return meter.stageName + ". " + popup.runs.map(\.text).joined()
@@ -67,18 +75,58 @@ struct ProgressLineView: View {
     }
 
     var body: some View {
+        // The space above the line: the usual room, or the popup's own height when large text makes it taller than that.
+        // A tapped tooltip does not change it, so the card does not jump.
+        VStack(spacing: 0) {
+            ZStack(alignment: .top) {
+                Color.clear.frame(height: topSpace)
+                if let popup = meter.popup {
+                    StationTip(lines: [popup.runs])
+                        .frame(maxWidth: bubbleWidth([popup.runs]))
+                        .padding(.horizontal, 8)
+                        .padding(.bottom, 6)
+                        .hidden()
+                        .accessibilityHidden(true)
+                }
+            }
+            line
+        }
+        .onScrollVisibilityChange(threshold: 0.35) { visible in
+            visibilityChanged(visible)
+        }
+        .onAppear(perform: startFinishedIfOnScreen)
+        .onDisappear {
+            tracker?.leave(trackerKey)
+        }
+        .task {
+            await playIfNoVisibilityReport()
+        }
+        .task(id: phase) {
+            await finishWhenPlayed()
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("\(title) progress")
+        .accessibilityValue(spokenStatus)
+    }
+
+    /// The track, its names and their tap areas.
+    private var line: some View {
         let animation = LineAnimation(timeline: LineTimeline(meter: meter), phase: phase, reduceMotion: reduceMotion, onScreen: isOnScreen)
-        VStack(spacing: 6) {
+        // Worked out once, not for every frame.
+        let shownBubble = bubble
+        let shownWidth = shownBubble.map { bubbleWidth($0.lines) } ?? oneFactWidth
+        return VStack(spacing: 6) {
             TimelineView(.animation(paused: !phase.isPlaying)) { context in
                 let frame = animation.frame(at: context.date)
                 LineTrackView(
                     meter: meter,
-                    bubble: bubble,
+                    bubble: shownBubble,
                     frame: frame,
                     pulses: animation.pulses,
                     reduceMotion: reduceMotion,
                     shownThrough: shownThrough,
-                    bubbleReveal: isShowingTooltip ? 1 : frame.popup
+                    bubbleReveal: isShowingTooltip ? 1 : frame.popup,
+                    bubbleWidth: shownWidth
                 )
             }
             .anchorPreference(key: LineMarksKey.self, value: .bounds) { anchor in
@@ -98,23 +146,6 @@ struct ProgressLineView: View {
         .overlay {
             StationHitsView(stations: meter.stations, shownThrough: shownThrough, onSelect: onSelect)
         }
-        .padding(.top, topSpace)
-        .onScrollVisibilityChange(threshold: 0.35) { visible in
-            visibilityChanged(visible)
-        }
-        .onAppear(perform: startFinishedIfOnScreen)
-        .onDisappear {
-            tracker?.leave(trackerKey)
-        }
-        .task {
-            await playIfNoVisibilityReport()
-        }
-        .task(id: phase) {
-            await finishWhenPlayed()
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("\(title) progress")
-        .accessibilityValue(spokenStatus)
     }
 
     /// A line re-created while it is already on screen (after the list was rebuilt) is not replayed.

@@ -18,6 +18,7 @@ struct BillCardView: View {
     let onShowCard: (String) -> Void
 
     @State private var metrics = CompanionMetrics()
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// The station of this card's own line whose tooltip is showing, if any.
     private var activeStation: Int? {
@@ -40,7 +41,8 @@ struct BillCardView: View {
                     .font(Theme.font(22, .bold, relativeTo: .title3))
                     .tracking(-0.22)
                     .foregroundStyle(Theme.ink)
-                    .lineLimit(3)
+                    // Three lines, except at the accessibility text sizes, where that would cut most names short.
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 3)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 14)
                     .accessibilityAddTraits(.isHeader)

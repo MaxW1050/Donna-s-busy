@@ -66,6 +66,11 @@ enum Theme {
         .custom(fontName(for: weight), size: size, relativeTo: style)
     }
 
+    /// Figtree at exactly this size, for text whose size is worked out from the room it has.
+    static func font(fixedSize size: CGFloat, _ weight: Font.Weight) -> Font {
+        .custom(fontName(for: weight), fixedSize: size)
+    }
+
     private static func fontName(for weight: Font.Weight) -> String {
         switch weight {
         case .medium: "Figtree-Medium"

@@ -6,6 +6,8 @@ struct StepsSheet: View {
     /// When each Congress shown ends, or ended.
     let congressEnds: String
     @Environment(\.dismiss) private var dismiss
+    /// The circle behind a step's number, growing with the number.
+    @ScaledMetric(relativeTo: .caption) private var numberCircle: CGFloat = 22
 
     var body: some View {
         NavigationStack {
@@ -40,7 +42,7 @@ struct StepsSheet: View {
                             Text("\(stage.rawValue + 1)")
                                 .font(Theme.font(12, .bold, relativeTo: .caption))
                                 .foregroundStyle(Theme.surface)
-                                .frame(width: 22, height: 22)
+                                .frame(width: numberCircle, height: numberCircle)
                                 .background(Theme.accent, in: .circle)
                             Text(description(of: stage))
                                 .font(Theme.font(14, .regular, relativeTo: .subheadline))

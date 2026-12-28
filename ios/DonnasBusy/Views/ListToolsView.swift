@@ -14,7 +14,8 @@ struct ListToolsView: View {
                 HStack(spacing: 12) {
                     listName
                     Spacer(minLength: 0)
-                    chamberMenu
+                    // At its full width, so that a row too narrow for it stacks instead of wrapping it.
+                    chamberMenu.fixedSize()
                 }
                 VStack(alignment: .leading, spacing: 6) {
                     listName
