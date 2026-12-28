@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T17:31:14Z",
+ "generatedAt": "2026-12-28T21:04:14Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -1716,6 +1716,178 @@
   }
  ],
  "bills": [
+  {
+   "id": "hr8481",
+   "congress": 119,
+   "number": "H.R. 8481",
+   "origin": "house",
+   "title": "Kayleigh’s Law Act of 2026",
+   "summary": "This bill establishes a federal statutory framework to require federal courts to issue an order prohibiting contact with a victim (i.e., a no-contact order) in the case of a defendant who is convicted of certain violent crimes or sex crimes. Specifically, in the case of a defendant convicted of a felony offense that is a crime of violence or that involves a sexual act or sexual conduct, on a motion by the victim or federal government, the court must issue a no-contact order. Sponsored by Rep. Abraham Hamadeh (R-AZ).",
+   "stage": "second",
+   "updated": "2026-12-21",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Abraham Hamadeh (R-AZ), Apr 23, 2026.",
+    "committee": "Committee voted to report the bill, 23-0, Jun 3, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, Aug 31, 2026.",
+    "second": "Senate passed the bill without amendment by voice vote, Dec 18, 2026.",
+    "law": "Presented to the President, Dec 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8481",
+   "events": [
+    {
+     "date": "2026-04-23",
+     "text": "Introduced in the House by Rep. Abraham Hamadeh (R-AZ).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8481/all-actions"
+     }
+    },
+    {
+     "date": "2026-06-03",
+     "text": "Committee voted to report the bill, 23-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8481/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-06",
+     "text": "Reported by the Committee on Judiciary.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8481/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-31",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8481/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Discharged from committee.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8481/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Senate passed the bill without amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8481/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8481/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "signed": true,
+   "status": "Presented to the President.",
+   "signBy": "",
+   "voted": {
+    "house": "2026-08-31",
+    "senate": "2026-12-18"
+   },
+   "twin": {
+    "id": "s5372",
+    "number": "S. 5372",
+    "origin": "senate",
+    "title": "Kayleigh’s Law Act of 2026",
+    "stage": "introduced",
+    "updated": "2026-08-07",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Mike Lee (R-UT), Aug 7, 2026.",
+     "committee": "Referred to the Committee on the Judiciary, Aug 7, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5372",
+    "status": "Introduced in the Senate by Sen. Mike Lee (R-UT).",
+    "stalled": "",
+    "how": "text"
+   }
+  },
+  {
+   "id": "hr9237",
+   "congress": 119,
+   "number": "H.R. 9237",
+   "origin": "house",
+   "title": "Major Richard Star Take Care of America’s Veterans Act",
+   "summary": "This bill addresses veterans’ benefits, health care, counseling, Department of Veterans Affairs (VA) personnel, VA infrastructure, and the Veterans Community Care Program (VCCP). Sponsored by Rep. Mike Bost (R-IL).",
+   "stage": "second",
+   "updated": "2026-12-21",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Mike Bost (R-IL), Jun 10, 2026.",
+    "first": "House agreed to the Senate amendment, 372-51, Dec 16, 2026.",
+    "second": "Senate passed the bill with an amendment by voice vote, Dec 11, 2026.",
+    "law": "Presented to the President, Dec 21, 2026.",
+    "committee": "Skipped. No committee vote."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9237",
+   "events": [
+    {
+     "date": "2026-06-10",
+     "text": "Introduced in the House by Rep. Mike Bost (R-IL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9237/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-11",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9237/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-11",
+     "text": "Senate passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9237/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "House agreed to the Senate amendment, 372-51.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9237/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-21",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9237/all-actions"
+     }
+    }
+   ],
+   "cleared": true,
+   "presented": true,
+   "signed": true,
+   "status": "Presented to the President.",
+   "signBy": "",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-11"
+   }
+  },
   {
    "id": "hr3164",
    "congress": 119,
@@ -3617,192 +3789,6 @@
    }
   },
   {
-   "id": "hr2306",
-   "congress": 119,
-   "number": "H.R. 2306",
-   "origin": "house",
-   "title": "Adams Memorial-Great American Heroes Act",
-   "summary": "This bill extends through 2033 the Adams Memorial Commission, whose purpose is to establish a permanent memorial in Washington, DC, to honor John Adams and his legacy. The bill specifies that the Adams Memorial shall be located within the area specified by the Adams Memorial Commission in a February 25, 2025, map (i.e., south of the White House, adjacent to Ellipse Road and near Pennsylvania Avenue and 15th Street, Northwest). The bill requires the Commission to submit a report to Congress containing the final design of the Adams Memorial. Sponsored by Rep. John Moolenaar (R-MI).",
-   "stage": "second",
-   "updated": "2026-12-22",
-   "next": "Presented to the President. Awaiting a signature.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. John Moolenaar (R-MI), Mar 24, 2025.",
-    "committee": "Committee voted to report the bill by unanimous consent, Sep 17, 2025.",
-    "first": "House agreed to the Senate amendment by voice vote, Dec 16, 2026.",
-    "second": "Senate passed the bill with an amendment by unanimous consent, Dec 10, 2026.",
-    "law": "Presented to the President, Dec 22, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2306",
-   "events": [
-    {
-     "date": "2025-03-24",
-     "text": "Introduced in the House by Rep. John Moolenaar (R-MI).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2306/all-actions"
-     }
-    },
-    {
-     "date": "2025-09-17",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2306/all-actions"
-     }
-    },
-    {
-     "date": "2025-10-31",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2306/all-actions"
-     }
-    },
-    {
-     "date": "2025-12-09",
-     "text": "House passed the bill with an amendment by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2306/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-30",
-     "text": "Committee voted to report the bill.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2306/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-10",
-     "text": "Senate passed the bill with an amendment by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2306/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-16",
-     "text": "House agreed to the Senate amendment by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2306/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-22",
-     "text": "Presented to the President.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2306/all-actions"
-     }
-    }
-   ],
-   "cleared": true,
-   "presented": true,
-   "status": "Presented to the President.",
-   "signBy": "2027-01-02"
-  },
-  {
-   "id": "hr2317",
-   "congress": 119,
-   "number": "H.R. 2317",
-   "origin": "house",
-   "title": "Northern Nevada Economic Development and Conservation Act of 2026",
-   "summary": "This bill provides for the designation, conveyance, exchange, sale, or disposal of certain federal lands in Nevada. Additionally, federal land in Utah must be conveyed upon request to the city of St. George or the Washington County Water Conservancy District. Sponsored by Rep. Mark Amodei (R-NV).",
-   "stage": "second",
-   "updated": "2026-12-22",
-   "next": "Presented to the President. Awaiting a signature.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Mark Amodei (R-NV), Mar 25, 2025.",
-    "committee": "Committee voted to report the bill, 23-12, Jul 15, 2026.",
-    "first": "House agreed to the Senate amendment, Dec 16, 2026.",
-    "second": "Senate agreed to the House amendment by unanimous consent, Dec 18, 2026.",
-    "law": "Presented to the President, Dec 22, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2317",
-   "events": [
-    {
-     "date": "2025-03-25",
-     "text": "Introduced in the House by Rep. Mark Amodei (R-NV).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
-     }
-    },
-    {
-     "date": "2026-07-15",
-     "text": "Committee voted to report the bill, 23-12.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-10",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-14",
-     "text": "House passed the bill with an amendment by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-01",
-     "text": "Committee voted to report the bill.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-03",
-     "text": "Senate passed the bill with an amendment by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-16",
-     "text": "House agreed to the Senate amendment.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-18",
-     "text": "Senate agreed to the House amendment by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-22",
-     "text": "Presented to the President.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2317/all-actions"
-     }
-    }
-   ],
-   "cleared": true,
-   "presented": true,
-   "status": "Presented to the President.",
-   "signBy": "2027-01-02"
-  },
-  {
    "id": "hr1829",
    "congress": 119,
    "number": "H.R. 1829",
@@ -5441,7 +5427,11 @@
      }
     }
    ],
-   "status": "Senate passed the bill with an amendment by unanimous consent."
+   "status": "Senate passed the bill with an amendment by unanimous consent.",
+   "voted": {
+    "senate": "2026-12-20"
+   },
+   "stalled": ""
   },
   {
    "id": "sres977",
@@ -5485,8 +5475,12 @@
      }
     }
    ],
+   "longTitle": "A resolution recognizing the 85th anniversary of the Civil Air Patrol.",
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "longTitle": "A resolution recognizing the 85th anniversary of the Civil Air Patrol."
+   "voted": {
+    "senate": "2026-12-20"
+   },
+   "stalled": ""
   },
   {
    "id": "sres1011",
@@ -5563,8 +5557,12 @@
      }
     }
    ],
+   "longTitle": "A resolution honoring the courage and humanitarian legacy of Archbishop Damaskinos of Athens during the Holocaust.",
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "longTitle": "A resolution honoring the courage and humanitarian legacy of Archbishop Damaskinos of Athens during the Holocaust."
+   "voted": {
+    "senate": "2026-12-20"
+   },
+   "stalled": ""
   },
   {
    "id": "hr1919",
