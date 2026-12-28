@@ -1,11 +1,11 @@
 {
- "checkedAt": "2026-12-27T18:18:38Z",
+ "checkedAt": "2026-12-28T05:18:34Z",
  "counts": {
   "hjres78": 1,
   "hr11270": 28,
-  "hr185": 4,
-  "hr8800": 5,
-  "s4784": 5
+  "hr185": 2,
+  "hr8800": 3,
+  "s4784": 3
  },
  "headlines": {
   "hjres78": [
@@ -48,12 +48,6 @@
     "source": "The Hill",
     "title": "Majority believes Trump vetoed Epstein bill to protect himself, others: Poll",
     "url": "https://thehill.com/homenews/administration/6300099-trump-epstein-files-disapproval/"
-   },
-   {
-    "date": "2026-12-20",
-    "source": "NBC News Politics",
-    "title": "Thomas Massie dismisses Trump’s attacks on the new Epstein files law",
-    "url": "https://www.nbcnews.com/politics/congress/thomas-massie-trump-epstein-files-veto-override-rcna615611"
    }
   ],
   "hr8800": [
