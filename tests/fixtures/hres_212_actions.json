@@ -1,60 +1,68 @@
 {
- "actions": [
-  {
-   "actionCode": "H38310",
-   "actionDate": "2025-03-11",
-   "actionTime": "14:15:53",
-   "sourceSystem": {
-    "code": 2,
-    "name": "House floor actions"
-   },
-   "text": "Motion to reconsider laid on the table Agreed to without objection.",
-   "type": "Floor"
-  },
-  {
-   "actionCode": "H37100",
-   "actionDate": "2025-03-11",
-   "actionTime": "14:15:47",
-   "sourceSystem": {
-    "code": 2,
-    "name": "House floor actions"
-   },
-   "text": "On agreeing to the resolution Agreed to without objection. (text: CR H1093)",
-   "type": "Floor"
-  },
-  {
-   "actionCode": "8000",
-   "actionDate": "2025-03-11",
-   "actionTime": "14:15:47",
-   "sourceSystem": {
-    "code": 9,
-    "name": "Library of Congress"
-   },
-   "text": "Passed/agreed to in House: On agreeing to the resolution Agreed to without objection. (text: CR H1093)",
-   "type": "Floor"
-  },
-  {
-   "actionCode": "H30000",
-   "actionDate": "2025-03-11",
-   "actionTime": "14:14:47",
-   "sourceSystem": {
-    "code": 2,
-    "name": "House floor actions"
-   },
-   "text": "Considered as privileged matter. (consideration: CR H1093)",
-   "type": "Floor"
-  },
-  {
-   "actionCode": "Intro-H",
-   "actionDate": "2025-03-11",
-   "sourceSystem": {
-    "code": 9,
-    "name": "Library of Congress"
-   },
-   "type": "IntroReferral"
-  }
- ],
- "pagination": {
-  "count": 5
- }
+    "actions": [
+        {
+            "actionCode": "H38310",
+            "actionDate": "2025-03-11",
+            "actionTime": "14:15:53",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Motion to reconsider laid on the table Agreed to without objection.",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H37100",
+            "actionDate": "2025-03-11",
+            "actionTime": "14:15:47",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "On agreeing to the resolution Agreed to without objection. (text: CR H1093)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "8000",
+            "actionDate": "2025-03-11",
+            "actionTime": "14:15:47",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "text": "Passed/agreed to in House: On agreeing to the resolution Agreed to without objection. (text: CR H1093)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "H30000",
+            "actionDate": "2025-03-11",
+            "actionTime": "14:14:47",
+            "sourceSystem": {
+                "code": 2,
+                "name": "House floor actions"
+            },
+            "text": "Considered as privileged matter. (consideration: CR H1093)",
+            "type": "Floor"
+        },
+        {
+            "actionCode": "Intro-H",
+            "actionDate": "2025-03-11",
+            "sourceSystem": {
+                "code": 9,
+                "name": "Library of Congress"
+            },
+            "type": "IntroReferral"
+        }
+    ],
+    "pagination": {
+        "count": 5
+    },
+    "request": {
+        "billNumber": "212",
+        "billType": "hres",
+        "billUrl": "https://api.congress.gov/v3/bill/119/hres/212?format=json",
+        "congress": "119",
+        "contentType": "application/json",
+        "format": "json"
+    }
 }
