@@ -48,7 +48,9 @@ names it; the keys you have today keep working; and the deploy key line does not
 - Known before this change: **Full cards for search** was failing on December 27, 2026 ("Every bill failed to
   update"). That is a data bug, not a key problem. For that job, check only that the log does not say
   `CONGRESS_API_KEY is not set`.
-- Undo: revert the pull request.
+- Undo: revert the pull request. After step 4 or 8 this alone would stop the jobs: the reverted workflows read only
+  repository secrets and push with the job's own token. First disable step 8's ruleset, then add the repository
+  secrets back (step 4's undo).
 
 ## 3. Put the keys in environments
 
