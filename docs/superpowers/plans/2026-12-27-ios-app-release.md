@@ -54,12 +54,12 @@ No one else can do these, because they need your accounts, your money, your Mac 
 ## Questions for you
 
 You have not told me you reviewed the design line by line, so item 1 matters. Items 3 to 8 come from the design's
-"Getting the repository ready for release" section, which is marked **proposed**. Nothing here is agreed until you say.
+"Getting the repository ready for release" section, which is marked **proposed**. Apart from item 2, nothing here is agreed until you say.
 
 | # | Question | My recommendation |
 |---|---|---|
 | 1 | Is the design right? The app would open on "Recently moved", lose the Media buzz sort and headlines, and hear of Senate voice votes, signings and vetoes later. | Yes |
-| 2 | How much GitHub separation? (next section) | Levels 1 and 2 |
+| 2 | How much GitHub separation? (next section) | **Decided:** levels 1 and 2 |
 | 3 | Buy a domain, and have the app read only from it? | Yes |
 | 4 | App name, icon and Apple identifier (now `io.github.maxw1050.DonnasBusy`). The identifier is fixed once you upload. | Base the identifier on the new domain |
 | 5 | Licence: may others reuse the code? | No licence file, which keeps your rights. Add one only if you want reuse |
@@ -87,7 +87,8 @@ What level 2 does **not** do: it is not a second reviewer. Anything signed in as
 merge it, or change the rule. It stops accidents and simple misuse, and leaves a record. Two-factor sign-in is what
 protects the account itself.
 
-**Please confirm:** levels 1 and 2, only level 1, or did you mean something else by separation?
+**Decided (you, December 2026):** levels 1 and 2. The repository stays public. If deploy keys turn out not to be
+available as a bypass (step 1B checks first), stay at level 1 and tell you.
 
 ---
 
