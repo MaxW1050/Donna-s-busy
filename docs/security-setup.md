@@ -177,7 +177,8 @@ pull request but still cannot delete or force-push `main`.
 
 ## Old branches (listed December 27, 2026; nothing was deleted)
 
-76 branches. `main`, `bill-index` and `bill-cards` are in use: keep them.
+76 branches when listed; more have been added and some have new commits since, so **check each branch again before
+deleting it**. `main`, `bill-index` and `bill-cards` are in use: keep them.
 
 **Merged pull request, and nothing newer on the branch (42).** Safe to delete once you have looked.
 
