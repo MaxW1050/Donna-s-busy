@@ -52,7 +52,7 @@ final class ParityTests: XCTestCase {
 
     /// The page's usual state, and the rarer ones (vetoes, rejected bills, a scheduled vote, a chamber in session).
     override func setUpWithError() throws {
-        cases = try [
+        cases = [
             try load(name: "main", golden: "golden", folder: nil),
             try load(name: "edge", golden: "golden-edge", folder: "edge"),
             try load(name: "expired", golden: "golden-expired", folder: "expired"),
