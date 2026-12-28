@@ -17,8 +17,8 @@ October 16, 2026) on December 27, 2026.
       SDK from April 2027).
 - [ ] **On a real iPhone** (2.1): run it, airplane mode on first launch, large text, VoiceOver, Reduce Motion. Look
       for the privacy manifest in Xcode's privacy report when you archive.
-- [x] **iPad** (2.4.1): runs in a phone-shaped window in the iPad (A16) simulator. iPad's window buttons sit over the
-      top-left corner of the app there.
+- [x] **iPad** (2.4.1): runs in a phone-shaped window in the iPad (A16) simulator, and the title sits below iPad's
+      window buttons (December 28, 2026). Not checked: the window expanded or rotated.
 - [ ] **Apple Developer Program**, 99 USD a year. Your legal name shows as the seller.
 
 ## Then, in App Store Connect

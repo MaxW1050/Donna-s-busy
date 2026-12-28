@@ -13,6 +13,9 @@ struct BillListView: View {
     @State private var scrollTarget: String?
     @State private var lineTracker = LineTracker()
     @State private var showingSteps = false
+    /// How far the window buttons iPadOS draws over the top-left corner reach below the safe area. This iPhone app
+    /// gets them on iPad; 0 on iPhone.
+    @State private var windowControlsHeight: CGFloat = 0
 
     var body: some View {
         let sections = model.movedSections
@@ -88,8 +91,17 @@ struct BillListView: View {
         .refreshable {
             await model.refresh()
         }
+        // Solid behind the status bar, and behind iPad's window buttons, so nothing scrolls under either.
         .safeAreaInset(edge: .top, spacing: 0) {
-            Color.clear.frame(height: 0).background(Theme.bg)
+            Color.clear.frame(height: windowControlsHeight).background(Theme.bg)
+        }
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            guard #available(iOS 26.0, *) else { return 0 }
+            // A rounded screen or window has the same inset in both top corners: only window buttons deepen one.
+            let corners = proxy.containerCornerInsets
+            return max(0, corners.topLeading.height - max(corners.topTrailing.height, proxy.safeAreaInsets.top))
+        } action: { height in
+            windowControlsHeight = height
         }
         .sheet(isPresented: $showingSteps) {
             StepsSheet(congressEnds: model.rules.congressEnds)

@@ -12,6 +12,7 @@ struct SummaryView: View {
     /// The text's height as shown and in full. More is offered only when two lines cut it off.
     @State private var shownHeight: CGFloat = 0
     @State private var fullHeight: CGFloat = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let summary = bill.summary ?? ""
@@ -63,8 +64,9 @@ struct SummaryView: View {
                     .contentShape(.rect)
             }
             .buttonStyle(.plain)
-            // The 44 point tap area reaches into the empty room above the line.
-            .padding(.bottom, -12)
+            // The 44 point tap area reaches into the empty room above the line. At the accessibility text sizes the
+            // word itself fills the button, so it takes its own room.
+            .padding(.bottom, typeSize.isAccessibilitySize ? 0 : -12)
             .accessibilityValue(isOpen ? "Expanded" : "Collapsed")
         }
     }

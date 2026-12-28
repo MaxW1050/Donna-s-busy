@@ -13,6 +13,8 @@ struct LineTrackView: View {
     let shownThrough: Int
     /// 0 to 1: how far the bubble has faded and slid in. A tapped tooltip is always 1; the popup fades in after the line.
     let bubbleReveal: Double
+    /// The bubble's widest (see `ProgressLineView`); it is never wider than the line.
+    let bubbleWidth: CGFloat
 
     var body: some View {
         GeometryReader { proxy in
@@ -21,9 +23,7 @@ struct LineTrackView: View {
                 .overlay(alignment: .topLeading) {
                     if let bubble {
                         let fraction = (CGFloat(bubble.station) + 0.5) / CGFloat(max(meter.stations.count, 1))
-                        // The desk popup holds two facts, one to a line, so it is wider, as on the site.
-                        let twoFacts = bubble.lines.joined().contains { $0.text.contains("\n") }
-                        BubbleLayout(anchorFraction: fraction, maxWidth: twoFacts ? 240 : 180) {
+                        BubbleLayout(anchorFraction: fraction, maxWidth: bubbleWidth) {
                             StationTip(lines: bubble.lines, muted: bubble.muted)
                             BubblePointer()
                                 .fill(Theme.tipBackground)
