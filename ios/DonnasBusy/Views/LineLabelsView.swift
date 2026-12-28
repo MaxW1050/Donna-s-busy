@@ -22,11 +22,15 @@ struct LineLabelsView: View {
             ForEach(stations.indices, id: \.self) { index in
                 let station = stations[index]
                 Text(station.label)
-                    .font(Theme.font(11, station.labelCurrent ? .bold : .medium, relativeTo: .caption2))
+                    .font(Theme.font(13, station.labelCurrent ? .bold : .medium, relativeTo: .caption2))
                     .foregroundStyle(station.labelDone && lit ? Theme.ink : Theme.muted)
                     .animation(animates ? .easeOut(duration: 0.3).delay(duration * station.at) : nil, value: lit)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+                    // Never under 11 points. Five labels share one row and already fill it at the default text size,
+                    // so they grow no further; at the accessibility text sizes a long press shows one large.
+                    .minimumScaleFactor(0.85)
+                    .dynamicTypeSize(...DynamicTypeSize.large)
+                    .accessibilityShowsLargeContentViewer()
                     .anchorPreference(key: LineMarksKey.self, value: .bounds) { anchor in
                         marks(for: index == 0 ? .firstLabel : nil, anchor)
                     }

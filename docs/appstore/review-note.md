@@ -16,7 +16,8 @@ TO TRY IT:
 2. Tap a station on a bill's line to see what happened at that step.
 3. Open "History" under a bill, or "View companion" where a bill has one.
 4. Search by bill number or title.
-5. Pull down to refresh. In airplane mode the app shows its saved or built-in copy.
+5. Tap the share button on a bill to send its title and Congress.gov page.
+6. Pull down to refresh. In airplane mode the app shows its saved or built-in copy.
 
 The app is native SwiftUI. Its five-station progress lines, companion bill view and offline copy are built into the app; it is not a web view.
 

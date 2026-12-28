@@ -12,12 +12,13 @@ October 16, 2026) on December 27, 2026.
 - [ ] **Icon** (2.1: no placeholders). Pick one in `icon-options/` and copy it over
       `ios/DonnasBusy/Assets.xcassets/AppIcon.appiconset/AppIcon.png`.
 - [ ] **Bundle identifier.** `ios/DonnasBusy.xcodeproj` still has the old one. It cannot change after the first upload.
-- [ ] **The rest of the screens.** The app built and ran in the Xcode 27.3 simulator on December 28, 2026, and the main
-      list and "How it works" displayed. Search results, an opened History and the chamber filter's menu have not been
-      tried. Uploads need Xcode 26 or later (Apple says iOS 27 SDK from April 2027).
+- [x] **Screens in the simulator** (December 28, 2026, Xcode 27.3): the list, search, the chamber filter's menu, an opened
+      History, Share, the largest text sizes and Increase Contrast. Uploads need Xcode 26 or later (Apple says iOS 27
+      SDK from April 2027).
 - [ ] **On a real iPhone** (2.1): run it, airplane mode on first launch, large text, VoiceOver, Reduce Motion. Look
       for the privacy manifest in Xcode's privacy report when you archive.
-- [ ] **iPad** (2.4.1): reviewers may run the iPhone app on an iPad. Try it in the iPad simulator.
+- [x] **iPad** (2.4.1): runs in a phone-shaped window in the iPad (A16) simulator. iPad's window buttons sit over the
+      top-left corner of the app there.
 - [ ] **Apple Developer Program**, 99 USD a year. Your legal name shows as the seller.
 
 ## Then, in App Store Connect

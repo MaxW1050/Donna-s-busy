@@ -1,6 +1,6 @@
 # Donna's busy for iPhone
 
-A native SwiftUI app that shows the same bills as the website, the same way, without anything from the news: no
+A native SwiftUI app that shows the same bills as the website, the same way (plus a Share button on each bill), without anything from the news: no
 headlines, no Media buzz order and no "per news reports" lines. It opens on Recently moved.
 
 ## Run it
