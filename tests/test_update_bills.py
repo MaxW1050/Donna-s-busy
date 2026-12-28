@@ -38,6 +38,15 @@ class PassageWordingTests(unittest.TestCase):
                                     "without amendment by Unanimous Consent."), "first")
 
 
+class WordlessActionTests(unittest.TestCase):
+    """Congress.gov can list an action with no text, such as the "Intro-H" entry of H.Res. 212."""
+
+    def test_the_bill_is_still_built(self):
+        card = build("hres", 212)
+        self.assertEqual(card["stage"], "first")
+        self.assertEqual(card["status"], "House passed the bill.")
+
+
 SENATE_CLOTURE = ("Cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 49 - 50. "
                   "Record Vote Number: 234. (CR S4706)")
 SUSPENSION = ("On motion to suspend the rules and pass the bill Failed by the Yeas and Nays: (2/3 required): 205 - 216 "

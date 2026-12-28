@@ -141,6 +141,11 @@ def fetch_text(url):
     return _open(req).decode("utf-8", "replace")
 
 
+def worded(actions):
+    """The actions that say something. Congress.gov can list one with no text at all, such as H.Res. 212's "Intro-H"."""
+    return [a for a in actions if a.get("text")]
+
+
 def fetch_actions(congress, btype, number):
     actions, offset = [], 0
     while True:
@@ -150,7 +155,7 @@ def fetch_actions(congress, btype, number):
             break
         offset += 250
     # The API lists newest first. Work oldest to newest, keeping the API order within a day.
-    return sorted(reversed(actions), key=lambda a: a["actionDate"])
+    return sorted(reversed(worded(actions)), key=lambda a: a["actionDate"])
 
 
 # ------------------------------------------------------------ companion bills

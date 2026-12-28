@@ -108,7 +108,7 @@ class Api:
     def __call__(self, path, **params):
         self.calls.append((path, params))
         if path.endswith("/actions"):
-            return {"actions": [{"text": t} for t in self.actions]}
+            return {"actions": [{"text": t} if t else {} for t in self.actions]}  # "" is an entry with no text
         at = params["offset"]
         if path.startswith("law/"):
             return {"bills": self.laws[at:at + self.page], "pagination": {"count": len(self.laws)}}
@@ -182,6 +182,12 @@ class EnactedAndVetoedTests(unittest.TestCase):
     def test_that_action_without_a_veto_marks_nothing(self):
         api = Api([bill(131, NOTIFY)], actions=["Passed/agreed to in House."])
         self.assertEqual(build(None, api)["bills"][0][5:], ["introduced"])
+
+    def test_an_action_with_no_text_does_not_stop_either_veto_check(self):
+        listed = build(None, Api([bill(1, "Became Public Law No: 119-1.")], laws=[bill(1)], actions=[""]))
+        self.assertEqual(listed["bills"][0][5:], ["law", ""])
+        listed = build(None, Api([bill(131, NOTIFY)], actions=["", "Vetoed by President."]))
+        self.assertEqual(listed["bills"][0][5:], ["second", "veto"])
 
     def test_an_unsigned_bill_is_marked_pocket_vetoed_only_once_congress_has_adjourned(self):
         sent = bill(1, "Presented to President.")

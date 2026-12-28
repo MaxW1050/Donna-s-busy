@@ -142,7 +142,7 @@ def mark_vetoes(rows, congress, today, fetch, pause):
         veto = None
         if AFTER_VETO.search(row[4]):
             time.sleep(pause)
-            actions = fetch(f"bill/{congress}/{key[0]}/{key[1]}/actions", limit=250)["actions"]
+            actions = ub.worded(fetch(f"bill/{congress}/{key[0]}/{key[1]}/actions", limit=250)["actions"])
             if any(re.match(r"(Pocket )?Vetoed by President", a["text"], re.I) for a in actions):
                 veto = "veto"
         # still "presented" after the window closed on an adjourned Congress: it was not signed, and cannot become law
@@ -159,7 +159,7 @@ def mark_overrides(rows, congress, fetch, pause):
                        key=lambda key: rows[key][3], reverse=True)
     for key in unchecked[:LAW_CHECKS]:
         time.sleep(pause)
-        actions = fetch(f"bill/{congress}/{key[0]}/{key[1]}/actions", limit=250)["actions"]
+        actions = ub.worded(fetch(f"bill/{congress}/{key[0]}/{key[1]}/actions", limit=250)["actions"])
         vetoed = any(re.search(r"^Vetoed by President|over veto", a["text"], re.I) for a in actions)
         rows[key] = rows[key][:6] + ["override" if vetoed else ""]
 
