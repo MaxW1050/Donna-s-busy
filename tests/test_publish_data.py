@@ -39,6 +39,7 @@ class PublishTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         (self.root / "data").mkdir()
         for name in pd.DATA_FILES:
+            (self.root / "data" / name).parent.mkdir(exist_ok=True)
             (self.root / "data" / name).write_text("contents of " + name)
         for name, stamp in (("bills.json", "generatedAt"), ("live.json", "checkedAt"), ("buzz.json", "checkedAt")):
             (self.root / "data" / name).write_text(json.dumps({stamp: "2026-12-20T0%d:00:00Z" % len(name.split(".")[0]), "file": name}))
@@ -50,6 +51,9 @@ class PublishTests(unittest.TestCase):
     def test_the_set_is_the_page_files_plus_the_two_branch_files(self):
         self.assertEqual(sorted(self.files()), sorted("/data/" + n for n in pd.DATA_FILES + ("index.json", "cards.json", "stamps.json")))
         self.assertEqual(self.files()["/data/index.json"], b'{"list":1}')
+
+    def test_app_file_is_published(self):
+        self.assertIn("/data/app/bills.json", self.files())
 
     def test_search_gets_the_names_people_use_for_bills(self):
         self.assertLessEqual({"/data/names.json", "/data/common_names.json"}, set(self.files()))

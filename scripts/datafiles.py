@@ -13,6 +13,11 @@ def read_js(path, prefix):
         return None
 
 
+def as_json(payload):
+    """The text of a .json data file."""
+    return json.dumps(payload, indent=1, ensure_ascii=False) + "\n"
+
+
 def mirror_json(path, prefix):
     """Write the payload of `path` to the .json file beside it, when it differs. Returns whether it wrote. Run at the
     end of every run, so the copy catches up even on a run that changed nothing."""
@@ -20,7 +25,7 @@ def mirror_json(path, prefix):
     if payload is None:
         return False
     out = path.with_suffix(".json")
-    text = json.dumps(payload, indent=1, ensure_ascii=False) + "\n"
+    text = as_json(payload)
     try:
         if out.read_text(encoding="utf-8") == text:
             return False

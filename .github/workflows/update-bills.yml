@@ -37,8 +37,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -n "$(git status --porcelain data/bills.js data/bills.json data/twins.json)" ]; then
-            git add data/bills.js data/bills.json data/twins.json
+          if [ -n "$(git status --porcelain data/bills.js data/bills.json data/app/bills.json data/twins.json)" ]; then
+            git add data/bills.js data/bills.json data/app/bills.json data/twins.json
             git commit -m "Update bill data"
             # The live-notes job also pushes to this branch, so rebase and retry.
             pushed=""
