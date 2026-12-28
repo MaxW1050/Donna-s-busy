@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T01:58:43Z",
+ "generatedAt": "2026-12-28T15:58:00Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -910,7 +910,7 @@
    "number": "S. 1514",
    "origin": "senate",
    "title": "Quinault Indian Nation Land Transfer Act",
-   "summary": "This bill administratively transfers approximately 72 acres of specified lands in Washington from the U.S. Forest Service to the Department of the Interior. Interior must take this land into trust for the benefit of the Quinault Indian Nation. Sponsored by Sen. Maria Cantwell (D-WA).",
+   "summary": "This bill administratively transfers approximately 72 acres of specified lands in Washington from the U.S. Forest Service to the Department of the Interior. Interior must take this land into trust for the benefit of the Quinault Indian Nation. Land taken into trust shall be part of the tribe's reservation. The bill prohibits gaming on the land taken into trust. Sponsored by Sen. Maria Cantwell (D-WA).",
    "stage": "second",
    "updated": "2026-12-22",
    "next": "Presented to the President. Awaiting a signature.",
@@ -984,7 +984,8 @@
     "status": "House passed the bill by voice vote.",
     "how": "text"
    },
-   "summaryTried": "2026-12-25"
+   "summaryTried": "2026-12-28",
+   "summaryLimit": 600
   },
   {
    "id": "s257",
@@ -1598,7 +1599,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-25",
+   "summaryTried": "2026-12-28",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
