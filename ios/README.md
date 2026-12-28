@@ -22,7 +22,7 @@ DonnaCore/                 Swift package: data models, download and offline copy
 DonnasBusy/                The SwiftUI app (every .swift file in this folder is part of the app)
   Fonts/                   Figtree (SIL Open Font License, see OFL.txt)
   PrivacyInfo.xcprivacy    Apple's privacy manifest: no tracking, nothing collected
-  Assets.xcassets          App icon (a placeholder from the site's favicon) and accent color
+  Assets.xcassets          App icon (the Capitol dome over a bill's progress line) and accent color
 Config/Info.plist          Registers the fonts and answers Apple's encryption question; every other setting is in
                            the project's build settings
 tools/make_golden.mjs      Rebuilds golden.json from the web page
@@ -43,8 +43,9 @@ It downloads them when it opens, when you pull down to refresh, and when you com
 the last copy for offline use, and ships with the copy that was in the repository when it was built, so the first launch
 is never empty. It never reads `buzz.json`, drops any news report a live file carries, and opens only `https` links.
 
-**Before the first App Store upload** the two Cloudflare addresses must be replaced with a domain you own. The rest of
-what is left is in [docs/appstore/before-you-submit.md](../docs/appstore/before-you-submit.md).
+There is no domain of our own: the app reads from free Cloudflare Pages addresses, and installed apps keep using them,
+so those projects have to stay. What is left before the first App Store upload is in
+[docs/appstore/before-you-submit.md](../docs/appstore/before-you-submit.md).
 
 ## Tests
 

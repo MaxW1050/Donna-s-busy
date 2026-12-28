@@ -5,13 +5,16 @@ October 16, 2026) on December 27, 2026.
 
 ## Blockers
 
-- [ ] **Domain.** Buy one, point it at the data, and change the addresses in
-      `ios/DonnaCore/Sources/DonnaCore/AppAddresses.swift` (and the test that lists them) before the first upload.
-- [ ] **Privacy and support pages** (guidelines 5.1.1(i) and 1.5). Publish them and set `privacyPage` and
-      `supportPage` in the same file. Until then the app has no privacy link, which Apple requires inside the app.
-- [ ] **Icon** (2.1: no placeholders). Pick one in `icon-options/` and copy it over
-      `ios/DonnasBusy/Assets.xcassets/AppIcon.appiconset/AppIcon.png`.
-- [ ] **Bundle identifier.** `ios/DonnasBusy.xcodeproj` still has the old one. It cannot change after the first upload.
+- [x] **Domain: none for now** (decided December 28, 2026). The app keeps the free `donna-data.pages.dev` and
+      `donna-live.pages.dev` addresses in `ios/DonnaCore/Sources/DonnaCore/AppAddresses.swift`. Installed apps depend on
+      them, so keep both Cloudflare Pages projects, even if a later update moves to a domain. Where a draft here says
+      `[DOMAIN]`, use these two addresses.
+- [ ] **Privacy and support pages** (guidelines 5.1.1(i) and 1.5). Publish them (without a domain, at a free address)
+      and set `privacyPage` and `supportPage` in the same file. Until then the app has no privacy link, which Apple
+      requires inside the app.
+- [x] **Icon** (2.1: no placeholders): `icon-options/e-dome-and-line.png`, chosen December 28, 2026.
+- [x] **Bundle identifier:** `io.github.maxw1050.DonnasBusy` stays (decided December 28, 2026). It cannot change after
+      the first upload.
 - [x] **Screens in the simulator** (December 28, 2026, Xcode 27.3): the list, search, the chamber filter's menu, an opened
       History, Share, the largest text sizes and Increase Contrast. Uploads need Xcode 26 or later (Apple says iOS 27
       SDK from April 2027).
