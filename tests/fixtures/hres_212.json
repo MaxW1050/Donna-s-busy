@@ -1,0 +1,25 @@
+{
+ "bill": {
+  "introducedDate": "2025-03-11",
+  "originChamber": "House",
+  "title": "Returning Senate Joint Resolution 3 to the Senate.",
+  "congress": 119,
+  "number": "212",
+  "type": "HRES",
+  "latestAction": {
+   "actionDate": "2025-03-11",
+   "actionTime": "14:15:53",
+   "text": "Motion to reconsider laid on the table Agreed to without objection."
+  },
+  "sponsors": [
+   {
+    "bioguideId": "S001195",
+    "firstName": "Jason",
+    "lastName": "Smith",
+    "fullName": "Rep. Smith, Jason [R-MO-8]",
+    "party": "R",
+    "state": "MO"
+   }
+  ]
+ }
+}
