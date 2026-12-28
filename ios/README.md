@@ -2,8 +2,8 @@
 
 A native SwiftUI app that shows the same bills as the website, from the same data.
 
-Unlike the website, the app shows no news: no headlines, no unofficial results from news reports, and no sort menu.
-The most talked-about bills come first, above the Senate, House and President groups.
+Unlike the website, the app uses nothing from news outlets: no headlines, no ranking by news mentions, no unofficial
+results from news reports, and no sort menu. It shows the Senate, House and President groups, furthest along first.
 
 ## Run it
 
@@ -30,7 +30,7 @@ tools/make_golden.mjs      Rebuilds golden.json from the web page
 
 ## Where the data comes from
 
-The GitHub Actions that update the website also write `data/bills.json`, `data/live.json`, `data/app_buzz.json` (mention counts, no headlines) and
+The GitHub Actions that update the website also write `data/bills.json`, `data/live.json`, and
 `data/names.json` (bill nicknames). Search also reads `data/common_names.json`, a short hand-kept list.
 The app downloads them from `https://maxw1050.github.io/Donna-s-busy/data/` when it opens, when you pull down to
 refresh, and when you come back to it after 10 minutes. It keeps the last copy for offline use, and the app also ships

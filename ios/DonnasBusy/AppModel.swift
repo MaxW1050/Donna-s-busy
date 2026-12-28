@@ -41,24 +41,20 @@ final class AppModel {
         rules = Rules(snapshot: start, now: .now)
     }
 
-    /// What the list draws: `lead` cards, the most talked-about first, then the "Recently moved" groups. A search,
-    /// and data from before the groups, is all `lead`.
-    var listing: (lead: [Bill], sections: [MovedSection]?) {
-        if !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return (rules.bills(query: query, chamber: chamber, sort: .buzz), nil)
+    /// What the list draws: the "Recently moved" groups, or a plain run of bills for a search and for data from
+    /// before the groups.
+    var listing: (bills: [Bill], sections: [MovedSection]?) {
+        if query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+           let sections = rules.movedSections(chamber: chamber, shown: movedShown, byProgress: true) {
+            return ([], sections)
         }
-        let top = rules.bills(query: "", chamber: chamber, sort: .buzz)
-        let shown = Set(top.map(\.id))
-        if let sections = rules.movedSections(chamber: chamber, shown: movedShown, byCounts: true, alreadyShown: shown) {
-            return (top, sections)
-        }
-        return (top + rules.bills(query: "", chamber: chamber, sort: .updated).filter { !shown.contains($0.id) }, nil)
+        return (rules.bills(query: query, chamber: chamber, sort: .updated), nil)
     }
 
     /// The bills the list shows right now.
     var visibleBills: [Bill] {
-        let (lead, sections) = listing
-        return lead + (sections ?? []).flatMap { $0.cards.map(\.bill) }
+        let (bills, sections) = listing
+        return bills + (sections ?? []).flatMap { $0.cards.map(\.bill) }
     }
 
     func showMore(of actor: MovedActor) {
@@ -114,7 +110,7 @@ final class AppModel {
             Bundle.main.url(forResource: name, withExtension: "json").flatMap { try? Data(contentsOf: $0) }
         }
         guard let bills = contents(of: "bills") else { return nil }
-        return try? Snapshot.decode(bills: bills, live: contents(of: "live"), buzz: contents(of: "app_buzz"),
+        return try? Snapshot.decode(bills: bills, live: contents(of: "live"), buzz: nil,
                                     names: contents(of: "names"), commonNames: contents(of: "common_names"))
     }
 }

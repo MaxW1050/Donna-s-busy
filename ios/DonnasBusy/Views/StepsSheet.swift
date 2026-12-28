@@ -34,7 +34,7 @@ struct StepsSheet: View {
                     }
 
                     heading("Order")
-                    Text("The most talked-about bills come first. Below them: what the Senate, the House and the President each did on their last active day.")
+                    Text("What the Senate, the House and the President each did on their last active day. In each group, the bills furthest along come first.")
 
                     heading("The five steps")
                     ForEach(Stage.allCases) { stage in

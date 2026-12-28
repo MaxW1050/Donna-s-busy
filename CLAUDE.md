@@ -56,7 +56,7 @@ No build, lint or install step. `index.html` opens straight from disk. `update_b
 
 - Run the Python tests and `git pull --rebase` before every push.
 - A display-rule change in `js/app.js` is not done until it is ported to `Rules.swift` and `golden.json` is regenerated.
-- The iPhone app shows no news, on purpose (App Store content rules): no headlines, no unofficial results from news reports, no sort menu. It ranks by `data/app_buzz.json` (counts only, without Google News). Don't port the website's news features to it.
+- The iPhone app uses nothing from news outlets, on purpose (App Store content rules): no headlines, no mention counts, no unofficial results from news reports, no sort menu. It shows the "Recently moved" groups, ordered by progress. Don't port the website's news features to it.
 - Keep the pollers gentle: few requests, pauses between them, stop quietly on any error. One failing feed must not stop the others.
 - Keep scripts standard-library only and tests offline (saved responses in `tests/fixtures`).
 - The repository is public. The API key lives only in the `CONGRESS_API_KEY` repository secret, never in a file.

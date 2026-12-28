@@ -73,15 +73,14 @@ public struct SnapshotLoader: Sendable {
     }
 
     /// Downloads fresh data. `bills.json` is required: if it fails or does not decode this throws and the cache is
-    /// left as it was. A failed `live.json` or `buzz.json` keeps the previous one. Whatever arrived is saved.
+    /// left as it was. A failed `live.json` keeps the previous one. Nothing counted from the news is read. Whatever arrived is saved.
     public func refresh() async throws -> Snapshot {
         async let billsResult = download("bills")
         async let liveResult = download("live")
-        async let buzzResult = download("app_buzz")
         async let namesResult = download("names")
         async let commonResult = download("common_names")
         async let watcherResult = downloadWatcher()
-        let (bills, live, buzz, watcher) = await (billsResult, liveResult, buzzResult, watcherResult)
+        let (bills, live, watcher) = await (billsResult, liveResult, watcherResult)
         let (names, common) = await (namesResult, commonResult)
 
         let billsData = try bills.get()
@@ -100,14 +99,12 @@ public struct SnapshotLoader: Sendable {
             freshLive = (try? JSONEncoder().encode(both)).map { ($0, both) }
         }
         if freshLive?.value.isOlder(than: previous?.live) == true { freshLive = nil }
-        let freshBuzz = Self.decoded(BuzzData.self, from: buzz)
         let freshNames = Self.decoded(NamesData.self, from: names)
         let freshCommon = Self.decoded([String: String].self, from: common)
 
         let snapshot = Snapshot(
             tracker: tracker,
             live: freshLive?.value ?? previous?.live,
-            buzz: freshBuzz?.value ?? previous?.buzz,
             names: freshNames?.value ?? previous?.names,
             commonNames: freshCommon?.value ?? previous?.commonNames
         )
@@ -115,7 +112,6 @@ public struct SnapshotLoader: Sendable {
         try FileManager.default.createDirectory(at: cacheDirectory, withIntermediateDirectories: true)
         try save(billsData, as: "bills")
         if let freshLive { try save(freshLive.data, as: "live") }
-        if let freshBuzz { try save(freshBuzz.data, as: "app_buzz") }
         if let freshNames { try save(freshNames.data, as: "names") }
         if let freshCommon { try save(freshCommon.data, as: "common_names") }
         return snapshot
@@ -186,7 +182,7 @@ public struct SnapshotLoader: Sendable {
         return try? Snapshot.decode(
             bills: bills,
             live: try? Data(contentsOf: fileURL("live")),
-            buzz: try? Data(contentsOf: fileURL("app_buzz")),
+            buzz: nil,
             names: try? Data(contentsOf: fileURL("names")),
             commonNames: try? Data(contentsOf: fileURL("common_names"))
         )

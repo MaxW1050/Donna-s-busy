@@ -33,7 +33,7 @@ final class LoaderTests: XCTestCase {
     }
 
     private func fixtures() throws -> [String: Data] {
-        ["bills": try Fixture.data("bills"), "live": try Fixture.data("live"), "app_buzz": try Fixture.data("buzz")]
+        ["bills": try Fixture.data("bills"), "live": try Fixture.data("live")]
     }
 
     private func saved(_ name: String) -> Data? {
@@ -64,17 +64,23 @@ final class LoaderTests: XCTestCase {
         XCTAssertEqual(missing.0.tracker.source, "GitHub")
     }
 
-    func testRefreshDownloadsAndSavesAllThree() async throws {
+    func testRefreshDownloadsAndSavesBillsAndLive() async throws {
         let files = try fixtures()
         let snapshot = try await loader(files).refresh()
         XCTAssertFalse(snapshot.tracker.bills.isEmpty)
         XCTAssertNotNil(snapshot.live)
-        XCTAssertEqual(snapshot.buzz?.counts["hr185"], 37)
         XCTAssertEqual(saved("bills"), files["bills"])
         XCTAssertEqual(saved("live"), files["live"])
-        XCTAssertEqual(saved("app_buzz"), files["app_buzz"])
         let again = try XCTUnwrap(loader([:]).cached())
         XCTAssertEqual(again, snapshot)
+    }
+
+    func testNothingCountedFromTheNewsIsDownloadedOrKept() async throws {
+        var files = try fixtures()
+        files["buzz"] = try Fixture.data("buzz")
+        let snapshot = try await loader(files).refresh()
+        XCTAssertNil(snapshot.buzz)
+        XCTAssertNil(saved("buzz"))
     }
 
     func testTheNamesBillsGoByAreDownloadedAndKept() async throws {
@@ -94,24 +100,19 @@ final class LoaderTests: XCTestCase {
         _ = try await loader(files).refresh()
         let oldLive = try JSONDecoder().decode(LiveData.self, from: files["live"]!)
         files["live"] = nil  // 404
-        files["app_buzz"] = Data(#"{"counts":{"hr185":99},"window":"7d"}"#.utf8)
         let snapshot = try await loader(files).refresh()
         XCTAssertEqual(snapshot.live, oldLive)
-        XCTAssertEqual(snapshot.buzz?.counts["hr185"], 99)
         XCTAssertEqual(saved("live"), try fixtures()["live"])
     }
 
-    func testUndecodableLiveAndBuzzKeepCachedOnes() async throws {
+    func testUndecodableLiveKeepsTheCachedOne() async throws {
         let files = try fixtures()
         let first = try await loader(files).refresh()
         var broken = files
         broken["live"] = Data("<html>not json</html>".utf8)
-        broken["app_buzz"] = Data("[]".utf8)
         let second = try await loader(broken).refresh()
         XCTAssertEqual(second.live, first.live)
-        XCTAssertEqual(second.buzz, first.buzz)
         XCTAssertEqual(saved("live"), files["live"])
-        XCTAssertEqual(saved("app_buzz"), files["app_buzz"])
     }
 
     func testAnOlderLiveCopyIsIgnored() async throws {
@@ -144,10 +145,8 @@ final class LoaderTests: XCTestCase {
         let bundled = try Snapshot.decode(bills: Fixture.data("bills"), live: Fixture.data("live"), buzz: Fixture.data("buzz"))
         var files = try fixtures()
         files["live"] = nil
-        files["app_buzz"] = nil
         let snapshot = try await loader(files, bundled: bundled).refresh()
         XCTAssertEqual(snapshot.live, bundled.live)
-        XCTAssertEqual(snapshot.buzz, bundled.buzz)
         XCTAssertNil(saved("live"))
     }
 
@@ -167,7 +166,6 @@ final class LoaderTests: XCTestCase {
 
         XCTAssertEqual(saved("bills"), before)
         XCTAssertEqual(saved("live"), files["live"])
-        XCTAssertEqual(saved("app_buzz"), files["app_buzz"])
     }
 
     func testBillsFailureOnFirstRunCreatesNothing() async {

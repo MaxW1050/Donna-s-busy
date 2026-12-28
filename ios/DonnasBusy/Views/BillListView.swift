@@ -32,7 +32,7 @@ struct BillListView: View {
                     }
                     if let sections {
                         ForEach(sections) { section in
-                            MovedHeaderView(section: section, isFirst: bills.isEmpty && section.id == sections.first?.id)
+                            MovedHeaderView(section: section, isFirst: section.id == sections.first?.id)
                             ForEach(section.cards) { moved in
                                 card(moved.bill, key: moved.key)
                             }
