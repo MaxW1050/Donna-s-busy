@@ -5,7 +5,7 @@ Paste into App Store Connect → App Review Information → Notes (4000 bytes). 
 ```
 Donna's busy shows the public record of bills in the U.S. Congress.
 
-SOURCES: the Congress.gov API (Library of Congress), the House Clerk (clerk.house.gov) and the U.S. Senate (senate.gov). These are U.S. government records. The app shows no news content and reads no news feeds.
+SOURCES: the Congress.gov API (Library of Congress), the House Clerk (clerk.house.gov) and the U.S. Senate (senate.gov). Bills, steps, notes and vote results come from these U.S. government records. Search also knows bills by other names: a short hand-kept list, and nicknames an AI model suggests from each bill's title and summary. The app shows no news content and reads no news feeds.
 
 NOT A GOVERNMENT APP: it is not affiliated with or endorsed by the U.S. government, Congress or the Library of Congress. It says so in "How it works" (the (i) button at the top) and in the description.
 
