@@ -26,31 +26,27 @@ public struct URLSessionFetcher: DataFetching {
 }
 
 /// Downloads the data files, keeps the last good copy on disk, and falls back to the copy bundled in the app.
+/// Nothing from the news is read: no headlines, and no reports from a live file.
 public struct SnapshotLoader: Sendable {
-    public static let defaultBaseURL = URL(string: "https://maxw1050.github.io/Donna-s-busy/data/") ?? URL(fileURLWithPath: "/")
-    public static let liveFileURL = URL(string: "https://donna-live.pages.dev/live.json")
-
-    public static let cloudflareURL = URL(string: "https://donna-data.pages.dev/data/")
+    /// Where the app keeps its saved copy. An earlier install's folder, which may hold headlines, is never read.
+    public static let appCacheDirectory = (FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
+        ?? FileManager.default.temporaryDirectory).appending(path: "SnapshotGov", directoryHint: .isDirectory)
 
     public let baseURL: URL
-    /// Cloudflare's copy of the same files, which can be minutes newer. Nil: not read.
-    public let mirrorURL: URL?
-    /// The vote watcher's live file (worker/), added to GitHub's copy. Nil: not read.
+    /// The vote watcher's live file (worker/), added to the published one. Nil: not read.
     public let watcherURL: URL?
     public let cacheDirectory: URL
     public let bundled: Snapshot?
     private let fetcher: DataFetching
 
     public init(
-        baseURL: URL = SnapshotLoader.defaultBaseURL,
-        mirrorURL: URL? = nil,
-        watcherURL: URL? = nil,
-        cacheDirectory: URL,
+        baseURL: URL = AppAddresses.data,
+        watcherURL: URL? = AppAddresses.live,
+        cacheDirectory: URL = SnapshotLoader.appCacheDirectory,
         bundled: Snapshot?,
         fetcher: DataFetching = URLSessionFetcher()
     ) {
         self.baseURL = baseURL
-        self.mirrorURL = mirrorURL
         self.watcherURL = watcherURL
         self.cacheDirectory = cacheDirectory
         self.bundled = bundled
@@ -72,16 +68,16 @@ public struct SnapshotLoader: Sendable {
         public init() {}
     }
 
-    /// Downloads fresh data. `bills.json` is required: if it fails or does not decode this throws and the cache is
-    /// left as it was. A failed `live.json` or `buzz.json` keeps the previous one. Whatever arrived is saved.
+    /// Downloads fresh data. The bill list (`app/bills.json`, saved as `bills.json`) is required: if it fails or does
+    /// not decode this throws and the cache is left as it was. A failed `live.json` keeps the previous one. Whatever
+    /// arrived is saved.
     public func refresh() async throws -> Snapshot {
-        async let billsResult = download("bills")
+        async let billsResult = download("app/bills")
         async let liveResult = download("live")
-        async let buzzResult = download("buzz")
         async let namesResult = download("names")
         async let commonResult = download("common_names")
         async let watcherResult = downloadWatcher()
-        let (bills, live, buzz, watcher) = await (billsResult, liveResult, buzzResult, watcherResult)
+        let (bills, live, watcher) = await (billsResult, liveResult, watcherResult)
         let (names, common) = await (namesResult, commonResult)
 
         let billsData = try bills.get()
@@ -92,73 +88,52 @@ public struct SnapshotLoader: Sendable {
             throw EmptyBillList()
         }
 
-        var freshLive = Self.decoded(LiveData.self, from: live)
-        if let watched = watcher.flatMap({ Self.decoded(LiveData.self, from: $0) })?.value {
-            let both = freshLive.map { LiveData.combined(github: $0.value, watcher: watched) } ?? watched
-            freshLive = (try? JSONEncoder().encode(both)).map { ($0, both) }
+        var freshLive = Self.decoded(LiveData.self, from: live)?.value
+        if let watched = watcher.flatMap({ Self.decoded(LiveData.self, from: $0)?.value }) {
+            freshLive = freshLive.map { LiveData.combined(published: $0, watcher: watched) } ?? watched
         }
-        if freshLive?.value.isOlder(than: previous?.live) == true { freshLive = nil }
-        let freshBuzz = Self.decoded(BuzzData.self, from: buzz)
+        if freshLive?.isOlder(than: previous?.live) == true { freshLive = nil }
+        // The app's live file has no news reports. Should one carry them anyway, they are not shown or saved.
+        freshLive?.reports = []
         let freshNames = Self.decoded(NamesData.self, from: names)
         let freshCommon = Self.decoded([String: String].self, from: common)
 
         let snapshot = Snapshot(
             tracker: tracker,
-            live: freshLive?.value ?? previous?.live,
-            buzz: freshBuzz?.value ?? previous?.buzz,
+            live: freshLive ?? previous?.live,
             names: freshNames?.value ?? previous?.names,
             commonNames: freshCommon?.value ?? previous?.commonNames
         )
 
         try FileManager.default.createDirectory(at: cacheDirectory, withIntermediateDirectories: true)
         try save(billsData, as: "bills")
-        if let freshLive { try save(freshLive.data, as: "live") }
-        if let freshBuzz { try save(freshBuzz.data, as: "buzz") }
+        if let freshLive { try save(JSONEncoder().encode(freshLive), as: "live") }
         if let freshNames { try save(freshNames.data, as: "names") }
         if let freshCommon { try save(freshCommon.data, as: "common_names") }
         return snapshot
     }
 
-    private func downloadWatcher() async -> Result<Data, Error>? {
-        guard let watcherURL else { return nil }
+    private func fetch(_ url: URL) async -> Result<Data, Error> {
         do {
-            return .success(try await fetcher.data(from: watcherURL))
+            return .success(try await fetcher.data(from: url))
         } catch {
             return .failure(error)
         }
+    }
+
+    private func download(_ path: String) async -> Result<Data, Error> {
+        await fetch(baseURL.appending(path: "\(path).json"))
+    }
+
+    private func downloadWatcher() async -> Result<Data, Error>? {
+        guard let watcherURL else { return nil }
+        return await fetch(watcherURL)
     }
 
     /// The raw bytes and their decoded value, or nil if the download failed or does not decode.
     private static func decoded<T: Decodable>(_ type: T.Type, from result: Result<Data, Error>) -> (data: Data, value: T)? {
         guard let data = try? result.get(), let value = try? JSONDecoder().decode(type, from: data) else { return nil }
         return (data, value)
-    }
-
-    /// The newer of GitHub's copy and Cloudflare's. A copy that does not download or has no date loses.
-    private func download(_ name: String) async -> Result<Data, Error> {
-        async let mirrored = mirrorURL == nil ? nil : fetch(name, from: mirrorURL!)
-        let original = await fetch(name, from: baseURL)
-        guard let copy = try? await mirrored?.get() else { return original }
-        guard let data = try? original.get() else { return .success(copy) }
-        return Self.isNewer(Self.stamp(copy), than: Self.stamp(data)) ? .success(copy) : original
-    }
-
-    private func fetch(_ name: String, from base: URL) async -> Result<Data, Error> {
-        do {
-            return .success(try await fetcher.data(from: base.appending(path: "\(name).json")))
-        } catch {
-            return .failure(error)
-        }
-    }
-
-    /// When a data file was made: `bills.json` says `generatedAt`, the other two `checkedAt`.
-    private static func stamp(_ data: Data) -> String? {
-        struct Stamp: Decodable {
-            var generatedAt: String?
-            var checkedAt: String?
-        }
-        let found = try? JSONDecoder().decode(Stamp.self, from: data)
-        return found?.generatedAt ?? found?.checkedAt
     }
 
     /// Whether `a` is a later `generatedAt` than `b`. A missing one is older than any date.
@@ -184,9 +159,20 @@ public struct SnapshotLoader: Sendable {
         return try? Snapshot.decode(
             bills: bills,
             live: try? Data(contentsOf: fileURL("live")),
-            buzz: try? Data(contentsOf: fileURL("buzz")),
             names: try? Data(contentsOf: fileURL("names")),
             commonNames: try? Data(contentsOf: fileURL("common_names"))
         )
+    }
+}
+
+extension Snapshot {
+    /// The copy that ships inside the app, so the first launch is never empty. `contents` reads a bundled data file
+    /// by name; headlines are not among them.
+    public static func bundled(_ contents: (String) -> Data?) -> Snapshot? {
+        guard let bills = contents("bills"),
+              var snapshot = try? decode(bills: bills, live: contents("live"), names: contents("names"),
+                                         commonNames: contents("common_names")) else { return nil }
+        snapshot.live?.reports = []
+        return snapshot
     }
 }

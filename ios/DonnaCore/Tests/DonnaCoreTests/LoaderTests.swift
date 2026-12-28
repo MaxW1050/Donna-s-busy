@@ -12,6 +12,31 @@ struct FakeFetcher: DataFetching {
     }
 }
 
+/// Answers nothing from `responses` it does not have, and remembers every address asked for.
+private final class RecordingFetcher: DataFetching, @unchecked Sendable {
+    private let lock = NSLock()
+    private var urls: [URL] = []
+    let responses: [URL: Data]
+
+    init(responses: [URL: Data] = [:]) { self.responses = responses }
+
+    var requested: [String] {
+        lock.lock(); defer { lock.unlock() }
+        return urls.map(\.absoluteString).sorted()
+    }
+
+    func data(from url: URL) async throws -> Data {
+        record(url)
+        guard let data = responses[url] else { throw FakeFetcher.Failure() }
+        return data
+    }
+
+    private func record(_ url: URL) {
+        lock.lock(); defer { lock.unlock() }
+        urls.append(url)
+    }
+}
+
 final class LoaderTests: XCTestCase {
     private let base = URL(string: "https://example.test/data/")!
     private var directory = URL(fileURLWithPath: "/")
@@ -25,7 +50,8 @@ final class LoaderTests: XCTestCase {
         try? FileManager.default.removeItem(at: directory)
     }
 
-    private func url(_ name: String) -> URL { base.appending(path: "\(name).json") }
+    /// Where a file is downloaded from: the bill list is the app's own, without the news.
+    private func url(_ name: String) -> URL { base.appending(path: name == "bills" ? "app/bills.json" : "\(name).json") }
 
     private func loader(_ responses: [String: Data], bundled: Snapshot? = nil) -> SnapshotLoader {
         let mapped = Dictionary(uniqueKeysWithValues: responses.map { (url($0.key), $0.value) })
@@ -33,46 +59,70 @@ final class LoaderTests: XCTestCase {
     }
 
     private func fixtures() throws -> [String: Data] {
-        ["bills": try Fixture.data("bills"), "live": try Fixture.data("live"), "buzz": try Fixture.data("buzz")]
+        ["bills": try Fixture.data("bills"), "live": try Fixture.data("live")]
     }
 
     private func saved(_ name: String) -> Data? {
         try? Data(contentsOf: directory.appending(path: "\(name).json"))
     }
 
-    /// GitHub's copy plus a Cloudflare one whose `bills.json` carries `stamp`.
-    private func mirrored(_ stamp: String?) async throws -> (Snapshot, Data) {
-        let mirror = URL(string: "https://mirror.test/data/")!
+    func testRequestsOnlyAppFilesFromOwnDomain() async throws {
+        let fetcher = RecordingFetcher()
+        let loader = SnapshotLoader(cacheDirectory: directory, bundled: nil, fetcher: fetcher)
+        _ = try? await loader.refresh()
+        XCTAssertEqual(fetcher.requested, [
+            "https://donna-data.pages.dev/data/app/bills.json",
+            "https://donna-data.pages.dev/data/common_names.json",
+            "https://donna-data.pages.dev/data/live.json",
+            "https://donna-data.pages.dev/data/names.json",
+            "https://donna-live.pages.dev/live-app.json",
+        ])
+        XCTAssertFalse(fetcher.requested.contains { $0.contains("buzz") || $0.contains("github") })
+    }
+
+    func testFailedRefreshKeepsSavedCopy() async throws {
+        let first = try await loader(fixtures()).refresh()
+        do { _ = try await loader([:]).refresh(); XCTFail("expected a throw") } catch {}
+        XCTAssertEqual(loader([:]).cached(), first)
+    }
+
+    func testBundledSnapshotHasNoNews() throws {
+        var asked: [String] = []
+        let bundled = try XCTUnwrap(Snapshot.bundled { name in
+            asked.append(name)
+            return try? Fixture.data(name)
+        })
+        XCTAssertEqual(asked.sorted(), ["bills", "common_names", "live", "names"])
+        XCTAssertNil(bundled.buzz)
+        let rules = Rules(snapshot: bundled, now: .now)
+        XCTAssertTrue(bundled.tracker.bills.allSatisfy { rules.headlines($0).isEmpty })
+    }
+
+    func testHeadlinesAnEarlierInstallSavedAreNotShown() async throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try Fixture.data("bills").write(to: directory.appending(path: "bills.json"))
+        try Fixture.data("buzz").write(to: directory.appending(path: "buzz.json"))
+        XCTAssertNil(try XCTUnwrap(loader([:]).cached()).buzz)
+        XCTAssertEqual(SnapshotLoader.appCacheDirectory.lastPathComponent, "SnapshotGov")
+    }
+
+    func testNewsReportsInALiveFileAreDropped() async throws {
         var files = try fixtures()
-        files["bills"] = Data(#"{"generatedAt":"2026-12-20T12:00:00Z","source":"GitHub","bills":[]}"#.utf8)
-        var responses = Dictionary(uniqueKeysWithValues: files.map { (url($0.key), $0.value) })
-        let copy = Data(#"{"generatedAt":"\#(stamp ?? "")","source":"Cloudflare","bills":[]}"#.utf8)
-        if stamp != nil { responses[mirror.appending(path: "bills.json")] = copy }
-        let loader = SnapshotLoader(baseURL: base, mirrorURL: mirror, cacheDirectory: directory, bundled: nil,
-                                    fetcher: FakeFetcher(responses: responses))
-        let snapshot = try await loader.refresh()
-        return (snapshot, try XCTUnwrap(saved("bills")))
+        files["live"] = Data(#"{"bills":{},"checkedAt":"2026-12-20T11:00:00Z","reports":[{"bill":"a","chamber":"House","outcome":"passed","outlets":["AP"],"at":"2026-12-20T11:00:00Z"}]}"#.utf8)
+        let snapshot = try await loader(files).refresh()
+        XCTAssertEqual(snapshot.live?.reports, [])
+        XCTAssertEqual(loader([:]).cached()?.live?.reports, [])
+        XCTAssertFalse(String(decoding: try XCTUnwrap(saved("live")), as: UTF8.self).contains("AP"))
     }
 
-    func testTheNewerOfTheTwoCopiesIsUsedAndSaved() async throws {
-        let newer = try await mirrored("2026-12-20T13:00:00Z")
-        XCTAssertEqual(newer.0.tracker.source, "Cloudflare")
-        XCTAssertTrue(String(decoding: newer.1, as: UTF8.self).contains("Cloudflare"))
-        let older = try await mirrored("2026-12-20T11:00:00Z")
-        XCTAssertEqual(older.0.tracker.source, "GitHub")
-        let missing = try await mirrored(nil)
-        XCTAssertEqual(missing.0.tracker.source, "GitHub")
-    }
-
-    func testRefreshDownloadsAndSavesAllThree() async throws {
+    func testRefreshDownloadsAndSavesTheBillsAndLiveFiles() async throws {
         let files = try fixtures()
         let snapshot = try await loader(files).refresh()
         XCTAssertFalse(snapshot.tracker.bills.isEmpty)
         XCTAssertNotNil(snapshot.live)
-        XCTAssertEqual(snapshot.buzz?.counts["hr185"], 37)
+        XCTAssertNil(snapshot.buzz)
         XCTAssertEqual(saved("bills"), files["bills"])
-        XCTAssertEqual(saved("live"), files["live"])
-        XCTAssertEqual(saved("buzz"), files["buzz"])
+        XCTAssertNotNil(saved("live"))
         let again = try XCTUnwrap(loader([:]).cached())
         XCTAssertEqual(again, snapshot)
     }
@@ -93,40 +143,37 @@ final class LoaderTests: XCTestCase {
         var files = try fixtures()
         _ = try await loader(files).refresh()
         let oldLive = try JSONDecoder().decode(LiveData.self, from: files["live"]!)
+        let kept = saved("live")
         files["live"] = nil  // 404
-        files["buzz"] = Data(#"{"counts":{"hr185":99},"window":"7d"}"#.utf8)
         let snapshot = try await loader(files).refresh()
         XCTAssertEqual(snapshot.live, oldLive)
-        XCTAssertEqual(snapshot.buzz?.counts["hr185"], 99)
-        XCTAssertEqual(saved("live"), try fixtures()["live"])
+        XCTAssertEqual(saved("live"), kept)
     }
 
-    func testUndecodableLiveAndBuzzKeepCachedOnes() async throws {
+    func testAnUndecodableLiveFileKeepsTheCachedOne() async throws {
         let files = try fixtures()
         let first = try await loader(files).refresh()
+        let kept = saved("live")
         var broken = files
         broken["live"] = Data("<html>not json</html>".utf8)
-        broken["buzz"] = Data("[]".utf8)
         let second = try await loader(broken).refresh()
         XCTAssertEqual(second.live, first.live)
-        XCTAssertEqual(second.buzz, first.buzz)
-        XCTAssertEqual(saved("live"), files["live"])
-        XCTAssertEqual(saved("buzz"), files["buzz"])
+        XCTAssertEqual(saved("live"), kept)
     }
 
     func testAnOlderLiveCopyIsIgnored() async throws {
         var files = try fixtures()
         files["live"] = Data(#"{"bills":{},"checkedAt":"2026-12-20T20:05:00Z","senateNext":"new"}"#.utf8)
         _ = try await loader(files).refresh()
-        let newer = files["live"]
+        let newer = saved("live")
         files["live"] = Data(#"{"bills":{},"checkedAt":"2026-12-20T20:00:00Z","senateNext":"old"}"#.utf8)
         let snapshot = try await loader(files).refresh()
         XCTAssertEqual(snapshot.live?.senateNext, "new")
         XCTAssertEqual(saved("live"), newer)
     }
 
-    func testTheWatchersCopyIsAddedToGitHubs() async throws {
-        let watcher = URL(string: "https://watch.test/live.json")!
+    func testTheWatchersCopyIsAddedToThePublishedOne() async throws {
+        let watcher = URL(string: "https://watch.test/live-app.json")!
         var files = try fixtures()
         files["live"] = Data(#"{"bills":{"a":{"note":"old","at":"2026-12-20T10:00"},"b":{"note":"g","at":"2026-12-20T10:00"}},"checkedAt":"2026-12-20T10:00:00Z","houseNext":"g"}"#.utf8)
         var mapped = Dictionary(uniqueKeysWithValues: files.map { (url($0.key), $0.value) })
@@ -136,18 +183,16 @@ final class LoaderTests: XCTestCase {
         XCTAssertEqual(live?.bills["a"]?.note, "new")
         XCTAssertEqual(live?.bills["b"]?.note, "g")
         XCTAssertEqual(live?.houseNext, "w")
-        XCTAssertEqual(live?.reports.count, 1)
+        XCTAssertEqual(live?.reports, [])
         XCTAssertEqual(loader.cached()?.live, live)
     }
 
     func testLiveFailureWithNoCacheFallsBackToBundled() async throws {
-        let bundled = try Snapshot.decode(bills: Fixture.data("bills"), live: Fixture.data("live"), buzz: Fixture.data("buzz"))
+        let bundled = try Snapshot.decode(bills: Fixture.data("bills"), live: Fixture.data("live"))
         var files = try fixtures()
         files["live"] = nil
-        files["buzz"] = nil
         let snapshot = try await loader(files, bundled: bundled).refresh()
         XCTAssertEqual(snapshot.live, bundled.live)
-        XCTAssertEqual(snapshot.buzz, bundled.buzz)
         XCTAssertNil(saved("live"))
     }
 
@@ -155,6 +200,7 @@ final class LoaderTests: XCTestCase {
         let files = try fixtures()
         _ = try await loader(files).refresh()
         let before = saved("bills")
+        let liveBefore = saved("live")
 
         var missing = files
         missing["bills"] = nil
@@ -166,8 +212,7 @@ final class LoaderTests: XCTestCase {
         do { _ = try await loader(garbage).refresh(); XCTFail("expected a throw") } catch {}
 
         XCTAssertEqual(saved("bills"), before)
-        XCTAssertEqual(saved("live"), files["live"])
-        XCTAssertEqual(saved("buzz"), files["buzz"])
+        XCTAssertEqual(saved("live"), liveBefore)
     }
 
     func testBillsFailureOnFirstRunCreatesNothing() async {
@@ -177,14 +222,14 @@ final class LoaderTests: XCTestCase {
 
     func testCachedFallsBackToBundled() throws {
         XCTAssertNil(loader([:]).cached())
-        let bundled = try Snapshot.decode(bills: Fixture.data("bills"), live: nil, buzz: nil)
+        let bundled = try Snapshot.decode(bills: Fixture.data("bills"), live: nil)
         XCTAssertEqual(loader([:], bundled: bundled).cached(), bundled)
     }
 
     func testCachedIgnoresUndecodableSavedBills() throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try Data("oops".utf8).write(to: directory.appending(path: "bills.json"))
-        let bundled = try Snapshot.decode(bills: Fixture.data("bills"), live: nil, buzz: nil)
+        let bundled = try Snapshot.decode(bills: Fixture.data("bills"), live: nil)
         XCTAssertEqual(loader([:], bundled: bundled).cached(), bundled)
     }
 
@@ -211,7 +256,7 @@ final class LoaderTests: XCTestCase {
     func testBundledSnapshotWinsWhenItIsNewerThanTheSavedCopy() async throws {
         let files = try fixtures()
         _ = try await loader(files).refresh()
-        let saved = try Snapshot.decode(bills: files["bills"]!, live: nil, buzz: nil)
+        let saved = try Snapshot.decode(bills: files["bills"]!, live: nil)
         var newer = saved
         newer.tracker.generatedAt = "2099-01-01T00:00:00Z"
         XCTAssertEqual(loader([:], bundled: newer).cached(), newer)

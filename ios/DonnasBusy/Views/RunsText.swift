@@ -30,7 +30,7 @@ struct RunsText: View {
             }
             result.append(piece)
         }
-        if let link, let url = URL(string: link.url) {
+        if let link, let url = SafeLink.url(link.url) {
             if !result.characters.isEmpty { result.append(AttributedString(" ")) }
             result.append(linkPiece(link.label, url: url))
         }

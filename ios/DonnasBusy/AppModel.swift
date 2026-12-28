@@ -2,7 +2,7 @@ import DonnaCore
 import Foundation
 import Observation
 
-/// What the app shows: the current snapshot, the display rules built from it, and the list's search, filter and sort.
+/// What the app shows: the current snapshot, the display rules built from it, and the list's search and filter.
 @MainActor
 @Observable
 final class AppModel {
@@ -21,9 +21,6 @@ final class AppModel {
     var chamber = Chamber.all {
         didSet { if chamber != oldValue { movedShown = [:] } }
     }
-    var sort = BillSort.buzz {
-        didSet { if sort != oldValue { movedShown = [:] } }
-    }
     /// How many bills of each "Recently moved" group are drawn, once "Show more" has added to it.
     private(set) var movedShown: [MovedActor: Int] = [:]
     private let loader: SnapshotLoader
@@ -32,28 +29,28 @@ final class AppModel {
 
     init() {
         let bundled = Self.bundledSnapshot()
-        let loader = SnapshotLoader(
-            mirrorURL: SnapshotLoader.cloudflareURL,
-            watcherURL: SnapshotLoader.liveFileURL,
-            cacheDirectory: URL.cachesDirectory.appending(path: "Snapshot", directoryHint: .isDirectory),
-            bundled: bundled
-        )
+        let loader = SnapshotLoader(bundled: bundled)
         let start = loader.cached() ?? bundled ?? Snapshot(tracker: TrackerData(bills: []))
         self.loader = loader
         snapshot = start
         rules = Rules(snapshot: start, now: .now)
     }
 
-    /// The "Recently moved" groups, when they are what the list shows. Nil for search, Media buzz, and data from
-    /// before the groups.
+    /// True while something is typed in the search field: the list then shows matches, not "Recently moved".
+    var hasQuery: Bool {
+        !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// The "Recently moved" groups, when they are what the list shows. Nil for a search, and for data from before
+    /// the groups.
     var movedSections: [MovedSection]? {
-        guard sort == .updated, query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        guard !hasQuery else { return nil }
         return rules.movedSections(chamber: chamber, shown: movedShown)
     }
 
     /// The bills the list shows right now.
     var visibleBills: [Bill] {
-        movedSections?.flatMap { $0.cards.map(\.bill) } ?? rules.bills(query: query, chamber: chamber, sort: sort)
+        movedSections?.flatMap { $0.cards.map(\.bill) } ?? rules.bills(query: query, chamber: chamber, sort: .updated)
     }
 
     func showMore(of actor: MovedActor) {
@@ -105,11 +102,8 @@ final class AppModel {
 
     /// The snapshot that ships inside the app, so the first launch is never empty.
     private static func bundledSnapshot() -> Snapshot? {
-        func contents(of name: String) -> Data? {
+        Snapshot.bundled { name in
             Bundle.main.url(forResource: name, withExtension: "json").flatMap { try? Data(contentsOf: $0) }
         }
-        guard let bills = contents(of: "bills") else { return nil }
-        return try? Snapshot.decode(bills: bills, live: contents(of: "live"), buzz: contents(of: "buzz"),
-                                    names: contents(of: "names"), commonNames: contents(of: "common_names"))
     }
 }
