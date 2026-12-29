@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T00:03:33Z",
+ "generatedAt": "2026-12-29T00:31:41Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -1599,7 +1599,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-28",
+   "summaryTried": "2026-12-29",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -5664,7 +5664,7 @@
     "status": "Reported by the Committee on Financial Services.",
     "how": "congress.gov"
    },
-   "summaryTried": "2026-12-28",
+   "summaryTried": "2026-12-29",
    "listed": [
     {
      "congress": 119,
@@ -6020,7 +6020,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-28",
+   "summaryTried": "2026-12-29",
    "listed": [
     {
      "congress": 119,
@@ -6299,7 +6299,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-28",
+   "summaryTried": "2026-12-29",
    "listed": [
     {
      "congress": 119,
@@ -6350,7 +6350,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-28",
+   "summaryTried": "2026-12-29",
    "listed": [
     {
      "congress": 119,
@@ -6519,7 +6519,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-28",
+   "summaryTried": "2026-12-29",
    "longTitle": "A resolution recognizing the 85th anniversary of the Civil Air Patrol.",
    "titleTried": "2026-12-25",
    "status": "Senate passed the bill without amendment by unanimous consent.",
@@ -6574,7 +6574,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-28",
+   "summaryTried": "2026-12-29",
    "longTitle": "A resolution amending the Standing Rules of the Senate to ban sexual relationships between Senators and Senate employees.",
    "titleTried": "2026-12-25",
    "status": "Senate passed the bill without amendment by unanimous consent.",
@@ -6629,7 +6629,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-28",
+   "summaryTried": "2026-12-29",
    "longTitle": "A resolution honoring the courage and humanitarian legacy of Archbishop Damaskinos of Athens during the Holocaust.",
    "titleTried": "2026-12-25",
    "status": "Senate passed the bill without amendment by unanimous consent.",
@@ -6758,7 +6758,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-28",
+   "summaryTried": "2026-12-29",
    "longTitle": "A resolution remembering the December 6, 2019, terrorist attack at Naval Air Station Pensacola and commemorating those who lost their lives, and those who were injured, in the line of duty.",
    "titleTried": "2026-12-25",
    "status": "Senate passed the bill without amendment by unanimous consent.",
@@ -6813,7 +6813,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-28",
+   "summaryTried": "2026-12-29",
    "longTitle": "A resolution commending and congratulating the Golden State Valkyries for winning the 2026 Women's National Basketball Association Finals.",
    "titleTried": "2026-12-25",
    "status": "Senate passed the bill without amendment by unanimous consent.",
@@ -7203,7 +7203,7 @@
     "status": "Introduced in the Senate by Sen. John Hickenlooper (D-CO).",
     "how": "congress.gov"
    },
-   "summaryTried": "2026-12-28",
+   "summaryTried": "2026-12-29",
    "listed": [
     {
      "congress": 119,
