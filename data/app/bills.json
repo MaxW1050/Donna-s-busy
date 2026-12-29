@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-29T09:46:01Z",
+ "generatedAt": "2026-12-29T10:02:55Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -223,6 +223,10 @@
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-14",
+    "senate": "2026-12-20"
+   },
    "twin": {
     "id": "s1088",
     "number": "S. 1088",
@@ -236,6 +240,7 @@
     },
     "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1088",
     "status": "Introduced in the Senate by Sen. Jeanne Shaheen (D-NH).",
+    "stalled": "",
     "how": "congress.gov"
    }
   },
@@ -2695,7 +2700,8 @@
     "status": "Introduced in the Senate by Sen. Rick Scott (R-FL).",
     "stalled": "",
     "how": "congress.gov"
-   }
+   },
+   "longTitle": "To direct the Secretary of the Interior to conduct a study on alternative habitat for certain manatees, and for other purposes."
   },
   {
    "id": "hr9621",
@@ -2739,7 +2745,8 @@
     }
    ],
    "status": "Reported by the Committee on Natural Resources.",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To amend the Marine Mammal Protection Act of 1972 to allow for the taking of pinnipeds on the Columbia River, its tributaries, and the waters of the State of Washington to protect species of salmon listed as endangered species or threatened species and other nonlisted species of fish, and for other purposes."
   },
   {
    "id": "hr9779",
@@ -2783,7 +2790,8 @@
     }
    ],
    "status": "Reported by the Committee on Natural Resources.",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To designate Boca Chica Beach located in Cameron County, Texas, as \"Boca Chica Beach\", and for other purposes."
   },
   {
    "id": "s3923",
@@ -9974,7 +9982,40 @@
    ],
    "cleared": true,
    "status": "House passed the bill.",
+   "voted": {
+    "senate": "2025-05-05",
+    "house": "2025-05-08"
+   },
    "longTitle": "A concurrent resolution authorizing the use of Emancipation Hall in the Capitol Visitor Center for a ceremony to present the Congressional Gold Medal, collectively, to the United States Army Rangers Veterans of World War II."
+  },
+  {
+   "id": "hr11624",
+   "congress": 119,
+   "number": "H.R. 11624",
+   "origin": "house",
+   "title": "To amend title 49, United States Code, to make improvements to operations at Ronald Reagan Washington National Airport.",
+   "summary": "Sponsored by Rep. Donald Beyer (D-VA).",
+   "stage": "introduced",
+   "updated": "2026-12-28",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Donald Beyer (D-VA), Dec 28, 2026.",
+    "committee": "Referred to the House Committee on Transportation and Infrastructure, Dec 28, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11624",
+   "events": [
+    {
+     "date": "2026-12-28",
+     "text": "Introduced in the House by Rep. Donald Beyer (D-VA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11624/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Donald Beyer (D-VA).",
+   "stalled": "",
+   "longTitle": "To amend title 49, United States Code, to make improvements to operations at Ronald Reagan Washington National Airport."
   },
   {
    "id": "hr11612",
