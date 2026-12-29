@@ -1,11 +1,11 @@
 window.BUZZ = {
-  "checkedAt": "2026-12-28T05:18:34Z",
+  "checkedAt": "2026-12-29T05:18:37Z",
   "counts": {
     "hjres78": 1,
     "hr11270": 28,
     "hr185": 2,
-    "hr8800": 3,
-    "s4784": 3
+    "hr8800": 2,
+    "s4784": 2
   },
   "headlines": {
     "hjres78": [
@@ -62,12 +62,6 @@ window.BUZZ = {
         "source": "Federal News Network",
         "title": "Contractors are heading into the new year with a delayed defense bill and another funding deadline",
         "url": "https://federalnewsnetwork.com/contracting/2026/12/contractors-are-heading-into-the-new-year-with-a-delayed-defense-bill-and-another-funding-deadline/"
-      },
-      {
-        "date": "2026-12-21",
-        "source": "CBS News Politics",
-        "title": "Senate approves spy authority while defense bill falls short",
-        "url": "https://www.cbsnews.com/news/senate-fisa-ndaa-iran-war/"
       }
     ],
     "s4784": [
@@ -82,12 +76,6 @@ window.BUZZ = {
         "source": "Federal News Network",
         "title": "Contractors are heading into the new year with a delayed defense bill and another funding deadline",
         "url": "https://federalnewsnetwork.com/contracting/2026/12/contractors-are-heading-into-the-new-year-with-a-delayed-defense-bill-and-another-funding-deadline/"
-      },
-      {
-        "date": "2026-12-21",
-        "source": "CBS News Politics",
-        "title": "Senate approves spy authority while defense bill falls short",
-        "url": "https://www.cbsnews.com/news/senate-fisa-ndaa-iran-war/"
       }
     ]
   },
