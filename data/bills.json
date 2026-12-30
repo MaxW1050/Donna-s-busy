@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T02:02:10Z",
+ "generatedAt": "2026-12-30T13:03:05Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -1816,7 +1816,7 @@
    ],
    "summaryLimit": 600,
    "status": "Reported by the Committee on Armed Services.",
-   "stalled": "Blocked in Senate, 50-46 (needed 60)",
+   "stalled": "",
    "listed": [
     {
      "congress": 119,
@@ -1825,7 +1825,7 @@
     },
     [
      "2026-12-20",
-     "Motion by Senator Thune to reconsider the vote (Record Vote No. 195) by which cloture was not invoked on the motion to proceed to the measure agreed to in Senate by Voice Vote. (CR S6814)"
+     "Motion by Senator Thune to reconsider the vote by which cloture was not invoked on the motion to proceed to the measure (Record Vote No. 195) agreed to in Senate by Voice Vote. (CR S6814)"
     ],
     null
    ]
