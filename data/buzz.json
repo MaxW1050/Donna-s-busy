@@ -1,11 +1,11 @@
 {
- "checkedAt": "2026-12-29T05:18:37Z",
+ "checkedAt": "2026-12-30T05:09:21Z",
  "counts": {
   "hjres78": 1,
-  "hr11270": 28,
+  "hr11270": 26,
   "hr185": 2,
-  "hr8800": 2,
-  "s4784": 2
+  "hr8800": 1,
+  "s4784": 1
  },
  "headlines": {
   "hjres78": [
@@ -56,12 +56,6 @@
     "source": "Fox News Politics",
     "title": "The Hitchhiker’s Guide to the stalled defense bill and why Congress can’t be recalled to pass it",
     "url": "https://www.foxnews.com/politics/hitchhikers-guide-stalled-defense-bill-why-congress-cant-be-recalled-pass-it"
-   },
-   {
-    "date": "2026-12-22",
-    "source": "Federal News Network",
-    "title": "Contractors are heading into the new year with a delayed defense bill and another funding deadline",
-    "url": "https://federalnewsnetwork.com/contracting/2026/12/contractors-are-heading-into-the-new-year-with-a-delayed-defense-bill-and-another-funding-deadline/"
    }
   ],
   "s4784": [
@@ -70,12 +64,6 @@
     "source": "Fox News Politics",
     "title": "The Hitchhiker’s Guide to the stalled defense bill and why Congress can’t be recalled to pass it",
     "url": "https://www.foxnews.com/politics/hitchhikers-guide-stalled-defense-bill-why-congress-cant-be-recalled-pass-it"
-   },
-   {
-    "date": "2026-12-22",
-    "source": "Federal News Network",
-    "title": "Contractors are heading into the new year with a delayed defense bill and another funding deadline",
-    "url": "https://federalnewsnetwork.com/contracting/2026/12/contractors-are-heading-into-the-new-year-with-a-delayed-defense-bill-and-another-funding-deadline/"
    }
   ]
  },
