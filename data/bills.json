@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T13:03:05Z",
+ "generatedAt": "2026-12-30T17:02:59Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -1816,7 +1816,7 @@
    ],
    "summaryLimit": 600,
    "status": "Reported by the Committee on Armed Services.",
-   "stalled": "",
+   "stalled": "Blocked in Senate, 56-42 (needed 60)",
    "listed": [
     {
      "congress": 119,
@@ -1825,7 +1825,7 @@
     },
     [
      "2026-12-20",
-     "Motion by Senator Thune to reconsider the vote by which cloture was not invoked on the motion to proceed to the measure (Record Vote No. 195) agreed to in Senate by Voice Vote. (CR S6814)"
+     "Upon reconsideration, cloture on the motion to proceed to the measure not invoked in Senate by Yea-Nay Vote. 56 - 42. Record Vote Number: 340."
     ],
     null
    ]
@@ -7347,7 +7347,7 @@
     },
     [
      "2026-12-20",
-     "Resolution agreed to in Senate with an amendment and an amended preamble by Unanimous Consent. (consideration: CR S6843-6844)"
+     "Resolution agreed to in Senate with an amendment and an amended preamble by Unanimous Consent."
     ],
     null
    ]
@@ -7410,7 +7410,7 @@
     },
     [
      "2026-12-20",
-     "Resolution agreed to in Senate without amendment and with a preamble by Unanimous Consent. (consideration: CR S6843)"
+     "Resolution agreed to in Senate without amendment and with a preamble by Unanimous Consent."
     ],
     null
    ]
@@ -7465,7 +7465,7 @@
     },
     [
      "2026-12-20",
-     "Submitted in the Senate, considered, and agreed to without amendment by Unanimous Consent. (consideration: CR S6832; text: CR S6823)"
+     "Submitted in the Senate, considered, and agreed to without amendment by Unanimous Consent."
     ],
     null
    ]
@@ -7520,7 +7520,7 @@
     },
     [
      "2026-12-20",
-     "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent. (consideration: CR S6842-6843; text: CR S6823-6824)"
+     "Submitted in the Senate, considered, and agreed to without amendment and with a preamble by Unanimous Consent."
     ],
     null
    ]
