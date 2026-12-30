@@ -1,10 +1,11 @@
 {
- "checkedAt": "2026-12-30T05:09:21Z",
+ "checkedAt": "2026-12-30T21:18:36Z",
  "counts": {
   "hjres78": 1,
   "hr11270": 26,
   "hr185": 2,
   "hr8800": 1,
+  "s4035": 1,
   "s4784": 1
  },
  "headlines": {
@@ -56,6 +57,14 @@
     "source": "Fox News Politics",
     "title": "The Hitchhiker’s Guide to the stalled defense bill and why Congress can’t be recalled to pass it",
     "url": "https://www.foxnews.com/politics/hitchhikers-guide-stalled-defense-bill-why-congress-cant-be-recalled-pass-it"
+   }
+  ],
+  "s4035": [
+   {
+    "date": "2026-12-30",
+    "source": "UPI",
+    "title": "Trump signs the DEATH BETS Act to rein in prediction markets",
+    "url": "https://www.upi.com/Top_News/US/2026/12/30/trump-signs-death-bets-act-prediction-markets/9921798663518/"
    }
   ],
   "s4784": [
