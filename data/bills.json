@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T00:32:25Z",
+ "generatedAt": "2026-12-30T00:56:15Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -6120,7 +6120,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-29",
+   "summaryTried": "2026-12-30",
    "listed": [
     {
      "congress": 119,
@@ -6237,7 +6237,7 @@
     }
    ],
    "status": "Senate passed the bill with an amendment by unanimous consent.",
-   "summaryTried": "2026-12-29",
+   "summaryTried": "2026-12-30",
    "listed": [
     {
      "congress": 119,
@@ -6579,7 +6579,7 @@
     "status": "Introduced in the House by Rep. J. Correa (D-CA).",
     "how": "congress.gov"
    },
-   "summaryTried": "2026-12-29",
+   "summaryTried": "2026-12-30",
    "listed": [
     {
      "congress": 119,
@@ -6656,7 +6656,7 @@
     "status": "Reported by the Committee on Financial Services.",
     "how": "congress.gov"
    },
-   "summaryTried": "2026-12-29",
+   "summaryTried": "2026-12-30",
    "listed": [
     {
      "congress": 119,
@@ -6944,7 +6944,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-29",
+   "summaryTried": "2026-12-30",
    "listed": [
     {
      "congress": 119,
@@ -7223,7 +7223,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-29",
+   "summaryTried": "2026-12-30",
    "listed": [
     {
      "congress": 119,
@@ -7274,7 +7274,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-29",
+   "summaryTried": "2026-12-30",
    "listed": [
     {
      "congress": 119,
@@ -7394,7 +7394,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-29",
+   "summaryTried": "2026-12-30",
    "longTitle": "A resolution recognizing the 85th anniversary of the Civil Air Patrol.",
    "titleTried": "2026-12-25",
    "status": "Senate passed the bill without amendment by unanimous consent.",
@@ -7449,7 +7449,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-29",
+   "summaryTried": "2026-12-30",
    "longTitle": "A resolution amending the Standing Rules of the Senate to ban sexual relationships between Senators and Senate employees.",
    "titleTried": "2026-12-25",
    "status": "Senate passed the bill without amendment by unanimous consent.",
@@ -7504,7 +7504,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-29",
+   "summaryTried": "2026-12-30",
    "longTitle": "A resolution honoring the courage and humanitarian legacy of Archbishop Damaskinos of Athens during the Holocaust.",
    "titleTried": "2026-12-25",
    "status": "Senate passed the bill without amendment by unanimous consent.",
