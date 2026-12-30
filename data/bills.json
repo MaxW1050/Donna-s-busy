@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T21:35:17Z",
+ "generatedAt": "2026-12-30T22:04:23Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -179,13 +179,17 @@
      }
     }
    ],
-   "summaryTried": "2026-12-30",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-20"
+   },
+   "summaryTried": "2026-12-30",
    "longTitle": "Providing for the appointment of Christine Udvar-Hazy as a citizen regent of the Board of Regents of the Smithsonian Institution.",
-   "titleTried": "2026-12-25"
+   "titleTried": "2026-12-30"
   },
   {
    "id": "hjres224",
@@ -239,13 +243,17 @@
      }
     }
    ],
-   "summaryTried": "2026-12-30",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-20"
+   },
+   "summaryTried": "2026-12-30",
    "longTitle": "Providing for the appointment of Rachel Brand as a citizen regent of the Board of Regents of the Smithsonian Institution.",
-   "titleTried": "2026-12-25"
+   "titleTried": "2026-12-30"
   },
   {
    "id": "hjres225",
@@ -299,13 +307,17 @@
      }
     }
    ],
-   "summaryTried": "2026-12-30",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-20"
+   },
+   "summaryTried": "2026-12-30",
    "longTitle": "Providing for the appointment of James Dicke II as a citizen regent of the Board of Regents of the Smithsonian Institution.",
-   "titleTried": "2026-12-25"
+   "titleTried": "2026-12-30"
   },
   {
    "id": "hjres226",
@@ -359,13 +371,17 @@
      }
     }
    ],
-   "summaryTried": "2026-12-30",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-20"
+   },
+   "summaryTried": "2026-12-30",
    "longTitle": "Providing for the appointment of Hope Eccles as a citizen regent of the Board of Regents of the Smithsonian Institution.",
-   "titleTried": "2026-12-25"
+   "titleTried": "2026-12-30"
   },
   {
    "id": "hjres227",
@@ -419,13 +435,17 @@
      }
     }
    ],
-   "summaryTried": "2026-12-30",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-20"
+   },
+   "summaryTried": "2026-12-30",
    "longTitle": "Providing for the reappointment of Franklin D. Raines as a citizen Regent of the Board of Regents of the Smithsonian Institution.",
-   "titleTried": "2026-12-25"
+   "titleTried": "2026-12-30"
   },
   {
    "id": "hjres228",
@@ -479,13 +499,17 @@
      }
     }
    ],
-   "summaryTried": "2026-12-30",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-20"
+   },
+   "summaryTried": "2026-12-30",
    "longTitle": "Providing for the reappointment of Denise O'Leary as a citizen Regent of the Board of Regents of the Smithsonian Institution.",
-   "titleTried": "2026-12-25"
+   "titleTried": "2026-12-30"
   },
   {
    "id": "hr2001",
@@ -571,12 +595,15 @@
      }
     }
    ],
+   "summaryLimit": 600,
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-04",
-   "summaryLimit": 600,
-   "summaryTried": "2026-12-25"
+   "voted": {
+    "house": "2026-12-09",
+    "senate": "2026-12-03"
+   }
   },
   {
    "id": "hr2290",
@@ -756,12 +783,15 @@
      }
     }
    ],
+   "summaryLimit": 600,
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
-   "summaryLimit": 600,
-   "summaryTried": "2026-12-25"
+   "voted": {
+    "house": "2026-12-14",
+    "senate": "2026-12-20"
+   }
   },
   {
    "id": "hr2846",
@@ -831,12 +861,15 @@
      }
     }
    ],
+   "summaryLimit": 600,
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-04",
-   "summaryLimit": 600,
-   "summaryTried": "2026-12-25"
+   "voted": {
+    "house": "2026-09-15",
+    "senate": "2026-12-03"
+   }
   },
   {
    "id": "hr3307",
@@ -1497,6 +1530,14 @@
      }
     },
     {
+     "date": "2026-09-14",
+     "text": "Reported by the Committee on Homeland Security and Governmental Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6332/all-actions"
+     }
+    },
+    {
      "date": "2026-12-08",
      "text": "Senate passed the bill without amendment by unanimous consent.",
      "source": {
@@ -1513,10 +1554,15 @@
      }
     }
    ],
+   "summaryLimit": 600,
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-04",
+   "voted": {
+    "house": "2026-07-13",
+    "senate": "2026-12-08"
+   },
    "twin": {
     "id": "s3294",
     "number": "S. 3294",
@@ -1532,9 +1578,7 @@
     "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3294",
     "status": "Senate passed the bill without amendment by unanimous consent.",
     "how": "congress.gov"
-   },
-   "summaryLimit": 600,
-   "summaryTried": "2026-12-25"
+   }
   },
   {
    "id": "hr8770",
@@ -2158,7 +2202,6 @@
      }
     }
    ],
-   "summaryTried": "2026-12-25",
    "summaryLimit": 600,
    "cleared": true,
    "presented": true,
@@ -3765,9 +3808,28 @@
      "2026-12-30",
      "Signed by President."
     ],
-    null
+    [
+     "2026-10-05",
+     "Held at the desk."
+    ]
    ],
-   "twinPending": true
+   "twin": {
+    "id": "s5600",
+    "number": "S. 5600",
+    "origin": "senate",
+    "title": "Dennis John Benigno Traumatic Brain Injury Program Reauthorization Act of 2026",
+    "stage": "first",
+    "updated": "2026-09-29",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Alan Armstrong (R-OK), Sep 29, 2026.",
+     "first": "Senate passed the bill without amendment by voice vote, Sep 29, 2026.",
+     "committee": "Skipped. No committee vote."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5600",
+    "status": "Senate passed the bill without amendment by voice vote.",
+    "stalled": "",
+    "how": "text"
+   }
   },
   {
    "id": "hr1612",
@@ -4678,6 +4740,650 @@
      "congress": 119,
      "type": "hr",
      "number": 2480
+    },
+    [
+     "2026-12-30",
+     "Signed by President."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr2493",
+   "congress": 119,
+   "number": "H.R. 2493",
+   "origin": "house",
+   "title": "Improving Care in Rural America Reauthorization Act of 2025",
+   "summary": "This bill reauthorizes through FY2030 grant programs administered by the Health Resources and Services Administration (HRSA) that provide funding to health care service providers and related entities in rural areas. Specifically, the bill reauthorizes grants for expanding the delivery of health care services in rural areas, developing integrated health care networks (i.e., collaborative groups of local health care organizations) in rural areas, and improving the quality of services provided by small health care providers in rural areas. Sponsored by Rep. Earl Carter (R-GA).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Earl Carter (R-GA), Mar 31, 2025.",
+    "committee": "Committee voted to report the bill, 49-0, Sep 17, 2025.",
+    "first": "House passed the bill, 406-4, Apr 21, 2026.",
+    "second": "Senate passed the bill without amendment by voice vote, Dec 14, 2026.",
+    "law": "Presented to the President, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2493",
+   "events": [
+    {
+     "date": "2025-03-31",
+     "text": "Introduced in the House by Rep. Earl Carter (R-GA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2493/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-17",
+     "text": "Committee voted to report the bill, 49-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2493/all-actions"
+     }
+    },
+    {
+     "date": "2025-10-03",
+     "text": "Reported by the Committee on Energy and Commerce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2493/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-21",
+     "text": "House passed the bill, 406-4.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2493/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-14",
+     "text": "Senate passed the bill without amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2493/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2493/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "cleared": true,
+   "presented": true,
+   "signed": true,
+   "status": "Presented to the President.",
+   "signBy": "",
+   "voted": {
+    "house": "2026-04-21",
+    "senate": "2026-12-14"
+   },
+   "twin": {
+    "id": "s2301",
+    "number": "S. 2301",
+    "origin": "senate",
+    "title": "Improving Care in Rural America Reauthorization Act of 2025",
+    "stage": "committee",
+    "updated": "2025-09-08",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Tim Scott (R-SC), Jul 16, 2025.",
+     "committee": "Committee voted to report the bill, Jul 30, 2025."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2301",
+    "status": "Reported by the Committee on Health, Education, Labor, and Pensions.",
+    "stalled": "",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2493
+    },
+    [
+     "2026-12-30",
+     "Signed by President."
+    ],
+    [
+     "2025-09-08",
+     "Placed on Senate Legislative Calendar under General Orders. Calendar No. 153."
+    ]
+   ]
+  },
+  {
+   "id": "hr2785",
+   "congress": 119,
+   "number": "H.R. 2785",
+   "origin": "house",
+   "title": "New Mexico Land Grant-Mercedes Historical or Traditional Use Cooperation and Coordination Act",
+   "summary": "This bill directs the Bureau of Land Management (BLM) and the Forest Service to enter a memorandum of understanding with the New Mexico Land Grant Council to describe existing processes that land grants-mercedes may use to obtain authorization for historical, traditional, or other uses of federal lands. Land grants-mercedes were created when Spain and Mexico issued grants of land to communities or individuals. When the United States acquired the land, including New Mexico, a process was created for adjudicating and recognizing these property rights. Sponsored by Rep. Teresa Leger Fernandez (D-NM).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Teresa Leger Fernandez (D-NM), Apr 9, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Nov 18, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, Dec 9, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 14, 2026.",
+    "law": "Presented to the President, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2785",
+   "events": [
+    {
+     "date": "2025-04-09",
+     "text": "Introduced in the House by Rep. Teresa Leger Fernandez (D-NM).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2785/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2785/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2785/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-09",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2785/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-14",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2785/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2785/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "cleared": true,
+   "presented": true,
+   "signed": true,
+   "status": "Presented to the President.",
+   "signBy": "",
+   "voted": {
+    "house": "2026-12-09",
+    "senate": "2026-12-14"
+   },
+   "twin": {
+    "id": "s1363",
+    "number": "S. 1363",
+    "origin": "senate",
+    "title": "New Mexico Land Grant-Mercedes Historical or Traditional Use Cooperation and Coordination Act",
+    "stage": "first",
+    "updated": "2026-09-23",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Ben Luján (D-NM), Apr 9, 2025.",
+     "committee": "Committee voted to report the bill, Dec 17, 2025.",
+     "first": "Senate passed the bill with an amendment by unanimous consent, Sep 23, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1363",
+    "status": "Senate passed the bill with an amendment by unanimous consent.",
+    "stalled": "",
+    "how": "text"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2785
+    },
+    [
+     "2026-12-30",
+     "Signed by President."
+    ],
+    [
+     "2026-09-24",
+     "Held at the desk."
+    ]
+   ]
+  },
+  {
+   "id": "hr2916",
+   "congress": 119,
+   "number": "H.R. 2916",
+   "origin": "house",
+   "title": "To authorize, ratify, and confirm the Agreement of Settlement and Compromise to Resolve the Akwesasne Mohawk Land Claim in the State of New York, and for other purposes.",
+   "summary": "This bill recognizes and settles the Akwesasne land claim in northern New York. (Akwesasne is a Mohawk territory that extends into the United States and Canada, specifically New York, Ontario, and Quebec.) The bill authorizes, ratifies, and confirms a specified settlement agreement entered into by the Saint Regis Mohawk Tribe (SRMT), the Mohawk Council of Akwesasne, the State of New York, Franklin and Saint Lawrence Counties in New York, the towns of Fort Covington and Bombay in New York, and the New York Power Authority. Sponsored by Rep. Elise Stefanik (R-NY).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Elise Stefanik (R-NY), Apr 14, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Sep 17, 2025.",
+    "first": "House passed the bill by voice vote, Dec 9, 2025.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 14, 2026.",
+    "law": "Presented to the President, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2916",
+   "events": [
+    {
+     "date": "2025-04-14",
+     "text": "Introduced in the House by Rep. Elise Stefanik (R-NY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2916/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-17",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2916/all-actions"
+     }
+    },
+    {
+     "date": "2025-10-31",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2916/all-actions"
+     }
+    },
+    {
+     "date": "2025-12-09",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2916/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2916/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "text": "Reported by the Committee on Indian Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2916/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-14",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2916/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2916/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "cleared": true,
+   "presented": true,
+   "signed": true,
+   "status": "Presented to the President.",
+   "signBy": "",
+   "voted": {
+    "house": "2025-12-09",
+    "senate": "2026-12-14"
+   },
+   "twin": {
+    "id": "s3475",
+    "number": "S. 3475",
+    "origin": "senate",
+    "title": "A bill to authorize, ratify, and confirm the Agreement of Settlement and Compromise to Resolve the Akwesasne Mohawk Land Claim in the State of New York, and for other purposes.",
+    "stage": "committee",
+    "updated": "2026-11-18",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Kirsten Gillibrand (D-NY), Dec 15, 2025.",
+     "committee": "Committee voted to report the bill, Nov 18, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3475",
+    "status": "Committee voted to report the bill.",
+    "stalled": "",
+    "how": "congress.gov"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2916
+    },
+    [
+     "2026-12-30",
+     "Signed by President."
+    ],
+    [
+     "2026-11-18",
+     "Committee on Indian Affairs. Ordered to be reported without amendment favorably."
+    ]
+   ]
+  },
+  {
+   "id": "hr3350",
+   "congress": 119,
+   "number": "H.R. 3350",
+   "origin": "house",
+   "title": "To designate the facility of the United States Postal Service located at 340 East 1st Street in Tustin, California, as the \"Ursula Ellen Kennedy Post Office Building\".",
+   "summary": "This bill designates the facility of the United States Postal Service located at 340 East 1st Street in Tustin, California, as the \"Ursula Ellen Kennedy Post Office Building\". Sponsored by Rep. Young Kim (R-CA).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Young Kim (R-CA), May 13, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, May 20, 2026.",
+    "first": "House passed the bill by voice vote, Jun 29, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 8, 2026.",
+    "law": "Presented to the President, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3350",
+   "events": [
+    {
+     "date": "2025-05-13",
+     "text": "Introduced in the House by Rep. Young Kim (R-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3350/all-actions"
+     }
+    },
+    {
+     "date": "2026-05-20",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3350/all-actions"
+     }
+    },
+    {
+     "date": "2026-06-29",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3350/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-06",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3350/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-14",
+     "text": "Reported by the Committee on Homeland Security and Governmental Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3350/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3350/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3350/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "cleared": true,
+   "presented": true,
+   "signed": true,
+   "status": "Presented to the President.",
+   "signBy": "",
+   "voted": {
+    "house": "2026-06-29",
+    "senate": "2026-12-08"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 3350
+    },
+    [
+     "2026-12-30",
+     "Signed by President."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr3393",
+   "congress": 119,
+   "number": "H.R. 3393",
+   "origin": "house",
+   "title": "To designate the facility of the United States Postal Service located at 12208 North 19th Avenue in Phoenix, Arizona, as the \"Officer Zane T. Coolidge Post Office\".",
+   "summary": "This bill designates the facility of the United States Postal Service located at 12208 North 19th Avenue in Phoenix, Arizona, as the \"Officer Zane T. Coolidge Post Office\". Sponsored by Rep. Abraham Hamadeh (R-AZ).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Abraham Hamadeh (R-AZ), May 14, 2025.",
+    "committee": "Committee voted to report the bill, 38-2, Dec 2, 2025.",
+    "first": "House passed the bill by voice vote, Apr 14, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 8, 2026.",
+    "law": "Presented to the President, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3393",
+   "events": [
+    {
+     "date": "2025-05-14",
+     "text": "Introduced in the House by Rep. Abraham Hamadeh (R-AZ).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3393/all-actions"
+     }
+    },
+    {
+     "date": "2025-12-02",
+     "text": "Committee voted to report the bill, 38-2.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3393/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-14",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3393/all-actions"
+     }
+    },
+    {
+     "date": "2026-08-06",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3393/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-14",
+     "text": "Reported by the Committee on Homeland Security and Governmental Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3393/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-08",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3393/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3393/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "cleared": true,
+   "presented": true,
+   "signed": true,
+   "status": "Presented to the President.",
+   "signBy": "",
+   "voted": {
+    "house": "2026-04-14",
+    "senate": "2026-12-08"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 3393
+    },
+    [
+     "2026-12-30",
+     "Signed by President."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr3491",
+   "congress": 119,
+   "number": "H.R. 3491",
+   "origin": "house",
+   "title": "DeOndra Dixon INCLUDE Project Act of 2025",
+   "summary": "This bill provides statutory authority for a program of the National Institutes of Health (NIH) that carries out research and training relating to Down syndrome, including with respect to co-occurring conditions and improving the quality of life of affected individuals. The NIH must implement the program in consultation with relevant stakeholders and avoid duplicating existing NIH Down syndrome research. Biennially, the NIH must submit to Congress a report cataloging the research, including results that may be used in medical care or clinical research. Sponsored by Rep. Diana DeGette (D-CO).",
+   "stage": "second",
+   "updated": "2026-12-18",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Diana DeGette (D-CO), May 19, 2025.",
+    "committee": "Committee voted to report the bill, 46-0, May 21, 2026.",
+    "first": "House passed the bill by voice vote, Jul 20, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 3, 2026.",
+    "law": "Presented to the President, Dec 18, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3491",
+   "events": [
+    {
+     "date": "2025-05-19",
+     "text": "Introduced in the House by Rep. Diana DeGette (D-CO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3491/all-actions"
+     }
+    },
+    {
+     "date": "2026-05-21",
+     "text": "Committee voted to report the bill, 46-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3491/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-02",
+     "text": "Reported by the Committee on Energy and Commerce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3491/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-20",
+     "text": "House passed the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3491/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-03",
+     "text": "Discharged from the Committee on Health.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3491/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-03",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3491/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3491/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "cleared": true,
+   "presented": true,
+   "signed": true,
+   "status": "Presented to the President.",
+   "signBy": "",
+   "voted": {
+    "house": "2026-07-20",
+    "senate": "2026-12-03"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 3491
     },
     [
      "2026-12-30",

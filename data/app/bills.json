@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T21:35:17Z",
+ "generatedAt": "2026-12-30T22:04:23Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -183,6 +183,10 @@
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-20"
+   },
    "longTitle": "Providing for the appointment of Christine Udvar-Hazy as a citizen regent of the Board of Regents of the Smithsonian Institution."
   },
   {
@@ -241,6 +245,10 @@
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-20"
+   },
    "longTitle": "Providing for the appointment of Rachel Brand as a citizen regent of the Board of Regents of the Smithsonian Institution."
   },
   {
@@ -299,6 +307,10 @@
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-20"
+   },
    "longTitle": "Providing for the appointment of James Dicke II as a citizen regent of the Board of Regents of the Smithsonian Institution."
   },
   {
@@ -357,6 +369,10 @@
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-20"
+   },
    "longTitle": "Providing for the appointment of Hope Eccles as a citizen regent of the Board of Regents of the Smithsonian Institution."
   },
   {
@@ -415,6 +431,10 @@
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-20"
+   },
    "longTitle": "Providing for the reappointment of Franklin D. Raines as a citizen Regent of the Board of Regents of the Smithsonian Institution."
   },
   {
@@ -473,6 +493,10 @@
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-20"
+   },
    "longTitle": "Providing for the reappointment of Denise O'Leary as a citizen Regent of the Board of Regents of the Smithsonian Institution."
   },
   {
@@ -562,7 +586,11 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
-   "signBy": "2027-01-04"
+   "signBy": "2027-01-04",
+   "voted": {
+    "house": "2026-12-09",
+    "senate": "2026-12-03"
+   }
   },
   {
    "id": "hr2290",
@@ -744,7 +772,11 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
-   "signBy": "2027-01-02"
+   "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-14",
+    "senate": "2026-12-20"
+   }
   },
   {
    "id": "hr2846",
@@ -817,7 +849,11 @@
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
-   "signBy": "2027-01-04"
+   "signBy": "2027-01-04",
+   "voted": {
+    "house": "2026-09-15",
+    "senate": "2026-12-03"
+   }
   },
   {
    "id": "hr3307",
@@ -1462,6 +1498,14 @@
      }
     },
     {
+     "date": "2026-09-14",
+     "text": "Reported by the Committee on Homeland Security and Governmental Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6332/all-actions"
+     }
+    },
+    {
      "date": "2026-12-08",
      "text": "Senate passed the bill without amendment by unanimous consent.",
      "source": {
@@ -1482,6 +1526,10 @@
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-04",
+   "voted": {
+    "house": "2026-07-13",
+    "senate": "2026-12-08"
+   },
    "twin": {
     "id": "s3294",
     "number": "S. 3294",
@@ -3312,6 +3360,23 @@
    "voted": {
     "house": "2026-12-09",
     "senate": "2026-12-03"
+   },
+   "twin": {
+    "id": "s5600",
+    "number": "S. 5600",
+    "origin": "senate",
+    "title": "Dennis John Benigno Traumatic Brain Injury Program Reauthorization Act of 2026",
+    "stage": "first",
+    "updated": "2026-09-29",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Alan Armstrong (R-OK), Sep 29, 2026.",
+     "first": "Senate passed the bill without amendment by voice vote, Sep 29, 2026.",
+     "committee": "Skipped. No committee vote."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5600",
+    "status": "Senate passed the bill without amendment by voice vote.",
+    "stalled": "",
+    "how": "text"
    }
   },
   {
@@ -4175,21 +4240,27 @@
    ],
    "cleared": true,
    "presented": true,
+   "signed": true,
    "status": "Presented to the President.",
-   "signBy": "2026-12-30",
+   "signBy": "",
+   "voted": {
+    "house": "2026-04-21",
+    "senate": "2026-12-14"
+   },
    "twin": {
     "id": "s2301",
     "number": "S. 2301",
     "origin": "senate",
     "title": "Improving Care in Rural America Reauthorization Act of 2025",
     "stage": "committee",
-    "updated": "2025-07-30",
+    "updated": "2025-09-08",
     "tips": {
      "introduced": "Introduced in the Senate by Sen. Tim Scott (R-SC), Jul 16, 2025.",
      "committee": "Committee voted to report the bill, Jul 30, 2025."
     },
     "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2301",
-    "status": "Committee voted to report the bill.",
+    "status": "Reported by the Committee on Health, Education, Labor, and Pensions.",
+    "stalled": "",
     "how": "congress.gov"
    }
   },
@@ -4263,8 +4334,13 @@
    ],
    "cleared": true,
    "presented": true,
+   "signed": true,
    "status": "Presented to the President.",
-   "signBy": "2026-12-30",
+   "signBy": "",
+   "voted": {
+    "house": "2026-12-09",
+    "senate": "2026-12-14"
+   },
    "twin": {
     "id": "s1363",
     "number": "S. 1363",
@@ -4279,6 +4355,7 @@
     },
     "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/1363",
     "status": "Senate passed the bill with an amendment by unanimous consent.",
+    "stalled": "",
     "how": "text"
    }
   },
@@ -4342,6 +4419,14 @@
      }
     },
     {
+     "date": "2026-12-02",
+     "text": "Reported by the Committee on Indian Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2916/all-actions"
+     }
+    },
+    {
      "date": "2026-12-14",
      "text": "Senate passed the bill without amendment by unanimous consent.",
      "source": {
@@ -4360,8 +4445,13 @@
    ],
    "cleared": true,
    "presented": true,
+   "signed": true,
    "status": "Presented to the President.",
-   "signBy": "2026-12-30",
+   "signBy": "",
+   "voted": {
+    "house": "2025-12-09",
+    "senate": "2026-12-14"
+   },
    "twin": {
     "id": "s3475",
     "number": "S. 3475",
@@ -4375,6 +4465,7 @@
     },
     "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3475",
     "status": "Committee voted to report the bill.",
+    "stalled": "",
     "how": "congress.gov"
    }
   },
@@ -4430,6 +4521,14 @@
      }
     },
     {
+     "date": "2026-09-14",
+     "text": "Reported by the Committee on Homeland Security and Governmental Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3350/all-actions"
+     }
+    },
+    {
      "date": "2026-12-08",
      "text": "Senate passed the bill without amendment by unanimous consent.",
      "source": {
@@ -4448,8 +4547,13 @@
    ],
    "cleared": true,
    "presented": true,
+   "signed": true,
    "status": "Presented to the President.",
-   "signBy": "2026-12-30"
+   "signBy": "",
+   "voted": {
+    "house": "2026-06-29",
+    "senate": "2026-12-08"
+   }
   },
   {
    "id": "hr3393",
@@ -4503,6 +4607,14 @@
      }
     },
     {
+     "date": "2026-09-14",
+     "text": "Reported by the Committee on Homeland Security and Governmental Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3393/all-actions"
+     }
+    },
+    {
      "date": "2026-12-08",
      "text": "Senate passed the bill without amendment by unanimous consent.",
      "source": {
@@ -4521,8 +4633,13 @@
    ],
    "cleared": true,
    "presented": true,
+   "signed": true,
    "status": "Presented to the President.",
-   "signBy": "2026-12-30"
+   "signBy": "",
+   "voted": {
+    "house": "2026-04-14",
+    "senate": "2026-12-08"
+   }
   },
   {
    "id": "hr3491",
@@ -4602,8 +4719,13 @@
    ],
    "cleared": true,
    "presented": true,
+   "signed": true,
    "status": "Presented to the President.",
-   "signBy": "2026-12-30"
+   "signBy": "",
+   "voted": {
+    "house": "2026-07-20",
+    "senate": "2026-12-03"
+   }
   },
   {
    "id": "hr181",
