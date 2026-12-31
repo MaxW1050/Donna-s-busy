@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T00:02:53Z",
+ "generatedAt": "2026-12-31T00:32:56Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -187,7 +187,7 @@
     "house": "2026-12-16",
     "senate": "2026-12-20"
    },
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "longTitle": "Providing for the appointment of Christine Udvar-Hazy as a citizen regent of the Board of Regents of the Smithsonian Institution.",
    "titleTried": "2026-12-30"
   },
@@ -251,7 +251,7 @@
     "house": "2026-12-16",
     "senate": "2026-12-20"
    },
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "longTitle": "Providing for the appointment of Rachel Brand as a citizen regent of the Board of Regents of the Smithsonian Institution.",
    "titleTried": "2026-12-30"
   },
@@ -315,7 +315,7 @@
     "house": "2026-12-16",
     "senate": "2026-12-20"
    },
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "longTitle": "Providing for the appointment of James Dicke II as a citizen regent of the Board of Regents of the Smithsonian Institution.",
    "titleTried": "2026-12-30"
   },
@@ -379,7 +379,7 @@
     "house": "2026-12-16",
     "senate": "2026-12-20"
    },
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "longTitle": "Providing for the appointment of Hope Eccles as a citizen regent of the Board of Regents of the Smithsonian Institution.",
    "titleTried": "2026-12-30"
   },
@@ -443,7 +443,7 @@
     "house": "2026-12-16",
     "senate": "2026-12-20"
    },
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "longTitle": "Providing for the reappointment of Franklin D. Raines as a citizen Regent of the Board of Regents of the Smithsonian Institution.",
    "titleTried": "2026-12-30"
   },
@@ -507,7 +507,7 @@
     "house": "2026-12-16",
     "senate": "2026-12-20"
    },
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "longTitle": "Providing for the reappointment of Denise O'Leary as a citizen Regent of the Board of Regents of the Smithsonian Institution.",
    "titleTried": "2026-12-30"
   },
@@ -2346,7 +2346,7 @@
      }
     }
    ],
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -6417,7 +6417,7 @@
      "Read twice and referred to the Committee on Commerce, Science, and Transportation."
     ]
    ],
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "longTitle": "To direct the Secretary of the Interior to conduct a study on alternative habitat for certain manatees, and for other purposes.",
    "titleTried": "2026-12-29"
   },
@@ -6476,7 +6476,7 @@
     ],
     null
    ],
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "longTitle": "To amend the Marine Mammal Protection Act of 1972 to allow for the taking of pinnipeds on the Columbia River, its tributaries, and the waters of the State of Washington to protect species of salmon listed as endangered species or threatened species and other nonlisted species of fish, and for other purposes.",
    "titleTried": "2026-12-29"
   },
@@ -6535,7 +6535,7 @@
     ],
     null
    ],
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "longTitle": "To designate Boca Chica Beach located in Cameron County, Texas, as \"Boca Chica Beach\", and for other purposes.",
    "titleTried": "2026-12-29"
   },
@@ -7043,7 +7043,7 @@
     }
    ],
    "status": "Reported by the Committee on Transportation and Infrastructure.",
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "listed": [
     {
      "congress": 119,
@@ -7336,7 +7336,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "listed": [
     {
      "congress": 119,
@@ -7453,7 +7453,7 @@
     }
    ],
    "status": "Senate passed the bill with an amendment by unanimous consent.",
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "listed": [
     {
      "congress": 119,
@@ -7795,7 +7795,7 @@
     "status": "Introduced in the House by Rep. J. Correa (D-CA).",
     "how": "congress.gov"
    },
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "listed": [
     {
      "congress": 119,
@@ -7872,7 +7872,7 @@
     "status": "Reported by the Committee on Financial Services.",
     "how": "congress.gov"
    },
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "listed": [
     {
      "congress": 119,
@@ -8160,7 +8160,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "listed": [
     {
      "congress": 119,
@@ -8439,7 +8439,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2026-12-30",
+   "summaryTried": "2026-12-31",
    "listed": [
     {
      "congress": 119,
