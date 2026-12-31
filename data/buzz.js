@@ -1,9 +1,10 @@
 window.BUZZ = {
-  "checkedAt": "2026-12-31T05:08:36Z",
+  "checkedAt": "2026-12-31T21:18:34Z",
   "counts": {
     "hjres78": 1,
     "hr11270": 5,
     "hr185": 1,
+    "hr7613": 1,
     "hr8800": 1,
     "s4035": 1,
     "s4784": 1
@@ -43,6 +44,14 @@ window.BUZZ = {
         "source": "Washington Post Politics",
         "title": "Trump\u2019s Epstein veto signals broader fight over executive power",
         "url": "https://www.washingtonpost.com/national-security/2026/12/27/new-epstein-files-law-could-turn-into-test-executive-privilege/"
+      }
+    ],
+    "hr7613": [
+      {
+        "date": "2026-12-31",
+        "source": "UPI",
+        "title": "Trump signs aviation safety ROTOR Act into law",
+        "url": "https://www.upi.com/Top_News/US/2026/12/31/rotor-act-signed/8481798749980/"
       }
     ],
     "hr8800": [
