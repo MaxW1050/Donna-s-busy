@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T10:02:58Z",
+ "generatedAt": "2026-12-31T21:31:00Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -2216,6 +2216,112 @@
     [
      "2026-12-23",
      "Signed by President."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr7613",
+   "congress": 119,
+   "number": "H.R. 7613",
+   "origin": "house",
+   "title": "ROTOR Act",
+   "summary": "This bill strengthens aviation safety requirements for aircraft tracking and communication using Automatic Dependent Surveillance-Broadcast (ADS-B) technology and expands federal oversight. As background, ADS-B Out broadcasts aircraft information, such as location, while ADS-B In receives information, such as traffic and weather data, among aircraft and air traffic control (ATC). Sponsored by Rep. Sam Graves (R-MO).",
+   "stage": "second",
+   "updated": "2026-12-22",
+   "next": "Presented to the President. Awaiting a signature.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Sam Graves (R-MO), Feb 20, 2026.",
+    "committee": "Committee voted to report the bill, 62-0, Mar 26, 2026.",
+    "first": "House agreed to the Senate amendment, 413-9, Dec 16, 2026.",
+    "second": "Senate passed the bill with an amendment by voice vote, Dec 10, 2026.",
+    "law": "Presented to the President, Dec 22, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7613",
+   "events": [
+    {
+     "date": "2026-02-20",
+     "text": "Introduced in the House by Rep. Sam Graves (R-MO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7613/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-26",
+     "text": "Committee voted to report the bill, 62-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7613/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-09",
+     "text": "Reported by the Committee on Armed Services.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7613/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-14",
+     "text": "House passed the bill with an amendment, 396-10.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7613/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "text": "Discharged from the Committee on Commerce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7613/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-10",
+     "text": "Senate passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7613/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "text": "House agreed to the Senate amendment, 413-9.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7613/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7613/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "cleared": true,
+   "presented": true,
+   "status": "Presented to the President.",
+   "signBy": "2027-01-02",
+   "voted": {
+    "house": "2026-12-16",
+    "senate": "2026-12-10"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 7613
+    },
+    [
+     "2026-12-22",
+     "Presented to President."
     ],
     null
    ]
