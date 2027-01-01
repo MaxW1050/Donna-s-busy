@@ -1,6 +1,14 @@
 {
  "hits": [
   {
+   "at": "2027-01-01T01:07:01Z",
+   "bill": "hr10501",
+   "date": "2027-01-01",
+   "source": "Washington Examiner",
+   "title": "Trump orders DOJ to target Cuba-tied groups using Communist Control Act",
+   "url": "https://www.washingtonexaminer.com/news/white-house/4849478/trump-doj-cuba-tied-groups-communist-control-act/"
+  },
+  {
    "at": "2026-12-31T21:14:18Z",
    "bill": "hr7613",
    "date": "2026-12-31",
