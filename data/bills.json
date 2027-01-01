@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T05:30:49Z",
+ "generatedAt": "2027-01-01T10:06:32Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -13,7 +13,7 @@
    "second": 15,
    "first": 1497,
    "committee": 1008,
-   "introduced": 18156,
+   "introduced": 18185,
    "rejected": 0,
    "agreed": 695,
    "rejectedAfterPassing": 0,
@@ -2029,6 +2029,14 @@
      }
     },
     {
+     "date": "2025-09-29",
+     "text": "Reported by the Committee on Indian Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/620/all-actions"
+     }
+    },
+    {
      "date": "2025-12-11",
      "text": "Senate passed the bill without amendment by unanimous consent.",
      "source": {
@@ -2053,27 +2061,32 @@
      }
     }
    ],
+   "summaryTried": "2026-12-25",
+   "summaryLimit": 600,
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
    "signBy": "2027-01-02",
+   "voted": {
+    "senate": "2025-12-11",
+    "house": "2026-12-21"
+   },
    "twin": {
     "id": "hr8473",
     "number": "H.R. 8473",
     "origin": "house",
     "title": "Veterinary Services to Improve Public Health in Rural Communities Act",
     "stage": "committee",
-    "updated": "2026-11-18",
+    "updated": "2026-12-31",
     "tips": {
      "introduced": "Introduced in the House by Rep. Nicholas Begich (R-AK), Apr 23, 2026.",
      "committee": "Committee voted to report the bill by unanimous consent, Nov 18, 2026."
     },
     "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8473",
-    "status": "Committee voted to report the bill by unanimous consent.",
+    "status": "Reported by the Committee on Natural Resources.",
+    "stalled": "",
     "how": "congress.gov"
-   },
-   "summaryLimit": 600,
-   "summaryTried": "2026-12-25"
+   }
   },
   {
    "id": "s71",
@@ -2440,6 +2453,1300 @@
     [
      "2026-09-17",
      "Referred to the House Committee on the Judiciary."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr184",
+   "congress": 119,
+   "number": "H.R. 184",
+   "origin": "house",
+   "title": "Action Versus No Action Act",
+   "summary": "This bill limits the scope of an environmental assessment (EA) or environmental impact statement (EIS) conducted under the National Environmental Policy Act of 1969 for forest management activity on certain public lands to only the following two alternatives: (1) the effects of the forest management activity, and (2) no action. Sponsored by Rep. Tom McClintock (R-CA).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Tom McClintock (R-CA), Jan 3, 2025.",
+    "committee": "Committee voted to report the bill, 21-17, Sep 15, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/184",
+   "events": [
+    {
+     "date": "2025-01-03",
+     "text": "Introduced in the House by Rep. Tom McClintock (R-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/184/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-15",
+     "text": "Committee voted to report the bill, 21-17.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/184/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/184/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "status": "Reported by the Committee on Natural Resources.",
+   "stalled": "",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 184
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 880."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr345",
+   "congress": 119,
+   "number": "H.R. 345",
+   "origin": "house",
+   "title": "Fire Department Repayment Act of 2025",
+   "summary": "This bill requires standard operating procedures for reciprocal fire suppression cost share agreements, which are agreements between federal, state, and local governments to share the costs of suppressing wildfires that occur across multiple jurisdictions. The Departments of Agriculture, the Interior, Homeland Security, and Defense must establish standard operating procedures relating to payment timelines for fire suppression cost share agreements established under the Reciprocal Fire Protection Act. Sponsored by Rep. Josh Harder (D-CA).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Josh Harder (D-CA), Jan 13, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Jul 23, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/345",
+   "events": [
+    {
+     "date": "2025-01-13",
+     "text": "Introduced in the House by Rep. Josh Harder (D-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/345/all-actions"
+     }
+    },
+    {
+     "date": "2025-07-23",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/345/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/345/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "status": "Reported by the Committee on Natural Resources.",
+   "stalled": "",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 345
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 879."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr2556",
+   "congress": 119,
+   "number": "H.R. 2556",
+   "origin": "house",
+   "title": "CORE Act of 2025",
+   "summary": "Sponsored by Rep. Wesley Hunt (R-TX).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Wesley Hunt (R-TX), Apr 1, 2025.",
+    "committee": "Committee voted to report the bill, 25-18, Jun 25, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2556",
+   "events": [
+    {
+     "date": "2025-04-01",
+     "text": "Introduced in the House by Rep. Wesley Hunt (R-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2556/all-actions"
+     }
+    },
+    {
+     "date": "2025-06-25",
+     "text": "Committee voted to report the bill, 25-18.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2556/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2556/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Natural Resources.",
+   "stalled": "",
+   "summaryTried": "2027-01-01",
+   "longTitle": "To enhance national security and energy independence through comprehensive offshore energy resource assessment and mapping, to establish a framework for the regular review and standardization of offshore resource exploration methodologies, and for related purposes.",
+   "titleTried": "2027-01-01",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2556
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 878."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr2968",
+   "congress": 119,
+   "number": "H.R. 2968",
+   "origin": "house",
+   "title": "Business over Ballots Act",
+   "summary": "Sponsored by Rep. Roger Williams (R-TX).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Roger Williams (R-TX), Apr 17, 2025.",
+    "committee": "Committee voted to report the bill, 15-11, Apr 30, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/2968",
+   "events": [
+    {
+     "date": "2025-04-17",
+     "text": "Introduced in the House by Rep. Roger Williams (R-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2968/all-actions"
+     }
+    },
+    {
+     "date": "2025-04-30",
+     "text": "Committee voted to report the bill, 15-11.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2968/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Small Business.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2968/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Small Business.",
+   "stalled": "",
+   "summaryTried": "2027-01-01",
+   "longTitle": "To limit the authority of the Small Business Administration to facilitate access to voter registration, and for other purposes.",
+   "titleTried": "2027-01-01",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 2968
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 848."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr3108",
+   "congress": 119,
+   "number": "H.R. 3108",
+   "origin": "house",
+   "title": "RPM Access Act",
+   "summary": "This bill conditions Medicare payment for remote patient monitoring services on certain requirements. Specifically, the bill conditions payment on (1) the ability of certain health care practitioners to be available in real time to respond to any detected anomalies; (2) the use of a system that can transmit relevant data in a format that is compatible with electronic health records, as needed; and (3) the reporting of such data, as required by the Centers for Medicare & Medicaid Services (CMS), to evaluate any cost savings as a result of such services. Sponsored by Rep. David Kustoff (R-TN).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. David Kustoff (R-TN), Apr 30, 2025.",
+    "committee": "Committee voted to report the bill, 39-0, Jul 15, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3108",
+   "events": [
+    {
+     "date": "2025-04-30",
+     "text": "Introduced in the House by Rep. David Kustoff (R-TN).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3108/all-actions"
+     }
+    },
+    {
+     "date": "2026-07-15",
+     "text": "Committee voted to report the bill, 39-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3108/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Ways and Means.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3108/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "status": "Reported by the Committee on Ways and Means.",
+   "stalled": "",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 3108
+    },
+    [
+     "2026-12-31",
+     "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-1013, Part I."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr3706",
+   "congress": 119,
+   "number": "H.R. 3706",
+   "origin": "house",
+   "title": "SUSHI Act",
+   "summary": "Sponsored by Rep. Brian Babin (R-TX).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Brian Babin (R-TX), Jun 4, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Feb 11, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3706",
+   "events": [
+    {
+     "date": "2025-06-04",
+     "text": "Introduced in the House by Rep. Brian Babin (R-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3706/all-actions"
+     }
+    },
+    {
+     "date": "2026-02-11",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3706/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3706/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Natural Resources.",
+   "stalled": "",
+   "summaryTried": "2027-01-01",
+   "longTitle": "To require the Under Secretary of Commerce for Standards and Technology and the Administrator of National Oceanic and Atmospheric Administration to develop a standard methodology for identifying the country of origin of seafood to support enforcement against illegal, unreported, and unregulated fishing, and for other purposes.",
+   "titleTried": "2027-01-01",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 3706
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 871."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr3756",
+   "congress": 119,
+   "number": "H.R. 3756",
+   "origin": "house",
+   "title": "FISH Act of 2025",
+   "summary": "Sponsored by Rep. Dan Crenshaw (R-TX).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Dan Crenshaw (R-TX), Jun 5, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Apr 21, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3756",
+   "events": [
+    {
+     "date": "2025-06-05",
+     "text": "Introduced in the House by Rep. Dan Crenshaw (R-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3756/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-21",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3756/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3756/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Natural Resources.",
+   "stalled": "",
+   "twin": {
+    "id": "s688",
+    "number": "S. 688",
+    "origin": "senate",
+    "title": "Fighting Foreign Illegal Seafood Harvests Act of 2025",
+    "stage": "first",
+    "updated": "2026-03-22",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Dan Sullivan (R-AK), Feb 24, 2025.",
+     "committee": "Committee voted to report the bill, Apr 30, 2025.",
+     "first": "Senate passed the bill with an amendment by unanimous consent, Mar 22, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/688",
+    "status": "Senate passed the bill with an amendment by unanimous consent.",
+    "stalled": "",
+    "how": "congress.gov"
+   },
+   "summaryTried": "2027-01-01",
+   "longTitle": "To combat illegal, unreported, and unregulated fishing at its sources globally.",
+   "titleTried": "2027-01-01",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 3756
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 872."
+    ],
+    [
+     "2026-03-24",
+     "Held at the desk."
+    ]
+   ]
+  },
+  {
+   "id": "hr3858",
+   "congress": 119,
+   "number": "H.R. 3858",
+   "origin": "house",
+   "title": "Sport Fish Restoration, Recreational Boating Safety, and Wildlife Restoration Act of 2025",
+   "summary": "Sponsored by Rep. Debbie Dingell (D-MI).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Debbie Dingell (D-MI), Jun 10, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Jul 15, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3858",
+   "events": [
+    {
+     "date": "2025-06-10",
+     "text": "Introduced in the House by Rep. Debbie Dingell (D-MI).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3858/all-actions"
+     }
+    },
+    {
+     "date": "2025-07-15",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3858/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3858/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Natural Resources.",
+   "stalled": "",
+   "summaryTried": "2027-01-01",
+   "longTitle": "To amend the Dingell-Johnson Sport Fish Restoration Act with respect to sport fish restoration and recreational boating safety, and for other purposes.",
+   "titleTried": "2027-01-01",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 3858
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 876."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr3924",
+   "congress": 119,
+   "number": "H.R. 3924",
+   "origin": "house",
+   "title": "Wildfire Risk Evaluation Act",
+   "summary": "Sponsored by Rep. Joe Neguse (D-CO).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Joe Neguse (D-CO), Jun 11, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, May 14, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3924",
+   "events": [
+    {
+     "date": "2025-06-11",
+     "text": "Introduced in the House by Rep. Joe Neguse (D-CO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3924/all-actions"
+     }
+    },
+    {
+     "date": "2026-05-14",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3924/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3924/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Natural Resources.",
+   "stalled": "",
+   "twin": {
+    "id": "s2039",
+    "number": "S. 2039",
+    "origin": "senate",
+    "title": "Wildfire Risk Evaluation Act",
+    "stage": "introduced",
+    "updated": "2025-06-11",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Ruben Gallego (D-AZ), Jun 11, 2025.",
+     "committee": "Referred to the Committee on Homeland Security and Governmental Affairs, Jun 11, 2025."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2039",
+    "status": "Introduced in the Senate by Sen. Ruben Gallego (D-AZ).",
+    "stalled": "",
+    "how": "text"
+   },
+   "summaryTried": "2027-01-01",
+   "longTitle": "To direct the Secretary of Agriculture, the Secretary of the Interior, and the Secretary of Homeland Security to carry out a quadrennial fire review, and for other purposes.",
+   "titleTried": "2027-01-01",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 3924
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 875."
+    ],
+    [
+     "2025-06-11",
+     "Read twice and referred to the Committee on Homeland Security and Governmental Affairs."
+    ]
+   ]
+  },
+  {
+   "id": "hr4093",
+   "congress": 119,
+   "number": "H.R. 4093",
+   "origin": "house",
+   "title": "Apples to Apples Comparison Act of 2025",
+   "summary": "This bill requires additional reporting and disclosures regarding Medicare enrollment and expenditures. Specifically, the bill requires the Centers for Medicare & Medicaid Services to annually report on and publish information on its website regarding expenditures for Medicare hospital services and medical services, the Medicare prescription drug benefit, and Medicare Advantage (MA), including for those who are enrolled in one program but not others or have supplemental insurance. Sponsored by Rep. Aaron Bean (R-FL).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Aaron Bean (R-FL), Jun 24, 2025.",
+    "committee": "Committee voted to report the bill, 25-15, Sep 16, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4093",
+   "events": [
+    {
+     "date": "2025-06-24",
+     "text": "Introduced in the House by Rep. Aaron Bean (R-FL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4093/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-16",
+     "text": "Committee voted to report the bill, 25-15.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4093/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Ways and Means.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4093/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "status": "Reported by the Committee on Ways and Means.",
+   "stalled": "",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 4093
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 889."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr4427",
+   "congress": 119,
+   "number": "H.R. 4427",
+   "origin": "house",
+   "title": "Syria Sanctions Accountability Act of 2025",
+   "summary": "Sponsored by Rep. Michael Lawler (R-NY).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Michael Lawler (R-NY), Jul 16, 2025.",
+    "committee": "Committee voted to report the bill, 31-23, Jul 22, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4427",
+   "events": [
+    {
+     "date": "2025-07-16",
+     "text": "Introduced in the House by Rep. Michael Lawler (R-NY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4427/all-actions"
+     }
+    },
+    {
+     "date": "2025-07-22",
+     "text": "Committee voted to report the bill, 31-23.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4427/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Financial Services.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4427/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Financial Services.",
+   "stalled": "",
+   "summaryTried": "2027-01-01",
+   "longTitle": "To review banking restrictions, strengthen anti-money laundering capacity, and update sanctions with respect to the Government of Syria, and for other purposes.",
+   "titleTried": "2027-01-01",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 4427
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 850."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr4669",
+   "congress": 119,
+   "number": "H.R. 4669",
+   "origin": "house",
+   "title": "FEMA Act of 2025",
+   "summary": "This bill reestablishes the Federal Emergency Management Agency (FEMA) (currently within the Department of Homeland Security) as an independent, cabinet-level agency. It also makes broad changes to FEMA’s disaster and hazard mitigation assistance programs. The bill generally transfers FEMA’s current functions and authorities to the independent FEMA, except for certain security-related programs. Sponsored by Rep. Sam Graves (R-MO).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Sam Graves (R-MO), Jul 23, 2025.",
+    "committee": "Committee voted to report the bill, 57-3, Sep 3, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4669",
+   "events": [
+    {
+     "date": "2025-07-23",
+     "text": "Introduced in the House by Rep. Sam Graves (R-MO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4669/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-03",
+     "text": "Committee voted to report the bill, 57-3.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4669/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Transportation and Infrastructure.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4669/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "status": "Reported by the Committee on Transportation and Infrastructure.",
+   "stalled": "",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 4669
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 863."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr5061",
+   "congress": 119,
+   "number": "H.R. 5061",
+   "origin": "house",
+   "title": "Counter-UAS Authority Security, Safety, and Reauthorization Act",
+   "summary": "Sponsored by Rep. Andrew Garbarino (R-NY).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Andrew Garbarino (R-NY), Aug 29, 2025.",
+    "committee": "Committee voted to report the bill, 60-0, Sep 3, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5061",
+   "events": [
+    {
+     "date": "2025-08-29",
+     "text": "Introduced in the House by Rep. Andrew Garbarino (R-NY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5061/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-03",
+     "text": "Committee voted to report the bill, 60-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5061/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Transportation and Infrastructure.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5061/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Transportation and Infrastructure.",
+   "stalled": "",
+   "summaryTried": "2027-01-01",
+   "longTitle": "To reauthorize and reform counter-unmanned aircraft system authorities, to improve transparency, security, safety, and accountability related to such authorities, and for other purposes.",
+   "titleTried": "2027-01-01",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5061
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 860."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr5079",
+   "congress": 119,
+   "number": "H.R. 5079",
+   "origin": "house",
+   "title": "Widespread Information Management for the Welfare of Infrastructure and Government Act",
+   "summary": "Sponsored by Rep. Andrew Garbarino (R-NY).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Andrew Garbarino (R-NY), Sep 2, 2025.",
+    "committee": "Committee voted to report the bill, 25-0, Sep 3, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5079",
+   "events": [
+    {
+     "date": "2025-09-02",
+     "text": "Introduced in the House by Rep. Andrew Garbarino (R-NY).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5079/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-03",
+     "text": "Committee voted to report the bill, 25-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5079/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Homeland Security.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5079/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Homeland Security.",
+   "stalled": "",
+   "summaryTried": "2027-01-01",
+   "longTitle": "To reauthorize the Cybersecurity Act of 2015, and for other purposes.",
+   "titleTried": "2027-01-01",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5079
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 869."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr5301",
+   "congress": 119,
+   "number": "H.R. 5301",
+   "origin": "house",
+   "title": "PIPES Act of 2025",
+   "summary": "Sponsored by Rep. Sam Graves (R-MO).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Sam Graves (R-MO), Sep 11, 2025.",
+    "committee": "Committee voted to report the bill by voice vote, Sep 17, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5301",
+   "events": [
+    {
+     "date": "2025-09-11",
+     "text": "Introduced in the House by Rep. Sam Graves (R-MO).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5301/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-17",
+     "text": "Committee voted to report the bill by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5301/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Transportation and Infrastructure.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5301/all-actions"
+     }
+    }
+   ],
+   "status": "Reported by the Committee on Transportation and Infrastructure.",
+   "stalled": "",
+   "summaryTried": "2027-01-01",
+   "longTitle": "To amend title 49, United States Code, to provide enhanced safety in pipeline transportation, and for other purposes.",
+   "titleTried": "2027-01-01",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5301
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 862."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr5343",
+   "congress": 119,
+   "number": "H.R. 5343",
+   "origin": "house",
+   "title": "Ensuring Patient Access to Critical Breakthrough Products Act",
+   "summary": "This bill provides for Medicare coverage of medical devices that are approved under the Food and Drug Administration (FDA) Breakthrough Devices Program. (Under the program, manufacturers work with the FDA to expedite the review and approval of certain medical devices that provide for more effective treatment or diagnosis of life-threatening or irreversibly debilitating human diseases or conditions.) The bill allows designated medical breakthrough devices to be temporarily covered under Medicare during a four-year transitional period. Sponsored by Rep. Blake Moore (R-UT).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Blake Moore (R-UT), Sep 15, 2025.",
+    "committee": "Committee voted to report the bill, 37-3, Sep 17, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5343",
+   "events": [
+    {
+     "date": "2025-09-15",
+     "text": "Introduced in the House by Rep. Blake Moore (R-UT).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5343/all-actions"
+     }
+    },
+    {
+     "date": "2025-09-17",
+     "text": "Committee voted to report the bill, 37-3.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5343/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Ways and Means.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5343/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "status": "Reported by the Committee on Ways and Means.",
+   "stalled": "",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5343
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 849."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr5439",
+   "congress": 119,
+   "number": "H.R. 5439",
+   "origin": "house",
+   "title": "Medically Tailored Home-Delivered Meals Program Pilot Act",
+   "summary": "This bill requires the Centers for Medicare & Medicaid Services (CMS) to establish a temporary program through which certain Medicare beneficiaries with diet-impacted diseases may receive medically tailored meals at home to reduce their rate of hospital readmissions. Specifically, the CMS must select, upon application, at least 40 hospitals to participate in a six-year program to deliver medically tailored meals to qualifying individuals' homes. Sponsored by Rep. James McGovern (D-MA).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. James McGovern (D-MA), Sep 17, 2025.",
+    "committee": "Committee voted to report the bill, 39-0, Sep 16, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5439",
+   "events": [
+    {
+     "date": "2025-09-17",
+     "text": "Introduced in the House by Rep. James McGovern (D-MA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5439/all-actions"
+     }
+    },
+    {
+     "date": "2026-09-16",
+     "text": "Committee voted to report the bill, 39-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5439/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Ways and Means.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5439/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "status": "Reported by the Committee on Ways and Means.",
+   "stalled": "",
+   "twin": {
+    "id": "s2834",
+    "number": "S. 2834",
+    "origin": "senate",
+    "title": "Medically Tailored Home-Delivered Meals Program Pilot Act",
+    "stage": "introduced",
+    "updated": "2025-09-17",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Cory Booker (D-NJ), Sep 17, 2025.",
+     "committee": "Referred to the Committee on Finance, Sep 17, 2025."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/2834",
+    "status": "Introduced in the Senate by Sen. Cory Booker (D-NJ).",
+    "stalled": "",
+    "how": "text"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5439
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 888."
+    ],
+    [
+     "2025-09-17",
+     "Read twice and referred to the Committee on Finance."
+    ]
+   ]
+  },
+  {
+   "id": "hr5682",
+   "congress": 119,
+   "number": "H.R. 5682",
+   "origin": "house",
+   "title": "To take certain land in the State of California into trust for the benefit of the Pechanga Band of Indians, and for other purposes.",
+   "summary": "This bill takes approximately 860 acres of land in Riverside County, California, into trust for the benefit of the Pechanga Band of Indians. The land is currently administered by the Bureau of Land Management. The land taken into trust shall be (1) part of the tribe's reservation; (2) maintained as an open space; and (3) used only for purposes consistent with the maintenance of the land as open space and for the protection, preservation, and maintenance of the archaeological, cultural, and wildlife resources on the land. Further, the bill prohibits gaming on the land. Sponsored by Rep. Darrell Issa (R-CA).",
+   "stage": "second",
+   "updated": "2026-12-30",
+   "next": "Congress can override a veto with a two-thirds vote in both chambers.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Darrell Issa (R-CA), Oct 3, 2025.",
+    "committee": "Committee voted to report the bill by unanimous consent, Mar 5, 2026.",
+    "first": "House passed the bill with an amendment by voice vote, Jun 2, 2026.",
+    "second": "Senate passed the bill without amendment by unanimous consent, Dec 14, 2026.",
+    "law": "President vetoed the bill, Dec 30, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5682",
+   "events": [
+    {
+     "date": "2025-10-03",
+     "text": "Introduced in the House by Rep. Darrell Issa (R-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
+     }
+    },
+    {
+     "date": "2026-03-05",
+     "text": "Committee voted to report the bill by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
+     }
+    },
+    {
+     "date": "2026-04-02",
+     "text": "Reported by the Committee on Natural Resources.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
+     }
+    },
+    {
+     "date": "2026-06-02",
+     "text": "House passed the bill with an amendment by voice vote.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
+     }
+    },
+    {
+     "date": "2026-11-18",
+     "text": "Committee voted to report the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-02",
+     "text": "Reported by the Committee on Indian Affairs.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-14",
+     "text": "Senate passed the bill without amendment by unanimous consent.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "text": "Presented to the President.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-30",
+     "text": "President vetoed the bill.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "cleared": true,
+   "presented": true,
+   "status": "President vetoed the bill.",
+   "vetoed": true,
+   "voted": {
+    "house": "2026-06-02",
+    "senate": "2026-12-14"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5682
+    },
+    [
+     "2026-12-31",
+     "Without objection, the veto message of the President on the bill, H.R. 5682, together with the accompanying bill, is referred to the Committee on Natural Resources."
+    ],
+    null
+   ]
+  },
+  {
+   "id": "hr5775",
+   "congress": 119,
+   "number": "H.R. 5775",
+   "origin": "house",
+   "title": "FCRA Liability Harmonization Act",
+   "summary": "This bill limits the amount of damages and costs consumer credit reporting agencies must pay for violations of the Fair Credit Reporting Act (FCRA), which regulates the use of consumer information for credit reporting purposes. Under FCRA, consumer credit reporting agencies may be found civilly liable to consumers for willful or negligent noncompliance. The bill eliminates the ability of courts to award unlimited punitive damages to a consumer for a consumer credit reporting agency’s willful noncompliance with FCRA. Sponsored by Rep. Barry Loudermilk (R-GA).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Barry Loudermilk (R-GA), Oct 17, 2025.",
+    "committee": "Committee voted to report the bill, 27-23, Jun 30, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5775",
+   "events": [
+    {
+     "date": "2025-10-17",
+     "text": "Introduced in the House by Rep. Barry Loudermilk (R-GA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5775/all-actions"
+     }
+    },
+    {
+     "date": "2026-06-30",
+     "text": "Committee voted to report the bill, 27-23.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5775/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Financial Services.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5775/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "status": "Reported by the Committee on Financial Services.",
+   "stalled": "",
+   "twin": {
+    "id": "s5757",
+    "number": "S. 5757",
+    "origin": "senate",
+    "title": "FCRA Liability Harmonization Act",
+    "stage": "introduced",
+    "updated": "2026-11-18",
+    "tips": {
+     "introduced": "Introduced in the Senate by Sen. Ted Budd (R-NC), Nov 18, 2026.",
+     "committee": "Referred to the Committee on Banking, Housing, and Urban Affairs, Nov 18, 2026."
+    },
+    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/5757",
+    "status": "Introduced in the Senate by Sen. Ted Budd (R-NC).",
+    "stalled": "",
+    "how": "text"
+   },
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 5775
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 864."
+    ],
+    [
+     "2026-11-18",
+     "Read twice and referred to the Committee on Banking, Housing, and Urban Affairs."
+    ]
+   ]
+  },
+  {
+   "id": "hr6046",
+   "congress": 119,
+   "number": "H.R. 6046",
+   "origin": "house",
+   "title": "Broadband and Telecommunications RAIL Act",
+   "summary": "This bill establishes a framework for the placement or modification of broadband or telecommunications equipment in a railroad corridor. Specifically, if a broadband or telecommunications provider is seeking to place or modify equipment within a railroad carrier’s right-of-way, the provider must submit an application to the carrier. A carrier must approve or deny an application within 60 days of receipt, and may only deny an application for safety reasons or if the placement or modification would substantially interfere with or damage railroad infrastructure. Sponsored by Rep. John Joyce (R-PA).",
+   "stage": "committee",
+   "updated": "2026-12-31",
+   "next": "Next is a vote in the full House.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. John Joyce (R-PA), Nov 17, 2025.",
+    "committee": "Committee voted to report the bill, 51-0, Dec 3, 2025."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6046",
+   "events": [
+    {
+     "date": "2025-11-17",
+     "text": "Introduced in the House by Rep. John Joyce (R-PA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6046/all-actions"
+     }
+    },
+    {
+     "date": "2025-12-03",
+     "text": "Committee voted to report the bill, 51-0.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6046/all-actions"
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "text": "Reported by the Committee on Energy and Commerce.",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6046/all-actions"
+     }
+    }
+   ],
+   "summaryLimit": 600,
+   "status": "Reported by the Committee on Energy and Commerce.",
+   "stalled": "",
+   "listed": [
+    {
+     "congress": 119,
+     "type": "hr",
+     "number": 6046
+    },
+    [
+     "2026-12-31",
+     "Placed on the Union Calendar, Calendar No. 851."
     ],
     null
    ]
@@ -4990,120 +6297,6 @@
    ]
   },
   {
-   "id": "hr5682",
-   "congress": 119,
-   "number": "H.R. 5682",
-   "origin": "house",
-   "title": "To take certain land in the State of California into trust for the benefit of the Pechanga Band of Indians, and for other purposes.",
-   "summary": "This bill takes approximately 860 acres of land in Riverside County, California, into trust for the benefit of the Pechanga Band of Indians. The land is currently administered by the Bureau of Land Management. The land taken into trust shall be (1) part of the tribe's reservation; (2) maintained as an open space; and (3) used only for purposes consistent with the maintenance of the land as open space and for the protection, preservation, and maintenance of the archaeological, cultural, and wildlife resources on the land. Further, the bill prohibits gaming on the land. Sponsored by Rep. Darrell Issa (R-CA).",
-   "stage": "second",
-   "updated": "2026-12-30",
-   "next": "Congress can override a veto with a two-thirds vote in both chambers.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Darrell Issa (R-CA), Oct 3, 2025.",
-    "committee": "Committee voted to report the bill by unanimous consent, Mar 5, 2026.",
-    "first": "House passed the bill with an amendment by voice vote, Jun 2, 2026.",
-    "second": "Senate passed the bill without amendment by unanimous consent, Dec 14, 2026.",
-    "law": "President vetoed the bill, Dec 30, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5682",
-   "events": [
-    {
-     "date": "2025-10-03",
-     "text": "Introduced in the House by Rep. Darrell Issa (R-CA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
-     }
-    },
-    {
-     "date": "2026-03-05",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
-     }
-    },
-    {
-     "date": "2026-04-02",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
-     }
-    },
-    {
-     "date": "2026-06-02",
-     "text": "House passed the bill with an amendment by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-18",
-     "text": "Committee voted to report the bill.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-02",
-     "text": "Reported by the Committee on Indian Affairs.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-14",
-     "text": "Senate passed the bill without amendment by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-18",
-     "text": "Presented to the President.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-30",
-     "text": "President vetoed the bill.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5682/all-actions"
-     }
-    }
-   ],
-   "summaryLimit": 600,
-   "cleared": true,
-   "presented": true,
-   "status": "President vetoed the bill.",
-   "vetoed": true,
-   "voted": {
-    "house": "2026-06-02",
-    "senate": "2026-12-14"
-   },
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 5682
-    },
-    [
-     "2026-12-30",
-     "Vetoed by President."
-    ],
-    null
-   ]
-  },
-  {
    "id": "s296",
    "congress": 119,
    "number": "S. 296",
@@ -5316,1381 +6509,6 @@
      "2026-12-03",
      "Referred to the Committee on Natural Resources, and in addition to the Committees on Transportation and Infrastructure, and Energy and Commerce, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
     ]
-   ]
-  },
-  {
-   "id": "hr181",
-   "congress": 119,
-   "number": "H.R. 181",
-   "origin": "house",
-   "title": "To amend the Endangered Species Act of 1973 to provide that artificially propagated animals shall be treated the same under that Act as naturally propagated animals, and for other purposes.",
-   "summary": "This bill requires naturally propagated animals (i.e., wild animals) and artificially propagated animals to be treated the same under the Endangered Species Act of 1973 (ESA). Specifically, distinctions between naturally propagated animals and artificially propagated animals may not be made when the federal government makes determinations under the ESA, such as determinations to designate endangered species, threatened species, or critical habitats. Sponsored by Rep. Tom McClintock (R-CA).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Tom McClintock (R-CA), Jan 3, 2025.",
-    "committee": "Committee voted to report the bill, 21-17, Sep 15, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/181",
-   "events": [
-    {
-     "date": "2025-01-03",
-     "text": "Introduced in the House by Rep. Tom McClintock (R-CA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/181/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-15",
-     "text": "Committee voted to report the bill, 21-17.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/181/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/181/all-actions"
-     }
-    }
-   ],
-   "summaryLimit": 600,
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 181
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 830."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr231",
-   "congress": 119,
-   "number": "H.R. 231",
-   "origin": "house",
-   "title": "Colorado River Basin System Conservation Extension Act of 2025",
-   "summary": "This bill extends through FY2026 the Bureau of Reclamation's pilot projects to increase water levels in the Upper Colorado River Basin and Lake Mead due to drought conditions. Sponsored by Rep. Harriet Hageman (R-WY).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Harriet Hageman (R-WY), Jan 7, 2025.",
-    "committee": "Committee voted to report the bill by unanimous consent, Feb 12, 2025."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/231",
-   "events": [
-    {
-     "date": "2025-01-07",
-     "text": "Introduced in the House by Rep. Harriet Hageman (R-WY).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/231/all-actions"
-     }
-    },
-    {
-     "date": "2025-02-12",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/231/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/231/all-actions"
-     }
-    }
-   ],
-   "summaryLimit": 600,
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 231
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 831."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr1555",
-   "congress": 119,
-   "number": "H.R. 1555",
-   "origin": "house",
-   "title": "Bureau of Land Management Mineral Spacing Act",
-   "summary": "This bill exempts certain oil and gas exploration and production activities from permit and environmental review requirements. This exemption applies to activities conducted on nonfederal surface estates located on partially federally-held mineral rights. Sponsored by Rep. Stephanie Bice (R-OK).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Stephanie Bice (R-OK), Feb 25, 2025.",
-    "committee": "Committee voted to report the bill, 21-16, Sep 15, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1555",
-   "events": [
-    {
-     "date": "2025-02-25",
-     "text": "Introduced in the House by Rep. Stephanie Bice (R-OK).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1555/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-15",
-     "text": "Committee voted to report the bill, 21-16.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1555/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1555/all-actions"
-     }
-    }
-   ],
-   "summaryLimit": 600,
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 1555
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 832."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr3553",
-   "congress": 119,
-   "number": "H.R. 3553",
-   "origin": "house",
-   "title": "BRUSH Fires Act",
-   "summary": "Sponsored by Rep. Dave Min (D-CA).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Dave Min (D-CA), May 21, 2025.",
-    "committee": "Committee voted to report the bill by unanimous consent, Mar 5, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3553",
-   "events": [
-    {
-     "date": "2025-05-21",
-     "text": "Introduced in the House by Rep. Dave Min (D-CA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3553/all-actions"
-     }
-    },
-    {
-     "date": "2026-03-05",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3553/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3553/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To direct the Secretary of Agriculture to carry out a study with respect to the effectiveness of available wildfire mitigation methods in reducing the risk of wildfire and the severity of damages from wildfire in communities within or adjacent to shrubland ecosystems, and for other purposes.",
-   "titleTried": "2026-12-29",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 3553
-    },
-    [
-     "2026-12-28",
-     "Reported (Amended) by the Committee on Natural Resources. H. Rept. 119-958, Part I."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr4255",
-   "congress": 119,
-   "number": "H.R. 4255",
-   "origin": "house",
-   "title": "Enhancing Safety for Animals Act of 2025",
-   "summary": "Sponsored by Rep. Paul Gosar (R-AZ).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Paul Gosar (R-AZ), Jun 30, 2025.",
-    "committee": "Committee voted to report the bill, 23-13, Jan 22, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4255",
-   "events": [
-    {
-     "date": "2025-06-30",
-     "text": "Introduced in the House by Rep. Paul Gosar (R-AZ).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4255/all-actions"
-     }
-    },
-    {
-     "date": "2026-01-22",
-     "text": "Committee voted to report the bill, 23-13.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4255/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4255/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To remove the Mexican wolf from the lists of threatened species and endangered species published pursuant to the Endangered Species Act of 1973, and for other purposes.",
-   "titleTried": "2026-12-29",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 4255
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 833."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr4290",
-   "congress": 119,
-   "number": "H.R. 4290",
-   "origin": "house",
-   "title": "Downwinder Commemoration Act of 2025",
-   "summary": "Sponsored by Rep. Gabe Vasquez (D-NM).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Gabe Vasquez (D-NM), Jul 2, 2025.",
-    "committee": "Committee voted to report the bill by unanimous consent, Apr 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4290",
-   "events": [
-    {
-     "date": "2025-07-02",
-     "text": "Introduced in the House by Rep. Gabe Vasquez (D-NM).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4290/all-actions"
-     }
-    },
-    {
-     "date": "2026-04-21",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4290/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4290/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To direct the Secretary of the Army, the Secretary of the Air Force, and the Secretary of the Interior to obtain and place plaques honoring the Downwinder communities of New Mexico, who suffered detrimental health effects as a result of exposure to radioactive fallout.",
-   "titleTried": "2026-12-29",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 4290
-    },
-    [
-     "2026-12-28",
-     "Reported (Amended) by the Committee on Natural Resources. H. Rept. 119-960, Part I."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr4671",
-   "congress": 119,
-   "number": "H.R. 4671",
-   "origin": "house",
-   "title": "Ensuring Casualty Assistance for our Firefighters Act",
-   "summary": "Sponsored by Rep. Josh Harder (D-CA).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Josh Harder (D-CA), Jul 23, 2025.",
-    "committee": "Committee voted to report the bill by unanimous consent, Feb 11, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4671",
-   "events": [
-    {
-     "date": "2025-07-23",
-     "text": "Introduced in the House by Rep. Josh Harder (D-CA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4671/all-actions"
-     }
-    },
-    {
-     "date": "2026-02-11",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4671/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4671/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To direct the Secretary of the Interior to develop a Wildland Fire Management Casualty Assistance Program, and for other purposes.",
-   "titleTried": "2026-12-29",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 4671
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 834."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr5497",
-   "congress": 119,
-   "number": "H.R. 5497",
-   "origin": "house",
-   "title": "Apostle Islands National Park and Preserve Act",
-   "summary": "Sponsored by Rep. Thomas Tiffany (R-WI).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Thomas Tiffany (R-WI), Sep 18, 2025.",
-    "committee": "Committee voted to report the bill, 20-17, Feb 11, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5497",
-   "events": [
-    {
-     "date": "2025-09-18",
-     "text": "Introduced in the House by Rep. Thomas Tiffany (R-WI).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5497/all-actions"
-     }
-    },
-    {
-     "date": "2026-02-11",
-     "text": "Committee voted to report the bill, 20-17.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5497/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5497/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To provide for the designation of Apostle Islands National Park and Preserve, and for other purposes.",
-   "titleTried": "2026-12-29",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 5497
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 835."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr5745",
-   "congress": 119,
-   "number": "H.R. 5745",
-   "origin": "house",
-   "title": "Marine Fisheries Habitat Protection Act",
-   "summary": "Sponsored by Rep. Mike Ezell (R-MS).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Mike Ezell (R-MS), Oct 14, 2025.",
-    "committee": "Committee voted to report the bill, 22-16, Sep 15, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5745",
-   "events": [
-    {
-     "date": "2025-10-14",
-     "text": "Introduced in the House by Rep. Mike Ezell (R-MS).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5745/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-15",
-     "text": "Committee voted to report the bill, 22-16.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5745/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5745/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To promote fish habitat through the enhancement of certain offshore oil and gas platforms and pipelines as artificial reefs, and for other purposes.",
-   "titleTried": "2026-12-29",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 5745
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 836."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr6251",
-   "congress": 119,
-   "number": "H.R. 6251",
-   "origin": "house",
-   "title": "Polar Bear Conservation and Fairness Act of 2026",
-   "summary": "Sponsored by Rep. Nicholas Begich (R-AK).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Nicholas Begich (R-AK), Nov 21, 2025.",
-    "committee": "Committee voted to report the bill by voice vote, Jul 15, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6251",
-   "events": [
-    {
-     "date": "2025-11-21",
-     "text": "Introduced in the House by Rep. Nicholas Begich (R-AK).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6251/all-actions"
-     }
-    },
-    {
-     "date": "2026-07-15",
-     "text": "Committee voted to report the bill by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6251/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6251/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend the Marine Mammal Protection Act of 1972 to allow importation of polar bear trophies taken in sport hunts in Canada before the date the polar bear was determined to be a threatened species under the Endangered Species Act of 1973.",
-   "titleTried": "2026-12-29",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 6251
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 837."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr7269",
-   "congress": 119,
-   "number": "H.R. 7269",
-   "origin": "house",
-   "title": "Helping Our People Act of 2026",
-   "summary": "Sponsored by Rep. Emily Randall (D-WA).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Emily Randall (D-WA), Jan 27, 2026.",
-    "committee": "Committee voted to report the bill by unanimous consent, Nov 18, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7269",
-   "events": [
-    {
-     "date": "2026-01-27",
-     "text": "Introduced in the House by Rep. Emily Randall (D-WA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7269/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-18",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7269/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7269/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "twin": {
-    "id": "s3769",
-    "number": "S. 3769",
-    "origin": "senate",
-    "title": "Helping Our People Act of 2026",
-    "stage": "introduced",
-    "updated": "2026-02-03",
-    "tips": {
-     "introduced": "Introduced in the Senate by Sen. Maria Cantwell (D-WA), Feb 3, 2026.",
-     "committee": "Referred to the Committee on Indian Affairs, Feb 3, 2026."
-    },
-    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/3769",
-    "status": "Introduced in the Senate by Sen. Maria Cantwell (D-WA).",
-    "stalled": "",
-    "how": "congress.gov"
-   },
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend the Puyallup Tribe of Indians Settlement Act of 1989 to clarify that amounts in the Puyallup Tribe of Indians Settlement Trust Fund may be withdrawn by the Puyallup Tribe of Indians, and for other purposes.",
-   "titleTried": "2026-12-29",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 7269
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 838."
-    ],
-    [
-     "2026-02-03",
-     "Read twice and referred to the Committee on Indian Affairs."
-    ]
-   ]
-  },
-  {
-   "id": "hr7466",
-   "congress": 119,
-   "number": "H.R. 7466",
-   "origin": "house",
-   "title": "SAFE CATTLE Act",
-   "summary": "Sponsored by Rep. Ronny Jackson (R-TX).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Ronny Jackson (R-TX), Feb 10, 2026.",
-    "committee": "Committee voted to report the bill by unanimous consent, Nov 18, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/7466",
-   "events": [
-    {
-     "date": "2026-02-10",
-     "text": "Introduced in the House by Rep. Ronny Jackson (R-TX).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7466/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-18",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7466/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7466/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To direct the Secretary of Agriculture and the Secretary of the Interior to enter into a memorandum of understanding or other interagency agreement, to carry out, and coordinate on, activities to prevent, control, and eradicate New World screwworm in wildlife and non-livestock species of animals on certain Federal lands, and for other purposes.",
-   "titleTried": "2026-12-29",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 7466
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 839."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr8871",
-   "congress": 119,
-   "number": "H.R. 8871",
-   "origin": "house",
-   "title": "DME Scammer Prevention Act of 2026",
-   "summary": "This bill establishes requirements relating to potentially fraudulent billing for certain durable medical equipment under Medicare. Specifically, the bill establishes requirements relating to billing for items that are on the Master List of Durable Medical Equipment, Prosthetics, Orthotics and Supplies. (The master list includes items that the Centers for Medicare & Medicaid Services has identified as posing certain fiscal vulnerabilities and therefore require additional conditions for payments to be made, such as prior authorization.). Sponsored by Rep. Aaron Bean (R-FL).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Aaron Bean (R-FL), May 19, 2026.",
-    "committee": "Committee voted to report the bill, 25-19, May 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8871",
-   "events": [
-    {
-     "date": "2026-05-19",
-     "text": "Introduced in the House by Rep. Aaron Bean (R-FL).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8871/all-actions"
-     }
-    },
-    {
-     "date": "2026-05-21",
-     "text": "Committee voted to report the bill, 25-19.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8871/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Ways and Means.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8871/all-actions"
-     }
-    }
-   ],
-   "summaryLimit": 600,
-   "status": "Reported by the Committee on Ways and Means.",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 8871
-    },
-    [
-     "2026-12-28",
-     "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-953, Part I."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr8954",
-   "congress": 119,
-   "number": "H.R. 8954",
-   "origin": "house",
-   "title": "Tribal Regulatory Reform Implementation Act of 2026",
-   "summary": "Sponsored by Rep. Jeff Hurd (R-CO).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Jeff Hurd (R-CO), May 21, 2026.",
-    "committee": "Committee voted to report the bill by unanimous consent, Nov 18, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8954",
-   "events": [
-    {
-     "date": "2026-05-21",
-     "text": "Introduced in the House by Rep. Jeff Hurd (R-CO).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8954/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-18",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8954/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8954/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend the Indian Tribal Regulatory Reform and Business Development Act of 2000 to transfer certain administrative responsibilities to the Secretary of the Interior.",
-   "titleTried": "2026-12-29",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 8954
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 840."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr9468",
-   "congress": 119,
-   "number": "H.R. 9468",
-   "origin": "house",
-   "title": "STAR Act",
-   "summary": "This bill exempts additional types of hospital stays from the Medicare site-neutral payment rate for long-term care hospitals (LTCHs) and extends certain adjustments to the payment rate. (The site-neutral rate is the lower of Medicare’s acute care hospital payment rate under the inpatient prospective payment system or 100% of the cost of the stay. LTCH stays that do not qualify for the specialized LTCH payment rate under Medicare are instead paid at the lower, site-neutral rate.). Sponsored by Rep. Kevin Hern (R-OK).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Kevin Hern (R-OK), Jun 25, 2026.",
-    "committee": "Committee voted to report the bill, 40-0, Jul 15, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9468",
-   "events": [
-    {
-     "date": "2026-06-25",
-     "text": "Introduced in the House by Rep. Kevin Hern (R-OK).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9468/all-actions"
-     }
-    },
-    {
-     "date": "2026-07-15",
-     "text": "Committee voted to report the bill, 40-0.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9468/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Ways and Means.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9468/all-actions"
-     }
-    }
-   ],
-   "summaryLimit": 600,
-   "status": "Reported by the Committee on Ways and Means.",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 9468
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 844."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr9504",
-   "congress": 119,
-   "number": "H.R. 9504",
-   "origin": "house",
-   "title": "Tax Exempt Hospital Transparency Act",
-   "summary": "This bill requires tax-exempt hospital organizations to report additional information to the Internal Revenue Service. Sponsored by Rep. Gregory Murphy (R-NC).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Gregory Murphy (R-NC), Jun 29, 2026.",
-    "committee": "Committee voted to report the bill, 25-15, Jul 1, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9504",
-   "events": [
-    {
-     "date": "2026-06-29",
-     "text": "Introduced in the House by Rep. Gregory Murphy (R-NC).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9504/all-actions"
-     }
-    },
-    {
-     "date": "2026-07-01",
-     "text": "Committee voted to report the bill, 25-15.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9504/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Ways and Means.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9504/all-actions"
-     }
-    }
-   ],
-   "summaryLimit": 600,
-   "status": "Reported by the Committee on Ways and Means.",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 9504
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 829."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr9590",
-   "congress": 119,
-   "number": "H.R. 9590",
-   "origin": "house",
-   "title": "SAFE for Manatees Act",
-   "summary": "Sponsored by Rep. Daniel Webster (R-FL).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Daniel Webster (R-FL), Jul 2, 2026.",
-    "committee": "Committee voted to report the bill by unanimous consent, Nov 18, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9590",
-   "events": [
-    {
-     "date": "2026-07-02",
-     "text": "Introduced in the House by Rep. Daniel Webster (R-FL).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9590/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-18",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9590/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9590/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "twin": {
-    "id": "s15",
-    "number": "S. 15",
-    "origin": "senate",
-    "title": "SAFE for Manatees Act",
-    "stage": "introduced",
-    "updated": "2026-12-07",
-    "tips": {
-     "introduced": "Introduced in the Senate by Sen. Rick Scott (R-FL), Dec 7, 2026.",
-     "committee": "Referred to the Committee on Commerce, Science, and Transportation, Dec 7, 2026."
-    },
-    "congressUrl": "https://www.congress.gov/bill/119th-congress/senate-bill/15",
-    "status": "Introduced in the Senate by Sen. Rick Scott (R-FL).",
-    "stalled": "",
-    "how": "congress.gov"
-   },
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 9590
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 841."
-    ],
-    [
-     "2026-12-07",
-     "Read twice and referred to the Committee on Commerce, Science, and Transportation."
-    ]
-   ],
-   "summaryTried": "2027-01-01",
-   "longTitle": "To direct the Secretary of the Interior to conduct a study on alternative habitat for certain manatees, and for other purposes.",
-   "titleTried": "2026-12-29"
-  },
-  {
-   "id": "hr9621",
-   "congress": 119,
-   "number": "H.R. 9621",
-   "origin": "house",
-   "title": "Northwest Endangered Salmon Predation Prevention Act of 2026",
-   "summary": "Sponsored by Rep. Michael Baumgartner (R-WA).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Michael Baumgartner (R-WA), Jul 9, 2026.",
-    "committee": "Committee voted to report the bill by voice vote, Sep 15, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9621",
-   "events": [
-    {
-     "date": "2026-07-09",
-     "text": "Introduced in the House by Rep. Michael Baumgartner (R-WA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9621/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-15",
-     "text": "Committee voted to report the bill by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9621/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9621/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 9621
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 842."
-    ],
-    null
-   ],
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend the Marine Mammal Protection Act of 1972 to allow for the taking of pinnipeds on the Columbia River, its tributaries, and the waters of the State of Washington to protect species of salmon listed as endangered species or threatened species and other nonlisted species of fish, and for other purposes.",
-   "titleTried": "2026-12-29"
-  },
-  {
-   "id": "hr9779",
-   "congress": 119,
-   "number": "H.R. 9779",
-   "origin": "house",
-   "title": "Hands Off Our Boca Chica Beach Act of 2026",
-   "summary": "Sponsored by Rep. Vicente Gonzalez (D-TX).",
-   "stage": "committee",
-   "updated": "2026-12-28",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Vicente Gonzalez (D-TX), Jul 20, 2026.",
-    "committee": "Committee voted to report the bill by unanimous consent, Nov 18, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/9779",
-   "events": [
-    {
-     "date": "2026-07-20",
-     "text": "Introduced in the House by Rep. Vicente Gonzalez (D-TX).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9779/all-actions"
-     }
-    },
-    {
-     "date": "2026-11-18",
-     "text": "Committee voted to report the bill by unanimous consent.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9779/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-28",
-     "text": "Reported by the Committee on Natural Resources.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/9779/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Natural Resources.",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 9779
-    },
-    [
-     "2026-12-28",
-     "Placed on the Union Calendar, Calendar No. 843."
-    ],
-    null
-   ],
-   "summaryTried": "2027-01-01",
-   "longTitle": "To designate Boca Chica Beach located in Cameron County, Texas, as \"Boca Chica Beach\", and for other purposes.",
-   "titleTried": "2026-12-29"
-  },
-  {
-   "id": "hr3164",
-   "congress": 119,
-   "number": "H.R. 3164",
-   "origin": "house",
-   "title": "Ensuring Community Access to Pharmacist Services Act",
-   "summary": "This bill provides for permanent coverage under Medicare of certain pharmacist services. Specifically, the bill provides for permanent coverage of testing and treatment services provided by pharmacists relating to (1) COVID-19, influenza, respiratory syncytial virus (RSV), and streptococcal pharyngitis (strep throat); and (2) other public health needs in relation to a declared public health emergency. (Similar authorities were temporarily granted during the COVID-19 public health emergency.). Sponsored by Rep. Adrian Smith (R-NE).",
-   "stage": "committee",
-   "updated": "2026-12-24",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Adrian Smith (R-NE), May 1, 2025.",
-    "committee": "Committee voted to report the bill by voice vote, May 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/3164",
-   "events": [
-    {
-     "date": "2025-05-01",
-     "text": "Introduced in the House by Rep. Adrian Smith (R-NE).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3164/all-actions"
-     }
-    },
-    {
-     "date": "2026-05-21",
-     "text": "Committee voted to report the bill by voice vote.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3164/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-24",
-     "text": "Reported by the Committee on Ways and Means.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/3164/all-actions"
-     }
-    }
-   ],
-   "summaryLimit": 600,
-   "status": "Reported by the Committee on Ways and Means.",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 3164
-    },
-    [
-     "2026-12-24",
-     "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-952, Part I."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr4993",
-   "congress": 119,
-   "number": "H.R. 4993",
-   "origin": "house",
-   "title": "Joe Fiandra Access to Home Infusion Act of 2025",
-   "summary": "This bill provides for Medicare coverage of certain home infusion drugs that are administered by health care professionals at a beneficiary’s home. Sponsored by Rep. Brian Fitzpatrick (R-PA).",
-   "stage": "committee",
-   "updated": "2026-12-24",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Brian Fitzpatrick (R-PA), Aug 19, 2025.",
-    "committee": "Committee voted to report the bill, 41-0, Dec 10, 2025."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/4993",
-   "events": [
-    {
-     "date": "2025-08-19",
-     "text": "Introduced in the House by Rep. Brian Fitzpatrick (R-PA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4993/all-actions"
-     }
-    },
-    {
-     "date": "2025-12-10",
-     "text": "Committee voted to report the bill, 41-0.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4993/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-24",
-     "text": "Reported by the Committee on Ways and Means.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/4993/all-actions"
-     }
-    }
-   ],
-   "summaryLimit": 600,
-   "status": "Reported by the Committee on Ways and Means.",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 4993
-    },
-    [
-     "2026-12-24",
-     "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-950, Part I."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr8875",
-   "congress": 119,
-   "number": "H.R. 8875",
-   "origin": "house",
-   "title": "Improving Home Dialysis Act of 2026",
-   "summary": "This bill provides for Medicare coverage of staff-assisted home dialysis respite care and renal mental health services that are furnished at the home of a beneficiary with end-stage renal disease. Sponsored by Rep. Carol Miller (R-WV).",
-   "stage": "committee",
-   "updated": "2026-12-24",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Carol Miller (R-WV), May 19, 2026.",
-    "committee": "Committee voted to report the bill, 28-13, May 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/8875",
-   "events": [
-    {
-     "date": "2026-05-19",
-     "text": "Introduced in the House by Rep. Carol Miller (R-WV).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8875/all-actions"
-     }
-    },
-    {
-     "date": "2026-05-21",
-     "text": "Committee voted to report the bill, 28-13.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8875/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-24",
-     "text": "Reported by the Committee on Ways and Means.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/8875/all-actions"
-     }
-    }
-   ],
-   "summaryLimit": 600,
-   "status": "Reported by the Committee on Ways and Means.",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 8875
-    },
-    [
-     "2026-12-24",
-     "Reported (Amended) by the Committee on Ways and Means. H. Rept. 119-951, Part I."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr10334",
-   "congress": 119,
-   "number": "H.R. 10334",
-   "origin": "house",
-   "title": "EFIN Verification Act of 2026",
-   "summary": "This bill requires the Internal Revenue Service (IRS) or a specified validator (e.g., software provider or state agency) to validate that an electronic filing identification number (EFIN) is authorized and active before a federal tax return or other document may be electronically filed with the IRS. (As background, an EFIN is assigned by the IRS to an individual or entity who is authorized to file federal tax returns and other documents on behalf of other taxpayers.). Sponsored by Rep. Ron Estes (R-KS).",
-   "stage": "committee",
-   "updated": "2026-12-24",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Ron Estes (R-KS), Sep 10, 2026.",
-    "committee": "Committee voted to report the bill, 40-0, Sep 16, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/10334",
-   "events": [
-    {
-     "date": "2026-09-10",
-     "text": "Introduced in the House by Rep. Ron Estes (R-KS).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10334/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-16",
-     "text": "Committee voted to report the bill, 40-0.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10334/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-24",
-     "text": "Reported by the Committee on Ways and Means.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/10334/all-actions"
-     }
-    }
-   ],
-   "summaryLimit": 600,
-   "status": "Reported by the Committee on Ways and Means.",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 10334
-    },
-    [
-     "2026-12-24",
-     "Placed on the Union Calendar, Calendar No. 828."
-    ],
-    null
    ]
   },
   {
@@ -6921,121 +6739,6 @@
     [
      "2026-12-21",
      "Message on Senate action sent to the House."
-    ],
-    null
-   ],
-   "summaryLimit": 600,
-   "summaryTried": "2026-12-25"
-  },
-  {
-   "id": "hr5688",
-   "congress": 119,
-   "number": "H.R. 5688",
-   "origin": "house",
-   "title": "Non-Domiciled CDL Integrity Act",
-   "summary": "Sponsored by Rep. David Rouzer (R-NC).",
-   "stage": "committee",
-   "updated": "2026-12-21",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. David Rouzer (R-NC), Oct 3, 2025.",
-    "committee": "Committee voted to report the bill, 35-26, Mar 18, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/5688",
-   "events": [
-    {
-     "date": "2025-10-03",
-     "text": "Introduced in the House by Rep. David Rouzer (R-NC).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5688/all-actions"
-     }
-    },
-    {
-     "date": "2026-03-18",
-     "text": "Committee voted to report the bill, 35-26.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5688/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-21",
-     "text": "Reported by the Committee on Transportation and Infrastructure.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/5688/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Transportation and Infrastructure.",
-   "summaryTried": "2027-01-01",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 5688
-    },
-    [
-     "2026-12-21",
-     "Placed on the Union Calendar, Calendar No. 822."
-    ],
-    null
-   ],
-   "longTitle": "To amend title 49, United States Code, with respect to requirements for States issuing commercial driver's licenses to non-domiciled individuals, and for other purposes.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hr6470",
-   "congress": 119,
-   "number": "H.R. 6470",
-   "origin": "house",
-   "title": "Increasing Baseline Updates Act",
-   "summary": "This bill requires the Congressional Budget Office (CBO) to submit to Congress at least two updates to its annual baseline unless CBO is otherwise directed by the chairs of the congressional budget committees. At least one of the updates must include the economic data used by CBO to calculate the update. (A baseline is a projection of federal spending and receipts during a fiscal year under current law. Under current law, CBO is required to publish the baseline by February 15 of each year. Sponsored by Rep. Blake Moore (R-UT).",
-   "stage": "committee",
-   "updated": "2026-12-21",
-   "next": "Next is a vote in the full House.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Blake Moore (R-UT), Dec 4, 2025.",
-    "committee": "Committee voted to report the bill, 26-0, Sep 16, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/6470",
-   "events": [
-    {
-     "date": "2025-12-04",
-     "text": "Introduced in the House by Rep. Blake Moore (R-UT).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6470/all-actions"
-     }
-    },
-    {
-     "date": "2026-09-16",
-     "text": "Committee voted to report the bill, 26-0.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6470/all-actions"
-     }
-    },
-    {
-     "date": "2026-12-21",
-     "text": "Reported by the Committee on Budget.",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/6470/all-actions"
-     }
-    }
-   ],
-   "status": "Reported by the Committee on Budget.",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 6470
-    },
-    [
-     "2026-12-21",
-     "Placed on the Union Calendar, Calendar No. 825."
     ],
     null
    ],
@@ -13212,1069 +12915,6 @@
     ],
     null
    ]
-  },
-  {
-   "id": "hr11624",
-   "congress": 119,
-   "number": "H.R. 11624",
-   "origin": "house",
-   "title": "To amend title 49, United States Code, to make improvements to operations at Ronald Reagan Washington National Airport.",
-   "summary": "Sponsored by Rep. Donald Beyer (D-VA).",
-   "stage": "introduced",
-   "updated": "2026-12-28",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Donald Beyer (D-VA), Dec 28, 2026.",
-    "committee": "Referred to the House Committee on Transportation and Infrastructure, Dec 28, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11624",
-   "events": [
-    {
-     "date": "2026-12-28",
-     "text": "Introduced in the House by Rep. Donald Beyer (D-VA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11624/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Donald Beyer (D-VA).",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend title 49, United States Code, to make improvements to operations at Ronald Reagan Washington National Airport.",
-   "titleTried": "2026-12-29",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11624
-    },
-    [
-     "2026-12-28",
-     "Referred to the House Committee on Transportation and Infrastructure."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr11612",
-   "congress": 119,
-   "number": "H.R. 11612",
-   "origin": "house",
-   "title": "To direct the Secretary of Veterans Affairs to establish and maintain national, evidence-based clinical standards for testosterone therapy for veterans who are women, and for other purposes.",
-   "summary": "Sponsored by Rep. Jack Bergman (R-MI).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Jack Bergman (R-MI), Dec 24, 2026.",
-    "committee": "Referred to the House Committee on Veterans' Affairs, Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11612",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Jack Bergman (R-MI).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11612/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Jack Bergman (R-MI).",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To direct the Secretary of Veterans Affairs to establish and maintain national, evidence-based clinical standards for testosterone therapy for veterans who are women, and for other purposes.",
-   "titleTried": "2026-12-25",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11612
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Committee on Veterans' Affairs."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr11613",
-   "congress": 119,
-   "number": "H.R. 11613",
-   "origin": "house",
-   "title": "To amend the Internal Revenue Code of 1986 to impose an additional 1,000 percent excise tax on the sale of large capacity ammunition feeding devices and semiautomatic assault weapons, and for other purposes.",
-   "summary": "Sponsored by Rep. Donald Beyer (D-VA).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Donald Beyer (D-VA), Dec 24, 2026.",
-    "committee": "Referred to the House Committee on Ways and Means, Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11613",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Donald Beyer (D-VA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11613/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Donald Beyer (D-VA).",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend the Internal Revenue Code of 1986 to impose an additional 1,000 percent excise tax on the sale of large capacity ammunition feeding devices and semiautomatic assault weapons, and for other purposes.",
-   "titleTried": "2026-12-25",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11613
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Committee on Ways and Means."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr11614",
-   "congress": 119,
-   "number": "H.R. 11614",
-   "origin": "house",
-   "title": "To direct the Secretary of Health and Human Services, for the purpose of addressing public health crises, to require the manufacturers of covered products to develop, maintain, and update a plan to mitigate the effects of such products on public health, and for other purposes.",
-   "summary": "Sponsored by Rep. Mark DeSaulnier (D-CA).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Mark DeSaulnier (D-CA), Dec 24, 2026.",
-    "committee": "Referred to the House Committee on Energy and Commerce, Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11614",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Mark DeSaulnier (D-CA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11614/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Mark DeSaulnier (D-CA).",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To direct the Secretary of Health and Human Services, for the purpose of addressing public health crises, to require the manufacturers of covered products to develop, maintain, and update a plan to mitigate the effects of such products on public health, and for other purposes.",
-   "titleTried": "2026-12-25",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11614
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Committee on Energy and Commerce."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr11615",
-   "congress": 119,
-   "number": "H.R. 11615",
-   "origin": "house",
-   "title": "To support the behavioral needs of students and youth, invest in the school-based behavioral health workforce, and ensure access to mental health and substance use disorder benefits.",
-   "summary": "Sponsored by Rep. Mark DeSaulnier (D-CA).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Mark DeSaulnier (D-CA), Dec 24, 2026.",
-    "committee": "Referred to the House Committee on Education and Workforce, Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11615",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Mark DeSaulnier (D-CA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11615/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Mark DeSaulnier (D-CA).",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To support the behavioral needs of students and youth, invest in the school-based behavioral health workforce, and ensure access to mental health and substance use disorder benefits.",
-   "titleTried": "2026-12-25",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11615
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Committee on Education and Workforce."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr11616",
-   "congress": 119,
-   "number": "H.R. 11616",
-   "origin": "house",
-   "title": "Drive Down Your Bill Act",
-   "summary": "Sponsored by Rep. Laura Friedman (D-CA).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Laura Friedman (D-CA), Dec 24, 2026.",
-    "committee": "Referred to the House Committee on Energy and Commerce, Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11616",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Laura Friedman (D-CA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11616/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Laura Friedman (D-CA).",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend the Public Utility Regulatory Policies Act of 1978 to establish a Federal standard relating to interconnection processes to support bidirectional charging systems.",
-   "titleTried": "2026-12-25",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11616
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Committee on Energy and Commerce."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr11617",
-   "congress": 119,
-   "number": "H.R. 11617",
-   "origin": "house",
-   "title": "Mandatory Groundstop Transparency Act",
-   "summary": "Sponsored by Rep. Laura Friedman (D-CA).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Laura Friedman (D-CA), Dec 24, 2026.",
-    "committee": "Referred to the House Committee on Transportation and Infrastructure, Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11617",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Laura Friedman (D-CA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11617/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Laura Friedman (D-CA).",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To direct the Administrator of the Federal Aviation Administration to brief Congress after certain ground stop orders, and for other purposes.",
-   "titleTried": "2026-12-25",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11617
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Committee on Transportation and Infrastructure."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr11618",
-   "congress": 119,
-   "number": "H.R. 11618",
-   "origin": "house",
-   "title": "PLATE Act",
-   "summary": "Sponsored by Rep. Laura Friedman (D-CA).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Laura Friedman (D-CA), Dec 24, 2026.",
-    "committee": "Referred to the House Committee on the Judiciary, Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11618",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Laura Friedman (D-CA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11618/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Laura Friedman (D-CA).",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend title 18, United States Code, to prohibit the unauthorized access of surveillance cameras, and for other purposes.",
-   "titleTried": "2026-12-25",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11618
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Committee on the Judiciary."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr11619",
-   "congress": 119,
-   "number": "H.R. 11619",
-   "origin": "house",
-   "title": "PAID Act",
-   "summary": "Sponsored by Rep. Laura Friedman (D-CA).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Laura Friedman (D-CA), Dec 24, 2026.",
-    "committee": "Referred to the House Committee on Financial Services, Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11619",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Laura Friedman (D-CA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11619/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Laura Friedman (D-CA).",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To require landlords of covered properties to deposit security deposits in tenant-specific, interest-bearing accounts, and for other purposes.",
-   "titleTried": "2026-12-25",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11619
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Committee on Financial Services."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr11620",
-   "congress": 119,
-   "number": "H.R. 11620",
-   "origin": "house",
-   "title": "To amend the Internal Revenue Code of 1986 to provide an above-the-line deduction for flood insurance premiums.",
-   "summary": "Sponsored by Rep. Josh Gottheimer (D-NJ).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Josh Gottheimer (D-NJ), Dec 24, 2026.",
-    "committee": "Referred to the House Committee on Ways and Means, Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11620",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Josh Gottheimer (D-NJ).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11620/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Josh Gottheimer (D-NJ).",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend the Internal Revenue Code of 1986 to provide an above-the-line deduction for flood insurance premiums.",
-   "titleTried": "2026-12-25",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11620
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Committee on Ways and Means."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr11621",
-   "congress": 119,
-   "number": "H.R. 11621",
-   "origin": "house",
-   "title": "To amend the National Environmental Policy Act of 1969 and the Bipartisan American Affordability and Jobs Act of 2026 to ensure that immigration detention, processing, and housing facilities are subject to environmental review, to prohibit the use of categorical exclusions for such facilities, to preserve judicial review of Federal authorizations relating to such facilities, and for other purposes.",
-   "summary": "Sponsored by Rep. Analilia Mejia (D-NJ).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Analilia Mejia (D-NJ), Dec 24, 2026.",
-    "committee": "Referred to the House Committee on Natural Resources, Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11621",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Analilia Mejia (D-NJ).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11621/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Analilia Mejia (D-NJ).",
-   "stalled": "",
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend the National Environmental Policy Act of 1969 and the Bipartisan American Affordability and Jobs Act of 2026 to ensure that immigration detention, processing, and housing facilities are subject to environmental review, to prohibit the use of categorical exclusions for such facilities, to preserve judicial review of Federal authorizations relating to such facilities, and for other purposes.",
-   "titleTried": "2026-12-25",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11621
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Committee on Natural Resources."
-    ],
-    null
-   ]
-  },
-  {
-   "id": "hr11622",
-   "congress": 119,
-   "number": "H.R. 11622",
-   "origin": "house",
-   "title": "Identifying Vulnerabilities in Surveillance Technologies Act",
-   "summary": "Sponsored by Rep. Victoria Spartz (R-IN).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Victoria Spartz (R-IN), Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11622",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Victoria Spartz (R-IN).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11622/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Victoria Spartz (R-IN).",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11622
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Permanent Select Committee on Intelligence."
-    ],
-    null
-   ],
-   "summaryTried": "2027-01-01",
-   "longTitle": "To direct the Director of National Intelligence to submit to Congress a report assessing the risks to national security posed by non-United States persons accessing network-connected surveillance camera systems and automated license plate reader systems.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hr11623",
-   "congress": 119,
-   "number": "H.R. 11623",
-   "origin": "house",
-   "title": "To direct the Secretary of Veterans Affairs to establish a pilot program to provide appropriate emergency backup power equipment to certain veterans, and for other purposes.",
-   "summary": "Sponsored by Rep. Frederica Wilson (D-FL).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Frederica Wilson (D-FL), Dec 24, 2026.",
-    "committee": "Referred to the House Committee on Veterans' Affairs, Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11623",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Frederica Wilson (D-FL).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11623/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Frederica Wilson (D-FL).",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11623
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Committee on Veterans' Affairs."
-    ],
-    null
-   ],
-   "summaryTried": "2027-01-01",
-   "longTitle": "To direct the Secretary of Veterans Affairs to establish a pilot program to provide appropriate emergency backup power equipment to certain veterans, and for other purposes.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hres1711",
-   "congress": 119,
-   "number": "H.Res. 1711",
-   "origin": "house",
-   "title": "Original Resolution urging the President of the United States and the United Nations to give peace a chance by recognizing the Palestinian nation's right to exist as a sovereign nation-state, with borders to be negotiated, and to support Palestine's admission to the United Nations as a full member state with voting rights.",
-   "summary": "Sponsored by Rep. Al Green (D-TX).",
-   "stage": "introduced",
-   "updated": "2026-12-24",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Al Green (D-TX), Dec 24, 2026.",
-    "committee": "Referred to the House Committee on Foreign Affairs, Dec 24, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-resolution/1711",
-   "events": [
-    {
-     "date": "2026-12-24",
-     "text": "Introduced in the House by Rep. Al Green (D-TX).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-resolution/1711/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Al Green (D-TX).",
-   "stalled": "",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hres",
-     "number": 1711
-    },
-    [
-     "2026-12-24",
-     "Referred to the House Committee on Foreign Affairs."
-    ],
-    null
-   ],
-   "summaryTried": "2027-01-01",
-   "longTitle": "Original Resolution urging the President of the United States and the United Nations to give peace a chance by recognizing the Palestinian nation's right to exist as a sovereign nation-state, with borders to be negotiated, and to support Palestine's admission to the United Nations as a full member state with voting rights.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hconres130",
-   "congress": 119,
-   "number": "H.Con.Res. 130",
-   "origin": "house",
-   "title": "Expressing the sense of Congress that the public disclosure of confidential national security information by members and staff of Congress should result in a criminal referral to the Department of Justice or a referral to the appropriate ethics committee, and for other purposes.",
-   "summary": "Sponsored by Rep. Eric Crawford (R-AR).",
-   "stage": "introduced",
-   "updated": "2026-12-21",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Eric Crawford (R-AR), Dec 21, 2026.",
-    "committee": "Referred to the House Committee on Rules, Dec 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/130",
-   "events": [
-    {
-     "date": "2026-12-21",
-     "text": "Introduced in the House by Rep. Eric Crawford (R-AR).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-concurrent-resolution/130/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Eric Crawford (R-AR).",
-   "summaryTried": "2027-01-01",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hconres",
-     "number": 130
-    },
-    [
-     "2026-12-21",
-     "Referred to the House Committee on Rules."
-    ],
-    null
-   ],
-   "longTitle": "Expressing the sense of Congress that the public disclosure of confidential national security information by members and staff of Congress should result in a criminal referral to the Department of Justice or a referral to the appropriate ethics committee, and for other purposes.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hr11579",
-   "congress": 119,
-   "number": "H.R. 11579",
-   "origin": "house",
-   "title": "To amend the Epstein Files Transparency Act to protect victims, witnesses, innocent individuals, and Federal law enforcement personnel, and for other purposes.",
-   "summary": "Sponsored by Rep. Andrew Ogles (R-TN).",
-   "stage": "introduced",
-   "updated": "2026-12-21",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Andrew Ogles (R-TN), Dec 21, 2026.",
-    "committee": "Referred to the House Committee on the Judiciary, Dec 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11579",
-   "events": [
-    {
-     "date": "2026-12-21",
-     "text": "Introduced in the House by Rep. Andrew Ogles (R-TN).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11579/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Andrew Ogles (R-TN).",
-   "summaryTried": "2027-01-01",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11579
-    },
-    [
-     "2026-12-21",
-     "Referred to the House Committee on the Judiciary."
-    ],
-    null
-   ],
-   "longTitle": "To amend the Epstein Files Transparency Act to protect victims, witnesses, innocent individuals, and Federal law enforcement personnel, and for other purposes.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hr11580",
-   "congress": 119,
-   "number": "H.R. 11580",
-   "origin": "house",
-   "title": "To prevent foreign adversaries from threatening the national security of the United States by extracting key technical features of closed-source, American-owned artificial intelligence models, and for other purposes.",
-   "summary": "Sponsored by Rep. Bill Huizenga (R-MI).",
-   "stage": "introduced",
-   "updated": "2026-12-21",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Bill Huizenga (R-MI), Dec 21, 2026.",
-    "committee": "Referred to the House Committee on Foreign Affairs, Dec 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11580",
-   "events": [
-    {
-     "date": "2026-12-21",
-     "text": "Introduced in the House by Rep. Bill Huizenga (R-MI).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11580/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Bill Huizenga (R-MI).",
-   "summaryTried": "2027-01-01",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11580
-    },
-    [
-     "2026-12-21",
-     "Referred to the House Committee on Foreign Affairs."
-    ],
-    null
-   ],
-   "longTitle": "To prevent foreign adversaries from threatening the national security of the United States by extracting key technical features of closed-source, American-owned artificial intelligence models, and for other purposes.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hr11581",
-   "congress": 119,
-   "number": "H.R. 11581",
-   "origin": "house",
-   "title": "To amend the Epstein Files Transparency Act with respect to victim access.",
-   "summary": "Sponsored by Rep. Pete Sessions (R-TX).",
-   "stage": "introduced",
-   "updated": "2026-12-21",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Pete Sessions (R-TX), Dec 21, 2026.",
-    "committee": "Referred to the House Committee on the Judiciary, Dec 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11581",
-   "events": [
-    {
-     "date": "2026-12-21",
-     "text": "Introduced in the House by Rep. Pete Sessions (R-TX).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11581/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Pete Sessions (R-TX).",
-   "summaryTried": "2027-01-01",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11581
-    },
-    [
-     "2026-12-21",
-     "Referred to the House Committee on the Judiciary."
-    ],
-    null
-   ],
-   "titleTried": "2026-12-26",
-   "longTitle": "To amend the Epstein Files Transparency Act with respect to victim access."
-  },
-  {
-   "id": "hr11582",
-   "congress": 119,
-   "number": "H.R. 11582",
-   "origin": "house",
-   "title": "To amend the Food and Nutrition Act of 2008 to allow the Secretary of Agriculture, at the request of a State agency, to carry out a demonstration project in that State regarding staffing flexibility under the supplemental nutrition assistance program, and for other purposes.",
-   "summary": "Sponsored by Rep. Don Bacon (R-NE).",
-   "stage": "introduced",
-   "updated": "2026-12-21",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Don Bacon (R-NE), Dec 21, 2026.",
-    "committee": "Referred to the House Committee on Agriculture, Dec 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11582",
-   "events": [
-    {
-     "date": "2026-12-21",
-     "text": "Introduced in the House by Rep. Don Bacon (R-NE).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11582/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Don Bacon (R-NE).",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11582
-    },
-    [
-     "2026-12-21",
-     "Referred to the House Committee on Agriculture."
-    ],
-    null
-   ],
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend the Food and Nutrition Act of 2008 to allow the Secretary of Agriculture, at the request of a State agency, to carry out a demonstration project in that State regarding staffing flexibility under the supplemental nutrition assistance program, and for other purposes.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hr11583",
-   "congress": 119,
-   "number": "H.R. 11583",
-   "origin": "house",
-   "title": "To direct the Secretary of Veterans Affairs to establish a demonstration program to evaluate impact-absorbing flooring systems for reducing fall-related injuries among veterans residing in Department of Veterans Affairs Community Living Centers and State Veterans Homes, and for other purposes.",
-   "summary": "Sponsored by Rep. Jack Bergman (R-MI).",
-   "stage": "introduced",
-   "updated": "2026-12-21",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Jack Bergman (R-MI), Dec 21, 2026.",
-    "committee": "Referred to the House Committee on Veterans' Affairs, Dec 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11583",
-   "events": [
-    {
-     "date": "2026-12-21",
-     "text": "Introduced in the House by Rep. Jack Bergman (R-MI).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11583/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Jack Bergman (R-MI).",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11583
-    },
-    [
-     "2026-12-21",
-     "Referred to the House Committee on Veterans' Affairs."
-    ],
-    null
-   ],
-   "summaryTried": "2027-01-01",
-   "longTitle": "To direct the Secretary of Veterans Affairs to establish a demonstration program to evaluate impact-absorbing flooring systems for reducing fall-related injuries among veterans residing in Department of Veterans Affairs Community Living Centers and State Veterans Homes, and for other purposes.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hr11584",
-   "congress": 119,
-   "number": "H.R. 11584",
-   "origin": "house",
-   "title": "To amend section 552 of title 5, United States Code, to require the public availability of certain information relating to certain speeches and meetings of the heads of agencies, and for other purposes.",
-   "summary": "Sponsored by Rep. Donald Beyer (D-VA).",
-   "stage": "introduced",
-   "updated": "2026-12-21",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Donald Beyer (D-VA), Dec 21, 2026.",
-    "committee": "Referred to the House Committee on Oversight and Government Reform, Dec 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11584",
-   "events": [
-    {
-     "date": "2026-12-21",
-     "text": "Introduced in the House by Rep. Donald Beyer (D-VA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11584/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Donald Beyer (D-VA).",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11584
-    },
-    [
-     "2026-12-21",
-     "Referred to the House Committee on Oversight and Government Reform."
-    ],
-    null
-   ],
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend section 552 of title 5, United States Code, to require the public availability of certain information relating to certain speeches and meetings of the heads of agencies, and for other purposes.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hr11585",
-   "congress": 119,
-   "number": "H.R. 11585",
-   "origin": "house",
-   "title": "To address research on, and improve access to, supportive services for individuals with Long COVID.",
-   "summary": "Sponsored by Rep. Donald Beyer (D-VA).",
-   "stage": "introduced",
-   "updated": "2026-12-21",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Donald Beyer (D-VA), Dec 21, 2026.",
-    "committee": "Referred to the House Committee on Energy and Commerce, Dec 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11585",
-   "events": [
-    {
-     "date": "2026-12-21",
-     "text": "Introduced in the House by Rep. Donald Beyer (D-VA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11585/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Donald Beyer (D-VA).",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11585
-    },
-    [
-     "2026-12-21",
-     "Referred to the House Committee on Energy and Commerce."
-    ],
-    null
-   ],
-   "summaryTried": "2027-01-01",
-   "longTitle": "To address research on, and improve access to, supportive services for individuals with Long COVID.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hr11586",
-   "congress": 119,
-   "number": "H.R. 11586",
-   "origin": "house",
-   "title": "To amend the Public Health Service Act to establish within the National Institutes of Health the Office of Infection-Associated Chronic Conditions and Illnesses, and for other purposes.",
-   "summary": "Sponsored by Rep. Donald Beyer (D-VA).",
-   "stage": "introduced",
-   "updated": "2026-12-21",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Donald Beyer (D-VA), Dec 21, 2026.",
-    "committee": "Referred to the House Committee on Energy and Commerce, Dec 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11586",
-   "events": [
-    {
-     "date": "2026-12-21",
-     "text": "Introduced in the House by Rep. Donald Beyer (D-VA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11586/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Donald Beyer (D-VA).",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11586
-    },
-    [
-     "2026-12-21",
-     "Referred to the House Committee on Energy and Commerce."
-    ],
-    null
-   ],
-   "summaryTried": "2027-01-01",
-   "longTitle": "To amend the Public Health Service Act to establish within the National Institutes of Health the Office of Infection-Associated Chronic Conditions and Illnesses, and for other purposes.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hr11587",
-   "congress": 119,
-   "number": "H.R. 11587",
-   "origin": "house",
-   "title": "To amend the National Oceans and Coastal Security Act to make improvements to that Act, and for other purposes.",
-   "summary": "Sponsored by Rep. Donald Beyer (D-VA).",
-   "stage": "introduced",
-   "updated": "2026-12-21",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Donald Beyer (D-VA), Dec 21, 2026.",
-    "committee": "Referred to the Committee on Natural Resources, Dec 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11587",
-   "events": [
-    {
-     "date": "2026-12-21",
-     "text": "Introduced in the House by Rep. Donald Beyer (D-VA).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11587/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Donald Beyer (D-VA).",
-   "summaryTried": "2027-01-01",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11587
-    },
-    [
-     "2026-12-21",
-     "Referred to the Committee on Natural Resources, and in addition to the Committee on Science, Space, and Technology, for a period to be subsequently determined by the Speaker, in each case for consideration of such provisions as fall within the jurisdiction of the committee concerned."
-    ],
-    null
-   ],
-   "longTitle": "To amend the National Oceans and Coastal Security Act to make improvements to that Act, and for other purposes.",
-   "titleTried": "2026-12-25"
-  },
-  {
-   "id": "hr11588",
-   "congress": 119,
-   "number": "H.R. 11588",
-   "origin": "house",
-   "title": "To amend the Internal Revenue Code of 1986 to exclude greenhouse gas emissions from the combustion or gasification of biomass from the calculation of greenhouse gas emissions for purposes of the clean electricity production credit and the clean electricity investment credit, and for other purposes.",
-   "summary": "Sponsored by Rep. Elijah Crane (R-AZ).",
-   "stage": "introduced",
-   "updated": "2026-12-21",
-   "next": "Waiting on committee action.",
-   "tips": {
-    "introduced": "Introduced in the House by Rep. Elijah Crane (R-AZ), Dec 21, 2026.",
-    "committee": "Referred to the House Committee on Ways and Means, Dec 21, 2026."
-   },
-   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11588",
-   "events": [
-    {
-     "date": "2026-12-21",
-     "text": "Introduced in the House by Rep. Elijah Crane (R-AZ).",
-     "source": {
-      "label": "Congress.gov",
-      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11588/all-actions"
-     }
-    }
-   ],
-   "status": "Introduced in the House by Rep. Elijah Crane (R-AZ).",
-   "summaryTried": "2027-01-01",
-   "listed": [
-    {
-     "congress": 119,
-     "type": "hr",
-     "number": 11588
-    },
-    [
-     "2026-12-21",
-     "Referred to the House Committee on Ways and Means."
-    ],
-    null
-   ],
-   "longTitle": "To amend the Internal Revenue Code of 1986 to exclude greenhouse gas emissions from the combustion or gasification of biomass from the calculation of greenhouse gas emissions for purposes of the clean electricity production credit and the clean electricity investment credit, and for other purposes.",
-   "titleTried": "2026-12-25"
   }
  ]
 }
