@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T10:33:23Z",
+ "generatedAt": "2027-01-01T11:04:30Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -11604,7 +11604,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To establish procedures for sealing eligible Federal criminal records, limit the collateral use of sealed or expunged records, repeal certain restrictions on nutrition and cash assistance, establish legal assistance grants, and for other purposes."
   },
   {
    "id": "hr11641",
@@ -11632,7 +11633,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To require consideration of caregiving responsibilities in Federal pretrial release decisions, establish grants to improve equitable pretrial practices and caregiver diversion, and for other purposes."
   },
   {
    "id": "hr11642",
@@ -11660,7 +11662,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To promote fair consideration of qualified individuals with criminal histories in occupational licensing and employment across occupations, while preserving public safety and applicable legal qualifications, and for other purposes."
   },
   {
    "id": "hr11643",
@@ -11688,7 +11691,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Mark DeSaulnier (D-CA).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To amend the Federal Food, Drug, and Cosmetic Act to require a recall of electronic nicotine delivery systems that have not been subject to premarket review, and for other purposes."
   },
   {
    "id": "hr11644",
@@ -11716,7 +11720,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Mark DeSaulnier (D-CA).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To amend the Internal Revenue Code of 1986 to include publication of written news articles as a tax-exempt purpose for organizations, and for other purposes."
   },
   {
    "id": "hr11645",
@@ -11744,7 +11749,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Veronica Escobar (D-TX).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To amend title 18, United States Code, to prohibit certain types of fraud in the provision of immigration services, and for other purposes."
   },
   {
    "id": "hr11646",
@@ -11772,7 +11778,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Analilia Mejia (D-NJ).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To prohibit the President, Vice President, and each officer and employee of the executive branch of the Federal Government from using taxpayer funds to hire political consulting, advertising, and marketing firms, from expediting competitive open bidding processes to contract for official advertisements, and from using official advertisements for self-promotion, and for other purposes."
   },
   {
    "id": "hr11647",
@@ -11800,7 +11807,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Analilia Mejia (D-NJ).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To amend the Bipartisan American Affordability and Jobs Act of 2026 with respect to State-assumed program authority under section 404 of the Federal Water Pollution Control Act, and for other purposes."
   },
   {
    "id": "hr11648",
@@ -11828,7 +11836,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Seth Moulton (D-MA).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To establish a special immigrant status program for certain allies of the United States, and for other purposes."
   },
   {
    "id": "hr11649",
@@ -11856,7 +11865,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Victoria Spartz (R-IN).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To require the Government Accountability Office to conduct performance assessments for major Federal programs proposed for reauthorization, to require congressional committee reports to include information on such assessments, and for other purposes."
   }
  ]
 }
