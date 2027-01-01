@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T10:19:18Z",
+ "generatedAt": "2027-01-01T10:33:23Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -11314,7 +11314,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To improve access to federally assisted housing for individuals affected by arrest, detention, or incarceration, revise the exclusion period for drug-related evictions, establish housing stabilization grants, and for other purposes."
   },
   {
    "id": "hr11631",
@@ -11342,7 +11343,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To establish fair-chance employment protections, provide employment support grants and a reentry transition benefit for individuals returning from detention or incarceration, and for other purposes."
   },
   {
    "id": "hr11632",
@@ -11370,7 +11372,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To promote equitable access to correctional education and postsecondary education for individuals affected by arrest, detention, or incarceration, establish education access grants, and for other purposes."
   },
   {
    "id": "hr11633",
@@ -11398,7 +11401,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To improve continuity of Medicaid coverage and access to medically necessary services before and after release from incarceration, support reentry health transitions, and for other purposes."
   },
   {
    "id": "hr11634",
@@ -11426,7 +11430,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To protect the rights of parents affected by detention or incarceration under federally supported child welfare programs, support safe family reunification and legal representation, and for other purposes."
   },
   {
    "id": "hr11635",
@@ -11454,7 +11459,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To establish grant programs for coordinated treatment of co-occurring mental health and substance use disorders for individuals affected by arrest, detention, or incarceration, and for other purposes."
   },
   {
    "id": "hr11636",
@@ -11482,7 +11488,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To establish grants to improve safe release procedures, access to identification, and transportation for individuals affected by arrest, detention, or incarceration, and for other purposes."
   },
   {
    "id": "hr11637",
@@ -11510,7 +11517,8 @@
     }
    ],
    "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
-   "stalled": ""
+   "stalled": "",
+   "longTitle": "To establish grants for child care assistance and related services for individuals affected by arrest, detention, or incarceration, and for other purposes."
   },
   {
    "id": "hr11638",
@@ -11538,6 +11546,316 @@
     }
    ],
    "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
+   "stalled": "",
+   "longTitle": "To establish grants for peer-led community reentry networks, establish a National Advisory Committee on Reentry, and for other purposes."
+  },
+  {
+   "id": "hr11639",
+   "congress": 119,
+   "number": "H.R. 11639",
+   "origin": "house",
+   "title": "To improve access to technology, artificial intelligence literacy, and workforce training for individuals affected by arrest, detention, or incarceration, ensure nondigital access to reentry assistance, and for other purposes.",
+   "summary": "Sponsored by Rep. Danny Davis (D-IL).",
+   "stage": "introduced",
+   "updated": "2026-12-31",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Danny Davis (D-IL), Dec 31, 2026.",
+    "committee": "Referred to the Committee on Education and Workforce, Dec 31, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11639",
+   "events": [
+    {
+     "date": "2026-12-31",
+     "text": "Introduced in the House by Rep. Danny Davis (D-IL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11639/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
+   "stalled": "",
+   "longTitle": "To improve access to technology, artificial intelligence literacy, and workforce training for individuals affected by arrest, detention, or incarceration, ensure nondigital access to reentry assistance, and for other purposes."
+  },
+  {
+   "id": "hr11640",
+   "congress": 119,
+   "number": "H.R. 11640",
+   "origin": "house",
+   "title": "To establish procedures for sealing eligible Federal criminal records, limit the collateral use of sealed or expunged records, repeal certain restrictions on nutrition and cash assistance, establish legal assistance grants, and for other purposes.",
+   "summary": "Sponsored by Rep. Danny Davis (D-IL).",
+   "stage": "introduced",
+   "updated": "2026-12-31",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Danny Davis (D-IL), Dec 31, 2026.",
+    "committee": "Referred to the Committee on the Judiciary, Dec 31, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11640",
+   "events": [
+    {
+     "date": "2026-12-31",
+     "text": "Introduced in the House by Rep. Danny Davis (D-IL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11640/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
+   "stalled": ""
+  },
+  {
+   "id": "hr11641",
+   "congress": 119,
+   "number": "H.R. 11641",
+   "origin": "house",
+   "title": "To require consideration of caregiving responsibilities in Federal pretrial release decisions, establish grants to improve equitable pretrial practices and caregiver diversion, and for other purposes.",
+   "summary": "Sponsored by Rep. Danny Davis (D-IL).",
+   "stage": "introduced",
+   "updated": "2026-12-31",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Danny Davis (D-IL), Dec 31, 2026.",
+    "committee": "Referred to the House Committee on the Judiciary, Dec 31, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11641",
+   "events": [
+    {
+     "date": "2026-12-31",
+     "text": "Introduced in the House by Rep. Danny Davis (D-IL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11641/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
+   "stalled": ""
+  },
+  {
+   "id": "hr11642",
+   "congress": 119,
+   "number": "H.R. 11642",
+   "origin": "house",
+   "title": "To promote fair consideration of qualified individuals with criminal histories in occupational licensing and employment across occupations, while preserving public safety and applicable legal qualifications, and for other purposes.",
+   "summary": "Sponsored by Rep. Danny Davis (D-IL).",
+   "stage": "introduced",
+   "updated": "2026-12-31",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Danny Davis (D-IL), Dec 31, 2026.",
+    "committee": "Referred to the House Committee on Education and Workforce, Dec 31, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11642",
+   "events": [
+    {
+     "date": "2026-12-31",
+     "text": "Introduced in the House by Rep. Danny Davis (D-IL).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11642/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Danny Davis (D-IL).",
+   "stalled": ""
+  },
+  {
+   "id": "hr11643",
+   "congress": 119,
+   "number": "H.R. 11643",
+   "origin": "house",
+   "title": "To amend the Federal Food, Drug, and Cosmetic Act to require a recall of electronic nicotine delivery systems that have not been subject to premarket review, and for other purposes.",
+   "summary": "Sponsored by Rep. Mark DeSaulnier (D-CA).",
+   "stage": "introduced",
+   "updated": "2026-12-31",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Mark DeSaulnier (D-CA), Dec 31, 2026.",
+    "committee": "Referred to the House Committee on Energy and Commerce, Dec 31, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11643",
+   "events": [
+    {
+     "date": "2026-12-31",
+     "text": "Introduced in the House by Rep. Mark DeSaulnier (D-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11643/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Mark DeSaulnier (D-CA).",
+   "stalled": ""
+  },
+  {
+   "id": "hr11644",
+   "congress": 119,
+   "number": "H.R. 11644",
+   "origin": "house",
+   "title": "To amend the Internal Revenue Code of 1986 to include publication of written news articles as a tax-exempt purpose for organizations, and for other purposes.",
+   "summary": "Sponsored by Rep. Mark DeSaulnier (D-CA).",
+   "stage": "introduced",
+   "updated": "2026-12-31",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Mark DeSaulnier (D-CA), Dec 31, 2026.",
+    "committee": "Referred to the House Committee on Ways and Means, Dec 31, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11644",
+   "events": [
+    {
+     "date": "2026-12-31",
+     "text": "Introduced in the House by Rep. Mark DeSaulnier (D-CA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11644/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Mark DeSaulnier (D-CA).",
+   "stalled": ""
+  },
+  {
+   "id": "hr11645",
+   "congress": 119,
+   "number": "H.R. 11645",
+   "origin": "house",
+   "title": "To amend title 18, United States Code, to prohibit certain types of fraud in the provision of immigration services, and for other purposes.",
+   "summary": "Sponsored by Rep. Veronica Escobar (D-TX).",
+   "stage": "introduced",
+   "updated": "2026-12-31",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Veronica Escobar (D-TX), Dec 31, 2026.",
+    "committee": "Referred to the House Committee on the Judiciary, Dec 31, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11645",
+   "events": [
+    {
+     "date": "2026-12-31",
+     "text": "Introduced in the House by Rep. Veronica Escobar (D-TX).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11645/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Veronica Escobar (D-TX).",
+   "stalled": ""
+  },
+  {
+   "id": "hr11646",
+   "congress": 119,
+   "number": "H.R. 11646",
+   "origin": "house",
+   "title": "To prohibit the President, Vice President, and each officer and employee of the executive branch of the Federal Government from using taxpayer funds to hire political consulting, advertising, and marketing firms, from expediting competitive open bidding processes to contract for official advertisements, and from using official advertisements for self-promotion, and for other purposes.",
+   "summary": "Sponsored by Rep. Analilia Mejia (D-NJ).",
+   "stage": "introduced",
+   "updated": "2026-12-31",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Analilia Mejia (D-NJ), Dec 31, 2026.",
+    "committee": "Referred to the House Committee on Oversight and Government Reform, Dec 31, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11646",
+   "events": [
+    {
+     "date": "2026-12-31",
+     "text": "Introduced in the House by Rep. Analilia Mejia (D-NJ).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11646/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Analilia Mejia (D-NJ).",
+   "stalled": ""
+  },
+  {
+   "id": "hr11647",
+   "congress": 119,
+   "number": "H.R. 11647",
+   "origin": "house",
+   "title": "To amend the Bipartisan American Affordability and Jobs Act of 2026 with respect to State-assumed program authority under section 404 of the Federal Water Pollution Control Act, and for other purposes.",
+   "summary": "Sponsored by Rep. Analilia Mejia (D-NJ).",
+   "stage": "introduced",
+   "updated": "2026-12-31",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Analilia Mejia (D-NJ), Dec 31, 2026.",
+    "committee": "Referred to the House Committee on Transportation and Infrastructure, Dec 31, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11647",
+   "events": [
+    {
+     "date": "2026-12-31",
+     "text": "Introduced in the House by Rep. Analilia Mejia (D-NJ).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11647/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Analilia Mejia (D-NJ).",
+   "stalled": ""
+  },
+  {
+   "id": "hr11648",
+   "congress": 119,
+   "number": "H.R. 11648",
+   "origin": "house",
+   "title": "To establish a special immigrant status program for certain allies of the United States, and for other purposes.",
+   "summary": "Sponsored by Rep. Seth Moulton (D-MA).",
+   "stage": "introduced",
+   "updated": "2026-12-31",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Seth Moulton (D-MA), Dec 31, 2026.",
+    "committee": "Referred to the Committee on the Judiciary, Dec 31, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11648",
+   "events": [
+    {
+     "date": "2026-12-31",
+     "text": "Introduced in the House by Rep. Seth Moulton (D-MA).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11648/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Seth Moulton (D-MA).",
+   "stalled": ""
+  },
+  {
+   "id": "hr11649",
+   "congress": 119,
+   "number": "H.R. 11649",
+   "origin": "house",
+   "title": "To require the Government Accountability Office to conduct performance assessments for major Federal programs proposed for reauthorization, to require congressional committee reports to include information on such assessments, and for other purposes.",
+   "summary": "Sponsored by Rep. Victoria Spartz (R-IN).",
+   "stage": "introduced",
+   "updated": "2026-12-31",
+   "next": "Waiting on committee action.",
+   "tips": {
+    "introduced": "Introduced in the House by Rep. Victoria Spartz (R-IN), Dec 31, 2026.",
+    "committee": "Referred to the House Committee on Rules, Dec 31, 2026."
+   },
+   "congressUrl": "https://www.congress.gov/bill/119th-congress/house-bill/11649",
+   "events": [
+    {
+     "date": "2026-12-31",
+     "text": "Introduced in the House by Rep. Victoria Spartz (R-IN).",
+     "source": {
+      "label": "Congress.gov",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11649/all-actions"
+     }
+    }
+   ],
+   "status": "Introduced in the House by Rep. Victoria Spartz (R-IN).",
    "stalled": ""
   }
  ]
