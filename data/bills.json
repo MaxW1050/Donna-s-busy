@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T00:52:06Z",
+ "generatedAt": "2027-01-02T01:02:08Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -1985,7 +1985,7 @@
      }
     }
    ],
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "cleared": true,
    "presented": true,
    "status": "Presented to the President.",
@@ -12619,7 +12619,7 @@
    ],
    "cleared": true,
    "status": "House passed the bill.",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -12680,7 +12680,7 @@
    ],
    "cleared": true,
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -12741,7 +12741,7 @@
    ],
    "cleared": true,
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -13062,7 +13062,7 @@
    ],
    "cleared": true,
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -13123,7 +13123,7 @@
    ],
    "cleared": true,
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -13184,7 +13184,7 @@
    ],
    "cleared": true,
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -13309,7 +13309,7 @@
     "senate": "2025-05-05",
     "house": "2025-05-08"
    },
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "A concurrent resolution authorizing the use of Emancipation Hall in the Capitol Visitor Center for a ceremony to present the Congressional Gold Medal, collectively, to the United States Army Rangers Veterans of World War II.",
    "titleTried": "2026-12-29",
    "listed": [
@@ -13352,7 +13352,7 @@
    ],
    "status": "Introduced in the House by Rep. Don Bacon (R-NE).",
    "stalled": "",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "To direct the Secretary of Agriculture to establish at least 1 research innovation hub for the purpose of carrying out research, extension, or education activities for certain areas of focus, and for other purposes,.",
    "titleTried": "2027-01-01",
    "listed": [
@@ -13395,7 +13395,7 @@
    ],
    "status": "Introduced in the House by Rep. Don Bacon (R-NE).",
    "stalled": "",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "To require the Secretary of Agriculture to enter into a memoranda of understanding with CFIUS with respect to reports under AFIDA and to update the AFIDA handbook.",
    "titleTried": "2027-01-01",
    "listed": [
@@ -13438,7 +13438,7 @@
    ],
    "status": "Introduced in the House by Rep. Donald Beyer (D-VA).",
    "stalled": "",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "To prohibit use of remote biometric surveillance technology on any data acquired by body-worn or mobile cameras of law enforcement officers, and for other purposes.",
    "titleTried": "2027-01-01",
    "listed": [
