@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T00:02:29Z",
+ "generatedAt": "2027-01-02T00:32:24Z",
  "source": "Congress.gov API",
  "congresses": [
   119
@@ -188,7 +188,7 @@
     "house": "2026-12-16",
     "senate": "2026-12-20"
    },
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "Providing for the appointment of Christine Udvar-Hazy as a citizen regent of the Board of Regents of the Smithsonian Institution.",
    "titleTried": "2026-12-30"
   },
@@ -252,7 +252,7 @@
     "house": "2026-12-16",
     "senate": "2026-12-20"
    },
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "Providing for the appointment of Rachel Brand as a citizen regent of the Board of Regents of the Smithsonian Institution.",
    "titleTried": "2026-12-30"
   },
@@ -316,7 +316,7 @@
     "house": "2026-12-16",
     "senate": "2026-12-20"
    },
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "Providing for the appointment of James Dicke II as a citizen regent of the Board of Regents of the Smithsonian Institution.",
    "titleTried": "2026-12-30"
   },
@@ -380,7 +380,7 @@
     "house": "2026-12-16",
     "senate": "2026-12-20"
    },
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "Providing for the appointment of Hope Eccles as a citizen regent of the Board of Regents of the Smithsonian Institution.",
    "titleTried": "2026-12-30"
   },
@@ -444,7 +444,7 @@
     "house": "2026-12-16",
     "senate": "2026-12-20"
    },
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "Providing for the reappointment of Franklin D. Raines as a citizen Regent of the Board of Regents of the Smithsonian Institution.",
    "titleTried": "2026-12-30"
   },
@@ -508,7 +508,7 @@
     "house": "2026-12-16",
     "senate": "2026-12-20"
    },
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "Providing for the reappointment of Denise O'Leary as a citizen Regent of the Board of Regents of the Smithsonian Institution.",
    "titleTried": "2026-12-30"
   },
@@ -3355,7 +3355,7 @@
    ],
    "status": "Reported by the Committee on Transportation and Infrastructure.",
    "stalled": "",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "To amend title 49, United States Code, to provide enhanced safety in pipeline transportation, and for other purposes.",
    "titleTried": "2027-01-01",
    "listed": [
@@ -3794,7 +3794,7 @@
    ],
    "status": "Reported by the Committee on Education and Workforce.",
    "stalled": "",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "To amend the Employee Retirement Income Security Act of 1974 to strengthen the pleading standards for certain claims, and for other purposes.",
    "titleTried": "2027-01-01",
    "listed": [
@@ -3945,7 +3945,7 @@
     "stalled": "",
     "how": "text"
    },
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "To amend the Federal Land Policy and Management Act of 1976 to ensure that ranchers who have grazing agreements on national grasslands are treated the same as permittees on other Federal land.",
    "titleTried": "2027-01-01",
    "listed": [
@@ -4007,7 +4007,7 @@
    ],
    "status": "Reported by the Committee on Veterans' Affairs.",
    "stalled": "",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "To direct the Secretary of Veterans Affairs to establish a Blast Overpressure Task Force.",
    "titleTried": "2027-01-01",
    "listed": [
@@ -4066,7 +4066,7 @@
    ],
    "status": "Reported by the Committee on Veterans' Affairs.",
    "stalled": "",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "To amend title 38, United States Code, to provide greater opportunities for veterans to pursue education programs involving emerging technologies, and for other purposes.",
    "titleTried": "2027-01-01",
    "listed": [
@@ -4141,7 +4141,7 @@
     "stalled": "",
     "how": "text"
    },
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "longTitle": "To amend the Employment Retirement Income Security Act of 1974 to simplify the filing of Form 5500 for employee benefit plan administrators.",
    "titleTried": "2027-01-01",
    "listed": [
@@ -7374,7 +7374,7 @@
     }
    ],
    "status": "Senate passed the bill without amendment by unanimous consent.",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -7491,7 +7491,7 @@
     }
    ],
    "status": "Senate passed the bill with an amendment by unanimous consent.",
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -7833,7 +7833,7 @@
     "status": "Introduced in the House by Rep. J. Correa (D-CA).",
     "how": "congress.gov"
    },
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "listed": [
     {
      "congress": 119,
@@ -7910,7 +7910,7 @@
     "status": "Reported by the Committee on Financial Services.",
     "how": "congress.gov"
    },
-   "summaryTried": "2027-01-01",
+   "summaryTried": "2027-01-02",
    "listed": [
     {
      "congress": 119,
